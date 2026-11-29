@@ -66,12 +66,22 @@ def work(k):
             if tb: bs.append(tb)
     for e in EXTRA:                                        # typing fields and the tab title: anchored on stable page content
         if not (e['k0'] <= k <= e['k1']): continue
+        if e.get('qr'):                                    # a QR code would open MTG's link if scanned from the video
+            ok, pts = cv2.QRCodeDetector().detect(cv2.resize(im, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC))
+            if ok:
+                p = pts.reshape(-1, 2) / 2; bs.append((p[:, 0].min() - 10, p[:, 1].min() - 10, p[:, 0].max() + 10, p[:, 1].max() + 10))
+            continue
+        if not e.get('anchor'):                            # fixed boxes for a few frames
+            bs.extend(tuple(b) for b in e['boxes']); continue
         g0 = gray(e['ref']); ax0, ay0, ax1, ay1 = e['anchor']; tpl = g0[ay0:ay1, ax0:ax1]
         rng = 6 if e.get('fixed') else 260
         s0, s1 = max(0, ay0 - rng), min(g.shape[0], ay1 + rng)
         m = cv2.matchTemplate(g[s0:s1, ax0:ax1], tpl, cv2.TM_CCOEFF_NORMED); _, v, _, loc = cv2.minMaxLoc(m)
         if v < (0.7 if e.get('fixed') else 0.6): continue
         dy = s0 + loc[1] - ay0
+        if e.get('bright'):                                # only when this bright patch is really there (e.g. a white QR square)
+            bx0, by0, bx1, by1, mn = e['bright']
+            if g[max(0, by0 + dy):max(0, by1 + dy), bx0:bx1].mean() < mn: continue
         for b in e['boxes']: bs.append((b[0], b[1] + dy, b[2], b[3] + dy))
     bs = merge(bs)
     for b in bs: hide(im, b)

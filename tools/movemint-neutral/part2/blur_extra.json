@@ -1,0 +1,136 @@
+[
+ {
+  "note": "share card, square format: QR code, name, photo, handle and join link (anchored on the card's MoveMint logo + YOU'RE INVITED)",
+  "k0": 12880,
+  "k1": 13140,
+  "ref": 12962,
+  "anchor": [
+   110,
+   262,
+   215,
+   342
+  ],
+  "boxes": [
+   [
+    402,
+    252,
+    491,
+    338
+   ],
+   [
+    104,
+    338,
+    418,
+    398
+   ],
+   [
+    102,
+    582,
+    165,
+    643
+   ],
+   [
+    155,
+    590,
+    325,
+    636
+   ]
+  ],
+  "bright": [
+   420,
+   268,
+   476,
+   322,
+   105
+  ]
+ },
+ {
+  "note": "share card, link format: name with .COM, photo, handle and join link (anchored on the wide card's logo)",
+  "k0": 12880,
+  "k1": 13140,
+  "ref": 13056,
+  "anchor": [
+   82,
+   325,
+   170,
+   390
+  ],
+  "boxes": [
+   [
+    82,
+    392,
+    378,
+    452
+   ],
+   [
+    80,
+    508,
+    130,
+    560
+   ],
+   [
+    128,
+    514,
+    270,
+    560
+   ]
+  ]
+ },
+ {
+  "note": "card style thumbnails (photos and tiny names), anchored on their labels row",
+  "k0": 12880,
+  "k1": 13140,
+  "ref": 13056,
+  "anchor": [
+   5,
+   802,
+   380,
+   832
+  ],
+  "boxes": [
+   [
+    0,
+    686,
+    590,
+    799
+   ]
+  ]
+ },
+ {
+  "note": "any QR code in the share card stretch (OpenCV detector at 2x)",
+  "k0": 12880,
+  "k1": 13140,
+  "qr": true
+ },
+ {
+  "note": "the frames where the square card turns into the link card: QR, name, photo, handle (fixed boxes)",
+  "k0": 13034,
+  "k1": 13048,
+  "boxes": [
+   [
+    424,
+    328,
+    512,
+    378
+   ],
+   [
+    84,
+    380,
+    426,
+    420
+   ],
+   [
+    82,
+    524,
+    140,
+    562
+   ],
+   [
+    142,
+    528,
+    295,
+    560
+   ]
+  ]
+ }
+]

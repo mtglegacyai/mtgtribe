@@ -23,6 +23,20 @@ Client copies of the MoveMint guide (order form mtgtribe.com/mintcopy, each copy
 - **Music:** MTG's theme song "They Call Me MTG" is replaced by soft, gentle music composed in `compose_soft.py` (51.36 s, F major pad,
   music-box arpeggio, ends on F major and fades on the last frame), 2 dB lower than the theme song (`MTG_TRACK_LUFS=-19`).
 
+## Part 2 (done 29 Nov 2026)
+
+No new voice credits: the only line naming MTG's site ("It's all at MTG tribe dot com slash mint") is replaced by Part 1's new
+ending line, word for word. Blurred: the invite banner (@mtg, mtgtribe.com), MTG's Me page (MTGTRIBE.COM, @mtg, his join link
+app.movemint.vip/join/mtg) and the Share my card screen, where the square card's QR code (it opens his link) is found with OpenCV's
+QR detector and covered, and his small profile photo on the card and on the style thumbnails is covered too (`part2/blur_extra.json`).
+MTG's own Part 2 still shows that photo for about 2.5 s (4:26 to 4:29): offered to MTG as a fix, not changed without his OK.
+How It Works and the trailer are MoveMint's own videos and stay as they are.
+
+## On the client pages
+
+`mint/_build/clone.py` uses `movemint-part1-neutral.mp4` and `movemint-part2-neutral.mp4` (mint/media, 720p, CRF 27) with the neutral
+covers and posters (`-n-` in mint/img, made by `tools/mint-covers/make_client.py covers` and the tall poster templates).
+
 ## Steps (Part 1 as the example)
 
 1. Copy the tutorial's build folder to a new folder (never change MTG's own build). Apply the changes in `part1/neutral-changes.diff`.

@@ -146,6 +146,10 @@ BellverCards story). Write MTG's choice here, then use it word for word.
 
 The dedicated video for the copy (clickbaitpaysus.com/yourname) is E5 in the lineup: these mentions stay short.
 
+**Say the address right (MTG, 29 Nov 2026):** "clickbait pays us dot com" (the word "us", never the letters U S); on screen
+clickbaitpaysus.com. And every word is heard to its last sound (one cut point per sentence pair, see the tutorial skill's
+`references/voice.md`).
+
 **Look and feel:** zoom in on the action and out for context, arrows and rings on what to look at, emoji pops on key words,
 smooth transitions, captions with the spoken word lit, a step progress bar, the official ClickBaitPays emblem where MTG's
 photo would be, Orbitron headings, every amount with its $ sign ($300 USDT, +$30 activation). Sounds: only the signature

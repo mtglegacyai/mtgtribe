@@ -101,8 +101,9 @@ V = {
                line='Move your Available Balance to your own wallet.'),
     't6': dict(label='Tutorial 6', title='How to create a Login Ad', short='Login Ad', status='soon',
                line='Every member sees your link for 30 seconds when they log in, for 30 days.'),
-    't7': dict(label='Tutorial 7', title='How to Pay It Forward', short='Pay It Forward', status='soon', o='v',
-               line='Help a team member get started from your Available Balance.'),
+    't7': dict(label='Tutorial 7', title='How to Pay It Forward', short='Pay It Forward', src='pay-it-forward', secs=298, o='v', up='2026-11-29T14:00:00+02:00',
+               poster='assets/v/t7-v.webp',   # MTG's own recording, edited 29 Nov 2026 (approved the same day); 9:16, opens the pop-up's phone
+               line='Help a team member get started from your Available Balance, in 5 steps on your phone.'),
 }
 for _k, _v in V.items():
     _v.setdefault('o', 'h')
@@ -172,7 +173,7 @@ CLONE = ['It sells the real reason people join: traffic for what they already pr
          'Built for phones: a quick bar, and nothing scrolls sideways',
          'Your link on every Join button, your WhatsApp group and socials on every page',
          'Built to be found: search titles, social previews and structured data on every page',
-         'Kept up to date as MTG adds new videos']
+         'Unlimited free edits, forever, and updated automatically whenever ClickBaitPays updates, at no extra cost']
 
 
 def mmss(s):
@@ -491,7 +492,7 @@ def video_data(here):
         if not playable(k):
             continue
         big, small = cover(k, here)
-        d[k] = dict(t=v['title'], o=v['o'], d=mmss(v['secs']), p=big, bar=bar_text(v))
+        d[k] = dict(t=v['title'], o=v['o'], d=mmss(v['secs']), p=L(v['poster'], here) if v.get('poster') else big, bar=bar_text(v))
         if v.get('yt'):
             d[k]['yt'] = v['yt']
         else:
@@ -524,8 +525,8 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 # (MTG, 26 Nov 2026: "higher rankings on search engines, AI searches/mentions"). The sitemap lists each video once, on the
 # page where it is the main thing (SITEMAP_VIDEOS). uploadDate: the day the files went up on ClickBaitPays' own Cloudflare.
 PAGE_VIDEOS = {'landing': ['welcome', 'strategy', 'backoffice'], 'what': ['welcome'], 'plan': ['strategy'], 'how': ['presentation'],
-               'legit': ['qa'], 'faq': ['qa'], 'videos': ['welcome', 'strategy', 'backoffice', 'presentation', 'qa']}
-SITEMAP_VIDEOS = {'landing': ['welcome', 'backoffice'], 'plan': ['strategy'], 'how': ['presentation'], 'legit': ['qa']}
+               'legit': ['qa'], 'faq': ['qa'], 'videos': ['welcome', 'strategy', 'backoffice', 'presentation', 'qa', 't7'], 't7': ['t7'], 'tutorials': ['t7']}
+SITEMAP_VIDEOS = {'landing': ['welcome', 'backoffice'], 'plan': ['strategy'], 'how': ['presentation'], 'legit': ['qa'], 't7': ['t7']}
 VIDEO_UPLOADED = '2026-11-22T12:00:00+02:00'
 VIDEO_ABOUT = {
     'welcome': 'MTG\'s welcome to ClickBaitPays: what the platform is, who it is for, how any link gets seen by real people and how a click turns into USDT.',
@@ -533,6 +534,7 @@ VIDEO_ABOUT = {
     'backoffice': 'A walkthrough of the ClickBaitPays member back office: every menu and page, so you know your way around before your first campaign.',
     'presentation': 'The full ClickBaitPays presentation of 14 September 2026: how ads, campaigns, levels and withdrawals work, from start to finish.',
     'qa': 'A live ClickBaitPays Q&A of 29 August 2026: ad viewing, affiliates, Pay It Forward, withdrawals and strategy, answered for members.',
+    't7': 'How to Pay It Forward on ClickBaitPays, step by step on your phone: open it from the menu, enter and check the username, the amount and a message, confirm with your Security PIN, and check Transfer complete.',
 }
 
 
@@ -544,7 +546,7 @@ def video_ld(code):
     v = V[code]
     return {'@type': 'VideoObject', '@id': f'{SITE}{BASE}#video-{code}', 'name': f'{v["title"]} | ClickBaitPays',
             'description': VIDEO_ABOUT.get(code, v['line']), 'thumbnailUrl': [f'{SITE}{BASE}assets/v/{code}.webp'],
-            'uploadDate': VIDEO_UPLOADED, 'duration': iso_secs(v['secs']), 'contentUrl': media(code), 'inLanguage': 'en',
+            'uploadDate': v.get('up', VIDEO_UPLOADED), 'duration': iso_secs(v['secs']), 'contentUrl': media(code), 'inLanguage': 'en',
             'isFamilyFriendly': True, 'about': CBP_THING}
 
 
@@ -773,7 +775,7 @@ def endband(here, show_copy=True):
             f'<h2>Got a link? Get it seen.</h2><p>Promote BellverCards, PRENET, MoveMint, Bitcoin Wealth, JetUP or any program with a link, and get paid in USDT to view ads while you do.</p>{join_btn()}{fair()}'
             + ('' if here == NAVD['streams'][1] else f'<a class="more-l eb-more" href="{page_link("streams", here)}">Nothing to promote yet? See MTG\'s income streams{ic("chr")}</a>') + '</div>')
     own = (f'<div class="eb eb-own t3d"><span class="eb-ic">{ic("globe")}</span><h2>Want this exact website, with your link?</h2>'
-           f'<p>The ClickBaitPays guide that sells the real reason people join: traffic for what they already promote. Your link on every button. R1,000 or $50 once-off, and you pay only if you like it.</p>{copy_btn(here)}</div>')
+           f'<p>The ClickBaitPays guide that sells the real reason people join: traffic for what they already promote. Your link on every button. R1,000 or $50 once-off, and you pay only if you like it. Unlimited free edits, forever.</p>{copy_btn(here)}</div>')
     return f'<section class="endband rv" aria-label="Your next step">{join}{own if show_copy else ""}</section>'
 
 
@@ -925,12 +927,13 @@ TUT = {
                       ('Preview first', 'Tap <b>Preview</b> and check it.'),
                       ('Tick and buy', 'Tick the two boxes, then buy. Your Login Ad runs for 30 days.')]),
     't7': dict(h1='How to Pay It Forward on ClickBaitPays',
-               lead='Send funds from your Available Balance to another member, to help them get started.',
-               learn=['Open Pay It Forward', 'Check the username twice', 'Add an optional message', 'Your Security PIN, then confirm'],
-               steps=[('Open Pay It Forward', 'In the menu, tap <b>Pay It Forward</b>.'),
-                      ('The username', 'Enter the member\'s username and check it twice.'),
-                      ('Amount and message', 'Enter the amount, and a message if you like.'),
-                      ('Confirm', 'Enter your Security PIN and confirm. A payment cannot be undone.')]),
+               lead='Send funds from your Available Balance to another member, to help them get started. 5 steps, on your phone.',
+               learn=['Open Pay It Forward from the menu', 'Enter the username and check it twice', 'The amount and a message', 'Confirm with your Security PIN', 'Check: Transfer complete!'],
+               steps=[('Open Pay It Forward', 'Tap the menu, top left, scroll down to <b>Financial</b> and tap <b>Pay It Forward</b>. Your balance there does not include funds paid forward to you: those cannot be paid forward again.'),
+                      ('The username', 'In <b>Recipient</b>, type the member\'s username exactly as they gave it to you. When you see <b>Valid member</b>, check every letter twice. Smart move: ask for it in a message, so you copy it and never guess it.'),
+                      ('Amount and message', 'Enter the amount in USDT, then a message if you like. It is optional, up to 50 characters, and they see it in their Pay It Forward history.'),
+                      ('Your Security PIN', 'Enter your Security PIN: the same PIN you use for withdrawals. Never share it with anyone, not even with MTG. Then tap <b>Send Funds</b>.'),
+                      ('Confirm', 'A window says <b>This action cannot be undone</b>: check the username and the amount, then tap <b>Yes I am Sure</b>. You see <b>Transfer complete!</b> and your Available Balance goes down by exactly that amount.')]),
 }
 
 
@@ -1266,7 +1269,8 @@ def p_tut(key):
         if key == 't3':
             extra = note('<b>The activation fee, once per level.</b> It unlocks earning from clicking at that level and never expires. These once-per-level fees also support the platform\'s sustainability.', 'layers')
         if key == 't7':
-            extra = note('<b>Recorded on a phone:</b> when it is ready, this tutorial plays upright, in a phone frame.', 'phone')
+            extra = note('<b>Good to know.</b> A Pay It Forward transfer cannot be undone, and what a member receives is for their ad campaigns: they cannot withdraw it or send it on. '
+                         'A team member who only has rands, or is new to crypto, can pay you in cash while you pay it forward in USDT: only with people you know and trust.', 'info')
         soon = note(t['soon'], 'film') if t.get('soon') else ''
         return (phead(key, here, t['h1'], t['lead'], V[key]['label'])
                 + two(vid(vcode, here, hero=playable(vcode)), side_box('In this tutorial', t['learn'], 'film'))
@@ -1275,10 +1279,10 @@ def p_tut(key):
 
 
 def p_videos(here):
-    now = ''.join(vrow(k, here) for k in ['welcome', 'strategy', 'backoffice', 'presentation', 'qa'])
-    links = {'tour': 'home', 'e2': 'join', 'e3': 'levels', 'e4': 'timeline', 't1': 't1', 't2': 't2', 't3': 't3', 't4': 't4', 't5': 't5', 't6': 't6', 't7': 't7'}
+    now = ''.join(vrow(k, here) for k in ['welcome', 'strategy', 'backoffice', 'presentation', 'qa', 't7'])
+    links = {'tour': 'home', 'e2': 'join', 'e3': 'levels', 'e4': 'timeline', 't1': 't1', 't2': 't2', 't3': 't3', 't4': 't4', 't5': 't5', 't6': 't6'}
     soon = ''.join(vrow(k, here, page_link(p, here)) for k, p in links.items())
-    return (phead('videos', here, 'Every ClickBaitPays video', 'Five to watch today, and MTG\'s own tutorials and explainers as they arrive.')
+    return (phead('videos', here, 'Every ClickBaitPays video', 'Six to watch today, with MTG\'s first step-by-step tutorial, and more tutorials and explainers as they arrive.')
             + sec('Watch now', f'<div class="vrows">{now}</div>')
             + sec('On the way', f'<div class="vrows">{soon}</div>', lead=f'More on the <a href="{CBP_YT}" target="_blank" rel="noopener">ClickBaitPays Us YouTube channel</a>.'))
 
@@ -1316,12 +1320,13 @@ def p_copy(here):
            ('MTG builds your copy', 'Your name, your referral link on every Join button, your contact links. You get your link to check.'),
            ('Like it? Pay once', 'R1,000 in rand by bank transfer, or $50 in USDT (BEP20 or TRC20). Not for you? It is deleted and you owe nothing.')]
     hw = ''.join(f'<li class="step"><span class="num">{i + 1}</span><div><h3>{a}</h3><p>{b}</p></div></li>' for i, (a, b) in enumerate(how))
-    perks = [('globe', 'Your own address', 'clickbaitpaysus.com/yourname'),
+    perks = [('globe', 'Your own address', 'clickbaitpaysus.com/yourname, the link for your bio'),
              ('link', 'Your link on every Join button', 'Everyone who joins from your page joins your team'),
              ('film', 'Every video, tutorial and tool', 'Kept up to date as MTG adds new videos'),
              ('users', 'Your community, front and centre', 'Your WhatsApp group, TikTok, Facebook and YouTube'),
              ('trend', 'Built to be found', 'Search titles, social previews and structured data on every page'),
-             ('refresh', '5 free edits', 'Change your details later at no cost')]
+             ('refresh', 'Unlimited free edits, forever', 'Ask for a change any time, never a fee'),
+             ('sparkles', 'Updated automatically', 'When ClickBaitPays updates, launches or announces something, your copy is updated too, at no extra cost')]
     pk = ''.join(f'<li class="t3d">{ic(i)}<b>{a}</b><span>{b}</span></li>' for i, a, b in perks)
     return (phead('copy', here, 'Get this website, with your link on every button', 'The ClickBaitPays guide that sells the real reason people join: traffic for what they already promote. Every video, the compensation plan and every tutorial, with your link on every Join button. You share one link. It does the rest.', 'Your own copy')
             + f'''<div class="two order">
@@ -1340,7 +1345,7 @@ def p_copy(here):
  <form class="oform" id="order" data-order data-wa="{esc(OWNER['wa'])}" novalidate aria-labelledby="of-h">
   <h2 id="of-h">Congratulations. Let's build your own ClickBaitPays website.</h2>
   <p class="small">You're two minutes away from your own ClickBaitPays guide at <b>clickbaitpaysus.com/<wbr>yourname</b>, with your link on every Join button. Fill this in and it goes straight to MTG on WhatsApp. Nothing is stored on this website.</p>
-  <ul class="ochips">{''.join(f'<li>{ic(i)}<span>{t}</span></li>' for i, t in [('check', 'R1,000 or $50 in USDT'), ('wallet', 'Pay after it is built'), ('timer', 'Ready the same day'), ('refresh', '5 free edits')])}</ul>
+  <ul class="ochips">{''.join(f'<li>{ic(i)}<span>{t}</span></li>' for i, t in [('check', 'R1,000 or $50 in USDT'), ('wallet', 'Pay after it is built'), ('timer', 'Ready the same day'), ('refresh', 'Unlimited free edits'), ('sparkles', 'Updated automatically')])}</ul>
   <div class="field"><label for="o-name">Your name, as it should appear *</label><input id="o-name" name="name" required autocomplete="name"></div>
   <div class="field"><label for="o-wa">Your WhatsApp number *</label><input id="o-wa" name="wa" required inputmode="tel" autocomplete="tel"></div>
   <div class="field"><label for="o-slug">The name at the end of your address *</label><input id="o-slug" name="slug" required autocapitalize="none" spellcheck="false" placeholder="zizi" aria-describedby="o-slug-h"><small id="o-slug-h">Letters and numbers only. Every copy lives at clickbaitpaysus.com.</small></div>
@@ -1419,7 +1424,7 @@ def sitemap():
         return (f'<video:video><video:thumbnail_loc>{SITE}{BASE}assets/v/{code}.webp</video:thumbnail_loc>'
                 f'<video:title>{esc(v["title"])}</video:title><video:description>{esc(VIDEO_ABOUT[code])}</video:description>'
                 f'<video:content_loc>{esc(media(code))}</video:content_loc><video:duration>{v["secs"]}</video:duration>'
-                f'<video:publication_date>{VIDEO_UPLOADED}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>')
+                f'<video:publication_date>{v.get("up", VIDEO_UPLOADED)}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>')
     vs = lambda k: ''.join(video(c) for c in SITEMAP_VIDEOS.get(k, []))
     urls = [(SITE + BASE, img('welcome') + img('strategy') + img('backoffice') + vs('landing'))]
     urls += [(SITE + prod_url(p), (img(vids[k]) if k in vids else '') + vs(k)) for k, p, *_ in NAV]
@@ -1433,7 +1438,7 @@ def llms():
     pages = '\n'.join(f'- [{label}]({SITE}{prod_url(p)}): {SEO[k][1]}' for k, p, label, *_ in NAV)
     where = {c: k for k, cs in SITEMAP_VIDEOS.items() for c in cs}
     vlist = '\n'.join(f'- [{V[c]["title"]}]({SITE}{BASE if where[c] == "landing" else prod_url(NAVD[where[c]][1])}) ({mmss(V[c]["secs"])}): {VIDEO_ABOUT[c]}'
-                      for c in ['welcome', 'strategy', 'backoffice', 'presentation', 'qa'] if c in where)
+                      for c in ['welcome', 'strategy', 'backoffice', 'presentation', 'qa', 't7'] if c in where)
     return f'''# ClickBaitPays Guide by MTG ({SITE_LABEL})
 
 > An independent, plain-English guide to ClickBaitPays (clickbaitpays.me), a paid-to-click advertising platform: members buy ad campaigns to advertise their own link and are paid in USDT for viewing other members' ads. By MTG (MusaTheGiant), "Your Digital Architect", an active member. Education only, not official ClickBaitPays material, not financial advice. Figures checked {CHECKED}.
@@ -1463,6 +1468,7 @@ def llms():
 - The presentation slides, free as a PDF: {SITE}{BASE}assets/{DECK['file']} (how it works in 4 steps, every level with its numbers).
 - Up to 3 ad campaigns can be active per account (the platform's own presentation).
 - MTG's own experience: he found BellverCards through an ad on ClickBaitPays, joined, and is earning and ranking up (his experience, not a promise).
+- Your own copy of this guide (from MTG): your name and your referral link on every Join button, at clickbaitpaysus.com/yourname, R1,000 or $50 USDT once-off, paid only after it is built and you like it, unlimited free edits forever, updated automatically whenever ClickBaitPays updates, at no extra cost: {SITE}/cbpcopy/
 {lv}
 '''
 

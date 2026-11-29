@@ -173,6 +173,7 @@ CLONE = ['It sells the real reason people join: traffic for what they already pr
          'An Is It Legit? page that turns doubters into members',
          'Built for phones: a quick bar, and nothing scrolls sideways',
          'Your link on every Join button, your WhatsApp group and socials on every page',
+         'Yours, not MTG\'s: no MTG branding, even in the videos, and your own income streams in place of his',
          'Built to be found: search titles, social previews and structured data on every page',
          'Unlimited free edits, forever, and updated automatically whenever ClickBaitPays updates, at no extra cost']
 
@@ -1326,6 +1327,9 @@ def p_copy(here):
     hw = ''.join(f'<li class="step"><span class="num">{i + 1}</span><div><h3>{a}</h3><p>{b}</p></div></li>' for i, (a, b) in enumerate(how))
     perks = [('globe', 'Your own address', 'clickbaitpaysus.com/yourname, the link for your bio'),
              ('link', 'Your link on every Join button', 'Everyone who joins from your page joins your team'),
+             # your copy is all yours (MTG, 29 Nov 2026, said the same way in the tutorials' copy offer)
+             ('crown', 'Yours, not MTG\'s', 'His branding comes off your copy, even in the videos'),
+             ('layers', 'Your income streams, not his', 'Send the links of what you promote and MTG lists them there. Nothing to list? That part comes out, from the website and the videos'),
              ('film', 'Every video, tutorial and tool', 'Kept up to date as MTG adds new videos'),
              ('users', 'Your community, front and centre', 'Your WhatsApp group, TikTok, Facebook and YouTube'),
              ('trend', 'Built to be found', 'Search titles, social previews and structured data on every page'),
@@ -1358,6 +1362,7 @@ def p_copy(here):
   <div class="field"><label for="o-group">Your WhatsApp group link (optional)</label><input id="o-group" name="group" inputmode="url"></div>
   <div class="row2"><div class="field"><label for="o-tt">TikTok (optional)</label><input id="o-tt" name="tiktok"></div><div class="field"><label for="o-fb">Facebook (optional)</label><input id="o-fb" name="fb"></div></div>
   <div class="field"><label for="o-yt">YouTube (optional)</label><input id="o-yt" name="yt"></div>
+  <div class="field"><label for="o-streams">Your other income streams to list (optional)</label><textarea id="o-streams" name="streams" rows="2" placeholder="Program name and your link, one per line" aria-describedby="o-streams-h"></textarea><small id="o-streams-h">Your copy lists these instead of MTG's. Leave it empty and that part comes out.</small></div>
   <fieldset class="field"><legend>How you'd like to pay</legend>
    <label class="tog"><input type="radio" name="pay" value="R1,000 by rand bank transfer" checked><span>R1,000 in rand (bank details on WhatsApp)</span></label>
    <label class="tog"><input type="radio" name="pay" value="$50 in USDT BEP20"><span>$50 in USDT BEP20</span></label>
@@ -1472,7 +1477,7 @@ def llms():
 - The presentation slides, free as a PDF: {SITE}{BASE}assets/{DECK['file']} (how it works in 4 steps, every level with its numbers).
 - Up to 3 ad campaigns can be active per account (the platform's own presentation).
 - MTG's own experience: he found BellverCards through an ad on ClickBaitPays, joined, and is earning and ranking up (his experience, not a promise).
-- Your own copy of this guide (from MTG): your name and your referral link on every Join button, at clickbaitpaysus.com/yourname, R1,000 or $50 USDT once-off, paid only after it is built and you like it, unlimited free edits forever, updated automatically whenever ClickBaitPays updates, at no extra cost: {SITE}/cbpcopy/
+- Your own copy of this guide (from MTG): your name and your referral link on every Join button, at clickbaitpaysus.com/yourname, R1,000 or $50 USDT once-off, paid only after it is built and you like it, unlimited free edits forever, updated automatically whenever ClickBaitPays updates, at no extra cost; MTG's branding comes off the copy, even in the videos, and the buyer's own income streams are listed in place of his (or that part comes out): {SITE}/cbpcopy/
 {lv}
 '''
 

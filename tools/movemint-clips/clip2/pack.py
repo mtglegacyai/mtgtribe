@@ -10,5 +10,5 @@ P = {
 'tg': f"Stop staring at charts all day 🌳 MoveMint's founder built a crypto game you play outside. Hear why.\n\n{L}\n\nLet's Get This Crypto! 💪",
 }
 for k, v in P.items():
-    assert '—' not in v and '–' not in v, k
+    assert '\u2014' not in v and '\u2013' not in v, k
     print(k, len(v.encode('utf-16-le')) // 2)

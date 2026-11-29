@@ -10,5 +10,5 @@ P = {
 'tg': f"Stocks, gold and silver dropped into your wallet, just for holding MINT. 📈 Hear it from the founder.\n\n{L}\n\nLet's Get This Crypto! 💪",
 }
 for k, v in P.items():
-    assert '—' not in v and '–' not in v, k
+    assert '\u2014' not in v and '\u2013' not in v, k
     print(k, len(v), len(v.encode('utf-16-le')) // 2)

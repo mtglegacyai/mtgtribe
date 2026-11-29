@@ -36,7 +36,7 @@ Every Sunday the "Canton CC Weekly Report" scheduled task:
    (serve the repo with `python3 -m http.server PORT`) whenever the menu changes.
    Chart rules (MTG): candlesticks, MA20 (gold), MA50 (blue), volume and RSI 14, in a 3D tilted panel, clean: **no
    Bollinger Bands** (too busy). The trend and levels scenes use it; support and resistance are drawn on the levels scene.
-1c. **The ending (MTG, 29 Nov 2026, on trial until he approves it):** video.py's outro runs in stages on his words (cues in
+1c. **The ending (MTG, 29 Nov 2026: "I love it, approved"; the standard for every weekly video from now on):** video.py's outro runs in stages on his words (cues in
    `CUE_PHRASES["outro"]`): Not financial advice, then Thank you for tuning in with big Like 👍, Share and Comment 💬 icons that pop
    exactly as he says each word (rings and small emoji bursts), Your support means everything 💛, MASSIVE ACTION 🚀 with turning rays,
    YOU ARE THE BEST with a falling crown 👑, then the signature card. A Zoom-style reaction shower (thumbs up, hearts, fire, claps,

@@ -36,6 +36,12 @@ Every Sunday the "Canton CC Weekly Report" scheduled task:
    (serve the repo with `python3 -m http.server PORT`) whenever the menu changes.
    Chart rules (MTG): candlesticks, MA20 (gold), MA50 (blue), volume and RSI 14, in a 3D tilted panel, clean: **no
    Bollinger Bands** (too busy). The trend and levels scenes use it; support and resistance are drawn on the levels scene.
+1c. **The ending (MTG, 29 Nov 2026: "I love it, approved"; the standard for every weekly video from now on):** video.py's outro runs in stages on his words (cues in
+   `CUE_PHRASES["outro"]`): Not financial advice, then Thank you for tuning in with big Like 👍, Share and Comment 💬 icons that pop
+   exactly as he says each word (rings and small emoji bursts), Your support means everything 💛, MASSIVE ACTION 🚀 with turning rays,
+   YOU ARE THE BEST with a falling crown 👑, then the signature card. A Zoom-style reaction shower (thumbs up, hearts, fire, claps,
+   kisses, hugs) rises from the bottom centre: gently up the sides while he speaks, then a full shower for `TAIL` (4) seconds of
+   closing music after his last word. The spoken outro ends at "See you on the next one.": the theme song carries the slogan.
 2. Narration: HeyGen voice "MTG Master Voice V3" (65f1b9ff3f1e418496de5715a801e7dd, MTG's voice since 10 Nov 2026; V2 is
    retired), one create_speech call with the `video_script` texts joined by a blank line (no break tags: V3 does not
    support them). HeyGen returns WAV: save it as `/tmp/narration.wav` and pass that path to video.py (do not commit it).
@@ -67,7 +73,11 @@ Every Sunday the "Canton CC Weekly Report" scheduled task:
 
 ## Posting pack (MTG, 22 Nov 2026)
 
-With every report, give MTG the YouTube thumbnail (canton-weekly/DATE/poster.jpg), the WhatsApp image (og.jpg), a YouTube
+With every report, give MTG the YouTube thumbnail (canton-weekly/DATE/poster.jpg), the WhatsApp link image (og.jpg), and the three
+images from `python3.12 tools/canton-weekly/social.py tools/canton-weekly/data/DATE.json` (MTG, 29 Nov 2026: square 1080x1080 for
+WhatsApp groups, Facebook and Status; X wide 1600x900 with nothing near the edges; X portrait 1080x1350), each sent as a file, plus the
+downloadable video.mp4 (full quality), and one copy-ready text block per platform: YouTube (title, description, tags), WhatsApp group,
+WhatsApp Status, X (under 280 characters) and Facebook. Also a YouTube
 title (under 70 characters), description and tags, a WhatsApp message and a WhatsApp Status caption. Lay every description
 out with pointing fingers and spaces as the "post descriptions" rule in `.claude/CLAUDE.md` shows: label, blank line,
 👉 link on its own line, blank line.

@@ -19,7 +19,7 @@ What we have today (22 Nov 2026), and where it lives:
 | D | Pay It Forward, 3:22, phone, with MTG's voice | `edit-maps-checked.md` section D, `pif-narration.md` | MTG's Google Drive |
 | E | Level 4 walkthrough, 17:37, silent | `edit-maps-checked.md` section E, `level4-narration.md` (MTG's words) | Google Drive id in `level4-narration.md` |
 
-None of them is edited yet. A session's own copies are temporary: download again from Drive when editing starts.
+D is edited and live (Tutorial 7, 29 Nov 2026); the others are not edited yet. A session's own copies are temporary: download again from Drive when editing starts.
 
 **The order of work (MTG, 22 Nov 2026):** (1 and 2 done the same day) 1. ClickBaitPays' own Cloudflare account, and the existing YouTube videos
 moved onto it, one video at a time (MTG downloads each from YouTube, shares it from Google Drive; Claude puts it on
@@ -54,7 +54,7 @@ advertise more. The new Tutorial 1 moves the website's 7 tutorials up by one (re
 | T4 | Your first campaign on a new level (Level 4) | E, plus the Preview clip from C | ready to script | tutorials/first-campaign |
 | T5 | Another campaign on a level you already activated | C | ready to script | tutorials/another-campaign |
 | T6 | How to request a withdrawal | **to record** | waiting for recording | tutorials/withdraw |
-| T7 | How to Pay It Forward (9:16) | D | ready to script | tutorials/pay-it-forward |
+| T7 | How to Pay It Forward (9:16) | D | **LIVE 29 Nov 2026** (4:58, approved by MTG; sources in MTG's studio repo) | tutorials/pay-it-forward |
 | T8 | How to create a Login Ad | B | ready to script | tutorials/login-ad |
 
 Explainers (16:9, 60 to 120 seconds, motion graphics and MTG's voice, nothing to record):
@@ -112,8 +112,8 @@ MTG's 22 Nov 2026 layer on top of it:
 - **One closing quote for the whole ClickBaitPays series**, the same words at the end of every ClickBaitPays video (as
   Leo's quote closes the Bitcoin Wealth videos). Never vary it. The quote: see `SERIES_QUOTE` below (MTG picks it).
 
-SERIES_QUOTE: not chosen yet (proposed 22 Nov 2026: "One ad. The right person. The right time.", from MTG's own
-BellverCards story). Write MTG's choice here, then use it word for word.
+SERIES_QUOTE: **"One ad. The right person. The right time."** (from MTG's own BellverCards story; in Tutorial 7, which MTG
+approved and put live on 29 Nov 2026). Use it word for word, just before the thank-you, in every ClickBaitPays video.
 
 **In every ClickBaitPays video, tutorial or explainer (MTG, 27 Nov 2026), each one quick:**
 
@@ -145,6 +145,10 @@ BellverCards story). Write MTG's choice here, then use it word for word.
    under the ending, and appears on the end card in writing.
 
 The dedicated video for the copy (clickbaitpaysus.com/yourname) is E5 in the lineup: these mentions stay short.
+
+**Say the address right (MTG, 29 Nov 2026):** "clickbait pays us dot com" (the word "us", never the letters U S); on screen
+clickbaitpaysus.com. And every word is heard to its last sound (one cut point per sentence pair, see the tutorial skill's
+`references/voice.md`).
 
 **Look and feel:** zoom in on the action and out for context, arrows and rings on what to look at, emoji pops on key words,
 smooth transitions, captions with the spoken word lit, a step progress bar, the official ClickBaitPays emblem where MTG's

@@ -19,3 +19,13 @@ right after his last word.
 around it in the TTS file (frames below -45 dBFS, longest run between the two lines): keep a 0.06 s tail into the silence and
 a 0.04 s lead-in, fades of 8 ms only inside the silence. A line that was replaced but is still in the file counts as a neighbour.
 Banked lines get the same treatment in their source take. Check before rendering: no voice span overlaps the next.
+
+**Addresses said right (MTG, 29 Nov 2026):** clickbaitpaysus.com is "clickbait pays us dot com" in every voice script (the
+word "us", never the letters "U S"); a copy is "clickbait pays us dot com slash your name". Screens and captions keep
+clickbaitpaysus.com.
+
+**Every word to its last sound (MTG, 29 Nov 2026: "right to the last letter"):** cut two neighbouring sentences at ONE
+point, the quietest moment between them (never 0.12 s after a measured speech end: soft endings were lost), fade only a
+breath that follows 100 ms of quiet after the word, space the lines speech to speech, and measure audio frames in samples.
+Then speech-to-text every line (first and last word heard) and check each file ends in silence. The tool and the full
+note are in MTG's private studio repo (ClickBaitPays Tutorial 7, `build/recut.py`).

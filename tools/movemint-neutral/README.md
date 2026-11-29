@@ -50,3 +50,10 @@ covers and posters (`-n-` in mint/img, made by `tools/mint-covers/make_client.py
 5. `python3 compose_soft.py soft_track.wav`, then `build.sh` (render, signature ending, mix with the soft track, encode).
 6. `OMP_THREAD_LIMIT=1 python3 qa_neutral.py` must flag nothing but "my tribe" in the Why scene; speech to text must not contain
    "mtg tribe", "move with", or "my invite link". Look at a contact sheet of every changed moment before MTG sees it.
+
+## Partial re-renders (lesson, 29 Nov 2026)
+
+When only some frames change (a new blur, a fix on a few frames), re-render just the output frames that show them, then re-encode from
+`frames_c` and `mix.wav`. Read the list of ranges with `while read a b || [ -n "$a" ]`: a plain `while read` drops a last line without a
+newline, and that once left 15 unblurred frames in a video. After any change to the timeline (a new greeting, a shorter line), the exact
+frames the stage draws change too: run `ocr_find.py` and `blur_mtg.py` again for the new timeline before rendering, then the full QA.

@@ -110,6 +110,10 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
   (buy link app.movemint.vip/buy/mrlive, iPhone link themovemintapp.com/i/BL-R79H; no group, socials or photo yet; his WhatsApp number is not on
   his page unless he agrees). Clients may give an iPhone app invite link (`ios`), shown in five calm places. MTG's own Part 2 had his profile photo
   on the Share my card screen (4:26 to 4:31): covered 29 Nov 2026.
+  **Next, WAITING FOR MTG (29 Nov 2026):** take his branding out of the client videos completely (MoveMint logo for his disc, the ticker
+  **MINT** (not MNT, that is Mantle) for "MTG", a compelling line MTG still has to choose for "Your Digital Architect", a greeting and
+  sign-off without his name). Do not start until he gives the line. His words, the inventory and the plan: `tools/movemint-neutral/WHITE-LABEL.md`.
+  Later, if many people order: client copies may move to their own domain (movemintguide.com looked unregistered), Mr. Live's too.
 
 ## The favicon is the MTG TRIBE logo (MTG, 28 Nov 2026)
 

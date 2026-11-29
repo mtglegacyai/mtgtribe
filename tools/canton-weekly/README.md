@@ -73,7 +73,11 @@ Every Sunday the "Canton CC Weekly Report" scheduled task:
 
 ## Posting pack (MTG, 22 Nov 2026)
 
-With every report, give MTG the YouTube thumbnail (canton-weekly/DATE/poster.jpg), the WhatsApp image (og.jpg), a YouTube
+With every report, give MTG the YouTube thumbnail (canton-weekly/DATE/poster.jpg), the WhatsApp link image (og.jpg), and the three
+images from `python3.12 tools/canton-weekly/social.py tools/canton-weekly/data/DATE.json` (MTG, 29 Nov 2026: square 1080x1080 for
+WhatsApp groups, Facebook and Status; X wide 1600x900 with nothing near the edges; X portrait 1080x1350), each sent as a file, plus the
+downloadable video.mp4 (full quality), and one copy-ready text block per platform: YouTube (title, description, tags), WhatsApp group,
+WhatsApp Status, X (under 280 characters) and Facebook. Also a YouTube
 title (under 70 characters), description and tags, a WhatsApp message and a WhatsApp Status caption. Lay every description
 out with pointing fingers and spaces as the "post descriptions" rule in `.claude/CLAUDE.md` shows: label, blank line,
 👉 link on its own line, blank line.

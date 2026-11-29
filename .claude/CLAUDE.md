@@ -116,6 +116,10 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
   Part 1 ends "Thank you for watching this video, and I'll see you in the next one.", Part 2 "Thank you for watching this video.",
   "for most people" (V3, one request). How: `tools/movemint-neutral/WHITE-LABEL.md` and `white/`. Later, if many people order:
   client copies may move to their own domain (movemintguide.com looked unregistered), Mr. Live's too.
+  **Terms (MTG, 29 Nov 2026):** $30 once-off; if the copies move to their own domain, new copies will be $50, and Mr. Live (the first
+  client) moves with them at no extra cost, told first. **5 free edits per copy, never unlimited** (MTG: so people don't abuse it): only
+  ClickBaitPays copies get unlimited free edits. MTG named one possible domain to us: **do not write that name in any message, page or
+  file until he says so** (he has not decided). Mr. Live pays in SOL: once he is happy, MTG sends him his Solana wallet address.
   **Merge main before every pull request** (29 Nov 2026): a ClickBaitPays merge built on an old copy of main (#147) removed the MoveMint
   client copies, the order form update and the Part 2 photo fix from the live site; they were restored in the next pull request.
   Before opening a PR, run `git fetch origin main && git merge origin/main` and check the PR's file list holds only your own work.

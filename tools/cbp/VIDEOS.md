@@ -134,13 +134,27 @@ similar to this one"):
   massive action, YOU ARE THE BEST, Crypto-Regards, end card) and the theme song still runs its full 51 s to the last frame.
   Tutorial 6: 67 s became 50 s from the series quote to the end.
 
+**Round 4 (MTG, 29 Nov 2026), in every ClickBaitPays video, done in Tutorials 6, 7 and 3:**
+- **Good to know: levels and three campaigns** (two cards, lines g00 to g11 in V3, reuse them): start on any level, no need to
+  begin at Level 1; if the budget allows, start higher: at higher levels each click pays more and the ad is seen by the
+  advertisers at that level; up to 3 ad campaigns at the same time, any levels, any mix (Level 1 + Level 2 + Level 4, or three at
+  Level 5); staggering in brief (start them a week apart, so they finish at different times and one is always running); a video
+  just about staggering is coming; until then the official ClickBaitPays strategy video explains it best, on the Compensation Plan
+  page (it is the `strategy` video there: "start one campaign in week one, another in week two ... three active campaigns").
+  No "make more money": say what the platform shows (each click pays more).
+- **Numbers show** ("Unhide the numbers such as my balances, number of campaigns I have, number of clicks, the dollar amount that I
+  sent as a PIF ... as long as personal information of other people in my dashboard is protected, and my personal information such
+  as passwords, email address"): balances, campaign counts, clicks, earnings and amounts stay visible. Still hidden: other members'
+  usernames, ads, pages and links, and MTG's username, referral link, password, email and PIN. No claims, promises or guarantees
+  about the numbers; soft disclaimers only where they fit.
+
 **In every ClickBaitPays video, tutorial or explainer (MTG, 27 Nov 2026), each one quick:**
 
 > "I just want to have the videos that speak to someone in a way that makes them take action ... make me say all the punchiest
 > and powerful ClickBaitPays punchlines or slogans where appropriate ... do not make ... each video too long. So it must be a
 > quick thing." (MTG)
 
-1. **ClickBaitPays in one sentence**, so nobody is lost: "ClickBaitPays is a traffic source that lets anyone, anywhere in the
+1. **ClickBaitPays in one sentence**, so nobody is lost (MTG, 29 Nov 2026: never say "in one sentence" first, just say the sentence; the card chip reads "WHAT IS CLICKBAITPAYS?"): "ClickBaitPays is a traffic source that lets anyone, anywhere in the
    world, put whatever they already promote in front of real people, and get paid in USDT to view other members' ads while
    they do." Then the punchline where it fits: **Got a link? Get it seen.**
 2. **It is for everyone:** people who do not want to recruit and top builders, TikTok LIVE hosts, people who post every day

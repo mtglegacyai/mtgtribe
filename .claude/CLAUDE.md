@@ -105,6 +105,11 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
   (each swap checked, and it stops if MTG's link, name, logo or covers are left). MTG's order form appears on client pages in three calm places
   (menu, step 4, footer) as `/mintcopy/?from=<slug>`, and the WhatsApp order then says "Found on: mtgtribe.com/mint/<slug>". The order form asks
   for the client's **buy link** first (MTG: "the most important link"), with where to find it (Wallet, Buy link, Copy my buy link).
+  **Live since 29 Nov 2026** (MTG: "put everything live"): the sample mtgtribe.com/mint/yourname (`yourname.json`, `sample: true`: a banner says it is a
+  sample and its buttons use MTG's link; the order form's "See A Sample Page" opens it) and the first client, **Mr. Live** at mtgtribe.com/mint/mrlive
+  (buy link app.movemint.vip/buy/mrlive, iPhone link themovemintapp.com/i/BL-R79H; no group, socials or photo yet; his WhatsApp number is not on
+  his page unless he agrees). Clients may give an iPhone app invite link (`ios`), shown in five calm places. MTG's own Part 2 had his profile photo
+  on the Share my card screen (4:26 to 4:31): covered 29 Nov 2026.
 
 ## The favicon is the MTG TRIBE logo (MTG, 28 Nov 2026)
 

@@ -1,0 +1,66 @@
+/* mtgtribe.com/mintcopy: the order page for your own MoveMint website (on top of mint.css) */
+.orderpage .top .wrap{justify-content:space-between}
+.orderpage .cta-sm{display:inline-flex}
+.ohero{padding-top:28px}
+.ohero-in{display:grid;gap:30px;align-items:center}
+.otext h1{font-size:clamp(2.1rem,7.6vw,3.9rem)}
+.otext .lead{margin-top:14px}
+.otext .acts{margin-top:22px}
+.omock{margin:0 auto;width:min(100%,330px)}
+.om-ph{border-radius:46px;padding:4px;background:linear-gradient(145deg,#f3dfa6,#b98d3d 30%,#f6e4b0 52%,#a8792c 78%,#e9cf8e);box-shadow:0 30px 60px -20px rgba(0,0,0,.9),0 0 46px -8px rgba(255,213,107,.35)}
+.om-bz{border-radius:42px;background:#000;padding:6px}
+.om-sc{position:relative;border-radius:36px;overflow:hidden;background:#04120f}
+.om-isl{position:absolute;left:50%;top:9px;width:86px;height:24px;margin-left:-43px;border-radius:12px;background:#000;z-index:2}
+.om-bar{display:flex;align-items:center;gap:7px;margin:42px 12px 8px;padding:8px 12px;border-radius:16px;background:#22272b;color:#eef1f4;font:600 .8rem/1.2 var(--body);overflow:hidden;white-space:nowrap}
+.om-bar .ic{flex:none;width:14px;height:14px;color:#b7c2c8}
+.om-bar span{overflow:hidden;text-overflow:ellipsis}
+.om-bar b{color:var(--lime)}
+.om-sc img{display:block;width:100%;height:auto}
+.omock figcaption{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;color:var(--soft);font-weight:700;font-size:.92rem}
+.perks{display:grid;gap:14px;margin:22px 0 0;padding:0;list-style:none}
+.perk{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:var(--r);background:linear-gradient(160deg,rgba(14,58,55,.75),rgba(5,24,23,.85));box-shadow:inset 0 0 0 1px var(--line)}
+.perk>.ic{flex:none;width:40px;height:40px;padding:9px;border-radius:12px;color:var(--lime);background:rgba(203,251,97,.10);box-shadow:inset 0 0 0 1px rgba(203,251,97,.35)}
+.perk b{display:block;font:800 1.08rem/1.25 var(--body);color:var(--text)}
+.perk p{margin:4px 0 0;color:var(--muted);font-size:.95rem;line-height:1.5;overflow-wrap:anywhere}
+.oform{margin-top:22px;display:grid;gap:16px}
+.oform fieldset{margin:0;padding:18px;border:0;border-radius:var(--r);background:linear-gradient(160deg,rgba(14,58,55,.7),rgba(5,24,23,.85));box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:14px;min-width:0}
+.oform legend{float:left;width:100%;display:flex;align-items:center;gap:9px;margin:0 0 4px;padding:0;font:800 1.1rem/1.2 var(--body);color:var(--text)}
+.oform legend .ic{width:22px;height:22px;color:var(--mint)}
+.field{display:grid;gap:6px;min-width:0}
+.field label{font-weight:700;color:var(--soft);font-size:.95rem}
+.field label i{color:var(--gold);font-style:normal}
+.field input,.field textarea{width:100%;min-width:0;padding:13px 14px;border:0;border-radius:12px;background:rgba(0,0,0,.35);color:var(--text);font:600 1rem/1.3 var(--body);box-shadow:inset 0 0 0 1.5px rgba(64,228,168,.28);outline:none;transition:box-shadow .2s}
+.field input:focus,.field textarea:focus{box-shadow:inset 0 0 0 2px var(--mint),0 0 0 4px rgba(64,228,168,.15)}
+.field input::placeholder,.field textarea::placeholder{color:#5f817a}
+.field small{color:var(--muted);font-size:.84rem;line-height:1.4}
+.field.err input{box-shadow:inset 0 0 0 2px var(--red),0 0 0 4px rgba(255,59,92,.15)}
+.addrprev{display:flex;align-items:center;gap:8px;margin:0;padding:10px 12px;border-radius:12px;background:rgba(203,251,97,.08);box-shadow:inset 0 0 0 1px rgba(203,251,97,.3);color:var(--soft);font-size:.92rem;overflow-wrap:anywhere}
+.addrprev .ic{flex:none;width:16px;height:16px;color:var(--lime)}
+.addrprev b{color:var(--lime)}
+.more{border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);padding:0 14px}
+.more summary{display:flex;align-items:center;gap:9px;min-height:50px;cursor:pointer;font-weight:800;color:var(--soft);list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary .ic{width:18px;height:18px;color:var(--mint)}
+.more[open]{padding-bottom:14px}.more[open] .field+.field{margin-top:12px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:12px;background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 1.5px rgba(64,228,168,.25);cursor:pointer;font-weight:700;color:var(--soft)}
+.opt input{width:20px;height:20px;accent-color:#cbfb61;flex:none}
+.opt:has(input:checked){box-shadow:inset 0 0 0 2px var(--lime);color:var(--text);background:rgba(203,251,97,.08)}
+.oform .fine{display:block;color:var(--muted);font-size:.84rem;line-height:1.5}
+.osend{display:grid;gap:10px;justify-items:start}
+.osend .btn{width:100%;max-width:440px}
+.sent{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:var(--r);background:rgba(203,251,97,.08);box-shadow:inset 0 0 0 1.5px rgba(203,251,97,.45)}
+.sent[hidden]{display:none}
+.sent b{color:var(--lime)}.sent p{margin:4px 0 0;color:var(--soft)}
+.nolink{display:flex;gap:14px;align-items:flex-start;margin-top:22px;padding:18px;border-radius:var(--r);background:rgba(255,213,107,.06);box-shadow:inset 0 0 0 1.5px rgba(255,213,107,.4)}
+.nolink>.ic{flex:none;width:26px;height:26px;color:var(--gold)}
+.nolink b{display:block;font:800 1.08rem/1.25 var(--body)}
+.nolink p{margin:6px 0 0;color:var(--soft);line-height:1.5}
+.nolink .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+@media (min-width:760px){.perks{grid-template-columns:repeat(2,1fr)}.oform fieldset{padding:22px 24px}}
+@media (min-width:940px){.ohero-in{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px}.omock{width:min(100%,340px)}.perks{grid-template-columns:repeat(3,1fr)}
+ .oform{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.oform fieldset:nth-of-type(3){grid-row:span 2}.osend,.sent{grid-column:1/-1}}
+.ohero .otext{text-align:left}.ohero .trust{justify-content:flex-start}.osend,.osend .fine{text-align:left}
+.ohero-in{grid-template-columns:minmax(0,1fr)}.ohero-in>*{min-width:0}.otext h1{font-size:clamp(1.85rem,7vw,3.9rem);overflow-wrap:anywhere}
+@media (min-width:940px){.ohero-in{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+@media (max-width:430px){.orderpage .cta-sm{padding:12px 14px}.orderpage .cta-sm .lbl{display:none}}

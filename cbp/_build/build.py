@@ -99,10 +99,12 @@ V = {
                line='Why the second campaign at a level needs no activation fee.'),
     't5': dict(label='Tutorial 5', title='How to request a withdrawal', short='Withdraw', status='record',
                line='Move your Available Balance to your own wallet.'),
-    't6': dict(label='Tutorial 6', title='How to create a Login Ad', short='Login Ad', status='soon',
+    't6': dict(label='Tutorial 6', title='How to create a Login Ad', short='Login Ad', src='login-ad', secs=314, up='2026-11-29T17:45:00+02:00',
+               # MTG's own desktop recording, edited 29 Nov 2026 (v2 approved the same day: "perfect, approved, put it live"); 16:9, plays in the laptop
                line='Every member sees your link for 30 seconds when they log in, for 30 days.'),
-    't7': dict(label='Tutorial 7', title='How to Pay It Forward', short='Pay It Forward', src='pay-it-forward', secs=298, o='v', up='2026-11-29T14:00:00+02:00',
+    't7': dict(label='Tutorial 7', title='How to Pay It Forward', short='Pay It Forward', src='pay-it-forward', secs=303, o='v', up='2026-11-29T14:00:00+02:00',
                poster='assets/v/t7-v.webp',   # MTG's own recording, edited 29 Nov 2026 (approved the same day); 9:16, opens the pop-up's phone
+               # v3 (29 Nov 2026, MTG: "Perfect, put it live, replace the one we made earlier"): the Login Ad tutorial's changes
                line='Help a team member get started from your Available Balance, in 5 steps on your phone.'),
 }
 for _k, _v in V.items():
@@ -172,6 +174,7 @@ CLONE = ['It sells the real reason people join: traffic for what they already pr
          'An Is It Legit? page that turns doubters into members',
          'Built for phones: a quick bar, and nothing scrolls sideways',
          'Your link on every Join button, your WhatsApp group and socials on every page',
+         'Yours, not MTG\'s: no MTG branding, even in the videos, and your own income streams in place of his',
          'Built to be found: search titles, social previews and structured data on every page',
          'Unlimited free edits, forever, and updated automatically whenever ClickBaitPays updates, at no extra cost']
 
@@ -525,8 +528,8 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 # (MTG, 26 Nov 2026: "higher rankings on search engines, AI searches/mentions"). The sitemap lists each video once, on the
 # page where it is the main thing (SITEMAP_VIDEOS). uploadDate: the day the files went up on ClickBaitPays' own Cloudflare.
 PAGE_VIDEOS = {'landing': ['welcome', 'strategy', 'backoffice'], 'what': ['welcome'], 'plan': ['strategy'], 'how': ['presentation'],
-               'legit': ['qa'], 'faq': ['qa'], 'videos': ['welcome', 'strategy', 'backoffice', 'presentation', 'qa', 't7'], 't7': ['t7'], 'tutorials': ['t7']}
-SITEMAP_VIDEOS = {'landing': ['welcome', 'backoffice'], 'plan': ['strategy'], 'how': ['presentation'], 'legit': ['qa'], 't7': ['t7']}
+               'legit': ['qa'], 'faq': ['qa'], 'videos': ['welcome', 'strategy', 'backoffice', 'presentation', 'qa', 't6', 't7'], 't6': ['t6'], 't7': ['t7'], 'tutorials': ['t6', 't7']}
+SITEMAP_VIDEOS = {'landing': ['welcome', 'backoffice'], 'plan': ['strategy'], 'how': ['presentation'], 'legit': ['qa'], 't6': ['t6'], 't7': ['t7']}
 VIDEO_UPLOADED = '2026-11-22T12:00:00+02:00'
 VIDEO_ABOUT = {
     'welcome': 'MTG\'s welcome to ClickBaitPays: what the platform is, who it is for, how any link gets seen by real people and how a click turns into USDT.',
@@ -534,6 +537,7 @@ VIDEO_ABOUT = {
     'backoffice': 'A walkthrough of the ClickBaitPays member back office: every menu and page, so you know your way around before your first campaign.',
     'presentation': 'The full ClickBaitPays presentation of 14 September 2026: how ads, campaigns, levels and withdrawals work, from start to finish.',
     'qa': 'A live ClickBaitPays Q&A of 29 August 2026: ad viewing, affiliates, Pay It Forward, withdrawals and strategy, answered for members.',
+    't6': 'How to create a ClickBaitPays Login Ad, step by step: see where your ad shows when members log in, open Buy Login Ads, add a title that hooks (30 characters) and your link, preview it, tick both boxes and buy it for $20 USDT, for 30 days.',
     't7': 'How to Pay It Forward on ClickBaitPays, step by step on your phone: open it from the menu, enter and check the username, the amount and a message, confirm with your Security PIN, and check Transfer complete.',
 }
 
@@ -920,12 +924,13 @@ TUT = {
                       ('Your wallet address', 'Paste your wallet address and check it twice: crypto sent to a wrong address cannot be returned.'),
                       ('Your Security PIN', 'Enter your Security PIN and submit the request.')]),
     't6': dict(h1='How to create a ClickBaitPays Login Ad',
-               lead='$20 USDT puts your link in front of every member for 30 seconds when they log in, for 30 days.',
-               learn=['$20 USDT for 30 days of views', 'Title (30 characters) and link, then Preview', 'The two tick boxes before you buy', 'Login Ad or Ad Campaign: the difference'],
-               steps=[('Open Buy Login Ads', 'In the menu, tap <b>Buy Login Ads</b>.'),
-                      ('Your ad', 'Add your title (30 characters at most) and your link.'),
-                      ('Preview first', 'Tap <b>Preview</b> and check it.'),
-                      ('Tick and buy', 'Tick the two boxes, then buy. Your Login Ad runs for 30 days.')]),
+               lead='$20 USDT puts your link in front of every member for 30 seconds when they log in, for 30 days. 5 steps.',
+               learn=['What a Login Ad is, and how it differs from an Ad Campaign', 'See where your ad shows', 'Open Buy Login Ads', 'Your title (30 characters) and your link', 'Preview it, tick both boxes, then buy'],
+               steps=[('See where your ad shows', 'Log in with your username and password. Before the dashboard, every member sees a Login Ad: that spot is what you buy. Tap <b>Open Ad</b> and the ad opens in a new tab while the timer counts down. When it reaches zero, tap <b>Go to Dashboard</b>.'),
+                      ('Open Buy Login Ads', 'In the menu on the left, tap <b>Buy Login Ads</b> (on your phone, the menu is top left). The top of the page sums it up: members see Login Ads for 30 seconds when they log in, no earnings, just exposure for your link, unlimited views for 30 days.'),
+                      ('Your title and your link', 'Your title is your headline: 30 characters at most, so make it a hook. MTG\'s says <b>This Card Can Pay Your Bills</b>. Then paste the link of the page you want people to see.'),
+                      ('Preview it', 'Tap <b>Preview</b>: your page opens exactly as members will see it. All good? Go back. Always test the door before you invite your guests.'),
+                      ('Tick both boxes, then buy', 'Tap <b>Purchase Login Ad</b>. In the window, tick <b>I have verified the URL above is correct</b>, then the box that says this is a Login Ad, not an Ad Campaign, and all sales are final. $20 USDT for 30 days: tap <b>Yes, Purchase</b>. You see <b>Login Ad Purchased!</b>, and your ad in the <b>Active Login Ad</b> table.')]),
     't7': dict(h1='How to Pay It Forward on ClickBaitPays',
                lead='Send funds from your Available Balance to another member, to help them get started. 5 steps, on your phone.',
                learn=['Open Pay It Forward from the menu', 'Enter the username and check it twice', 'The amount and a message', 'Confirm with your Security PIN', 'Check: Transfer complete!'],
@@ -1265,7 +1270,8 @@ def p_tut(key):
             cmp_rows = [['Cost', '$20 USDT', 'From $13 USDT (Level 1)'], ['Runs for', '30 days', '12 click days'],
                         ['Who sees it', 'Every member, 30 seconds at login', 'Members clicking ads at that level'],
                         ['Pays you?', 'No, it buys views', 'Yes, once the level is activated']]
-            extra = sec('Login Ad or Ad Campaign?', table(['', 'Login Ad', 'Ad Campaign'], cmp_rows, 'Login Ads compared with Ad Campaigns', 'cmp'))
+            extra = (sec('Login Ad or Ad Campaign?', table(['', 'Login Ad', 'Ad Campaign'], cmp_rows, 'Login Ads compared with Ad Campaigns', 'cmp'))
+                     + note('<b>Smart move.</b> Launching something new? A Login Ad puts it in front of every member for a whole month. Test different headlines over time, and keep the one that works best.', 'info'))
         if key == 't3':
             extra = note('<b>The activation fee, once per level.</b> It unlocks earning from clicking at that level and never expires. These once-per-level fees also support the platform\'s sustainability.', 'layers')
         if key == 't7':
@@ -1279,10 +1285,10 @@ def p_tut(key):
 
 
 def p_videos(here):
-    now = ''.join(vrow(k, here) for k in ['welcome', 'strategy', 'backoffice', 'presentation', 'qa', 't7'])
-    links = {'tour': 'home', 'e2': 'join', 'e3': 'levels', 'e4': 'timeline', 't1': 't1', 't2': 't2', 't3': 't3', 't4': 't4', 't5': 't5', 't6': 't6'}
+    now = ''.join(vrow(k, here) for k in ['welcome', 'strategy', 'backoffice', 'presentation', 'qa', 't6', 't7'])
+    links = {'tour': 'home', 'e2': 'join', 'e3': 'levels', 'e4': 'timeline', 't1': 't1', 't2': 't2', 't3': 't3', 't4': 't4', 't5': 't5'}
     soon = ''.join(vrow(k, here, page_link(p, here)) for k, p in links.items())
-    return (phead('videos', here, 'Every ClickBaitPays video', 'Six to watch today, with MTG\'s first step-by-step tutorial, and more tutorials and explainers as they arrive.')
+    return (phead('videos', here, 'Every ClickBaitPays video', 'Seven to watch today, with MTG\'s step-by-step tutorials, and more tutorials and explainers as they arrive.')
             + sec('Watch now', f'<div class="vrows">{now}</div>')
             + sec('On the way', f'<div class="vrows">{soon}</div>', lead=f'More on the <a href="{CBP_YT}" target="_blank" rel="noopener">ClickBaitPays Us YouTube channel</a>.'))
 
@@ -1322,6 +1328,9 @@ def p_copy(here):
     hw = ''.join(f'<li class="step"><span class="num">{i + 1}</span><div><h3>{a}</h3><p>{b}</p></div></li>' for i, (a, b) in enumerate(how))
     perks = [('globe', 'Your own address', 'clickbaitpaysus.com/yourname, the link for your bio'),
              ('link', 'Your link on every Join button', 'Everyone who joins from your page joins your team'),
+             # your copy is all yours (MTG, 29 Nov 2026, said the same way in the tutorials' copy offer)
+             ('crown', 'Yours, not MTG\'s', 'His branding comes off your copy, even in the videos'),
+             ('layers', 'Your income streams, not his', 'Send the links of what you promote and MTG lists them there. Nothing to list? That part comes out, from the website and the videos'),
              ('film', 'Every video, tutorial and tool', 'Kept up to date as MTG adds new videos'),
              ('users', 'Your community, front and centre', 'Your WhatsApp group, TikTok, Facebook and YouTube'),
              ('trend', 'Built to be found', 'Search titles, social previews and structured data on every page'),
@@ -1354,6 +1363,7 @@ def p_copy(here):
   <div class="field"><label for="o-group">Your WhatsApp group link (optional)</label><input id="o-group" name="group" inputmode="url"></div>
   <div class="row2"><div class="field"><label for="o-tt">TikTok (optional)</label><input id="o-tt" name="tiktok"></div><div class="field"><label for="o-fb">Facebook (optional)</label><input id="o-fb" name="fb"></div></div>
   <div class="field"><label for="o-yt">YouTube (optional)</label><input id="o-yt" name="yt"></div>
+  <div class="field"><label for="o-streams">Your other income streams to list (optional)</label><textarea id="o-streams" name="streams" rows="2" placeholder="Program name and your link, one per line" aria-describedby="o-streams-h"></textarea><small id="o-streams-h">Your copy lists these instead of MTG's. Leave it empty and that part comes out.</small></div>
   <fieldset class="field"><legend>How you'd like to pay</legend>
    <label class="tog"><input type="radio" name="pay" value="R1,000 by rand bank transfer" checked><span>R1,000 in rand (bank details on WhatsApp)</span></label>
    <label class="tog"><input type="radio" name="pay" value="$50 in USDT BEP20"><span>$50 in USDT BEP20</span></label>
@@ -1438,7 +1448,7 @@ def llms():
     pages = '\n'.join(f'- [{label}]({SITE}{prod_url(p)}): {SEO[k][1]}' for k, p, label, *_ in NAV)
     where = {c: k for k, cs in SITEMAP_VIDEOS.items() for c in cs}
     vlist = '\n'.join(f'- [{V[c]["title"]}]({SITE}{BASE if where[c] == "landing" else prod_url(NAVD[where[c]][1])}) ({mmss(V[c]["secs"])}): {VIDEO_ABOUT[c]}'
-                      for c in ['welcome', 'strategy', 'backoffice', 'presentation', 'qa', 't7'] if c in where)
+                      for c in ['welcome', 'strategy', 'backoffice', 'presentation', 'qa', 't6', 't7'] if c in where)
     return f'''# ClickBaitPays Guide by MTG ({SITE_LABEL})
 
 > An independent, plain-English guide to ClickBaitPays (clickbaitpays.me), a paid-to-click advertising platform: members buy ad campaigns to advertise their own link and are paid in USDT for viewing other members' ads. By MTG (MusaTheGiant), "Your Digital Architect", an active member. Education only, not official ClickBaitPays material, not financial advice. Figures checked {CHECKED}.
@@ -1468,7 +1478,7 @@ def llms():
 - The presentation slides, free as a PDF: {SITE}{BASE}assets/{DECK['file']} (how it works in 4 steps, every level with its numbers).
 - Up to 3 ad campaigns can be active per account (the platform's own presentation).
 - MTG's own experience: he found BellverCards through an ad on ClickBaitPays, joined, and is earning and ranking up (his experience, not a promise).
-- Your own copy of this guide (from MTG): your name and your referral link on every Join button, at clickbaitpaysus.com/yourname, R1,000 or $50 USDT once-off, paid only after it is built and you like it, unlimited free edits forever, updated automatically whenever ClickBaitPays updates, at no extra cost: {SITE}/cbpcopy/
+- Your own copy of this guide (from MTG): your name and your referral link on every Join button, at clickbaitpaysus.com/yourname, R1,000 or $50 USDT once-off, paid only after it is built and you like it, unlimited free edits forever, updated automatically whenever ClickBaitPays updates, at no extra cost; MTG's branding comes off the copy, even in the videos, and the buyer's own income streams are listed in place of his (or that part comes out): {SITE}/cbpcopy/
 {lv}
 '''
 

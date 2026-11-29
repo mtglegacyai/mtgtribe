@@ -178,7 +178,7 @@ if __name__ == '__main__':
     if PREVIEW: social_preview(C, sys.argv[2])
     elif slug != '_demo': social_preview(C)
     out = page(C)
-    bad = [c for c in ('—', '–') if c in out]
+    bad = [c for c in ('\u2014', '\u2013') if c in out]
     if bad: sys.exit('em or en dash found in the page: ' + repr(bad))
     lk = leaks(out)
     if lk: sys.exit('clone: MTG still shows on the client page:\n  ' + '\n  '.join(lk[:20]))

@@ -22,6 +22,7 @@ ROOT = os.getcwd()
 CARD = os.path.join(ROOT, "assets", "tribe", "bellver-card-640.webp")
 
 FPS = 25
+TAIL = 4.0  # seconds of closing music and the reaction shower after MTG's last word (MTG, 29 Nov 2026)
 W, H = 1920, 1080
 
 def dur(path):
@@ -119,6 +120,35 @@ svg text{font-family:'JetBrains Mono',monospace}
 #st-list div.on{border-color:#f2ad3c;background:linear-gradient(90deg,rgba(242,173,60,.22),rgba(242,173,60,.04));box-shadow:0 0 40px rgba(242,173,60,.25)}
 #st-cta{display:inline-flex;margin-top:20px;padding:14px 30px;border-radius:18px;background:linear-gradient(180deg,#f6bd59,#ca8318);color:#1b1102;font:800 36px 'DM Sans','Inter';box-shadow:0 10px 0 rgba(113,67,6,.45),0 0 60px rgba(242,173,60,.4)}
 #st-sm{display:inline-block;margin-left:22px;vertical-align:middle;color:#8a919b;font:600 22px/1.3 'DM Sans','Inter';max-width:420px}
+
+/* OUTRO (MTG, 29 Nov 2026): like, share and comment icons pop on his words, stage by stage, then a Zoom-style reaction shower */
+#s-outro{align-items:center;text-align:center}
+.ost{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
+#o-nfa .shield{font-size:130px;filter:drop-shadow(0 0 40px rgba(242,173,60,.45))}
+#o-nfa h2{font-size:96px;margin:24px 0 18px}
+#o-nfa .sub{font:800 44px 'DM Sans','Inter';color:#c3c7cd}
+#o-thx h2{font-size:92px;margin:0}
+.soc{display:flex;gap:70px;margin-top:50px}
+.sb{position:relative;width:260px;display:flex;flex-direction:column;align-items:center;gap:20px;opacity:0}
+.sb .ic{position:relative;width:210px;height:210px;border-radius:50%;display:grid;place-items:center;font-size:112px;background:radial-gradient(circle at 35% 30%,#3a3f47,#121418 72%);border:5px solid var(--c);box-shadow:0 0 70px var(--g),0 26px 44px rgba(0,0,0,.6)}
+.sb .ic svg{width:120px;height:120px;fill:#fff;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.sb .lb{font:900 50px 'Outfit','Inter';letter-spacing:.08em;color:var(--c);text-transform:uppercase}
+.sb .ring{position:absolute;left:25px;top:0;width:210px;height:210px;border-radius:50%;border:6px solid var(--c);opacity:0}
+.sb .mini{position:absolute;left:130px;top:105px;font-size:54px;opacity:0}
+#o-sup{margin-top:44px;font:800 50px 'DM Sans','Inter';color:#ffe2aa;opacity:0}
+#o-act .rays{position:absolute;left:50%;top:50%;width:1500px;height:1500px;margin:-750px 0 0 -750px;border-radius:50%;background:repeating-conic-gradient(rgba(242,173,60,.16) 0 7deg,transparent 7deg 18deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 62%);mask:radial-gradient(circle,#000 10%,transparent 62%)}
+#o-act .k{position:relative;font-size:40px}
+#o-act h1{position:relative;font-size:168px;letter-spacing:-.03em}
+#o-act .fut{position:relative;margin-top:26px;font:800 54px 'DM Sans','Inter'}
+#o-best h1{font-size:150px}
+#o-best .crown{font-size:170px;margin-bottom:6px;filter:drop-shadow(0 0 50px rgba(242,173,60,.6))}
+#o-sig h1{font-size:118px}
+#o-sig .who{margin-top:30px;font:800 44px 'DM Sans','Inter'}
+#o-sig .socials{margin-top:22px;display:flex;gap:18px;justify-content:center;font:700 30px 'DM Sans','Inter';color:#c3c7cd}
+#o-sig .socials span{padding:10px 22px;border-radius:999px;border:2px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+#rx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+#rx span{position:absolute;left:0;top:0;line-height:1;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+#cap,#prog{z-index:6}
 </style></head><body><div id="st">
 <div class="brand"><i>👑</i>MTG TRIBE</div><div class="tag">Canton Weekly · __DATE__</div>
 <div class="sc" id="s-intro"><div class="k">Weekly market report</div><h1>Canton Coin<br><span class="g">__DATE__</span></h1></div>
@@ -136,7 +166,7 @@ svg text{font-family:'JetBrains Mono',monospace}
 <div class="sc" id="s-tribe"><div id="wa"><i class="rg" id="rg1"></i><i class="rg" id="rg2"></i><svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41Z"/></svg></div><h1>Thank you, <span class="g">MTG TRIBE</span> 🙏</h1><div id="trl">My updates are posted in the WhatsApp group first</div><div id="trcta">Join us: mtgtribe.com/group</div><div id="pops"></div></div>
 <div class="sc" id="s-streams"><div id="ph"><div class="scr" id="phs"><div class="isl"></div><img id="im0" src="file://__M_HOME__" alt=""><img id="im1" src="file://__M_DASH__" alt=""><img id="im2" src="file://__M_MENU__" alt=""><div class="hl" id="phl"></div><div class="tap" id="tap"></div></div></div>
  <div id="st-r"><div class="k">Where my money comes from</div><h2>My multiple <span class="g">streams of income</span></h2><div id="st-path"><span>mtgtribe.com</span><span>Dashboard</span><span>Menu</span><span>Income streams</span></div><div id="st-list">__ST_LIST__</div><div id="st-cta">Test drive one: mtgtribe.com</div><div id="st-sm">This is how MTG generates his cash flow. Results differ for everyone.</div></div></div>
-<div class="sc" id="s-outro" style="align-items:center;text-align:center"><div class="k">Not financial advice · Do your own research</div><h1 class="g" style="font-size:110px">Let's Get This Crypto! 💪</h1><div style="margin-top:30px;font:800 40px 'DM Sans','Inter'">MTG 👑 | Your Digital Architect</div><div class="cta">Join the MTG TRIBE · mtgtribe.com/group</div></div>
+<div class="sc" id="s-outro"><div class="ost" id="o-nfa"><div class="shield">🛡️</div><h2>Not <span class="g">financial advice</span></h2><div class="sub">Always do your own research</div></div><div class="ost" id="o-thx"><h2>Thank you for <span class="g">tuning in</span> 🙏</h2><div class="soc"><div class="sb" id="sb0" style="--c:#5aa9ff;--g:rgba(90,169,255,.45)"><i class="ring"></i><div class="ic">👍</div><div class="lb">Like</div><span class="mini">❤️</span><span class="mini">👍</span><span class="mini">💙</span><span class="mini">👍</span><span class="mini">❤️</span><span class="mini">✨</span></div><div class="sb" id="sb1" style="--c:#3ddc84;--g:rgba(61,220,132,.45)"><i class="ring"></i><div class="ic"><svg viewBox="0 0 24 24"><path d="M13.5 4.5 22 12l-8.5 7.5v-4.3C8 15.2 4.6 16.9 2 21c.9-5.4 4.1-10.7 11.5-11.8V4.5z"/></svg></div><div class="lb">Share</div><span class="mini">🚀</span><span class="mini">✨</span><span class="mini">📲</span><span class="mini">🔁</span><span class="mini">✨</span><span class="mini">🚀</span></div><div class="sb" id="sb2" style="--c:#f2ad3c;--g:rgba(242,173,60,.5)"><i class="ring"></i><div class="ic">💬</div><div class="lb">Comment</div><span class="mini">💬</span><span class="mini">✍️</span><span class="mini">💛</span><span class="mini">💬</span><span class="mini">🗨️</span><span class="mini">✨</span></div></div><div id="o-sup">Your support means everything 💛</div></div><div class="ost" id="o-act"><div class="rays" id="o-rays"></div><div class="k">Thank yourself for taking</div><h1 class="g" id="o-mass">MASSIVE ACTION 🚀</h1><div class="fut">today, to change your future</div></div><div class="ost" id="o-best"><div class="crown" id="o-crown">👑</div><h1>YOU ARE <span class="g">THE BEST</span></h1></div><div class="ost" id="o-sig"><div class="k">Not financial advice · Do your own research</div><h1 class="g" id="o-slg">Let's Get This Crypto! 💪</h1><div class="who">MTG 👑 | Your Digital Architect</div><div class="cta" id="o-cta">Join the MTG TRIBE · mtgtribe.com/group</div><div class="socials"><span>YouTube @mtgtribe</span><span>TikTok @joinmtgtribe</span><span>t.me/mtgtribe</span></div></div></div><div id="rx"></div>
 <div id="cap"></div><div id="prog"></div></div>
 <script>
 const TL=__TL__, TOTAL=__TOTAL__, CL=__CLOSES__, LINES=__LINES__, PRICE=__PRICE__, CDL=__CANDLES__, CUES=__CUES__, MB=__MBOX__, HV=__HV__;const BV=CUES.bellver||{};
@@ -225,6 +255,39 @@ function streams(p){const c=k=>cueOf('streams',k),SW=370/390;
  const ps=document.querySelectorAll('#st-path span');[['home'],['dash'],['menu'],['menu']].forEach((k,i)=>{const v=p>=c(k[0])+(i==3?.04:0);ps[i].className=v?'on':''});
  document.querySelectorAll('#st-list div').forEach((e,i)=>{const v=ease((p-c('s'+i))/.04);e.style.opacity=.18+.82*v;e.style.transform=`translateX(${(1-v)*50}px)`;e.className=(i==cur&&!all)||(all&&v>0)?'on':''});
  const ct=document.getElementById('st-cta'),cv=ease((p-c('join'))/.05);ct.style.opacity=cv;ct.style.transform=`scale(${(.9+.1*cv)*(1+.03*Math.sin(p*40)*cv)})`;document.getElementById('st-sm').style.opacity=cv}
+
+const RXE=['👍','❤️','🔥','👏','😍','😘','🤗','🎉','💛','🙌','💯','🥰','💪','👑','💖','🤩','😂','💋','👍','❤️','🔥','👏'];let RXP=null;
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function rxBuild(tLight,tSig,tSpoken,tEnd){const r=rng(2911),P=[];
+ const add=(t0,t1,r0,r1,cen,minDx)=>{let t=t0;while(t<t1){const f=(t-t0)/Math.max(.01,t1-t0),rate=r0+(r1-r0)*f;t+=(.5+r())/rate;
+  const side=r(),w=(1-cen)/2,dx=side<w?-(minDx+r()*(900-minDx)):side<2*w?(minDx+r()*(900-minDx)):(r()-.5)*460;
+  P.push({t,life:2.4+r()*1.4,dx,rise:780+r()*420,sz:58+r()*58,amp:18+r()*40,fq:1.2+r()*2.2,ph:r()*6.28,rot:(r()-.5)*40,e:RXE[Math.floor(r()*RXE.length)],x0:(r()-.5)*120})}};
+ add(tLight,tSig,1.6,2.6,0,520);   // while he thanks the viewers: a gentle stream up the sides, the words stay clear
+ add(tSig,tSpoken,4,8,.12,380);    // the signature: more love, still mostly to the left and right of the slogan
+ add(tSpoken,tEnd,20,30,.34,200);  // after his last word: the full Zoom-style shower from the bottom centre
+ return P}
+function back(x){x=Math.min(1,Math.max(0,x));const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}
+function outro(t,seg){const sd=(seg.spoken||seg.end)-seg.start,ts=t-seg.start,C=CUES.outro||{},c=k=>(C[k]||0)*sd;
+ const st=[['o-nfa',0,c('thanks')],['o-thx',c('thanks'),c('self')],['o-act',c('self'),c('best')],['o-best',c('best'),c('im')],['o-sig',c('im'),1e9]];
+ st.forEach(([id,a,b])=>{const e=document.getElementById(id),i=ease((ts-a)/.35),o=1-ease((ts-b)/.25),v=Math.min(i,o);e.style.opacity=v;e.style.transform=`scale(${.86+.14*back((ts-a)/.5)}) translateY(${(1-i)*30}px)`});
+ ['like','share','comment'].forEach((k,i)=>{const b=document.getElementById('sb'+i),x=ts-c(k),sup=Math.max(0,ts-c('support'));
+  const pop=x<0?0:back(x/.45),bob=x>0?6*Math.sin(x*5+i):0,pulse=sup>0&&ts<c('self')?1+.07*Math.max(0,Math.sin(sup*9)):1;
+  b.style.opacity=x<0?0:Math.min(1,x/.12);b.style.transform=`translateY(${bob}px) scale(${pop*pulse})`;
+  const rg=b.querySelector('.ring'),ph=x>0?(x%1.1)/1.1:0;rg.style.opacity=x>0?(1-ph)*.8:0;rg.style.transform=`scale(${1+ph*.7})`;
+  b.querySelectorAll('.mini').forEach((m,j)=>{const q=x/1.3;if(q<0||q>1){m.style.opacity=0;return}const an=j*Math.PI/3+.5,d=50+170*(1-Math.pow(1-q,2));
+   m.style.opacity=q<.75?1:Math.max(0,1-(q-.75)/.25);m.style.transform=`translate(${Math.cos(an)*d-27}px,${Math.sin(an)*d-27}px) scale(${.4+.9*back(q*3)})`})});
+ const su=document.getElementById('o-sup'),sv=ease((ts-c('support'))/.3);su.style.opacity=sv;su.style.transform=`scale(${.9+.1*back((ts-c('support'))/.45)})`;
+ document.getElementById('o-rays').style.transform=`rotate(${ts*18}deg) scale(${.8+.2*ease((ts-c('self'))/.6)})`;
+ const ma=document.getElementById('o-mass'),mx=ts-c('self')-.25;ma.style.transform=`scale(${mx<0?0:back(mx/.5)*(1+.03*Math.sin(ts*10))})`;
+ const cr=document.getElementById('o-crown'),cx=ts-c('best');cr.style.transform=`translateY(${(1-ease(cx/.5))*-260}px) rotate(${(1-ease(cx/.6))*-30+4*Math.sin(ts*4)}deg)`;
+ const bw=ts-c('bestw');document.querySelector('#o-best h1').style.transform=`scale(${bw>0&&bw<.6?1+.12*Math.sin(bw/.6*Math.PI):1})`;
+ const sg=ts-c('im');document.getElementById('o-slg').style.transform=`scale(${sg<0?0:back(sg/.55)*(1+.025*Math.sin(ts*6))})`;
+ const ct=document.getElementById('o-cta');ct.style.transform=`scale(${1+.035*Math.sin(ts*7)})`;
+ if(!RXP)RXP=rxBuild(c('thanks'),c('im')-.6,sd,(seg.end-seg.start)-1.4);
+ let h='';for(const q of RXP){const a=ts-q.t;if(a<0||a>q.life)continue;const u=a/q.life,ex=1-Math.pow(1-u,2);
+  const x=960+q.x0+q.dx*ex+q.amp*Math.sin(u*q.fq*6.28+q.ph),y=1130-q.rise*(.25*u+.75*ex),sc=u<.14?back(u/.14)*1.05:1.05-.15*u,o=u<.7?1:Math.max(0,1-(u-.7)/.3);
+  h+=`<span style="font-size:${q.sz}px;opacity:${o};transform:translate(${x-q.sz/2}px,${y}px) rotate(${q.rot*Math.sin(u*4)}deg) scale(${sc})">${q.e}</span>`}
+ document.getElementById('rx').innerHTML=h}
 function ease(x){return 1-Math.pow(1-Math.min(1,Math.max(0,x)),3)}
 window.renderAt=function(t){let seg=TL.find(s=>t>=s.start&&t<s.end)||TL[TL.length-1];const p=(t-seg.start)/(seg.end-seg.start);
  document.querySelectorAll('.sc').forEach(e=>{const on=e.id=='s-'+seg.scene;e.style.display=on?'flex':'none';if(on){const a=ease(p*6);e.style.opacity=Math.min(a,ease((seg.end-t)*3));e.style.transform=`translateY(${(1-a)*40}px)`}});
@@ -236,8 +299,9 @@ window.renderAt=function(t){let seg=TL.find(s=>t>=s.start&&t<s.end)||TL[TL.lengt
  if(seg.scene=='halving')halving(p);
  if(seg.scene=='tribe')tribe(p);
  if(seg.scene=='streams')streams(p);
+ if(seg.scene=='outro')outro(t,seg);else document.getElementById('rx').innerHTML='';
  document.querySelectorAll('.card').forEach((c,i)=>{const a=ease(p*4-i*.6);c.style.opacity=a;c.style.transform=`translateX(${(1-a)*80}px)`});
- const words=seg.text.split(/(?<=[.!?:])\s+/);let acc=0,tot=seg.text.length,cur=words[0];for(const w of words){if(p<=(acc+w.length)/tot){cur=w;break}acc+=w.length}const cp=document.getElementById('cap');cp.textContent=cur;cp.style.left=seg.scene=='streams'?'1199px':'50%';cp.style.maxWidth=seg.scene=='streams'?'1180px':'1560px';
+ const pc=seg.spoken?Math.min(1,(t-seg.start)/(seg.spoken-seg.start)):p;const words=seg.text.split(/(?<=[.!?:])\s+/);let acc=0,tot=seg.text.length,cur=words[0];for(const w of words){if(pc<=(acc+w.length)/tot){cur=w;break}acc+=w.length}const cp=document.getElementById('cap');cp.textContent=cur;cp.style.opacity=(seg.spoken&&t>seg.spoken+.4)?Math.max(0,1-(t-seg.spoken-.4)/.4):1;cp.style.left=seg.scene=='streams'?'1199px':'50%';cp.style.maxWidth=seg.scene=='streams'?'1180px':'1560px';
  document.getElementById('prog').style.width=(t/TOTAL*100)+'%'};
 </script></body></html>"""
 
@@ -248,6 +312,8 @@ CUE_PHRASES = {
     "halving": {"cut": "it has already", "h1": "The next halving", "h2": "The one after", "both": "The burn takes", "slow": "the halving slows", "acc": "that is why"},
     "tribe": {"thanks": "A big thank", "best": "You are the best", "first": "Not in the group", "join": "Join us"},
     "streams": {"home": "Go to mtgtribe", "dash": "tap Dashboard", "menu": "then Menu", "cash": "That is how", "join": "See one you like"},
+    "outro": {"thanks": "Thank you for tuning", "like": "every like", "share": "share,", "comment": "and comment", "support": "Your support",
+              "self": "thank yourself", "best": "I wish you", "bestw": "YOU are the best", "im": "I'm MTG"},
 }
 NUM = ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"]
 # The Canton Coin minting curve (white paper; next step down forecast for late summer 2029 in CIP-0105). Keep in step with
@@ -332,8 +398,10 @@ def main():
     if silent:
         narr = os.path.join(tmp, "silence.mp3")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", str(silent), narr], check=True)
-    total = dur(narr) + 0.8
-    tl = timeline(d["video_script"], total - 0.8)
+    spoken = dur(narr)
+    total = spoken + 0.8 + TAIL
+    tl = timeline(d["video_script"], spoken)
+    tl[-1]["spoken"] = tl[-1]["end"]
     tl[-1]["end"] = total
     menu = capture_menu(tmp)
     page = os.path.join(tmp, "v.html"); open(page, "w", encoding="utf-8").write(build_html(d, tl, total, menu))
@@ -356,10 +424,10 @@ await p.evaluate(t=>renderAt(t),{tl[1]['start']+1.2});await p.screenshot({{path:
     if music:
         st = max(0.0, total - 50)
         fc = (f"[1:a]atrim=0:{total-st},asetpts=PTS-STARTPTS,afade=t=in:d=2,afade=t=out:st={max(0,total-st-3)}:d=3,volume=0.55,adelay={int(st*1000)}|{int(st*1000)}[m];"
-              f"[2:a]asplit=2[v1][v2];[m][v1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[md];[v2][md]amix=inputs=2:duration=first:normalize=0[a]")
+              f"[2:a]apad,asplit=2[v1][v2];[m][v1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[md];[v2][md]amix=inputs=2:duration=first:normalize=0[a]")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", vid, "-i", music, "-i", narr, "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", final], check=True)
     else:
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", vid, "-i", narr, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", final], check=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", vid, "-i", narr, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-af", "apad", "-shortest", final], check=True)
     secs = int(round(total))
     warn = []
     if not d.get("candles"):

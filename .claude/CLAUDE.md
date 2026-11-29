@@ -15,8 +15,8 @@ then a notification that it is live (see `tools/canton-weekly/README.md`). Sloga
 
 ...come back and **remake the MTG TRIBE invite video** (both the 16:9 and the 9:16 version, see
 `tools/invite-horizontal/`) so it mentions **every income stream MTG has at that point**, not only the ALTRUVA
-guide it mentions today. Follow the dashboard order (MTG, 26 Nov 2026): 1 Bellver Affiliates, 2 PRENET, 3 Aureus Alliance,
-4 ClickBaitPays, 5 Bitcoin Wealth, 6 JetUp · TAG Markets. ALTRUVA is no longer one of his streams: leave it out.
+guide it mentions today. Follow the dashboard order (MTG, 28 Nov 2026): 1 Bellver Cards, 2 ClickBaitPays, 3 PRENET,
+4 MoveMint, 5 Bitcoin Wealth, 6 JetUp · TAG Markets, 7 Aureus Alliance. ALTRUVA is no longer one of his streams: leave it out.
 
 MTG wants this video upgraded every time his income streams change, so it always reflects all of them.
 
@@ -25,22 +25,81 @@ his approved HeyGen voice "MTG Master Voice V3", which costs HeyGen credits:
 ask MTG first. Without new voice lines they can be shown on screen only. Storyboard first, show a preview, never
 publish without approval.
 
-## MTG's income streams, in his order (MTG, 26 Nov 2026)
+## MTG's income streams, in his order (MTG, 27 Nov 2026; MoveMint added 28 Nov 2026)
 
-"Please remove ALTRUVA from my mtgtribe.com income stream list, and put PRENET ... Position PRENET as the second after
-Bellver Affiliates across all the pages where we a list of my income streams", then "List Aureus Alliance above ClickBaitPays".
+**28 Nov 2026:** "List it as one of my income streams across all the websites, menus, sections, etc where other income streams
+are listed, position it below PRENET." So MoveMint is #4 everywhere (guide https://mtgtribe.com/mint/, his buy link
+https://app.movemint.vip/buy/mtg), and the list below runs 1 Bellver Cards, 2 ClickBaitPays, 3 PRENET, 4 MoveMint, 5 Bitcoin Wealth,
+6 JetUp · TAG Markets, 7 Aureus Alliance. The mtgtribe.com dashboard: #1 the Bellver panel, #2 the wide card, a 2x2 (#3 to #6), #7
+Aureus as the closing wide card; musathegiant.com/dashboard.html: #1, #2 and #7 full width. The Bitcoin Wealth menu item was added
+to `NAV` in `bw/_build/build/config.py` and the built pages patched to match (the build needs mtg-studio, not in that session).
+
+"On musathegiant.com and mtgtribe.com websites, order my income streams as follows: BELLVER CARDS (cards is plural because
+they offer different cards), CLICKBAITPAYS, PRENET, BITCOIN WEALTH, JETUP - TAG MARKETS, AUREUS ALLIANCE. Update these websites,
+and the rest of the websites where my income streams are listed." (It replaced his order of 26 Nov 2026; ALTRUVA left on 26 Nov.)
 Every list of his streams (mtgtribe.com dashboard menu, cards, rankings, footers and llms.txt; the /cbp and /bw menus, so also
 clickbaitpaysus.com and bitcoinwealthpays.com; musathegiant.com/dashboard.html) uses this order:
 
-1. Bellver Affiliates (Bellver Card), 2. **PRENET** (his link https://prenet.world/ref/mtg), 3. Aureus Alliance
-(https://www.aureus.africa/mtglegacy), 4. ClickBaitPays, 5. Bitcoin Wealth, 6. JetUp · TAG Markets.
+1. **Bellver Cards** (always plural in a stream list: Bellver offers different cards), 2. ClickBaitPays, 3. **PRENET** (his link
+https://prenet.world/ref/mtg), 4. **MoveMint** (guide mtgtribe.com/mint), 5. Bitcoin Wealth, 6. JetUp · TAG Markets (a middle dot,
+never a dash), 7. Aureus Alliance (https://www.aureus.africa/mtglegacy). On a guide that is itself one of the streams, that stream is left out of its own menu.
+Where the order lives: `assets/tribe/streams.json`; `dashboard/index.html` (menu, ranking stack, cards: #1 the Bellver panel,
+#2 the wide card, then a 2x2, structured data, description); the footers of the home page, /cc/, /cntn/ (the Canton master)
+and the weekly reports; `llms.txt`; `tools/og/make_og.py` (tribe-dashboard preview); `MY_STREAMS` in `cbp/_build/build.py`
+(and its streams preview in `og.py`); `NAV` "More From MTG" in `bw/_build/build/config.py`; musathegiant.com/dashboard.html
+(hand-designed cards, #1 and #2 full width) and its llms.txt dashboard line, then run its sync. The Canton weekly video reads
+the names from the dashboard menu. bellveraffiliates.com has no stream list.
 
 - ALTRUVA is no longer one of his streams: the /altruva/ guide stays online, unpromoted, out of every list.
 - **PRENET's guide is coming at mtgtribe.com/prenet** ("in the next few days"). Until it exists every PRENET button goes
   straight to his link (`rel="sponsored noopener"`) with calm, minimal copy (newest stream, guide coming soon). MTG will upload
   PRENET videos, files and content: save them, then build /prenet and update the PRENET copy everywhere it appears.
+  **As soon as he uploads more about PRENET, update its card everywhere at once** (MTG, 27 Nov 2026). **Done 27 Nov 2026**
+  from his presentation and videos ("compelling ... gives the reader an idea of what PRENET is, and why now"): headline
+  "Join free today. Be in position before the next big trend."; blurb "One free sign-up places you in four team structures
+  at once: Matrix, Unilevel, Binary and the Global Line. Build your network now, and new projects, like AI tools from NEX
+  Generation Systems, plug in later when you opt in. Timing counts: the sooner you join, the more people join after you.";
+  chips "Free sign-up, 4 structures", "Full guide coming soon", "Launch news in the WhatsApp group" (MTG keeps the last two:
+  he adds people to the group); menu line "Join free, get in early"; button "Join PRENET free with MTG". Name the line
+  structure "Global Line" (PRENET's own site and slides; one video says "Monoline"). Raw material (PDF, videos, notes) is in
+  the private R2 bucket `prenet-media` on the Mtglegacyai Cloudflare account, list in `intake/INVENTORY.md`. When /prenet
+  is built, MTG wants it to outrank every page about PRENET (official and unofficial). The places: `streams.json`
+  (tag, blurb, facts, cta), the mtgtribe.com dashboard card, musathegiant.com/dashboard.html, the /cbp PRENET entry in
+  `MY_STREAMS` (My Income Streams page and menu line) and its tile `tools/cbp/brand/streams/prenet-tile.webp`, the /bw menu line,
+  and the PRENET lines in every llms.txt.
   prenet.world refuses automated reading, so its facts come from MTG's material only. The weekly Canton video says it "Prenet".
 - Referral links carry `rel="sponsored noopener"` (PRENET, Aureus, the join links).
+
+## MoveMint (MTG, 28 Nov 2026)
+
+MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.movemint.vip/buy/mtg, `rel="sponsored noopener"`).
+- **Its home: mtgtribe.com/mint**, one short page: built 28 Nov 2026 by `mint/_build/build.py` (writes `mint/index.html` and its
+  sitemap-home.xml entry; `MINT_PREVIEW=1 ... <dir>` writes the private preview copy). Covers: `tools/mint-covers/`. Every buy, sign-up and
+  copy button uses https://app.movemint.vip/buy/mtg, never the official site. MINT contract (checked on chain): 1PPQkxYy2wUvKkUXMnDkiDrqx5Hfp2nbDju11cvHeFW.
+  Videos play from the site itself (`mint/media/`, `MEDIA` in build.py): mtgtribe.com is not on any of MTG's Cloudflare accounts, so R2 under
+  his domain was not possible (28 Nov 2026). If the site nears GitHub Pages' 1 GB, move them to R2 and change `MEDIA`.
+  **Live since 28 Nov 2026** (MTG: "put it live already"). His style for this page (MTG, 28 Nov 2026): his MTG TRIBE logo top left
+  (`mint/img/mtg-tribe-logo-*.webp`), Every Word Capitalised on the menu, every button and every card or box title (`tc()` in build.py
+  for FAQ questions and moments), and every check mark inside a small circle (`.tick`). He loved the pizza animation.
+  Every MoveMint video says where they all are: "Want to learn more, or watch every step-by-step video? It's all at MTG tribe dot com
+  slash mint." (the ending's url pill and end card show mtgtribe.com/mint).
+- **The message in every MoveMint video (MTG):** holding MINT drops tokenized stocks from 20+ companies (Apple, Nvidia, Google,
+  Coca-Cola, McDonald's) plus gold and silver into your own wallet, nothing to claim, sell any time; for most of his tribe it is
+  their first time holding stocks. Say it accurately: a tokenized stock follows the price of the real shares, it is not the same as
+  shares at a broker, and how much you receive depends on trading, never guaranteed. Buy inside MoveMint with an invite: +20% MINT
+  bonus once approved. No price predictions or "get in fast" lines (he asked for 5 to 10 cents; declined, honest price line instead).
+- **Tutorials:** Part 1 join and make your wallet (V3, pizza picture for the fee share); Part 2 fund with SOL from Binance, swap to
+  MINT, the app tour (World walkthrough, robot icon, Me page). His notes are kept with the build; raw recordings never in the repo.
+- **Analogies: never taxis** (MTG, 28 Nov 2026). Use a fresh, universal picture per topic.
+
+## The favicon is the MTG TRIBE logo (MTG, 28 Nov 2026)
+
+"Change the favicon of mtgtribe.com and musathegiant.com from the king emoji to my MTG tribe logo." mtgtribe.com:
+`/assets/favicon-32.png`, `/assets/apple-touch-icon.png`, `/assets/icon-512.png` and `/favicon.ico` (pages without an icon link use it),
+linked with `?v=2`. musathegiant.com: `/favicon.svg` (the logo inside an SVG), `/images/favicon.png`, `/apple-touch-icon.png`,
+`/favicon.ico`; its sync keeps those addresses local (`OWN` in `.github/sync/sync.py`). The logo source is `mint/img/mtg-tribe-logo-*`
+(800 px original in the session that made it). The guides keep their own icons (/bw, /cbp, /jetup, /altruva). A new icon: change the
+files and bump `?v=` on every page that links them.
 
 ## Standing rule: the bottom bar on the mtgtribe.com hub pages (MTG, 26 Nov 2026)
 
@@ -150,7 +209,7 @@ The 34 addresses of the old site (before 22 Nov 2026, kept in that repo's histor
 **Every /cbp change is published to BOTH repos** (a PR in each) and checked on both domains. Never edit the
 clickbaitpaysus.com files by hand. Links to MTG's other guides and his group use full mtgtribe.com addresses (`HUB`). Every personal copy lives at clickbaitpaysus.com/theirname,
 the only address on the order form (MTG, 24 Nov 2026). The menu's More From MTG 👑 lists his income streams to promote there, in his
-order (Bellver, PRENET, Aureus Alliance, Bitcoin Wealth, JetUP; never ALTRUVA): `MY_STREAMS`.
+order (Bellver Cards, PRENET, MoveMint, Bitcoin Wealth, JetUP, Aureus Alliance; never ALTRUVA): `MY_STREAMS`.
 
 ## Standing rule: a real preview is a live page on a temporary private link (MTG, 16 Nov 2026)
 
@@ -168,6 +227,41 @@ at a time. JetUP's plan and status: `tools/learning-system/PLAN.md`. JetUP voice
 `jetup-work/voice-bank/`. Do not produce a video until MTG has picked it and supplied his links.
 Every opportunity is landing page, then its Dashboard button, then the dashboard: the top of every dashboard gets the
 click-by-click site tour video, replacing MTG's photo card where there is one (mtgtribe.com/dashboard/ today).
+
+## Standing rule: musathegiant.com follows mtgtribe.com automatically (MTG, 27 Nov 2026)
+
+"Update my musathegiant.com such that it's at the same level ... as mtgtribe.com ... any new updates that I am pushing onto
+mtgtribe.com, make sure that musathegiant.com syncs automatically while being its own website." How:
+
+- **`/assets/tribe/streams.json` is the one list of MTG's income streams** (name, one-liner, facts, link, button words, in his
+  order). Whenever a stream is added, removed, renamed or moved, change it there in the same pull request as the mtgtribe.com pages.
+- **musathegiant.com rebuilds itself from mtgtribe.com every hour** (repo mtglegacyai/musathegiant, `.github/sync/sync.py`, run by
+  `.github/workflows/sync-from-mtgtribe.yml`): its home page is the mtgtribe.com home page (same design, motion and sections) with
+  its own name, address, title, description, canonical and structured data, its own Income Streams and Free Tools sections and its
+  own footer; it copies the shared design files (tribe.css, tribe-scene.js, cntn-live.js, to-top.js, bottom-nav.js with its own
+  addresses, video-return.js, wa-message.js, zoom-cta.js) and rewrites the Income Streams column in every page footer and llms.txt.
+  It checks that musathegiant.com/dashboard.html shows the streams in the same order and fails (GitHub emails MTG) if not:
+  that dashboard's cards are designed by hand, so update them in the same job as streams.json.
+- **Its Bellver guide (musathegiant.com/cards/bellvercards/, 16 pages) copies bellveraffiliates.com in the same hourly job**
+  (MTG, 27 Nov 2026: "Make sure all income stream pages on musathegiant.com are up to date"): `.github/sync/bellver.py` keeps the
+  page links on musathegiant.com and loads styles, scripts, images, PDFs and videos from bellveraffiliates.com. So publish Bellver
+  changes to bellveraffiliates.com only; musathegiant.com follows within the hour. The Bellver build source in
+  `musathegiant/cards/bellvercards/_build` stops at 4 Nov 2026 (later work went straight to bellveraffiliates.com), so `publish.py`
+  refuses to run until that source is brought up to date with the live site (then `BV_SOURCE_OK=1`).
+- Never edit musathegiant.com/index.html by hand. A new mtgtribe.com home page section appears there on the next run; if the
+  mtgtribe.com home page changes so much that a step cannot run safely, the script stops and writes nothing.
+- After a change here, run it at once instead of waiting: `python3 .github/sync/sync.py /home/user/mtgtribe` in the
+  musathegiant repo, check, and publish (or run the workflow from the Actions tab).
+
+## Standing rule: Up and Down buttons on every long page, every site (MTG, 27 Nov 2026)
+
+"All the long pages ... have those two buttons", like clickbaitpaysus.com. `/assets/updown.js` (the same file in every repo:
+mtgtribe, musathegiant, bellveraffiliates, bitcoinwealthpays, clickbaitpays) adds Down next to the page's own Up button (same look,
+arrow turned round; Up shown: Down sits above it, Up hidden: Down takes its place) or draws a gold pair where there is none. Down goes
+to the next section, then the footer. Only on pages longer than about two screens, never on a video picture. It is loaded by each
+site's shared script (video-return.js, bottom-nav.js, to-top.js, bellver.js, pages.js, mtg-dash.js), so a new page that loads one of
+those has it; otherwise add `<script src="/assets/updown.js?v=1" defer></script>`. The /cbp guide keeps its own pair. The bw build
+copies the file to bitcoinwealthpays.com (`install_bwp`).
 
 ## Standing rule: tools/ is not on the website (MTG, 26 Nov 2026)
 
@@ -310,7 +404,7 @@ How to buy Canton Coin, step by step:
 "If you have a link for it, you can promote it on ClickBaitPays, get traffic, while you make money with ClickBaitPays at the
 same time, increasing your streams of income ... this is my biggest selling point." Every ClickBaitPays page, script and
 video (tutorials, explainers, reels, shorts, ads, promos) follows `tools/cbp/MESSAGE.md`: Got a link? Get it seen. Name the
-programs people really promote (BellverCards, PRENET (always second, MTG 26 Nov 2026), Bitcoin Wealth, JetUP, XFUSION, Solar Group, Aureus Alliance, stokvels,
+programs people really promote (BellverCards, PRENET (always second, MTG 26 Nov 2026), MoveMint, Bitcoin Wealth, JetUP, XFUSION, Solar Group, Aureus Alliance, stokvels,
 MLM and affiliate programs, digital products), use MTG's own BellverCards story as proof, and sell the website copy as the
 guide that sells the real reason people join. A traffic source, never an investment; no income promises.
 

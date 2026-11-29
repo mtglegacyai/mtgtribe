@@ -14,7 +14,7 @@
 - [The full presentation (14 Sept 2026)](https://mtgtribe.com/cbp/dashboard/how-it-works/) (15:47): The full ClickBaitPays presentation of 14 September 2026: how ads, campaigns, levels and withdrawals work, from start to finish.
 - [Members' questions answered (29 Aug 2026)](https://mtgtribe.com/cbp/dashboard/is-clickbaitpays-legit/) (22:41): A live ClickBaitPays Q&A of 29 August 2026: ad viewing, affiliates, Pay It Forward, withdrawals and strategy, answered for members.
 - [How to create a Login Ad](https://mtgtribe.com/cbp/dashboard/tutorials/login-ad/) (5:14): How to create a ClickBaitPays Login Ad, step by step: see where your ad shows when members log in, open Buy Login Ads, add a title that hooks (30 characters) and your link, preview it, tick both boxes and buy it for $20 USDT, for 30 days.
-- [How to Pay It Forward](https://mtgtribe.com/cbp/dashboard/tutorials/pay-it-forward/) (4:58): How to Pay It Forward on ClickBaitPays, step by step on your phone: open it from the menu, enter and check the username, the amount and a message, confirm with your Security PIN, and check Transfer complete.
+- [How to Pay It Forward](https://mtgtribe.com/cbp/dashboard/tutorials/pay-it-forward/) (5:03): How to Pay It Forward on ClickBaitPays, step by step on your phone: open it from the menu, enter and check the username, the amount and a message, confirm with your Security PIN, and check Transfer complete.
 
 ## Dashboard pages (one topic each)
 
@@ -56,7 +56,7 @@
 - The presentation slides, free as a PDF: https://mtgtribe.com/cbp/assets/clickbaitpays-presentation-slides.pdf (how it works in 4 steps, every level with its numbers).
 - Up to 3 ad campaigns can be active per account (the platform's own presentation).
 - MTG's own experience: he found BellverCards through an ad on ClickBaitPays, joined, and is earning and ranking up (his experience, not a promise).
-- Your own copy of this guide (from MTG): your name and your referral link on every Join button, at clickbaitpaysus.com/yourname, R1,000 or $50 USDT once-off, paid only after it is built and you like it, unlimited free edits forever, updated automatically whenever ClickBaitPays updates, at no extra cost: https://mtgtribe.com/cbpcopy/
+- Your own copy of this guide (from MTG): your name and your referral link on every Join button, at clickbaitpaysus.com/yourname, R1,000 or $50 USDT once-off, paid only after it is built and you like it, unlimited free edits forever, updated automatically whenever ClickBaitPays updates, at no extra cost; MTG's branding comes off the copy, even in the videos, and the buyer's own income streams are listed in place of his (or that part comes out): https://mtgtribe.com/cbpcopy/
 - Level 1: campaign $13 USDT, one-time activation $1 USDT, $0.48 USDT per click, 3 clicks a day, campaign total $17.17 USDT (platform figures)
 - Level 2: campaign $77 USDT, one-time activation $7 USDT, $2.83 USDT per click, 3 clicks a day, campaign total $101.74 USDT (platform figures)
 - Level 3: campaign $150 USDT, one-time activation $15 USDT, $5.40 USDT per click, 3 clicks a day, campaign total $194.40 USDT (platform figures)

@@ -1,8 +1,8 @@
 # Next: take MTG's branding out of the client videos completely (MTG, 29 Nov 2026)
 
-**Status: WAITING FOR MTG.** Do not process until MTG says which line replaces "Your Digital Architect" (he will check, and
-asked for suggestions). Then: edit Part 1 and Part 2 neutral versions, put them on the template (sample) and replace the ones on
-Mr. Live's page.
+**Status: DONE, live 29 Nov 2026** (MTG: "Go!", then "Approved"). His line: "Hold MINT. Earn Tokenized Stocks." (his idea "Hold MNT earn
+Tokenized Stock", with MINT, plural and a full stop). Built in the scratchpad folders `w1`, `w2` (copies of the neutral builds, `MTG_WHITE=1`);
+the changes are in `white/`. Both videos passed the text scan (no MTG, no MNT) and speech to text.
 
 ## MTG's words (his message, 29 Nov 2026, as he sent it)
 

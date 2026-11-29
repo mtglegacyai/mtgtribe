@@ -73,3 +73,4 @@
 @media (min-width:940px){.oform fieldset.key{grid-column:1/-1}}
 .findlink li>span{min-width:0;overflow-wrap:anywhere}.orderpage .faq .a p{overflow-wrap:anywhere}
 .oform fieldset.key legend{flex-wrap:wrap;row-gap:6px}
+.otext .acts{display:flex;flex-wrap:wrap;gap:10px}

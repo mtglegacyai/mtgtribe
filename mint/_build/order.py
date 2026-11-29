@@ -86,7 +86,7 @@ def page():
   <h1>Congratulations. Let's Build <span class="k">Your Own MoveMint Website</span></h1>
   <p class="lead">Everything on mtgtribe.com/mint (the videos, the real contract address, the 4 steps) on your own page at <b>{COPY_AT}<wbr>yourname</b>, with your MoveMint buy link on every button. Fill this in and it goes straight to MTG on WhatsApp.</p>
   <ul class="trust"><li>{ic('badge')}${PRICE_USD} Once-Off</li><li>{ic('wallet')}Pay After It Is Built</li><li>{ic('clock')}Ready The Same Day</li><li>{ic('pencil')}5 Free Edits</li></ul>
-  <div class="acts"><a class="btn btn-gold" href="#order">{ic('zap')}<span class="lbl">Fill In My Order</span>{ic('arrow', 'go')}</a></div>
+  <div class="acts"><a class="btn btn-gold" href="#order">{ic('zap')}<span class="lbl">Fill In My Order</span>{ic('arrow', 'go')}</a><a class="btn btn-ghost" href="{G}/mint/yourname/">{ic('play')}<span class="lbl">See A Sample Page</span></a></div>
  </div>
  {phone}
 </div></section>

@@ -30,7 +30,7 @@ def load(slug):
     C = json.load(open(os.path.join(CLIENTS, slug + '.json')))
     assert re.fullmatch(r'[a-z0-9]{2,24}', C['slug']), 'slug: letters and numbers only'
     assert re.match(r'^https://app\.movemint\.vip/\S+$', C['buy']), 'buy link must be an app.movemint.vip link'
-    C.setdefault('group', ''); C.setdefault('socials', {}); C.setdefault('ios', '')
+    C.setdefault('group', ''); C.setdefault('socials', {}); C.setdefault('ios', ''); C.setdefault('sample', False)
     assert not C['ios'] or re.match(r'^https://\S+$', C['ios']), 'ios: their MoveMint World iPhone app invite link (https://...)'
     return C
 
@@ -133,6 +133,10 @@ def page(C):
         s = swap(s, 'Watch Part 1 (5:11)</button></div>', f'Watch Part 1 (5:11)</button><a class="btn btn-ghost" {I}>{ph}iPhone App</a></div>')
         s = swap(s, 'The MoveMint World app is on the App Store for iPhone and iPad.', f'The MoveMint World app is on the App Store for iPhone and iPad: <a class="lk" {I}>get it with {B.esc(NS)} invite</a>.')
         s = swap(s, '<span class="lbl">Copy Invite Link</span></button>', f'<span class="lbl">Copy Invite Link</span></button><a class="btn btn-ghost" {I}>{ph}<span class="lbl">Get The iPhone App</span></a>')
+    # ---- the live sample of the template (mint/yourname): it says so, and its buttons use MTG's own invite link
+    if C['sample']:
+        s = swap(s, '<main id="main">', f'<main id="main">\n<div class="sample-bar"><div class="wrap">{B.ic("spark")}<span><b>Sample Page.</b> Every copy looks like this, with your name and your buy link on every button. On this sample, the buttons use MTG\'s invite link.</span><a class="btn btn-gold cta-sm" href="{order}"><span class="lbl">Get Yours</span>{B.ic("arrow", "go")}</a></div></div>')
+        s = swap(s, f'<b>Fair play:</b> {B.esc(N)} receives part of the app fee when you buy with this link.', '<b>Fair play:</b> on this sample page the buttons use MTG\'s invite link, so MTG receives part of the app fee when you buy with it.')
     # ---- footer: theirs, no MTG socials, slogans or streams; the order form, calm
     s = re.sub(r'<footer class="foot">.*?</footer>', lambda m: footer(C, order), s, count=1, flags=re.S)
     return s
@@ -158,16 +162,20 @@ CSS = ('.ownweb{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;pad
        'background:rgba(203,251,97,.06);box-shadow:inset 0 0 0 1px rgba(203,251,97,.3);color:var(--soft);font-weight:700;text-align:center}'
        '.ownsite>span{display:flex;align-items:center;gap:8px}.ownsite .ic{width:18px;height:18px;color:var(--lime);flex:none}'
        '.top .logo{border-radius:50%}'
+       '.sample-bar{background:linear-gradient(90deg,rgba(255,213,107,.16),rgba(203,251,97,.12));box-shadow:inset 0 -1px 0 rgba(255,213,107,.4)}'
+       '.sample-bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-block:12px;color:var(--soft);font-size:.92rem;line-height:1.45}'
+       '.sample-bar .wrap>.ic{flex:none;width:18px;height:18px;color:var(--gold)}.sample-bar span{flex:1 1 220px;min-width:0}.sample-bar b{color:var(--text)}'
        '.iosl{display:flex;align-items:flex-start;gap:8px;margin:14px 0 0;color:var(--soft);font-weight:700;font-size:.95rem;line-height:1.45}'
        '.iosl .ic{flex:none;width:18px;height:18px;margin-top:2px;color:var(--lime)}.iosl span{min-width:0}')
 
 # MTG may only appear in these places on a client page: shared code names, his order form, his YouTube channel's founder call.
 ALLOWED = [r"location\.hostname==='mtgtribe\.com'", r'window\.MTGV', r'MTG_PREVIEW', r'mtg-player', r'__mtgUD', r'class="vid mtgp', r'\.mtgp', r'"mtgp"', r'mtgp\b']
-def leaks(s):
+def leaks(s, sample=False):
     out = []
     for m in re.finditer(r'(?i)mtg|mtgtribe|musa|giant|movewith', s):
         ctx = s[max(0, m.start() - 40):m.end() + 40]
         if any(re.search(a, ctx) for a in ALLOWED): continue
+        if sample and re.search(r"app\.movemint\.vip/buy/mtg|MTG's invite|MTG receives", ctx): continue    # the sample says it uses MTG's link
         if re.search(r'mtgtribe\.com/mint/[a-z0-9]+|mtgtribe\.com/mintcopy/|https://mtgtribe\.com/(assets|mint)/', ctx): continue
         out.append(ctx.replace('\n', ' '))
     # every guide picture on a client page must be a neutral one (MTG's covers and posters carry his line or his link)
@@ -192,7 +200,7 @@ if __name__ == '__main__':
     out = page(C)
     bad = [c for c in ('\u2014', '\u2013') if c in out]
     if bad: sys.exit('em or en dash found in the page: ' + repr(bad))
-    lk = leaks(out)
+    lk = leaks(out, C['sample'])
     if lk: sys.exit('clone: MTG still shows on the client page:\n  ' + '\n  '.join(lk[:20]))
     if PREVIEW:
         dst = sys.argv[2]

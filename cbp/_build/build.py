@@ -102,8 +102,9 @@ V = {
     't6': dict(label='Tutorial 6', title='How to create a Login Ad', short='Login Ad', src='login-ad', secs=314, up='2026-11-29T17:45:00+02:00',
                # MTG's own desktop recording, edited 29 Nov 2026 (v2 approved the same day: "perfect, approved, put it live"); 16:9, plays in the laptop
                line='Every member sees your link for 30 seconds when they log in, for 30 days.'),
-    't7': dict(label='Tutorial 7', title='How to Pay It Forward', short='Pay It Forward', src='pay-it-forward', secs=298, o='v', up='2026-11-29T14:00:00+02:00',
+    't7': dict(label='Tutorial 7', title='How to Pay It Forward', short='Pay It Forward', src='pay-it-forward', secs=303, o='v', up='2026-11-29T14:00:00+02:00',
                poster='assets/v/t7-v.webp',   # MTG's own recording, edited 29 Nov 2026 (approved the same day); 9:16, opens the pop-up's phone
+               # v3 (29 Nov 2026, MTG: "Perfect, put it live, replace the one we made earlier"): the Login Ad tutorial's changes
                line='Help a team member get started from your Available Balance, in 5 steps on your phone.'),
 }
 for _k, _v in V.items():

@@ -55,7 +55,7 @@ advertise more. The new Tutorial 1 moves the website's 7 tutorials up by one (re
 | T5 | Another campaign on a level you already activated | C | ready to script | tutorials/another-campaign |
 | T6 | How to request a withdrawal | **to record** | waiting for recording | tutorials/withdraw |
 | T7 | How to Pay It Forward (9:16) | D | **LIVE 29 Nov 2026** (4:58, approved by MTG; sources in MTG's studio repo) | tutorials/pay-it-forward |
-| T8 | How to create a Login Ad | B | ready to script | tutorials/login-ad |
+| T8 | How to create a Login Ad (16:9) | B | **LIVE 29 Nov 2026** as the website's Tutorial 6 (5:14, v2 approved by MTG: "perfect, approved, put it live"; sources in MTG's studio repo) | tutorials/login-ad |
 
 Explainers (16:9, 60 to 120 seconds, motion graphics and MTG's voice, nothing to record):
 
@@ -114,6 +114,25 @@ MTG's 22 Nov 2026 layer on top of it:
 
 SERIES_QUOTE: **"One ad. The right person. The right time."** (from MTG's own BellverCards story; in Tutorial 7, which MTG
 approved and put live on 29 Nov 2026). Use it word for word, just before the thank-you, in every ClickBaitPays video.
+
+**Since the Login Ad tutorial (MTG, 29 Nov 2026), every ClickBaitPays video also follows these, and Tutorial 7 gets them next**
+(MTG: "If I like what you would have done, I will approve it, and then we will go back and edit the first one so that it is
+similar to this one"):
+- **Emojis that mean what he says, on his words:** 🤝 on "Welcome", 👏 on "congratulations" (not 🎉). Every emoji pop must fit
+  the word it lands on.
+- **His own pages are never blurred:** MTG's photo and his promo video covers on his own websites stay visible ("That is me. I
+  want them to see me there"). Other members' details and private data are still hidden.
+- **Your copy is all yours** (in the website copy offer, right after "That's a no-brainer."): MTG's branding comes off a buyer's
+  copy, even in the videos; his list of income streams comes off; the buyer sends the links of their own income streams and MTG
+  lists them, or that part comes out, from the website and the videos. Closer: "Your website. Your brand. Your links." Voiced in
+  V3 once (Tutorial 6's pick-up take): reuse those lines.
+- **The short outro** ("I think it drags longer than it's supposed to"): one thank you (the signature's "Thank you for tuning
+  in"), no separate "Thank you for watching to the very end / I appreciate you" card, the next video in one short sentence,
+  "Save this video, and share it with someone who's ready to start." in one line, no "This video is for every team ...", no
+  "Quick reminder:", no "Your support means everything", tight pauses. Every signature part stays (links and fair-play line,
+  save and share, WE LEARN BEST WHEN WE TEACH OTHERS, IT PAYS TO PAY ATTENTION & TAKE ACTION, not financial advice, thank you,
+  massive action, YOU ARE THE BEST, Crypto-Regards, end card) and the theme song still runs its full 51 s to the last frame.
+  Tutorial 6: 67 s became 50 s from the series quote to the end.
 
 **In every ClickBaitPays video, tutorial or explainer (MTG, 27 Nov 2026), each one quick:**
 

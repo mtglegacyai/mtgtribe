@@ -21,7 +21,7 @@ WA_NUM = '072 171 4626'
 COPY_AT = 'mtgtribe.com/mint/'
 TITLE = 'Your Own MoveMint Website With Your Link, $30 Once-Off'
 DESC = ('Get MTG\'s MoveMint guide (the videos, the real contract address and the 4 steps) on your own page at mtgtribe.com/mint/yourname, '
-        'with your MoveMint buy link on every button. $30 once-off, paid after it is built.')
+        'with your MoveMint invite link on every button. $30 once-off, paid after it is built.')
 OG_T = 'Your own MoveMint website, with your link on every button'
 OG_D = 'MTG\'s MoveMint guide on your own page at mtgtribe.com/mint/yourname. $30 once-off, paid only after it is built.'
 esc, a = B.esc, B.a
@@ -39,13 +39,12 @@ SPRITE = B.SPRITE.replace('<defs>', '<defs>' + ''.join(
 def tick(): return f'<span class="tick" aria-hidden="true">{ic("check")}</span>'
 
 PERKS = [('globe', 'Your Own Address', f'{COPY_AT}yourname: short, easy to share in your bio, your status and your group.'),
-         ('link', 'Your Buy Link On Every Button', 'Every Get MINT button and every step uses your MoveMint buy link, so the people who join from your page are linked to you.'),
+         ('link', 'Your Link On Every Button', 'Every Get MINT button and every step uses your MoveMint invite link, so buyers from your page are linked to you.'),
          ('play', 'Every Video, Every Step', 'The trailer, How It Works, Part 1 and Part 2, the founder call with its key moments, the 4 steps and the answers.'),
          ('shield', 'Safe And Accurate', 'The real contract address checked on chain and the official MoveMint channels, so your people buy the real MINT.'),
          ('users', 'Your Group And Socials', 'Your WhatsApp group and your social links on the page, if you want them there.'),
          ('pencil', '5 Free Edits', 'Change your name, links or socials later at no cost.')]
-FAQ = [('Do I need my own MoveMint account first?', 'Yes. Your page uses your own MoveMint buy link, and you get that link inside the MoveMint app (Wallet, Buy link, Copy my buy link). Many people start small: MTG tested every step with $10.'),
-       ('Where do I find my buy link?', 'Open the MoveMint app, go to your Wallet, tap Buy link at the top, then tap Copy my buy link. It looks like app.movemint.vip/buy/yourname. Paste it in the form.'),
+FAQ = [('Do I need my own MoveMint account first?', 'Yes. Your page uses your own MoveMint invite link, and you get that link inside the MoveMint app. Many people start small: MTG tested every step with $10.'),
        ('How do I pay?', f'${PRICE_USD} once-off, in USDT (BEP20 or TRC20) or in rand by bank transfer. You only pay once your website is built and you have seen it. USDT is a digital dollar: 1 USDT is worth about $1.'),
        ('What can I change later?', 'Your name, your links and your socials, with 5 free edits. Just message MTG on WhatsApp.'),
        ('Is this official MoveMint?', 'No. It is MTG\'s independent guide to MoveMint with your own links in it. It links to the official MoveMint channels for reference.')]
@@ -84,9 +83,9 @@ def page():
  <div class="otext">
   <p class="eye"><i aria-hidden="true"></i>Your Own MoveMint Website</p>
   <h1>Congratulations. Let's Build <span class="k">Your Own MoveMint Website</span></h1>
-  <p class="lead">Everything on mtgtribe.com/mint (the videos, the real contract address, the 4 steps) on your own page at <b>{COPY_AT}<wbr>yourname</b>, with your MoveMint buy link on every button. Fill this in and it goes straight to MTG on WhatsApp.</p>
+  <p class="lead">Everything on mtgtribe.com/mint (the videos, the real contract address, the 4 steps) on your own page at <b>{COPY_AT}<wbr>yourname</b>, with your MoveMint invite link on every button. Fill this in and it goes straight to MTG on WhatsApp.</p>
   <ul class="trust"><li>{ic('badge')}${PRICE_USD} Once-Off</li><li>{ic('wallet')}Pay After It Is Built</li><li>{ic('clock')}Ready The Same Day</li><li>{ic('pencil')}5 Free Edits</li></ul>
-  <div class="acts"><a class="btn btn-gold" href="#order">{ic('zap')}<span class="lbl">Fill In My Order</span>{ic('arrow', 'go')}</a><a class="btn btn-ghost" href="{G}/mint/yourname/">{ic('play')}<span class="lbl">See A Sample Page</span></a></div>
+  <div class="acts"><a class="btn btn-gold" href="#order">{ic('zap')}<span class="lbl">Fill In My Order</span>{ic('arrow', 'go')}</a></div>
  </div>
  {phone}
 </div></section>
@@ -109,12 +108,8 @@ def page():
    {f('slug', 'The name at the end of your address', 'zizi', True, f'Letters and numbers only. Every copy lives at {COPY_AT}yourname.')}
    <p class="addrprev">{ic('link')}<span>Your website: <b data-out="addr">{COPY_AT}yourname</b></span></p>
   </fieldset>
-  <fieldset class="key"><legend>{ic('link')}Your MoveMint Buy Link <span class="must">Most Important</span></legend>
-   {f('ref', 'Paste your MoveMint buy link', 'https://app.movemint.vip/buy/yourname', True, 'Every Get MINT and Join button on your page will use it, so the people who join from your page are linked to you.', mode='url')}
-   <ol class="findlink" aria-label="Where to find your buy link"><li><b>1</b><span>Open the MoveMint app and go to your <b>Wallet</b></span></li><li><b>2</b><span>Tap <b>Buy link</b> at the top</span></li><li><b>3</b><span>Tap <b>Copy my buy link</b> and paste it above</span></li></ol>
-   {f('ios', 'Your MoveMint World iPhone app invite link (optional)', 'https://themovemintapp.com/i/...', hint='If you have one. Your page then gets an iPhone App button with your invite.', mode='url')}
-  </fieldset>
-  <fieldset><legend>{ic('users')}Your Group And Socials</legend>
+  <fieldset><legend>{ic('link')}Your Links</legend>
+   {f('ref', 'Your MoveMint invite link', 'https://app.movemint.vip/buy/yourname', True, 'Your own buy link from the MoveMint app. Every Get MINT button on your page will use it.', mode='url')}
    {f('group', 'Your WhatsApp group link (optional)', 'https://chat.whatsapp.com/...', hint='No group yet? You can add it later.', mode='url')}
    <details class="more"><summary>{ic('users')}Add Your Social Links (Optional)</summary>
     {f('tiktok', 'TikTok', 'https://www.tiktok.com/@...', mode='url')}
@@ -136,8 +131,8 @@ def page():
   <div class="sent" data-sent hidden>{tick()}<div><b>Almost Done</b><p>Press send in WhatsApp. MTG will reply on {WA_NUM}. Didn't open? <a class="lk" href="{WA_MTG}" target="_blank" rel="noopener">Open WhatsApp</a>.</p></div></div>
  </form>
 
- <div class="nolink rv">{ic('help')}<div><b>No MoveMint Buy Link Yet?</b>
-  <p>You need your own MoveMint account to get your buy link. Join with MTG's invite (you get +20% bonus MINT on your buy, once approved), follow the 4 steps, then come back here.</p>
+ <div class="nolink rv">{ic('help')}<div><b>No MoveMint Invite Link Yet?</b>
+  <p>You need your own MoveMint account to get your link. Join with MTG's invite (you get +20% bonus MINT on your buy, once approved), follow the 4 steps, then come back here.</p>
   <div class="acts"><a class="btn btn-ghost" {R}>{ic('zap')}<span class="lbl">Join MoveMint With MTG's Invite</span></a><a class="btn btn-ghost" href="{G}/mint/#start">{ic('steps')}<span class="lbl">See The 4 Steps</span></a></div></div></div>
 </div></section>
 
@@ -162,7 +157,7 @@ def page():
     ld = json.dumps({'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebPage', '@id': URL + '#page', 'url': URL, 'name': TITLE, 'description': DESC, 'inLanguage': 'en',
          'isPartOf': {'@type': 'WebSite', 'name': 'MTG TRIBE', 'url': SITE + '/'}, 'primaryImageOfPage': {'@type': 'ImageObject', 'url': SITE + '/mint/img/og-mintcopy.jpg', 'width': 1200, 'height': 630}},
-        {'@type': 'Service', 'name': 'Your own MoveMint website', 'serviceType': 'Personal copy of MTG\'s MoveMint guide with your buy link', 'provider': {'@type': 'Person', 'name': 'MTG', 'url': SITE + '/'},
+        {'@type': 'Service', 'name': 'Your own MoveMint website', 'serviceType': 'Personal copy of MTG\'s MoveMint guide with your invite link', 'provider': {'@type': 'Person', 'name': 'MTG', 'url': SITE + '/'},
          'offers': {'@type': 'Offer', 'price': str(PRICE_USD), 'priceCurrency': 'USD', 'url': URL, 'availability': 'https://schema.org/InStock'}},
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': x}} for q, x in FAQ]},
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'MTG TRIBE', 'item': SITE + '/'},
@@ -204,7 +199,7 @@ def page():
 
 if __name__ == '__main__':
     out = page()
-    bad = [c for c in ('\u2014', '\u2013') if c in out]
+    bad = [c for c in ('—', '–') if c in out]
     if bad: sys.exit('em or en dash found in the page: ' + repr(bad))
     if PREVIEW:
         dst = sys.argv[1]

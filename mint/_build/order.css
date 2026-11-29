@@ -59,18 +59,8 @@
 .nolink .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 @media (min-width:760px){.perks{grid-template-columns:repeat(2,1fr)}.oform fieldset{padding:22px 24px}}
 @media (min-width:940px){.ohero-in{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px}.omock{width:min(100%,340px)}.perks{grid-template-columns:repeat(3,1fr)}
- .oform{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.oform fieldset:nth-of-type(4){grid-row:span 2}.osend,.sent{grid-column:1/-1}}
+ .oform{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.oform fieldset:nth-of-type(3){grid-row:span 2}.osend,.sent{grid-column:1/-1}}
 .ohero .otext{text-align:left}.ohero .trust{justify-content:flex-start}.osend,.osend .fine{text-align:left}
 .ohero-in{grid-template-columns:minmax(0,1fr)}.ohero-in>*{min-width:0}.otext h1{font-size:clamp(1.85rem,7vw,3.9rem);overflow-wrap:anywhere}
 @media (min-width:940px){.ohero-in{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
 @media (max-width:430px){.orderpage .cta-sm{padding:12px 14px}.orderpage .cta-sm .lbl{display:none}}
-.oform fieldset.key{background:linear-gradient(160deg,rgba(203,251,97,.12),rgba(5,24,23,.9));box-shadow:inset 0 0 0 2px var(--lime),0 0 34px -10px rgba(203,251,97,.45)}
-.oform .must{margin-left:auto;padding:4px 10px;border-radius:999px;background:var(--lime);color:#06201c;font:800 .72rem/1.2 var(--body);letter-spacing:.02em;white-space:nowrap}
-.findlink{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.findlink li{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:.92rem;line-height:1.4}
-.findlink li>b:first-child{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(203,251,97,.14);box-shadow:inset 0 0 0 1.5px var(--lime);color:var(--lime);font-size:.8rem}
-.findlink li b{color:var(--text)}
-@media (min-width:940px){.oform fieldset.key{grid-column:1/-1}}
-.findlink li>span{min-width:0;overflow-wrap:anywhere}.orderpage .faq .a p{overflow-wrap:anywhere}
-.oform fieldset.key legend{flex-wrap:wrap;row-gap:6px}
-.otext .acts{display:flex;flex-wrap:wrap;gap:10px}

@@ -147,6 +147,7 @@ similar to this one"):
   as passwords, email address"): balances, campaign counts, clicks, earnings and amounts stay visible. Still hidden: other members'
   usernames, ads, pages and links, and MTG's username, referral link, password, email and PIN. No claims, promises or guarantees
   about the numbers; soft disclaimers only where they fit.
+  And no line or chip may say a number is hidden when it shows: Tutorial 7 lost "I've hidden my figures" (its v5).
 
 **In every ClickBaitPays video, tutorial or explainer (MTG, 27 Nov 2026), each one quick:**
 

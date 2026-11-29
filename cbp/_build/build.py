@@ -100,10 +100,10 @@ V = {
                line='Why the second campaign at a level needs no activation fee.'),
     't5': dict(label='Tutorial 5', title='How to request a withdrawal', short='Withdraw', status='record',
                line='Move your Available Balance to your own wallet.'),
-    't6': dict(label='Tutorial 6', title='How to create a Login Ad', short='Login Ad', src='login-ad', secs=314, up='2026-11-29T17:45:00+02:00',
+    't6': dict(label='Tutorial 6', title='How to create a Login Ad', short='Login Ad', src='login-ad', secs=356, up='2026-11-29T17:45:00+02:00',
                # MTG's own desktop recording, edited 29 Nov 2026 (v2 approved the same day: "perfect, approved, put it live"); 16:9, plays in the laptop
                line='Every member sees your link for 30 seconds when they log in, for 30 days.'),
-    't7': dict(label='Tutorial 7', title='How to Pay It Forward', short='Pay It Forward', src='pay-it-forward', secs=303, o='v', up='2026-11-29T14:00:00+02:00',
+    't7': dict(label='Tutorial 7', title='How to Pay It Forward', short='Pay It Forward', src='pay-it-forward', secs=343, o='v', up='2026-11-29T14:00:00+02:00',
                poster='assets/v/t7-v.webp',   # MTG's own recording, edited 29 Nov 2026 (approved the same day); 9:16, opens the pop-up's phone
                # v3 (29 Nov 2026, MTG: "Perfect, put it live, replace the one we made earlier"): the Login Ad tutorial's changes
                line='Help a team member get started from your Available Balance, in 5 steps on your phone.'),
@@ -539,8 +539,8 @@ VIDEO_ABOUT = {
     'presentation': 'The full ClickBaitPays presentation of 14 September 2026: how ads, campaigns, levels and withdrawals work, from start to finish.',
     'qa': 'A live ClickBaitPays Q&A of 29 August 2026: ad viewing, affiliates, Pay It Forward, withdrawals and strategy, answered for members.',
     't3': 'How to buy and activate your first ClickBaitPays campaign on a new level, step by step: log in, Buy Ad Campaigns (start on any level; MTG picks Level 4 at $300 USDT), a title of 30 characters and your link, Preview, activate the level once ($30 USDT at Level 4, it never expires), then click your 5 daily ads and save the ones you like. Up to 3 campaigns can run at once.',
-    't6': 'How to create a ClickBaitPays Login Ad, step by step: see where your ad shows when members log in, open Buy Login Ads, add a title that hooks (30 characters) and your link, preview it, tick both boxes and buy it for $20 USDT, for 30 days.',
-    't7': 'How to Pay It Forward on ClickBaitPays, step by step on your phone: open it from the menu, enter and check the username, the amount and a message, confirm with your Security PIN, and check Transfer complete.',
+    't6': 'How to create a ClickBaitPays Login Ad, step by step: see where your ad shows when members log in, open Buy Login Ads, add a title that hooks (30 characters) and your link, preview it, tick both boxes and buy it for $20 USDT, for 30 days. Plus: start on any level, and run up to 3 ad campaigns at once.',
+    't7': 'How to Pay It Forward on ClickBaitPays, step by step on your phone: open it from the menu, enter and check the username, the amount and a message, confirm with your Security PIN, and check Transfer complete. Plus: start on any level, and run up to 3 ad campaigns at once.',
 }
 
 
@@ -1266,17 +1266,22 @@ def p_tut(key):
         vcode = t.get('video', key)
         steps = ''.join(f'<li class="step"><span class="num">{i + 1}</span><div><h3>{a}</h3><p>{b}</p></div></li>' for i, (a, b) in enumerate(t['steps']))
         extra = ''
+        # round 4 (MTG, 29 Nov 2026): every ClickBaitPays video now says this, so its page does too
+        good = note('<b>Good to know: start on any level.</b> You don\'t have to begin at Level 1: if your budget allows, start higher. At higher levels each click pays more, '
+                    'and your ad is seen by the advertisers at that level. Up to 3 ad campaigns can run at the same time, at any levels, in any mix: Levels 1, 2 and 4, '
+                    'or all three at Level 5. Stagger them a week apart and one is always running: the official strategy video on the '
+                    '<a href="' + page_link('plan', here) + '">Compensation Plan</a> page explains it best.', 'info')
         if key == 't6':
             cmp_rows = [['Cost', '$20 USDT', 'From $13 USDT (Level 1)'], ['Runs for', '30 days', '12 click days'],
                         ['Who sees it', 'Every member, 30 seconds at login', 'Members clicking ads at that level'],
                         ['Pays you?', 'No, it buys views', 'Yes, once the level is activated']]
             extra = (sec('Login Ad or Ad Campaign?', table(['', 'Login Ad', 'Ad Campaign'], cmp_rows, 'Login Ads compared with Ad Campaigns', 'cmp'))
-                     + note('<b>Smart move.</b> Launching something new? A Login Ad puts it in front of every member for a whole month. Test different headlines over time, and keep the one that works best.', 'info'))
+                     + note('<b>Smart move.</b> Launching something new? A Login Ad puts it in front of every member for a whole month. Test different headlines over time, and keep the one that works best.', 'info') + good)
         if key == 't3':
-            extra = note('<b>Good to know.</b> Up to 3 ad campaigns can run at the same time, at any levels, in any mix. You can stagger them a week apart, so one is always running: the official strategy video on the <a href="' + page_link('plan', here) + '">Compensation Plan</a> page explains how.', 'info') + note('<b>The activation fee, once per level.</b> It unlocks earning from clicking at that level and never expires. These once-per-level fees also support the platform\'s sustainability.', 'layers')
+            extra = good + note('<b>The activation fee, once per level.</b> It unlocks earning from clicking at that level and never expires. These once-per-level fees also support the platform\'s sustainability.', 'layers')
         if key == 't7':
             extra = note('<b>Good to know.</b> A Pay It Forward transfer cannot be undone, and what a member receives is for their ad campaigns: they cannot withdraw it or send it on. '
-                         'A team member who only has rands, or is new to crypto, can pay you in cash while you pay it forward in USDT: only with people you know and trust.', 'info')
+                         'A team member who only has rands, or is new to crypto, can pay you in cash while you pay it forward in USDT: only with people you know and trust.', 'info') + good
         soon = note(t['soon'], 'film') if t.get('soon') else ''
         return (phead(key, here, t['h1'], t['lead'], V[key]['label'])
                 + two(vid(vcode, here, hero=playable(vcode)), side_box('In this tutorial', t['learn'], 'film'))

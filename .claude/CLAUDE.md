@@ -91,6 +91,10 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
 - **Tutorials:** Part 1 join and make your wallet (V3, pizza picture for the fee share); Part 2 fund with SOL from Binance, swap to
   MINT, the app tour (World walkthrough, robot icon, Me page). His notes are kept with the build; raw recordings never in the repo.
 - **Analogies: never taxis** (MTG, 28 Nov 2026). Use a fresh, universal picture per topic.
+- **Founder clips for Shorts and Reels (locked 29 Nov 2026, MTG: "Perfect, approved"):** one clip at a time from the founder Zoom call,
+  each with its thumbnail and a posting pack marked per platform; MTG posts it, then says when to make the next. The style, the rules
+  (no founder circle, no theme song, the link pill always on screen, the wide-phone end card ending on his screenshot) and the kit:
+  `tools/movemint-clips/README.md`. Clip 1 and clip 2 are out; next is clip 3 "Only You Can Open Your Wallet" (34:35).
 
 ## The favicon is the MTG TRIBE logo (MTG, 28 Nov 2026)
 

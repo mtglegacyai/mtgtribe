@@ -20,7 +20,7 @@ YT = 'bPdUpYZ1H8k'
 OFFICIAL = [('MoveMint Telegram chat', 'https://t.me/TheMoveMint'), ('MoveMint Telegram bot', 'https://t.me/TheMoveMintBot'), ('MoveMint Live', 'https://movemint.vip/live')]
 MEDIA = '/mint/media/'
 PREVIEW = os.environ.get('MINT_PREVIEW') == '1'
-TODAY = '2026-11-28'
+TODAY = '2026-11-29'
 
 def ver(rel):
     p = os.path.join(REPO, rel.lstrip('/'))
@@ -207,7 +207,7 @@ def page():
  <a class="btn btn-gold cta-sm" {R}>Get MINT {ic('arrow', 'go')}</a>
  <button class="menu-b" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drop">{ic('menu', 'i-open')}<svg class="ic i-close" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
 </div></header>
-<nav class="drop" id="drop" aria-label="Sections"><a href="#top">{ic('home')}Top</a><a href="#what">{ic('coins')}How MoveMint Pays</a><a href="#videos">{ic('play')}Videos</a><a href="#start">{ic('steps')}Start In 4 Steps</a><a href="#faq">{ic('help')}Questions</a><a href="#official">{ic('shield')}Official MoveMint Channels</a><a {R}>{ic('zap')}Get MINT With MTG's Invite</a></nav>
+<nav class="drop" id="drop" aria-label="Sections"><a href="#top">{ic('home')}Top</a><a href="#what">{ic('coins')}How MoveMint Pays</a><a href="#videos">{ic('play')}Videos</a><a href="#start">{ic('steps')}Start In 4 Steps</a><a href="#faq">{ic('help')}Questions</a><a href="#official">{ic('shield')}Official MoveMint Channels</a><a href="/mintcopy/">{ic('link')}Get This Website With Your Link</a><a {R}>{ic('zap')}Get MINT With MTG's Invite</a></nav>
 
 <main id="main">
 <section class="hero" id="top"><div class="wrap hero-in">
@@ -359,6 +359,7 @@ def page():
  <p class="slog">We learn best when we teach others.</p>
  <p class="sig">Let's Get This Crypto! 💪</p>
  <div class="fl"><strong>MTG 👑 | Your Digital Architect</strong><span>{STREAMS}</span>
+  <span>Want this guide with your own invite link on every button? <a href="/mintcopy/">Get your own MoveMint website</a> ($30 once-off).</span>
   <span>Official MoveMint website, for reference: <a href="https://movemint.vip" target="_blank" rel="noopener">movemint.vip</a></span></div>
  <p class="fine">© 2026 MTG. An independent guide by a MoveMint member, not official MoveMint material. Education only, not financial advice. Always do your own research.</p>
 </div></footer>

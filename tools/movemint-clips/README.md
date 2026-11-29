@@ -1,0 +1,47 @@
+# MoveMint founder clips (Shorts and Reels from the founder Zoom call)
+
+MTG's approved formula, locked on 29 Nov 2026 ("Perfect, approved"), clip 1 and clip 2 made with it. Not part of the website (`tools/` is excluded).
+
+## The locked style (what MTG approved, do not drift)
+
+- **Vertical 1080 x 1920, 30 fps**, about 30 to 45 seconds, the founder's own voice 6% faster, pauses, fillers ("you know"), stutters and
+  any money talk cut. Only lines where the founder is on camera (his own tile, never another attendee's name or face; a line that starts on
+  someone else's name card gets `vmin`, the first allowed frame, in the EDL).
+- **Frame 0 is the thumbnail and the hook:** three big Anton lines at the top, the founder on screen, the link pill in the bottom band;
+  after about 2.3 s the hook flies up into the title zone and the pill rises under it.
+- **The link pill `mtgtribe.com/mint` is on screen the whole time** with the bouncing 👉, a shine and a glow; it taps with a ripple on the end card.
+- **Title zone** (top, y 288 to 464) flips to whatever matters right now (items, names, key phrases), Title Case, an emoji per state.
+- **Founder near full screen** (935 x 1676 at 40,142, sharpened 4x with Real-ESRGAN general x4v3, denoise 0.6), punch-ins on cuts.
+- **Captions:** Montserrat 900, 1 to 3 words, each word pops in when said, key words gold, emoji on key words, bottom of the safe band.
+- **3D and 2D cutaways that show each idea** (three.js, studio lighting, gold, silver, coins, phones, maps), the founder keeps talking off
+  screen. **No founder circle** (MTG removed it, 29 Nov 2026).
+- **End card:** "Watch Every Video / And The 4 Simple Steps 👇", the pill, and a **wide gold phone (692 px)** with a browser bar
+  `mtgtribe.com/mint` showing the real page at MTG's own phone size (351 x 573 css px): the hero, then a slow 71 px scroll that ends exactly
+  like MTG's screenshot (header, headline, trailer, OFFICIAL line, bottom bar). Layers in `stage-assets/site/` (`common/page-layers.js`).
+- **Sound:** only the four signature sounds (whoosh, tick, pop, click), **no theme song on these clips** (MTG, 29 Nov 2026), a calm outro
+  composed in `common/mix.py` (pad, bells, air), about 6 dB under the voice, fading to silence on the last frame. Master -14 LUFS, TP -1.5.
+- Honest: no amounts, no price talk, tokenized stocks follow the real share price, Mint Points can turn into MINT when approved.
+
+## Every clip ships with
+
+A thumbnail (`cover.html`, 1080 x 1920, key text inside the 3:4 grid crop y 240 to 1680) and a posting pack marked per platform
+(YouTube Shorts title and description, TikTok, Instagram Reels, Facebook Reels, Telegram status under 200 characters): plain text code
+blocks, label, blank line, `👉 mtgtribe.com/mint 👈`, one calm line, his signature, hashtags last (`clipN/pack.py` checks dashes and lengths).
+
+## Rebuild
+
+Needs: the call video (MTG's Drive file `1Umae7dNPcwuuZWg90c3KsKjW6dQSlIrt`, 640 x 344, founder tile at x 223 to 415), ffmpeg,
+`pip install faster-whisper torch` (CPU), the Real-ESRGAN weights `realesr-general-x4v3.pth` and `realesr-general-wdn-x4v3.pth`
+(github.com/xinntao/Real-ESRGAN releases v0.2.5.0) next to `common/sr/srvgg.py`, and in the stage folder
+`npm install three@0.160.0 @fontsource/montserrat@5.0.19`. The scripts still carry the scratchpad paths of the session that made them:
+change them to your folders (`mix.py` imports `common/mtg_ending.py` for the four sounds).
+
+1. Pick lines from `founder-call-transcript.txt`, check every second is the founder's tile, write `edl.json` (source seconds) with cut
+   points on quiet spots (loudness at 20 ms steps).
+2. `cut.py` (audio sped 1.06, frames named by source frame), `up.py` (sharpen), Whisper on `talk_raw.wav` -> `words_raw.json`.
+3. `gen_tl.py` -> `stage/timeline.js` and `mixcues.json`; the stage is served over http (`python3 -m http.server`) because of ES modules.
+4. `render.js test t1,t2,...` to look, `mix.py`, `build.sh` (4 render workers, then x264 CRF 17), `qa.py` (speech to text, loudness, contact sheet).
+5. `cover.js` for the thumbnail, `pack.py` for the posting pack.
+
+Clip 1 "Stocks Dropped In Your Wallet" (clip1/), clip 2 "Why He Built MoveMint" (clip2/). Next on MTG's list: clip 3 "Only You Can Open
+Your Wallet" (34:35), then the push-ups, "nothing to claim, sell any time" (11:59), "check every drop yourself" (54:21).

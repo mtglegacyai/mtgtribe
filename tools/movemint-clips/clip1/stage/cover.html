@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<style>
+@font-face{font-family:'Anton';src:url(Anton-Regular.ttf)}
+@font-face{font-family:'Pop';font-weight:700;src:url(Poppins-Bold.ttf)}
+@font-face{font-family:'Pop';font-weight:600;src:url(Poppins-SemiBold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#020807}
+body{position:relative;color:#fff;font-family:'Pop','Noto Color Emoji',sans-serif}
+#bg{position:absolute;inset:0;background:radial-gradient(760px 620px at 50% 50%,rgba(64,228,168,.30),transparent 70%),radial-gradient(640px 520px at 50% 76%,rgba(255,213,107,.18),transparent 70%),radial-gradient(900px 500px at 50% 0%,rgba(64,228,168,.12),transparent 70%),linear-gradient(180deg,#041a15,#020807)}
+#bg:before{content:'';position:absolute;inset:0;opacity:.10;background-image:linear-gradient(rgba(64,228,168,1) 1px,transparent 1px),linear-gradient(90deg,rgba(64,228,168,1) 1px,transparent 1px);background-size:54px 54px;-webkit-mask-image:radial-gradient(ellipse at 50% 55%,#000 25%,transparent 70%)}
+#glow{position:absolute;left:540px;top:900px;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(255,213,107,.42),rgba(64,228,168,.18) 45%,transparent 70%)}
+canvas{position:absolute;left:0;top:0}
+#k{position:absolute;left:0;width:1080px;top:262px;text-align:center;font:700 46px 'Pop','Noto Color Emoji';letter-spacing:6px;color:#cbfb61;text-shadow:0 4px 18px rgba(0,0,0,.8)}
+#h{position:absolute;left:0;width:1080px;top:330px;text-align:center;font-family:'Anton','Noto Color Emoji';text-transform:uppercase;line-height:.98}
+#h .a{font-size:150px;color:#fff;text-shadow:0 10px 34px rgba(0,0,0,.8)}
+#h .b{font-size:150px;background:linear-gradient(90deg,#40e4a8,#cbfb61 55%,#ffd56b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 30px rgba(0,0,0,.7))}
+#pw{position:absolute;left:0;width:1080px;top:1470px;display:flex;justify-content:center;align-items:center;gap:16px}
+#hand{font:400 84px 'Noto Color Emoji';filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+#pill{border-radius:999px;padding:5px;background:linear-gradient(90deg,#40e4a8,#cbfb61 50%,#ffd56b);box-shadow:0 0 50px rgba(203,251,97,.55),0 14px 34px rgba(0,0,0,.6)}
+#pin{border-radius:999px;background:linear-gradient(180deg,#0b2a24,#04120f);padding:14px 46px 18px;font:700 66px 'Pop';white-space:nowrap}
+#pin i{font-style:normal;color:#cbfb61}
+</style></head><body>
+<div id="bg"></div><div id="glow"></div><canvas id="gl" width="1080" height="1920"></canvas>
+<div id="k">THE FOUNDER EXPLAINS</div>
+<div id="h"><div class="a">Stocks Dropped</div><div class="b">In Your Wallet?</div></div>
+<div id="pw"><span id="hand">👉</span><div id="pill"><div id="pin">mtgtribe.com<i>/mint</i></div></div></div>
+<script src="timeline.js"></script>
+<script type="module">
+import { createWorld } from './scene3d.js';
+await document.fonts.load('400 40px Anton'); await document.fonts.load('700 40px Pop'); await document.fonts.load('600 40px Pop'); await document.fonts.load('40px "Noto Color Emoji"');
+const w = createWorld(document.getElementById('gl')); w.cover(); window.READY = true;
+</script></body></html>

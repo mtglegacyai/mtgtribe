@@ -22,12 +22,14 @@
     $$('.field', OF).forEach(function (f) { f.classList.remove('err'); });
     var bad = $$('[required]', OF).filter(function (x) { return !x.value.trim(); });
     var ref = $('[name="ref"]', OF), rv = ref.value.trim();
-    if (rv && !/movemint\.vip\/\S+/i.test(rv)) bad.push(ref);                 // their MoveMint buy link: app.movemint.vip/buy/theirname
+    if (rv && !/movemint\.vip\/\S+/i.test(rv)) bad.push(ref);
+    var ios = $('[name="ios"]', OF), iv = ios ? ios.value.trim() : '';
+    if (iv && !/^https?:\/\/\S+/i.test(iv)) bad.push(ios);                 // their MoveMint buy link: app.movemint.vip/buy/theirname
     if (bad.length) { bad.forEach(function (x) { var f = x.closest('.field'); if (f) f.classList.add('err'); }); bad[0].focus(); toast(bad[0] === ref ? 'Please paste your MoveMint buy link (app.movemint.vip/buy/yourname)' : 'Please complete the highlighted fields'); return; }
     function v(n) { var x = $('[name="' + n + '"]', OF); return x ? x.value.trim() : ''; }
     var pay = $('[name="pay"]:checked', OF);
     var lines = ['Hi MTG, I would like to order my own MoveMint website ($' + C.price + ' once-off, paid after it is built).', '',
-      'Name: ' + v('name'), 'Page address: ' + C.at + (slugify(v('slug')) || '(to agree)'), 'My MoveMint buy link: ' + rv,
+      'Name: ' + v('name'), 'Page address: ' + C.at + (slugify(v('slug')) || '(to agree)'), 'My MoveMint buy link: ' + rv, 'My iPhone app invite link: ' + (iv || '-'),
       'My WhatsApp number: ' + v('wa'), 'My WhatsApp group link: ' + (v('group') || 'none yet'),
       'TikTok: ' + (v('tiktok') || '-'), 'Facebook: ' + (v('fb') || '-'), 'YouTube: ' + (v('yt') || '-'), 'Telegram: ' + (v('tg') || '-'), 'Instagram: ' + (v('ig') || '-'),
       'How I would like to pay: ' + (pay ? pay.value : 'to agree on WhatsApp'), 'Notes: ' + (v('notes') || '-'), '',

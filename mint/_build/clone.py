@@ -30,7 +30,8 @@ def load(slug):
     C = json.load(open(os.path.join(CLIENTS, slug + '.json')))
     assert re.fullmatch(r'[a-z0-9]{2,24}', C['slug']), 'slug: letters and numbers only'
     assert re.match(r'^https://app\.movemint\.vip/\S+$', C['buy']), 'buy link must be an app.movemint.vip link'
-    C.setdefault('group', ''); C.setdefault('socials', {})
+    C.setdefault('group', ''); C.setdefault('socials', {}); C.setdefault('ios', '')
+    assert not C['ios'] or re.match(r'^https://\S+$', C['ios']), 'ios: their MoveMint World iPhone app invite link (https://...)'
     return C
 
 def swap(s, old, new, n=1):
@@ -123,6 +124,15 @@ def page(C):
     chk = '<a class="lk" href="#official">official bot or on MoveMint Live</a>.</span></p></li>'
     s = swap(s, chk, chk.replace('</li>', f'\n   <p class="ownweb">{B.ic("link")}<span>Want a page like this for your own buy link? <a class="lk" href="{order}">Get your own MoveMint website</a> ($30 once-off).</span></p></li>'))
 
+    # ---- their MoveMint World iPhone app invite link, when they gave one (themovemintapp.com/i/<code>)
+    if C['ios']:
+        I = f'href="{B.esc(C["ios"])}" target="_blank" rel="sponsored noopener"'
+        ph = B.ic('phone')
+        s = swap(s, f'<a href="{order}">{B.ic("link")}Get Your Own Website Like This</a>', f'<a {I}>{ph}iPhone App With {B.esc(NS)} Invite</a><a href="{order}">{B.ic("link")}Get Your Own Website Like This</a>')
+        s = swap(s, '\n  <p class="micro">', f'\n  <p class="iosl">{ph}<span>On iPhone? <a class="lk" {I}>Get the MoveMint World app with {B.esc(NS)} invite</a></span></p>\n  <p class="micro">')
+        s = swap(s, 'Watch Part 1 (5:11)</button></div>', f'Watch Part 1 (5:11)</button><a class="btn btn-ghost" {I}>{ph}iPhone App</a></div>')
+        s = swap(s, 'The MoveMint World app is on the App Store for iPhone and iPad.', f'The MoveMint World app is on the App Store for iPhone and iPad: <a class="lk" {I}>get it with {B.esc(NS)} invite</a>.')
+        s = swap(s, '<span class="lbl">Copy Invite Link</span></button>', f'<span class="lbl">Copy Invite Link</span></button><a class="btn btn-ghost" {I}>{ph}<span class="lbl">Get The iPhone App</span></a>')
     # ---- footer: theirs, no MTG socials, slogans or streams; the order form, calm
     s = re.sub(r'<footer class="foot">.*?</footer>', lambda m: footer(C, order), s, count=1, flags=re.S)
     return s
@@ -147,7 +157,9 @@ CSS = ('.ownweb{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;pad
        '.ownsite{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin:18px auto 6px;max-width:640px;padding:14px 16px;border-radius:16px;'
        'background:rgba(203,251,97,.06);box-shadow:inset 0 0 0 1px rgba(203,251,97,.3);color:var(--soft);font-weight:700;text-align:center}'
        '.ownsite>span{display:flex;align-items:center;gap:8px}.ownsite .ic{width:18px;height:18px;color:var(--lime);flex:none}'
-       '.top .logo{border-radius:50%}')
+       '.top .logo{border-radius:50%}'
+       '.iosl{display:flex;align-items:flex-start;gap:8px;margin:14px 0 0;color:var(--soft);font-weight:700;font-size:.95rem;line-height:1.45}'
+       '.iosl .ic{flex:none;width:18px;height:18px;margin-top:2px;color:var(--lime)}.iosl span{min-width:0}')
 
 # MTG may only appear in these places on a client page: shared code names, his order form, his YouTube channel's founder call.
 ALLOWED = [r"location\.hostname==='mtgtribe\.com'", r'window\.MTGV', r'MTG_PREVIEW', r'mtg-player', r'__mtgUD', r'class="vid mtgp', r'\.mtgp', r'"mtgp"', r'mtgp\b']

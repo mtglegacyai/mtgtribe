@@ -75,6 +75,7 @@
   <fieldset class="key"><legend><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-link"/></svg>Your MoveMint Buy Link <span class="must">Most Important</span></legend>
    <div class="field"><label for="o-ref">Paste your MoveMint buy link <i>*</i></label><input id="o-ref" name="ref" type="text" placeholder="https://app.movemint.vip/buy/yourname" autocomplete="off" required inputmode="url"><small>Every Get MINT and Join button on your page will use it, so the people who join from your page are linked to you.</small></div>
    <ol class="findlink" aria-label="Where to find your buy link"><li><b>1</b><span>Open the MoveMint app and go to your <b>Wallet</b></span></li><li><b>2</b><span>Tap <b>Buy link</b> at the top</span></li><li><b>3</b><span>Tap <b>Copy my buy link</b> and paste it above</span></li></ol>
+   <div class="field"><label for="o-ios">Your MoveMint World iPhone app invite link (optional)</label><input id="o-ios" name="ios" type="text" placeholder="https://themovemintapp.com/i/..." autocomplete="off" inputmode="url"><small>If you have one. Your page then gets an iPhone App button with your invite.</small></div>
   </fieldset>
   <fieldset><legend><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-users"/></svg>Your Group And Socials</legend>
    <div class="field"><label for="o-group">Your WhatsApp group link (optional)</label><input id="o-group" name="group" type="text" placeholder="https://chat.whatsapp.com/..." autocomplete="off" inputmode="url"><small>No group yet? You can add it later.</small></div>
@@ -260,12 +261,14 @@
     $$('.field', OF).forEach(function (f) { f.classList.remove('err'); });
     var bad = $$('[required]', OF).filter(function (x) { return !x.value.trim(); });
     var ref = $('[name="ref"]', OF), rv = ref.value.trim();
-    if (rv && !/movemint\.vip\/\S+/i.test(rv)) bad.push(ref);                 // their MoveMint buy link: app.movemint.vip/buy/theirname
+    if (rv && !/movemint\.vip\/\S+/i.test(rv)) bad.push(ref);
+    var ios = $('[name="ios"]', OF), iv = ios ? ios.value.trim() : '';
+    if (iv && !/^https?:\/\/\S+/i.test(iv)) bad.push(ios);                 // their MoveMint buy link: app.movemint.vip/buy/theirname
     if (bad.length) { bad.forEach(function (x) { var f = x.closest('.field'); if (f) f.classList.add('err'); }); bad[0].focus(); toast(bad[0] === ref ? 'Please paste your MoveMint buy link (app.movemint.vip/buy/yourname)' : 'Please complete the highlighted fields'); return; }
     function v(n) { var x = $('[name="' + n + '"]', OF); return x ? x.value.trim() : ''; }
     var pay = $('[name="pay"]:checked', OF);
     var lines = ['Hi MTG, I would like to order my own MoveMint website ($' + C.price + ' once-off, paid after it is built).', '',
-      'Name: ' + v('name'), 'Page address: ' + C.at + (slugify(v('slug')) || '(to agree)'), 'My MoveMint buy link: ' + rv,
+      'Name: ' + v('name'), 'Page address: ' + C.at + (slugify(v('slug')) || '(to agree)'), 'My MoveMint buy link: ' + rv, 'My iPhone app invite link: ' + (iv || '-'),
       'My WhatsApp number: ' + v('wa'), 'My WhatsApp group link: ' + (v('group') || 'none yet'),
       'TikTok: ' + (v('tiktok') || '-'), 'Facebook: ' + (v('fb') || '-'), 'YouTube: ' + (v('yt') || '-'), 'Telegram: ' + (v('tg') || '-'), 'Instagram: ' + (v('ig') || '-'),
       'How I would like to pay: ' + (pay ? pay.value : 'to agree on WhatsApp'), 'Notes: ' + (v('notes') || '-'), '',

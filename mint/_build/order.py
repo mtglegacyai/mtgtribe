@@ -112,6 +112,7 @@ def page():
   <fieldset class="key"><legend>{ic('link')}Your MoveMint Buy Link <span class="must">Most Important</span></legend>
    {f('ref', 'Paste your MoveMint buy link', 'https://app.movemint.vip/buy/yourname', True, 'Every Get MINT and Join button on your page will use it, so the people who join from your page are linked to you.', mode='url')}
    <ol class="findlink" aria-label="Where to find your buy link"><li><b>1</b><span>Open the MoveMint app and go to your <b>Wallet</b></span></li><li><b>2</b><span>Tap <b>Buy link</b> at the top</span></li><li><b>3</b><span>Tap <b>Copy my buy link</b> and paste it above</span></li></ol>
+   {f('ios', 'Your MoveMint World iPhone app invite link (optional)', 'https://themovemintapp.com/i/...', hint='If you have one. Your page then gets an iPhone App button with your invite.', mode='url')}
   </fieldset>
   <fieldset><legend>{ic('users')}Your Group And Socials</legend>
    {f('group', 'Your WhatsApp group link (optional)', 'https://chat.whatsapp.com/...', hint='No group yet? You can add it later.', mode='url')}

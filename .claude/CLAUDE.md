@@ -95,6 +95,16 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
   each with its thumbnail and a posting pack marked per platform; MTG posts it, then says when to make the next. The style, the rules
   (no founder circle, no theme song, the link pill always on screen, the wide-phone end card ending on his screenshot) and the kit:
   `tools/movemint-clips/README.md`. Clip 1 and clip 2 are out; next is clip 3 "Only You Can Open Your Wallet" (34:35).
+- **Client copies of the MoveMint guide (MTG, 29 Nov 2026):** order form mtgtribe.com/mintcopy ($30), each copy at mtgtribe.com/mint/theirname with the
+  client's invite link on every button, the MoveMint logo top left and "Theirname / MINT guide" as the brand text. **Never search-optimise a client copy**
+  ("I do not want to compete with my clients ... only my pages to be optimized"): `noindex, nofollow` (no canonical to his page: Google reads noindex plus a
+  cross-page canonical as mixed signals), no structured data, no sitemap or video sitemap entry, not in llms.txt. The tutorials on client copies are neutral versions (no MTG link, username or name, soft
+  music instead of his theme song, "use the link of the person who shared this video"), so they never need editing per client.
+  **The template (29 Nov 2026):** `mint/_build/clone.py <slug>` with `mint/_build/clients/<slug>.json` (name, buy link, optional group and socials)
+  writes `mint/<slug>/index.html` and its social preview; `_demo.json` is the preview-only demo. It builds MTG's own page and swaps every MTG part
+  (each swap checked, and it stops if MTG's link, name, logo or covers are left). MTG's order form appears on client pages in three calm places
+  (menu, step 4, footer) as `/mintcopy/?from=<slug>`, and the WhatsApp order then says "Found on: mtgtribe.com/mint/<slug>". The order form asks
+  for the client's **buy link** first (MTG: "the most important link"), with where to find it (Wallet, Buy link, Copy my buy link).
 
 ## The favicon is the MTG TRIBE logo (MTG, 28 Nov 2026)
 

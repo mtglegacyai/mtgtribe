@@ -1,0 +1,113 @@
+[
+ {
+  "note": "username typing: header, card name, field, is-yours line (page anchored on the avatar) (also when the page scrolls back up, to 286 s)",
+  "k0": 3550,
+  "k1": 4300,
+  "ref": 3570,
+  "anchor": [
+   50,
+   270,
+   170,
+   440
+  ],
+  "boxes": [
+   [
+    140,
+    140,
+    450,
+    182
+   ],
+   [
+    235,
+    278,
+    520,
+    352
+   ],
+   [
+    55,
+    556,
+    420,
+    606
+   ],
+   [
+    60,
+    640,
+    330,
+    674
+   ]
+  ]
+ },
+ {
+  "note": "name typing: username field, is-yours line, name field (anchored on the Join MoveMint button)",
+  "k0": 3865,
+  "k1": 4125,
+  "ref": 3945,
+  "anchor": [
+   40,
+   548,
+   550,
+   632
+  ],
+  "boxes": [
+   [
+    55,
+    196,
+    420,
+    242
+   ],
+   [
+    60,
+    280,
+    330,
+    312
+   ],
+   [
+    55,
+    402,
+    470,
+    452
+   ]
+  ]
+ },
+ {
+  "note": "browser tab title Join mt... (fixed chrome, matched in place)",
+  "k0": 3100,
+  "k1": 6900,
+  "ref": 3570,
+  "anchor": [
+   188,
+   86,
+   318,
+   114
+  ],
+  "boxes": [
+   [
+    188,
+    86,
+    318,
+    114
+   ]
+  ],
+  "fixed": true
+ },
+ {
+  "note": "cut-off heading WITH MTGTRIBE at the top while adding SOL (anchored on the invited-you line)",
+  "k0": 7700,
+  "k1": 7900,
+  "ref": 7770,
+  "anchor": [
+   190,
+   118,
+   312,
+   142
+  ],
+  "boxes": [
+   [
+    245,
+    60,
+    562,
+    92
+   ]
+  ]
+ }
+]

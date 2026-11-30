@@ -358,8 +358,8 @@ def page():
  </ul>
  <p class="slog">We learn best when we teach others.</p>
  <p class="sig">Let's Get This Crypto! 💪</p>
+ <a class="ownsite" href="{('https://mtgtribe.com' if PREVIEW else '')}/mintcopy/"><span>{ic('spark')}Want a website like this, with your own buy link on every button?</span><span class="btn btn-ghost cta-sm">{ic('link')}<span class="lbl">Get Your Own MoveMint Website</span></span></a>
  <div class="fl"><strong>MTG 👑 | Your Digital Architect</strong><span>{STREAMS}</span>
-  <span>Want this guide with your own invite link on every button? <a href="/mintcopy/">Get your own MoveMint website</a> ($30 once-off).</span>
   <span>Official MoveMint website, for reference: <a href="https://movemint.vip" target="_blank" rel="noopener">movemint.vip</a></span></div>
  <p class="fine">© 2026 MTG. An independent guide by a MoveMint member, not official MoveMint material. Education only, not financial advice. Always do your own research.</p>
 </div></footer>

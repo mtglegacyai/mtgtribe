@@ -131,7 +131,10 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
   file until he says so** (he has not decided). Mr. Live pays in SOL: once he is happy, MTG sends him his Solana wallet address.
   **Second client, Aston** (live 30 Nov 2026, MTG: "Put it live"): mtgtribe.com/mint/aston (`aston.json`; MTG chose the short address and name,
   his buy link stays app.movemint.vip/buy/successwithaston), iPhone link BL-EV5M, his Telegram t.me/successwithaston in the footer; no WhatsApp
-  number or photo on the page. He pays $30 in USDT BEP20.
+  number or photo on the page. He pays $30 in SOL (MTG sends his Solana address).
+  **30 Nov 2026 (MTG):** the order form's payment options are USDT (BEP20), USDT (TRC20) and **SOL (Solana)** (rand by bank transfer removed),
+  and the "Want a website like this, with your own buy link on every button?" card is on MTG's /mint page too, the **whole card one link** to the
+  order form (`a.ownsite` in mint.css; client copies link to `/mintcopy/?from=<slug>`).
   **Merge main before every pull request** (29 Nov 2026): a ClickBaitPays merge built on an old copy of main (#147) removed the MoveMint
   client copies, the order form update and the Part 2 photo fix from the live site; they were restored in the next pull request.
   Before opening a PR, run `git fetch origin main && git merge origin/main` and check the PR's file list holds only your own work.

@@ -151,16 +151,13 @@ def footer(C, order):
  <img class="flogo" src="{B.a('/mint/img/movemint-logo-192.webp')}" width="96" height="96" alt="MoveMint logo" loading="lazy" decoding="async">
  {f'<ul class="socs" aria-label="Follow {esc(N)}">{socs}</ul>' if socs else ''}
  <p class="slog">{esc(N)} · MoveMint Guide</p>
- <div class="ownsite"><span>{ic('spark')}Want a website like this, with your own buy link on every button?</span><a class="btn btn-ghost cta-sm" href="{order}">{ic('link')}<span class="lbl">Get Your Own MoveMint Website</span></a></div>
+ <a class="ownsite" href="{order}"><span>{ic('spark')}Want a website like this, with your own buy link on every button?</span><span class="btn btn-ghost cta-sm">{ic('link')}<span class="lbl">Get Your Own MoveMint Website</span></span></a>
  <div class="fl"><span>Official MoveMint website, for reference: <a href="https://movemint.vip" target="_blank" rel="noopener">movemint.vip</a></span></div>
  <p class="fine">© 2026 {esc(N)}. An independent guide by a MoveMint member, not official MoveMint material. Education only, not financial advice. Always do your own research.</p>
 </div></footer>'''
 
 CSS = ('.ownweb{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:12px 14px;border-radius:14px;background:rgba(203,251,97,.06);box-shadow:inset 0 0 0 1px rgba(203,251,97,.3);color:var(--soft);font-size:.95rem;line-height:1.5}'
        '.ownweb .ic{flex:none;width:18px;height:18px;margin-top:3px;color:var(--lime)}'
-       '.ownsite{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin:18px auto 6px;max-width:640px;padding:14px 16px;border-radius:16px;'
-       'background:rgba(203,251,97,.06);box-shadow:inset 0 0 0 1px rgba(203,251,97,.3);color:var(--soft);font-weight:700;text-align:center}'
-       '.ownsite>span{display:flex;align-items:center;gap:8px}.ownsite .ic{width:18px;height:18px;color:var(--lime);flex:none}'
        '.top .logo{border-radius:50%}'
        '.sample-bar{background:linear-gradient(90deg,rgba(255,213,107,.16),rgba(203,251,97,.12));box-shadow:inset 0 -1px 0 rgba(255,213,107,.4)}'
        '.sample-bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-block:12px;color:var(--soft);font-size:.92rem;line-height:1.45}'

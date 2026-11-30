@@ -1,0 +1,12 @@
+Scene spell: on screen from 100.64 to 103.82 (3.2 s, edited video time).
+
+Cue times (C.<name> in the scene code; the moment Scott says the word):
+  l: [100.952, 101.01, 101.124, 101.295, 101.6, 101.905, 102.762, 103.41]
+
+Chapter title shown ABOVE the card (outside it) during this scene:
+  from 84.91: How He Found MoveMint 🔎
+
+What Scott says around it (word@time):
+  token@99.71 called@100.04 MVMT,@100.36 M@100.95 -O@101.01 -V@101.12 -E@101.30 -M@101.60
+  -I@101.91 -N@102.76 -T.@103.41
+  Now@103.85 you'll@103.89 understand@104.27

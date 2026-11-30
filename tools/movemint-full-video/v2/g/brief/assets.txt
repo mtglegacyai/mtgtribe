@@ -1,0 +1,14 @@
+Scene assets: on screen from 215.77 to 224.18 (8.4 s, edited video time).
+
+Cue times (C.<name> in the scene code; the moment Scott says the word):
+  a: [217.486, 218.19, 219.124, 219.886, 221.905, 223.009]
+
+Chapter title shown ABOVE the card (outside it) during this scene:
+  from 184.74: Fees Buy Tokenized Stocks 📈
+  from 215.85: Stocks, Gold, Silver And Stablecoins 🪙
+
+What Scott says around it (word@time):
+  are@214.93 used@215.16 to@215.68 buy@215.96 tokenized@216.25 assets@216.88 like@217.28 stocks@217.49
+  and@217.87 bonds@218.19 and@218.65 gold@219.12 and@219.47 silver@219.89 and@220.23 stable@220.82
+  coins@221.28 like@221.60 USDT,@221.91 USDC.@223.01
+  So@224.25 the@224.50 gas@224.67

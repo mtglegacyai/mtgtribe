@@ -94,7 +94,16 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
 - **Founder clips for Shorts and Reels (locked 29 Nov 2026, MTG: "Perfect, approved"):** one clip at a time from the founder Zoom call,
   each with its thumbnail and a posting pack marked per platform; MTG posts it, then says when to make the next. The style, the rules
   (no founder circle, no theme song, the link pill always on screen, the wide-phone end card ending on his screenshot) and the kit:
-  `tools/movemint-clips/README.md`. Clip 1 and clip 2 are out; next is clip 3 "Only You Can Open Your Wallet" (34:35).
+  `tools/movemint-clips/README.md`. Clip 1 and clip 2 are out; clip 3 "Even The Founder Can't Open Your Wallet" was made and approved 30 Nov 2026 (MTG: "Perfect");
+  clip 4 "AI Checks Every Push-Up, But The Workout Is Optional" made 30 Nov 2026 (MTG: "boring ... more or less the same thing");
+  **clip 5 "He Got Rug Pulled. So He Built This." (30 Nov 2026, MTG: "Build the best one, I trust your call") is a story with a new
+  cinematic format** (cold open on a 3D rug pull, a dictionary card, kinetic MOVEMENT to MOVEMINT, a warm ending): pick each next clip by what
+  it makes people feel, not by which feature is left, and vary the format (README "Clip 5"). Still open: "I could pump it, I won't" (1:01:00).
+- **Full video from Scott's explainer (30 Nov 2026, approved and published by MTG: "Too nice, I love this one, keep choosing only the best
+  moments like this one"):** MTG's WhatsApp video of Scott (a MoveMint holder) rebuilt
+  as a 9:17 vertical video: framed card, hook, 27 chapter titles, 14 graphics, word captions, the link pill, his Part 2 signature ending
+  (no new credits). Price talk, his 10% bonus and "send in $300" are cut. The clean (unbranded) version and the next video wait until MTG says he is ready:
+  `tools/movemint-full-video/README.md`.
 - **Client copies of the MoveMint guide (MTG, 29 Nov 2026):** order form mtgtribe.com/mintcopy ($30), each copy at mtgtribe.com/mint/theirname with the
   client's invite link on every button, the MoveMint logo top left and "Theirname / MINT guide" as the brand text. **Never search-optimise a client copy**
   ("I do not want to compete with my clients ... only my pages to be optimized"): `noindex, nofollow` (no canonical to his page: Google reads noindex plus a
@@ -116,6 +125,13 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
   Part 1 ends "Thank you for watching this video, and I'll see you in the next one.", Part 2 "Thank you for watching this video.",
   "for most people" (V3, one request). How: `tools/movemint-neutral/WHITE-LABEL.md` and `white/`. Later, if many people order:
   client copies may move to their own domain (movemintguide.com looked unregistered), Mr. Live's too.
+  **Terms (MTG, 29 Nov 2026):** $30 once-off; if the copies move to their own domain, new copies will be $50, and Mr. Live (the first
+  client) moves with them at no extra cost, told first. **5 free edits per copy, never unlimited** (MTG: so people don't abuse it): only
+  ClickBaitPays copies get unlimited free edits. MTG named one possible domain to us: **do not write that name in any message, page or
+  file until he says so** (he has not decided). Mr. Live pays in SOL: once he is happy, MTG sends him his Solana wallet address.
+  **Second client, Aston** (live 30 Nov 2026, MTG: "Put it live"): mtgtribe.com/mint/aston (`aston.json`; MTG chose the short address and name,
+  his buy link stays app.movemint.vip/buy/successwithaston), iPhone link BL-EV5M, his Telegram t.me/successwithaston in the footer; no WhatsApp
+  number or photo on the page. He pays $30 in USDT BEP20.
   **Merge main before every pull request** (29 Nov 2026): a ClickBaitPays merge built on an old copy of main (#147) removed the MoveMint
   client copies, the order form update and the Part 2 photo fix from the live site; they were restored in the next pull request.
   Before opening a PR, run `git fetch origin main && git merge origin/main` and check the PR's file list holds only your own work.

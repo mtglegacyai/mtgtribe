@@ -1,0 +1,14 @@
+Scene tick: on screen from 196.91 to 203.33 (6.4 s, edited video time).
+
+Cue times (C.<name> in the scene code; the moment Scott says the word):
+  t: [197.771, 198.705, 199.562, 200.743, 202.114]
+  all: 203.143
+
+Chapter title shown ABOVE the card (outside it) during this scene:
+  from 184.74: Fees Buy Tokenized Stocks 📈
+
+What Scott says around it (word@time):
+  right?@196.99
+  You@197.14 might@197.31 see@197.47 Nvidia@197.77 stock@198.13 or@198.46 Coinbase@198.71 stock@198.97
+  or@199.33 Meta@199.56 stock@199.73 or@200.13 McDonald's@200.74 or@201.92 GameStop,@202.11 whatever.@202.72
+  All@203.14 the@203.73

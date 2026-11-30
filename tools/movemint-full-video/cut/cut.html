@@ -1,0 +1,245 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Anton';src:url(../fonts/Anton-Regular.ttf)}
+@font-face{font-family:'Pop';font-weight:700;src:url(../fonts/Poppins-Bold.ttf)}
+@font-face{font-family:'Mont';font-weight:900;src:url(../fonts/Montserrat-Black.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:832px;height:1480px;overflow:hidden;background:#031410}
+body{position:relative;color:#fff;font-family:'Pop','Noto Color Emoji',sans-serif}
+#bg{position:absolute;inset:0;background:radial-gradient(620px 520px at 50% 38%,rgba(64,228,168,.22),transparent 70%),radial-gradient(520px 420px at 50% 85%,rgba(255,213,107,.10),transparent 70%),linear-gradient(180deg,#05211b,#020a08)}
+#bg:before{content:'';position:absolute;inset:0;opacity:.09;background-image:linear-gradient(rgba(64,228,168,1) 1px,transparent 1px),linear-gradient(90deg,rgba(64,228,168,1) 1px,transparent 1px);background-size:52px 52px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 72%)}
+#root{position:absolute;inset:0}
+.a{position:absolute}
+.e{font-family:'Noto Color Emoji';font-weight:400}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:14px;padding:14px 28px;border-radius:999px;background:rgba(8,40,34,.92);border:3px solid rgba(64,228,168,.6);font:700 40px 'Pop','Noto Color Emoji';white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,.45);transform-origin:50% 50%}
+.chip.g{border-color:#ffd56b;color:#ffd56b}.chip.r{border-color:#ff4d5e;color:#ff8f9a;background:rgba(40,6,10,.92)}.chip.l{background:#cbfb61;color:#03110d;border-color:#cbfb61}
+.h{position:absolute;left:0;width:832px;text-align:center;font:400 96px/1 'Anton','Noto Color Emoji';text-transform:uppercase;letter-spacing:1px;text-shadow:0 8px 26px rgba(0,0,0,.6)}
+.h .gr{background:linear-gradient(90deg,#40e4a8,#cbfb61 55%,#ffd56b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lab{position:absolute;left:0;width:832px;text-align:center;font:700 34px 'Pop';letter-spacing:6px;color:#cbfb61;text-transform:uppercase}
+.card{position:absolute;border-radius:34px;background:linear-gradient(180deg,#0f3029,#071814);border:3px solid rgba(64,228,168,.45);box-shadow:0 18px 40px rgba(0,0,0,.5);transform-origin:50% 50%}
+.stamp{position:absolute;padding:14px 34px;border:10px solid #ff3b4e;border-radius:24px;font:400 120px/1 'Anton';color:#ff3b4e;letter-spacing:3px;background:rgba(20,2,4,.6);box-shadow:0 0 50px rgba(255,59,78,.45);white-space:nowrap;transform-origin:50% 50%}
+.coin{position:absolute;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#ffc552 55%,#a8701a);border:4px solid #7a4f0c;display:flex;align-items:center;justify-content:center;font:700 22px 'Pop';color:#5a3a06;box-shadow:0 8px 18px rgba(0,0,0,.45)}
+.coin.m{background:radial-gradient(circle at 35% 30%,#d6fff0,#40e4a8 55%,#16936a);border-color:#0b5e43;color:#03251b}
+.phone{position:absolute;border-radius:58px;padding:6px;background:linear-gradient(145deg,#f3dfa6,#b98d3d 30%,#f6e4b0 52%,#a8792c 78%,#e9cf8e);box-shadow:0 26px 60px rgba(0,0,0,.6)}
+.phone .s{width:100%;height:100%;border-radius:52px;background:linear-gradient(180deg,#0b2a23,#03100c);overflow:hidden;position:relative;border:6px solid #000}
+.row{position:absolute;left:24px;right:24px;height:96px;border-radius:26px;background:rgba(255,255,255,.07);display:flex;align-items:center;gap:18px;padding:0 22px;font:700 36px 'Pop','Noto Color Emoji'}
+.row .v{margin-left:auto;color:#cbfb61;font-size:32px}
+.dot{position:absolute;width:14px;height:14px;border-radius:50%;background:#40e4a8;box-shadow:0 0 12px #40e4a8}
+</style></head><body>
+<div id="bg"></div><div id="root"></div>
+<script src="tl.js"></script>
+<script>
+const $ = s => document.querySelector(s), root = $('#root');
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eo = x => 1 - Math.pow(1 - cl(x), 3);
+const eio = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eb = x => { x = cl(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+function el(cls, html, css) { const d = document.createElement('div'); d.className = cls; if (html != null) d.innerHTML = html; if (css) Object.assign(d.style, css); root.appendChild(d); return d; }
+function pos(d, x, y) { d.style.left = x + 'px'; d.style.top = y + 'px'; }
+// a pop-in: invisible before t0, springs to full size; optional slide
+function pop(d, t, t0, dur = 0.3, from = 0.4, dy = 0) { const q = (t - t0) / dur; d.style.opacity = q < 0 ? 0 : cl(q * 3); d.style.transform = q < 0 ? `scale(${from})` : `translateY(${(dy * (1 - eo(q))).toFixed(1)}px) scale(${(from + (1 - from) * eb(q)).toFixed(3)})`; }
+function show(d, on) { d.style.display = on ? '' : 'none'; }
+function center(d, cx, cy) { const r = d.getBoundingClientRect(); d.style.left = (cx - r.width / 2) + 'px'; d.style.top = (cy - r.height / 2) + 'px'; }
+const S = {};
+
+// 1. most tokens: hype, puppies, pump pump pump, somebody sells, dump dump dump
+S.pump = { build(c) {
+    this.lab = el('lab', 'Most Tokens', { top: '70px' });
+    this.svg = el('a', '<svg width="760" height="620" viewBox="0 0 760 620"><defs><linearGradient id="gU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40e4a8" stop-opacity=".45"/><stop offset="1" stop-color="#40e4a8" stop-opacity="0"/></linearGradient></defs><path id="area" fill="url(#gU)"/><path id="ln" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>', { left: '36px', top: '360px' });
+    this.hype = el('chip g', '<span class="e">🔥</span> HYPE'); this.pup = el('chip g', '<span class="e">🐶</span> CUTE PUPPIES');
+    this.p = [0, 1, 2].map(i => el('chip l', 'PUMP!')); this.d = [0, 1, 2].map(i => el('chip r', 'DUMP')); this.sell = el('chip r', '<span class="e">🤑</span> SOMEBODY SELLS');
+    pos(this.hype, 70, 170); pos(this.pup, 360, 170); pos(this.sell, 250, 270);
+    const P = []; for (let i = 0; i <= 60; i++) { const x = i / 60; let y;
+      if (x < .35) y = .82 - .05 * Math.sin(x * 40) * .5; else if (x < .62) y = .82 - (x - .35) / .27 * .72 + .02 * Math.sin(x * 60); else if (x < .66) y = .1 + .02 * Math.sin(x * 90); else y = .1 + (x - .66) / .34 * .82 + .025 * Math.sin(x * 70);
+      P.push([20 + x * 720, 20 + y * 560]); } this.P = P;
+    [[.18, .58], [.26, .42], [.34, .26]].forEach(([x, y], i) => pos(this.p[i], 20 + x * 720 - 70, 360 + y * 560 - 40));
+    [[.66, .42], [.72, .62], [.78, .82]].forEach(([x, y], i) => pos(this.d[i], 20 + x * 720 + 40, 360 + y * 560 - 60));
+  }, draw(t, c) {
+    pop(this.lab, t, c.t0 + 0.05); pop(this.hype, t, c.hype); pop(this.pup, t, c.pup);
+    const fUp = eio((t - c.up) / (c.p3 + 0.3 - c.up)), fDn = eio((t - c.sell - 0.4) / (c.d3 + 0.5 - c.sell - 0.4));
+    const f = t < c.up ? .35 * cl((t - c.t0) / (c.up - c.t0)) : t < c.sell + 0.4 ? .35 + .29 * fUp : .64 + .36 * fDn;
+    const n = Math.max(2, Math.round(f * 60)), pts = this.P.slice(0, n + 1), d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+    const ln = this.svg.querySelector('#ln'), ar = this.svg.querySelector('#area'); ln.setAttribute('d', d); ln.setAttribute('stroke', f > .65 ? '#ff4d5e' : '#40e4a8');
+    ar.setAttribute('d', d + ` L ${pts[pts.length - 1][0]} 600 L 20 600 Z`); ar.setAttribute('fill', f > .65 ? 'rgba(255,77,94,.25)' : 'url(#gU)');
+    [c.p1, c.p2, c.p3].forEach((tt, i) => pop(this.p[i], t, tt, 0.25)); [c.d1, c.d2, c.d3].forEach((tt, i) => pop(this.d[i], t, tt, 0.25));
+    pop(this.sell, t, c.sell); this.sell.style.opacity = t > c.d1 ? cl(1 - (t - c.d1) / 0.3) : this.sell.style.opacity;
+  } };
+
+// 2. M-O-V-E-M-I-N-T, letter by letter
+S.spell = { build(c) { this.lab = el('lab', 'Spelled', { top: '330px' });
+    this.row = el('a', 'MOVEMINT'.split('').map((ch, i) => `<span style="display:inline-block;color:${i < 4 ? '#ffd56b' : '#40e4a8'}">${ch}</span>`).join(''), { font: "400 170px/1 'Anton'", top: '440px', left: '0', width: '832px', textAlign: 'center', letterSpacing: '4px', textShadow: '0 10px 30px rgba(0,0,0,.6)' });
+    this.L = [...this.row.children];
+    this.sub = el('chip g', 'MOVE <span style="color:#fff">+</span> <span style="color:#40e4a8">MINT</span>'); pos(this.sub, 250, 690);
+  }, draw(t, c) { pop(this.lab, t, c.t0 + 0.05); this.L.forEach((d, i) => pop(d, t, c.l[i] - 0.03, 0.22, 0.2, -40)); pop(this.sub, t, c.l[7] + 0.15); center(this.sub, 416, 730); } };
+
+// 3. every trade pays a fee; like a card at the grocery store; usually the developer keeps it
+S.fees = { build(c) {
+    this.lab = el('lab', 'Every Trade Pays A Fee', { top: '70px' });
+    this.wa = el('card', '<div style="font:400 64px Noto Color Emoji;text-align:center;margin-top:18px">👛</div><div style="font:700 32px Pop;text-align:center">BUYER</div>', { width: '220px', height: '200px' }); pos(this.wa, 60, 200);
+    this.wb = el('card', '<div style="font:400 64px Noto Color Emoji;text-align:center;margin-top:18px">👛</div><div style="font:700 32px Pop;text-align:center">SELLER</div>', { width: '220px', height: '200px' }); pos(this.wb, 552, 200);
+    this.tok = el('coin m', 'MINT'); this.bsl = el('chip', 'BUY'); this.fee = el('chip g', '<span class="e">🪙</span> Transaction fee'); this.gas = el('chip g', '<span class="e">⛽</span> Gas fee');
+    this.pile = [...Array(9)].map(() => el('coin', 'FEE', { width: '60px', height: '60px', fontSize: '18px' }));
+    this.shop = el('card', '<div style="font:400 120px Noto Color Emoji;text-align:center;margin-top:30px">🛒</div><div style="font:700 40px Pop;text-align:center;margin-top:6px">Grocery shopping</div>', { width: '520px', height: '300px' }); pos(this.shop, 156, 470);
+    this.card = el('a', '<span class="e" style="font-size:120px">💳</span>'); this.vfee = el('chip g', '+ fee to the card company');
+    this.vault = el('card', '<div style="font:400 130px Noto Color Emoji;text-align:center;margin-top:24px">🏦</div><div style="font:700 42px Pop;text-align:center">The developer</div>', { width: '420px', height: '300px', borderColor: '#ffd56b' }); pos(this.vault, 206, 760);
+    this.keep = el('stamp', 'KEEPS IT', { fontSize: '96px' });
+  }, draw(t, c) {
+    pop(this.lab, t, c.t0 + 0.05); pop(this.wa, t, c.t0 + 0.1); pop(this.wb, t, c.t0 + 0.2);
+    const trades = [c.buy, c.sell, ...c.bs], v = t < c.visa; show(this.tok, v); show(this.bsl, v);
+    let k = -1; trades.forEach((tt, i) => { if (t >= tt) k = i; });
+    if (k >= 0 && v) { const q = eio((t - trades[k]) / 0.45), dir = k % 2 ? -1 : 1, x0 = dir > 0 ? 170 : 662, x1 = dir > 0 ? 662 : 170;
+      this.tok.style.left = (x0 + (x1 - x0) * q - 38) + 'px'; this.tok.style.top = (300 - 120 * Math.sin(Math.PI * q) - 38) + 'px'; this.tok.style.opacity = 1;
+      this.bsl.innerHTML = k % 2 ? 'SELL' : 'BUY'; this.bsl.className = 'chip ' + (k % 2 ? 'r' : 'l'); center(this.bsl, 416, 470); this.bsl.style.opacity = 1; this.bsl.style.transform = `scale(${pulseS(t, trades[k])})`; }
+    else { this.tok.style.opacity = 0; this.bsl.style.opacity = 0; }
+    const nf = trades.filter(tt => t >= tt + 0.25).length + (t >= c.gas ? 2 : 0);
+    this.pile.forEach((p, i) => { const on = i < nf * 1.5, base = 800 + (i % 5) * 0 ; p.style.opacity = on ? 1 : 0; pos(p, 290 + (i % 5) * 52, (t < c.dev ? 620 : 620 + 260 * eio((t - c.dev) / 0.8)) - Math.floor(i / 5) * 40); if (t > c.visa && t < c.dev) p.style.opacity = 0; });
+    pop(this.fee, t, c.fee); center(this.fee, 416, 560); pop(this.gas, t, c.gas); center(this.gas, 416, 660); if (t > c.visa) { this.fee.style.opacity = 0; this.gas.style.opacity = 0; }
+    // the grocery store
+    const sv = t >= c.visa && t < c.dev; this.shop.style.opacity = sv ? cl((t - c.visa) / 0.25) : 0; this.card.style.opacity = sv ? 1 : 0; this.vfee.style.opacity = 0;
+    if (sv) { const q = eio((t - c.shop) / 0.5); pos(this.card, 560 - 140 * q, 800 - 120 * q); this.wa.style.opacity = this.wb.style.opacity = 0.25; pop(this.vfee, t, c.vfee); center(this.vfee, 416, 980); }
+    else if (t >= c.dev) { this.wa.style.opacity = this.wb.style.opacity = 1; }
+    pop(this.vault, t, c.dev - 0.1); this.vault.style.opacity = t >= c.dev - 0.1 ? 1 : 0; pop(this.keep, t, c.keep, 0.18, 2.2); center(this.keep, 416, 1100); this.keep.style.transform += ' rotate(-7deg)';
+  } };
+function pulseS(t, t0) { return (1 + 0.15 * Math.max(0, 1 - (t - t0) / 0.25)).toFixed(3); }
+
+// 4. MoveMint gives the fees back: to the community, a movement, up or down there is always movement
+S.comm = { build(c) {
+    this.lab = el('lab', 'MoveMint Does It Differently', { top: '70px' });
+    this.src = el('card', '<div style="font:400 72px Noto Color Emoji;text-align:center;margin-top:16px">🔁</div><div style="font:700 32px Pop;text-align:center">Trading fees</div>', { width: '300px', height: '190px' }); pos(this.src, 266, 170);
+    this.vault = el('card', '<div style="font:400 80px Noto Color Emoji;text-align:center;margin-top:14px">🏦</div><div style="font:700 30px Pop;text-align:center">Kept</div>', { width: '220px', height: '190px', opacity: .5 }); pos(this.vault, 40, 470);
+    this.x = el('a', '<span style="font:400 180px Anton;color:#ff4d5e">✕</span>'); pos(this.x, 85, 420);
+    this.people = [...Array(24)].map((_, i) => el('a', ['🧑', '👩', '👨', '🧔', '👱', '👵'][i % 6], { font: "400 56px 'Noto Color Emoji'" }));
+    this.people.forEach((p, i) => pos(p, 330 + (i % 6) * 72, 470 + Math.floor(i / 6) * 74));
+    this.coins = [...Array(10)].map(() => el('coin', '', { width: '44px', height: '44px' }));
+    this.cl = el('chip l', 'BACK TO THE COMMUNITY'); this.mv = el('h', '<span class="gr">A MOVEMENT</span>', { top: '820px', fontSize: '120px' });
+    this.ud = el('a', '<svg width="560" height="150" viewBox="0 0 560 150"><path id="w" fill="none" stroke="#cbfb61" stroke-width="8" stroke-linecap="round"/></svg>'); pos(this.ud, 136, 960);
+    this.alw = el('chip g', '<span class="e">↕️</span> Up or down, always movement');
+  }, draw(t, c) {
+    pop(this.lab, t, c.t0 + 0.05); pop(this.src, t, c.t0 + 0.1); this.vault.style.opacity = t > c.t0 + 0.2 ? .5 : 0; pop(this.x, t, c.back - 0.6, 0.2, 2);
+    this.people.forEach((p, i) => pop(p, t, c.back + 0.04 * i, 0.25));
+    this.coins.forEach((k, i) => { const ph = ((t - c.back) * 0.9 + i / 10) % 1, on = t > c.back; k.style.opacity = on ? Math.sin(Math.PI * ph) : 0;
+      const tx = 330 + ((i * 3) % 6) * 72 + 6, ty = 470 + ((i * 7) % 4) * 74; pos(k, 394 + (tx - 394) * ph, 340 + (ty - 340) * ph); });
+    pop(this.cl, t, c.comm); center(this.cl, 416, 790); if (t > c.move) this.cl.style.opacity = 0;
+    pop(this.mv, t, c.move, 0.3, 1.8); this.mv.style.opacity = t >= c.move ? 1 : 0;
+    const w = this.ud.querySelector('#w'); let d = ''; for (let i = 0; i <= 56; i++) { const x = i * 10, y = 75 + 55 * Math.sin(i / 5 + t * 3) * cl((t - c.updown) / 0.4); d += (i ? 'L' : 'M') + x + ' ' + y.toFixed(1); }
+    w.setAttribute('d', d); this.ud.style.opacity = t > c.updown ? 1 : 0; pop(this.alw, t, c.always); center(this.alw, 416, 1140);
+  } };
+
+// 5. tokenized stocks: five names as he says them
+S.tick = { build(c) { this.lab = el('lab', 'Tokenized Stocks', { top: '90px' });
+    const N = [['NVDA', 'Nvidia'], ['COIN', 'Coinbase'], ['META', 'Meta'], ['MCD', "McDonald's"], ['GME', 'GameStop']];
+    this.C = N.map(([tk, nm], i) => { const d = el('card', `<div style="padding:22px 26px"><div style="display:inline-block;padding:6px 16px;border-radius:999px;background:#40e4a8;color:#03110d;font:700 22px Pop">TOKENIZED</div><div style="font:400 92px/1.05 Anton;margin-top:12px">${tk}</div><div style="font:700 34px Pop;color:#cbfb61">${nm}</div></div>`, { width: '340px', height: '250px', borderColor: '#ffd56b' });
+      pos(d, i < 4 ? 56 + (i % 2) * 380 : 246, 180 + Math.floor(i / 2) * 280); return d; });
+    this.all = el('chip g', 'Most stocks can be tokenized'); this.note = el('a', 'A tokenized stock follows the price of the real share.', { font: "600 28px 'Pop'", color: '#a9c9bf', width: '760px', textAlign: 'center' }); pos(this.note, 36, 1110);
+  }, draw(t, c) { pop(this.lab, t, c.t0 + 0.05); this.C.forEach((d, i) => pop(d, t, c.t[i] - 0.05, 0.3, 0.5, 40)); pop(this.all, t, c.all); center(this.all, 416, 1040); this.note.style.opacity = cl((t - c.t0 - 0.6) / 0.4); } };
+
+// 6. what the fees buy: stocks, bonds, gold, silver, USDT, USDC
+S.assets = { build(c) { this.h = el('h', 'Fees Buy <span class="gr">Assets</span>', { top: '110px' });
+    const A = [['📈', 'Stocks'], ['📜', 'Bonds'], ['🥇', 'Gold'], ['🥈', 'Silver'], ['💵', 'USDT'], ['💵', 'USDC']];
+    this.C = A.map(([e, n], i) => { const d = el('card', `<div style="display:flex;align-items:center;gap:20px;height:100%;padding:0 30px"><span class="e" style="font-size:72px">${e}</span><span style="font:700 50px Pop">${n}</span></div>`, { width: '340px', height: '150px' });
+      pos(d, 56 + (i % 2) * 380, 300 + Math.floor(i / 2) * 190); return d; });
+    this.st = el('a', 'USDT and USDC are stablecoins,<br>digital dollars: 1 is worth about $1', { font: "600 34px/1.35 'Pop'", color: '#cfe9df', width: '760px', textAlign: 'center' }); pos(this.st, 36, 900);
+  }, draw(t, c) { pop(this.h, t, c.t0 + 0.05, 0.3, 0.8); this.C.forEach((d, i) => pop(d, t, c.a[i] - 0.05, 0.3, 0.5, 30)); this.st.style.opacity = cl((t - c.a[5] - 0.3) / 0.3); } };
+
+// 7. dropped daily, by how much you hold: 5,000 vs 1,000
+S.drops = { build(c) { this.lab = el('lab', 'Dropped Daily Into Your Wallet', { top: '70px' });
+    this.ph = el('phone', '<div class="s"><div style="text-align:center;font:700 40px Pop;margin-top:40px">My Wallet</div><div class="row" style="top:120px"><span class="e">🟢</span>MINT<span class="v">Held</span></div><div class="row" style="top:232px" id="r1"><span class="e">📈</span>Stocks<span class="v">+</span></div><div class="row" style="top:344px" id="r2"><span class="e">🥇</span>Gold<span class="v">+</span></div><div class="row" style="top:456px" id="r3"><span class="e">💵</span>USDC<span class="v">+</span></div></div>', { width: '420px', height: '620px' }); pos(this.ph, 206, 300);
+    this.cal = el('chip g', '<span class="e">📅</span> Every day'); this.pr = el('chip', 'Shared by how much you hold');
+    this.fall = [...Array(8)].map((_, i) => el(i % 2 ? 'coin' : 'coin m', i % 2 ? '$' : '📈', { width: '58px', height: '58px', fontSize: '24px' }));
+    // the comparison
+    this.A = el('card', '<div style="text-align:center;margin-top:20px;font:700 34px Pop">You</div><div style="text-align:center;font:400 72px Anton;color:#ffd56b">5,000 MINT</div>', { width: '340px', height: '190px' }); pos(this.A, 56, 260);
+    this.B = el('card', '<div style="text-align:center;margin-top:20px;font:700 34px Pop">Me</div><div style="text-align:center;font:400 72px Anton;color:#ffd56b">1,000 MINT</div>', { width: '340px', height: '190px' }); pos(this.B, 436, 260);
+    this.ba = el('a', '', { width: '120px', background: 'linear-gradient(180deg,#cbfb61,#40e4a8)', borderRadius: '22px 22px 8px 8px', bottom: '420px', left: '166px' });
+    this.bb = el('a', '', { width: '120px', background: 'linear-gradient(180deg,#cbfb61,#40e4a8)', borderRadius: '22px 22px 8px 8px', bottom: '420px', left: '546px' });
+    this.x5 = el('chip l', '≈ 5× more drops'); this.more = el('chip g', 'More tokens, more assets');
+  }, draw(t, c) { pop(this.lab, t, c.t0 + 0.05); const split = t >= c.five;
+    this.ph.style.opacity = split ? 0 : 1; pop(this.ph, t, c.t0 + 0.1, 0.4, 0.8, 60); if (split) this.ph.style.opacity = 0;
+    pop(this.cal, t, c.daily); center(this.cal, 416, 210); pop(this.pr, t, c.prorata + 0.3); center(this.pr, 416, 1010); if (split) { this.cal.style.opacity = 0; this.pr.style.opacity = 0; }
+    this.fall.forEach((f, i) => { const ph = ((t - c.t0) * 0.7 + i / 8) % 1; f.style.opacity = split ? 0 : Math.sin(Math.PI * ph); pos(f, 270 + (i * 53) % 290, 130 + 240 * ph); });
+    [this.A, this.B].forEach((d, i) => { d.style.opacity = split ? 1 : 0; if (split) pop(d, t, [c.ex, c.ex2][i] - 0.1, 0.3, 0.6); });
+    const g = eo((t - c.roughly) / 1.2); this.ba.style.height = (split ? 420 * g : 0) + 'px'; this.bb.style.height = (split ? 84 * g : 0) + 'px';
+    this.ba.style.opacity = this.bb.style.opacity = split ? 1 : 0; pop(this.x5, t, c.roughly + 0.6); center(this.x5, 226, 1110); pop(this.more, t, c.more); center(this.more, 416, 1210);
+  } };
+
+// 8. "send me $5,000, I'll send you 1% a day ... guaranteed": burned
+S.burn = { build(c) { this.lab = el('lab', 'How People Got Burned', { top: '70px' });
+    this.cd = el('card', '', { width: '700px', height: '640px', borderColor: '#ff4d5e' }); pos(this.cd, 66, 190);
+    this.l = [['💸', 'Send me $5,000'], ['📆', '1% a day'], ['🗓️', '2% a week'], ['✨', 'GUARANTEED returns!']].map(([e, s], i) => { const d = el('a', `<span class="e">${e}</span> ${s}`, { font: "700 52px 'Pop','Noto Color Emoji'", color: i == 3 ? '#ffd56b' : '#fff' }); pos(d, 120, 260 + i * 130); return d; });
+    this.great = el('chip g', '<span class="e">😍</span> Sounds great!'); this.st = el('stamp', 'BURNED <span class="e" style="font-size:90px">🔥</span>');
+    this.fire = [...Array(14)].map(() => el('a', '🔥', { font: "400 70px 'Noto Color Emoji'" }));
+  }, draw(t, c) { pop(this.lab, t, c.t0 + 0.05); pop(this.cd, t, c.t0 + 0.1, 0.35, 0.85);
+    [c.send, c.pct, c.wk, c.guar].forEach((tt, i) => pop(this.l[i], t, tt - 0.05, 0.25, 0.6, 20)); pop(this.great, t, c.great); center(this.great, 416, 920);
+    const b = t - c.burned; this.fire.forEach((f, i) => { const ph = ((b * 1.2) + i / 14) % 1; f.style.opacity = b > 0 ? Math.sin(Math.PI * ph) : 0; pos(f, 90 + (i * 47) % 640, 820 - 600 * ph); });
+    pop(this.st, t, c.burned, 0.18, 2.2); center(this.st, 416, 520); this.st.style.transform += ' rotate(-8deg)'; this.cd.style.filter = b > 0 ? `brightness(${(1 - 0.5 * cl(b / 1)).toFixed(2)}) sepia(${cl(b).toFixed(2)})` : '';
+  } };
+
+// 9. your money doesn't go anywhere: your own wallet, only you control it
+S.wallet = { build(c) { this.h = el('h', 'Your Money<br><span class="gr">Stays With You</span>', { top: '90px', fontSize: '86px', lineHeight: '1.05' });
+    this.ph = el('phone', '<div class="s"><div style="text-align:center;font:700 40px Pop;margin-top:44px">Your Wallet</div><div style="text-align:center;font:400 150px Noto Color Emoji;margin-top:30px" id="lk">🔓</div><div style="text-align:center;font:700 34px Pop;color:#cbfb61;margin-top:16px" id="only"></div></div>', { width: '400px', height: '560px' }); pos(this.ph, 216, 290);
+    this.W = ['Trust Wallet', 'MetaMask', 'Phantom'].map(n => el('chip', n)); this.ctl = el('chip l', '<span class="e">🔐</span> Only you control it');
+  }, draw(t, c) { pop(this.h, t, c.nowhere - 0.1, 0.3, 0.8); pop(this.ph, t, c.own - 0.1, 0.35, 0.7, 60);
+    this.W.forEach((d, i) => { pop(d, t, c.w[i] - 0.05); center(d, [240, 592, 416][i], [910, 910, 1000][i]); });
+    this.ph.querySelector('#lk').textContent = t >= c.control ? '🔒' : '🔓'; pop(this.ctl, t, c.only - 0.1); center(this.ctl, 416, 1100); } };
+
+// 10. price up or down: buying and selling makes fees, the fees drop to holders
+S.updown = { build(c) { this.lab = el('lab', 'Price Up Or Down', { top: '70px' });
+    this.svg = el('a', '<svg width="760" height="360" viewBox="0 0 760 360"><path id="p" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>', { left: '36px', top: '170px' });
+    this.bs = el('chip', '<span class="e">🔁</span> Buying and selling'); this.fn = el('chip g', '<span class="e">🪙</span> Fees collected');
+    this.coins = [...Array(9)].map(() => el('coin', '', { width: '48px', height: '48px' }));
+    this.H = [0, 1, 2].map(i => el('card', '<div style="font:400 64px Noto Color Emoji;text-align:center;margin-top:16px">👛</div><div style="font:700 26px Pop;text-align:center">Holder</div>', { width: '200px', height: '170px' }));
+    this.H.forEach((d, i) => pos(d, 60 + i * 256, 900));
+  }, draw(t, c) { pop(this.lab, t, c.t0 + 0.05); const p = this.svg.querySelector('#p'); let d = ''; const n = Math.round(60 * cl((t - c.t0) / 2.5));
+    for (let i = 0; i <= n; i++) { const x = i * 12.4, y = 180 + 110 * Math.sin(i / 6) * (i < 30 ? 1 : -1) * 0.8 + (i < 30 ? i * 2 : 60 - (i - 30) * 2); d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
+    p.setAttribute('d', d); p.setAttribute('stroke', n < 30 ? '#ff4d5e' : '#40e4a8');
+    pop(this.bs, t, c.buysell - 0.05); center(this.bs, 416, 600); pop(this.fn, t, c.sweep); center(this.fn, 416, 700);
+    this.coins.forEach((k, i) => { const ph = ((t - c.drop) * 0.9 + i / 9) % 1, on = t > c.drop; k.style.opacity = on ? Math.sin(Math.PI * ph) : 0; const tx = 136 + (i % 3) * 256; pos(k, 392 + (tx - 392) * ph, 760 + 150 * ph); });
+    this.H.forEach((d, i) => pop(d, t, c.sweep + 0.1 * i, 0.3, 0.6, 30)); } };
+
+// 11. sell any time: they're your assets
+S.sell = { build(c) { this.lab = el('lab', 'In Your Wallet', { top: '70px' });
+    const R = [['📈', 'Tokenized stocks'], ['🥇', 'Gold'], ['📜', 'Bonds'], ['💵', 'Stablecoins']];
+    this.R = R.map(([e, n], i) => { const d = el('card', `<div style="display:flex;align-items:center;gap:22px;height:100%;padding:0 30px;font:700 46px Pop"><span class="e" style="font-size:64px">${e}</span>${n}</div>`, { width: '700px', height: '130px' }); pos(d, 66, 170 + i * 160); return d; });
+    this.btn = el('a', 'SELL ANY TIME', { font: "700 56px 'Pop'", color: '#03110d', background: '#cbfb61', padding: '24px 60px', borderRadius: '999px', boxShadow: '0 0 40px rgba(203,251,97,.5)' });
+    this.yours = el('chip g', '<span class="e">✅</span> They\'re your assets'); this.tap = el('a', '👆', { font: "400 110px 'Noto Color Emoji'" });
+  }, draw(t, c) { pop(this.lab, t, c.t0 + 0.05); this.R.forEach((d, i) => pop(d, t, c.a[i] - 0.05, 0.28, 0.6, 30));
+    pop(this.btn, t, c.sell - 0.15); center(this.btn, 416, 880); const tp = t - c.sell; this.tap.style.opacity = tp > -0.3 && tp < 0.8 ? 1 : 0; pos(this.tap, 560 - 60 * eo((tp + 0.3) / 0.3), 900);
+    this.btn.style.transform += ` scale(${(1 - 0.06 * Math.max(0, 1 - Math.abs(tp) / 0.12)).toFixed(3)})`; pop(this.yours, t, c.yours); center(this.yours, 416, 1020); } };
+
+// 12. every transaction on the blockchain; the bot shows your rewards; who gets what
+S.chain = { build(c) { this.lab = el('lab', 'Every Transaction, On Chain', { top: '70px' });
+    this.B = [...Array(5)].map((_, i) => el('card', `<div style="font:700 26px Pop;padding:14px;color:#cbfb61">BLOCK</div><div class="tx" style="padding:0 14px"></div>`, { width: '136px', height: '170px' }));
+    this.B.forEach((d, i) => pos(d, 30 + i * 158, 170)); this.link = el('a', '', { height: '6px', background: '#40e4a8', left: '60px', top: '252px', boxShadow: '0 0 12px #40e4a8' });
+    this.ph = el('phone', '<div class="s"><div style="text-align:center;font:700 34px Pop;margin-top:34px"><span class="e">🤖</span> Rewards bot</div><div id="in" style="margin:30px 24px 0;height:84px;border-radius:24px;background:#16211f;border:3px solid rgba(64,228,168,.5);display:flex;align-items:center;padding:0 22px;font:600 28px Pop;color:#6f8580">Paste your Solana address</div><div class="row" style="top:250px" id="o1"><span class="e">📈</span>Stocks<span class="v">✓</span></div><div class="row" style="top:362px" id="o2"><span class="e">🥇</span>Gold<span class="v">✓</span></div></div>', { width: '440px', height: '520px' }); pos(this.ph, 196, 420);
+    this.who = [['Wallet 7xQ…', 'receiving'], ['Wallet 3Fp…', 'holding'], ['Wallet 9Lm…', 'selling']].map(([a, s]) => el('card', `<div style="display:flex;align-items:center;height:100%;padding:0 28px;font:700 36px Pop"><span style="filter:blur(1.5px)">${a}</span><span style="margin-left:auto;color:#cbfb61">${s}</span></div>`, { width: '700px', height: '110px' }));
+    this.who.forEach((d, i) => pos(d, 66, 440 + i * 140)); this.tr = el('chip l', '<span class="e">🔍</span> Everything is transparent');
+  }, draw(t, c) { pop(this.lab, t, c.t0 + 0.05); this.B.forEach((d, i) => { pop(d, t, c.every + 0.12 * i, 0.25); const k = Math.floor((t - c.every) * 3 + i) % 4; d.querySelector('.tx').innerHTML = [...Array(4)].map((_, j) => `<div style="height:12px;margin:10px 0;border-radius:6px;background:${j <= k ? '#40e4a8' : 'rgba(255,255,255,.12)'}"></div>`).join(''); });
+    this.link.style.width = (680 * cl((t - c.ledger) / 0.6)) + 'px';
+    const pv = t >= c.tg && t < c.whole; this.ph.style.opacity = pv ? 1 : 0; if (pv) pop(this.ph, t, c.tg, 0.35, 0.8, 40);
+    const inp = this.ph.querySelector('#in'), ty = cl((t - c.sol) / 1.2); inp.textContent = t < c.sol ? 'Paste your Solana address' : 'Your wallet address'.slice(0, Math.round(19 * ty)); inp.style.color = t < c.sol ? '#6f8580' : '#eef3f1';
+    ['#o1', '#o2'].forEach((s, i) => { const d = this.ph.querySelector(s); d.style.opacity = t > c.made + 0.2 * i ? 1 : 0; });
+    this.who.forEach((d, i) => { d.style.opacity = t >= c.who ? 1 : 0; if (t >= c.who) pop(d, t, c.who + [0, 0.6, 1.2][i] + (i == 2 ? c.sellg - c.who - 1.2 : 0), 0.28, 0.6, 30); });
+    pop(this.tr, t, c.trans - 0.2); center(this.tr, 416, 1080); } };
+
+// 13. how to start: decide, wallet, the friend who shared this walks you through
+S.start = { build(c) { this.h = el('h', 'How To <span class="gr">Get Started</span>', { top: '100px' });
+    const St = [['1', 'Decide what feels comfortable'], ['2', 'Get your own wallet'], ['3', 'Talk to the friend who shared this']];
+    this.St = St.map(([n, s], i) => { const d = el('card', `<div style="display:flex;align-items:center;gap:26px;height:100%;padding:0 30px"><span style="flex:none;width:84px;height:84px;border-radius:50%;background:#ffd56b;color:#03110d;font:400 56px/84px Anton;text-align:center">${n}</span><span style="font:700 42px/1.2 Pop">${s}</span></div>`, { width: '720px', height: '170px' }); pos(d, 56, 280 + i * 200); return d; });
+    this.walk = el('chip l', '<span class="e">🤝</span> They walk you through it');
+  }, draw(t, c) { pop(this.h, t, c.t0 + 0.05, 0.3, 0.8); [c.decide, c.wallet, c.friend].forEach((tt, i) => pop(this.St[i], t, tt - 0.1, 0.3, 0.6, 30)); pop(this.walk, t, c.walk - 0.1); center(this.walk, 416, 940); } };
+
+// 14. 10 tell 10 tell 10: thousands, a movement
+S.tell = { build(c) { this.cnt = el('h', '', { top: '120px', fontSize: '150px' });
+    this.D = [...Array(400)].map((_, i) => { const d = el('dot'); const a = i * 2.39996, r = 18 * Math.sqrt(i); pos(d, 409 + r * Math.cos(a), 600 + r * Math.sin(a) * 1.05); return d; });
+    this.mv = el('chip l', '<span class="e">✊</span> A MOVEMENT'); this.mv.style.fontSize = '54px';
+  }, draw(t, c) { const N = [1, 10, 100, 400]; let k = 0; c.n.forEach((tt, i) => { if (t >= tt) k = i + 1; });
+    const show = [1, 10, 100, 400, 400][k], lab = ['1', '10', '100', '1,000+', 'Thousands'][k];
+    this.cnt.innerHTML = `<span class="gr">${k == 4 ? 'THOUSANDS' : lab}</span>`;
+    this.D.forEach((d, i) => { d.style.opacity = i < show ? 1 : 0; d.style.transform = `scale(${i < show ? 1 : 0})`; });
+    pop(this.mv, t, c.move - 0.1, 0.3, 0.5); center(this.mv, 416, 1100); } };
+
+const id = new URLSearchParams(location.search).get('s'), G = window.TL.gr.find(g => g.id === id), sc = S[id];
+const C = Object.assign({ t0: G.t0, t1: G.t1 }, G.c);
+(async () => { await document.fonts.load('400 40px Anton'); await document.fonts.load('700 40px Pop'); await document.fonts.load('900 40px Mont'); await document.fonts.load('40px "Noto Color Emoji"');
+  sc.build(C); window.R = t => sc.draw(t, C); window.R(G.t0); window.READY = true; })();
+</script></body></html>

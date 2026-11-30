@@ -1,0 +1,16 @@
+Scene tell: on screen from 479.10 to 489.90 (10.8 s, edited video time).
+
+Cue times (C.<name> in the scene code; the moment Scott says the word):
+  n: [479.467, 480.343, 481.105, 482.648]
+  move: 485.276
+
+Chapter title shown ABOVE the card (outside it) during this scene:
+  from 466.53: Be Part Of The Movement ✊
+  from 479.18: 10 Tell 10 Tell 10 📣
+
+What Scott says around it (word@time):
+  that@478.48 if@479.20 10@479.47 people@479.81 can@480.04 tell@480.19 10@480.34 people,@480.53
+  they@480.82 can@480.86 tell@480.97 10@481.11 people,@481.31 then@481.62 you've@481.75 got@482.23
+  thousands@482.65 of@483.35 people@483.71 participating@484.02 in@484.67 a@485.03 movement,@485.28 buying,@486.17
+  selling,@486.84 breathing,@487.33 blowing@488.59 into@489.16 the@489.49 fire.@489.69
+  And@490.15

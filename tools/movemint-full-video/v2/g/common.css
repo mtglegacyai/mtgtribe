@@ -1,0 +1,25 @@
+@font-face{font-family:'Anton';src:url(../../fonts/Anton-Regular.ttf)}
+@font-face{font-family:'Pop';font-weight:700;src:url(../../fonts/Poppins-Bold.ttf)}
+@font-face{font-family:'Mont';font-weight:900;src:url(../../fonts/Montserrat-Black.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:940px;height:1175px;overflow:hidden;background:#031410}
+body{position:relative;color:#fff;font-family:'Pop','Noto Color Emoji',sans-serif}
+#bg{position:absolute;inset:0;background:radial-gradient(660px 520px at 50% 42%,rgba(64,228,168,.22),transparent 70%),radial-gradient(520px 420px at 50% 85%,rgba(255,213,107,.10),transparent 70%),linear-gradient(180deg,#05211b,#020a08)}
+#bg:before{content:'';position:absolute;inset:0;opacity:.09;background-image:linear-gradient(rgba(64,228,168,1) 1px,transparent 1px),linear-gradient(90deg,rgba(64,228,168,1) 1px,transparent 1px);background-size:52px 52px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 72%)}
+#root{position:absolute;inset:0}
+.a{position:absolute}
+.e{font-family:'Noto Color Emoji';font-weight:400}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:14px;padding:14px 28px;border-radius:999px;background:rgba(8,40,34,.92);border:3px solid rgba(64,228,168,.6);font:700 40px 'Pop','Noto Color Emoji';white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,.45);transform-origin:50% 50%}
+.chip.g{border-color:#ffd56b;color:#ffd56b}.chip.r{border-color:#ff4d5e;color:#ff8f9a;background:rgba(40,6,10,.92)}.chip.l{background:#cbfb61;color:#03110d;border-color:#cbfb61}
+.h{position:absolute;left:44px;width:852px;text-align:center;font:400 96px/1 'Anton','Noto Color Emoji';text-transform:uppercase;letter-spacing:1px;text-shadow:0 8px 26px rgba(0,0,0,.6)}
+.h .gr{background:linear-gradient(90deg,#40e4a8,#cbfb61 55%,#ffd56b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lab{position:absolute;left:44px;width:852px;text-align:center;font:700 34px 'Pop';letter-spacing:6px;color:#cbfb61;text-transform:uppercase}
+.card{position:absolute;border-radius:34px;background:linear-gradient(180deg,#0f3029,#071814);border:3px solid rgba(64,228,168,.45);box-shadow:0 18px 40px rgba(0,0,0,.5);transform-origin:50% 50%}
+.stamp{position:absolute;padding:14px 34px;border:10px solid #ff3b4e;border-radius:24px;font:400 120px/1 'Anton';color:#ff3b4e;letter-spacing:3px;background:rgba(20,2,4,.6);box-shadow:0 0 50px rgba(255,59,78,.45);white-space:nowrap;transform-origin:50% 50%}
+.coin{position:absolute;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#ffc552 55%,#a8701a);border:4px solid #7a4f0c;display:flex;align-items:center;justify-content:center;font:700 22px 'Pop';color:#5a3a06;box-shadow:0 8px 18px rgba(0,0,0,.45)}
+.coin.m{background:radial-gradient(circle at 35% 30%,#d6fff0,#40e4a8 55%,#16936a);border-color:#0b5e43;color:#03251b}
+.phone{position:absolute;border-radius:58px;padding:6px;background:linear-gradient(145deg,#f3dfa6,#b98d3d 30%,#f6e4b0 52%,#a8792c 78%,#e9cf8e);box-shadow:0 26px 60px rgba(0,0,0,.6)}
+.phone .s{width:100%;height:100%;border-radius:52px;background:linear-gradient(180deg,#0b2a23,#03100c);overflow:hidden;position:relative;border:6px solid #000}
+.row{position:absolute;left:24px;right:24px;height:96px;border-radius:26px;background:rgba(255,255,255,.07);display:flex;align-items:center;gap:18px;padding:0 22px;font:700 36px 'Pop','Noto Color Emoji'}
+.row .v{margin-left:auto;color:#cbfb61;font-size:32px}
+.dot{position:absolute;width:14px;height:14px;border-radius:50%;background:#40e4a8;box-shadow:0 0 12px #40e4a8}

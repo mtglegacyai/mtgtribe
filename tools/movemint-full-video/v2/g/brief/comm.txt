@@ -1,0 +1,25 @@
+Scene comm: on screen from 167.31 to 184.22 (16.9 s, edited video time).
+
+Cue times (C.<name> in the scene code; the moment Scott says the word):
+  back: 172.457
+  comm: 173.676
+  move: 175.429
+  people: 178.114
+  updown: 180.781
+  always: 183.029
+
+Chapter title shown ABOVE the card (outside it) during this scene:
+  from 150.88: Usually The Developer Keeps The Fees 🏦
+  from 167.39: MoveMint Gives Them Back To Holders 🤝
+
+What Scott says around it (word@time):
+  there's@166.46 no@166.59 guarantees.@166.74
+  But@167.43 these@167.85 gas@168.02 fees,@168.38 what@168.72 if@168.88 we@168.97 got@169.12
+  the@169.45 gas@169.66 fees,@169.98 and@170.72 instead@171.01 of@171.28 retaining@171.39 them,@171.81
+  what@172.17 if@172.25 we@172.34 rolled@172.46 them@172.78 back@172.97 into@173.24 the@173.50
+  community@173.68 to@174.08 create@174.69 a@175.10 MVMT,@175.43 a@175.87 global@176.15 energetic@176.69
+  movement@177.45 of@177.89 people@178.11 telling@178.36 people@178.61 about@178.99 this@179.39 token.@179.62
+  So@180.25 whether@180.29 it@180.59 goes@180.78 up@180.99 in@181.28 price@181.49 or@181.71
+  whether@181.87 it@182.00 goes@182.09 down@182.25 in@182.46 price,@182.65 there's@182.84 always@183.03
+  going@183.26 to@183.45 be@183.62 movement.@183.85
+  And@184.76

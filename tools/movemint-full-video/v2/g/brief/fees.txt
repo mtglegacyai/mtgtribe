@@ -1,0 +1,33 @@
+Scene fees: on screen from 133.75 to 157.97 (24.2 s, edited video time).
+
+Cue times (C.<name> in the scene code; the moment Scott says the word):
+  buy: 136.762
+  sell: 137.581
+  bs: [138.59, 139.162, 139.619]
+  fee: 141.371
+  gas: 142.609
+  visa: 146.305
+  shop: 148.419
+  vfee: 149.981
+  dev: 153.352
+  keep: 156.552
+
+Chapter title shown ABOVE the card (outside it) during this scene:
+  from 128.69: Why It's Called MoveMint ✊
+  from 133.83: Every Trade Pays A Fee 💳
+  from 150.88: Usually The Developer Keeps The Fees 🏦
+
+What Scott says around it (word@time):
+  guys,@133.56 when@133.83 cryptocurrency@133.92 is@134.44 exchanged@134.76 all@135.22 over@135.54 the@135.73
+  world,@135.87 when@136.23 I@136.57 buy@136.76 a@136.93 token@137.09 or@137.28 you@137.43
+  sell@137.58 a@137.75 token,@137.91 or@138.17 we@138.32 both@138.46 buy@138.59 and@138.80
+  sell,@138.91 buy@139.16 and@139.28 sell,@139.41 buy@139.62 and@139.71 sell,@139.85 every@140.08
+  time@140.67 there's@140.99 a@141.20 transaction@141.37 fee,@141.91 there's@142.23 a@142.34 gas@142.61
+  fee@142.90 that@143.28 is@143.85 paid@144.06 in@144.48 that@145.14 transaction.@145.37
+  Just@146.31 like@146.69 when@146.84 you@146.97 use@147.07 your@147.24 Visa@147.43 card@147.58
+  to@147.91 go@148.21 grocery@148.42 shopping,@148.80 there's@149.22 a@149.35 transaction@149.49 fee@149.98
+  that@150.19 Visa@150.34 gets.@150.57
+  Well,@150.88 these@151.22 hash@151.33 fees,@151.64 these@152.40 gas@152.53 fees,@152.80 are@153.16
+  typically@153.35 collected@153.96 by@154.90 the@155.18 developer@155.35 of@155.64 the@155.85 currency@155.92
+  and@156.27 retained@156.55 by@156.90 them@157.14 as@157.31 profit.@157.47
+  Now,@158.06 this@158.17 guy@158.38

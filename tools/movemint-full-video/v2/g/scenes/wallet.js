@@ -1,11 +1,12 @@
-// 9. Your money stays in your wallet (v2, card 940 x 1175).
+// 9. Your tokens stay in your wallet (v2, card 940 x 1175).
 // Scott: "Here, you're not sending your money anywhere. ... you're going to get your own crypto wallet, Trust Wallet,
 // MetaMask, Phantom Wallet, whatever wallet, decentralized wallet that you control, only you control."
 // A: your money sits in a gold disc; arrows try to carry it off to A Stranger and A Platform, red crosses block both:
 //    Not Sent Anywhere.
-// B: the strangers fade, and your own wallet (a phone) forms around the same money disc; Trust Wallet, MetaMask and
-//    Phantom land in it one by one as he names them.
-// C: on "you control" a closed gold lock clicks onto your money and the banner lands; on "only" the word ONLY springs into it.
+// B: the strangers fade, and your own wallet (a phone) forms around the same disc; as it moves into the phone the bag flips
+//    into a MINT coin and its label swaps from Your Money to Your MINT, in one moment (what sits in the wallet is your MINT,
+//    never "money"); faint dashed slots wait in the phone, and Trust Wallet, MetaMask and Phantom land in them as he names them.
+// C: on "you control" a closed gold lock clicks onto your MINT and the banner lands; on "only" the word ONLY springs into it.
 //    (No open padlock before that: an open lock on your money would read as unsafe.)
 (() => {
   const st = (d, o, x = 0, y = 0, s = 1, r = 0) => { d.style.opacity = cl(o).toFixed(3); d.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(3)}) rotate(${r.toFixed(2)}deg)`; };
@@ -32,6 +33,7 @@
   const VER = { cx: 470, cy: 988 };
   const ARC = ['M354,290 C258,290 228,372 228,470 L228,632', 'M586,290 C682,290 712,372 712,470 L712,632'];
   const XY = 542;                                               // the height at which a red cross blocks each arrow
+  const MINT_ICON = true;                                       // the money bag flips into a MINT coin as the label swaps (false keeps the bag)
 
   S.wallet = { build(c) {
     css(`
@@ -39,6 +41,8 @@
     .wl-cir{border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 36%,#215f4e,#0a241d 72%);
       border:6px solid #ffd56b;box-shadow:0 0 0 12px rgba(255,213,107,.13),0 22px 50px rgba(0,0,0,.55),inset 0 0 44px rgba(64,228,168,.3)}
     .wl-cir .e{font-size:138px;line-height:1;display:block}
+    .wl-mc{left:34px;top:34px;width:160px;height:160px;border-width:6px;font:400 52px/1 'Anton';letter-spacing:1px;color:#03251b;opacity:0;
+      box-shadow:inset 0 0 0 7px rgba(255,255,255,.3),inset 0 -12px 18px rgba(11,94,67,.45),0 0 30px rgba(64,228,168,.55),0 10px 22px rgba(0,0,0,.45)}
     .wl-lab{font:700 50px/1.1 'Pop';color:#cbfb61;white-space:nowrap;text-shadow:0 4px 16px rgba(0,0,0,.6)}
     .wl-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
     .wl-tile .ic{width:128px;height:128px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#2a4a44,#0d1f1b 72%);border:3px solid rgba(255,255,255,.38);box-shadow:0 8px 20px rgba(0,0,0,.45)}
@@ -52,9 +56,7 @@
     .wl-pglow{border-radius:70px;box-shadow:0 0 90px 20px rgba(255,213,107,.55)}
     .wl-ph .s{background:radial-gradient(420px 340px at 50% 30%,rgba(64,228,168,.16),transparent 70%),linear-gradient(180deg,#0b2a23,#03100c)}
     .wl-notch{position:absolute;left:198px;top:16px;width:140px;height:38px;border-radius:20px;background:#000}
-    .wl-gh{position:absolute;left:26px;width:484px;height:100px;border-radius:28px;border:3px dashed rgba(64,228,168,.3);background:rgba(64,228,168,.04)}
-    .wl-gh i{position:absolute;left:14px;top:13px;width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.06)}
-    .wl-gh b{position:absolute;left:108px;top:38px;width:220px;height:24px;border-radius:12px;background:rgba(255,255,255,.06)}
+    .wl-gh{position:absolute;left:26px;width:484px;height:100px;border-radius:28px;border:3px dashed rgba(64,228,168,.32)}
     .wl-home{position:absolute;left:188px;top:830px;width:160px;height:8px;border-radius:4px;background:rgba(255,255,255,.35)}
     .wl-hd{position:absolute;left:0;right:0;top:62px;text-align:center;font:700 46px/1.1 'Pop';color:#fff;white-space:nowrap}
     .wl-row{position:absolute;left:26px;width:484px;height:100px;border-radius:28px;overflow:hidden;display:flex;align-items:center;gap:20px;padding:0 22px 0 14px;
@@ -95,16 +97,17 @@
     // phase B: gold glow and phone (behind the money disc)
     this.pglow = el('a wl-pglow', '', { width: (PH.w - 20) + 'px', height: (PH.h - 20) + 'px' }); pos(this.pglow, PH.x + 10, PH.y + 10); this.pglow.dataset.deco = '';
     this.ph = el('phone wl-ph', `<div class="s"><div class="wl-notch"></div><div class="wl-hd">Your Own Wallet</div>
-      ${ROWY.map(y => `<div class="wl-gh" style="top:${y}px"><i></i><b></b></div>`).join('')}
+      ${ROWY.map(y => `<div class="wl-gh" style="top:${y}px"></div>`).join('')}
       ${[['🛡️', 'Trust Wallet'], ['🦊', 'MetaMask'], ['👻', 'Phantom']].map(([e, n], i) => `<div class="wl-row" style="top:${ROWY[i]}px"><div class="ic"><span class="e">${e}</span></div><div class="n">${n}</div><div class="ck"></div><div class="sh"></div></div>`).join('')}
       <div class="wl-home"></div></div>`, { width: PH.w + 'px', height: PH.h + 'px' }); pos(this.ph, PH.x, PH.y); this.ph.dataset.grp = 'ph';
     this.hd = this.ph.querySelector('.wl-hd'); this.rows = [...this.ph.querySelectorAll('.wl-row')]; this.notch = this.ph.querySelector('.wl-notch'); this.gh = [...this.ph.querySelectorAll('.wl-gh')]; this.home = this.ph.querySelector('.wl-home');
 
     // the money disc and its label: on screen through both phases
     this.glow = el('a wl-glow', '', { width: '420px', height: '420px' }); at(this.glow, CIR.cx, CIR.cy, 420, 420); this.glow.dataset.deco = '';
-    this.cir = el('a wl-cir', '<span class="e">💰</span>', { width: CIR.d + 'px', height: CIR.d + 'px' }); at(this.cir, CIR.cx, CIR.cy, CIR.d, CIR.d); this.cir.dataset.grp = 'ph';
-    this.bag = this.cir.querySelector('.e');
+    this.cir = el('a wl-cir', '<span class="e">💰</span><div class="coin m wl-mc">MINT</div>', { width: CIR.d + 'px', height: CIR.d + 'px' }); at(this.cir, CIR.cx, CIR.cy, CIR.d, CIR.d); this.cir.dataset.grp = 'ph';
+    this.bag = this.cir.querySelector('.e'); this.mc = this.cir.querySelector('.wl-mc');
     this.lab = el('a wl-lab', 'Your Money'); center(this.lab, LAB.cx, LAB.cy); this.lab.dataset.grp = 'ph';
+    this.lab2 = el('a wl-lab', 'Your MINT'); center(this.lab2, LAB.cx, LAB.cy); this.lab2.dataset.grp = 'ph';   // its label once it is in your own wallet
     this.ring = el('a wl-ring', '', { width: LOCK.d + 'px', height: LOCK.d + 'px' }); at(this.ring, LOCK.cx, LOCK.cy, LOCK.d, LOCK.d); this.ring.dataset.deco = '';
     this.lock = el('a wl-lock', '<span class="e">🔒</span>', { width: LOCK.d + 'px', height: LOCK.d + 'px' }); at(this.lock, LOCK.cx, LOCK.cy, LOCK.d, LOCK.d); this.lock.dataset.grp = 'ph';
 
@@ -116,12 +119,23 @@
     const OUT = c.own - 0.62;                                   // phase A leaves, phone forms at c.own
     // ---- the money disc (both phases) ----
     // the money and its wallet sit 100 px lower (centred) while the phone is alone, and rise to make room for the banner
-    // (40 px higher in phase A, where the strangers need the room below)
-    const off = -40 + (DY + 40) * eio((t - (c.own - 0.5)) / 0.7) - DY * eio((t - (c.control - 0.72)) / 0.55);
-    const ce = env(t, c.nowhere - 0.13, null, { dur: 0.5, from: 0.55 });
-    st(this.cir, ce.o, 0, off, ce.s); this.glow.style.transform = `translateY(${off.toFixed(1)}px)`; st(this.bag, 1, 0, bob(t, 6, 2.6), 1 + 0.025 * Math.sin(2 * Math.PI * t / 2.6));
-    this.glow.style.opacity = (ce.o * (0.7 + 0.3 * Math.sin(2 * Math.PI * t / 2.2))).toFixed(3);
-    const le = env(t, c.nowhere + 0.05, null, { dur: 0.4, from: 0.85, dy: 24 }); st(this.lab, le.o, 0, le.y + off, le.s);
+    // (40 px higher in phase A, where the strangers need the room below); it opens the scene nearer the middle and glides up
+    // to its phase A spot as he says "sending", before the arrows leave it
+    const off = -40 + 170 * (1 - eio((t - (c.nowhere - 0.35)) / 0.6)) + (DY + 40) * eio((t - (c.own - 0.5)) / 0.7) - DY * eio((t - (c.control - 0.72)) / 0.55);
+    // the money opens the scene: it grows in under the crossfade from burn (more than half there by t0, settled by t0+0.25),
+    // so the card is never empty; a soft gold pulse marks "sending" (c.nowhere)
+    const ce = env(t, c.t0 - 0.3, null, { dur: 0.55, from: 0.78 });
+    const nq = (t - (c.nowhere - 0.05)) / 0.6, nb = nq > 0 && nq < 1 ? 0.045 * Math.sin(Math.PI * nq) : 0;
+    st(this.cir, ce.o, 0, off, ce.s * (1 + nb)); this.glow.style.transform = `translateY(${off.toFixed(1)}px) scale(${(1 + 2 * nb).toFixed(3)})`; 
+    this.glow.style.opacity = cl(ce.o * (0.7 + 0.3 * Math.sin(2 * Math.PI * t / 2.2)) + 4 * nb).toFixed(3);
+    const le = env(t, c.nowhere + 0.05, null, { dur: 0.4, from: 0.85, dy: 24 });
+    // as the disc glides into the phone, Your Money rolls up and out and Your MINT rolls up into its place (a short overlap, no ghosting)
+    const sw = cl((t - (c.own - 0.2)) / 0.5), so = eio(sw / 0.6), si = eio((sw - 0.4) / 0.6), sy = 18 * eio(sw);
+    st(this.lab, le.o * (1 - so), 0, le.y + off - sy, le.s); st(this.lab2, le.o * si, 0, le.y + off + 18 - sy, le.s);
+    // the bag flips edge-on and the MINT coin flips in from the other side (half way at the label swap's midpoint, so they read as one moment)
+    const f = MINT_ICON ? eio(sw) : 0, bb = bob(t, 6, 2.6), bs = (1 + 0.025 * Math.sin(2 * Math.PI * t / 2.6)) * (1 + 0.08 * Math.sin(Math.PI * f));
+    const flip = (d, o, a) => { d.style.opacity = o; d.style.transform = `translateY(${bb.toFixed(1)}px) perspective(600px) rotateY(${a.toFixed(1)}deg) scale(${bs.toFixed(3)})`; };
+    flip(this.bag, f < 0.5 ? 1 : 0, 180 * Math.min(f, 0.5)); flip(this.mc, f >= 0.5 ? 1 : 0, -180 * (1 - Math.max(f, 0.5)));
 
     // ---- phase A ----
     const tT = [c.nowhere + 0.12, c.nowhere + 0.24], tX = [c.nowhere + 0.62, c.nowhere + 0.76];

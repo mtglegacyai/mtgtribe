@@ -1,8 +1,8 @@
 // 11. Sell any time: they're your assets (v2, card 940 x 1175).
 // Scott: "...you theoretically could sell your assets like this. So these tokenized stocks and gold and bonds and stable coins
 // are getting dropped into your wallet and you can sell them. They're your assets. You can do whatever you want with them."
-// A gold-rimmed Your Wallet panel waits with four empty slots. As he names each asset it drops into its slot (gold flash,
-// shimmer). On "dropped into your wallet" a New Drops chip lands; on "sell" the panel lifts, every row gets its own Sell
+// A gold-rimmed Your Wallet panel rises with its four assets already listed but dimmed (35%, muted colour). As he names each
+// asset its row lights up in place (soft pop, gold flash, shimmer, a check). On "dropped into your wallet" a New Drops chip lands; on "sell" the panel lifts, every row gets its own Sell
 // button and a finger taps one; on "they're your assets" a gold banner rises: YOUR ASSETS, YOUR CHOICE.
 (() => {
   const PW = 840, PH = 784, PX = 50, RW = 780, RH = 128, RY = [160, 312, 464, 616];   // 24 px between rows
@@ -33,10 +33,6 @@
       font:700 40px/1 'Pop';white-space:nowrap;box-shadow:0 0 26px rgba(203,251,97,.45);transform-origin:50% 50%}
     .sl-new .e{font-size:40px}
     .sl-sep{position:absolute;left:40px;right:40px;top:141px;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,213,107,.55),transparent)}
-    .sl-slot{position:absolute;left:30px;width:${RW}px;height:${RH}px;border-radius:32px;border:3px dashed rgba(64,228,168,.34);background:rgba(64,228,168,.035)}
-    .sl-slot i{position:absolute;left:24px;top:13px;width:96px;height:96px;border-radius:50%;border:3px dashed rgba(64,228,168,.26)}
-    .sl-slot svg{position:absolute;left:51px;top:40px;width:42px;height:42px}
-    .sl-slot b{position:absolute;left:144px;top:49px;width:300px;height:24px;border-radius:12px;background:rgba(64,228,168,.09)}
     .sl-row{position:absolute;left:30px;width:${RW}px;height:${RH}px;border-radius:32px;background:linear-gradient(180deg,#16403a,#0b231d);
       border:3px solid rgba(64,228,168,.45);display:flex;align-items:center;gap:24px;padding:0 24px;transform-origin:50% 50%}
     .sl-row .clip{position:absolute;inset:0;border-radius:29px;overflow:hidden;pointer-events:none}
@@ -72,12 +68,11 @@
     `);
     const deco = d => { d.setAttribute('data-deco', ''); return d; };
     this.glow = deco(el('a sl-glow', '', { width: '1000px', height: '1000px', left: '-30px', top: '-60px' }));
-    // the wallet panel: header, separator, four slots and four asset rows (rows live inside the panel)
+    // the wallet panel: header, separator and four asset rows (rows live inside the panel, dimmed until he names them)
     this.pan = el('a sl-pan', `<div class="sl-hd"><div class="sl-ic"><span class="e">👛</span></div><div class="t">Your Wallet</div>
       <div class="sl-new"><span class="e">🪂</span>New Drops</div></div><div class="sl-sep"></div>`, { left: PX + 'px', top: Y0 + 'px', width: PW + 'px', height: PH + 'px' });
     this.pan.setAttribute('data-grp', 'tap');
     this.newc = this.pan.querySelector('.sl-new');
-    this.slots = RY.map(y => { const d = document.createElement('div'); d.className = 'sl-slot'; d.innerHTML = '<i></i><svg viewBox="0 0 42 42"><path d="M21 6 V32 M10 22 L21 33 L32 22" fill="none" stroke="rgba(64,228,168,.55)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b></b>'; d.style.top = y + 'px'; this.pan.appendChild(d); return d; });
     this.R = A.map((a, i) => { const d = document.createElement('div'); d.className = 'sl-row';
       d.innerHTML = `<div class="clip"><div class="sh"></div></div><div class="ic">${a.ic}</div><div class="n">${a.n}</div><div class="ok">${CHK}</div><div class="sb">Sell</div>`;
       d.style.top = RY[i] + 'px'; this.pan.appendChild(d);
@@ -91,21 +86,19 @@
     this.bsh = this.ban.querySelector('.sh'); this.key = this.ban.querySelector('.sl-key');
   }, draw(t, c) {
     const T0 = c.t0, tin = c.a.map(x => x - 0.12), D = c.a[3] + 0.8;   // D: "dropped" (369.79)
-    // panel: rises in at the start, lifts just before "sell" to make room for the banner (so the room below is never empty for long)
-    const pe = env(t, T0 + 0.22, 0.55, 0.9, 46), lift = rise(t, c.sell - 0.75, 0.7);
+    // panel: rises in with the dissolve from Scott (well in by t0), lifts just before "sell" to make room for the banner (so the room below is never empty for long)
+    const pe = env(t, T0 - 0.28, 0.55, 0.9, 46), lift = rise(t, c.sell - 0.75, 0.7);
     const py = (Y1 - Y0) * lift + pe.y + bob(t, 4, 4.2) * pe.q;
     st(this.pan, pe.o, 0, py, pe.s);
     const yours = rise(t, c.yours - 0.05, 0.5), drop = hump((t - D + 0.17) / 0.9);
     const gp = 0.5 + 0.5 * Math.sin(2 * Math.PI * (t - T0) / 2.6);
     this.pan.style.boxShadow = `0 26px 60px rgba(0,0,0,.6),0 0 ${(30 + 30 * yours + 20 * drop).toFixed(0)}px rgba(255,213,107,${(0.16 + 0.1 * gp + 0.2 * yours + 0.2 * drop).toFixed(3)})`;
     st(this.glow, pe.o * (0.75 + 0.25 * gp), 0, py * 0.6, 1);
-    // empty slots breathe gently (a wave runs down them) until their asset lands
-    this.slots.forEach((s, i) => { const w = 0.5 + 0.5 * Math.sin(2 * Math.PI * (t - T0) / 1.6 - i * 0.9), land = rise(t, tin[i] - 0.24, 0.32);   // the empty slot clears just before its asset lands
-      s.style.opacity = ((0.65 + 0.35 * w) * (1 - land)).toFixed(3); s.lastChild.previousSibling.style.transform = `translateY(${(5 * Math.sin(2 * Math.PI * (t - T0) / 1.6 - i * 0.9)).toFixed(1)}px)`; });
-    // the four assets drop in on his words
+    // the four assets sit in the panel dimmed from the start (a soft cascade as it rises), and each lights up on his word
     this.R.forEach((r, i) => {
-      const e = env(t, tin[i], 0.46, 0.88, -14);
-      st(r.d, e.o, 0, e.y, e.s);
+      const di = env(t, T0 - 0.14 + 0.08 * i, 0.5, 0.96, 12), lit = eo(cl((t - tin[i]) / 0.38)), pop = hump((t - tin[i]) / 0.5);
+      st(r.d, di.o * (0.35 + 0.65 * lit), 0, di.y, di.s * (1 + 0.025 * pop));
+      r.d.style.filter = lit < 1 ? `saturate(${(0.3 + 0.7 * lit).toFixed(3)})` : 'none';
       const f = rise(t, tin[i], 0.3) * (i < 3 ? 1 - rise(t, tin[i + 1], 0.45) : 1 - rise(t, D + 0.11, 0.6));
       const g = Math.max(f, 0.75 * drop * cl((t - tin[i]) * 4));
       r.d.style.borderColor = `rgba(${(64 + 191 * g) | 0},${(228 - 15 * g) | 0},${(168 - 61 * g) | 0},${(0.45 + 0.55 * g).toFixed(3)})`;

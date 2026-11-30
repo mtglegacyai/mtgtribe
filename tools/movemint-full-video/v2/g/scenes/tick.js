@@ -2,7 +2,8 @@
 // Scott: "You might see Nvidia stock or Coinbase stock or Meta stock or McDonald's or GameStop, whatever."
 // A 2 x 3 wall of stock tiles, each lands on its name: icon, big company name, ticker, and a price line that draws on
 // (a tokenized stock follows the price of the real share). The sixth tile, "+ Many More", lands on "whatever".
-// The honest one-line definition sits calmly at the bottom from the start.
+// The honest one-line definition sits calmly at the bottom from the start (it fades in with the dissolve from Scott); the empty
+// slots are faint dashed outlines only, so the wall reads as waiting to be filled, never as a loading screen.
 (() => {
   // tile grid: 2 columns x 3 rows. 54 px side margins and 56 px top so the spring overshoot (about 4%) and the idle bob stay 44 px inside the card
   const TW = 404, TH = 286, X0 = 54, Y0 = 56, GX = 24, GY = 26;
@@ -34,7 +35,7 @@
       background:radial-gradient(circle at 35% 30%,#1f5a4b,#0a241d 70%);border:3px solid rgba(255,213,107,.85);box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 0 18px rgba(64,228,168,.25)}
     .tk-ic .e{font-size:62px;line-height:1}
     .tk-tk{position:absolute;right:24px;top:46px;padding:6px 22px;border-radius:999px;background:#cbfb61;color:#03110d;font:700 38px/1.15 'Pop';letter-spacing:1px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
-    .tk-n{position:absolute;left:28px;top:146px;font:400 72px/1 'Anton';letter-spacing:1px;color:#fff;text-transform:uppercase;white-space:nowrap;text-shadow:0 6px 18px rgba(0,0,0,.5)}
+    .tk-n{position:absolute;left:28px;top:146px;font:400 72px/1 'Anton';letter-spacing:1px;color:#fff;text-transform:none;white-space:nowrap;text-shadow:0 6px 18px rgba(0,0,0,.5)}
     .tk-sp{position:absolute;left:22px;bottom:14px;overflow:visible}
     .tk-m{overflow:hidden;border:3px dashed rgba(255,213,107,.8);background:linear-gradient(180deg,rgba(255,213,107,.1),rgba(255,213,107,.03))}
     .tk-m .em{position:absolute;left:0;right:0;top:40px;display:flex;justify-content:center;gap:22px}
@@ -42,17 +43,16 @@
     .tk-m .tt{position:absolute;left:0;right:0;top:150px;text-align:center;font:400 74px/1 'Anton';letter-spacing:1px;white-space:nowrap;
       background:linear-gradient(90deg,#ffd56b,#fff1c2 50%,#ffd56b);-webkit-background-clip:text;background-clip:text;color:transparent}
     .tk-m .tt b{font:400 1.25em/1 'Anton';vertical-align:-0.06em;margin-right:4px}
-    .tk-gh{border-radius:34px;border:3px dashed rgba(64,228,168,.26);background:rgba(64,228,168,.035)}
-    .tk-gh i{position:absolute;display:block;background:rgba(255,255,255,.04);border-radius:999px}
-    .tk-note{display:flex;align-items:center;justify-content:center;gap:26px;border-radius:30px;background:rgba(64,228,168,.08);border:2px solid rgba(64,228,168,.34)}
-    .tk-note .e{font-size:58px;line-height:1}
-    .tk-note .tx{font:700 40px/1.28 'Pop';color:#e3f5ee;text-align:left}
+    .tk-gh{border-radius:34px;border:3px dashed rgba(64,228,168,.3)}
+    .tk-note{display:flex;align-items:center;justify-content:center;gap:26px;border-radius:30px;overflow:hidden;background:rgba(64,228,168,.08);border:2px solid rgba(64,228,168,.34)}
+    .tk-note .e{position:relative;font-size:58px;line-height:1}
+    .tk-note .sh{position:absolute;top:-20px;left:0;width:130px;height:160px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.14),rgba(255,255,255,0))}
+    .tk-note .tx{position:relative;font:700 40px/1.28 'Pop';color:#e3f5ee;text-align:left}
     .tk-note .tx b{color:#cbfb61;font-weight:700}
     `);
-    this.note = el('a tk-note', `<span class="e">🔗</span><div class="tx">A tokenized stock follows<br>the price of the <b>real share</b>.</div>`, { width: NOTE.w + 'px', height: NOTE.h + 'px' }); pos(this.note, NOTE.x, NOTE.y);
-    // faint placeholder slots: the wall is there from the start and fills up as he names each company
-    this.G = [0, 1, 2, 3, 4, 5].map(i => { const g = el('a tk-gh', `<i style="left:24px;top:24px;width:108px;height:108px"></i><i style="left:28px;top:150px;width:230px;height:56px"></i><i style="left:24px;top:232px;width:352px;height:24px"></i>`,
-      { width: TW + 'px', height: TH + 'px' }); g.setAttribute('data-deco', ''); pos(g, X0 + (i % 2) * (TW + GX), Y0 + Math.floor(i / 2) * (TH + GY)); return g; });
+    this.note = el('a tk-note', `<div class="sh"></div><span class="e">🔗</span><div class="tx">A Tokenized Stock Follows<br>The Price Of The <b>Real Share</b></div>`, { width: NOTE.w + 'px', height: NOTE.h + 'px' }); pos(this.note, NOTE.x, NOTE.y);
+    // faint dashed outlines (no fake content): the wall is there from the start and fills up as he names each company
+    this.G = [0, 1, 2, 3, 4, 5].map(i => { const g = el('a tk-gh', '', { width: TW + 'px', height: TH + 'px' }); g.setAttribute('data-deco', ''); pos(g, X0 + (i % 2) * (TW + GX), Y0 + Math.floor(i / 2) * (TH + GY)); return g; });
     this.T = N.map((s, i) => { const sp = spark(s.p);
       const d = el('card tk-t', `<div class="sh"></div><div class="tk-ic"><span class="e">${s.e}</span></div><div class="tk-tk">${s.tk}</div><div class="tk-n">${s.n}</div>
         <svg class="tk-sp" width="${SPW}" height="${SPH}" viewBox="0 0 ${SPW} ${SPH}"><defs><linearGradient id="tkg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40e4a8" stop-opacity=".42"/><stop offset="1" stop-color="#40e4a8" stop-opacity="0"/></linearGradient></defs>
@@ -63,7 +63,7 @@
         { width: TW + 'px', height: TH + 'px' });
       pos(d, X0 + (i % 2) * (TW + GX), Y0 + Math.floor(i / 2) * (TH + GY));
       return { d, sh: d.querySelector('.sh'), ar: d.querySelector('.ar'), cr: d.querySelector('.cr'), ln: d.querySelector('.ln'), hl: d.querySelector('.hl'), dt: d.querySelector('.dt') }; });
-    const m = el('card tk-m', `<div class="sh"></div><div class="em"><span class="e">🍎</span><span class="e">🥤</span><span class="e">🔍</span></div><div class="tt"><span><b>+</b> MANY MORE</span></div>`,
+    const m = el('card tk-m', `<div class="sh"></div><div class="em"><span class="e">🍎</span><span class="e">🥤</span><span class="e">🔍</span></div><div class="tt"><span><b>+</b> Many More</span></div>`,
       { width: TW + 'px', height: TH + 'px' });
     pos(m, X0 + TW + GX, Y0 + 2 * (TH + GY));
     this.M = { d: m, sh: m.querySelector('.sh') };
@@ -73,9 +73,11 @@
   }, draw(t, c) {
     // the "+ Many More" tile lands on "whatever" (202.72) and never later than t1 - 0.6
     const tin = [...c.t.map(x => x - 0.1), Math.min(c.t[4] + 0.5, c.t1 - 0.66)];
-    fade(this.note, t, c.t0 + 0.25, 1e9, 0.45, 10);
+    fade(this.note, t, c.t0 - 0.3, 1e9, 0.45, 10);   // with the dissolve (well in by t0), so the card is never bare
+    { const s = (t - (c.t0 + 0.05)) / 0.9, sh = this.note.querySelector('.sh');   // one soft light sweep as Scott fades out: the first thing to read
+      sh.style.opacity = s > 0 && s < 1 ? Math.sin(Math.PI * s).toFixed(3) : 0; sh.style.transform = `translateX(${(-170 + cl(s) * 1130).toFixed(1)}px) skewX(-18deg)`; }
     const tile = (o, i, after) => { const e = env(t, tin[i]); const b = bob(t, 3, 3.4, i * 1.3) * e.q;
-      this.G[i].style.opacity = (0.6 * eo((t - c.t0 - 0.2 - i * 0.06) / 0.4) * (1 - e.o)).toFixed(3);
+      this.G[i].style.opacity = (0.6 * eo((t - c.t0 + 0.12 - i * 0.05) / 0.4) * (1 - e.o)).toFixed(3);
       st(o.d, e.o, 0, e.y + b, e.s);
       // focal glow: gold rim while this is the newest tile, hands over smoothly to the next one
       const f = rise(t, tin[i], 0.4) * (i < 5 ? 1 - rise(t, tin[i + 1], 0.45) : 1);

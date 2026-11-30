@@ -26,6 +26,8 @@
     .tl-hub .e{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:96px;line-height:1}
     .tl-cnt{display:flex;align-items:baseline;gap:22px;white-space:nowrap;transform-origin:50% 60%}
     .tl-cnt .nm{font:400 132px/1 'Anton';letter-spacing:2px;background:linear-gradient(90deg,#40e4a8,#cbfb61 55%,#ffd56b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 20px rgba(0,0,0,.55))}
+    .tl-cnt .nw{display:inline-block;text-align:right;white-space:nowrap}
+    .tl-cnt .nm{font-variant-numeric:tabular-nums}
     .tl-cnt .un{font:700 54px/1 'Pop';color:#fff;text-shadow:0 6px 18px rgba(0,0,0,.6)}
     .tl-th .nm{font-size:106px;text-transform:uppercase}
     .tl-ban{display:flex;align-items:center;gap:26px;height:144px;padding:0 54px 0 20px;border-radius:999px;overflow:hidden;
@@ -39,7 +41,9 @@
     this.cv = cv.querySelector('canvas'); this.x = this.cv.getContext('2d');
     this.hub = el('a tl-hub', '<span class="e m">📣</span><span class="e f">🔥</span>', { width: HUB + 'px', height: HUB + 'px' }); pos(this.hub, CX - HUB / 2, CY - HUB / 2);
     this.hm = this.hub.querySelector('.m'); this.hf = this.hub.querySelector('.f');
-    this.cA = el('a tl-cnt', '<span class="nm">10</span><span class="un">People</span>'); this.nm = this.cA.querySelector('.nm');
+    // the number sits in a fixed box sized for its widest value (1,000), right-aligned, so the People label never moves as digits are added
+    this.cA = el('a tl-cnt', '<span class="nw"><span class="nm">1,000</span></span><span class="un">People</span>'); this.nm = this.cA.querySelector('.nm');
+    this.cA.querySelector('.nw').style.width = Math.ceil(this.nm.getBoundingClientRect().width + 2) + 'px'; this.nm.textContent = '10';
     this.cB = el('a tl-cnt tl-th', '<span class="nm">Thousands</span><span class="un">Of People</span>');
     this.ban = el('a tl-ban', '<div class="k"><span class="e">✊</span></div><div class="tx">A Movement</div><div class="bs"></div>');
     this.bk = this.ban.querySelector('.k'); this.bs = this.ban.querySelector('.bs');
@@ -54,7 +58,7 @@
     // the camera pulls back as the movement grows: close on the first 10, wider for the 100, the whole crowd for the 1,000
     const Z = 1.5 - 0.3 * eio((t - (n1 - 0.25)) / 0.6) - 0.2 * eio((t - (n2 - 0.3)) / 0.55);
     // ---- soft glow behind the network (turns warm with the fire) ----
-    const g0 = eo((t - c.t0 - 0.2) / 0.6) * (0.75 + 0.25 * eo((t - n2) / 0.8));
+    const g0 = eo((t - c.t0 + 0.3) / 0.6) * (0.75 + 0.25 * eo((t - n2) / 0.8));
     const gc = [64 + 191 * fire, 228 - 78 * fire, 168 - 108 * fire].map(v => v | 0);
     let gr = x.createRadialGradient(CX, CY, 40, CX, CY, 430);
     gr.addColorStop(0, `rgba(${gc},${(0.34 * g0).toFixed(3)})`); gr.addColorStop(0.55, `rgba(${gc},${(0.1 * g0).toFixed(3)})`); gr.addColorStop(1, `rgba(${gc},0)`);
@@ -106,8 +110,8 @@
       x.fillStyle = `rgba(${col},${a.toFixed(3)})`; x.beginPath(); x.arc(px, py, 7, 0, TAU); x.fill(); }
     x.setTransform(1, 0, 0, 1, 0, 0);
 
-    // ---- the megaphone in the middle, then the fire ----
-    const hq = (t - (c.t0 + 0.2)) / 0.42;
+    // ---- the megaphone in the middle (it opens the scene with the dissolve from Scott, well in by t0), then the fire ----
+    const hq = (t - (c.t0 - 0.3)) / 0.42;
     this.hub.style.opacity = cl(hq * 2.5).toFixed(3);
     this.hub.style.transform = `scale(${(((hq <= 0 ? 0.4 : 0.4 + 0.6 * eb(hq)) * (1 + 0.025 * Math.sin(TAU * t / 2.2)) + 0.08 * lime) * Z).toFixed(4)})`;
     const fq = (t - (tf - 0.1)) / 0.45;

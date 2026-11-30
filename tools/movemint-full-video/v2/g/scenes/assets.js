@@ -82,8 +82,8 @@
       return { d, sh: d.querySelector('.sh'), sp: d.querySelector('.sp') }; });
   }, draw(t, c) {
     const cue = c.a, tin = cue.map(x => x - 0.1);
-    // the coin arrives on "buy", gently pumps each time it reaches out to buy something
-    const he = env(t, c.t0 + 0.2, 0.5, 0.4);
+    // the coin opens the scene: it grows in with the dissolve from Scott (well in by t0), gently pumps each time it reaches out to buy something
+    const he = env(t, c.t0 - 0.3, 0.5, 0.4);
     let pump = 0; cue.forEach(x => { pump += hump((t - (x - 0.5)) / 0.42); });
     st(this.hub, he.o, 0, 0, he.s * (1 + 0.05 * pump));
     const gp = 0.5 + 0.5 * Math.sin(2 * Math.PI * (t - c.t0) / 2.4);
@@ -93,7 +93,7 @@
     const stw = rise(t, cue[3] + 0.85, 0.35) * (0.5 + 0.5 * Math.sin(2 * Math.PI * (t - cue[3] - 0.85) / 0.9 - Math.PI / 2));
     A.forEach((a, i) => {
       const P = this.P[i], N = this.N[i];
-      const gin = eo((t - (c.t0 + 0.55 + i * 0.07)) / 0.4), wake = i >= 4 ? stw : 0;
+      const gin = eo((t - (c.t0 + 0.05 + i * 0.07)) / 0.4), wake = i >= 4 ? stw : 0;
       const p = rise(t, cue[i] - 0.46, 0.36), e = env(t, tin[i]);
       // dotted guide path and empty slot appear on "tokenized assets"
       P.g.style.opacity = (gin * (0.8 + 0.2 * wake) * (1 - cl((p - 0.9) * 10))).toFixed(3);

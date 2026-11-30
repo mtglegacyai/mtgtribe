@@ -1,7 +1,7 @@
 // 13. How to get started (v2, card 940 x 1175).
 // Scott: "So how you get involved is you decide what you want to do ... You grab your wallet and you talk to your friend ...
 // I got my phantom wallet ... you need this, you need to do this, you need to do that. And they're going to walk you through how to engage."
-// A: a quiet three step outline appears ("how you get involved"); each step lights up on its word:
+// A: the three steps are on the card from the start, dimmed (35%, grey); each one lights up fully on its word:
 //    1 Decide Your Amount (decide), 2 Get Your Own Wallet (wallet), 3 Talk To Your Friend (friend).
 //    On each "phantom" the focus goes back to the wallet step (gold rim, "Like Phantom" turns gold, the ghost waves), then returns to the friend.
 // B: on "you need this / this / that" the three steps are ticked one by one.
@@ -20,9 +20,6 @@
 
   S.start = { build(c) {
     css(`
-    .st-gh{border-radius:34px;border:3px dashed rgba(64,228,168,.46);background:rgba(64,228,168,.05)}
-    .st-gh .n{position:absolute;left:30px;top:32px;width:164px;height:164px;border-radius:50%;border:3px dashed rgba(64,228,168,.4);display:flex;align-items:center;justify-content:center;font:400 72px/1 'Anton';color:rgba(64,228,168,.55)}
-    .st-gh b{position:absolute;left:226px;height:30px;border-radius:15px;background:rgba(255,255,255,.07)}
     .st-row{border-radius:34px;overflow:hidden;display:flex;align-items:center;gap:32px;padding:0 30px;
       background:linear-gradient(180deg,#123b32,#071a15);border:3px solid rgba(64,228,168,.45)}
     .st-node{position:relative;flex:none;width:164px;height:164px;border-radius:50%;display:flex;align-items:center;justify-content:center;
@@ -55,10 +52,7 @@
     // links between the step nodes (behind the cards): a dashed guide, then a gold fill as the next step lights up
     this.LG = [0, 1].map(i => { const d = el('a st-ln g', '', { height: (ROWY[i + 1] - ROWY[i] - RH + 40) + 'px' }); pos(d, RX + NX - 2, ROWY[i] + RH - 20); d.dataset.deco = ''; return d; });
     this.LF = [0, 1].map(i => { const d = el('a st-ln f', '', { height: (ROWY[i + 1] - ROWY[i] - RH + 40) + 'px' }); pos(d, RX + NX - 5, ROWY[i] + RH - 20); d.dataset.deco = ''; return d; });
-    // the quiet outline of the three steps
-    this.G = ROWY.map((y, i) => { const d = el('a st-gh', `<div class="n">${i + 1}</div><b style="top:${78}px;width:420px"></b><b style="top:${126}px;width:300px"></b>`, { width: RW + 'px', height: RH + 'px' });
-      pos(d, RX, y); d.dataset.grp = 's' + i; return d; });
-    // the step cards
+    // the step cards (dimmed from the start, lit on their cue)
     this.R = STEPS.map(([e, t1, t2], i) => { const d = el('a st-row', `<div class="st-node">${e ? `<span class="em e">${e}</span>` : '<div class="em st-pb"><div class="sc"><span class="e st-ph">👻</span></div></div>'}<div class="st-bd"><i class="nb">${i + 1}</i><i class="ck"></i></div></div>
       <div class="st-tx"><div class="st-t">${t1}</div><div class="st-s">${t2}</div></div><div class="st-sh"></div>`, { width: RW + 'px', height: RH + 'px' });
       pos(d, RX, ROWY[i]); d.dataset.grp = 's' + i;
@@ -72,26 +66,29 @@
     const ph = [c.friend + 3.08, c.friend + 4.02];                  // "phantom" (426.72), "phantom" (427.66)
     const pe = eo((t - (ph[0] - 0.12)) / 0.32) * (1 - eio((t - (ph[1] + 0.62)) / 0.4));   // the wallet step has the focus while he names Phantom
     const rise = OFF * (1 - eio((t - (c.walk - 0.64)) / 0.5));       // the steps rise to make room for the banner
-    // ---- the outline ----
-    // a card lights up in the exact place of its outline (same box, so the dashed edge turns solid), with a small lift
+    // ---- the dimmed list ----
+    // the three steps settle in under the dissolve, dimmed (35%, grey); each lights up in place on its word, with a small lift
+    const ap = i => eo((t - (c.t0 - 0.25 + 0.1 * i)) / 0.45);
     const lift = i => { const q = (t - on[i]) / 0.55; return q > 0 && q < 1 ? 1 + 0.024 * Math.sin(Math.PI * q) : 1; };
-    this.G.forEach((g, i) => { const a = eo((t - (c.t0 + 0.22 + 0.12 * i)) / 0.45), out = eio((t - (on[i] - 0.1)) / 0.24);   // gone by on + 0.14
-      st(g, a * (1 - out), 0, rise + 26 * (1 - a), lift(i)); });
-    this.LG.forEach((g, i) => st(g, 0.9 * eo((t - (c.t0 + 0.4 + 0.12 * i)) / 0.45), 0, rise));
+    this.LG.forEach((g, i) => st(g, 0.9 * eo((t - (c.t0 + 0.05 + 0.1 * i)) / 0.45), 0, rise));
     this.LF.forEach((f, i) => { const q = eio((t - (on[i + 1] - 0.05)) / 0.4); f.style.opacity = q > 0 ? 1 : 0; f.style.transform = `translateY(${rise.toFixed(1)}px) scaleY(${q.toFixed(3)})`; });
     // ---- the steps ----
     this.R.forEach((r, i) => {
-      const q = (t - on[i]) / 0.42; st(r.d, eo(cl(q * 1.5)), 0, rise, lift(i));
-      const nq = (t - on[i] - 0.04) / 0.46; st(r.node, cl(nq * 2.5), 0, 0, nq <= 0 ? 0.4 : 0.4 + 0.6 * eb(nq));
-      const tq = eo((t - on[i] - 0.1) / 0.4), sq = eo((t - on[i] - 0.22) / 0.4);
-      st(r.t, tq, 40 * (1 - tq)); st(r.s, sq, 40 * (1 - sq));
+      const a = ap(i), L = eo((t - on[i]) / 0.4);                    // a: settled in (dimmed), L: lit
+      st(r.d, a * (0.35 + 0.65 * L), 0, rise + 26 * (1 - a), lift(i));
+      // the node: grey and a little smaller while dimmed, colour floods in with a soft pop on the cue
+      const nq = (t - on[i] - 0.04) / 0.46, nl = eo(nq);
+      st(r.node, 1, 0, 0, 0.92 + 0.08 * nl + 0.08 * Math.sin(Math.PI * cl(nq))); r.node.style.filter = nl < 1 ? `grayscale(${(1 - nl).toFixed(3)}) brightness(${(0.85 + 0.15 * nl).toFixed(3)})` : '';
+      // the name sits centred while dimmed, glides up as its subtitle slides in
+      const tq = eo((t - on[i] + 0.02) / 0.38), sq = eo((t - on[i] - 0.22) / 0.4);
+      st(r.t, 1, 0, 28 * (1 - tq)); st(r.s, sq, 40 * (1 - sq));
       // focus: the step he is talking about wears the gold rim; each tick flashes it again
       const nx = i < 2 ? on[i + 1] : c.walk - 0.64, act = eo((t - on[i]) / 0.4) * (1 - eio((t - nx) / 0.4)) * (i === 2 ? 1 - pe : 1);
       const fq = (t - tk[i]) / 0.8, flash = fq > 0 && fq < 1 ? Math.sin(Math.PI * fq) : 0, g = Math.max(act, flash, i === 1 ? pe : 0);
       const bc = mix(MINT, GOLD, g); r.d.style.borderColor = `rgba(${bc[0] | 0},${bc[1] | 0},${bc[2] | 0},${bc[3].toFixed(2)})`;
       r.d.style.boxShadow = `0 0 ${(50 * g).toFixed(0)}px rgba(255,213,107,${(0.42 * g * (0.85 + 0.15 * Math.sin(2 * Math.PI * t / 1.8))).toFixed(3)}),0 18px 40px rgba(0,0,0,.5)`;
       const ag = Math.max(act, i === 1 ? pe : 0);
-      st(r.em, 1, i === 1 ? 6 : 0, (i === 1 ? 4 : 0) + bob(t, 3 + 4 * ag, 2.4, i * 1.9), 1 + 0.03 * ag * Math.sin(2 * Math.PI * t / 2.4 + i), i === 1 ? 8 : 0);   // the phone leans a little, clear of the number badge
+      st(r.em, 1, i === 1 ? 6 : 0, (i === 1 ? 4 : 0) + bob(t, 3 * L + 4 * ag, 2.4, i * 1.9), 1 + 0.03 * ag * Math.sin(2 * Math.PI * t / 2.4 + i), i === 1 ? 8 : 0);   // the phone leans a little, clear of the number badge
       if (i === 1) r.s.style.color = `rgb(${64 + 191 * pe | 0},${228 - 15 * pe | 0},${168 - 61 * pe | 0})`;   // "Like Phantom" turns gold while he names it
       // the number badge turns into a lime tick on "this / this / that"
       const kq = (t - (tk[i] - 0.08)) / 0.38; r.nb.style.opacity = (1 - eo((t - (tk[i] - 0.08)) / 0.22)).toFixed(3);

@@ -57,6 +57,7 @@
     this.win = mk('bu-win', `<div class="pat"></div><div class="bu-hd"><div class="bu-av">🕴️</div><div class="bu-nm">Some Company</div><div class="bu-on"><i></i>Online</div></div>`, { 'data-grp': 'chat' });
     pos(this.win, P.x, P.y);
     const add = (cls, html, slot) => { const d = document.createElement('div'); d.className = 'bu-b ' + cls; d.innerHTML = html; d.style.top = SL[slot] + 'px'; this.win.appendChild(d); return d; };
+    this.ty1 = add('l ty', '<i></i><i></i><i></i>', 0);   // the contact is still typing when the chat opens
     this.ty2 = add('l ty', '<i></i><i></i><i></i>', 1);
     this.ty3 = add('r ty', '<i></i><i></i><i></i>', 4);
     this.b = [
@@ -66,14 +67,14 @@
       add('l gu', '<div class="sh"></div>GUARANTEED RETURNS! <span class="e">🤑</span>', 3),
       add('r', 'Sounds Great! <span class="e">😍</span>', 4),
       add('r', '<span class="e">💸</span> $5,000 Sent', 5)];
-    this.dots = [this.ty2, this.ty3].map(d => [...d.querySelectorAll('i')]);
+    this.dots = [this.ty1, this.ty2, this.ty3].map(d => [...d.querySelectorAll('i')]);
     this.hdAv = this.win.querySelector('.bu-av'); this.hdNm = this.win.querySelector('.bu-nm');
     this.sh = this.b[3].querySelector('.sh'); this.av = this.win.querySelector('.bu-av'); this.onDot = this.win.querySelector('.bu-on i');
     this.burnOv = document.createElement('div'); this.burnOv.className = 'bu-burn'; this.win.appendChild(this.burnOv);
     // intro: the contact, big and centred, typing; then the avatar and the name fly into the chat header
     this.pulse = [0, 1].map(() => mk('bu-pulse', '', { 'data-deco': '' }));
     this.bav = mk('bu-bav', '🕴️', { 'data-grp': 'chat' }); this.bnm = mk('bu-bnm', 'Some Company', { 'data-grp': 'chat' });
-    this.bty = mk('bu-bty', '<div class="ds"><i></i><i></i><i></i></div>Typing');
+    this.bty = mk('bu-bty', '<div class="ds"><i></i><i></i><i></i></div>Typing', { 'data-grp': 'chat' });
     this.bdots = [...this.bty.querySelectorAll('i')];
     this.I = { av: { x: CW / 2 - 145, y: AVC - 145 }, nm: { x: (CW - this.bnm.offsetWidth) / 2, y: NMY } };
     pos(this.bty, (CW - this.bty.offsetWidth) / 2, TYY);
@@ -99,18 +100,20 @@
     const B = c.burned - 0.1, b = t - B;                       // the burn moment
     // the chat window, with a hit shake when the stamp lands
     // the contact flies to where the chat header will be, then the chat window materialises around it (no border crosses the big avatar)
-    const FLY = c.send - 0.92, FD = 0.52, OPEN = FLY + 0.36;
+    const FLY = c.send - 1.35, FD = 0.52, OPEN = FLY + 0.36, HO = FLY + 0.3;   // the fly starts on "some company"; HO: the Typing pill moves into the chat
     const w = env(t, OPEN, null, { dur: 0.4, from: 0.97 });
     // intro
-    const ia = env(t, c.t0 + 0.2, null, { dur: 0.5, from: 0.5 }), f = eio((t - FLY) / FD);
+    const ia = env(t, c.t0 - 0.12, null, { dur: 0.42, from: 0.5 }), f = eio((t - FLY) / FD);   // built while the card dissolves in: on screen by t0+0.15
     st(this.bav, ia.o * (1 - cl((t - FLY - FD) / 0.12)), this.I.av.x + (this.Iav1.x - this.I.av.x) * f + 145 * (1 - ia.s), this.I.av.y + (this.Iav1.y - this.I.av.y) * f + 145 * (1 - ia.s) + (f < 1 ? bob(t, 5, 3) * (1 - f) : 0), ia.s * (1 + (this.Iav1.s - 1) * f));
     pos(this.bav, 0, 0);
     this.pulse.forEach((d, i) => { const ph = ((t - c.t0) * 0.6 + i * 0.5) % 1, r = RING[0] + (RING[1] - RING[0]) * eo(ph); pos(d, CW / 2 - r, AVC - r); d.style.width = d.style.height = 2 * r + 'px';
-      d.style.opacity = (cl((t - c.t0 - 0.5) / 0.4) * (1 - ph) * 0.8 * (1 - cl((t - FLY + 0.3) / 0.3))).toFixed(3); });
-    const nn = env(t, c.t0 + 0.45, null, { dur: 0.45, from: 0.7, dy: 26 }), fn = eio((t - FLY - 0.12) / FD);   // the name trails the avatar
+      d.style.opacity = (cl((t - c.t0 - 0.05) / 0.35) * (1 - ph) * 0.8 * (1 - cl((t - FLY + 0.3) / 0.3))).toFixed(3); });
+    const nn = env(t, c.t0 - 0.02, null, { dur: 0.4, from: 0.7, dy: 26 }), fn = eio((t - FLY - 0.12) / FD);   // the name trails the avatar
     st(this.bnm, nn.o * (1 - cl((t - FLY - FD - 0.12) / 0.12)), this.I.nm.x + (this.Inm1.x - this.I.nm.x) * fn + this.bnm.offsetWidth * (1 - nn.s) / 2, this.I.nm.y + (this.Inm1.y - this.I.nm.y) * fn + nn.y, nn.s * (1 + (this.Inm1.s - 1) * fn));
     pos(this.bnm, 0, 0);
-    put(this.bty, t, c.t0 + 0.75, FLY - 0.3, { dur: 0.4, from: 0.7, dy: 20 });
+    // the Typing pill rises towards the opening chat and fades as the chat's own typing bubble takes over (it stays below the window's edge)
+    const pe = env(t, c.t0 + 0.06, null, { dur: 0.34, from: 0.7, dy: 20 }), hk = eo((t - HO) / 0.4), hf = 1 - eio((t - HO) / 0.34);
+    st(this.bty, pe.o * hf, 0, pe.y - 64 * hk, pe.s * (1 - 0.1 * hk));
     this.bdots.forEach((x, i) => { const ph = (t * 1.7 - i * 0.18) % 1; x.style.transform = `translateY(${(-12 * bump(ph, 0.45)).toFixed(1)}px)`; x.style.opacity = (0.45 + 0.55 * bump(ph, 0.45)).toFixed(2); });
     const hv = cl((t - FLY - FD + 0.06) / 0.12), hn = cl((t - FLY - FD - 0.06) / 0.12); this.hdAv.style.opacity = hv; this.hdNm.style.opacity = hn;
     this.hdOn.style.opacity = eo(cl((t - FLY - FD) / 0.3)); this.hdOn.style.transform = `translateY(${(10 * (1 - eo(cl((t - FLY - FD) / 0.3)))).toFixed(1)}px)`;
@@ -129,8 +132,9 @@
     // typing dots
     const typing = (d, dots, tin, tout) => { const e = env(t, tin, tout, { dur: 0.32, from: 0.6, dy: 14, od: 0.2 }); st(d, e.o, e.x, e.y, e.s);
       dots.forEach((x, i) => { const ph = (t * 1.7 - i * 0.18) % 1; x.style.transform = `translateY(${(-12 * bump(ph, 0.45)).toFixed(1)}px)`; x.style.opacity = (0.5 + 0.5 * bump(ph, 0.45)).toFixed(2); }); };
-    typing(this.ty2, this.dots[0], tyIn[0], c.pct - 0.32);
-    typing(this.ty3, this.dots[1], tyIn[1], c.great - 0.3);
+    typing(this.ty1, this.dots[0], HO + 0.1, c.send - 0.32);   // clears just before the first message pops in its slot (no double image), like the other two
+    typing(this.ty2, this.dots[1], tyIn[0], c.pct - 0.32);
+    typing(this.ty3, this.dots[2], tyIn[1], c.great - 0.3);
     // the pitch, bubble by bubble, then our replies
     this.b.forEach((d, i) => put(d, t, tins[i], null, { dur: 0.42, from: 0.55, dy: 22 }));
     // a gold sheen keeps the "guaranteed" promise tempting

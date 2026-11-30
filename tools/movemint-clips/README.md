@@ -44,7 +44,17 @@ change them to your folders (`mix.py` imports `common/mtg_ending.py` for the fou
 5. `cover.js` for the thumbnail, `pack.py` for the posting pack.
 
 Clip 1 "Stocks Dropped In Your Wallet" (clip1/), clip 2 "Why He Built MoveMint" (clip2/), clip 3 "Even The Founder Can't Open Your
-Wallet" (clip3/, 30 Nov 2026). Next on MTG's list: the push-ups, "nothing to claim, sell any time" (11:59), "check every drop yourself" (54:21).
+Wallet" (clip3/, 30 Nov 2026), clip 4 "AI Checks Every Push-Up, But The Workout Is Optional" (clip4/, 30 Nov 2026). Next on MTG's list:
+"nothing to claim, sell any time" (11:59), "check every drop yourself" (54:21).
+
+Clip 4 notes: lines from 44:28 (push-up contest, up-downs and burpees next), 44:49 (AI tracks every move, perfect push-ups only), 44:55
+("so yes, there's other ways to work out and play the game and earn"), 46:29 (walking, sprints, catching things), 45:02 (updates every day)
+and 47:57 (the twist: "you don't have to work out at all, you still earn the rewards"). Left out: the "10,000 tokens" prize, the $500
+question, "dividends" on screen (he says the word; the screen says stocks and metals). **The caller's tile (orange hoodie) takes over the
+screen three times while the founder talks** (2666.8 to 2668.4, 2673.7 to 2676.2, 2877.0 to 2878.2): `cut.py` finds every such frame
+(chest area R minus B above 50) and swaps in the nearest founder frame of the same line, and the burpees line sits under a cutaway. Run the
+final speech to text with fillers kept (`initial_prompt="Um, uh, so, I I just."`): it found "So I just, I just", "Um, I am" and
+"there's a lot, there's a lot to come", which the plain pass had hidden. Captions start only once the link pill has risen (hook end + 0.5 s).
 
 Clip 3 notes: lines from three moments of the call, in a new order that builds (34:33 the decentralized wallet and "if I wanted to get
 access to your wallet, I couldn't", 28:55 "any wallet", 51:31 "it's all automatic ... wherever you're holding your tokens"). Left out: the

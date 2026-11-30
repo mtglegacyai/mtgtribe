@@ -99,6 +99,10 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
   **clip 5 "He Got Rug Pulled. So He Built This." (30 Nov 2026, MTG: "Build the best one, I trust your call") is a story with a new
   cinematic format** (cold open on a 3D rug pull, a dictionary card, kinetic MOVEMENT to MOVEMINT, a warm ending): pick each next clip by what
   it makes people feel, not by which feature is left, and vary the format (README "Clip 5"). Still open: "I could pump it, I won't" (1:01:00).
+- **Full video from Scott's explainer (30 Nov 2026, MTG version sent for preview):** MTG's WhatsApp video of Scott (a MoveMint holder) rebuilt
+  as a 9:17 vertical video: framed card, hook, 27 chapter titles, 14 graphics, word captions, the link pill, his Part 2 signature ending
+  (no new credits). Price talk, his 10% bonus and "send in $300" are cut. A clean (unbranded) version follows once MTG approves:
+  `tools/movemint-full-video/README.md`.
 - **Client copies of the MoveMint guide (MTG, 29 Nov 2026):** order form mtgtribe.com/mintcopy ($30), each copy at mtgtribe.com/mint/theirname with the
   client's invite link on every button, the MoveMint logo top left and "Theirname / MINT guide" as the brand text. **Never search-optimise a client copy**
   ("I do not want to compete with my clients ... only my pages to be optimized"): `noindex, nofollow` (no canonical to his page: Google reads noindex plus a

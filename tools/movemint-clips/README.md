@@ -43,5 +43,12 @@ change them to your folders (`mix.py` imports `common/mtg_ending.py` for the fou
 4. `render.js test t1,t2,...` to look, `mix.py`, `build.sh` (4 render workers, then x264 CRF 17), `qa.py` (speech to text, loudness, contact sheet).
 5. `cover.js` for the thumbnail, `pack.py` for the posting pack.
 
-Clip 1 "Stocks Dropped In Your Wallet" (clip1/), clip 2 "Why He Built MoveMint" (clip2/). Next on MTG's list: clip 3 "Only You Can Open
-Your Wallet" (34:35), then the push-ups, "nothing to claim, sell any time" (11:59), "check every drop yourself" (54:21).
+Clip 1 "Stocks Dropped In Your Wallet" (clip1/), clip 2 "Why He Built MoveMint" (clip2/), clip 3 "Even The Founder Can't Open Your
+Wallet" (clip3/, 30 Nov 2026). Next on MTG's list: the push-ups, "nothing to claim, sell any time" (11:59), "check every drop yourself" (54:21).
+
+Clip 3 notes: lines from three moments of the call, in a new order that builds (34:33 the decentralized wallet and "if I wanted to get
+access to your wallet, I couldn't", 28:55 "any wallet", 51:31 "it's all automatic ... wherever you're holding your tokens"). Left out: the
+$500 private deal and "I send you the tokens". `GAP` in `cut.py` adds a breath before a line; the 51:31 line starts on the founder's first
+frame (3091.72 s, the caller's name card is on screen until then). "Any wallet" is shown as **Any Solana Wallet** (only a wallet that holds
+Solana tokens can receive MINT). Cutaways: a face scan and a gold padlock (3D), SOL, MINT and stocks flying from MoveMint to Phantom (3D),
+the wallets he named (2D: Phantom, Trust Wallet, Jupiter, SafePal, letters on colour, no logos), rewards landing in three wallets (3D).

@@ -4,7 +4,7 @@ MTG sent a WhatsApp video (VID-20261130-WA0009.mp4, 360 x 640, 11:00): Scott, a 
 friend shared it with. MTG: "put your good stuff in it ... not a short ... a full video ... include my website link mtgtribe.com/mint ...
 once I'm happy with the version you create, we will also have a clean version ... without my personal branding". Not part of the website.
 
-**MTG version (made 30 Nov 2026, sent for preview):** `MoveMint-Explained-Full-Video-MTG.mp4`, 9:17, 1080 x 1920, -14 LUFS.
+**MTG version (made 30 Nov 2026, approved and published by MTG: "Too nice, I love this one"):** `MoveMint-Explained-Full-Video-MTG.mp4`, 9:17, 1080 x 1920, -14 LUFS.
 The raw video and the renders stay out of the repo (scratchpad `fv/`).
 
 ## What was done

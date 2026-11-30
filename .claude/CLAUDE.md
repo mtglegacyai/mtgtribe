@@ -94,7 +94,7 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
 - **Founder clips for Shorts and Reels (locked 29 Nov 2026, MTG: "Perfect, approved"):** one clip at a time from the founder Zoom call,
   each with its thumbnail and a posting pack marked per platform; MTG posts it, then says when to make the next. The style, the rules
   (no founder circle, no theme song, the link pill always on screen, the wide-phone end card ending on his screenshot) and the kit:
-  `tools/movemint-clips/README.md`. Clip 1 and clip 2 are out; clip 3 "Even The Founder Can't Open Your Wallet" was made 30 Nov 2026 (sent to MTG);
+  `tools/movemint-clips/README.md`. Clip 1 and clip 2 are out; clip 3 "Even The Founder Can't Open Your Wallet" was made and approved 30 Nov 2026 (MTG: "Perfect");
   next on his list: the push-ups, then "nothing to claim, sell any time" (11:59).
 - **Client copies of the MoveMint guide (MTG, 29 Nov 2026):** order form mtgtribe.com/mintcopy ($30), each copy at mtgtribe.com/mint/theirname with the
   client's invite link on every button, the MoveMint logo top left and "Theirname / MINT guide" as the brand text. **Never search-optimise a client copy**

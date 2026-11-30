@@ -95,8 +95,10 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
   each with its thumbnail and a posting pack marked per platform; MTG posts it, then says when to make the next. The style, the rules
   (no founder circle, no theme song, the link pill always on screen, the wide-phone end card ending on his screenshot) and the kit:
   `tools/movemint-clips/README.md`. Clip 1 and clip 2 are out; clip 3 "Even The Founder Can't Open Your Wallet" was made and approved 30 Nov 2026 (MTG: "Perfect");
-  clip 4 "AI Checks Every Push-Up, But The Workout Is Optional" made 30 Nov 2026 (sent to MTG); next on his list:
-  "nothing to claim, sell any time" (11:59).
+  clip 4 "AI Checks Every Push-Up, But The Workout Is Optional" made 30 Nov 2026 (MTG: "boring ... more or less the same thing");
+  **clip 5 "He Got Rug Pulled. So He Built This." (30 Nov 2026, MTG: "Build the best one, I trust your call") is a story with a new
+  cinematic format** (cold open on a 3D rug pull, a dictionary card, kinetic MOVEMENT to MOVEMINT, a warm ending): pick each next clip by what
+  it makes people feel, not by which feature is left, and vary the format (README "Clip 5"). Still open: "I could pump it, I won't" (1:01:00).
 - **Client copies of the MoveMint guide (MTG, 29 Nov 2026):** order form mtgtribe.com/mintcopy ($30), each copy at mtgtribe.com/mint/theirname with the
   client's invite link on every button, the MoveMint logo top left and "Theirname / MINT guide" as the brand text. **Never search-optimise a client copy**
   ("I do not want to compete with my clients ... only my pages to be optimized"): `noindex, nofollow` (no canonical to his page: Google reads noindex plus a

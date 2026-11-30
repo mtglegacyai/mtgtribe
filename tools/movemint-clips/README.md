@@ -47,6 +47,22 @@ Clip 1 "Stocks Dropped In Your Wallet" (clip1/), clip 2 "Why He Built MoveMint" 
 Wallet" (clip3/, 30 Nov 2026), clip 4 "AI Checks Every Push-Up, But The Workout Is Optional" (clip4/, 30 Nov 2026). Next on MTG's list:
 "nothing to claim, sell any time" (11:59), "check every drop yourself" (54:21).
 
+**Clip 5 "He Got Rug Pulled. So He Built This." (clip5/, 30 Nov 2026) and why its format is different.** MTG on clip 4: "these clips are
+getting boring ... more or less the same thing ... find something unique, something more compelling." Clips 1 to 4 each explained a feature
+with the same rhythm (founder, 3D cutaway, founder). Clip 5 tells a story instead (1:07:54 to 1:09:20: rug pulled and scammed, crypto needs a
+change, it needs a movement, the name, "I'm building for someone" for his first child on the way), and its format is new:
+- a **cold open** on the rawest line over a literal 3D rug pull (a coin on a red rug, the rug yanked, the coin falls), then SCAMMED stamped
+  in red and A MILLION TIMES; the hook still sits on frame 0 and the link pill is still always on screen;
+- a **dictionary card** that teaches the word (Rug Pull (noun): when the people behind a coin take the money and disappear);
+- **kinetic words** instead of 3D: MOVEMENT drops in letter by letter, then MOVEMENT turns into MOVEMINT (the E flips into an I, MOVE + MINT);
+- **mood**: film grain, a red cast while he talks about being scammed, a warm gold cast and the calm outro starting 9 dB under his voice on
+  the last line (`outroFrom` in `mixcues.json`, `duck` in `mix.py`).
+His swear words are cut out cleanly ("It needs a movement. Literally.", "I don't sleep."), and the name card of the caller (Kent) covered
+"I've been rug pulled" (4080.5 to 4083.7), so that line is the cold open over the 3D scene; `cut.py` also swaps any name-card frame
+(left edge darker than 60) for a founder frame. Next time, pick the moment first by what it makes people feel (story, contrarian stance,
+humour, surprise), not by which feature is left. Still open from the call: "I could pump it, I won't" (1:01:00, slow and steady) and the
+rock-and-roll plant (56:08, his voice over our animation, he is not on camera there).
+
 Clip 4 notes: lines from 44:28 (push-up contest, up-downs and burpees next), 44:49 (AI tracks every move, perfect push-ups only), 44:55
 ("so yes, there's other ways to work out and play the game and earn"), 46:29 (walking, sprints, catching things), 45:02 (updates every day)
 and 47:57 (the twist: "you don't have to work out at all, you still earn the rewards"). Left out: the "10,000 tokens" prize, the $500

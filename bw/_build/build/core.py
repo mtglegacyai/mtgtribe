@@ -315,6 +315,7 @@ def person_ld():
 def head(title, desc, path, here, extra_ld=None, noindex=False, og_type='website', og_key=None):
     from seo import SEO_TITLE
     url = SITE + BASE + path
+    canon = CANON_SITE + '/' + path       # the same page on bitcoinwealthpays.com
     full = SEO_TITLE.get(og_key) or (title if NAME in title else f'{title} | {NAME}')
     css = L('assets/bw.css', here)
     page = {'@type': PAGE_TYPE.get(og_key, 'WebPage'), '@id': url + '#webpage', 'url': url, 'name': full, 'description': desc,
@@ -349,10 +350,10 @@ def head(title, desc, path, here, extra_ld=None, noindex=False, og_type='website
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="{robots}">
 <meta name="author" content="MTG">
-<link rel="canonical" href="{esc(url)}">
+<link rel="canonical" href="{esc(canon)}">
 <meta name="theme-color" content="#050705">
 <meta name="color-scheme" content="dark">
-{og_tags(full, desc, url, og_key, og_type)}
+{og_tags(full, desc, canon, og_key, og_type)}
 <link rel="icon" type="image/png" sizes="32x32" href="{esc(fav)}">
 <link rel="apple-touch-icon" href="{esc(touch)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

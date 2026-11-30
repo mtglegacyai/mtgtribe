@@ -12,6 +12,10 @@ else:
     SITE, BASE = 'https://mtgtribe.com', '/bw/'   # BASE: prod path prefix
 HOST = SITE.split('//', 1)[1]
 SITE_LABEL = HOST + BASE.rstrip('/')               # mtgtribe.com/bw or bitcoinwealthpays.com
+# Search engines see ONE address per page (Google Search Console, 30 Nov 2026: "Duplicate, Google chose different canonical than
+# user" on mtgtribe.com): bitcoinwealthpays.com, the guide's own domain. Every mtgtribe.com/bw page names its bitcoinwealthpays.com
+# twin as canonical (visitors still see /bw unchanged), and /bw's sitemap lists nothing.
+CANON_SITE = 'https://bitcoinwealthpays.com'
 BWP_REPO = '/home/user/bitcoinwealthpays'          # the bitcoinwealthpays.com repo, when it is cloned here
 NAME = 'Bitcoin Wealth Guide by MTG'
 TODAY = '2026-11-22'

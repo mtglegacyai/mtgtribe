@@ -429,7 +429,10 @@ def jsonld():
                  'description': 'The MoveMint founder\'s live Zoom call: how holders receive tokenized stocks, cash, metals and bonds, the MoveMint World walking game, the self-custody wallet and questions from members.',
                  'thumbnailUrl': [SITE + '/mint/img/movemint-founder-presentation-cover-1280.webp'], 'uploadDate': TODAY + 'T12:00:00+02:00', 'duration': 'PT1H15M',
                  'embedUrl': f'https://www.youtube.com/embed/{YT}', 'url': f'https://www.youtube.com/watch?v={YT}', 'inLanguage': 'en',
-                 'hasPart': [{'@type': 'Clip', 'name': t, 'startOffset': s, 'url': f'https://www.youtube.com/watch?v={YT}&t={s}s'} for s, t in MOMENTS]})
+                 # each key moment ends where the next begins, the last one at the end of the call (1:15:00): Google wants an endOffset
+                 # on every Clip (Search Console, 30 Nov 2026: "Missing field 'endOffset' (in 'hasPart')")
+                 'hasPart': [{'@type': 'Clip', 'name': t, 'startOffset': s, 'endOffset': MOMENTS[i + 1][0] if i + 1 < len(MOMENTS) else 4500,
+                              'url': f'https://www.youtube.com/watch?v={YT}&t={s}s'} for i, (s, t) in enumerate(MOMENTS)]})
     howto = {'@type': 'HowTo', '@id': URL + '#howto', 'name': 'How to buy MoveMint (MINT)', 'description': 'Join MoveMint with an invite, make your wallet, send SOL and swap it for MINT inside the app.',
              'totalTime': 'PT15M', 'supply': [{'@type': 'HowToSupply', 'name': 'A phone with Face ID or a fingerprint reader'}, {'@type': 'HowToSupply', 'name': 'SOL, for example bought on Binance'}],
              'step': [
@@ -447,6 +450,14 @@ def jsonld():
      {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'MTG TRIBE', 'publisher': tribe},
      {'@type': 'BreadcrumbList', '@id': URL + '#breadcrumb', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'MTG TRIBE', 'item': SITE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': 'MoveMint (MINT) guide', 'item': URL}]},
      howto, faq] + vids
+    # MTG and the MTG TRIBE are named on this page too, not only by reference: Google read the tutorials' author as a nameless
+    # item (Search Console, 30 Nov 2026: Part 1 and Part 2 still affected after the fix)
+    g += [{'@type': 'Person', '@id': SITE + '/altruva/#mtg', 'name': 'MTG', 'alternateName': ['MusaTheGiant', 'Musa the Giant'],
+           'jobTitle': 'Your Digital Architect', 'url': 'https://www.musathegiant.com', 'image': SITE + '/assets/tribe/mtg-photo-720.jpg?v=2',
+           'sameAs': ['https://www.musathegiant.com', 'https://www.tiktok.com/@joinmtgtribe', 'https://www.youtube.com/@mtgtribe', 'https://www.facebook.com/mtgtribe']},
+          {'@type': 'Organization', '@id': SITE + '/#tribe', 'name': 'MTG TRIBE', 'url': SITE + '/',
+           'logo': {'@type': 'ImageObject', 'url': SITE + '/assets/icon-512.png', 'width': 512, 'height': 512}, 'founder': mtg,
+           'sameAs': ['https://www.tiktok.com/@joinmtgtribe', 'https://www.youtube.com/@mtgtribe', 'https://t.me/mtgtribe', 'https://www.facebook.com/mtgtribe']}]
     return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False).replace('</', '<\\/')
 
 def sitemap_url():

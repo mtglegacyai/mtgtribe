@@ -239,6 +239,21 @@ clickbaitpaysus.com files by hand. Links to MTG's other guides and his group use
 the only address on the order form (MTG, 24 Nov 2026). The menu's More From MTG 👑 lists his income streams to promote there, in his
 order (Bellver Cards, PRENET, MoveMint, Bitcoin Wealth, JetUP, Aureus Alliance; never ALTRUVA): `MY_STREAMS`.
 
+## Standing rule: one address per page in search (Google Search Console, 30 Nov 2026)
+
+Search Console reported "Duplicate, Google chose different canonical than user" on mtgtribe.com: the twin guides each named
+themselves as canonical. MTG: "Fix all the attached issues across all my websites." So every page that exists twice names ONE
+original, the guide's own domain, and only that one is in a sitemap:
+
+- mtgtribe.com/cbp/* and /cbpcopy/ name clickbaitpaysus.com (`CANON` in `cbp/_build/build.py`); /cbp's sitemap is empty.
+- mtgtribe.com/bw/* and /bwcopy/ name bitcoinwealthpays.com (`CANON_SITE` in `bw/_build/build/config.py`); /bw's sitemap is empty.
+- musathegiant.com/cards/bellvercards/* name bellveraffiliates.com (`.github/sync/bellver.py` keeps the canonical out of the
+  link rewriting and stops if it is wrong).
+- The mtgtribe.com sitemap index and robots.txt list only mtgtribe.com's own pages. Client copies stay noindex.
+- Video structured data: `uploadDate` is always a full date, time and time zone (`2026-11-05T00:00:00+02:00`), and every
+  `Clip` in `hasPart` has `name`, `startOffset`, `endOffset` and `url` (the next moment's start; the last ends at the video's length).
+  Check before publishing: every VideoObject on all five sites (the scan in this job found 379, all valid).
+
 ## Standing rule: a real preview is a live page on a temporary private link (MTG, 16 Nov 2026)
 
 "Show me a real preview first ... I mean a live preview on a temporal web link." Before a website change goes live, give MTG

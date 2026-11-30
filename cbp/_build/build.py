@@ -34,6 +34,10 @@ else:
     SITE, BASE = 'https://mtgtribe.com', '/cbp/'
 HOST = SITE.split('//', 1)[1]
 SITE_LABEL = HOST + BASE.rstrip('/')           # mtgtribe.com/cbp or clickbaitpaysus.com
+# Search engines see ONE address per page (Google Search Console, 30 Nov 2026: "Duplicate, Google chose different canonical
+# than user" on mtgtribe.com): clickbaitpaysus.com, the guide's own domain. Every mtgtribe.com/cbp page names its
+# clickbaitpaysus.com twin as canonical (the visitor still sees /cbp unchanged), and /cbp's sitemap lists nothing.
+CANON = 'https://clickbaitpaysus.com'
 COPY_AT = 'clickbaitpaysus.com/'               # where every personal copy lives (MTG, 24 Nov 2026: "I want all my clients to be under clickbaitpaysus.com/their name")
 NAME = 'ClickBaitPays Guide by MTG'
 TODAY = '2026-11-27'
@@ -564,6 +568,7 @@ def head(key, path, here, ld, page_type='WebPage', extra=''):
     title, desc = SEO[key]
     ld = ld + [video_ld(c) for c in PAGE_VIDEOS.get(key, []) if playable(c) and V[c].get('src')]
     url = SITE + prod_url(path)
+    canon = CANON + '/' + path          # the same page on clickbaitpaysus.com (cbpcopy/ included)
     og = f'{SITE}{BASE}assets/og/cbp-{key}.jpg?v={HASH.get("og/cbp-" + key + ".jpg", "1")}'
     graph = [person_ld(),
              {'@type': 'WebSite', '@id': SITE_ID, 'name': NAME, 'url': SITE + BASE, 'inLanguage': 'en-ZA', 'publisher': {'@id': PERSON_ID}},
@@ -578,7 +583,7 @@ def head(key, path, here, ld, page_type='WebPage', extra=''):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{canon}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="author" content="MTG (MusaTheGiant)">
 <meta name="theme-color" content="#080015">
@@ -588,7 +593,7 @@ def head(key, path, here, ld, page_type='WebPage', extra=''):
 <meta property="og:locale" content="en_ZA">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:url" content="{url}">
+<meta property="og:url" content="{canon}">
 <meta property="og:image" content="{og}">
 <meta property="og:image:secure_url" content="{og}">
 <meta property="og:image:type" content="image/jpeg">
@@ -1437,6 +1442,9 @@ def page_specs():
 
 # ============================================================== extras: sitemap, llms.txt, manifest
 def sitemap():
+    if SITE != CANON:       # mtgtribe.com/cbp: its pages name clickbaitpaysus.com as canonical, so this sitemap lists none
+        return ('<?xml version="1.0" encoding="UTF-8"?>\n<!-- The ClickBaitPays guide is indexed at https://clickbaitpaysus.com/ '
+                '(sitemap: https://clickbaitpaysus.com/sitemap.xml). -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>\n')
     def img(code):
         return f'<image:image><image:loc>{SITE}{BASE}assets/v/{code}.webp</image:loc></image:image>'
     vids = {'streams': 'welcome', 'home': 'tour', 'what': 'welcome', 'grow': 'e1', 'how': 'presentation', 'join': 'e2', 'levels': 'e3', 'timeline': 'e4', 'plan': 'strategy', 'legit': 'qa',

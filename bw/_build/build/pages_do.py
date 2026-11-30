@@ -711,6 +711,7 @@ def order_page(here=''):
 <script src="{HUB}/assets/wa-message.js?v=2" defer></script>'''
     desc = 'Order your own Bitcoin Wealth marketing website: this whole guide with your referral link built in. R1,000 or $50 in USDT once-off, paid only after it is built.'
     hd = head('Order your own Bitcoin Wealth marketing website', desc, '', here, og_key='order')
-    hd = hd.replace(f'<link rel="canonical" href="{SITE}{BASE}">', f'<link rel="canonical" href="{SITE}{ORDER}">').replace(
-        f'<meta property="og:url" content="{SITE}{BASE}">', f'<meta property="og:url" content="{SITE}{ORDER}">')
+    hd = hd.replace(f'<link rel="canonical" href="{CANON_SITE}/">', f'<link rel="canonical" href="{CANON_SITE}{ORDER}">').replace(
+        f'<meta property="og:url" content="{CANON_SITE}/">', f'<meta property="og:url" content="{CANON_SITE}{ORDER}">')
+    assert f'<link rel="canonical" href="{CANON_SITE}{ORDER}">' in hd, 'order page canonical'
     return hd, body

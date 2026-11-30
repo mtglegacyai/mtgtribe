@@ -429,7 +429,10 @@ def jsonld():
                  'description': 'The MoveMint founder\'s live Zoom call: how holders receive tokenized stocks, cash, metals and bonds, the MoveMint World walking game, the self-custody wallet and questions from members.',
                  'thumbnailUrl': [SITE + '/mint/img/movemint-founder-presentation-cover-1280.webp'], 'uploadDate': TODAY + 'T12:00:00+02:00', 'duration': 'PT1H15M',
                  'embedUrl': f'https://www.youtube.com/embed/{YT}', 'url': f'https://www.youtube.com/watch?v={YT}', 'inLanguage': 'en',
-                 'hasPart': [{'@type': 'Clip', 'name': t, 'startOffset': s, 'url': f'https://www.youtube.com/watch?v={YT}&t={s}s'} for s, t in MOMENTS]})
+                 # each key moment ends where the next begins, the last one at the end of the call (1:15:00): Google wants an endOffset
+                 # on every Clip (Search Console, 30 Nov 2026: "Missing field 'endOffset' (in 'hasPart')")
+                 'hasPart': [{'@type': 'Clip', 'name': t, 'startOffset': s, 'endOffset': MOMENTS[i + 1][0] if i + 1 < len(MOMENTS) else 4500,
+                              'url': f'https://www.youtube.com/watch?v={YT}&t={s}s'} for i, (s, t) in enumerate(MOMENTS)]})
     howto = {'@type': 'HowTo', '@id': URL + '#howto', 'name': 'How to buy MoveMint (MINT)', 'description': 'Join MoveMint with an invite, make your wallet, send SOL and swap it for MINT inside the app.',
              'totalTime': 'PT15M', 'supply': [{'@type': 'HowToSupply', 'name': 'A phone with Face ID or a fingerprint reader'}, {'@type': 'HowToSupply', 'name': 'SOL, for example bought on Binance'}],
              'step': [

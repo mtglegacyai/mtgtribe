@@ -41,3 +41,31 @@ The raw video and the renders stay out of the repo (scratchpad `fv/`).
 Same edit and graphics. Change: the frame without the MTG brand line (keep Scott's credit), the pill with a neutral line instead of
 mtgtribe.com/mint (or the client's address), and the white-label MoveMint ending instead of MTG's (see `tools/movemint-neutral/`
 WHITE-LABEL.md: the MoveMint logo, "Best Regards", soft music instead of the theme song).
+
+## Version 2 (MTG, 30 Nov 2026: no white gap, everything inside the frame, a softer theme)
+
+MTG: "there is that huge white gap above the person's head ... change the orientation ... pull the part that has my url down ... make
+sure everything fits inside the phone frame ... no overlapping of anything, smooth transitions ... All without using my Heygen credits ...
+Create a more softer, more clean, more smoother, more refreshing, more soothing, and more melodic theme sound." Same edit, words,
+chapters and signature ending as version 1 (so the thumbnail, the posting pack and the YouTube chapters still fit). Kit: `v2/`
+(run from the scratchpad `fv/` folder, which holds the raw video and the version 1 files; the paths in `build_v2.sh` point there).
+
+- **Layout** (`v2/layout.json`, drawn by `v2/ov/assets.html` + `shots.js`): 1080 x 1920. Brand line at the top, the chapter title in its
+  own band (y 62 to 294), Scott in a **4:5 card** (940 x 1175 at 70,300, gold rim), the captions in their own band under the card
+  (centre y 1566), the link pill mtgtribe.com/mint with the bouncing hand lower down (y 1620 to 1792), Scott's credit at the bottom.
+  Nothing overlaps anything else.
+- **No white gap**: `v2/facescan.py` finds Scott's face every 0.5 s (YuNet); `v2/sr_job.py` crops each kept passage to 4:5 around his
+  face (eyes at about a third of the height, a little head room, the empty wall cut away), alternating a 1.05 and 1.12 zoom on every
+  cut, then upscales every frame 4x with Real-ESRGAN (general x4v3, 0.3 to 0.9 s a frame on the CPU) and grades it gently. Frames
+  that a graphic fully covers are not upscaled (`card_covered.json`).
+- **Graphics**: all 14 redrawn for the 4:5 card (`v2/g/scenes/*.js`, one file each, Playwright at 940 x 1175, every move on Scott's
+  words; `v2/g/brief/` has the cues). `node v2/g/r.js <id> check` tests every 0.1 s for overlaps, the 44 px safe margin and small
+  text; all 14 pass. They dissolve in and out of Scott with a soft zoom (0.48 s in, 0.42 s out).
+- **Titles**: the old title lifts away before the new one rises in (never two at once). **Captions** (`v2/make_ass_v2.py`): Montserrat
+  Black 74 px in their band, long lines split, never squeezed.
+- **Music** (`v2/music/music.py`, synthesised here, no samples, no credits): a new soft melodic bed, D major at a calm tempo: warm
+  electric piano chords, a gentle music-box melody, airy pads, a soft glass shimmer and a round bass, in sections that change every
+  half minute. `v2/mix_v2.py`: voice -16 LUFS, the bed about 16 dB under him with a smooth duck while he talks, the signature whoosh,
+  tick and pop, then -14 LUFS (true peak -1.5).
+- **Build**: `v2/build_v2.sh card` (upscaled frames to the card video), `gfx` (the graphics), `comp` (`v2/comp.py` composes every
+  frame and burns the captions), `join` (the signature ending, a 0.35 s fade): `v2/MoveMint-Explained-Full-Video-MTG-v2.mp4`.

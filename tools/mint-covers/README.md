@@ -16,3 +16,8 @@
   `MoveMint-Trailer-YouTube-thumbnail-1280x720.jpg` (no duration badge: YouTube adds its own). `node shoot.js ytt`.
 - `tiktok.html` (with `bolt-sq.jpg`): the vertical TikTok cover for the trailer, `MoveMint-Trailer-TikTok-cover-1080x1920.jpg`; every word sits inside the
   middle 3:4 part (y 240 to 1680) that TikTok shows in the profile grid. `node shoot-tall.js tiktok`.
+
+- **Client copies (29 Nov 2026):** `make_client.py covers` writes the neutral 16:9 covers every client page uses (`mint/img/<cover>-n-cover-*.webp`: no
+  "MTG | Your Digital Architect" line, Part 1's phone screen blurred in `screen1n.jpg`, the neutral videos' lengths). `make_client.py og <slug> "<Name>" <dst>`
+  writes a client's social preview with their address and name (`mint/_build/clone.py` calls it). The tall posters `-n-poster.jpg` come from the
+  tutorials' own `tall.html` and How It Works' `vert.html` without MTG's line and disc.

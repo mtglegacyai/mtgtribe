@@ -95,6 +95,30 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
   each with its thumbnail and a posting pack marked per platform; MTG posts it, then says when to make the next. The style, the rules
   (no founder circle, no theme song, the link pill always on screen, the wide-phone end card ending on his screenshot) and the kit:
   `tools/movemint-clips/README.md`. Clip 1 and clip 2 are out; next is clip 3 "Only You Can Open Your Wallet" (34:35).
+- **Client copies of the MoveMint guide (MTG, 29 Nov 2026):** order form mtgtribe.com/mintcopy ($30), each copy at mtgtribe.com/mint/theirname with the
+  client's invite link on every button, the MoveMint logo top left and "Theirname / MINT guide" as the brand text. **Never search-optimise a client copy**
+  ("I do not want to compete with my clients ... only my pages to be optimized"): `noindex, nofollow` (no canonical to his page: Google reads noindex plus a
+  cross-page canonical as mixed signals), no structured data, no sitemap or video sitemap entry, not in llms.txt. The tutorials on client copies are neutral versions (no MTG link, username or name, soft
+  music instead of his theme song, "use the link of the person who shared this video"), so they never need editing per client.
+  **The template (29 Nov 2026):** `mint/_build/clone.py <slug>` with `mint/_build/clients/<slug>.json` (name, buy link, optional group and socials)
+  writes `mint/<slug>/index.html` and its social preview; `_demo.json` is the preview-only demo. It builds MTG's own page and swaps every MTG part
+  (each swap checked, and it stops if MTG's link, name, logo or covers are left). MTG's order form appears on client pages in three calm places
+  (menu, step 4, footer) as `/mintcopy/?from=<slug>`, and the WhatsApp order then says "Found on: mtgtribe.com/mint/<slug>". The order form asks
+  for the client's **buy link** first (MTG: "the most important link"), with where to find it (Wallet, Buy link, Copy my buy link).
+  **Live since 29 Nov 2026** (MTG: "put everything live"): the sample mtgtribe.com/mint/yourname (`yourname.json`, `sample: true`: a banner says it is a
+  sample and its buttons use MTG's link; the order form's "See A Sample Page" opens it) and the first client, **Mr. Live** at mtgtribe.com/mint/mrlive
+  (buy link app.movemint.vip/buy/mrlive, iPhone link themovemintapp.com/i/BL-R79H; no group, socials or photo yet; his WhatsApp number is not on
+  his page unless he agrees). Clients may give an iPhone app invite link (`ios`), shown in five calm places. MTG's own Part 2 had his profile photo
+  on the Share my card screen (4:26 to 4:31): covered 29 Nov 2026.
+  **White-label videos, live 29 Nov 2026** (MTG: "Approved"): the client videos carry no MTG at all: the MoveMint logo for his disc,
+  **MINT** for "MTG" (never MNT: that is Mantle), "HOLD MINT. EARN TOKENIZED STOCKS." (MTG's line) for "Your Digital Architect",
+  "Best Regards," with the logo, no "Let's Get This Crypto!", greeting "Hi, and thank you for taking the time to watch this video.",
+  Part 1 ends "Thank you for watching this video, and I'll see you in the next one.", Part 2 "Thank you for watching this video.",
+  "for most people" (V3, one request). How: `tools/movemint-neutral/WHITE-LABEL.md` and `white/`. Later, if many people order:
+  client copies may move to their own domain (movemintguide.com looked unregistered), Mr. Live's too.
+  **Merge main before every pull request** (29 Nov 2026): a ClickBaitPays merge built on an old copy of main (#147) removed the MoveMint
+  client copies, the order form update and the Part 2 photo fix from the live site; they were restored in the next pull request.
+  Before opening a PR, run `git fetch origin main && git merge origin/main` and check the PR's file list holds only your own work.
 
 ## The favicon is the MTG TRIBE logo (MTG, 28 Nov 2026)
 

@@ -1,0 +1,208 @@
+--- /tmp/claude-0/-home-user/00b6983c-e0d0-5204-be7b-036a9f362b07/scratchpad/neutral/p2/stage/stage.html	2026-11-29 17:54:48.693345574 +0000
++++ stage/stage.html	2026-11-29 20:21:31.173965488 +0000
+@@ -339,20 +339,21 @@
+ #prog{left:70px;right:70px;top:1866px;height:10px;display:flex;gap:8px}
+ #prog i{flex:1;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;position:relative}
+ #prog i b{position:absolute;inset:0;background:var(--lime);transform-origin:0 0}
++#iarch{font-size:31px;letter-spacing:.07em}#iname small{letter-spacing:.06em}.who small{letter-spacing:.05em}
+ </style></head><body><div id="v">
+ <div class="glow" id="g1"></div><div class="glow" id="g2"></div><div class="glow" id="g3"></div><div id="grid"></div>
+ 
+-<div class="ab" id="top"><div class="who"><img src="mtg-disc-small.png" alt=""><div><b>MTG</b><small>YOUR DIGITAL ARCHITECT</small></div></div><span id="part">PART 2</span></div>
++<div class="ab" id="top"><div class="who"><img src="movemint-logo-small.png" alt=""><div><b>MINT</b><small>HOLD MINT. EARN TOKENIZED STOCKS.</small></div></div><span id="part">PART 2</span></div>
+ 
+ <div class="ab" id="step"><div id="snum">1</div><div id="stx"><b id="st1"></b><small id="st2"></small></div><span id="sof"></span></div>
+ 
+ <!-- intro -->
+ <div class="ab" id="ipart"><span>PART 2 · MOVEMINT TUTORIAL</span></div>
+ <div class="ab c" id="ititle">Fund your wallet &amp;<br>buy MINT</div>
+-<div class="ab phc" id="iph"><img src="mtg-disc.png" alt="MTG"></div>
+-<div class="ab c" id="ihi">Hi, my name is MTG</div>
+-<div class="ab c goldtxt" id="iarch">YOUR DIGITAL ARCHITECT</div>
+-<div class="ab" id="iname"><b>MTG</b><small>YOUR DIGITAL ARCHITECT</small></div>
++<div class="ab phc" id="iph"><img src="movemint-logo-576.png" alt="MoveMint"></div>
++<div class="ab c" id="ihi">Hi, and welcome!</div>
++<div class="ab c goldtxt" id="iarch">HOLD MINT. EARN TOKENIZED STOCKS.</div>
++<div class="ab" id="iname"><b>MINT</b><small>HOLD MINT. EARN TOKENIZED STOCKS.</small></div>
+ <div class="ab card" id="plan"><div id="plh"></div><div class="pr" id="pr0"><i><em>1</em><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span></span></div><div class="pr" id="pr1"><i><em>2</em><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span></span></div><div class="pr" id="pr2"><i><em>3</em><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span></span></div><div class="pr" id="pr3"><i><em>4</em><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span></span></div><div class="pr" id="pr4"><i><em>5</em><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span></span></div><div class="pr" id="pr5"><i><em>6</em><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span></span></div><div class="pr" id="pr6"><i><em>7</em><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span></span></div><div class="pr" id="pr7"><i><em>8</em><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span></span></div><div class="pr" id="pr8"><i><em>9</em><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span></span></div></div>
+ <div class="ab" id="pz"><svg class="i" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>Take your time. Pause any step and follow along.</div>
+ 
+@@ -377,7 +378,7 @@
+ <div class="ab" id="wnc"><span class="em">✅</span>Nothing to claim</div>
+ <div class="ab card" id="wdef"><small>ONE WORD, MADE CLEAR</small><b>TOKENIZED STOCK</b><p>A token that follows the price of a real company's shares.</p></div>
+ <div class="ab wrow" id="wr1"><span class="em">ℹ️</span>Not the same as shares at a broker</div>
+-<div class="ab wrow" id="wr2"><span class="em">🌱</span>A first for most of my tribe</div>
++<div class="ab wrow" id="wr2"><span class="em">🌱</span>A first for most people</div>
+ <div class="ab wrow" id="wr3"><span class="em">✅</span>You can sell them any time</div>
+ <div class="ab c" id="wth">PICTURE A PIZZA</div>
+ <div class="ab" id="pzz"><svg viewBox="-260 -260 520 520" width="520" height="520"><defs><radialGradient id="chz" cx="0" cy="0" r="210" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe27a"/><stop offset=".75" stop-color="#ffc94a"/><stop offset="1" stop-color="#f0a92c"/></radialGradient><linearGradient id="crs" x1="0" y1="-210" x2="0" y2="210" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e3a04a"/><stop offset="1" stop-color="#b8701e"/></linearGradient></defs><g class="wd" id="wd0" data-a="-67.50"><path d="M0,0 L4.4,-210.0 A210,210 0 0 1 145.4,-151.6 Z" fill="url(#chz)"/><path d="M4.2,-199.0 A199,199 0 0 1 137.7,-143.6" fill="none" stroke="url(#crs)" stroke-width="24" stroke-linecap="round"/><circle cx="33.8" cy="-81.5" r="17" fill="#c0392b"/><circle cx="29.8" cy="-85.5" r="5.9" fill="#e05a47"/><circle cx="79.4" cy="-128.7" r="15" fill="#c0392b"/><circle cx="75.4" cy="-132.7" r="5.2" fill="#e05a47"/><circle cx="28.2" cy="-144.3" r="11" fill="#c0392b"/><circle cx="24.2" cy="-148.3" r="3.8" fill="#e05a47"/><circle cx="37.5" cy="-115.9" r="5" fill="#2f9e5a"/></g><g class="wd" id="wd1" data-a="-22.50"><path d="M0,0 L151.6,-145.4 A210,210 0 0 1 210.0,-4.4 Z" fill="url(#chz)"/><path d="M143.6,-137.7 A199,199 0 0 1 199.0,-4.2" fill="none" stroke="url(#crs)" stroke-width="24" stroke-linecap="round"/><circle cx="81.5" cy="-33.8" r="17" fill="#c0392b"/><circle cx="77.5" cy="-37.8" r="5.9" fill="#e05a47"/><circle cx="147.1" cy="-34.9" r="15" fill="#c0392b"/><circle cx="143.1" cy="-38.9" r="5.2" fill="#e05a47"/><circle cx="121.9" cy="-82.1" r="11" fill="#c0392b"/><circle cx="117.9" cy="-86.1" r="3.8" fill="#e05a47"/><circle cx="108.4" cy="-55.5" r="5" fill="#2f9e5a"/></g><g class="wd" id="wd2" data-a="22.50"><path d="M0,0 L210.0,4.4 A210,210 0 0 1 151.6,145.4 Z" fill="url(#chz)"/><path d="M199.0,4.2 A199,199 0 0 1 143.6,137.7" fill="none" stroke="url(#crs)" stroke-width="24" stroke-linecap="round"/><circle cx="81.5" cy="33.8" r="17" fill="#c0392b"/><circle cx="77.5" cy="29.8" r="5.9" fill="#e05a47"/><circle cx="128.7" cy="79.4" r="15" fill="#c0392b"/><circle cx="124.7" cy="75.4" r="5.2" fill="#e05a47"/><circle cx="144.3" cy="28.2" r="11" fill="#c0392b"/><circle cx="140.3" cy="24.2" r="3.8" fill="#e05a47"/><circle cx="115.9" cy="37.5" r="5" fill="#2f9e5a"/></g><g class="wd" id="wd3" data-a="67.50"><path d="M0,0 L145.4,151.6 A210,210 0 0 1 4.4,210.0 Z" fill="url(#chz)"/><path d="M137.7,143.6 A199,199 0 0 1 4.2,199.0" fill="none" stroke="url(#crs)" stroke-width="24" stroke-linecap="round"/><circle cx="33.8" cy="81.5" r="17" fill="#c0392b"/><circle cx="29.8" cy="77.5" r="5.9" fill="#e05a47"/><circle cx="34.9" cy="147.1" r="15" fill="#c0392b"/><circle cx="30.9" cy="143.1" r="5.2" fill="#e05a47"/><circle cx="82.1" cy="121.9" r="11" fill="#c0392b"/><circle cx="78.1" cy="117.9" r="3.8" fill="#e05a47"/><circle cx="55.5" cy="108.4" r="5" fill="#2f9e5a"/></g><g class="wd" id="wd4" data-a="112.50"><path d="M0,0 L-4.4,210.0 A210,210 0 0 1 -145.4,151.6 Z" fill="url(#chz)"/><path d="M-4.2,199.0 A199,199 0 0 1 -137.7,143.6" fill="none" stroke="url(#crs)" stroke-width="24" stroke-linecap="round"/><circle cx="-33.8" cy="81.5" r="17" fill="#c0392b"/><circle cx="-37.8" cy="77.5" r="5.9" fill="#e05a47"/><circle cx="-79.4" cy="128.7" r="15" fill="#c0392b"/><circle cx="-83.4" cy="124.7" r="5.2" fill="#e05a47"/><circle cx="-28.2" cy="144.3" r="11" fill="#c0392b"/><circle cx="-32.2" cy="140.3" r="3.8" fill="#e05a47"/><circle cx="-37.5" cy="115.9" r="5" fill="#2f9e5a"/></g><g class="wd" id="wd5" data-a="157.50"><path d="M0,0 L-151.6,145.4 A210,210 0 0 1 -210.0,4.4 Z" fill="url(#chz)"/><path d="M-143.6,137.7 A199,199 0 0 1 -199.0,4.2" fill="none" stroke="url(#crs)" stroke-width="24" stroke-linecap="round"/><circle cx="-81.5" cy="33.8" r="17" fill="#c0392b"/><circle cx="-85.5" cy="29.8" r="5.9" fill="#e05a47"/><circle cx="-147.1" cy="34.9" r="15" fill="#c0392b"/><circle cx="-151.1" cy="30.9" r="5.2" fill="#e05a47"/><circle cx="-121.9" cy="82.1" r="11" fill="#c0392b"/><circle cx="-125.9" cy="78.1" r="3.8" fill="#e05a47"/><circle cx="-108.4" cy="55.5" r="5" fill="#2f9e5a"/></g><g class="wd" id="wd6" data-a="202.50"><path d="M0,0 L-210.0,-4.4 A210,210 0 0 1 -151.6,-145.4 Z" fill="url(#chz)"/><path d="M-199.0,-4.2 A199,199 0 0 1 -143.6,-137.7" fill="none" stroke="url(#crs)" stroke-width="24" stroke-linecap="round"/><circle cx="-81.5" cy="-33.8" r="17" fill="#c0392b"/><circle cx="-85.5" cy="-37.8" r="5.9" fill="#e05a47"/><circle cx="-128.7" cy="-79.4" r="15" fill="#c0392b"/><circle cx="-132.7" cy="-83.4" r="5.2" fill="#e05a47"/><circle cx="-144.3" cy="-28.2" r="11" fill="#c0392b"/><circle cx="-148.3" cy="-32.2" r="3.8" fill="#e05a47"/><circle cx="-115.9" cy="-37.5" r="5" fill="#2f9e5a"/></g><g class="wd" id="wd7" data-a="247.50"><path d="M0,0 L-145.4,-151.6 A210,210 0 0 1 -4.4,-210.0 Z" fill="url(#chz)"/><path d="M-137.7,-143.6 A199,199 0 0 1 -4.2,-199.0" fill="none" stroke="url(#crs)" stroke-width="24" stroke-linecap="round"/><circle cx="-33.8" cy="-81.5" r="17" fill="#c0392b"/><circle cx="-37.8" cy="-85.5" r="5.9" fill="#e05a47"/><circle cx="-34.9" cy="-147.1" r="15" fill="#c0392b"/><circle cx="-38.9" cy="-151.1" r="5.2" fill="#e05a47"/><circle cx="-82.1" cy="-121.9" r="11" fill="#c0392b"/><circle cx="-86.1" cy="-125.9" r="3.8" fill="#e05a47"/><circle cx="-55.5" cy="-108.4" r="5" fill="#2f9e5a"/></g></svg></div>
+@@ -442,14 +443,14 @@
+  <p class="hint">Fit your ID card inside the frame.<br>It takes the photo by itself.</p>
+  <div class="ex">RECREATED FOR THIS VIDEO · THE SCREEN RECORDER CANNOT FILM THE CAMERA</div></div>
+ 
+-<!-- camera: selfie (recreated from MTG's screenshot) -->
++<!-- camera: selfie (recreated from a screenshot) -->
+ <div class="ab card cam" id="cam2"><div class="ch"><span>Upload your Documents</span><em>Step 2/2</em></div>
+  <h3>Get your camera ready</h3><p class="sub">Your face and your background will be captured during this check</p>
+  <div class="ovl" id="c2ov"><svg viewBox="0 0 100 120" aria-hidden="true"><circle cx="50" cy="44" r="21"/><path d="M14 112c4-24 20-36 36-36s32 12 36 36"/></svg></div>
+  <div class="state" id="c2st"></div>
+  <ul class="tips"><li><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Find a well lit place</li><li><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Position your face in the frame</li><li><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Remove hat, glasses, or mask</li></ul>
+  <div class="done" id="c2done">Submitted. TAG Markets reviews your documents.</div>
+- <div class="ex">RECREATED FROM MTG'S SCREENSHOT · POWERED BY SUMSUB</div></div>
++ <div class="ex">RECREATED FROM A SCREENSHOT · POWERED BY SUMSUB</div></div>
+ 
+ <!-- email -->
+ <div class="ab card" id="mail"><div class="bar"><span class="em">📧</span>Inbox<small>check Spam or Junk too</small></div>
+@@ -465,15 +466,15 @@
+ <div class="ab nb" id="nb1"><i>2</i>Funded it and bought MINT</div>
+ <div class="ab nb" id="nb2"><i>3</i>Found your way around the app</div>
+ <div class="ab c" id="euq">Everything I showed you, plus my links:</div>
+-<div class="ab" id="eu"><span>mtgtribe.com/<i>jetup</i></span></div>
++<div class="ab" id="eu"><span>movemint<i>.vip</i></span></div>
+ <div class="ab" id="einv"><b>Invited by someone else?</b> Use their link. This video is for every team: share it freely.</div>
+ <div class="ab c" id="esv"></div>
+ <!-- outro -->
+-<div class="ab phc" id="oph"><img src="mtg-disc.png" alt="MTG"></div>
++<div class="ab phc" id="oph"><img src="movemint-logo-576.png" alt="MoveMint"></div>
+ <div class="ab" id="omsg"></div>
+-<div class="ab c" id="ebrand">MTG <span class="em">👑</span><span class="sep">|</span>YOUR DIGITAL ARCHITECT</div>
+-<div class="ab c goldtxt" id="eslog">LET'S GET THIS CRYPTO! <span class="em" style="-webkit-text-fill-color:initial">💪</span></div>
+-<div class="ab c" id="eurl"><span>mtgtribe.com/<i>jetup</i></span></div>
++<div class="ab c" id="ebrand">MINT<span class="sep">|</span>HOLD MINT. EARN TOKENIZED STOCKS.</div>
++<div class="ab c goldtxt" id="eslog"></div>
++<div class="ab c" id="eurl"><span>movemint<i>.vip</i></span></div>
+ <div class="ab c" id="erisk">Not financial advice. Trading is risky: learn first, then decide for yourself.</div>
+ <template id="t_soc"><div class="soc"><div id="s_like"><svg class="i" viewBox="0 0 24 24"><path d="M7 11v9H4v-9h3zm0 0l4-8c1.7 0 2.6 1.2 2.3 2.8L12.8 9H19c1.2 0 2.1 1.1 1.9 2.3l-1.2 7c-.2 1-1 1.7-2 1.7H7"/></svg>Like</div><div id="s_share"><svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Share</div><div id="s_comm"><svg class="i" viewBox="0 0 24 24"><path d="M21 12c0 4.4-4 8-9 8-1.5 0-2.9-.3-4.2-.9L3 20l1.3-3.8C3.5 15 3 13.5 3 12c0-4.4 4-8 9-8s9 3.6 9 8z"/></svg>Comment</div></div></template>
+ 
+--- /tmp/claude-0/-home-user/00b6983c-e0d0-5204-be7b-036a9f362b07/scratchpad/neutral/p2/sig/mtg_ending.py	2026-11-29 17:54:33.409934851 +0000
++++ sig/mtg_ending.py	2026-11-29 20:22:02.891277908 +0000
+@@ -11,6 +11,11 @@
+ import io, math, functools, os
+ # NEUTRAL client versions (MTG, 29 Nov 2026): no MTG link and no MTG socials; viewers go back to the person who shared the video.
+ NEUTRAL = os.environ.get('MTG_NEUTRAL') == '1'
++# WHITE-LABEL client versions (MTG, 29 Nov 2026): no MTG at all. The MoveMint logo for his disc, MINT for "MTG", his chosen line for
++# "Your Digital Architect", "Best Regards," for "Crypto-Regards,", no "Let's Get This Crypto!" (his slogan).
++WHITE = os.environ.get('MTG_WHITE') == '1'
++TAG = 'HOLD MINT. EARN TOKENIZED STOCKS.'
++SIGN, SIGNAME = ('Best Regards,', 'MINT') if WHITE else ('Crypto-Regards,', 'MTG')
+ import numpy as np, cairosvg
+ from PIL import Image, ImageDraw, ImageFont, ImageFilter
+ 
+@@ -19,6 +24,7 @@
+ ICONS = '/tmp/claude-0/-home-user-mtgtribe/00b6983c-e0d0-5204-be7b-036a9f362b07/scratchpad/assets/package/icons/'
+ EMOJI_FONT = '/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf'
+ LOGO = '/tmp/claude-0/-home-user-mtgtribe/00b6983c-e0d0-5204-be7b-036a9f362b07/scratchpad/tut1/build/sig/mtg-disc.png'
++if WHITE: LOGO = '/tmp/claude-0/-home-user/00b6983c-e0d0-5204-be7b-036a9f362b07/scratchpad/neutral/logo/movemint-logo-1280.png'
+ lru = functools.lru_cache(maxsize=None)
+ 
+ PURPLE, PINK, LIME, ORANGE, TEAL = (64, 228, 168), (255, 213, 107), (203, 251, 97), (248, 115, 5), (4, 174, 146)   # MoveMint series: mint and gold
+@@ -179,6 +185,7 @@
+     nxt: the end card's "what to watch next" chip text. links: True when the "Everything I showed you" line is spoken."""
+     def __init__(self, cues, orient='h', nxt=None, links=True):
+         self.c, self.o, self.nxt, self.links = dict(cues), orient, nxt, links
++        self.bye = ('See you in the next video' if 't_next' in self.c else 'Thanks for watching') if WHITE else 'See you on the next one'
+         self.W, self.H = (1920, 1080) if orient == 'h' else (1080, 1920)
+         self.CX = self.W // 2
+         c = self.c
+@@ -360,16 +367,16 @@
+             a2, p2 = env(t, c['t_see'] - 0.05, t1, 0.3, 0.25)
+             if not v:
+                 paste_c(ov, logo_card(520), 560, 470, a * a0, 0.9 + 0.1 * p); RX_ = 1280
+-                paste_c(ov, T('Crypto-Regards,', 104, GOLD_L, 'sig'), RX_, 300, a * a0)
+-                paste_c(ov, G('MTG', 190, GOLD_L, GOLD_D, 'b', GOLD_D, 18, 0.6), RX_, 470, a * a0, 0.9 + 0.1 * p)
+-                paste_c(ov, T('Y O U R   D I G I T A L   A R C H I T E C T', 30, LIME), RX_, 610, a1 * a0)
+-                paste_c(ov, chip('See you on the next one', None, PINK, 40, '👋'), RX_, 730, a2 * a0, 0.9 + 0.1 * p2)
++                paste_c(ov, T(SIGN, 104, GOLD_L, 'sig'), RX_, 300, a * a0)
++                paste_c(ov, G(SIGNAME, 190, GOLD_L, GOLD_D, 'b', GOLD_D, 18, 0.6), RX_, 470, a * a0, 0.9 + 0.1 * p)
++                paste_c(ov, T(TAG if WHITE else 'Y O U R   D I G I T A L   A R C H I T E C T', 30, LIME), RX_, 610, a1 * a0)
++                paste_c(ov, chip(self.bye, None, PINK, 40, '👋'), RX_, 730, a2 * a0, 0.9 + 0.1 * p2)
+             else:
+                 paste_c(ov, logo_card(440), CX, 560, a * a0, 0.9 + 0.1 * p)
+-                paste_c(ov, T('Crypto-Regards,', 110, GOLD_L, 'sig'), CX, 900, a * a0)
+-                paste_c(ov, G('MTG', 200, GOLD_L, GOLD_D, 'b', GOLD_D, 18, 0.6), CX, 1070, a * a0, 0.9 + 0.1 * p)
+-                paste_c(ov, T('Y O U R   D I G I T A L   A R C H I T E C T', 30, LIME), CX, 1210, a1 * a0)
+-                paste_c(ov, chip('See you on the next one', None, PINK, 44, '👋'), CX, 1340, a2 * a0, 0.9 + 0.1 * p2)
++                paste_c(ov, T(SIGN, 110, GOLD_L, 'sig'), CX, 900, a * a0)
++                paste_c(ov, G(SIGNAME, 200, GOLD_L, GOLD_D, 'b', GOLD_D, 18, 0.6), CX, 1070, a * a0, 0.9 + 0.1 * p)
++                paste_c(ov, T(TAG if WHITE else 'Y O U R   D I G I T A L   A R C H I T E C T', 34 if WHITE else 30, LIME), CX, 1210, a1 * a0)
++                paste_c(ov, chip(self.bye, None, PINK, 44, '👋'), CX, 1340, a2 * a0, 0.9 + 0.1 * p2)
+ 
+     # ---- end card: stays to the last frame (the site address is visible to the end)
+     def end_card(self, ov, t):
+@@ -382,14 +389,15 @@
+         LX = 470 if not v else CX
+         Ys = (265, 462, 550, 627, 660) if not v else (330, 545, 640, 722, 762)
+         paste_c(ov, logo_card(300 if not v else 280), LX, Ys[0], a * a0, 0.88 + 0.12 * p)
+-        paste_c(ov, T('Crypto-Regards,', 62, GOLD_L, 'sig'), LX, Ys[1], a * a0)
+-        paste_c(ov, G('MTG', 104, GOLD_L, GOLD_D, 'b', GOLD_D, 16, 0.6), LX, Ys[2], a * a0, 0.88 + 0.12 * p)
+-        paste_c(ov, T('YOUR DIGITAL ARCHITECT', 30, LIME), LX, Ys[3], a1 * a0)
++        paste_c(ov, T(SIGN, 62, GOLD_L, 'sig'), LX, Ys[1], a * a0)
++        paste_c(ov, G(SIGNAME, 104, GOLD_L, GOLD_D, 'b', GOLD_D, 16, 0.6), LX, Ys[2], a * a0, 0.88 + 0.12 * p)
++        paste_c(ov, T(TAG if WHITE else 'YOUR DIGITAL ARCHITECT', 30, LIME), LX, Ys[3], a1 * a0)
+         ly0 = Ys[4]
+         lay = Image.new('RGBA', (self.W, self.H), (0, 0, 0, 0)); ImageDraw.Draw(lay).line([(LX - 190, ly0), (LX + 190, ly0)], fill=GOLD + (255,), width=3)
+         paste(ov, lay, 0, 0, a1 * a0)
+-        sl = T("Let's Get This Crypto!", 56, WHITE)
+-        paste_c(ov, sl, LX - 36, ly0 + 80, a2 * a0); paste_c(ov, emo('💪', 70), LX - 36 + sl.width / 2 + 46, ly0 + 76 - 10 * abs(math.sin((t - E) * 4)), a2 * a0)
++        if not WHITE:
++            sl = T("Let's Get This Crypto!", 56, WHITE)
++            paste_c(ov, sl, LX - 36, ly0 + 80, a2 * a0); paste_c(ov, emo('💪', 70), LX - 36 + sl.width / 2 + 46, ly0 + 76 - 10 * abs(math.sin((t - E) * 4)), a2 * a0)
+         if not v:
+             RXc = 1370
+             paste_c(ov, url_pill('mtgtribe.com/mint', 72), RXc, 175, a4 * a0, 0.9 + 0.1 * p4)
+@@ -451,6 +459,12 @@
+     c['TH'] = S('thank you for tuning in', c['T_OUT']); c['t_like'] = S('like', c['TH']); c['t_share3'] = S('share', c['TH']); c['t_comment'] = S('comment', c['TH'])
+     c['t_support'] = S('your support', c['TH']); c['TY'] = S('and thank yourself', c['TH']); c['t_massive'] = S('massive', c['TY']); c['t_today'] = S('today', c['TY'])
+     c['TWISH'] = S('i wish you nothing', c['TY']); c['t_because'] = S('because you', c['TWISH'])
++    if WHITE:
++        c['TSIG'] = S('thank you for watching', c['TWISH']); c['t_arch'] = c['TSIG'] + 0.6
++        try: c['t_see'] = c['t_next'] = S('ill see you', c['TSIG'])
++        except KeyError: c['t_see'] = S('this video', c['TSIG'])
++        c['t_lgtc'] = toks[-1][2]; c['END_CARD'] = c['t_lgtc'] + 0.35
++        return {k: round(v, 3) for k, v in c.items()}
+     c['TSIG'] = S('im mtg', c['TWISH']); c['t_arch'] = S('your digital architect', c['TSIG']); c['t_see'] = S('see you on the next one', c['TSIG'])
+     # MTG never says the slogan himself (27 Nov 2026): the end card follows "See you on the next one"
+     i_see = next(i for i in range(len(toks)) if toks[i][1] >= c['t_see'] - 1e-6)
+--- /tmp/claude-0/-home-user/00b6983c-e0d0-5204-be7b-036a9f362b07/scratchpad/neutral/p2/make_tl.py	2026-11-29 17:54:48.691069322 +0000
++++ make_tl.py	2026-11-29 20:22:02.898344980 +0000
+@@ -3,14 +3,14 @@
+ import json, os, re, wave
+ import numpy as np
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-VDIR = '/tmp/claude-0/-home-user/00b6983c-e0d0-5204-be7b-036a9f362b07/scratchpad/neutral/voice2'
++VDIR = '/tmp/claude-0/-home-user/00b6983c-e0d0-5204-be7b-036a9f362b07/scratchpad/neutral/voicew2'
+ FPS, SR = 30, 48000
+ P = json.load(open(os.path.join(VDIR, 'paras_final.json')))
+ BK = json.load(open(os.path.join(HERE, 'lines', 'banked.json')))
+ import subprocess
+ def wav(path):
+     with wave.open(path) as w: return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+-AUD = {f: wav(os.path.join(VDIR, f)) for f in ('v3_48k.wav', 'v3n_48k.wav')}
++AUD = {f: wav(os.path.join(VDIR, f)) for f in ('v3_48k.wav', 'v3n_48k.wav', 'v3w_48k.wav')}
+ # MTG's banked takes, re-cut at the real pauses in the training's own recording (nothing clipped)
+ T3 = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', '/tmp/claude-0/-home-user-mtgtribe/00b6983c-e0d0-5204-be7b-036a9f362b07/scratchpad/assets/t3.mp3',
+                                    '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32)
+--- /tmp/claude-0/-home-user/00b6983c-e0d0-5204-be7b-036a9f362b07/scratchpad/neutral/p2/build.sh	2026-11-29 17:54:48.693645542 +0000
++++ build.sh	2026-11-29 20:22:02.898740952 +0000
+@@ -1,7 +1,8 @@
+ #!/bin/bash
+ set -e
+-cd /tmp/claude-0/-home-user/00b6983c-e0d0-5204-be7b-036a9f362b07/scratchpad/neutral/p2
++cd /tmp/claude-0/-home-user/00b6983c-e0d0-5204-be7b-036a9f362b07/scratchpad/neutral/w2
+ export MTG_NEUTRAL=1
++export MTG_WHITE=1
+ N=$(node -e "global.window={};eval(require('fs').readFileSync('stage/timeline.js','utf8'));console.log(Math.round(window.TL.T*window.TL.fps))")
+ Q=$(( (N + 3) / 4 ))
+ rm -rf frames_c && mkdir frames_c
+@@ -11,7 +12,7 @@
+ node render.js range $((3*Q)) $N frames_c > rc_3.log 2>&1 &
+ wait
+ echo "rendered $(ls frames_c | wc -l) of $N"
+-python3 sig/compose_kit.py frames /tmp/claude-0/-home-user/00b6983c-e0d0-5204-be7b-036a9f362b07/scratchpad/neutral/p2 /tmp/claude-0/-home-user/00b6983c-e0d0-5204-be7b-036a9f362b07/scratchpad/neutral/p2/frames_c 4 | tail -1
+-MTG_NEUTRAL=1 MTG_TRACK_LUFS=-19 MTG_TRACK=/tmp/claude-0/-home-user/00b6983c-e0d0-5204-be7b-036a9f362b07/scratchpad/neutral/p1/soft_track.wav python3 sig/mix_consistent.py /tmp/claude-0/-home-user/00b6983c-e0d0-5204-be7b-036a9f362b07/scratchpad/neutral/p2
+-ffmpeg -v error -y -framerate 30 -i frames_c/f%05d.jpg -i mix.wav -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart -shortest movemint-part2-neutral.mp4
+-echo "encoded $(ffprobe -v error -show_entries format=duration -of csv=p=0 movemint-part2-neutral.mp4)"
++python3 sig/compose_kit.py frames /tmp/claude-0/-home-user/00b6983c-e0d0-5204-be7b-036a9f362b07/scratchpad/neutral/w2 /tmp/claude-0/-home-user/00b6983c-e0d0-5204-be7b-036a9f362b07/scratchpad/neutral/w2/frames_c 4 | tail -1
++MTG_NEUTRAL=1 MTG_WHITE=1 MTG_TRACK_LUFS=-19 MTG_TRACK=/tmp/claude-0/-home-user/00b6983c-e0d0-5204-be7b-036a9f362b07/scratchpad/neutral/p1/soft_track.wav python3 sig/mix_consistent.py /tmp/claude-0/-home-user/00b6983c-e0d0-5204-be7b-036a9f362b07/scratchpad/neutral/w2
++ffmpeg -v error -y -framerate 30 -i frames_c/f%05d.jpg -i mix.wav -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart -shortest movemint-part2-white.mp4
++echo "encoded $(ffprobe -v error -show_entries format=duration -of csv=p=0 movemint-part2-white.mp4)"

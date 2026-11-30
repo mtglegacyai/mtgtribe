@@ -251,7 +251,7 @@ SEO = {
     'how': ('How ClickBaitPays Works: 5 Steps From Sign-Up to Payout',
             'How ClickBaitPays works in 5 steps: join free, fund your account, buy and activate a campaign, click your daily ads, then use your Available Balance.'),
     'join': ('How to Join ClickBaitPays Free: 3 Steps and the House Rules',
-             'Join ClickBaitPays free in 3 steps through a member\'s link. The house rules: home Wi-Fi only, one account per person, up to 3 per household, same sponsor.'),
+             'Join ClickBaitPays free in 3 steps through a member\'s link. The house rules: no VPN, one account per person, up to 3 per household, same sponsor.'),
     'levels': ('ClickBaitPays Levels: Prices, Activation and Pay Per Click',
                'All 7 ClickBaitPays levels in one table: the campaign price, the one-time activation fee, pay per click, clicks a day and the platform\'s own campaign total.'),
     'timeline': ('ClickBaitPays 12 + 7 Timeline: When Your Earnings Are Yours',
@@ -845,7 +845,7 @@ def sec(title, body, id_=None, lead=None):
 
 # ============================================================== content
 STEPS = [
-    ('userplus', 'Join free', 'Use a Join button in this guide, or the link of the person who invited you. Register from your home Wi-Fi.', 'join'),
+    ('userplus', 'Join free', 'Use a Join button in this guide, or the link of the person who invited you. No VPN while you register.', 'join'),
     ('wallet', 'Fund your account', 'Deposit crypto on the Deposit page. Your balance shows in USDT.', 't2'),
     ('layers', 'Buy a campaign and activate the level', 'Pick a level, add your ad title (30 characters at most) and link, tap <b>Preview</b>, then <b>Confirm Purchase</b>. The first time at a level, pay its one-time activation fee so you can earn from clicking.', 't3'),
     ('cursor', 'Click your daily ads', 'Log in once a day, open each ad, wait for the 15-second countdown and tap <b>Confirm &amp; Earn</b>.', 'daily'),
@@ -1109,13 +1109,13 @@ def p_how(here):
 
 def p_join(here):
     js = [('Tap Join', 'The official sign-up page opens on clickbaitpays.me with MTG as your sponsor.'),
-          ('Create your free account', 'From your home Wi-Fi: no VPN or mobile data while you register.'),
+          ('Create your free account', 'On your phone or computer. No VPN while you register.'),
           ('Follow the tutorials', 'Log in, then follow Tutorial 2 (deposit) and Tutorial 3 (your first campaign).')]
     st = ''.join(f'<li class="step"><span class="num">{i + 1}</span><div><h3>{a}</h3><p>{b}</p></div></li>' for i, (a, b) in enumerate(js))
     box = (f'<div class="join-box">{join_btn(size="lg")}<p class="fair-big">{ic("users")}<span><b>Invited by someone else?</b> Please use their link instead. Fair is fair. 🤝</span></p></div>'
            f'<p class="disc">The Join buttons carry MTG\'s referral link (sponsor code <b>{OWNER["code"]}</b>). If you join through it, MTG becomes your sponsor and receives 10% of the campaigns you buy. Your prices stay exactly the same.</p>')
     return (phead('join', here, 'How to join ClickBaitPays (free)', 'ClickBaitPays is joined through a member\'s link. Three steps and you are in.')
-            + two(vid('e2', here), side_box('The house rules', ['Sign up from your home Wi-Fi', 'One account per person', 'Up to 3 per household, each adult with their own email', 'All under the same sponsor']))
+            + two(vid('e2', here), side_box('The house rules', ['One account per person', 'Up to 3 per household, each adult with their own email', 'All under the same sponsor', 'Click your ads yourself: no bots, auto-clickers or VPN']))
             + sec('3 steps', f'<ol class="steps">{st}</ol>{box}'))
 
 
@@ -1479,7 +1479,7 @@ def llms():
 
 ## Key facts
 
-- Joining is free, through a member's referral link. Register from home Wi-Fi (no VPN or mobile data during sign-up). One account per person, up to 3 per household under the same sponsor.
+- Joining is free, through a member's referral link. No VPN during sign-up. One account per person, up to 3 per household under the same sponsor. Click your ads yourself: bots, auto-clickers and VPNs are not allowed.
 - Each campaign runs 12 click days. A click day counts when all of that level's daily clicks are done; clicks reset at midnight Panama time (7:00 AM in South Africa).
 - Each in-dashboard ad has a 15-second countdown, then Confirm & Earn. Members receive 90% of the advertiser's cost per click.
 - To earn at a level, pay its one-time activation fee once; it never expires. These fees also support the platform's sustainability.

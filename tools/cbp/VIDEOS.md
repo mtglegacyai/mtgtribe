@@ -202,7 +202,7 @@ anything goes live.
 
 | Video | Word made clear | Everyday picture | Eye-opener | Next |
 |---|---|---|---|---|
-| T1 Create and protect | Sponsor link, Security PIN | The guest list at a function: whoever invited you is your host; the PIN is your bank card PIN, shared with nobody, not even MTG | Free to join: look around before you spend a cent; home Wi-Fi, one account per person | T2 |
+| T1 Create and protect | Sponsor link, Security PIN | The guest list at a function: whoever invited you is your host; the PIN is your bank card PIN, shared with nobody, not even MTG | Free to join: look around before you spend a cent; no VPN, one account per person (never "home Wi-Fi" or "no mobile data", MTG 30 Nov 2026) | T2 |
 | T2 Back office tour | Available Balance, Earned Wallet, on hold | A car's dashboard: you need the fuel gauge, not the engine | Two sides of one account: advertise (Buy Ad Campaigns, Login Ads) and earn (Click Ads) | T3 |
 | T3 Deposit | USDT, a digital dollar ($1); deposit address | A one-time payment reference on a bank slip: a fresh one every time | Members fund in USDT every day, which is why crypto offers click fast here | T4 |
 | T4 First campaign | Activation, click day | A season ticket for a stadium level: pay once, come back to every game on that level | Your title is your headline (30 characters), your link is the door: Preview it; MTG's BellverCards campaign | T5 |

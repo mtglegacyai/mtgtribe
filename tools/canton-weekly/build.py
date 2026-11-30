@@ -18,6 +18,8 @@ from official_links import link_html  # links every named company or tool to its
 
 ROOT = os.getcwd()
 SITE = "https://mtgtribe.com"
+# MTG and the MTG TRIBE, defined on every report so its author and publisher have a name (Search Console, 30 Nov 2026)
+PEOPLE = [{"@type": "Person", "@id": "https://mtgtribe.com/altruva/#mtg", "name": "MTG", "alternateName": ["MusaTheGiant", "Musa the Giant"], "jobTitle": "Your Digital Architect", "url": "https://www.musathegiant.com", "image": "https://mtgtribe.com/assets/tribe/mtg-photo-720.jpg?v=2", "sameAs": ["https://www.musathegiant.com", "https://www.tiktok.com/@joinmtgtribe", "https://www.youtube.com/@mtgtribe", "https://www.facebook.com/mtgtribe"]}, {"@type": "Organization", "@id": "https://mtgtribe.com/#tribe", "name": "MTG TRIBE", "url": "https://mtgtribe.com/", "logo": {"@type": "ImageObject", "url": "https://mtgtribe.com/assets/icon-512.png", "width": 512, "height": 512}, "founder": {"@id": "https://mtgtribe.com/altruva/#mtg"}, "sameAs": ["https://www.tiktok.com/@joinmtgtribe", "https://www.youtube.com/@mtgtribe", "https://t.me/mtgtribe", "https://www.facebook.com/mtgtribe"]}]
 MASTER = os.path.join(ROOT, "cntn", "index.html")
 DATA_DIR = os.path.join(ROOT, "tools", "canton-weekly", "data")
 CC_GUIDE = "/cc/"
@@ -171,6 +173,7 @@ def report(d, head, sprite, header, footer, nav_top="", nav_bottom=""):
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "@id": url + "#article", "headline": f"Canton Coin weekly report: {d['date_h']}", "description": desc, "image": [og], "datePublished": date + "T06:00:00+02:00", "dateModified": date + "T06:00:00+02:00", "inLanguage": "en-ZA", "mainEntityOfPage": url, "author": {"@id": SITE + "/altruva/#mtg"}, "publisher": {"@id": SITE + "/#tribe"}, "about": [{"@type": "Thing", "name": "Canton Coin", "alternateName": "CC"}, {"@type": "Corporation", "name": "Canton Strategic Holdings, Inc.", "tickerSymbol": "CNTN"}]},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MTG TRIBE", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Canton Weekly", "item": SITE + "/canton-weekly/"}, {"@type": "ListItem", "position": 3, "name": d["date_h"], "item": url}]}]}
+    ld["@graph"] += PEOPLE
     if d.get("video", {}).get("src"):
         v = d["video"]
         ld["@graph"].append({"@type": "VideoObject", "name": v["title"], "description": desc, "thumbnailUrl": [url + v["poster"]], "uploadDate": date + "T06:00:00+02:00", "duration": v["duration_iso"], "contentUrl": url + v["src"], "inLanguage": "en-ZA", "author": {"@id": SITE + "/altruva/#mtg"}})

@@ -102,7 +102,7 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
 - **Full video from Scott's explainer (30 Nov 2026, approved and published by MTG: "Too nice, I love this one, keep choosing only the best
   moments like this one"):** MTG's WhatsApp video of Scott (a MoveMint holder) rebuilt
   as a 9:17 vertical video: framed card, hook, 27 chapter titles, 14 graphics, word captions, the link pill, his Part 2 signature ending
-  (no new credits). Price talk, his 10% bonus and "send in $300" are cut. The clean (unbranded) version and the next video wait until MTG says he is ready:
+  (no new credits). Price talk, his 10% bonus and "send in $300" are cut. v2 (no white gap, softer bed) was rebuilt after three independent QA rounds and finished 1 Dec 2026 (lip sync 3 frames corrected, smooth motion, two-stage fades, caption onsets, kit `tools/movemint-full-video/v3/`); it waits for MTG's approval before publishing. MTG asked to finish it "without using too many credits": no more big review panels unless he asks. The clean (unbranded) version and the next video wait until MTG says he is ready:
   `tools/movemint-full-video/README.md`.
 - **Client copies of the MoveMint guide (MTG, 29 Nov 2026):** order form mtgtribe.com/mintcopy ($30), each copy at mtgtribe.com/mint/theirname with the
   client's invite link on every button, the MoveMint logo top left and "Theirname / MINT guide" as the brand text. **Never search-optimise a client copy**

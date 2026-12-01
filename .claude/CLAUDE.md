@@ -145,6 +145,21 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
   client copies, the order form update and the Part 2 photo fix from the live site; they were restored in the next pull request.
   Before opening a PR, run `git fetch origin main && git merge origin/main` and check the PR's file list holds only your own work.
 
+## The site tour video on the dashboard (MTG, 1 Dec 2026)
+
+"A short step-by-step tutorial video ... on my mtgtribe.com/dashboard ... replace my picture ... in my voice ... 5 minutes or less
+... let them know that some of the income streams ... might change over time ... my signature ... shorter ... strong ... about
+them ... proper icons for those social media platforms." Kit and pipeline: `tools/site-tour/README.md`. The video replaces his
+photo in the dashboard's welcome (a laptop cover, it plays in the pop-up phone; `/dashboard/media/mtg-tribe-site-tour.mp4`, one
+720p file: the site is about 860 MB of Pages' 1 GB). The streams are never named in the voice, so it stays true when they change;
+re-record the screen (`record.js`) when the site changes a lot, the voice stays. **Cover (MTG, 1 Dec 2026):** the free ChatGPT's
+thumbnail ("beating you 10/10"), kept in `tools/site-tour/cover/chatgpt/`; live as a placeholder with a small "Video coming soon" label
+(`python3 tools/site-tour/dashcard.py soon`; no video structured data or sitemap entry until the video exists). **MTG pre-approved the
+rest (1 Dec 2026):** "Once I have HeyGen credits, finish and publish the video, tell me when it is live." So on 4 Dec (reminder set): one
+V3 request with `script.py`'s text, re-time, re-record, render, mix, every check, then `dashcard.py live SECONDS DATE`, the mp4 in
+`dashboard/media/`, publish, check live, and tell him with the link. The same job fixed the dashboard's "Active income streams" (7) and
+BitcoinWealthPays.com "Stream #5 guide".
+
 ## The favicon is the MTG TRIBE logo (MTG, 28 Nov 2026)
 
 "Change the favicon of mtgtribe.com and musathegiant.com from the king emoji to my MTG tribe logo." mtgtribe.com:

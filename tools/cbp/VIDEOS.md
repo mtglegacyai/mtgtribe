@@ -180,7 +180,7 @@ similar to this one"):
 
 The dedicated video for the copy (clickbaitpaysus.com/yourname) is E5 in the lineup: these mentions stay short.
 
-**"Did you know?" moments (MTG, 1 Dec 2026), in every script and on the website going forward:** a short question, then a short,
+**"Did you know?" moments (MTG, 1 Dec 2026), in every video script going forward, videos only** ("the text would make the website longer to read"): a short question, then a short,
 crystal-clear answer that makes people think "oh, I didn't know that, but now I know" or "I never looked at it like that". Shown, not
 just said: emojis, icons, simple drawings, shapes, a diagram, a sound on each beat, an everyday picture, a worked example. One or two
 per short video. First one (MTG loved it): "Did you know that repeat purchases count?" A sale is any campaign a referral buys, not just

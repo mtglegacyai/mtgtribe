@@ -41,9 +41,9 @@
     this.cv = cv.querySelector('canvas'); this.x = this.cv.getContext('2d');
     this.hub = el('a tl-hub', '<span class="e m">📣</span><span class="e f">🔥</span>', { width: HUB + 'px', height: HUB + 'px' }); pos(this.hub, CX - HUB / 2, CY - HUB / 2);
     this.hm = this.hub.querySelector('.m'); this.hf = this.hub.querySelector('.f');
-    // the number sits in a fixed box sized for its widest value (1,000), right-aligned, so the People label never moves as digits are added
     this.cA = el('a tl-cnt', '<span class="nw"><span class="nm">1,000</span></span><span class="un">People</span>'); this.nm = this.cA.querySelector('.nm');
-    this.cA.querySelector('.nw').style.width = Math.ceil(this.nm.getBoundingClientRect().width + 2) + 'px'; this.nm.textContent = '10';
+    // QA round 3: the whole label (number + People) is centred on the megaphone; its width eases between 10, 100 and 1,000 with the count
+    this.WA = ['10', '100', '1,000'].map(v => { this.nm.textContent = v; return this.cA.offsetWidth; }); this.nm.textContent = '10';
     this.cB = el('a tl-cnt tl-th', '<span class="nm">Thousands</span><span class="un">Of People</span>');
     this.ban = el('a tl-ban', '<div class="k"><span class="e">✊</span></div><div class="tx">A Movement</div><div class="bs"></div>');
     this.bk = this.ban.querySelector('.k'); this.bs = this.ban.querySelector('.bs');
@@ -123,7 +123,9 @@
     // ---- the count under the network: 10, 100, 1,000, then THOUSANDS ----
     const v = t < n1 - 0.1 ? 10 : t < n2 - 0.1 ? Math.round(10 + 90 * eo((t - (n1 - 0.1)) / 0.55)) : Math.round(100 + 900 * eo((t - (n2 - 0.1)) / 0.65));
     this.nm.textContent = v.toLocaleString('en-US');
-    this.cA.style.left = (CX - this.cA.offsetWidth / 2).toFixed(1) + 'px'; this.cA.style.top = (this.LY - this.cA.offsetHeight / 2).toFixed(1) + 'px';
+    const e1 = t < n1 - 0.1 ? 0 : eo((t - (n1 - 0.1)) / 0.55), e2 = t < n2 - 0.1 ? 0 : eo((t - (n2 - 0.1)) / 0.65);
+    const wE = this.WA[0] + (this.WA[1] - this.WA[0]) * e1 + (this.WA[2] - this.WA[1]) * e2;
+    this.cA.style.left = (CX - wE / 2).toFixed(1) + 'px'; this.cA.style.top = (this.LY - this.cA.offsetHeight / 2).toFixed(1) + 'px';
     const aq = (t - (n0 - 0.1)) / 0.42, aOut = eio((t - (n3 - 0.38)) / 0.28);
     const punch = [n1, n2].reduce((s, w) => { const q = (t - w) / 0.4; return s + (q > 0 && q < 1 ? 0.07 * Math.sin(Math.PI * q) : 0); }, 0);
     this.cA.style.opacity = (cl(aq * 2.5) * (1 - aOut)).toFixed(3);

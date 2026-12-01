@@ -38,8 +38,14 @@ def lag_of(a, b, t, L=SR * 6, M=int(0.08 * SR)):
 lags = [lag_of(raw, voice, t) for t in (40, 120, 200, 280, 360, 440)]; LAG = int(np.median(lags))
 voice = np.concatenate([voice[LAG:], np.zeros(LAG, np.float32)])
 voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]; voice *= 10 ** ((-16 - lufs(voice)) / 20)
+# QA round 3: Scott raises his voice on the opening lines (4.8 to 8.6 s, about 3 LU above the rest): a gentle 2.5 dB ride there,
+# with 0.5 s raised-cosine ramps, so the opening sits level with the rest of the video
+ride = np.zeros(N); ta = np.arange(N) / SR
+for a, b in ((4.8, 8.6),):
+    up = np.clip((ta - (a - 0.25)) / 0.5, 0, 1); dn = np.clip(((b + 0.25) - ta) / 0.5, 0, 1); ride = np.maximum(ride, np.minimum(0.5 - 0.5 * np.cos(np.pi * up), 0.5 - 0.5 * np.cos(np.pi * dn)))
+voice = voice * 10 ** (-2.5 * ride / 20)
 bed = ff('v3/music/bed.wav', None, 2); bed = np.pad(bed, ((0, max(0, N - len(bed))), (0, 0)))[:N].astype(np.float64)
-BAND_CUT = float(os.environ.get('BED_CUT', '9.5'))                                        # dB taken out of 500 Hz to 3 kHz, exactly (zero phase)
+BAND_CUT = float(os.environ.get('BED_CUT', '12.5'))                                       # QA round 3: 3 dB softer on a phone speaker                                        # dB taken out of 500 Hz to 3 kHz, exactly (zero phase)
 bedq = bed - (1 - 10 ** (-BAND_CUT / 20)) * sosfiltfilt(butter(2, [500, 3000], 'band', fs=SR, output='sos'), bed, axis=0)
 # QA round 2: softer where a phone speaker plays (500 Hz to 3 kHz): a broad, static 5 dB cut there, so the melody stays but never competes
 # voice activity -> a smooth 0..1 (attack ~150 ms, release ~700 ms), as before
@@ -53,7 +59,7 @@ g = np.zeros_like(act); a_up = 1 - np.exp(-hop / SR / 0.15); a_dn = 1 - np.exp(-
 for i in range(len(act)): prev = g[i - 1] if i else 0; g[i] = prev + (a_up if act[i] > prev else a_dn) * (act[i] - prev)
 gs = np.interp(np.arange(N), np.arange(len(g)) * hop, g)
 duck = 10 ** (-5.0 * gs / 20); dip = 10 ** (-4.0 * gs / 20)                            # held through short pauses, so no breathing
-tt = np.arange(N) / SR; fade = np.clip(tt / 1.5, 0, 1) * np.clip((T - 0.35 - tt) / 3.5, 0, 1)
+tt = np.arange(N) / SR; fade = np.clip(tt / 1.5, 0, 1) * np.clip((T - 0.35 - tt) / 2.5, 0, 1)            # QA round 3: still there under 'Have a good day. Bye.'
 def shape(b):
     band = sosfiltfilt(butter(2, [800, 3000], 'band', fs=SR, output='sos'), b, axis=0)    # zero phase, so b - band is exact
     return ((b - band) + band * dip[:, None]) * duck[:, None] * fade[:, None]

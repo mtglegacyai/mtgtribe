@@ -43,7 +43,7 @@
     .tk-m .tt{position:absolute;left:0;right:0;top:150px;text-align:center;font:400 74px/1 'Anton';letter-spacing:1px;white-space:nowrap;
       background:linear-gradient(90deg,#ffd56b,#fff1c2 50%,#ffd56b);-webkit-background-clip:text;background-clip:text;color:transparent}
     .tk-m .tt b{font:400 1.25em/1 'Anton';vertical-align:-0.06em;margin-right:4px}
-    .tk-gh{border-radius:34px;border:3px dashed rgba(64,228,168,.3)}
+    .tk-gh{border-radius:34px;border:3px dashed rgba(64,228,168,.62);background:linear-gradient(180deg,rgba(64,228,168,.09),rgba(64,228,168,.03))}   /* QA round 3: brighter than the grid, so the waiting wall reads on a phone */
     .tk-note{display:flex;align-items:center;justify-content:center;gap:26px;border-radius:30px;overflow:hidden;background:rgba(64,228,168,.08);border:2px solid rgba(64,228,168,.34)}
     .tk-note .e{position:relative;font-size:58px;line-height:1}
     .tk-note .sh{position:absolute;top:-20px;left:0;width:130px;height:160px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.14),rgba(255,255,255,0))}
@@ -77,7 +77,7 @@
     { const s = (t - (c.t0 + 0.05)) / 0.9, sh = this.note.querySelector('.sh');   // one soft light sweep as Scott fades out: the first thing to read
       sh.style.opacity = s > 0 && s < 1 ? Math.sin(Math.PI * s).toFixed(3) : 0; sh.style.transform = `translateX(${(-170 + cl(s) * 1130).toFixed(1)}px) skewX(-18deg)`; }
     const tile = (o, i, after) => { const e = env(t, tin[i]); const b = bob(t, 3, 3.4, i * 1.3) * e.q;
-      this.G[i].style.opacity = (0.6 * eo((t - c.t0 + 0.12 - i * 0.05) / 0.4) * (1 - e.o)).toFixed(3);
+      this.G[i].style.opacity = (0.9 * eo((t - c.t0 + 0.12 - i * 0.05) / 0.4) * (1 - e.o)).toFixed(3);
       st(o.d, e.o, 0, e.y + b, e.s);
       // focal glow: gold rim while this is the newest tile, hands over smoothly to the next one
       const f = rise(t, tin[i], 0.4) * (i < 5 ? 1 - rise(t, tin[i + 1], 0.45) : 1);

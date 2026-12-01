@@ -13,6 +13,9 @@
 #   before "The reason" (624.20); the "um" before "a lot" (342) and before "Get back" (592) left out; clean starts at 25.74, 396.645,
 #   398.155; the repeat "it's being sold," (178.355-178.89) cut; the reason for "you're not spending money" kept: "You're going to get
 #   $300 worth of assets. They're going to be in your wallet." (from 539.43; "send in $300" stays out); zero-length words kept.
+# Third QA round (30 Nov 2026): the repeat "There's a, there's a" (490.06-490.57) and "I got my, I got my wallet" (526.67-527.22, under
+#   the 'start' graphic) cut; "It's not financial advice" starts on its vowel (25.815), not on the "-ng" of "marketing"; words the
+#   recogniser placed wrong or missed ("Now", "you know", the second "what's" and "pump") set on the energy curve.
 # Left out, as before (MTG's rules: no price predictions, no conflicting facts, no "get in fast", nothing against network marketing):
 #   23.0-25.8 "not MLM"; 285.0-310.7 timing/supply; 318.4-328.2 supply and demand; 386.6-396.6 "logically go up";
 #   397.45-398.1 repeated question; 404.5-418.6 "it would go up"; 434.7-440.45 bonus $500/$550; 442.7-443.6 "within the hour";
@@ -20,10 +23,10 @@
 #   621.6-624.1 "no MLM"
 import json, subprocess, os, numpy as np
 from scipy.signal import butter, sosfilt
-KEEP = [(1.20, 22.92), (25.74, 164.37), (165.33, 178.355), (178.89, 284.86), (310.70, 318.40), (328.21, 386.60), (396.645, 397.45),
-        (398.155, 404.455), (418.60, 434.66), (440.45, 442.81), (443.70, 510.375), (512.99, 536.46), (539.43, 554.20), (587.81, 590.10),
-        (592.63, 601.20), (606.60, 621.60), (624.20, 659.90)]
-LOCK = {404.455, 536.46, 539.43, 592.63, 22.92, 25.74, 164.37, 165.33, 178.355, 178.89, 284.86, 328.21, 396.645, 398.155, 434.66, 442.81,
+KEEP = [(1.20, 22.92), (25.815, 164.37), (165.33, 178.355), (178.89, 284.86), (310.70, 318.40), (328.21, 386.60), (396.645, 397.45),
+        (398.155, 404.455), (418.60, 434.66), (440.45, 442.81), (443.70, 489.46), (490.57, 510.375), (512.99, 526.67), (527.22, 536.46),
+        (539.43, 554.20), (587.81, 590.10), (592.63, 601.20), (606.60, 621.60), (624.20, 659.90)]
+LOCK = {404.455, 536.46, 539.43, 592.63, 22.92, 25.815, 489.46, 490.57, 526.67, 527.22, 164.37, 165.33, 178.355, 178.89, 284.86, 328.21, 396.645, 398.155, 434.66, 442.81,
         443.70, 510.375, 512.99, 554.20, 587.81, 624.20, 659.90}
 SPEED = 1.05; GAP_MAX = 0.60; GAP_TO = 0.28; SR = 48000
 W = [list(w) for w in json.load(open('transcript.json'))['words']]
@@ -39,7 +42,21 @@ PATCH = [(509.25, 514.45, [[509.30, 510.14, 'Everything'], [510.14, 510.37, 'is'
                            [501.06, 501.24, 'and'], [501.24, 501.32, 'you'], [501.32, 501.40, 'can'], [501.40, 501.62, 'see'], [501.66, 501.80, 'what']]),
          (592.40, 592.50, [[592.64, 592.80, 'Get']]),
          (434.15, 434.65, [[434.18, 434.62, 'start.']]),
-         (658.80, 659.10, [[658.84, 659.05, 'day.'], [659.17, 659.31, 'Bye.']])]
+         (658.80, 659.10, [[658.84, 659.05, 'day.'], [659.17, 659.31, 'Bye.']]),
+         # third QA round: words placed on the source's own energy curve (10 ms), where the recogniser had them early, late or missing
+         (16.80, 17.66, [[17.60, 17.68, 'but']]),                                                       # a murmur, then "but I"
+         (35.60, 36.70, [[35.68, 35.98, 'Now'], [36.42, 36.70, 'guys,']]),
+         (246.85, 247.85, [[247.76, 247.87, 'and']]),                                                   # "assets. [pause] And then
+         (53.20, 53.70, [[53.22, 53.46, "what's,"], [53.53, 53.71, "what's"]]),                        # "about what's, what's going on"
+         (54.30, 55.20, [[54.24, 54.48, 'So'], [54.88, 55.04, 'a'], [55.07, 55.40, 'token.']]),
+         (68.15, 69.30, [[68.13, 68.22, 'they'], [68.27, 68.44, 'pump,'], [68.47, 68.66, 'pump,'], [68.69, 68.90, 'pump,'], [69.26, 69.40, 'and']]),
+         (211.50, 211.70, [[211.38, 211.92, 'Tokenized']]),
+         (456.75, 457.30, [[456.95, 457.05, 'but'], [457.07, 457.17, 'you'], [457.29, 457.80, 'theoretically']]),
+         (470.55, 471.75, [[470.60, 470.86, 'Now,'], [471.44, 471.55, 'as'], [471.58, 471.67, 'I'], [471.68, 471.94, 'start']]),   # "Now" was missing
+         (483.30, 483.50, [[483.06, 483.88, 'Extremely']]),
+         (490.15, 490.85, [[490.60, 490.72, "There's"], [490.74, 490.84, 'a']]),                       # the first "there's a" is cut
+         (520.55, 521.85, [[520.58, 520.86, 'do,'], [521.23, 521.30, 'you'], [521.30, 521.42, 'know,'], [521.43, 521.80, 'financial,']]),
+         (526.60, 527.55, [[527.25, 527.33, 'I'], [527.34, 527.45, 'got'], [527.45, 527.57, 'my']])]   # the first "I got my," is cut
 for a, b, new in PATCH:
     W = [w for w in W if not (a <= w[0] <= b)] + new
 W.sort(key=lambda w: w[0])
@@ -78,7 +95,7 @@ for a, b, k in segs:                                 # report the passage edges 
     for t, kind in ((a, 'start'), (b, 'end')):
         if t not in LOCK and not quiet(t): log.append(f'  edge {kind} {t:.3f}: {lv(A, t):.0f}/{lv(HP, t):.0f} dB')
 # onsets the transcript placed late (the first sound of the word was cut off) and the false start after "hey,"
-OVR = {211.48: 211.30, 250.54: 250.40, 483.3: 483.03, 346.845: 346.62, 347.5: 347.42, 544.32: 544.08}
+OVR = {17.46: 17.55, 211.48: 211.30, 250.54: 250.40, 483.3: 483.03, 346.845: 346.62, 347.5: 347.42, 544.32: 544.08}
 for s_ in segs:
     for j in (0, 1):
         for o_, n_ in OVR.items():

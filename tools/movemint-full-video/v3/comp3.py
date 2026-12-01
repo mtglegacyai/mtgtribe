@@ -5,6 +5,8 @@
 # the other overlays, so the ending fades in over a bare background (no text over Scott's face).
 # QA round (30 Nov 2026): one graphic can hand straight over to the next (burn to wallet), the pill keeps its whole glow, the title,
 # pill, hand and credit lift away in the last half second so only the card crossfades into the ending, colours encoded and tagged BT.709.
+# QA round 3 (1 Dec 2026): a graphic fades in from Scott in two stages, so an icon never lands on his face: first Scott softens into
+# the graphic's own empty background (its first frame), then the graphic's first element comes in over that background.
 # usage: python3 v3/comp3.py [t_from t_to out.mp4]   (a part, for previews; default the whole main part to v3/main.mp4)
 import json, subprocess, sys, os, numpy as np, cv2
 FV = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(FV)
@@ -53,6 +55,12 @@ def gweight(t, g):
     if t < g['t0'] + TIN - 0.22: return sst((t - (g['t0'] - 0.22)) / TIN)
     if t > g['t1'] - TOUT + 0.22: return 1 - sst((t - (g['t1'] - TOUT + 0.22)) / TOUT)
     return 1.0
+BG0 = {}
+def bg0(gid):                                                                       # the graphic's empty background (its first frame)
+    if gid not in BG0:
+        b = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'v2/g/out/{gid}.mp4', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True).stdout
+        BG0[gid] = np.frombuffer(b, np.uint8).reshape(CHt, CWd, 3)
+    return BG0[gid]
 def title_layers(t):                                                                # (image, alpha, dy) for the title zone
     starts = [0.0] + [s for s, d in TT]; imgs = [HOOK] + TIT
     k = max(i for i, s in enumerate(starts) if s <= t + 1e-6); dt = t - starts[k]
@@ -74,7 +82,7 @@ def main():
     for n in range(f0, f1):
         t = n / FPS; tk = talk.read(); ow = 1 - sst((t - OUT0) / (OUT1 - OUT0))      # 1, then 0 in the last 0.25 s
         fr = BG.copy() if ow >= 0.999 else (BG * ow + BG2 * (1 - ow) + 0.5).astype(np.uint8)
-        card = tk; wsum = 0
+        card = tk; wsum = 0; scott = True                                           # is what the card shows so far Scott alone?
         for g in G:
             w = gweight(t, g)
             if w <= 0:
@@ -84,9 +92,15 @@ def main():
                 start = int(round((t - (g['t0'] - 0.3)) * FPS)); gs[g['id']] = Seq(f"v2/g/out/{g['id']}.mp4", CWd, CHt, max(0, start))
             gi = gs[g['id']].read()
             if w >= 0.999: card = gi
+            elif scott and t < g['t0'] + TIN - 0.22:                                # Scott -> graphic (the whole fade-in): Scott softens into the empty background, then the graphic comes in
+                tz = zoom(card, 1 + 0.035 * w, 5 * w); gz = zoom(gi, 1 + 0.03 * (1 - w), 4 * (1 - w)); bz = zoom(bg0(g['id']), 1 + 0.03 * (1 - w), 4 * (1 - w))
+                q1, q2 = sst(w / 0.5), sst((w - 0.42) / 0.58)                          # Scott is under 5% before the first icon starts
+                base = tz.astype(np.float32) * (1 - q1) + bz.astype(np.float32) * q1
+                card = (base * (1 - q2) + gz.astype(np.float32) * q2 + 0.5).astype(np.uint8)
             else:                                                                   # soft zoom dissolve: what was there eases forward and softens, the graphic settles in
                 tz = zoom(card, 1 + 0.035 * w, 5 * w); gz = zoom(gi, 1 + 0.03 * (1 - w), 4 * (1 - w))   # what was there: Scott, or the graphic before
                 card = (tz.astype(np.float32) * (1 - w) + gz.astype(np.float32) * w + 0.5).astype(np.uint8)
+            scott = False
         reg = fr[CY:CY + CHt, CX:CX + CWd]
         fr[CY:CY + CHt, CX:CX + CWd] = (reg * (1 - HOLE * ow) + card * HOLE * ow + 0.5).astype(np.uint8)
         over(fr, RIM, 0, ry0, ow)

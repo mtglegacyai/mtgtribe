@@ -128,7 +128,7 @@
     const nq = (t - (c.nowhere - 0.05)) / 0.6, nb = nq > 0 && nq < 1 ? 0.045 * Math.sin(Math.PI * nq) : 0;
     st(this.cir, ce.o, 0, off, ce.s * (1 + nb)); this.glow.style.transform = `translateY(${off.toFixed(1)}px) scale(${(1 + 2 * nb).toFixed(3)})`; 
     this.glow.style.opacity = cl(ce.o * (0.7 + 0.3 * Math.sin(2 * Math.PI * t / 2.2)) + 4 * nb).toFixed(3);
-    const le = env(t, c.nowhere + 0.05, null, { dur: 0.4, from: 0.85, dy: 24 });
+    const le = env(t, c.nowhere - 0.25, null, { dur: 0.4, from: 0.85, dy: 24 });   // QA round 3: in 0.3 s sooner, so the hand-over from burn has no dead beat
     // as the disc glides into the phone, Your Money rolls up and out and Your MINT rolls up into its place (a short overlap, no ghosting)
     const sw = cl((t - (c.own - 0.2)) / 0.5), so = eio(sw / 0.6), si = eio((sw - 0.4) / 0.6), sy = 18 * eio(sw);
     st(this.lab, le.o * (1 - so), 0, le.y + off - sy, le.s); st(this.lab2, le.o * si, 0, le.y + off + 18 - sy, le.s);

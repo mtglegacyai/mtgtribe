@@ -69,3 +69,30 @@ chapters and signature ending as version 1 (so the thumbnail, the posting pack a
   tick and pop, then -14 LUFS (true peak -1.5).
 - **Build**: `v2/build_v2.sh card` (upscaled frames to the card video), `gfx` (the graphics), `comp` (`v2/comp.py` composes every
   frame and burns the captions), `join` (the signature ending, a 0.35 s fade): `v2/MoveMint-Explained-Full-Video-MTG-v2.mp4`.
+
+## Version 2, the QA rounds (30 Nov to 1 Dec 2026)
+
+MTG: "Blow me away right now, take your time, no rush, perfection matters way more than speed on this one." So v2 went through
+independent review panels (each a set of reviewers with one lens each, then a skeptic who tries to refute every serious finding) and
+was rebuilt after each one. The current kit is `v3/` (run from the scratchpad `fv/` folder): `edl3.py` (the edit), `voice.py` (the
+voice on the edit), `onset.py` + `gen_tl3.py` (timeline, caption word onsets, graphic cues), `make_ass3.py` (captions), `card3.py`
+(Scott's card), `comp3.py` (compositor), `music/music3.py` + `mix3.py` (sound), `build3.sh card | gfx | comp | join | wa`, and
+`pack_v2.py` (posting pack). Each script opens with a comment explaining its choices.
+
+- **Round 1** (65 findings) and **round 2** (43): the edit's joins moved into silence, zero-length words restored, the compositor
+  frame-exact, the voice filter's delay taken out, smoothstep dissolves, a neutral grade, the music softer with a held duck, the end
+  handed to the signature ending over a bare background, AAC without TNS (no codec clicks), BT.709 throughout.
+- **Round 3** (1 Dec 2026), fixed:
+  - **Lip sync**: Scott's WhatsApp file has its sound about 90 ms behind his lips, so his picture now runs 3 frames later (`K0 = 4`).
+  - **Smooth motion**: the 5% speed-up no longer drops a whole frame every 20 frames; the two frames around each drop are optical-flow
+    in-betweens, checked both ways (the nearer real frame is used where the flow disagrees, so nothing tears). Doubled source frames
+    found relative to the motion around them (`v3/dups.json`). Same-pose cuts get a 12% zoom step. The goodbye eases to a looser framing.
+  - **No icon on Scott's face**: a graphic fades in in two stages, Scott into the graphic's empty background, then the graphic.
+  - **Edit**: the stumbles "There's a, there's a" and "I got my, I got my" cut; "It's not financial advice" starts on its vowel; a
+    murmur and a long pause cut.
+  - **Captions**: onsets from a speech detector that ignores breaths and clicks (`v3/onset.py`); missing words added; lines chosen by
+    an optimal line breaker (each at least 0.3 s, breaks at sentence ends and commas); no last word shown for only 1 or 2 frames.
+  - **Graphics cues** on the voice (pump, McDonald's, Send Me $5,000, 1% A Day, YOU CONTROL IT, the drop, the stocks row, 10 People);
+    tick slots brighter, the tell counter centred, assets and wallet without a dead beat.
+  - **Sound**: the bed re-rendered to the new length (it ran out early), 3 dB softer in the phone band, the loud opening ridden down.
+  - **Layout**: the brand line larger. **Encode**: the join on the frame grid, calmer keyframes.

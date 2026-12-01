@@ -6,7 +6,8 @@ SR = 48000; E = json.load(open('edl.json')); SEGS = E['segs']; SP = E['speed']; 
 W = json.load(open('v3/words_src.json'))
 A = np.fromfile('v3/src48.f32', np.float32)
 XF = 0.030; P = XF / 2
-PAD_OVR = {624.20: 0.005, 396.645: 0.005, 398.155: 0.005, 25.74: 0.005, 178.355: 0.005, 178.89: 0.005}   # tight joins in running speech: a 10 ms fade
+PAD_OVR = {624.20: 0.005, 396.645: 0.005, 398.155: 0.005, 25.815: 0.008, 178.355: 0.005, 178.89: 0.005,
+           490.57: 0.005, 526.67: 0.008, 527.22: 0.008, 404.455: 0.025, 17.55: 0.006}   # 404.455: the nasal tail of 'token.' fades over 50 ms   # tight joins in running speech: a 10 ms fade
 def pad_room(t, side):                           # how far a join may reach into the removed audio without touching a word there
     for k, v in PAD_OVR.items():
         if abs(t - k) < 0.002: return v

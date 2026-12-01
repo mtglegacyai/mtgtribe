@@ -5,42 +5,43 @@
 import json
 E = json.load(open('edl.json')); SEGS = E['segs']; SP = E['speed']; T = E['T']
 WO = json.load(open('words_out.json'))                  # [out_start, out_end, word, src_start]
-# ---- second QA round: a word lights when Scott says it. The recogniser often put a word's start at the start of the pause before it
-# (lit early, over a closed mouth) or after its real onset at a moved edge (lit late). Both are snapped to the voice onset measured on
-# the edit's own voice track (20 ms RMS every 5 ms; broadband or 3 kHz+ hiss, so /s/ and /f/ count), 30 ms before it.
-import numpy as np, subprocess
-from scipy.signal import butter, sosfilt
-_SR = 16000
-_V = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'v3/voice_raw.wav', '-ac', '1', '-ar', str(_SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).astype(np.float64)
-def _env(x):
-    hop = int(0.005 * _SR); n = int(0.02 * _SR); c = np.cumsum(np.concatenate([[0], x ** 2]))
-    idx = np.arange(0, len(x) - n, hop); return 10 * np.log10((c[idx + n] - c[idx]) / n + 1e-12), (idx + n / 2) / _SR
-_BB, _TT = _env(_V); _HPe, _ = _env(sosfilt(butter(4, 3000, 'hp', fs=_SR, output='sos'), _V))
-_ACT = (_BB > np.percentile(_BB, 10) + 14) | (_HPe > np.percentile(_HPe, 10) + 14)
+# ---- a word lights when Scott says it. Second QA round: the recogniser often put a word's start at the start of the pause before it
+# (lit early, over a closed mouth) or after its real onset at a moved edge (lit late). Third QA round: only real speech counts as an
+# onset (voiced, or a held s/f/sh: v3/onset.py), never a breath, a lip click or a stop burst; a word is only moved onto an onset that
+# lies inside its own span (never onto the next word), and a word whose given start sits on the previous word's tail skips that tail.
+import sys as _sys, numpy as np
+_sys.path.insert(0, 'v3'); import onset as _ON
+_SP, _TT, _ = _ON.activity(_ON.load())
 def _i(t): return int(min(len(_TT) - 1, max(0, round((t - _TT[0]) / 0.005))))
-def _silent(a, b): return not _ACT[_i(a):_i(b) + 1].any()
+def _next_on(i, lim):                                         # first frame of a speech run of at least 2 frames, from i to lim
+    for q in range(i, min(lim, len(_SP) - 1)):
+        if _SP[q] and _SP[q + 1]: return q
+    return None
 snapped = [0, 0]
 for k, w in enumerate(WO):
-    s0, e0 = w[0], w[1]; prev_end = WO[k - 1][1] if k else 0.0; nxt = WO[k + 1][0] if k + 1 < len(WO) else 1e9
-    # early: silence after the given start (skip up to 0.15 s of the previous word's tail first)
-    i = _i(s0); j = i
-    while j < _i(s0 + 0.15) and _ACT[j]: j += 1
-    run = 0; on = None
-    for q in range(j, _i(min(s0 + 1.6, nxt + 0.25))):
-        if _ACT[q] and _ACT[min(q + 1, len(_ACT) - 1)]:
-            if run * 0.005 >= 0.12: on = _TT[q]
-            break
-        run += 1
-    if on is not None and on - 0.03 > s0 + 0.08:
-        w[0] = round(on - 0.03, 3); w[1] = round(max(e0, w[0] + 0.1), 3); snapped[0] += 1; continue
-    # late: the voice is already sounding before the given start, from an onset that follows a silence
-    q = _i(s0)
-    if _ACT[q] or _ACT[max(0, q - 4)]:
-        q = max(0, q - 4) if not _ACT[q] else q
-        while q > 0 and (_ACT[q - 1] or _ACT[max(0, q - 3)]): q -= 1
-        on = _TT[q]
-        if on < s0 - 0.08 and on > prev_end + 0.02 and _silent(on - 0.12, on - 0.01) and s0 - on < 0.8:
-            w[0] = round(on - 0.02, 3); snapped[1] += 1
+    s0, e0 = w[0], w[1]; prev = WO[k - 1] if k else None; nxt = WO[k + 1][0] if k + 1 < len(WO) else 1e9
+    i0 = _i(s0); lim = _i(min(s0 + 1.6, nxt + 0.25, max(e0, s0 + 0.12)))
+    if _SP[i0]:
+        b = i0
+        while b > 0 and (_SP[b - 1] or (b > 1 and _SP[b - 2])): b -= 1
+        e = i0
+        while e < len(_SP) - 1 and (_SP[e + 1] or _SP[min(e + 2, len(_SP) - 1)]): e += 1
+        gap = e + 1
+        while gap < len(_SP) - 1 and not _SP[gap]: gap += 1
+        tail = prev is not None and (_TT[b] <= prev[0] + 0.05 or (_TT[b] < prev[1] - 0.02 and (gap - e - 1) * 0.005 >= 0.1 and _TT[e] - s0 < 0.35 * (e0 - s0)))
+        # s0 sits on the previous word's tail: the run holds the previous word's start, or began inside it, holds little of this
+        # word's span and a real pause follows (then the word is the next run)
+        after = prev is None or _TT[b] >= prev[1] - 0.02               # this run began after the previous word ended
+        if tail and _TT[e] < s0 + 0.15:                                # a short tail, then a pause: the word is the next run
+            q = _next_on(e + 1, lim)
+            if q is not None and _TT[q] - 0.03 > s0 + 0.06:
+                w[0] = round(_TT[q] - 0.03, 3); w[1] = round(max(e0, w[0] + 0.1), 3); snapped[0] += 1
+        elif not tail and after and _TT[b] < s0 - 0.08 and (prev is None or _TT[b] > prev[0] + 0.06) and s0 - _TT[b] < 0.8:
+            w[0] = round(_TT[b] - 0.02, 3); snapped[1] += 1             # the word was already sounding: it starts where its run starts
+    else:                                                              # in a pause: the word starts at the next real onset of its own span
+        q = _next_on(i0, lim)
+        if q is not None and _TT[q] - 0.03 > s0 + 0.06:
+            w[0] = round(_TT[q] - 0.03, 3); w[1] = round(max(e0, w[0] + 0.1), 3); snapped[0] += 1
 for k in range(1, len(WO)):                                  # never out of order
     if WO[k][0] < WO[k - 1][0] + 0.04: WO[k][0] = round(WO[k - 1][0] + 0.04, 3)
 # "stable coins" is one word (the titles and graphics write Stablecoins)
@@ -60,20 +61,20 @@ def o(s):                                                 # source second -> edi
 HOOK_END = 2.6
 # ---- graphics: id, source start, source end, cues (source seconds)
 G = [
- ('pump',   63.0,  75.4, dict(hype=65.0, pup=65.76, up=67.56, p1=68.26, p2=68.58, p3=68.98, sell=70.02, d1=73.26, d2=73.62, d3=74.08)),
+ ('pump',   63.0,  75.4, dict(hype=65.0, pup=65.76, up=67.56, p1=68.27, p2=68.47, p3=68.69, sell=70.02, d1=73.26, d2=73.62, d3=74.08)),
  ('spell', 110.30, 114.0, dict(l=[110.51, 110.65, 110.87, 111.09, 111.43, 112.15, 112.99, 113.25])),   # letter onsets + 0.09 (energy curve)
  ('fees',  146.2, 171.6, dict(buy=149.28, sell=150.14, bs=[151.2, 151.8, 152.28], fee=154.12, gas=155.42, visa=159.3, shop=161.52, vfee=163.16, dev=168.78, keep=170.06)),
  ('comm',  182.5, 200.5, dict(back=187.82, comm=189.1, move=190.94, people=193.76, updown=196.94, always=199.3)),
- ('tick',  214.6, 221.2, dict(t=[215.42, 216.4, 217.3, 218.54, 219.98], all=221.06)),
+ ('tick',  214.6, 221.2, dict(t=[215.42, 216.4, 217.3, 218.73, 219.98], all=221.06)),
  ('assets',234.4, 243.1, dict(a=[236.12, 236.86, 237.84, 238.64, 240.76, 241.92])),
  ('drops', 256.5, 280.5, dict(daily=258.94, prorata=259.42, five=263.62, ex=266.28, ex2=267.2, roughly=268.9, more=277.46)),
- ('burn',  342.3, 359.6, dict(send=347.66, pct=350.06, wk=351.38, guar=352.64, great=356.2, burned=358.24)),
- ('wallet',360.2, 374.6, dict(nowhere=360.98, own=365.46, w=[366.9, 367.98, 368.82], control=371.7, only=373.74)),
- ('updown',396.6, 404.4, dict(down=396.92, buysell=398.84, sweep=400.44, drop=401.8)),
- ('sell',  457.0, 470.5, dict(a=[460.38, 462.44, 463.32, 464.2], sell=467.88, yours=468.52)),
+ ('burn',  342.3, 359.6, dict(send=347.82, pct=350.29, wk=351.38, guar=352.64, great=356.2, burned=358.24)),
+ ('wallet',360.2, 374.6, dict(nowhere=360.98, own=365.46, w=[366.9, 367.98, 368.82], control=372.98, only=373.74)),
+ ('updown',396.6, 404.4, dict(down=396.92, buysell=398.84, sweep=400.44, drop=402.04)),
+ ('sell',  457.0, 470.5, dict(a=[460.71, 462.44, 463.32, 464.2], sell=467.88, yours=468.52)),
  ('chain', 485.8, 514.4, dict(every=486.66, ledger=487.82, tg=490.86, sol=493.24, made=499.22, whole=501.94, who=503.7, sellg=508.94, trans=509.35)),
  ('start', 517.2, 536.1, dict(decide=519.18, wallet=523.56, friend=525.26, walk=534.22)),
- ('tell',  630.1, 641.3, dict(n=[630.4, 631.32, 632.12, 633.74], move=636.5)),
+ ('tell',  630.1, 641.3, dict(n=[630.60, 631.32, 632.12, 633.94], move=636.5)),
 ]
 def mp(v): return [o(x) for x in v] if isinstance(v, list) else o(v)
 GR = [dict(id=g, t0=round(o(a) - 0.08, 3), t1=round(o(b) + 0.05, 3), c={k: mp(v) for k, v in cu.items()}) for g, a, b, cu in G]
@@ -159,7 +160,7 @@ for i, w in enumerate(WO):
     if w[0] < 0.2: continue
     if SP_W['t0'] - 0.3 <= w[0] <= SP_W['t1'] and len(disp(w[2]).strip('?')) == 1: continue   # the spelled letters: the graphic spells them
     cur.append(w)
-    end_sent = w[2].rstrip().endswith(('.', '?', '!')) or (w[2].rstrip().endswith(',') and len(cur) >= 2)   # a lone "hey," joins the next words
+    end_sent = w[2].rstrip().endswith(('.', '?', '!', ','))      # third QA round: a line breaks at every comma (a lone word is merged later)
     gap = (WO[i + 1][0] - w[1]) if i + 1 < len(WO) else 9
     amount_next = i + 1 < len(WO) and WO[i + 1][2].lstrip('$')[:1].isdigit() and len(cur) == 3     # "AND I'VE GOT 1,000" stays one line
     if (len(cur) >= 3 and not amount_next) or len(cur) >= 4 or end_sent or gap > 0.35:

@@ -111,7 +111,7 @@ def page(C):
 
     # ---- MTG's invite becomes theirs
     s = swap(s, "Get MINT With MTG's Invite", f"Get MINT With {B.esc(NS)} Invite", 0)
-    s = swap(s, f'<a href="/mintcopy/">{B.ic("link")}Get This Website With Your Link</a>', f'<a href="{order}">{B.ic("link")}Get Your Own Website Like This</a>')
+    s = swap(s, f'<a href="/mintcopy/">{B.ic("link")}Get Your Own Site</a>', f'<a href="{order}">{B.ic("link")}Get Your Own Website Like This</a>')
     s = swap(s, 'MTG tested every step first with just $10.', 'Every step was tested first with just $10.', 2)
     s = swap(s, "MoveMint's own 85 second explainer, MTG's two step-by-step tutorials, and the full founder call. The 49 second trailer is at the top of the page. Every MoveMint video MTG makes lives right here.",
              "MoveMint's own 85 second explainer, two step-by-step tutorials that show every tap, and the full founder call. The 49 second trailer is at the top of the page.")
@@ -136,6 +136,8 @@ def page(C):
     # ---- MTG's ClickBaitPays card is on his own page only (MTG, 1 Dec 2026)
     s, k = re.subn(r'\n <!--cbp-->.*?<!--/cbp-->', '', s, flags=re.S)
     if k != 1: sys.exit(f'clone: expected 1 ClickBaitPays card on MTG\'s page, found {k}')
+    s, k = re.subn(r'<a class="dtraffic" href="https://clickbaitpaysus\.com"[^>]*>.*?</a>', '', s, flags=re.S)
+    if k != 1: sys.exit(f'clone: expected 1 Get Traffic menu item on MTG\'s page, found {k}')
     # ---- their MoveMint World iPhone app invite link, when they gave one (themovemintapp.com/i/<code>)
     if C['ios']:
         I = f'href="{B.esc(C["ios"])}" target="_blank" rel="sponsored noopener"'

@@ -14,6 +14,8 @@ Optional, each shown only when given:
   "photo"    true: their photo at mint/<slug>/<slug>-photo-96.webp and -192.webp ("Your MoveMint guide" near the top, the footer)
   "intro"    [paragraphs]: a short note from them, after the hero ("A Note From <name>")
   "tagline"  their own line in the footer (Susan: "Movement. Play. Possibility.")
+  "zoom"     [{"url", "title", "code"}]: Zoom recordings, a card each at the end of the Videos section with the passcode and a Copy
+             Passcode button (first used for Movewithbin)
   "cbp"      their own ClickBaitPays referral link: the ClickBaitPays card and Get Traffic open it (first used for Wealthy4ever);
              without it they open MTG's guide at mtgtribe.com/cbp
 Never on the page: their WhatsApp number (unless they ask), any personal data.
@@ -51,7 +53,7 @@ def load(slug):
     assert re.match(r'^https://app\.movemint\.vip/\S+$', C['buy']), 'buy link must be an app.movemint.vip link'
     C.setdefault('group', ''); C.setdefault('socials', {}); C.setdefault('ios', ''); C.setdefault('sample', False)
     C.setdefault('join', ''); C.setdefault('site', {}); C.setdefault('brand', ''); C.setdefault('photo', False)
-    C.setdefault('intro', []); C.setdefault('tagline', ''); C.setdefault('cbp', '')
+    C.setdefault('intro', []); C.setdefault('tagline', ''); C.setdefault('cbp', ''); C.setdefault('zoom', [])
     assert not C['cbp'] or re.match(r'^https://\S+$', C['cbp']), 'cbp: their ClickBaitPays referral link (https://...)'
     assert not C['join'] or re.match(r'^https://app\.movemint\.vip/join/\S+$', C['join']), 'join: their app.movemint.vip/join/<code> link'
     assert not C['site'] or re.match(r'^https://\S+$', C['site'].get('url', '')), 'site: {"url": "https://...", "label": "..."}'
@@ -176,6 +178,13 @@ def page(C):
     if C['photo']:
         ph = B.a(f'/mint/{slug}/{slug}-photo-96.webp'); ph2 = B.a(f'/mint/{slug}/{slug}-photo-192.webp')
         s = swap(s, '\n  <p class="micro">', f'\n  <p class="guide"><img src="{ph}" srcset="{ph} 1x, {ph2} 2x" width="44" height="44" alt="{B.esc(N)}" decoding="async"><span>Your MoveMint guide: <b>{B.esc(N)}</b></span></p>\n  <p class="micro">')
+    # ---- their Zoom recordings, at the end of the Videos section
+    if C['zoom']:
+        ic, esc = B.ic, B.esc
+        cards = ''.join(f'''<div class="zrec rv"><span class="zi">{ic('play')}</span><div class="zt"><small>Zoom Recording</small><b>{esc(z['title'])}</b>'''
+                        + (f'''<span class="zc">Passcode <code>{esc(z['code'])}</code><button class="btn btn-ghost cta-sm" type="button" data-copy="{esc(z['code'])}" data-copied="Passcode Copied">{ic('copy')}<span class="lbl">Copy Passcode</span></button></span>''' if z.get('code') else '')
+                        + f'''</div><a class="btn btn-gold" href="{esc(z['url'])}" target="_blank" rel="noopener">{ic('play')}Watch The Recording</a></div>''' for z in C['zoom'])
+        s = swap(s, '</div></section>\n\n<section class="sec" id="start">', f'{cards}</div></section>\n\n<section class="sec" id="start">')
     # ---- a short note from them, right after the hero
     if C['intro']:
         ps = ''.join(f'<p>{B.esc(x)}</p>' for x in C['intro'])
@@ -226,6 +235,12 @@ CSS = ('.ownweb{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;pad
        '.foot .fphoto{border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--gold)}'
        '.note-sec{padding-top:8px}.note{max-width:760px;margin:0 auto;padding:22px 22px 18px;border-radius:22px;background:linear-gradient(180deg,rgba(203,251,97,.07),rgba(203,251,97,.02));box-shadow:inset 0 0 0 1px rgba(203,251,97,.28)}'
        '.note p{color:var(--soft);font-size:1.02rem;line-height:1.65;margin:0 0 12px}.note .kick{margin-bottom:10px}.note .by{color:var(--gold);font-weight:700;margin:4px 0 0}'
+       '.zrec{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:22px 0 0;padding:16px;border-radius:20px;background:rgba(255,213,107,.06);box-shadow:inset 0 0 0 1px var(--line2)}'
+       '.zrec .zi{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(45,140,255,.16);color:#7fb8ff}.zrec .zi .ic{width:22px;height:22px}'
+       '.zrec .zt{flex:1 1 240px;min-width:0}.zrec small{display:block;font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#7fb8ff}'
+       '.zrec b{display:block;margin:4px 0 8px;font-size:1.05rem;line-height:1.35}.zrec .zc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--soft);font-size:.92rem}'
+       '.zrec code{padding:4px 10px;border-radius:8px;background:rgba(0,0,0,.35);color:#fff;font:700 .95rem/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;user-select:all}'
+       '.zrec>.btn{flex:1 1 220px;justify-content:center}'
        '.foot .tagl{color:var(--lime);font-weight:700;letter-spacing:.5px;margin:-4px 0 14px}')
 
 # MTG may only appear in these places on a client page: shared code names, his order form, his YouTube channel's founder call.

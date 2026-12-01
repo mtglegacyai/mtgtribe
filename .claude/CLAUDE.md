@@ -145,6 +145,17 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
   client copies, the order form update and the Part 2 photo fix from the live site; they were restored in the next pull request.
   Before opening a PR, run `git fetch origin main && git merge origin/main` and check the PR's file list holds only your own work.
 
+## The site tour video on the dashboard (MTG, 1 Dec 2026)
+
+"A short step-by-step tutorial video ... on my mtgtribe.com/dashboard ... replace my picture ... in my voice ... 5 minutes or less
+... let them know that some of the income streams ... might change over time ... my signature ... shorter ... strong ... about
+them ... proper icons for those social media platforms." Kit and pipeline: `tools/site-tour/README.md`. The video replaces his
+photo in the dashboard's welcome (a laptop cover, it plays in the pop-up phone; `/dashboard/media/mtg-tribe-site-tour.mp4`, one
+720p file: the site is about 860 MB of Pages' 1 GB). The streams are never named in the voice, so it stays true when they change;
+re-record the screen (`record.js`) when the site changes a lot, the voice stays. **Status 1 Dec 2026:** silent captioned preview sent
+(HeyGen at 0 credits until 3 Dec, 16:09 UTC); after MTG's OK on the words, one V3 request, re-time, re-record, render, check, preview,
+then publish only on his approval. The same job fixed the dashboard's "Active income streams" (7) and BitcoinWealthPays.com "Stream #5 guide".
+
 ## The favicon is the MTG TRIBE logo (MTG, 28 Nov 2026)
 
 "Change the favicon of mtgtribe.com and musathegiant.com from the king emoji to my MTG tribe logo." mtgtribe.com:

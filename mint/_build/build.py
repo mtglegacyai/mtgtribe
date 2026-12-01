@@ -207,7 +207,7 @@ def page():
  <a class="btn btn-gold cta-sm" {R}>Get MINT {ic('arrow', 'go')}</a>
  <button class="menu-b" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drop">{ic('menu', 'i-open')}<svg class="ic i-close" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
 </div></header>
-<nav class="drop" id="drop" aria-label="Sections"><a href="#top">{ic('home')}Home</a><a href="#what">{ic('coins')}How It Pays</a><a href="#videos">{ic('play')}Videos</a><a href="#start">{ic('steps')}4 Easy Steps</a><a href="#faq">{ic('help')}FAQ</a><a href="#official">{ic('shield')}Official Channels</a><a class="dtraffic" href="/cbp/">{ic('trend')}Get Traffic</a><a href="/mintcopy/">{ic('link')}Get Your Own Site</a><a {R}>{ic('zap')}Get MINT +20% Bonus</a></nav>
+<nav class="drop" id="drop" aria-label="Sections"><p class="dhead">Jump To</p><a href="#top">{ic('home')}Home</a><a href="#what">{ic('coins')}How It Pays</a><a href="#videos">{ic('play')}Videos</a><a href="#start">{ic('steps')}4 Easy Steps</a><a href="#faq">{ic('help')}FAQ</a><a href="#official">{ic('shield')}Official Channels</a><p class="dhead">Take Action</p><a class="dtraffic" href="/cbp/">{ic('trend')}Get Traffic</a><a href="/mintcopy/">{ic('link')}Get Your Own Site</a><a {R}>{ic('zap')}Get MINT +20% Bonus</a></nav>
 
 <main id="main">
 <section class="hero" id="top"><div class="wrap hero-in">

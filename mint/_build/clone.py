@@ -4,23 +4,35 @@
 python3 mint/_build/clone.py <slug>                       writes mint/<slug>/index.html (+ its social preview)
 MINT_PREVIEW=1 python3 mint/_build/clone.py <slug> <dir>  writes a private preview copy into <dir>/index.html (relative links)
 
-Each client is one file, mint/_build/clients/<slug>.json:
-  {"slug": "zizi", "name": "Zizi", "buy": "https://app.movemint.vip/buy/zizi", "group": "", "socials": {"tiktok": "", ...}}
-(`_demo.json` is the template preview, never published.)
-Optional (1 Dec 2026, first used for Susan): "join" (their app.movemint.vip/join/<code> link, for Android and web users who want to
-join before buying), "site": {"url", "label"} (a button back to their own website, in the menu and the footer), "brand" (their
-business name, in the footer line), "photo": true (their photo at mint/<slug>/<slug>-photo-96.webp and -192.webp: a
-"Your MoveMint guide" line near the top and their photo in the footer; first used for Yardy), "intro": [paragraphs] (a short note from them, after the hero), "tagline": their own line in the
-footer (first used for Susan: "Movement. Play. Possibility.").
+Each client is one file, mint/_build/clients/<slug>.json (copy `_demo.json`, the template preview, never published):
+  {"slug": "zizi", "name": "Zizi", "buy": "https://app.movemint.vip/buy/zizi", "ios": "", "group": "", "socials": {"tiktok": "", ...}}
+Optional, each shown only when given:
+  "ios"      their MoveMint World iPhone app invite link (themovemintapp.com/i/<code>), in five calm places
+  "join"     their app.movemint.vip/join/<code> link, for Android and web users who join before buying (first used for Susan)
+  "site"     {"url", "label"}: a button back to their own website, in the menu and the footer
+  "brand"    their business name, in the footer line
+  "photo"    true: their photo at mint/<slug>/<slug>-photo-96.webp and -192.webp ("Your MoveMint guide" near the top, the footer)
+  "intro"    [paragraphs]: a short note from them, after the hero ("A Note From <name>")
+  "tagline"  their own line in the footer (Susan: "Movement. Play. Possibility.")
+Never on the page: their WhatsApp number (unless they ask), any personal data.
 
-The page is MTG's own page (build.page()), with every MTG part swapped, each swap checked so a change to MTG's page can never
-leak his links into a client copy:
+The page is MTG's own page (build.page()), so every change to MTG's page reaches every copy on its next build. Every MTG part is
+swapped, each swap checked, so a change to MTG's page can never leak his links into a client copy:
 - their buy link on every Get MINT, Join and Copy button; their name in the header next to the MoveMint logo ("Zizi / MINT guide");
 - the neutral videos (no MTG link, username or name; soft music) and neutral covers (no MTG line);
-- no MTG socials, group, slogans or income streams; their own group and socials when they gave them;
+- no MTG socials, group or slogans; their own group and socials when they gave them;
+- kept from MTG's page on purpose (MTG, 1 Dec 2026, "I'm helping them with the traffic source"): the compact ClickBaitPays card
+  after the 4 steps and the Get Traffic menu item, both opening mtgtribe.com/cbp; the build stops if either is missing;
+- the phone menu: a glass panel, the sections as icon tiles, then Take Action (iPhone App, Join On Android Or Web, their website,
+  Get Traffic, Get Your Own Site) and the gold Get MINT +20% Bonus button;
 - MTG's order form link in three calm places (menu, step 4 "share your buy link", footer), tagged ?from=<slug>;
 - never search-optimised (MTG: "I do not want to compete with my clients"): noindex, nofollow, no canonical, no structured
   data, no keywords, not in any sitemap or llms.txt. The social preview stays (it only shapes how a shared link looks).
+
+A new client, start to finish (live without waiting, MTG 1 Dec 2026): <slug>.json, check every link is live, `clone.py <slug>`,
+look at it at 360 px (menu open too), merge main, pull request, merge, check the live address, then give MTG the live link and
+the client letter (✔️ checklist; the Solana address follows in his next message).
+After any change to MTG's page or this file, rebuild every client: for c in mint/_build/clients/[a-z]*.json; do ...; done.
 """
 import json, os, re, sys, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

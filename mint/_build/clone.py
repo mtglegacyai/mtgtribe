@@ -10,7 +10,8 @@ Each client is one file, mint/_build/clients/<slug>.json:
 Optional (1 Dec 2026, first used for Susan): "join" (their app.movemint.vip/join/<code> link, for Android and web users who want to
 join before buying), "site": {"url", "label"} (a button back to their own website, in the menu and the footer), "brand" (their
 business name, in the footer line), "photo": true (their photo at mint/<slug>/<slug>-photo-96.webp and -192.webp: a
-"Your MoveMint guide" line near the top and their photo in the footer; first used for Yardy).
+"Your MoveMint guide" line near the top and their photo in the footer; first used for Yardy), "intro": [paragraphs] (a short note from them, after the hero), "tagline": their own line in the
+footer (first used for Susan: "Movement. Play. Possibility.").
 
 The page is MTG's own page (build.page()), with every MTG part swapped, each swap checked so a change to MTG's page can never
 leak his links into a client copy:
@@ -36,6 +37,7 @@ def load(slug):
     assert re.match(r'^https://app\.movemint\.vip/\S+$', C['buy']), 'buy link must be an app.movemint.vip link'
     C.setdefault('group', ''); C.setdefault('socials', {}); C.setdefault('ios', ''); C.setdefault('sample', False)
     C.setdefault('join', ''); C.setdefault('site', {}); C.setdefault('brand', ''); C.setdefault('photo', False)
+    C.setdefault('intro', []); C.setdefault('tagline', '')
     assert not C['join'] or re.match(r'^https://app\.movemint\.vip/join/\S+$', C['join']), 'join: their app.movemint.vip/join/<code> link'
     assert not C['site'] or re.match(r'^https://\S+$', C['site'].get('url', '')), 'site: {"url": "https://...", "label": "..."}'
     assert not C['ios'] or re.match(r'^https://\S+$', C['ios']), 'ios: their MoveMint World iPhone app invite link (https://...)'
@@ -152,6 +154,11 @@ def page(C):
     if C['photo']:
         ph = B.a(f'/mint/{slug}/{slug}-photo-96.webp'); ph2 = B.a(f'/mint/{slug}/{slug}-photo-192.webp')
         s = swap(s, '\n  <p class="micro">', f'\n  <p class="guide"><img src="{ph}" srcset="{ph} 1x, {ph2} 2x" width="44" height="44" alt="{B.esc(N)}" decoding="async"><span>Your MoveMint guide: <b>{B.esc(N)}</b></span></p>\n  <p class="micro">')
+    # ---- a short note from them, right after the hero
+    if C['intro']:
+        ps = ''.join(f'<p>{B.esc(x)}</p>' for x in C['intro'])
+        by = B.esc(N) + (f', {B.esc(C["brand"])}' if C['brand'] else '')
+        s = swap(s, '<section class="sec" id="what">', f'<section class="sec note-sec"><div class="wrap"><div class="note rv"><p class="kick">{B.ic("spark")}A Note From {B.esc(N)}</p>{ps}<p class="by">{by}</p></div></div></section>\n\n<section class="sec" id="what">')
     # ---- a button back to their own website (menu and footer)
     if C['site']:
         W = f'href="{B.esc(C["site"]["url"])}" target="_blank" rel="noopener me"'; lab = B.esc(C['site'].get('label') or 'My Website')
@@ -172,11 +179,13 @@ def footer(C, order):
     socs = ''.join(socs)
     site = (f'<a class="btn btn-gold cta-sm mysite" href="{esc(C["site"]["url"])}" target="_blank" rel="noopener me">{ic("home")}<span class="lbl">{esc(C["site"].get("label") or "My Website")}</span>{ic("arrow", "go")}</a>' if C['site'] else '')
     who = esc(N) + (f' · {esc(C["brand"])}' if C['brand'] else '')
+    tag = f'<p class="tagl">{esc(C["tagline"])}</p>' if C['tagline'] else ''
     return f'''<footer class="foot"><div class="wrap">
  {f'<img class="flogo fphoto" src="{B.a(f"/mint/{C['slug']}/{C['slug']}-photo-192.webp")}" width="96" height="96" alt="{esc(N)}" loading="lazy" decoding="async">' if C['photo'] else f'<img class="flogo" src="{B.a("/mint/img/movemint-logo-192.webp")}" width="96" height="96" alt="MoveMint logo" loading="lazy" decoding="async">'}
  {f'<ul class="socs" aria-label="Follow {esc(N)}">{socs}</ul>' if socs else ''}
  {site}
  <p class="slog">{who} · MoveMint Guide</p>
+ {tag}
  <a class="ownsite" href="{order}"><span>{ic('spark')}Want a website like this, with your own buy link on every button?</span><span class="btn btn-ghost cta-sm">{ic('link')}<span class="lbl">Get Your Own MoveMint Website</span></span></a>
  <div class="fl"><span>Official MoveMint website, for reference: <a href="https://movemint.vip" target="_blank" rel="noopener">movemint.vip</a></span></div>
  <p class="fine">© 2026 {who}. An independent guide by a MoveMint member, not official MoveMint material. Education only, not financial advice. Always do your own research.</p>
@@ -192,7 +201,10 @@ CSS = ('.ownweb{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;pad
        '.iosl .ic{flex:none;width:18px;height:18px;margin-top:2px;color:var(--lime)}.iosl span{min-width:0}'
        '.foot .mysite{margin:6px auto 14px;display:inline-flex}'
        '.guide{display:flex;align-items:center;gap:10px;margin:14px 0 0;color:var(--soft);font-size:.95rem}.guide img{width:44px;height:44px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--gold)}.guide b{color:var(--text)}'
-       '.foot .fphoto{border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--gold)}')
+       '.foot .fphoto{border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--gold)}'
+       '.note-sec{padding-top:8px}.note{max-width:760px;margin:0 auto;padding:22px 22px 18px;border-radius:22px;background:linear-gradient(180deg,rgba(203,251,97,.07),rgba(203,251,97,.02));box-shadow:inset 0 0 0 1px rgba(203,251,97,.28)}'
+       '.note p{color:var(--soft);font-size:1.02rem;line-height:1.65;margin:0 0 12px}.note .kick{margin-bottom:10px}.note .by{color:var(--gold);font-weight:700;margin:4px 0 0}'
+       '.foot .tagl{color:var(--lime);font-weight:700;letter-spacing:.5px;margin:-4px 0 14px}')
 
 # MTG may only appear in these places on a client page: shared code names, his order form, his YouTube channel's founder call.
 ALLOWED = [r"location\.hostname==='mtgtribe\.com'", r'window\.MTGV', r'MTG_PREVIEW', r'mtg-player', r'__mtgUD', r'class="vid mtgp', r'\.mtgp', r'"mtgp"', r'mtgp\b']

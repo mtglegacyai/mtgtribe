@@ -126,5 +126,5 @@ mtgtribe.com
 ```
 """
 open(sys.argv[2], 'w').write(md)
-assert '—' not in md and '–' not in md
+assert '\u2014' not in md and '\u2013' not in md
 print('pack written,', len(CH), 'chapters, duration', dur)

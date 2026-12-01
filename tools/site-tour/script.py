@@ -44,7 +44,7 @@ TTS_TEXT = '\n\n'.join(t for _, t in PARAS)     # the exact text sent to HeyGen 
 
 if __name__ == '__main__':
     import sys
-    assert '—' not in TTS_TEXT and '–' not in TTS_TEXT
+    assert '\u2014' not in TTS_TEXT and '\u2013' not in TTS_TEXT
     print(len(TTS_TEXT), 'characters,', len(TTS_TEXT.split()), 'words,', len(PARAS), 'paragraphs')
     if len(sys.argv) > 1:
         open(sys.argv[1], 'w').write(TTS_TEXT)

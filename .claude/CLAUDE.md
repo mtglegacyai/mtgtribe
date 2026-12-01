@@ -143,7 +143,8 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
   channel (@mtgtribe, his title), the one place his branding shows on a client page. Everything else there is white-label.
   **Fourth and fifth clients (1 Dec 2026):** Yardy (mtgtribe.com/mint/yardy, his photo) and Wealthy4ever (mtgtribe.com/mint/wealthy4ever, Nikos:
   photo, Facebook, YouTube, and his own ClickBaitPays link on the card and Get Traffic at his request: the template's `cbp` option). Wealthy4ever
-  pays $30 in USDT (BEP20). Client letters end "My ... address for the $30 is in my next message below 👇" (MTG sends it himself).
+  pays $30 in USDT (BEP20). **Sixth client, Movewithbin** (Binyam, live 1 Dec 2026, mtgtribe.com/mint/movewithbin): YouTube @ClickBaitPaysDaily,
+  Telegram @binontg, his ClickBaitPays link (`cbp`); photo to come; pays $30 in USDT (BEP20). Client letters end "My ... address for the $30 is in my next message below 👇" (MTG sends it himself).
   **Second client, Aston** (live 30 Nov 2026, MTG: "Put it live"): mtgtribe.com/mint/aston (`aston.json`; MTG chose the short address and name,
   his buy link stays app.movemint.vip/buy/successwithaston), iPhone link BL-EV5M, his Telegram t.me/successwithaston in the footer; no WhatsApp
   number or photo on the page. He pays $30 in SOL (MTG sends his Solana address).

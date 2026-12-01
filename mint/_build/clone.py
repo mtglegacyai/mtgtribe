@@ -230,8 +230,9 @@ CSS = ('.ownweb{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;pad
 
 # MTG may only appear in these places on a client page: shared code names, his order form, his YouTube channel's founder call.
 ALLOWED = [r"location\.hostname==='mtgtribe\.com'", r'window\.MTGV', r'MTG_PREVIEW', r'mtg-player', r'__mtgUD', r'class="vid mtgp', r'\.mtgp', r'"mtgp"', r'mtgp\b']
-def leaks(s, sample=False):
+def leaks(s, sample=False, slug=''):
     out = []
+    if slug: s = re.sub(re.escape(slug), 'client', s, flags=re.I)   # the client's own name may contain a watched word (movewithbin)
     for m in re.finditer(r'(?i)mtg|mtgtribe|musa|giant|movewith', s):
         ctx = s[max(0, m.start() - 40):m.end() + 40]
         if any(re.search(a, ctx) for a in ALLOWED): continue
@@ -260,7 +261,7 @@ if __name__ == '__main__':
     out = page(C)
     bad = [c for c in ('\u2014', '\u2013') if c in out]
     if bad: sys.exit('em or en dash found in the page: ' + repr(bad))
-    lk = leaks(out, C['sample'])
+    lk = leaks(out, C['sample'], C['slug'])
     if lk: sys.exit('clone: MTG still shows on the client page:\n  ' + '\n  '.join(lk[:20]))
     if PREVIEW:
         dst = sys.argv[2]

@@ -312,11 +312,7 @@ def page():
  <!--cbp--><a class="cbpcard rv" href="https://clickbaitpaysus.com" target="_blank" rel="noopener" aria-label="Get your buy link seen with ClickBaitPays, at clickbaitpaysus.com">
   <span class="cb-sweep" aria-hidden="true"></span>
   <span class="cb-top"><span class="cb-badge">{ic('zap')}Traffic Source</span><span class="cb-brand">ClickBaitPays</span></span>
-  <span class="cb-h">Got A Buy Link? <em>Get It Seen.</em></span>
-  <span class="cb-p">Your MoveMint link only grows when people open it. ClickBaitPays puts any link in front of real people who open it and look, every day. It is the traffic source MTG uses, and members are paid in USDT to view the ads.</span>
-  <span class="cb-chips"><span>{ic('users')}Real People Open Your Link</span><span>{ic('link')}Any Link: MoveMint, Your Team, Your Business</span><span>{ic('play')}Every Step On Video</span></span>
-  <span class="cb-cta">See How It Works {ic('arrow', 'go')}</span>
-  <span class="cb-note">clickbaitpaysus.com · A traffic source, not an investment. What you get depends on your offer and your ad.</span>
+  <span class="cb-row"><span class="cb-txt"><span class="cb-h">Got A Buy Link? <em>Get It Seen.</em></span><span class="cb-p">Real people open your link, every day.</span></span><span class="cb-cta">See How {ic('arrow', 'go')}</span></span>
  </a><!--/cbp-->
  <div class="tips rv"><h3>{ic('shield')}Good To Know Before You Start</h3><ul>
   <li><span class="tick" aria-hidden="true">{ic('check')}</span><span><b>Use the contract address above.</b> Coins with the same name can exist.</span></li>

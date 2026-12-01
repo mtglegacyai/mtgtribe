@@ -17,6 +17,8 @@ Optional, each shown only when given:
   "zoom"     [{"url", "title", "code"}]: Zoom recordings, a card each at the end of the Videos section with the passcode and a Copy
              Passcode button. Only on the page of the client whose file has it: Movewithbin's recording stays on his page only
              (MTG, 1 Dec 2026), never on MTG's page (build.py never reads it) or another client's
+  "replay"   false: no live call replay, the founder call stays in the laptop (Movewithbin: he has his own Zoom card). Default: the replay
+             in the laptop with its key moments, and the founder call as a button that plays in the pop-up (MTG, 1 Dec 2026)
   "cbp"      their own ClickBaitPays referral link: the ClickBaitPays card and Get Traffic open it (first used for Wealthy4ever);
              without it they open MTG's guide at mtgtribe.com/cbp
 Never on the page: their WhatsApp number (unless they ask), any personal data.
@@ -75,7 +77,7 @@ def page(C):
     order = ORDER + '?from=' + slug
     # neutral videos, covers and posters; their buy link everywhere MTG's REF is used
     B.REF = C['buy']
-    B.OWN = False   # MTG's live call replay stays on his own page (MTG, 1 Dec 2026); copies keep the founder call in the laptop
+    B.REPLAY_ON = C.get('replay', True)   # the live call replay, on every copy except a file with "replay": false (Movewithbin)
     for k, (d, iso) in (('part1', ('5:11', 'PT5M11S')), ('part2', ('5:43', 'PT5M43S'))):    # the neutral videos and their lengths
         B.VIDEOS[k]['file'] = B.VIDEOS[k]['file'].replace('.mp4', '-neutral.mp4'); B.VIDEOS[k]['d'] = d; B.VIDEOS[k]['iso'] = iso
     for k, v in B.VIDEOS.items():
@@ -134,8 +136,12 @@ def page(C):
     s = swap(s, "Get MINT With MTG's Invite", f"Get MINT With {B.esc(NS)} Invite", 0)
     s = swap(s, f'<a href="/mintcopy/">{B.ic("link")}Get Your Own Site</a>', f'<a href="{order}">{B.ic("link")}Get Your Own Site</a>')
     s = swap(s, 'MTG tested every step first with just $10.', 'Every step was tested first with just $10.', 2)
-    s = swap(s, "MoveMint's own 85 second explainer, MTG's two step-by-step tutorials, and the full founder call. The 49 second trailer is at the top of the page. Every MoveMint video MTG makes lives right here.",
-             "MoveMint's own 85 second explainer, two step-by-step tutorials that show every tap, and the full founder call. The 49 second trailer is at the top of the page.")
+    if B.REPLAY_ON:
+        s = swap(s, "MoveMint's own 85 second explainer, MTG's two step-by-step tutorials, the newest live call replay and the full founder call. The 49 second trailer is at the top of the page. Every MoveMint video MTG makes lives right here.",
+                 "MoveMint's own 85 second explainer, two step-by-step tutorials that show every tap, the newest live call replay and the full founder call. The 49 second trailer is at the top of the page.")
+    else:
+        s = swap(s, "MoveMint's own 85 second explainer, MTG's two step-by-step tutorials, and the full founder call. The 49 second trailer is at the top of the page. Every MoveMint video MTG makes lives right here.",
+                 "MoveMint's own 85 second explainer, two step-by-step tutorials that show every tap, and the full founder call. The 49 second trailer is at the top of the page.")
     s = swap(s, "Join with MTG's invite and get +20% bonus MINT on your buy.", f"Join with {B.esc(NS)} invite and get +20% bonus MINT on your buy.")
     s = swap(s, "Open MTG's invite link and sign up.", f"Open {B.esc(NS)} invite link and sign up.")
     s = swap(s, "Open MTG's Invite ", f"Open {B.esc(NS)} Invite ")
@@ -260,7 +266,8 @@ def leaks(s, sample=False, slug=''):
         out.append(ctx.replace('\n', ' '))
     # every guide picture on a client page must be a neutral one (MTG's covers and posters carry his line or his link)
     for m in re.finditer(r'/mint/img/(movemint-[\w-]+?)(-cover-\d+\.webp|-poster\.jpg)', s):
-        if not m.group(1).endswith('-n'): out.append('MTG cover: ' + m.group(0))
+        # the live call replay's cover (the free ChatGPT's thumbnail) carries no MTG: no name, line, link or photo
+        if not m.group(1).endswith('-n') and m.group(1) != 'movemint-replay-30nov': out.append('MTG cover: ' + m.group(0))
     if 'mtg-tribe-logo' in s: out.append('MTG TRIBE logo on the page')
     return out
 

@@ -102,8 +102,33 @@
     });
   }
 
+  /* the live call replay (an MP4 in the laptop): a moment starts it right there, and a link with ?t=97#replay-video opens the page
+     at the replay, which then starts at that moment when the visitor presses play */
+  function seekFile(pl, at, go) {
+    var v = $('video', pl); if (!v) return false;
+    var f = function () { try { v.currentTime = at; } catch (x) {} if (go) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } };
+    if (v.readyState >= 1) f(); else v.addEventListener('loadedmetadata', f, { once: true });
+    return true;
+  }
+  var rpl = $('#replay-video .pl'), qt = /[?&]t=(\d+)/.exec(location.search);
+  if (rpl && qt) {
+    var qat = parseInt(qt[1], 10);
+    rpl.addEventListener('click', function (e) { if (e.target.closest('.vplay')) setTimeout(function () { seekFile(rpl, qat, false); qat = 0; }, 0); }, { once: true });
+    w.addEventListener('load', function () { rpl.scrollIntoView({ behavior: 'auto', block: 'center' }); });
+  }
+  $$('[data-at][data-for]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var pl = $('#' + a.getAttribute('data-for') + ' .pl'), at = parseInt(a.getAttribute('data-at'), 10);
+      if (!pl) return;
+      e.preventDefault();
+      if (!$('video', pl)) { var b = $('.vplay', pl); if (b) b.click(); }
+      seekFile(pl, at, true);
+      pl.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
+    });
+  });
+
   /* founder call: each moment starts the video in the laptop at that moment (on YouTube when the page cannot embed it) */
-  $$('[data-at]').forEach(function (a) {
+  $$('[data-at]:not([data-for])').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var pl = $('#founder-video .pl'), at = parseInt(a.getAttribute('data-at'), 10);
       if (!pl || w.MTG_PREVIEW) return;                         // the link itself opens YouTube at that moment

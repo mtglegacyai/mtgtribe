@@ -75,6 +75,7 @@ def page(C):
     order = ORDER + '?from=' + slug
     # neutral videos, covers and posters; their buy link everywhere MTG's REF is used
     B.REF = C['buy']
+    B.OWN = False   # MTG's live call replay stays on his own page (MTG, 1 Dec 2026); copies keep the founder call in the laptop
     for k, (d, iso) in (('part1', ('5:11', 'PT5M11S')), ('part2', ('5:43', 'PT5M43S'))):    # the neutral videos and their lengths
         B.VIDEOS[k]['file'] = B.VIDEOS[k]['file'].replace('.mp4', '-neutral.mp4'); B.VIDEOS[k]['d'] = d; B.VIDEOS[k]['iso'] = iso
     for k, v in B.VIDEOS.items():
@@ -125,7 +126,9 @@ def page(C):
     s = re.sub(r'<img class="logo" src="/mint/img/mtg-tribe-logo-96\.webp\?v=\w+" srcset="[^"]+" width="44" height="44" alt="MTG TRIBE logo">',
                f'<img class="logo" src="{B.a("/mint/img/movemint-logo-96.webp")}" srcset="{B.a("/mint/img/movemint-logo-96.webp")} 1x, {B.a("/mint/img/movemint-logo-192.webp")} 2x" width="44" height="44" alt="MoveMint logo">', s, count=1)
     s = swap(s, 'aria-label="MoveMint guide by MTG: back to the top"', f'aria-label="MoveMint guide by {B.esc(N)}: back to the top"')
-    s = swap(s, '<span class="bt"><b>MTG</b><small>MINT guide</small></span>', f'<span class="bt"><b>{B.esc(N)}</b><small>MINT guide</small></span>')
+    # a long name (KryptoKingJack, 14 letters) shrinks with the screen so the whole name fits next to Get MINT at 360 px
+    LONG = ' style="font-size:clamp(.92rem,4.1vw,1.25rem)"' if len(N) > 12 else ''
+    s = swap(s, '<span class="bt"><b>MTG</b><small>MINT guide</small></span>', f'<span class="bt"><b{LONG}>{B.esc(N)}</b><small>MINT guide</small></span>')
 
     # ---- MTG's invite becomes theirs
     s = swap(s, "Get MINT With MTG's Invite", f"Get MINT With {B.esc(NS)} Invite", 0)

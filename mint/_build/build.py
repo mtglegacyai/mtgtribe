@@ -21,6 +21,35 @@ OFFICIAL = [('MoveMint Telegram chat', 'https://t.me/TheMoveMint'), ('MoveMint T
 MEDIA = '/mint/media/'
 PREVIEW = os.environ.get('MINT_PREVIEW') == '1'
 TODAY = '2026-11-29'
+MODIFIED = '2026-12-01'
+# MTG's own page (True) or a client copy (clone.py sets False): the live call replay is on MTG's page only for now
+# (MTG, 1 Dec 2026: "First put it on my website only"); client copies keep the founder call in the laptop.
+OWN = True
+# The live call replay (MTG, 1 Dec 2026): 36:54, too big for GitHub Pages, so it plays from Cloudflare R2 on MTG's Mtglegacyai
+# account (bucket bitcoinwealth-media, folder mint/, served at media.bitcoinwealthpays.com). Cover: the free ChatGPT's thumbnail.
+REPLAY = dict(file='https://media.bitcoinwealthpays.com/mint/movemint-replay-2026-11-30.mp4', d='36:54', sec=2214, iso='PT36M54S',
+              up='2026-12-01T12:00:00+02:00', cover='movemint-replay-30nov',
+              t='MoveMint Live Call Replay: Not Another Crypto Deal', bar='MoveMint · Live Call Replay',
+              name='MoveMint (MINT) live call replay, 30 November 2026: not another crypto deal',
+              desc='Replay of a MoveMint live Zoom call (30 November 2026). Paul Capuano explains how MoveMint pays holders in tokenized stocks, gold and digital dollars '
+                   'from real trading fees, why the wallet is held by you, the 1 billion coin supply, the free walking app and how to get started. Scott and Peter share why they hold MINT.')
+REPLAY_MOMENTS = [  # where each topic starts in the replay (seconds), from the call's own transcript
+ (0, 'Meet Paul: from Wall Street to MoveMint'),
+ (90, 'Not another crypto deal: why this one is different'),
+ (372, 'Not a staking deal: rewards come from real trading'),
+ (420, 'Paid in tokenized stocks, metals and digital dollars'),
+ (511, 'Your wallet, held and controlled by you'),
+ (702, 'A real account: gold, Apple, Nvidia and more'),
+ (753, 'Only 1 billion coins, ever'),
+ (795, 'The free app: walk, collect, earn points'),
+ (953, "MoveMint's own explainer: hold, share, move"),
+ (1119, "What's coming: shops, steps and partners"),
+ (1257, 'How to get started'),
+ (1346, 'Wallets that hold MINT'),
+ (1397, 'Scott: you hold it, you control it'),
+ (1792, 'Peter: no money to start? Move and earn points'),
+ (2018, "Paul's closing thoughts"),
+]
 
 def ver(rel):
     p = os.path.join(REPO, rel.lstrip('/'))
@@ -103,6 +132,7 @@ def tc(t):
     """Every word capitalised (MTG, 28 Nov 2026), names such as MoveMint, MINT and iPhone kept as they are."""
     return ' '.join(w if (w[:1].isupper() or w[:1].isdigit() or (w[:1] == 'i' and w[1:2].isupper())) else w[:1].upper() + w[1:] for w in t.split(' '))
 MOMENTS = [(sec, tc(t)) for sec, t in MOMENTS]
+REPLAY_MOMENTS = [(sec, tc(t)) for sec, t in REPLAY_MOMENTS]
 def mmss(s): h, r = divmod(s, 3600); m, s = divmod(r, 60); return (f'{h}:{m:02d}:{s:02d}' if h else f'{m}:{s:02d}')
 
 def media(f, prev_ok=True):
@@ -140,6 +170,25 @@ def founder_vid():
     fig = laptop('founder-video', btn, cover_img('movemint-founder-presentation', 'MoveMint explained by the founder: video cover'),
                  'MoveMint Explained By The Founder', 'The full founder call on Zoom · 1:15:00', 'Full Call', 'o')
     return fig.replace(bar('MoveMint Explained By The Founder', ''), bar('MoveMint · Founder Call', '1:15:00'))
+
+def replay_vid():
+    R_ = REPLAY
+    lab = f'Play: {R_["t"]} ({R_["d"]})'
+    # the cover's middle holds its headline, so the play button sits on the wallet (the cover's clear spot)
+    btn = (f'<button type="button" class="vplay pulse" data-code="replay" data-src="{R_["file"]}" style="--px:73%;--py:83%" aria-label="{esc(lab)}"><span class="pbtn">'
+           '<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pf"/></svg></span></button>')
+    fig = laptop('replay-video', btn, cover_img(R_['cover'], 'MoveMint replay: not another crypto deal, stocks dropped into your own wallet'),
+                 R_['t'], 'Paul, Scott and Peter on Zoom · 30 Nov 2026 · ' + R_['d'], 'New Replay', 'o')
+    return fig.replace(bar(R_['t'], ''), bar(R_['bar'], R_['d']))
+def founder_button():
+    """The full founder call as one compact button (MTG, 1 Dec 2026: "put the YouTube video as a smart button with strong CTA ... so that my
+    website does not look too long"). It plays in the page's own pop-up laptop, so the visitor never leaves the site."""
+    return (f'<button type="button" class="ytcta rv" data-play="founder" aria-label="Play: MoveMint Explained By The Founder, the full call (1:15:00)">'
+            f'<span class="yc-th"><img src="{a("/mint/img/movemint-founder-presentation-cover-640.webp")}" width="640" height="360" loading="lazy" decoding="async" alt="">'
+            '<span class="yc-pl"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pf"/></svg></span><span class="yc-d">1:15:00</span></span>'
+            '<span class="yc-tx"><small>Want The Whole Story?</small><b>Hear It Straight From The Founder</b>'
+            '<span>The full founder call: how holders get paid, the World game and your wallet.</span></span>'
+            f'<span class="yc-go">Watch Now{ic("arrow", "go")}</span></button>')
 
 # ------------------------------------------------------------------ words
 TITLE = 'MoveMint (MINT): What It Is and How to Buy It, Step by Step'
@@ -186,6 +235,8 @@ def page():
     for k, v in VIDEOS.items():
         if v['o'] != 'v': continue
         vjs[k] = {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': 'v', 's': f'{media(v["file"])}?v={ver(MEDIA + v["file"])}', 'p': a('/mint/img/' + v['poster'])}
+    if OWN: vjs['founder'] = {'t': 'MoveMint Explained By The Founder', 'bar': 'MoveMint · Founder Call', 'd': '1:15:00', 'o': 'h', 'yt': YT,
+                              'p': a('/mint/img/movemint-founder-presentation-cover-1280.webp')}
     css = open(os.path.join(HERE, 'mint.css')).read()
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S); css = re.sub(r'\s*\n\s*', '', css)
     js = open(os.path.join(HERE, 'mint.js')).read()
@@ -193,6 +244,27 @@ def page():
     faq_html = ''.join(f'<details><summary>{esc(q)}</summary><div class="a">' + ''.join(f'<p>{esc(p)}</p>' for p in ps) + '</div></details>' for q, ps in FAQ).replace(CA + '.', f'<code class="ca-in">{CA}</code>.')
     li = lambda s, t: f'<li><a href="https://www.youtube.com/watch?v={YT}&amp;t={s}s" data-at="{s}" target="_blank" rel="noopener"><time datetime="PT{s // 60}M{s % 60}S">{mmss(s)}</time><span>{esc(t)}</span></a></li>'
     moments = '<ol>' + ''.join(li(s, t) for s, t in MOMENTS[:5]) + '</ol><details><summary>Show ' + str(len(MOMENTS) - 5) + ' More Moments</summary><ol start="6">' + ''.join(li(s, t) for s, t in MOMENTS[5:]) + '</ol></details>'
+    if OWN:
+        rl = lambda s, t: f'<li><a href="?t={s}#replay-video" data-at="{s}" data-for="replay-video"><time datetime="PT{s // 60}M{s % 60}S">{mmss(s)}</time><span>{esc(t)}</span></a></li>'
+        RM_ = REPLAY_MOMENTS
+        moments = '<ol>' + ''.join(rl(s, t) for s, t in RM_[:5]) + '</ol><details><summary>Show ' + str(len(RM_) - 5) + ' More Moments</summary><ol start="6">' + ''.join(rl(s, t) for s, t in RM_[5:]) + '</ol></details>'
+    vsub = ('<p class="sub rv">MoveMint\'s own 85 second explainer, MTG\'s two step-by-step tutorials, and the full founder call. The 49 second trailer is at the top of the page. Every MoveMint video MTG makes lives right here.</p>')
+    if OWN:
+        vsub = ('<p class="sub rv">MoveMint\'s own 85 second explainer, MTG\'s two step-by-step tutorials, the newest live call replay and the full founder call. The 49 second trailer is at the top of the page. Every MoveMint video MTG makes lives right here.</p>')
+        vblock = (f""" <h3 class="vhead rv">{ic('live')}Watch The Live Call Replay</h3>
+ <div class="founder">{replay_vid()}
+  <div class="moments rv"><h3>{ic('play')}Jump To A Topic</h3><p>Tap a moment and the replay starts right there.</p>{moments}
+   <p class="fine">A live Zoom call from 30 November 2026 with Paul Capuano, Scott and Peter, MoveMint holders. Prices, plans and opinions in it are the speakers' own, not promises or financial advice.</p></div>
+ </div>
+ {founder_button()}
+""")
+    else:
+        vblock = (f""" <h3 class="vhead rv">{ic('chat')}The Full Founder Call</h3>
+ <div class="founder">{founder_vid()}
+  <div class="moments rv"><h3>{ic('play')}Jump To A Topic</h3><p>Tap a moment and the call starts right there.</p>{moments}
+   <p class="fine">A live Zoom call with the MoveMint founder. Plans and opinions in it are the speakers' own, not promises.</p></div>
+ </div>
+""")
     tape_items = [('AAPL', 'Apple'), ('NVDA', 'Nvidia'), ('TSLA', 'Tesla'), ('MSFT', 'Microsoft'), ('AMZN', 'Amazon'), ('GOOGL', 'Google'), ('KO', 'Coca-Cola'),
                   ('MCD', "McDonald's"), ('GME', 'GameStop'), ('GOLD', 'Gold'), ('SILVER', 'Silver'), ('COPPER', 'Copper'), ('USDC', 'Cash coin'), ('T-BILL', 'US Treasury')]
     tape = ''.join(f'<li><b>{esc(t)}</b>{esc(n)}</li>' for t, n in tape_items)
@@ -277,14 +349,9 @@ def page():
 <section class="sec" id="videos"><div class="wrap">
  <p class="kick rv">{ic('play')}Videos</p>
  <h2 class="rv">Watch First, <span class="k">Then Start</span></h2>
- <p class="sub rv">MoveMint's own 85 second explainer, MTG's two step-by-step tutorials, and the full founder call. The 49 second trailer is at the top of the page. Every MoveMint video MTG makes lives right here.</p>
+ {vsub}
  <div class="vgrid three" id="tutorials">{vid('hiw')}{vid('part1')}{vid('part2')}</div>
- <h3 class="vhead rv">{ic('chat')}The Full Founder Call</h3>
- <div class="founder">{founder_vid()}
-  <div class="moments rv"><h3>{ic('play')}Jump To A Topic</h3><p>Tap a moment and the call starts right there.</p>{moments}
-   <p class="fine">A live Zoom call with the MoveMint founder. Plans and opinions in it are the speakers' own, not promises.</p></div>
- </div>
- <div class="cta-band rv"><img src="{a('/mint/img/bolt-420.webp')}" width="420" height="446" alt="" loading="lazy" decoding="async">
+{vblock} <div class="cta-band rv"><img src="{a('/mint/img/bolt-420.webp')}" width="420" height="446" alt="" loading="lazy" decoding="async">
   <div class="cb-t"><b>Seen Enough? Start Now.</b><span>Join with MTG's invite and get +20% bonus MINT on your buy. Part 1 and Part 2 above show every tap.</span></div>
   <a class="btn btn-gold" {R}><span class="two">Get MINT With MTG's Invite<small>+20% Bonus MINT On Your Buy</small></span>{ic('arrow', 'go')}</a></div>
 </div></section>
@@ -438,6 +505,13 @@ def jsonld():
                  # on every Clip (Search Console, 30 Nov 2026: "Missing field 'endOffset' (in 'hasPart')")
                  'hasPart': [{'@type': 'Clip', 'name': t, 'startOffset': s, 'endOffset': MOMENTS[i + 1][0] if i + 1 < len(MOMENTS) else 4500,
                               'url': f'https://www.youtube.com/watch?v={YT}&t={s}s'} for i, (s, t) in enumerate(MOMENTS)]})
+    if OWN:   # the replay plays on the page itself; the founder call is now a button, so it is no longer marked up as a video of this page
+        R_, RM_ = REPLAY, REPLAY_MOMENTS
+        vids[-1] = {'@type': 'VideoObject', '@id': URL + '#video-replay', 'name': R_['name'], 'description': R_['desc'],
+                    'thumbnailUrl': [SITE + f'/mint/img/{R_["cover"]}-cover-1280.webp'], 'uploadDate': R_['up'], 'duration': R_['iso'],
+                    'contentUrl': R_['file'], 'embedUrl': URL + '#replay-video', 'inLanguage': 'en', 'publisher': tribe,
+                    'hasPart': [{'@type': 'Clip', 'name': t, 'startOffset': s_, 'endOffset': RM_[i + 1][0] if i + 1 < len(RM_) else R_['sec'],
+                                 'url': f'{URL}?t={s_}#replay-video'} for i, (s_, t) in enumerate(RM_)]}
     howto = {'@type': 'HowTo', '@id': URL + '#howto', 'name': 'How to buy MoveMint (MINT)', 'description': 'Join MoveMint with an invite, make your wallet, send SOL and swap it for MINT inside the app.',
              'totalTime': 'PT15M', 'supply': [{'@type': 'HowToSupply', 'name': 'A phone with Face ID or a fingerprint reader'}, {'@type': 'HowToSupply', 'name': 'SOL, for example bought on Binance'}],
              'step': [
@@ -449,9 +523,9 @@ def jsonld():
     faq = {'@type': 'FAQPage', '@id': URL + '#faq', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': ' '.join(ps)}} for q, ps in FAQ]}
     g = [
      {'@type': 'WebPage', '@id': URL + '#webpage', 'url': URL, 'name': TITLE, 'description': DESC, 'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#website'},
-      'breadcrumb': {'@id': URL + '#breadcrumb'}, 'primaryImageOfPage': img, 'datePublished': TODAY, 'dateModified': TODAY, 'author': mtg,
+      'breadcrumb': {'@id': URL + '#breadcrumb'}, 'primaryImageOfPage': img, 'datePublished': TODAY, 'dateModified': MODIFIED if OWN else TODAY, 'author': mtg,
       'about': {'@type': 'Thing', 'name': 'MoveMint', 'alternateName': 'MINT', 'url': 'https://movemint.vip', 'sameAs': ['https://t.me/TheMoveMint', 'https://movemint.vip/live'], 'description': 'MoveMint (MINT), a Solana token whose holders receive tokenized stocks, cash, gold, silver and copper from trading fees. Contract address ' + CA + '.'},
-      'video': [{'@id': URL + '#video-' + k} for k in list(VIDEOS) + ['founder']]},
+      'video': [{'@id': URL + '#video-' + k} for k in list(VIDEOS) + ['replay' if OWN else 'founder']]},
      {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'MTG TRIBE', 'publisher': tribe},
      {'@type': 'BreadcrumbList', '@id': URL + '#breadcrumb', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'MTG TRIBE', 'item': SITE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': 'MoveMint (MINT) guide', 'item': URL}]},
      howto, faq] + vids
@@ -476,7 +550,12 @@ def sitemap_url():
     vs += (f'<video:video><video:thumbnail_loc>{SITE}/mint/img/movemint-founder-presentation-cover-1280.webp</video:thumbnail_loc><video:title>MoveMint (MINT) explained: the full founder presentation</video:title>'
            f'<video:description>The MoveMint founder\'s live Zoom call: tokenized stocks, cash, metals and bonds for holders, the MoveMint World walking game and the self-custody wallet.</video:description>'
            f'<video:player_loc>https://www.youtube.com/embed/{YT}</video:player_loc><video:duration>4500</video:duration><video:publication_date>{TODAY}T12:00:00+02:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>')
-    return (f'<url><loc>{URL}</loc><lastmod>{TODAY}</lastmod><image:image><image:loc>{SITE}/mint/img/og-movemint.jpg</image:loc><image:title>MoveMint (MINT): hold it, get stocks in your wallet</image:title></image:image>'
+    if OWN:
+        R_ = REPLAY
+        vs = vs[:vs.rindex('<video:video>')] + (f'<video:video><video:thumbnail_loc>{SITE}/mint/img/{R_["cover"]}-cover-1280.webp</video:thumbnail_loc><video:title>{x(R_["name"])}</video:title>'
+              f'<video:description>{x(R_["desc"])}</video:description><video:content_loc>{x(R_["file"])}</video:content_loc><video:duration>{R_["sec"]}</video:duration>'
+              f'<video:publication_date>{R_["up"]}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>')
+    return (f'<url><loc>{URL}</loc><lastmod>{MODIFIED}</lastmod><image:image><image:loc>{SITE}/mint/img/og-movemint.jpg</image:loc><image:title>MoveMint (MINT): hold it, get stocks in your wallet</image:title></image:image>'
             f'<image:image><image:loc>{SITE}/mint/img/bolt-720.webp</image:loc><image:title>Bolt, the MoveMint robot</image:title></image:image>{vs}</url>')
 
 def update_sitemap():
@@ -487,7 +566,7 @@ def update_sitemap():
     s = s[:j] + sitemap_url() + '\n' + s[j:]
     open(p, 'w').write(s)
     q = os.path.join(REPO, 'sitemap.xml'); m = open(q).read()
-    m = re.sub(r'(<loc>https://mtgtribe.com/sitemap-home.xml</loc><lastmod>)[^<]+', r'\g<1>' + TODAY, m)
+    m = re.sub(r'(<loc>https://mtgtribe.com/sitemap-home.xml</loc><lastmod>)[^<]+', r'\g<1>' + MODIFIED, m)
     open(q, 'w').write(m)
 
 if __name__ == '__main__':

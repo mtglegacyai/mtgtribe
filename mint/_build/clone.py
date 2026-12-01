@@ -15,7 +15,8 @@ Optional, each shown only when given:
   "intro"    [paragraphs]: a short note from them, after the hero ("A Note From <name>")
   "tagline"  their own line in the footer (Susan: "Movement. Play. Possibility.")
   "zoom"     [{"url", "title", "code"}]: Zoom recordings, a card each at the end of the Videos section with the passcode and a Copy
-             Passcode button (first used for Movewithbin)
+             Passcode button. Only on the page of the client whose file has it: Movewithbin's recording stays on his page only
+             (MTG, 1 Dec 2026), never on MTG's page (build.py never reads it) or another client's
   "cbp"      their own ClickBaitPays referral link: the ClickBaitPays card and Get Traffic open it (first used for Wealthy4ever);
              without it they open MTG's guide at mtgtribe.com/cbp
 Never on the page: their WhatsApp number (unless they ask), any personal data.

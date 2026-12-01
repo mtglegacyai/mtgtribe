@@ -309,6 +309,15 @@ def page():
    <ol><li>Hold your MINT: drops land in your wallet by themselves.</li><li>Take the World tour with Bolt. Tap the robot icon to replay it any time.</li><li>Walk to collect Mint Points, and share your own buy link from the Me page.</li></ol>
    <p class="check"><span class="tick" aria-hidden="true">{ic('check')}</span><span><b>Success Check:</b> your first holder drop shows in your wallet. You can also see it in the <a class="lk" href="#official">official bot or on MoveMint Live</a>.</span></p></li>
  </ol>
+ <!--cbp--><a class="cbpcard rv" href="https://clickbaitpaysus.com" target="_blank" rel="noopener" aria-label="Get your buy link seen with ClickBaitPays, at clickbaitpaysus.com">
+  <span class="cb-sweep" aria-hidden="true"></span>
+  <span class="cb-top"><span class="cb-badge">{ic('zap')}Traffic Source</span><span class="cb-brand">ClickBaitPays</span></span>
+  <span class="cb-h">Got A Buy Link? <em>Get It Seen.</em></span>
+  <span class="cb-p">Your MoveMint link only grows when people open it. ClickBaitPays puts any link in front of real people who open it and look, every day. It is the traffic source MTG uses, and members are paid in USDT to view the ads.</span>
+  <span class="cb-chips"><span>{ic('users')}Real People Open Your Link</span><span>{ic('link')}Any Link: MoveMint, Your Team, Your Business</span><span>{ic('play')}Every Step On Video</span></span>
+  <span class="cb-cta">See How It Works {ic('arrow', 'go')}</span>
+  <span class="cb-note">clickbaitpaysus.com · A traffic source, not an investment. What you get depends on your offer and your ad.</span>
+ </a><!--/cbp-->
  <div class="tips rv"><h3>{ic('shield')}Good To Know Before You Start</h3><ul>
   <li><span class="tick" aria-hidden="true">{ic('check')}</span><span><b>Use the contract address above.</b> Coins with the same name can exist.</span></li>
   <li><span class="tick" aria-hidden="true">{ic('check')}</span><span><b>Withdraw SOL on the Solana network</b>, and send a small amount first if it is your first time.</span></li>

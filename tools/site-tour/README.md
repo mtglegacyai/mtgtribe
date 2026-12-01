@@ -23,6 +23,8 @@ The streams are never named in the voice: the screen shows whatever the site lis
 | `mix.py` | Voice at -16 LUFS, the training's four sounds (+3.6 dB), "They Call Me MTG" in the last 51.36 s (0.09 under speech, rising after his last word), loudnorm -14 LUFS, true peak -1.5 |
 | `cover/cover.html`, `cover/make.js` | Covers: wide (website, middle clear), poster (pop-up, band y 780 to 1140 clear), and the posting thumbnails |
 | `seo.py` | Duration on the page, the VideoObject, the video sitemap entry |
+| `dashcard.py` | `soon`: the dashboard card with a small "Video coming soon" label and no video data; `live SECONDS DATE`: the play button, the duration, then `seo.py` |
+| `cover/chatgpt/` | MTG's chosen cover (made by ChatGPT, 1 Dec 2026), used on the dashboard; `cover/thumb.html` is our own version |
 | `pack.py` | The posting pack with chapters from the timeline |
 
 ## Build (with the real voice)
@@ -40,7 +42,7 @@ node $T/render.js $B/stage $B/frames 6
 python3 $T/mix.py $B/timeline.json $B/frames/sfx.json $B/theme.mp3 $B/mix.wav $B/voice.wav
 ffmpeg -framerate 30 -i $B/frames/f%05d.jpg -i $B/mix.wav -c:v libx264 -crf 24 -preset slow -pix_fmt yuv420p -vf scale=720:1280 \
   -c:a aac -b:a 160k -movflags +faststart -shortest dashboard/media/mtg-tribe-site-tour.mp4
-python3 $T/seo.py <seconds> <publish date>
+python3 $T/dashcard.py live <seconds> <publish date>      # play button, duration, structured data, video sitemap
 ```
 
 The site is about 860 MB of GitHub Pages' 1 GB (1 Dec 2026), so the tour is one 720p file only.

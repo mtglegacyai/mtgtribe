@@ -152,9 +152,13 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
 them ... proper icons for those social media platforms." Kit and pipeline: `tools/site-tour/README.md`. The video replaces his
 photo in the dashboard's welcome (a laptop cover, it plays in the pop-up phone; `/dashboard/media/mtg-tribe-site-tour.mp4`, one
 720p file: the site is about 860 MB of Pages' 1 GB). The streams are never named in the voice, so it stays true when they change;
-re-record the screen (`record.js`) when the site changes a lot, the voice stays. **Status 1 Dec 2026:** silent captioned preview sent
-(HeyGen at 0 credits until 3 Dec, 16:09 UTC); after MTG's OK on the words, one V3 request, re-time, re-record, render, check, preview,
-then publish only on his approval. The same job fixed the dashboard's "Active income streams" (7) and BitcoinWealthPays.com "Stream #5 guide".
+re-record the screen (`record.js`) when the site changes a lot, the voice stays. **Cover (MTG, 1 Dec 2026):** the free ChatGPT's
+thumbnail ("beating you 10/10"), kept in `tools/site-tour/cover/chatgpt/`; live as a placeholder with a small "Video coming soon" label
+(`python3 tools/site-tour/dashcard.py soon`; no video structured data or sitemap entry until the video exists). **MTG pre-approved the
+rest (1 Dec 2026):** "Once I have HeyGen credits, finish and publish the video, tell me when it is live." So on 4 Dec (reminder set): one
+V3 request with `script.py`'s text, re-time, re-record, render, mix, every check, then `dashcard.py live SECONDS DATE`, the mp4 in
+`dashboard/media/`, publish, check live, and tell him with the link. The same job fixed the dashboard's "Active income streams" (7) and
+BitcoinWealthPays.com "Stream #5 guide".
 
 ## The favicon is the MTG TRIBE logo (MTG, 28 Nov 2026)
 

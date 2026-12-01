@@ -14,6 +14,8 @@ Optional, each shown only when given:
   "photo"    true: their photo at mint/<slug>/<slug>-photo-96.webp and -192.webp ("Your MoveMint guide" near the top, the footer)
   "intro"    [paragraphs]: a short note from them, after the hero ("A Note From <name>")
   "tagline"  their own line in the footer (Susan: "Movement. Play. Possibility.")
+  "cbp"      their own ClickBaitPays referral link: the ClickBaitPays card and Get Traffic open it (first used for Wealthy4ever);
+             without it they open MTG's guide at mtgtribe.com/cbp
 Never on the page: their WhatsApp number (unless they ask), any personal data.
 
 The page is MTG's own page (build.page()), so every change to MTG's page reaches every copy on its next build. Every MTG part is
@@ -49,7 +51,8 @@ def load(slug):
     assert re.match(r'^https://app\.movemint\.vip/\S+$', C['buy']), 'buy link must be an app.movemint.vip link'
     C.setdefault('group', ''); C.setdefault('socials', {}); C.setdefault('ios', ''); C.setdefault('sample', False)
     C.setdefault('join', ''); C.setdefault('site', {}); C.setdefault('brand', ''); C.setdefault('photo', False)
-    C.setdefault('intro', []); C.setdefault('tagline', '')
+    C.setdefault('intro', []); C.setdefault('tagline', ''); C.setdefault('cbp', '')
+    assert not C['cbp'] or re.match(r'^https://\S+$', C['cbp']), 'cbp: their ClickBaitPays referral link (https://...)'
     assert not C['join'] or re.match(r'^https://app\.movemint\.vip/join/\S+$', C['join']), 'join: their app.movemint.vip/join/<code> link'
     assert not C['site'] or re.match(r'^https://\S+$', C['site'].get('url', '')), 'site: {"url": "https://...", "label": "..."}'
     assert not C['ios'] or re.match(r'^https://\S+$', C['ios']), 'ios: their MoveMint World iPhone app invite link (https://...)'
@@ -148,6 +151,10 @@ def page(C):
     # ---- the ClickBaitPays card and the Get Traffic menu item stay on client pages too (MTG, 1 Dec 2026: "push it out to all my
     #      client websites ... I'm helping them with the traffic source"); both open mtgtribe.com/cbp
     if s.count('<!--cbp-->') != 1 or s.count('class="dtraffic"') != 1: sys.exit('clone: the ClickBaitPays card or Get Traffic item is missing on MTG\'s page')
+    if C['cbp']:                                                 # their own ClickBaitPays link, when they have one
+        X = f'href="{B.esc(C["cbp"])}" target="_blank" rel="sponsored noopener"'
+        s = swap(s, '<a class="cbpcard rv" href="/cbp/" aria-label="Get your buy link seen with ClickBaitPays">', f'<a class="cbpcard rv" {X} aria-label="Get your buy link seen with ClickBaitPays, with {B.esc(NS)} invite">')
+        s = swap(s, '<a class="dtraffic" href="/cbp/">', f'<a class="dtraffic" {X}>')
     # ---- their MoveMint World iPhone app invite link, when they gave one (themovemintapp.com/i/<code>)
     if C['ios']:
         I = f'href="{B.esc(C["ios"])}" target="_blank" rel="sponsored noopener"'

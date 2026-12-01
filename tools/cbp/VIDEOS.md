@@ -180,6 +180,13 @@ similar to this one"):
 
 The dedicated video for the copy (clickbaitpaysus.com/yourname) is E5 in the lineup: these mentions stay short.
 
+**"Did you know?" moments (MTG, 1 Dec 2026), in every script and on the website going forward:** a short question, then a short,
+crystal-clear answer that makes people think "oh, I didn't know that, but now I know" or "I never looked at it like that". Shown, not
+just said: emojis, icons, simple drawings, shapes, a diagram, a sound on each beat, an everyday picture, a worked example. One or two
+per short video. First one (MTG loved it): "Did you know that repeat purchases count?" A sale is any campaign a referral buys, not just
+a new sign-up: someone who runs campaigns back to back, or 3 at once, gives the sponsor a sale each time (10% of each campaign, paid by
+the platform, prices unchanged). Never an income promise; the platform's own rules only.
+
 **Say the address right (MTG, 29 Nov 2026):** "clickbait pays us dot com" (the word "us", never the letters U S); on screen
 clickbaitpaysus.com. And every word is heard to its last sound (one cut point per sentence pair, see the tutorial skill's
 `references/voice.md`).

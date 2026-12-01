@@ -135,6 +135,9 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
   (`susieq.json`), with the template's new options: a Join link for Android and web (`join`), a button back to her website (`site`) and her
   business name in the footer (`brand`). She pays $30 in SOL. Still open: her short intro and photo (template has no spot yet), and MTG's OK on the
   hosting and updates wording in her letter. Checklists in client messages use ✔️.
+  **ClickBaitPays on every MoveMint page (MTG, 1 Dec 2026):** the compact traffic-source card after the 4 steps and the Get Traffic menu
+  item open mtgtribe.com/cbp, on MTG's page and every client page ("push it out to all my client websites ... I'm helping them with the
+  traffic source"; clients are not told). The phone menu is a glass panel of icon tiles (MTG: "beautiful"), on every copy too.
   **Second client, Aston** (live 30 Nov 2026, MTG: "Put it live"): mtgtribe.com/mint/aston (`aston.json`; MTG chose the short address and name,
   his buy link stays app.movemint.vip/buy/successwithaston), iPhone link BL-EV5M, his Telegram t.me/successwithaston in the footer; no WhatsApp
   number or photo on the page. He pays $30 in SOL (MTG sends his Solana address).

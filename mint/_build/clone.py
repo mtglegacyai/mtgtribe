@@ -133,11 +133,9 @@ def page(C):
     chk = '<a class="lk" href="#official">official bot or on MoveMint Live</a>.</span></p></li>'
     s = swap(s, chk, chk.replace('</li>', f'\n   <p class="ownweb">{B.ic("link")}<span>Want a page like this for your own buy link? <a class="lk" href="{order}">Get your own MoveMint website</a> ($30 once-off).</span></p></li>'))
 
-    # ---- MTG's ClickBaitPays card is on his own page only (MTG, 1 Dec 2026)
-    s, k = re.subn(r'\n <!--cbp-->.*?<!--/cbp-->', '', s, flags=re.S)
-    if k != 1: sys.exit(f'clone: expected 1 ClickBaitPays card on MTG\'s page, found {k}')
-    s, k = re.subn(r'<a class="dtraffic" href="[^"]*"[^>]*>.*?</a>', '', s, flags=re.S)
-    if k != 1: sys.exit(f'clone: expected 1 Get Traffic menu item on MTG\'s page, found {k}')
+    # ---- the ClickBaitPays card and the Get Traffic menu item stay on client pages too (MTG, 1 Dec 2026: "push it out to all my
+    #      client websites ... I'm helping them with the traffic source"); both open mtgtribe.com/cbp
+    if s.count('<!--cbp-->') != 1 or s.count('class="dtraffic"') != 1: sys.exit('clone: the ClickBaitPays card or Get Traffic item is missing on MTG\'s page')
     # ---- their MoveMint World iPhone app invite link, when they gave one (themovemintapp.com/i/<code>)
     if C['ios']:
         I = f'href="{B.esc(C["ios"])}" target="_blank" rel="sponsored noopener"'
@@ -215,7 +213,6 @@ CSS = ('.ownweb{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;pad
 ALLOWED = [r"location\.hostname==='mtgtribe\.com'", r'window\.MTGV', r'MTG_PREVIEW', r'mtg-player', r'__mtgUD', r'class="vid mtgp', r'\.mtgp', r'"mtgp"', r'mtgp\b']
 def leaks(s, sample=False):
     out = []
-    if re.search(r'(?i)clickbaitpays', s): out.append('ClickBaitPays card or link on a client page')
     for m in re.finditer(r'(?i)mtg|mtgtribe|musa|giant|movewith', s):
         ctx = s[max(0, m.start() - 40):m.end() + 40]
         if any(re.search(a, ctx) for a in ALLOWED): continue

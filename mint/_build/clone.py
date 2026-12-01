@@ -136,7 +136,7 @@ def page(C):
     # ---- MTG's ClickBaitPays card is on his own page only (MTG, 1 Dec 2026)
     s, k = re.subn(r'\n <!--cbp-->.*?<!--/cbp-->', '', s, flags=re.S)
     if k != 1: sys.exit(f'clone: expected 1 ClickBaitPays card on MTG\'s page, found {k}')
-    s, k = re.subn(r'<a class="dtraffic" href="https://clickbaitpaysus\.com"[^>]*>.*?</a>', '', s, flags=re.S)
+    s, k = re.subn(r'<a class="dtraffic" href="[^"]*"[^>]*>.*?</a>', '', s, flags=re.S)
     if k != 1: sys.exit(f'clone: expected 1 Get Traffic menu item on MTG\'s page, found {k}')
     # ---- their MoveMint World iPhone app invite link, when they gave one (themovemintapp.com/i/<code>)
     if C['ios']:

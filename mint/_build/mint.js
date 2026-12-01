@@ -12,6 +12,7 @@
   if (mb) mb.addEventListener('click', function () { menu(!html.classList.contains('menu-open')); });
   $$('.drop a').forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
+  d.addEventListener('click', function (e) { if (html.classList.contains('menu-open') && !e.target.closest('.drop, .menu-b')) menu(false); });   /* a tap outside the panel closes it */
 
   /* the section you are in lights up in the top menu and the bottom bar */
   var secs = $$('main section[id]');

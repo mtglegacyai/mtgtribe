@@ -111,7 +111,7 @@ def page(C):
 
     # ---- MTG's invite becomes theirs
     s = swap(s, "Get MINT With MTG's Invite", f"Get MINT With {B.esc(NS)} Invite", 0)
-    s = swap(s, f'<a href="/mintcopy/">{B.ic("link")}Get Your Own Site</a>', f'<a href="{order}">{B.ic("link")}Get Your Own Website Like This</a>')
+    s = swap(s, f'<a href="/mintcopy/">{B.ic("link")}Get Your Own Site</a>', f'<a href="{order}">{B.ic("link")}Get Your Own Site</a>')
     s = swap(s, 'MTG tested every step first with just $10.', 'Every step was tested first with just $10.', 2)
     s = swap(s, "MoveMint's own 85 second explainer, MTG's two step-by-step tutorials, and the full founder call. The 49 second trailer is at the top of the page. Every MoveMint video MTG makes lives right here.",
              "MoveMint's own 85 second explainer, two step-by-step tutorials that show every tap, and the full founder call. The 49 second trailer is at the top of the page.")
@@ -142,7 +142,7 @@ def page(C):
     if C['ios']:
         I = f'href="{B.esc(C["ios"])}" target="_blank" rel="sponsored noopener"'
         ph = B.ic('phone')
-        s = swap(s, f'<a href="{order}">{B.ic("link")}Get Your Own Website Like This</a>', f'<a {I}>{ph}iPhone App With {B.esc(NS)} Invite</a><a href="{order}">{B.ic("link")}Get Your Own Website Like This</a>')
+        s = swap(s, f'<a href="{order}">{B.ic("link")}Get Your Own Site</a>', f'<a {I}>{ph}iPhone App</a><a href="{order}">{B.ic("link")}Get Your Own Site</a>')
         s = swap(s, '\n  <p class="micro">', f'\n  <p class="iosl">{ph}<span>On iPhone? <a class="lk" {I}>Get the MoveMint World app with {B.esc(NS)} invite</a></span></p>\n  <p class="micro">')
         s = swap(s, 'Watch Part 1 (5:11)</button></div>', f'Watch Part 1 (5:11)</button><a class="btn btn-ghost" {I}>{ph}iPhone App</a></div>')
         s = swap(s, 'The MoveMint World app is on the App Store for iPhone and iPad.', f'The MoveMint World app is on the App Store for iPhone and iPad: <a class="lk" {I}>get it with {B.esc(NS)} invite</a>.')
@@ -151,7 +151,7 @@ def page(C):
     if C['join']:
         J = f'href="{B.esc(C["join"])}" target="_blank" rel="sponsored noopener"'
         us = B.ic('users')
-        s = swap(s, f'<a href="{order}">{B.ic("link")}Get Your Own Website Like This</a>', f'<a {J}>{us}Join MoveMint (Android And Web)</a><a href="{order}">{B.ic("link")}Get Your Own Website Like This</a>')
+        s = swap(s, f'<a href="{order}">{B.ic("link")}Get Your Own Site</a>', f'<a {J}>{us}Join On Android Or Web</a><a href="{order}">{B.ic("link")}Get Your Own Site</a>')
         s = swap(s, '\n  <p class="micro">', f'\n  <p class="iosl">{us}<span>On Android or the web, or want to join first and buy later? <a class="lk" {J}>Join MoveMint with {B.esc(NS)} invite</a></span></p>\n  <p class="micro">')
         s = swap(s, 'On Android, use the web app at app.movemint.vip in your phone&#x27;s browser:', f'On Android, use the web app at app.movemint.vip in your phone&#x27;s browser (<a class="lk" {J}>join with {B.esc(NS)} invite</a>):')
         s = swap(s, '<span class="lbl">Copy Invite Link</span></button>', f'<span class="lbl">Copy Invite Link</span></button><a class="btn btn-ghost" {J}>{us}<span class="lbl">Join MoveMint (Android And Web)</span></a>')
@@ -167,7 +167,7 @@ def page(C):
     # ---- a button back to their own website (menu and footer)
     if C['site']:
         W = f'href="{B.esc(C["site"]["url"])}" target="_blank" rel="noopener me"'; lab = B.esc(C['site'].get('label') or 'My Website')
-        s = swap(s, f'<a href="{order}">{B.ic("link")}Get Your Own Website Like This</a>', f'<a {W}>{B.ic("home")}{lab}</a><a href="{order}">{B.ic("link")}Get Your Own Website Like This</a>')
+        s = swap(s, f'<a href="{order}">{B.ic("link")}Get Your Own Site</a>', f'<a {W}>{B.ic("home")}{lab}</a><a href="{order}">{B.ic("link")}Get Your Own Site</a>')
     # ---- the live sample of the template (mint/yourname): it says so, and its buttons use MTG's own invite link
     if C['sample']:
         s = swap(s, '<main id="main">', f'<main id="main">\n<div class="sample-bar"><div class="wrap">{B.ic("spark")}<span><b>Sample Page.</b> Every copy looks like this, with your name and your buy link on every button. On this sample, the buttons use MTG\'s invite link.</span><a class="btn btn-gold cta-sm" href="{order}"><span class="lbl">Get Yours</span>{B.ic("arrow", "go")}</a></div></div>')

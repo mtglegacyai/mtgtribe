@@ -22,9 +22,10 @@ MEDIA = '/mint/media/'
 PREVIEW = os.environ.get('MINT_PREVIEW') == '1'
 TODAY = '2026-11-29'
 MODIFIED = '2026-12-01'
-# MTG's own page (True) or a client copy (clone.py sets False): the live call replay is on MTG's page only for now
-# (MTG, 1 Dec 2026: "First put it on my website only"); client copies keep the founder call in the laptop.
-OWN = True
+# The live call replay in the laptop and the founder call as a button (True), or the founder call in the laptop (False).
+# MTG's page and every client copy have the replay (MTG, 1 Dec 2026: "push it on to my client's websites as well, except for Bin's");
+# a client file with "replay": false keeps the founder call in the laptop (Movewithbin: his own Zoom card already covers it).
+REPLAY_ON = True
 # The live call replay (MTG, 1 Dec 2026): 36:54, too big for GitHub Pages, so it plays from Cloudflare R2 on MTG's Mtglegacyai
 # account (bucket bitcoinwealth-media, folder mint/, served at media.bitcoinwealthpays.com). Cover: the free ChatGPT's thumbnail.
 REPLAY = dict(file='https://media.bitcoinwealthpays.com/mint/movemint-replay-2026-11-30.mp4', d='36:54', sec=2214, iso='PT36M54S',
@@ -235,7 +236,7 @@ def page():
     for k, v in VIDEOS.items():
         if v['o'] != 'v': continue
         vjs[k] = {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': 'v', 's': f'{media(v["file"])}?v={ver(MEDIA + v["file"])}', 'p': a('/mint/img/' + v['poster'])}
-    if OWN: vjs['founder'] = {'t': 'MoveMint Explained By The Founder', 'bar': 'MoveMint · Founder Call', 'd': '1:15:00', 'o': 'h', 'yt': YT,
+    if REPLAY_ON: vjs['founder'] = {'t': 'MoveMint Explained By The Founder', 'bar': 'MoveMint · Founder Call', 'd': '1:15:00', 'o': 'h', 'yt': YT,
                               'p': a('/mint/img/movemint-founder-presentation-cover-1280.webp')}
     css = open(os.path.join(HERE, 'mint.css')).read()
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S); css = re.sub(r'\s*\n\s*', '', css)
@@ -244,12 +245,12 @@ def page():
     faq_html = ''.join(f'<details><summary>{esc(q)}</summary><div class="a">' + ''.join(f'<p>{esc(p)}</p>' for p in ps) + '</div></details>' for q, ps in FAQ).replace(CA + '.', f'<code class="ca-in">{CA}</code>.')
     li = lambda s, t: f'<li><a href="https://www.youtube.com/watch?v={YT}&amp;t={s}s" data-at="{s}" target="_blank" rel="noopener"><time datetime="PT{s // 60}M{s % 60}S">{mmss(s)}</time><span>{esc(t)}</span></a></li>'
     moments = '<ol>' + ''.join(li(s, t) for s, t in MOMENTS[:5]) + '</ol><details><summary>Show ' + str(len(MOMENTS) - 5) + ' More Moments</summary><ol start="6">' + ''.join(li(s, t) for s, t in MOMENTS[5:]) + '</ol></details>'
-    if OWN:
+    if REPLAY_ON:
         rl = lambda s, t: f'<li><a href="?t={s}#replay-video" data-at="{s}" data-for="replay-video"><time datetime="PT{s // 60}M{s % 60}S">{mmss(s)}</time><span>{esc(t)}</span></a></li>'
         RM_ = REPLAY_MOMENTS
         moments = '<ol>' + ''.join(rl(s, t) for s, t in RM_[:5]) + '</ol><details><summary>Show ' + str(len(RM_) - 5) + ' More Moments</summary><ol start="6">' + ''.join(rl(s, t) for s, t in RM_[5:]) + '</ol></details>'
     vsub = ('<p class="sub rv">MoveMint\'s own 85 second explainer, MTG\'s two step-by-step tutorials, and the full founder call. The 49 second trailer is at the top of the page. Every MoveMint video MTG makes lives right here.</p>')
-    if OWN:
+    if REPLAY_ON:
         vsub = ('<p class="sub rv">MoveMint\'s own 85 second explainer, MTG\'s two step-by-step tutorials, the newest live call replay and the full founder call. The 49 second trailer is at the top of the page. Every MoveMint video MTG makes lives right here.</p>')
         vblock = (f""" <h3 class="vhead rv">{ic('live')}Watch The Live Call Replay</h3>
  <div class="founder">{replay_vid()}
@@ -505,7 +506,7 @@ def jsonld():
                  # on every Clip (Search Console, 30 Nov 2026: "Missing field 'endOffset' (in 'hasPart')")
                  'hasPart': [{'@type': 'Clip', 'name': t, 'startOffset': s, 'endOffset': MOMENTS[i + 1][0] if i + 1 < len(MOMENTS) else 4500,
                               'url': f'https://www.youtube.com/watch?v={YT}&t={s}s'} for i, (s, t) in enumerate(MOMENTS)]})
-    if OWN:   # the replay plays on the page itself; the founder call is now a button, so it is no longer marked up as a video of this page
+    if REPLAY_ON:   # the replay plays on the page itself; the founder call is now a button, so it is no longer marked up as a video of this page
         R_, RM_ = REPLAY, REPLAY_MOMENTS
         vids[-1] = {'@type': 'VideoObject', '@id': URL + '#video-replay', 'name': R_['name'], 'description': R_['desc'],
                     'thumbnailUrl': [SITE + f'/mint/img/{R_["cover"]}-cover-1280.webp'], 'uploadDate': R_['up'], 'duration': R_['iso'],
@@ -523,9 +524,9 @@ def jsonld():
     faq = {'@type': 'FAQPage', '@id': URL + '#faq', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': ' '.join(ps)}} for q, ps in FAQ]}
     g = [
      {'@type': 'WebPage', '@id': URL + '#webpage', 'url': URL, 'name': TITLE, 'description': DESC, 'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#website'},
-      'breadcrumb': {'@id': URL + '#breadcrumb'}, 'primaryImageOfPage': img, 'datePublished': TODAY, 'dateModified': MODIFIED if OWN else TODAY, 'author': mtg,
+      'breadcrumb': {'@id': URL + '#breadcrumb'}, 'primaryImageOfPage': img, 'datePublished': TODAY, 'dateModified': MODIFIED if REPLAY_ON else TODAY, 'author': mtg,
       'about': {'@type': 'Thing', 'name': 'MoveMint', 'alternateName': 'MINT', 'url': 'https://movemint.vip', 'sameAs': ['https://t.me/TheMoveMint', 'https://movemint.vip/live'], 'description': 'MoveMint (MINT), a Solana token whose holders receive tokenized stocks, cash, gold, silver and copper from trading fees. Contract address ' + CA + '.'},
-      'video': [{'@id': URL + '#video-' + k} for k in list(VIDEOS) + ['replay' if OWN else 'founder']]},
+      'video': [{'@id': URL + '#video-' + k} for k in list(VIDEOS) + ['replay' if REPLAY_ON else 'founder']]},
      {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'MTG TRIBE', 'publisher': tribe},
      {'@type': 'BreadcrumbList', '@id': URL + '#breadcrumb', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'MTG TRIBE', 'item': SITE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': 'MoveMint (MINT) guide', 'item': URL}]},
      howto, faq] + vids
@@ -550,7 +551,7 @@ def sitemap_url():
     vs += (f'<video:video><video:thumbnail_loc>{SITE}/mint/img/movemint-founder-presentation-cover-1280.webp</video:thumbnail_loc><video:title>MoveMint (MINT) explained: the full founder presentation</video:title>'
            f'<video:description>The MoveMint founder\'s live Zoom call: tokenized stocks, cash, metals and bonds for holders, the MoveMint World walking game and the self-custody wallet.</video:description>'
            f'<video:player_loc>https://www.youtube.com/embed/{YT}</video:player_loc><video:duration>4500</video:duration><video:publication_date>{TODAY}T12:00:00+02:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>')
-    if OWN:
+    if REPLAY_ON:
         R_ = REPLAY
         vs = vs[:vs.rindex('<video:video>')] + (f'<video:video><video:thumbnail_loc>{SITE}/mint/img/{R_["cover"]}-cover-1280.webp</video:thumbnail_loc><video:title>{x(R_["name"])}</video:title>'
               f'<video:description>{x(R_["desc"])}</video:description><video:content_loc>{x(R_["file"])}</video:content_loc><video:duration>{R_["sec"]}</video:duration>'

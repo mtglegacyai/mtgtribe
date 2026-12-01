@@ -129,6 +129,12 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
   client) moves with them at no extra cost, told first. **5 free edits per copy, never unlimited** (MTG: so people don't abuse it): only
   ClickBaitPays copies get unlimited free edits. MTG named one possible domain to us: **do not write that name in any message, page or
   file until he says so** (he has not decided). Mr. Live pays in SOL: once he is happy, MTG sends him his Solana wallet address.
+  **Client pages go live without waiting (MTG, 1 Dec 2026):** "with the next customers, always put their pages live as soon as you are done
+  with them, don't wait for my approval anymore." Build, check (links live, phone width, no MTG leaks), merge main, PR, merge, check the live
+  address, then give MTG the live link and the client letter. **Third client, Susan** (Feel Alive Inside, live 1 Dec 2026): mtgtribe.com/mint/susieq
+  (`susieq.json`), with the template's new options: a Join link for Android and web (`join`), a button back to her website (`site`) and her
+  business name in the footer (`brand`). She pays $30 in SOL. Still open: her short intro and photo (template has no spot yet), and MTG's OK on the
+  hosting and updates wording in her letter. Checklists in client messages use ✔️.
   **Second client, Aston** (live 30 Nov 2026, MTG: "Put it live"): mtgtribe.com/mint/aston (`aston.json`; MTG chose the short address and name,
   his buy link stays app.movemint.vip/buy/successwithaston), iPhone link BL-EV5M, his Telegram t.me/successwithaston in the footer; no WhatsApp
   number or photo on the page. He pays $30 in SOL (MTG sends his Solana address).

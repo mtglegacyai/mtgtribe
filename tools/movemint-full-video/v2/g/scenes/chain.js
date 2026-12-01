@@ -170,10 +170,10 @@
     const D0 = c.tg - 1.2, K = YA.map((_, i) => sine((t - D0 - 0.12 * i) / 0.8));   // each block swings from the tower into the row
     const CX = K.map((k, i) => XA + (XS[i] - XA) * k), CY = K.map((k, i) => YA[i] + (YD - YA[i]) * k), SC = K.map(k => SA + (SD - SA) * k);
     const dock = K[3], gp = 0.5 + 0.5 * Math.sin(2 * Math.PI * (t - T0) / 2.6);
-    st(this.glow, (0.6 + 0.4 * gp) * cl((t - T0 - 0.2) / 0.5) * (1 - 0.5 * dock), 0, -480 * K[0], 1);
+    st(this.glow, (0.6 + 0.4 * gp) * cl((t - T0 - 0.05) / 0.5) * (1 - 0.5 * dock), 0, -480 * K[0], 1);
     const land = YA.map((_, i) => c.ledger - 0.15 + 0.12 * i + 0.5);
     this.B.forEach((b, i) => {
-      const e = env(t, T0 + 0.25 + 0.1 * i, 0.45, 0.55, 30), L = land[i];
+      const e = env(t, T0 + 0.1 + 0.09 * i, 0.45, 0.55, 30), L = land[i];   // first block from t0+0.10: on screen as the dissolve reaches ~60%
       const bump = 0.07 * hump((t - L) / 0.35);
       st(b.d, e.o, CX[i] - XA, e.y + CY[i] - YA[i] + bob(t, 3, 3.2, i * 0.8) * e.q * (1 - K[i] * 0.4), e.s * SC[i] * (1 + bump));
       b.fl.setAttribute('opacity', (0.75 * hump((t - L + 0.05) / 0.45)).toFixed(3));
@@ -232,14 +232,14 @@
     this.rr.forEach((r, k) => { const e = env(t, c.made + 0.0 + 0.08 * k, 0.36, 0.9); st(r, e.o, -22 * (1 - eo(e.q)), 0, 1);
       const ok = env(t, c.made + 0.3 + 0.24 * k, 0.32, 0.3); st(this.oks[k], ok.o, 0, 0, ok.s); });
     // ---------- act 3: the whole blockchain ----------
-    const xe = env(t, c.whole - 0.08, 0.55, 0.9, 40), exl = 32 * (1 - rise(t, c.trans - 1.05, 0.5));
+    const xe = env(t, c.whole - 0.08, 0.55, 0.9, 40), exl = 32 * (1 - rise(t, c.trans - 0.3, 0.45));   // lifts to make room for the chip as it arrives
     st(this.ex, xe.o, 0, xe.y + exl + bob(t, 3, 4.4, 2) * xe.q, xe.s);
-    const trn = rise(t, c.trans - 0.6, 0.5);
+    const trn = rise(t, c.trans - 0.04, 0.6);
     this.ex.style.boxShadow = `0 26px 60px rgba(0,0,0,.6),0 0 ${(26 + 30 * trn).toFixed(0)}px rgba(64,228,168,${(0.2 + 0.25 * trn).toFixed(3)})`;
     this.ex.style.borderColor = `rgba(${(64 + 139 * trn) | 0},${(228 + 23 * trn) | 0},${(168 - 71 * trn) | 0},${(0.6 + 0.4 * trn).toFixed(3)})`;
     this.liv.style.opacity = (0.45 + 0.55 * (0.5 + 0.5 * Math.sin(2 * Math.PI * t / 1.1))).toFixed(3);
     this.liv.style.boxShadow = `0 0 ${(6 + 10 * (0.5 + 0.5 * Math.sin(2 * Math.PI * t / 1.1))).toFixed(0)}px #cbfb61`;
-    const sw = [c.whole + 0.45, c.who + 1.8].map(a => (t - a) / 1.0).find(x => x > 0 && x < 1);
+    const sw = [c.whole + 0.45, c.who + 1.8, c.trans + 0.95].map(a => (t - a) / 1.0).find(x => x > 0 && x < 1);   // the last one on "transparency"
     this.scan.style.opacity = sw != null ? hump(sw).toFixed(3) : 0; this.scan.style.top = (120 + 640 * (sw != null ? sw : 0) - 65).toFixed(1) + 'px';
     const more = c.sellg - 1.235, less = c.sellg - 0.575, AT = [more, null, less, c.sellg];
     this.W.forEach((w, i) => {
@@ -256,7 +256,7 @@
       w.d.style.boxShadow = `0 12px 26px rgba(0,0,0,.4),0 0 ${(26 * hi).toFixed(0)}px rgba(${col.join(',')},${(0.35 * hi).toFixed(3)})`;
       if (i === 0) w.fi.style.background = `linear-gradient(90deg,#40e4a8,${hi > 0.5 ? '#ffd56b' : '#cbfb61'})`;
     });
-    // the closing chip on "Everything"
-    const ce = env(t, c.trans - 0.62, 0.45, 0.6, 30); st(this.tr, ce.o, 0, ce.y + bob(t, 3, 3, 1) * ce.q, ce.s);
+    // the closing chip on "Everything" (c.trans), then a calm hold until t1: it never leaves before the dissolve out
+    const ce = env(t, c.trans - 0.04, 0.45, 0.6, 30); st(this.tr, ce.o, 0, ce.y + bob(t, 3, 3, 1) * ce.q, ce.s);
   } };
 })();

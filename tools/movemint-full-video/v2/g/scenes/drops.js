@@ -127,9 +127,11 @@
 
   draw(t, c) {
     // ================= A: dropped daily into your wallet =================
-    const XA = c.five - 0.55;                                   // phase A leaves before B arrives
+    // phase A hands over to B in a cascade, so the card never sits empty: the wallet leaves first, the You card rises into its
+    // place at "you hold", and the day strip and the chip (top and bottom, clear of the cards) fade out while it arrives
+    const XA = c.five - 0.55, XC = c.five - 0.33;
     const exA = 1 - eio((t - XA) / 0.35);
-    const wIn = env(t, c.t0 + 0.2, XA, { dur: 0.5, from: 0.86, dy: 70 });
+    const wIn = env(t, c.t0 + 0.1, XA, { dur: 0.5, from: 0.86, dy: 70 });
     st(this.wal, wIn.o, wIn.x, wIn.y + (wIn.o > 0.99 ? bob(t, 3, 4.2) : 0), wIn.s);
     this.glA.style.opacity = ((0.75 + 0.25 * Math.sin(t * 2.2)) * wIn.o).toFixed(3);
     // first wave: the four assets float in at "tokenized assets", then fall through the slot at "dropped"
@@ -143,7 +145,7 @@
       st(d, (1 - cl((q - 0.72) / 0.28)) * e.o, 0, ty * g + bob(td, 7, 2.6, i * 1.3) * (1 - g), 1 - 0.12 * eio(q), 0);
     });
     // the 7 day strip: one day lights after another, each day drops more in
-    const cIn = env(t, c.daily - 0.38, XA, { dur: 0.42, from: 0.8, dy: -24 });
+    const cIn = env(t, c.daily - 0.38, XC, { dur: 0.42, from: 0.8, dy: -24 });
     st(this.cal, cIn.o, cIn.x, cIn.y, cIn.s);
     const DAY = k => c.daily - 0.03 + k * 0.45;
     this.dayOn.forEach((d, k) => { const q = (t - DAY(k)) / 0.32; d.style.opacity = cl(eo(q * 1.4)).toFixed(3); d.style.transform = `scale(${(q <= 0 ? 0.5 : 0.5 + 0.5 * eb(q)).toFixed(3)})`;
@@ -167,14 +169,14 @@
       this.rowCoin[i].style.transform = `translateY(${(-8 * cb).toFixed(1)}px) scale(${(1 + 0.16 * cb).toFixed(3)})`;
     });
     // "Shared By How Much You Hold"
-    put(this.pr, t, c.prorata - 0.1, XA, { dur: 0.42, from: 0.7, dy: 12 });
+    put(this.pr, t, c.prorata - 0.1, XC, { dur: 0.42, from: 0.7, dy: 12 });
 
     // ================= B: hold more, receive more =================
-    const B0 = c.five - 0.12, MOVE = c.roughly - 0.66, mv = eio((t - MOVE) / 0.62);
+    const BIN = [c.five - 0.28, c.five + 1.18], MOVE = c.roughly - 0.66, mv = eio((t - MOVE) / 0.62);   // You at "hold", as the wallet clears; Me at "than I do"
     const MIGHT = c.more - 1.62;                               // "might not be exactly five times"
     this.who.forEach((d, i) => {
       // big and centred while Scott compares the holdings, then smaller at the bottom to make room for the drops
-      const e = env(t, B0 + i * 0.14, null, { dur: 0.5, from: 0.86, dy: 60 });
+      const e = env(t, BIN[i], null, { dur: 0.5, from: 0.86, dy: 60 });
       d.style.height = lerp(WHO.h0, WHO.h1, mv).toFixed(1) + 'px'; d.style.top = lerp(WHO.y0, WHO.y1, mv).toFixed(1) + 'px';
       st(d, e.o, e.x, e.y, e.s);
       const tn = i ? c.ex2 - 0.1 : c.ex - 0.1, g = eio((t - tn + 0.32) / 0.4);   // the coins make room just before the number lands
@@ -182,7 +184,7 @@
       this.whoNm[i].style.transform = `translateY(${ks(58, 16).toFixed(1)}px) scale(${ks(1.35, 1).toFixed(3)})`;
       const top = ks(lerp(CY.big0, CY.big1, g), CY.sm), cs = ks(1, MCS);
       // the MINT coins: five for you at "five times more tokens", one for me at "than I do"; big while Scott compares, one small row after
-      this.whoCoins[i].forEach((m, j) => { const tin = i ? c.five + 1.22 : c.five + j * 0.13; const q = (t - tin) / 0.36, [x, y] = coinAt(i, j, mv);
+      this.whoCoins[i].forEach((m, j) => { const tin = i ? c.five + 1.32 : c.five + j * 0.13; const q = (t - tin) / 0.36, [x, y] = coinAt(i, j, mv);
         m.style.left = (x - MC / 2).toFixed(1) + 'px'; m.style.top = (top + y - MC / 2).toFixed(1) + 'px';
         m.style.opacity = cl(eo(q * 1.6)).toFixed(3); m.style.transform = `translateY(${(q <= 0 ? -30 : -30 * (1 - eo(q))).toFixed(1)}px) scale(${((q <= 0 ? 0.4 : 0.4 + 0.6 * eb(q)) * cs).toFixed(3)})`; });
       const n = env(t, tn, null, { dur: 0.45, from: 0.55, dy: 24 });

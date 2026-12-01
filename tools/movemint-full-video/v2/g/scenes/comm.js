@@ -1,5 +1,7 @@
 // 4. MoveMint gives the fees back (v2, card 940 x 1175).
-// A: the gas fees could go to the developer (crossed out) or back to the community: the coins fly to the people.
+// A: the fee tray and the Gas Fees chip arrive with the dissolve from Scott (the chip gives a small pulse on "gas"), and the FEE coins
+//    drop into the tray's slots one by one from then until "fees", so the card is building while Scott fades out;
+//    the fees could go to the developer (crossed out) or back to the community: the coins fly to the people.
 // B: a global movement of people telling people (a network that lights up from the globe outwards).
 // C: whether the price goes up or down, there is always movement (a price line that rises and falls).
 (() => {
@@ -15,8 +17,8 @@
   const draw = (p, f) => { p.style.strokeDasharray = '1 0'; const L = p.getTotalLength(); p.style.strokeDasharray = `${L} ${L}`; p.style.strokeDashoffset = (L * (1 - cl(f))).toFixed(1); };
 
   // ---- layout ----
-  const ROWY = 252, ROWX = i => 470 + (i - 2.5) * 110, ROW0 = 640, CH1 = 112, CH0 = 508, UP = [168.9, 0.45];
-  const DEV = { x: 64, y: 584, w: 340, h: 330 }, COM = { x: 536, y: 584, w: 340, h: 330 }, SLIDE = [172.0, 0.45], DX0 = 236;
+  const ROWY = 252, ROWX = i => 470 + (i - 2.5) * 110, ROW0 = 640, CH1 = 112, CH0 = 494, TRAY = { w: 690, h: 128 };
+  const DEV = { x: 64, y: 584, w: 340, h: 330 }, COM = { x: 536, y: 584, w: 340, h: 330 }, DX0 = 236;
   const NET = { cx: 470, cy: 650, r1: 214, rx: 368, ry: 308 };
   const CHART = { x: 64, y: 86, w: 812, h: 590 };   // ends 30 px above the Up and Down chips
   const PX = [50, 300, 540, 760], PY = [444, 122, 490, 210];      // price line key points (inside the chart card)
@@ -29,7 +31,8 @@
     .cm-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
     .cm-t{font:700 46px/1.1 'Pop';color:#fff;white-space:nowrap}
     .cm-coin{font:400 38px/1 'Anton';letter-spacing:1px;color:#5a3a06;box-shadow:inset 0 0 0 5px rgba(255,255,255,.3),inset 0 -8px 12px rgba(122,79,12,.45),0 8px 18px rgba(0,0,0,.45)}
-    .cm-slot{position:absolute;width:96px;height:96px;border-radius:50%;border:4px dashed rgba(255,213,107,.4)}
+    .cm-slot{position:absolute;width:96px;height:96px;border-radius:50%;border:4px dashed rgba(255,213,107,.5)}
+    .cm-tray{position:absolute;border-radius:64px;background:linear-gradient(180deg,#0f3029,#071814);border:3px solid rgba(255,213,107,.5);box-shadow:inset 0 8px 20px rgba(0,0,0,.5),0 18px 40px rgba(0,0,0,.5),0 0 40px rgba(255,213,107,.12);transform-origin:50% 50%}
     .cm-door{position:relative;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#4f746a,#1d3d36 46%,#0b1f1a 76%);border:10px solid #e2b24f;box-shadow:0 0 0 4px #7a5512,inset 0 0 26px rgba(0,0,0,.6),0 12px 26px rgba(0,0,0,.5)}
     .cm-door .sp{position:absolute;left:24px;top:50%;width:112px;height:14px;margin-top:-7px;border-radius:7px;background:linear-gradient(180deg,#fff0bf,#d9a640 50%,#8a5c14)}
     .cm-door .hub{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#e2b24f 55%,#7a5512)}
@@ -46,7 +49,10 @@
     `);
     // ---- A: the choice ----
     this.cGas = el('chip g', '<span class="e">⛽</span>Gas Fees', { fontSize: '46px' }); center(this.cGas, 470, CH1);
-    this.slots = [...Array(6)].map((_, i) => { const d = el('cm-slot'); d.dataset.deco = 1; at(d, ROWX(i), ROWY, 96, 96); return d; });
+    // the fee tray: six slots the FEE coins drop into (the slots live inside the tray, so they move and fade with it)
+    this.tray = el('cm-tray', '', { width: TRAY.w + 'px', height: TRAY.h + 'px' }); at(this.tray, 470, ROWY, TRAY.w, TRAY.h); this.tray.dataset.grp = 'com';
+    this.slots = [...Array(6)].map((_, i) => { const d = document.createElement('div'); d.className = 'cm-slot'; this.tray.appendChild(d);
+      pos(d, ROWX(i) - 48 - (470 - TRAY.w / 2) - 3, (TRAY.h - 96) / 2 - 3); return d; });
     this.svgA = el('a', `<svg width="940" height="1175" viewBox="0 0 940 1175">
       <path id="cmL" fill="none" stroke="#ffd56b" stroke-width="9" stroke-linecap="round"/>
       <path id="cmLH" fill="none" stroke="#ffd56b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
@@ -96,66 +102,74 @@
     this.alw = el('h cm-h2', '<span class="w" style="font-size:126px">ALWAYS</span><span class="w gr" style="font-size:140px">MOVEMENT</span>', { top: '856px', lineHeight: '1.0' });
     [this.wA, this.wM] = this.alw.children;
   }, draw(t, c) {
-    const tA = 175.0, tB = 180.12;
+    // Every fixed time below is a word of Scott's in this edit, anchored to the cue "back" (171.657, "rolled"),
+    // so a re-cut that moves the cues moves the whole scene with them.
+    const T = x => x + (c.back - 171.657);
+    const tA1 = T(173.85), tA2 = T(174.28), tB = T(179.28), tP = T(179.72);   // A leaves top first, then its cards; B leaves; its chip bridges into C
     // ---------- A ----------
-    const up = eio((t - UP[0]) / UP[1]);
-    put(this.cGas, t, 167.72, tA, { from: 0.6, dy: 20 }, 0, (CH0 - CH1) * (1 - up) + bob(t, 3, 3.6));
+    const up = eio((t - T(168.15)) / 0.45), dRow = (ROW0 - ROWY) * (1 - up);
+    const etr = put(this.tray, t, c.t0 - 0.2, tA1, { from: 0.85, dy: 24, dur: 0.5 }, 0, dRow);   // there as the card dissolves in
+    put(this.cGas, t, c.t0 - 0.15, tA1, { from: 0.6, dy: 20 }, 0, (CH0 - CH1) * (1 - up) + bob(t, 3, 3.6));   // with the dissolve
+    this.cGas.style.transform += ` scale(${(1 + 0.06 * Math.sin(Math.PI * cl((t - T(167.17)) / 0.4))).toFixed(3)})`;   // a small pulse on "gas"
     let lastLand = -9;
-    this.row.forEach((d, i) => { const j = 5 - i, tin = 167.85 + i * 0.1, ts = 172.62 + j * 0.32, q = cl((t - ts) / 0.6), x0 = ROWX(i), f = this.fpos[j];
+    this.row.forEach((d, i) => { const j = 5 - i, tin = c.t0 - 0.05 + i * 0.2, ts = T(171.82) + j * 0.32, q = cl((t - ts) / 0.6), x0 = ROWX(i), f = this.fpos[j];   // drop in one by one from the dissolve to "fees", fly on "back into the community"
       if (t >= ts + 0.6) lastLand = Math.max(lastLand, ts + 0.6);
-      if (t < ts) { const e = env(t, tin, null, { from: 0.4, dy: -30 }), wv = 12 * Math.sin(Math.PI * cl((t - 169.55 - i * 0.07) / 0.45)); pos(d, x0 - 48, ROWY + (ROW0 - ROWY) * (1 - up) - 48); st(d, e.o, 0, e.y + bob(t, 3, 2.8, i * 0.7) - wv, e.s); }
+      if (t < ts) { const e = env(t, tin, null, { from: 0.4, dy: -30 }), wv = 12 * Math.sin(Math.PI * cl((t - T(168.75) - i * 0.07) / 0.45)); pos(d, x0 - 48, ROWY + dRow - 48); st(d, e.o, 0, e.y + bob(t, 3, 2.8, i * 0.7) - wv, e.s);
+        this.slots[i].style.opacity = (0.9 - 0.6 * cl(e.o)).toFixed(3); }   // a seated coin covers its slot
       else { const ex = eio(q), x = x0 + (f.x - x0) * ex, y = ROWY + (f.y - ROWY) * Math.pow(q, 1.6) - 40 * Math.sin(Math.PI * cl(q * 1.3)) * (1 - q);
-        pos(d, x - 48, y - 48); st(d, 1 - eio((q - 0.7) / 0.3), 0, 0, 1 - 0.45 * q); }
-      st(this.slots[i], t < ts ? 0 : 0.85 * eo((t - ts) / 0.4) * (1 - eio((t - tA) / 0.35))); });
+        pos(d, x - 48, y - 48); st(d, 1 - eio((q - 0.7) / 0.3), 0, 0, 1 - 0.45 * q); this.slots[i].style.opacity = (0.3 + 0.6 * eo((t - ts) / 0.4)).toFixed(3); } });
     // left: the developer (status quo), crossed out on "instead of retaining them"
-    const fA = 1 - eio((t - tA) / 0.35), dim = 1 - 0.5 * eio((t - 171.62) / 0.4);
-    const sl = DX0 * (1 - eio((t - SLIDE[0]) / SLIDE[1]));
-    const ed = put(this.dev, t, 169.45, tA, { from: 0.7, dy: 30 }, sl); this.dev.style.opacity = (ed.o * dim).toFixed(3);
+    const fA1 = 1 - eio((t - tA1) / 0.35), fA2 = 1 - eio((t - tA2) / 0.35), dim = 1 - 0.5 * eio((t - T(170.82)) / 0.4);
+    const sl = DX0 * (1 - eio((t - T(171.2)) / 0.45));
+    const ed = put(this.dev, t, T(168.65), tA2, { from: 0.7, dy: 30 }, sl); this.dev.style.opacity = (ed.o * dim).toFixed(3);
     { const sx = 470 - 30 * (1 - sl / DX0), ex = DEV.x + DEV.w / 2 + sl, ey = DEV.y - 14, cx = ex + (sx - ex) * 0.35, cy = 362;
       this.pL.setAttribute('d', `M${sx.toFixed(1)} 330 Q${cx.toFixed(1)} ${cy} ${ex.toFixed(1)} ${ey}`);
       let ux = ex - cx, uy = ey - cy; const ln = Math.hypot(ux, uy); ux /= ln; uy /= ln;
       this.pLH.setAttribute('d', `M${(ex - 26 * ux - 20 * uy).toFixed(1)} ${(ey - 26 * uy + 20 * ux).toFixed(1)} L${(ex + 4 * ux).toFixed(1)} ${(ey + 4 * uy).toFixed(1)} L${(ex - 26 * ux + 20 * uy).toFixed(1)} ${(ey - 26 * uy - 20 * ux).toFixed(1)}`); }
-    { const dl = eo((t - 169.5) / 0.45); draw(this.pL, dl); this.pL.style.opacity = dl > 0 ? (fA * (0.25 + 0.75 * (1 - eio((t - 171.62) / 0.4)))).toFixed(3) : 0;
-      this.pLH.style.opacity = (cl((dl - 0.85) / 0.15) * fA * (0.25 + 0.75 * (1 - eio((t - 171.62) / 0.4)))).toFixed(3); }
-    { const a = cl((t - 171.36) / 0.16), b = cl((t - 171.5) / 0.16); draw(this.x1, eo(a)); draw(this.x2, eo(b)); this.x2.style.opacity = b > 0 ? 1 : 0;
-      st(this.x, (a > 0 ? 1 : 0) * fA, sl, 0, 1 + 0.12 * Math.sin(Math.PI * cl((t - 171.36) / 0.36))); }
+    { const dl = eo((t - T(168.7)) / 0.45), dm = 0.25 + 0.75 * (1 - eio((t - T(170.82)) / 0.4)); draw(this.pL, dl); this.pL.style.opacity = dl > 0 ? (fA1 * dm).toFixed(3) : 0;
+      this.pLH.style.opacity = (cl((dl - 0.85) / 0.15) * fA1 * dm).toFixed(3); }
+    { const a = cl((t - T(170.56)) / 0.16), b = cl((t - T(170.7)) / 0.16); draw(this.x1, eo(a)); draw(this.x2, eo(b)); this.x2.style.opacity = b > 0 ? 1 : 0;
+      st(this.x, (a > 0 ? 1 : 0) * fA2, sl, 0, 1 + 0.12 * Math.sin(Math.PI * cl((t - T(170.56)) / 0.36))); }
     // right: back to the community
-    const ec = put(this.com, t, c.back - 0.12, tA, { from: 0.7, dy: 30 }, 0, bob(t, 3, 3.4, 0.6));
-    { const dr = eo((t - (c.back - 0.05)) / 0.45); draw(this.pR, dr); this.pR.style.opacity = dr > 0 ? fA : 0; this.pRH.style.opacity = (cl((dr - 0.85) / 0.15) * fA).toFixed(3); }
-    this.faces.forEach((f, j) => { const tl = 172.62 + j * 0.32 + 0.6, b = cl((t - tl) / 0.35), on = t >= tl;
+    const ec = put(this.com, t, c.back - 0.12, tA2, { from: 0.7, dy: 30 }, 0, bob(t, 3, 3.4, 0.6));
+    { const dr = eo((t - (c.back - 0.05)) / 0.45); draw(this.pR, dr); this.pR.style.opacity = dr > 0 ? fA1 : 0; this.pRH.style.opacity = (cl((dr - 0.85) / 0.15) * fA1).toFixed(3); }
+    this.faces.forEach((f, j) => { const tl = T(171.82) + j * 0.32 + 0.6, b = cl((t - tl) / 0.35), on = t >= tl;
       f.style.transform = `translateY(${(-14 * Math.sin(Math.PI * b)).toFixed(1)}px) scale(${(1 + 0.12 * Math.sin(Math.PI * b)).toFixed(3)})`; f.style.filter = on ? 'drop-shadow(0 0 10px rgba(203,251,97,.75))' : 'none'; });
-    const lp = t >= lastLand ? Math.exp(-(t - lastLand) / 0.35) : 0, lit = cl((t - 173.2) / 0.5);
+    const lp = t >= lastLand ? Math.exp(-(t - lastLand) / 0.35) : 0, lit = cl((t - T(172.4)) / 0.5);
     this.com.style.borderColor = `rgba(203,251,97,${(0.45 + 0.5 * lit).toFixed(2)})`;
     st(this.cglow, Math.min(ec.o, 1) * (lit * (0.6 + 0.2 * Math.sin(2 * Math.PI * t / 2)) + 0.4 * lp));
-    put(this.cBack, t, c.comm - 0.1, tA, { from: 0.6, dy: 24 });
+    put(this.cBack, t, c.comm - 0.1, tA2, { from: 0.6, dy: 24 });
     // ---------- B ----------
+    // the heading lands on "movement" and the globe comes with it (A's cards are gone by then); it swells on "global"
     { const q = (t - (c.move - 0.1)) / 0.36; if (q <= 0) st(this.head, 0); else { const p = eio((t - tB) / 0.35); st(this.head, cl(q * 2) * (1 - p), 0, 0, (1.35 - 0.35 * eo(q)) * (1 - 0.08 * p) * (1 + 0.012 * Math.sin(2 * Math.PI * t / 2.4))); } }
-    const fB = 1 - eio((t - tB) / 0.35);
-    const eg = put(this.globe, t, 175.85, tB, { from: 0.5, dur: 0.45 }, 0, bob(t, 5, 3.2)), egl = env(t, 175.4, tB, { dur: 0.6 });
-    st(this.nglow, Math.min(egl.o, 1) * (0.7 + 0.3 * Math.sin(2 * Math.PI * t / 2.2)) + (t > 177.4 && t < 178 ? 0.25 * Math.sin(Math.PI * (t - 177.4) / 0.6) : 0) * fB);
-    put(this.badge, t, 179.28, tB, { from: 0.4, dur: 0.35 }, 0, bob(t, 5, 3.2));
-    this.n1.forEach((n, k) => { const tin = 176.58 + k * 0.09, pulse = t > 177.35 ? Math.sin(Math.PI * cl((t - 177.35 - k * 0.04) / 0.4)) : 0;
+    const fB = 1 - eio((t - tB) / 0.35), gsw = Math.sin(Math.PI * cl((t - T(175.28)) / 0.5));
+    put(this.globe, t, c.move - 0.05, tB, { from: 0.5, dur: 0.45 }, 0, bob(t, 5, 3.2)); this.globe.style.transform += ` scale(${(1 + 0.08 * gsw).toFixed(3)})`;
+    const egl = env(t, c.move - 0.15, tB, { dur: 0.6 });
+    st(this.nglow, Math.min(egl.o, 1) * (0.7 + 0.3 * Math.sin(2 * Math.PI * t / 2.2)) + (0.2 * gsw + (t > T(176.6) && t < T(177.2) ? 0.25 * Math.sin(Math.PI * (t - T(176.6)) / 0.6) : 0)) * fB);
+    put(this.badge, t, T(178.7), tB, { from: 0.4, dur: 0.35 }, 0, bob(t, 5, 3.2));   // "this token"
+    this.n1.forEach((n, k) => { const tin = T(175.78) + k * 0.09, pulse = t > T(176.55) ? Math.sin(Math.PI * cl((t - T(176.55) - k * 0.04) / 0.4)) : 0;
       const e = put(this.e1[k], t, tin, tB, { from: 0.4, dur: 0.35 }); this.e1[k].style.transform += ` scale(${(1 + 0.1 * pulse).toFixed(3)})`;
       this.e1[k].style.boxShadow = `0 10px 24px rgba(0,0,0,.5),0 0 ${(30 * pulse).toFixed(0)}px rgba(64,228,168,${(0.8 * pulse).toFixed(2)})`;
       const dl = eo((t - tin + 0.05) / 0.35); draw(this.l1[k], dl); this.l1[k].style.opacity = dl > 0 ? fB : 0;
       const sg = this.sig[k]; sg.setAttribute('cx', (NET.cx + (n.x - NET.cx) * dl).toFixed(1)); sg.setAttribute('cy', (NET.cy + (n.y - NET.cy) * dl).toFixed(1)); sg.style.opacity = dl > 0 && dl < 1 ? (cl((1 - dl) / 0.2) * fB).toFixed(3) : 0; });
-    this.n2.forEach((n, j) => { const s0 = 177.95 + j * 0.12, q = cl((t - s0) / 0.42), m = this.n1[n.p];
+    this.n2.forEach((n, j) => { const s0 = T(177.15) + j * 0.12, q = cl((t - s0) / 0.42), m = this.n1[n.p];
       const dl = eio(q); draw(this.l2[j], dl); this.l2[j].style.opacity = q > 0 ? fB : 0;
       const sg = this.sig[6 + j]; sg.setAttribute('cx', (m.x + (n.x - m.x) * dl).toFixed(1)); sg.setAttribute('cy', (m.y + (n.y - m.y) * dl).toFixed(1)); sg.style.opacity = q > 0 && q < 1 ? (cl((1 - q) / 0.15) * fB).toFixed(3) : 0;
-      const e = put(this.e2[j], t, s0 + 0.36, tB, { from: 0.4, dur: 0.35 }, 0, bob(t, 3, 3, j)); });
-    put(this.cPpl, t, c.people - 0.1, tB, { from: 0.6, dy: 24 });
+      put(this.e2[j], t, s0 + 0.36, tB, { from: 0.4, dur: 0.35 }, 0, bob(t, 3, 3, j)); });
+    put(this.cPpl, t, c.people - 0.1, tP, { from: 0.6, dy: 24 });   // stays a moment longer: it bridges into the chart (clear of it)
     // ---------- C ----------
-    const ech = put(this.chart, t, 180.48, null, { from: 0.92, dy: 30, dur: 0.45 });
+    const ech = put(this.chart, t, T(179.6), null, { from: 0.92, dy: 30, dur: 0.45 });   // the network is gone by now
     { const seg = (a, b, x0, x1) => x0 + (x1 - x0) * eio((t - a) / (b - a));
-      let xt = PX[0]; if (t >= 180.68) xt = seg(180.68, 181.55, PX[0], PX[1]); if (t >= 181.95) xt = seg(181.95, 182.75, PX[1], PX[2]); if (t >= 182.95) xt = seg(182.95, 183.6, PX[2], PX[3]);
-      this.rect.setAttribute('width', (xt + 8).toFixed(1)); const yt = priceY(xt), vis = t >= 180.6 ? cl((t - 180.6) / 0.2) : 0;
+      let xt = PX[0]; if (t >= T(179.95)) xt = seg(T(179.95), T(180.8), PX[0], PX[1]); if (t >= T(181.25)) xt = seg(T(181.25), T(182.05), PX[1], PX[2]); if (t >= T(182.15)) xt = seg(T(182.15), T(182.8), PX[2], PX[3]);
+      const yt = priceY(xt), vis = t >= T(179.8) ? cl((t - T(179.8)) / 0.2) : 0;
+      this.rect.setAttribute('width', (PX[0] - 16 + (xt + 24 - PX[0]) * vis).toFixed(1));   // the line's first stub grows in under the dot, never ahead of it
       this.dot.setAttribute('cx', xt.toFixed(1)); this.dot.setAttribute('cy', yt.toFixed(1)); this.dot.style.opacity = vis;
-      const rp = ((t - 180.6) / 1.1) % 1; this.ring.setAttribute('cx', xt.toFixed(1)); this.ring.setAttribute('cy', yt.toFixed(1)); this.ring.setAttribute('r', (16 + 26 * rp).toFixed(1)); this.ring.style.opacity = (vis * (1 - rp)).toFixed(3);
-      const sp = ((t - 183.6) / 1.6) % 1, sx = PX[0] + (PX[3] - PX[0]) * sp; this.shim.setAttribute('cx', sx.toFixed(1)); this.shim.setAttribute('cy', priceY(sx).toFixed(1));
-      this.shim.style.opacity = t > 183.6 ? (0.85 * Math.sin(Math.PI * sp) * cl((t - 183.6) / 0.3)).toFixed(3) : 0; }
-    put(this.cUp, t, 180.68, null, { from: 0.5, dy: 20 }, 0, bob(t, 3, 3.2));
-    put(this.cDn, t, 181.95, null, { from: 0.5, dy: 20 }, 0, bob(t, 3, 3.2, 1.5));
-    { const qa = (t - (c.always - 0.1)) / 0.36, qm = (t - 183.38) / 0.38; this.alw.style.opacity = qa > 0 ? 1 : 0;
+      const rp = ((t - T(179.8)) / 1.1) % 1; this.ring.setAttribute('cx', xt.toFixed(1)); this.ring.setAttribute('cy', yt.toFixed(1)); this.ring.setAttribute('r', (16 + 26 * rp).toFixed(1)); this.ring.style.opacity = (vis * (1 - rp)).toFixed(3);
+      const sp = ((t - T(182.8)) / 1.6) % 1, sx = PX[0] + (PX[3] - PX[0]) * sp; this.shim.setAttribute('cx', sx.toFixed(1)); this.shim.setAttribute('cy', priceY(sx).toFixed(1));
+      this.shim.style.opacity = t > T(182.8) ? (0.85 * Math.sin(Math.PI * sp) * cl((t - T(182.8)) / 0.3)).toFixed(3) : 0; }
+    put(this.cUp, t, T(180.09), null, { from: 0.5, dy: 20 }, 0, bob(t, 3, 3.2));   // "up"
+    put(this.cDn, t, T(181.35), null, { from: 0.5, dy: 20 }, 0, bob(t, 3, 3.2, 1.5));   // "down"
+    { const qa = (t - (c.always - 0.1)) / 0.36, qm = (t - T(182.95)) / 0.38; this.alw.style.opacity = qa > 0 ? 1 : 0;   // "always", then "movement"
       st(this.wA, qa <= 0 ? 0 : cl(qa * 2), 0, 0, qa <= 0 ? 1.4 : 1.4 - 0.4 * eo(qa));
       st(this.wM, qm <= 0 ? 0 : cl(qm * 2), 0, 22 * (1 - eo(qm)), (qm <= 0 ? 0.6 : 0.6 + 0.4 * eb(qm)) * (1 + 0.015 * Math.sin(2 * Math.PI * t / 2))); }
   } };

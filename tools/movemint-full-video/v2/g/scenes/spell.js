@@ -37,7 +37,7 @@ S.spell = {
   },
   draw(t, c) {
     fade(this.lab, t, c.t0 + 0.2, 1e9, 0.4, 16);
-    const bo = eo((t - c.t0 - 0.2) / 0.35), lift = bob(t, 3, 3.4, 0);     // the empty board settles in, then floats as one piece
+    const bo = eo((t - c.t0) / 0.35), lift = bob(t, 3, 3.4, 0);           // the empty board settles in with the dissolve (no letters yet), then floats as one piece
     this.T.forEach((o, i) => {
       o.t.style.opacity = bo.toFixed(3); o.t.style.transform = `translateY(${(lift + 18 * (1 - bo)).toFixed(1)}px) scale(${(0.94 + 0.06 * bo).toFixed(3)})`;
       const q = (t - this.at[i]) / 0.34;                                 // the flip: falls forward onto the tile, a small spring at the end

@@ -7,6 +7,9 @@ MINT_PREVIEW=1 python3 mint/_build/clone.py <slug> <dir>  writes a private previ
 Each client is one file, mint/_build/clients/<slug>.json:
   {"slug": "zizi", "name": "Zizi", "buy": "https://app.movemint.vip/buy/zizi", "group": "", "socials": {"tiktok": "", ...}}
 (`_demo.json` is the template preview, never published.)
+Optional (1 Dec 2026, first used for Susan): "join" (their app.movemint.vip/join/<code> link, for Android and web users who want to
+join before buying), "site": {"url", "label"} (a button back to their own website, in the menu and the footer), "brand" (their
+business name, in the footer line).
 
 The page is MTG's own page (build.page()), with every MTG part swapped, each swap checked so a change to MTG's page can never
 leak his links into a client copy:
@@ -31,6 +34,9 @@ def load(slug):
     assert re.fullmatch(r'[a-z0-9]{2,24}', C['slug']), 'slug: letters and numbers only'
     assert re.match(r'^https://app\.movemint\.vip/\S+$', C['buy']), 'buy link must be an app.movemint.vip link'
     C.setdefault('group', ''); C.setdefault('socials', {}); C.setdefault('ios', ''); C.setdefault('sample', False)
+    C.setdefault('join', ''); C.setdefault('site', {}); C.setdefault('brand', '')
+    assert not C['join'] or re.match(r'^https://app\.movemint\.vip/join/\S+$', C['join']), 'join: their app.movemint.vip/join/<code> link'
+    assert not C['site'] or re.match(r'^https://\S+$', C['site'].get('url', '')), 'site: {"url": "https://...", "label": "..."}'
     assert not C['ios'] or re.match(r'^https://\S+$', C['ios']), 'ios: their MoveMint World iPhone app invite link (https://...)'
     return C
 
@@ -133,6 +139,18 @@ def page(C):
         s = swap(s, 'Watch Part 1 (5:11)</button></div>', f'Watch Part 1 (5:11)</button><a class="btn btn-ghost" {I}>{ph}iPhone App</a></div>')
         s = swap(s, 'The MoveMint World app is on the App Store for iPhone and iPad.', f'The MoveMint World app is on the App Store for iPhone and iPad: <a class="lk" {I}>get it with {B.esc(NS)} invite</a>.')
         s = swap(s, '<span class="lbl">Copy Invite Link</span></button>', f'<span class="lbl">Copy Invite Link</span></button><a class="btn btn-ghost" {I}>{ph}<span class="lbl">Get The iPhone App</span></a>')
+    # ---- their join link (Android and web users, or anyone who wants to join before buying): app.movemint.vip/join/<code>
+    if C['join']:
+        J = f'href="{B.esc(C["join"])}" target="_blank" rel="sponsored noopener"'
+        us = B.ic('users')
+        s = swap(s, f'<a href="{order}">{B.ic("link")}Get Your Own Website Like This</a>', f'<a {J}>{us}Join MoveMint (Android And Web)</a><a href="{order}">{B.ic("link")}Get Your Own Website Like This</a>')
+        s = swap(s, '\n  <p class="micro">', f'\n  <p class="iosl">{us}<span>On Android or the web, or want to join first and buy later? <a class="lk" {J}>Join MoveMint with {B.esc(NS)} invite</a></span></p>\n  <p class="micro">')
+        s = swap(s, 'On Android, use the web app at app.movemint.vip in your phone&#x27;s browser:', f'On Android, use the web app at app.movemint.vip in your phone&#x27;s browser (<a class="lk" {J}>join with {B.esc(NS)} invite</a>):')
+        s = swap(s, '<span class="lbl">Copy Invite Link</span></button>', f'<span class="lbl">Copy Invite Link</span></button><a class="btn btn-ghost" {J}>{us}<span class="lbl">Join MoveMint (Android And Web)</span></a>')
+    # ---- a button back to their own website (menu and footer)
+    if C['site']:
+        W = f'href="{B.esc(C["site"]["url"])}" target="_blank" rel="noopener me"'; lab = B.esc(C['site'].get('label') or 'My Website')
+        s = swap(s, f'<a href="{order}">{B.ic("link")}Get Your Own Website Like This</a>', f'<a {W}>{B.ic("home")}{lab}</a><a href="{order}">{B.ic("link")}Get Your Own Website Like This</a>')
     # ---- the live sample of the template (mint/yourname): it says so, and its buttons use MTG's own invite link
     if C['sample']:
         s = swap(s, '<main id="main">', f'<main id="main">\n<div class="sample-bar"><div class="wrap">{B.ic("spark")}<span><b>Sample Page.</b> Every copy looks like this, with your name and your buy link on every button. On this sample, the buttons use MTG\'s invite link.</span><a class="btn btn-gold cta-sm" href="{order}"><span class="lbl">Get Yours</span>{B.ic("arrow", "go")}</a></div></div>')
@@ -147,13 +165,16 @@ def footer(C, order):
     socs = [(f'<li><a href="{esc(C["group"])}" target="_blank" rel="noopener">{ic("users")}WhatsApp Group</a></li>') if C['group'] else '']
     socs += [f'<li><a href="{esc(C["socials"][k])}" target="_blank" rel="noopener me">{ic(k if k != "instagram" else "users")}{t}</a></li>' for k, t in SOC if C['socials'].get(k)]
     socs = ''.join(socs)
+    site = (f'<a class="btn btn-gold cta-sm mysite" href="{esc(C["site"]["url"])}" target="_blank" rel="noopener me">{ic("home")}<span class="lbl">{esc(C["site"].get("label") or "My Website")}</span>{ic("arrow", "go")}</a>' if C['site'] else '')
+    who = esc(N) + (f' · {esc(C["brand"])}' if C['brand'] else '')
     return f'''<footer class="foot"><div class="wrap">
  <img class="flogo" src="{B.a('/mint/img/movemint-logo-192.webp')}" width="96" height="96" alt="MoveMint logo" loading="lazy" decoding="async">
  {f'<ul class="socs" aria-label="Follow {esc(N)}">{socs}</ul>' if socs else ''}
- <p class="slog">{esc(N)} · MoveMint Guide</p>
+ {site}
+ <p class="slog">{who} · MoveMint Guide</p>
  <a class="ownsite" href="{order}"><span>{ic('spark')}Want a website like this, with your own buy link on every button?</span><span class="btn btn-ghost cta-sm">{ic('link')}<span class="lbl">Get Your Own MoveMint Website</span></span></a>
  <div class="fl"><span>Official MoveMint website, for reference: <a href="https://movemint.vip" target="_blank" rel="noopener">movemint.vip</a></span></div>
- <p class="fine">© 2026 {esc(N)}. An independent guide by a MoveMint member, not official MoveMint material. Education only, not financial advice. Always do your own research.</p>
+ <p class="fine">© 2026 {who}. An independent guide by a MoveMint member, not official MoveMint material. Education only, not financial advice. Always do your own research.</p>
 </div></footer>'''
 
 CSS = ('.ownweb{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:12px 14px;border-radius:14px;background:rgba(203,251,97,.06);box-shadow:inset 0 0 0 1px rgba(203,251,97,.3);color:var(--soft);font-size:.95rem;line-height:1.5}'
@@ -163,7 +184,8 @@ CSS = ('.ownweb{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;pad
        '.sample-bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-block:12px;color:var(--soft);font-size:.92rem;line-height:1.45}'
        '.sample-bar .wrap>.ic{flex:none;width:18px;height:18px;color:var(--gold)}.sample-bar span{flex:1 1 220px;min-width:0}.sample-bar b{color:var(--text)}'
        '.iosl{display:flex;align-items:flex-start;gap:8px;margin:14px 0 0;color:var(--soft);font-weight:700;font-size:.95rem;line-height:1.45}'
-       '.iosl .ic{flex:none;width:18px;height:18px;margin-top:2px;color:var(--lime)}.iosl span{min-width:0}')
+       '.iosl .ic{flex:none;width:18px;height:18px;margin-top:2px;color:var(--lime)}.iosl span{min-width:0}'
+       '.foot .mysite{margin:6px auto 14px;display:inline-flex}')
 
 # MTG may only appear in these places on a client page: shared code names, his order form, his YouTube channel's founder call.
 ALLOWED = [r"location\.hostname==='mtgtribe\.com'", r'window\.MTGV', r'MTG_PREVIEW', r'mtg-player', r'__mtgUD', r'class="vid mtgp', r'\.mtgp', r'"mtgp"', r'mtgp\b']

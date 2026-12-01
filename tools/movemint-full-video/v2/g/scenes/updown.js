@@ -98,14 +98,15 @@
     this.dp = [...Array(5)].map(() => { const d = el('coin ud-coin', ''); d.dataset.deco = ''; return d; });
   }, draw(t, c) {
     // ---- chart: enters big and centred, draws up, comes down, wiggles, then shrinks to the top ----
-    const tUp = c.t0 + 0.22, mv = eio((t - (c.buysell + 0.82)) / 0.5);
+    // the price box opens the scene with the dissolve from Scott (well in by t0); the line starts to draw up as he fades out
+    const tIn = c.t0 - 0.28, tUp = c.t0 + 0.04, mv = eio((t - (c.buysell + 0.82)) / 0.5);
     const h = CH_.h0 + (CH_.h1 - CH_.h0) * mv, top = CH_.y0 + (CH_.y1 - CH_.y0) * mv, Y = v => VY(v, h);
     this.ch.style.height = h.toFixed(1) + 'px'; this.ch.style.top = top.toFixed(1) + 'px'; this.svg.setAttribute('height', h.toFixed(1));
     this.gl.forEach((g, k) => { const y = (100 + k * (h - 154) / 3).toFixed(1); g.setAttribute('y1', y); g.setAttribute('y2', y); });
-    const ce = env(t, tUp, null, { dur: 0.45, from: 0.92, dy: 30 }); st(this.ch, ce.o, 0, ce.y, ce.s);
-    fade(this.pr, t, tUp + 0.1, 1e9, 0.35);
+    const ce = env(t, tIn, null, { dur: 0.45, from: 0.92, dy: 30 }); st(this.ch, ce.o, 0, ce.y, ce.s);
+    fade(this.pr, t, tIn + 0.1, 1e9, 0.35);
     // drawing progress in segments: rise 0..3, fall 3..5, then one wiggle per trade
-    const W = [[tUp + 0.02, 0, 3, 0.22], [c.down + 0.04, 3, 5, 0.52], [c.buysell - 0.18, 5, 6, 0.26], [c.buysell + 0.14, 6, 7, 0.26], [c.buysell + 0.46, 7, 8, 0.26]];
+    const W = [[tUp, 0, 3, 0.4], [c.down + 0.04, 3, 5, 0.52], [c.buysell - 0.18, 5, 6, 0.26], [c.buysell + 0.14, 6, 7, 0.26], [c.buysell + 0.46, 7, 8, 0.26]];
     let s = 0; W.forEach(([a, s0, s1, d]) => { if (t >= a) s = s0 + (s1 - s0) * eio((t - a) / d); });
     const pt = k => { const i = Math.min(Math.floor(k), P.length - 2), f = k - i, a = P[i], b = P[i + 1]; return [a[0] + (b[0] - a[0]) * f, Y(a[1] + (b[1] - a[1]) * f)]; };
     this.sg.forEach((g, i) => { const f = cl(s - i); if (f <= 0) { g.setAttribute('d', ''); return; }

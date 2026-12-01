@@ -39,7 +39,7 @@ S.pump = {
       .pp-glow{position:absolute;width:190px;height:190px;border-radius:50%;pointer-events:none}`);
     // head keyframes (time, x): the steps of the line land on Scott's words
     this.T0 = c.hype - 0.53; this.TD = 0.95; this.K = [[this.T0 + this.TD, 96], [c.up - 0.2, 250], [c.up + 0.45, 300], [c.p1, 333], [c.p2, 388], [c.p3, 443], [c.p3 + 0.42, 470], [c.sell, 493],
-      [c.sell + 0.4, 512], [64.75, 600], [c.d1, 674], [c.d2, 745], [c.d3, 815], [c.d3 + 0.55, 842]];
+      [c.sell + 0.4, 512], [c.sell + 2.388, 600], [c.d1, 674], [c.d2, 745], [c.d3, 815], [c.d3 + 0.55, 842]];
     { const K = this.K, n = K.length, d = [], m = [];                  // Fritsch-Carlson tangents: smooth, never overshooting
       for (let k = 0; k < n - 1; k++) d.push((K[k + 1][1] - K[k][1]) / (K[k + 1][0] - K[k][0]));
       m[0] = 0; m[n - 1] = 0; for (let k = 1; k < n - 1; k++) m[k] = d[k - 1] * d[k] <= 0 ? 0 : (d[k - 1] + d[k]) / 2;
@@ -103,10 +103,10 @@ S.pump = {
     this.area.setAttribute('d', P.length > 1 ? d + ` L ${P[P.length - 1][0].toFixed(1)} 1125 L 96 1125 Z` : 'M0 0');
     if (P.length) { const L = P[P.length - 1][0] + 2 - 90, st = this.hg.children; this.hg.setAttribute('x2', (90 + L).toFixed(1));
       st[1].setAttribute('offset', Math.min(90 / L, .5).toFixed(4)); st[2].setAttribute('offset', Math.max(1 - 75 / L, .5).toFixed(4)); }
-    const lo = eo((t - c.t0 - 0.2) / 0.45); this.ln.style.opacity = lo; this.gl.style.opacity = 0.5 * lo; this.area.style.opacity = lo; this.grid.style.opacity = lo;
+    const lo = eo((t - c.t0 + 0.3) / 0.45); this.ln.style.opacity = lo; this.gl.style.opacity = 0.5 * lo; this.area.style.opacity = lo; this.grid.style.opacity = lo;
 
-    // label
-    fade(this.lab, t, c.t0 + 0.2, 1e9, 0.4, 18);
+    // label (the opening builds with the dissolve from Scott: label, grid, coin and crowd are well in by t0)
+    fade(this.lab, t, c.t0 - 0.3, 1e9, 0.4, 18);
 
     // causes: pop in big and centred, then glide up into the row (the third one bows out first)
     const glide = (d, k, tIn, tG) => {
@@ -118,14 +118,14 @@ S.pump = {
       this.wh.style.opacity = (o * (1 - x)).toFixed(3); this.wh.style.transform = `translateY(${(bob(t, 4, 3.2, 3.1) + 26 * x).toFixed(1)}px) scale(${(s * (1 - 0.15 * x)).toFixed(3)})`; }
 
     // the coin rides the head of the line; it tumbles on the way down
-    const hx = this.headX(t), hy = this.yOf(hx), [co, cs] = this.ent(t, c.t0 + 0.22, 0.45, 0.3), u = cl((t - this.T0) / this.TD);
+    const hx = this.headX(t), hy = this.yOf(hx), [co, cs] = this.ent(t, c.t0 - 0.28, 0.45, 0.3), u = cl((t - this.T0) / this.TD);
     const ex = eio((u - 0.15) / 0.85), ey = eio(u / 0.85), cx = 470 + (hx - 470) * ex, cy = 600 + (hy - 600) * ey, big = 1 + 1.6 * (1 - eio(u));   // drops, then slides onto the chart
     const fall = cl((hx - 512) / 330), spin = -180 * eio(fall) + 7 * Math.sin(t * 2.4) * (1 - cl(fall * 6));
     this.coin.style.left = (cx - 45) + 'px'; this.coin.style.top = (cy - 45) + 'px'; this.coin.style.opacity = co;
     this.coin.style.transform = `scale(${(cs * big).toFixed(3)}) rotate(${spin.toFixed(1)}deg)`;
     const red = cl((hx - 516) / 30), pulse = 0.85 + 0.15 * Math.sin(t * 5);
     this.cg.style.left = (cx - 95) + 'px'; this.cg.style.top = (cy - 95) + 'px'; this.cg.style.opacity = (co * pulse).toFixed(3); this.cg.style.transform = `scale(${big.toFixed(3)})`;
-    this.oth.forEach((d, i) => { const [o, s] = this.ent(t, c.t0 + 0.34 + i * 0.06, 0.42, 0.4), x = eio((t - this.T0 + 0.1 - i * 0.02) / 0.4), out = 40 * x;   // the crowd drifts outwards as it leaves
+    this.oth.forEach((d, i) => { const [o, s] = this.ent(t, c.t0 - 0.16 + i * 0.06, 0.42, 0.4), x = eio((t - this.T0 + 0.1 - i * 0.02) / 0.4), out = 40 * x;   // the crowd drifts outwards as it leaves
       d.style.opacity = (o * (1 - x)).toFixed(3); d.style.transform = `translate(${(out * d.dx).toFixed(1)}px,${(out * d.dy + bob(t, 5, 2.8, i * 1.6)).toFixed(1)}px) scale(${(s * (1 - 0.3 * x)).toFixed(3)})`; });
     this.cg.style.background = `radial-gradient(circle, rgba(${Math.round(64 + 191 * red)},${Math.round(228 - 151 * red)},${Math.round(168 - 74 * red)},.55), transparent 65%)`;
 

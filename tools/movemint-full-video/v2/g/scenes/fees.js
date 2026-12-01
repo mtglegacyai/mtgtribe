@@ -2,7 +2,8 @@
 // A: crypto is traded all over the world (big globe), the globe becomes the Market; a wallet and the market trade MINT,
 //    every trade drops a FEE coin into a jar (Transaction Fee, Gas Fee).
 // B: just like a card payment at the grocery store, where the card company takes a fee.
-// C: usually those gas fees are collected by the developer's vault and kept as profit.
+// C: these gas fees (a chip and a row of FEE coins) are collected: the coins fly one by one into a ring, the developer's vault arrives
+//    on "developer" behind the ring, swallows the coins, locks, and KEEPS IT AS PROFIT lands on "retained".
 (() => {
   const st = (d, o, x = 0, y = 0, s = 1, r = 0, pre = '') => { d.style.opacity = cl(o).toFixed(3); d.style.transform = `${pre}translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(3)}) rotate(${r.toFixed(2)}deg)`; };
   // entrance (spring pop, optional slide) and exit (eased fade, slight shrink) envelope
@@ -24,8 +25,9 @@
   const SLOTS = [[120, 208], [320, 208], [20, 208], [420, 208], [220, 208], [270, 130], [170, 130], [370, 130], [70, 130], [220, 52], [120, 52], [320, 52]];
   const GLOBE = { cx: 470, cy: 520, fs: 340 };
   const ROWX = i => 470 + (i - 3.5) * 104, ORDER = [3, 4, 2, 5, 1, 6, 0, 7];
-  const ROW0 = 638, ROW1 = 252, CH0 = 500, CH1 = 128;          // coin row and its chip: centred first, then up
+  const ROW0 = 644, ROW1 = 252, CH0 = 512, CH1 = 128;          // coin row and its chip: centred first, then up
   const VLT = { x: 190, y: 476, w: 560, h: 604 }, DOOR = { cx: 470, cy: 476 + 40 + 180 };
+  const RING = { r: 112, s: 0.84 }, RA = i => (247.5 - 45 * i) * Math.PI / 180;   // the collected coins: a ring inside the door, left coins on the left
 
   S.fees = { build(c) {
     css(`
@@ -88,7 +90,7 @@
     this.cGas = el('chip l', '<span class="e">⛽</span>Gas Fee', { fontSize: '46px', lineHeight: '1.12' }); center(this.cGas, 470, 1062);
     // ---- B: the card payment ----
     this.cc = el('fe-cc', '<div class="emv"></div><svg class="nfc" width="60" height="70" viewBox="0 0 60 70"><g fill="none" stroke="rgba(70,42,4,.7)" stroke-width="6" stroke-linecap="round"><path d="M10 20 Q20 35 10 50"/><path d="M24 12 Q38 35 24 58"/><path d="M38 4 Q56 35 38 66"/></g></svg><div class="num">•••• •••• ••••</div><div class="shine"></div>');
-    pos(this.cc, 470 - 220, 540 - 139); this.shine = this.cc.querySelector('.shine');
+    pos(this.cc, 470 - 220, 540 - 139); this.shine = this.cc.querySelector('.shine'); this.cc.dataset.grp = 'jar';   // it dissolves in over the fading jar
     this.store = el('card fe-box', '<div class="fe-em" style="font-size:112px">🛒</div><div class="fe-t" style="font-size:44px">Groceries</div>', { width: '282px', height: '292px' }); pos(this.store, 565, 196);
     this.pay = el('a fe-pay', 'Pay'); center(this.pay, 474, 278);
     this.svgB = el('a', `<svg width="940" height="1175" viewBox="0 0 940 1175"><defs><linearGradient id="feB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd56b"/><stop offset="1" stop-color="#ffd56b" stop-opacity=".55"/></linearGradient></defs>
@@ -103,36 +105,36 @@
     // ---- C: the developer keeps it ----
     this.cGas2 = el('chip g', '<span class="e">⛽</span>Gas Fees', { fontSize: '46px' }); center(this.cGas2, 470, CH1);
     this.slots = ORDER.map((_, i) => { const d = el('fe-slot'); d.dataset.deco = 1; at(d, ROWX(i), ROW1, 96, 96); return d; });
-    this.row = [...Array(8)].map(() => { const d = el('coin fe-coin', 'FEE', { width: '96px', height: '96px' }); d.dataset.grp = 'vault'; return d; });
+    this.row = [...Array(8)].map(() => { const d = el('coin fe-coin', 'FEE', { width: '96px', height: '96px', zIndex: 3 }); d.dataset.grp = 'vault'; return d; });
     this.dglow = el('fe-glow', '', { width: '620px', height: '620px', background: 'radial-gradient(closest-side,rgba(255,213,107,.42),transparent)' }); this.dglow.dataset.deco = 1; at(this.dglow, DOOR.cx, DOOR.cy, 620, 620);
     const bolts = [...Array(10)].map((_, i) => { const a = i / 10 * 2 * Math.PI; return `<div class="bolt" style="left:${164 + 138 * Math.cos(a) - 12}px;top:${164 + 138 * Math.sin(a) - 12}px"></div>`; }).join('');
     this.vlt = el('card', `<div class="fe-door" style="left:${(VLT.w - 360) / 2 - 3}px;top:37px">${bolts}<div class="wheel"><div class="sp"></div><div class="sp" style="transform:rotate(60deg)"></div><div class="sp" style="transform:rotate(120deg)"></div></div><div class="hub"></div></div>
       <div class="fe-dev" style="top:${VLT.h - 132}px"><span class="e" style="font-size:78px">🧑‍💻</span>The Developer</div>`, { width: VLT.w + 'px', height: VLT.h + 'px', borderColor: 'rgba(255,213,107,.75)', background: 'linear-gradient(180deg,#143a31,#071814)' });
     pos(this.vlt, VLT.x, VLT.y); this.vlt.dataset.grp = 'vault'; this.wheel = this.vlt.querySelector('.wheel');
-    this.stamp = el('stamp fe-stamp', '<div class="sa">KEEPS IT</div><div class="sb">AS PROFIT</div>'); this.stamp.dataset.grp = 'vault';
+    this.stamp = el('stamp fe-stamp', '<div class="sa">KEEPS IT</div><div class="sb">AS PROFIT</div>', { zIndex: 4 }); this.stamp.dataset.grp = 'vault';
     center(this.stamp, DOOR.cx, DOOR.cy);
     // every buy and sell Scott says (buy and sell, buy and sell, buy and sell), then the market keeps trading
-    this.T = [c.buy, c.sell, c.bs[0], 138.91, c.bs[1], 139.41, c.bs[2], 139.85, 140.67, 141.95, 143.2, 144.45];
+    this.T = [c.buy, c.sell, c.bs[0], c.bs[0] + 0.32, c.bs[1], c.bs[1] + 0.25, c.bs[2], c.bs[2] + 0.23, c.fee - 0.7, c.fee + 0.58, c.gas + 0.59, c.gas + 1.84];
     this.H = this.T.map((tt, k) => { const s = tt - 0.06, nx = k + 1 < this.T.length ? this.T[k + 1] - 0.06 : 1e9, d = Math.min(0.45, nx - s);
       return { s, d, e: s + d, up: 112 + 18 * cl((d - 0.2) / 0.25), cont: nx - (s + d) < 0.05 }; });
   }, draw(t, c) {
-    const T = this.T, H = this.H, tA = c.visa - 0.45, tB = 151.0, tM = 135.7, fA = 1 - eio((t - tA) / 0.35);
+    const T = this.T, H = this.H, tA = c.visa - 0.3, tB = c.dev - 3.05, tM = c.buy - 1.06, fA = 1 - eio((t - tA) / 0.35);
     let k = -1; H.forEach((h, i) => { if (t >= h.s) k = i; });
     // a soft squash on the icon that receives the coin (BUY lands in the purse, SELL in the globe)
     let bW = 0, bM = 0; H.forEach((h, i) => { if (t >= h.e && t < h.e + 0.3) { const v = Math.sin(Math.PI * (t - h.e) / 0.3); if (i % 2) bM = Math.max(bM, v); else bW = Math.max(bW, v); } });
     // ---------- A ----------
     // the globe: big for "exchanged all over the world", then it flies into the Market card
-    { const e = env(t, c.t0 + 0.22, tA, { from: 0.5, dur: 0.5 }), m = eio((t - tM) / 0.6), b = bob(t, 4, 3.4, 1.4) * m + bob(t, 10, 3.6) * (1 - m);
+    { const e = env(t, c.t0 + 0.04, tA - 0.1, { from: 0.5, dur: 0.5 }), m = eio((t - tM) / 0.6), b = bob(t, 4, 3.4, 1.4) * m + bob(t, 10, 3.6) * (1 - m);
       const cx = GLOBE.cx + (this.gT.x - GLOBE.cx) * m, cy = GLOBE.cy + (this.gT.y - GLOBE.cy) * m + b, s = 1 + (this.gT.s - 1) * m;
       pos(this.globe, cx - this.gW / 2, cy - this.gH / 2); st(this.globe, e.o, 0, 0, s * e.s * (1 + 0.14 * bM), -6 * (1 - m) * Math.sin(t * 0.8));
       at(this.gglow, cx, cy, 760, 760); st(this.gglow, e.o * (1 - m) * (0.8 + 0.2 * Math.sin(2 * Math.PI * t / 2.4)), 0, 0, 0.4 + 0.6 * s);
       this.orbs.forEach((d, i) => { const a = 2 * Math.PI * ((t - c.t0) / 3.2 + i / 6), rx = 330 * s, ry = 100 * s, front = Math.sin(a) > 0;
         pos(d, cx + rx * Math.cos(a) - 35, cy + ry * Math.sin(a) - 35); d.style.zIndex = front ? 3 : 1;
-        st(d, e.o * (1 - m) * (front ? 1 : 0.45) * cl((t - c.t0 - 0.35 - i * 0.08) / 0.3), 0, 0, (0.75 + 0.25 * Math.sin(a)) * Math.max(s, 0.3)); }); }
-    put(this.cWorld, t, c.t0 + 0.6, tM - 0.05, { from: 0.6, dy: 24, od: 0.3 }, 0, bob(t, 3, 3.6, 0.5));
-    put(this.wal, t, tM + 0.32, tA, { from: 0.7, dy: 30 }, 0, bob(t, 4, 3.4));   // after the globe has cleared its corner
+        st(d, e.o * (1 - m) * (front ? 1 : 0.45) * cl((t - c.t0 - 0.2 - i * 0.08) / 0.3), 0, 0, (0.75 + 0.25 * Math.sin(a)) * Math.max(s, 0.3)); }); }
+    put(this.cWorld, t, c.t0 + 0.92, tM - 0.05, { from: 0.6, dy: 24, od: 0.3 }, 0, bob(t, 3, 3.6, 0.5));   // on "exchanged" (t0 + 1.02)
+    put(this.wal, t, tM + 0.32, tA - 0.1, { from: 0.7, dy: 30 }, 0, bob(t, 4, 3.4));   // after the globe has cleared its corner
     this.walIcon.style.transform = `scale(${(1 + 0.14 * bW).toFixed(3)})`;
-    put(this.mkt, t, tM + 0.4, tA, { from: 0.85, dy: 0 }, 0, bob(t, 4, 3.4, 1.4));
+    put(this.mkt, t, tM + 0.4, tA - 0.1, { from: 0.85, dy: 0 }, 0, bob(t, 4, 3.4, 1.4));
     this.orb.forEach((d, i) => { const a = 2 * Math.PI * ((t - c.t0) / 2.6 + i / 3); pos(d, 141 + 104 * Math.cos(a) - 8, 88 + 30 * Math.sin(a) - 8); d.style.opacity = (cl((t - tM - 0.55) / 0.3) * (Math.sin(a) > -0.2 ? 1 : 0.35)).toFixed(3); });
     // the MINT coin on every trade: BUY = market to wallet, SELL = wallet to market; quick trades ping-pong without a pause
     if (k >= 0 && t < tA + 0.4) { const h = H[k], buy = k % 2 === 0, A = buy ? this.pM : this.pW, B = buy ? this.pW : this.pM, q = cl((t - h.s) / h.d), e = eio(q);
@@ -142,7 +144,7 @@
       st(this.mint, Math.min(fin, fout) * fA, 0, 0, 0.55 + 0.45 * Math.sin(Math.PI * e)); }
     else st(this.mint, 0);
     // BUY and SELL chips: the one Scott says lights up (glow, full colour, a small pulse), the other rests dimmed
-    { const ea = env(t, H[0].s - 0.1, tA, { from: 0.5 }); let L = 0, sw = 0;
+    { const ea = env(t, H[0].s - 0.1, tA - 0.2, { from: 0.5 }); let L = 0, sw = 0;   // they leave first, so the card can dissolve in
       if (k >= 0) { const tg = k % 2, pv = k > 0 ? (k - 1) % 2 : 0; L = pv + (tg - pv) * eio((t - H[k].s) / 0.14); sw = Math.sin(Math.PI * cl((t - H[k].s) / 0.3)); }
       [[this.aBuy, 1 - L, k >= 0 && k % 2 === 0, '203,251,97'], [this.aSell, L, k % 2 === 1, '255,213,107']].forEach(([d, lit, on, rgb]) => {
         st(d, ea.o * (0.32 + 0.68 * lit), 0, 0, ea.s * (0.9 + 0.1 * lit + (on ? 0.06 * sw : 0)));
@@ -161,40 +163,47 @@
     put(this.cFee, t, c.fee - 0.1, tA, { from: 0.6, dy: 24 });
     put(this.cGas, t, c.gas - 0.1, tA, { from: 0.6, dy: 24 });
     // ---------- B ----------
-    const fB = 1 - eio((t - tB) / 0.35);
-    { const tin = c.visa - 0.1, q = (t - tin) / 0.5, e = env(t, tin, tB, { from: 0.7, dur: 0.5 }), m = eio((t - 147.95) / 0.5);
-      const flip = q <= 0 ? 75 : 75 * (1 - eo(q)), nudge = 16 * Math.sin(Math.PI * cl((t - 149.0) / 0.35));
+    const fB = 1 - eio((t - (tB - 0.12)) / 0.35);   // the pay and fee lines leave just before the cards
+    { const tin = c.visa - 0.1, q = (t - tin) / 0.5, e = env(t, tin, tB, { from: 0.7, dur: 0.5 }), m = eio((t - (c.shop - 0.35)) / 0.5);
+      const flip = q <= 0 ? 75 : 75 * (1 - eo(q)), nudge = 16 * Math.sin(Math.PI * cl((t - (c.shop + 0.58)) / 0.35));
       const x = (236 - 470) * m + nudge, y = (342 - 540) * m + bob(t, 5, 3.2), s = e.s * (1.25 - 0.59 * m);
       st(this.cc, e.o, x, y, s, -4 + 4 * m, `perspective(1400px) rotateY(${flip.toFixed(1)}deg) `);
-      this.shine.style.transform = `translateX(${(-200 + 820 * eio((t - 147.32) / 0.7)).toFixed(0)}px) rotate(18deg)`; }
+      this.shine.style.transform = `translateX(${(-200 + 820 * eio((t - (c.visa + 1.02)) / 0.7)).toFixed(0)}px) rotate(18deg)`; }
     put(this.store, t, c.shop - 0.1, tB, { from: 0.7, dx: 60 }, 0, bob(t, 4, 3.4, 0.8));
     put(this.pay, t, c.shop + 0.42, tB, { from: 0.6, dy: 14 });
     { const dp = eo((t - (c.shop + 0.35)) / 0.4); this.pPay.setAttribute('d', `M396 342 L${(396 + 148 * dp).toFixed(1)} 342`); this.pPay.style.opacity = dp > 0 ? fB : 0;
       this.pPayH.style.opacity = (cl((dp - 0.8) / 0.2) * fB).toFixed(3);
       this.flow.forEach((f, i) => { const ph = ((t - c.shop) / 0.9 + i / 3) % 1; f.setAttribute('cx', (402 + 136 * ph).toFixed(1)); f.setAttribute('cy', 342); f.style.opacity = dp >= 1 ? (Math.sin(Math.PI * ph) * fB).toFixed(3) : 0; });
-      const db = eo((t - 149.45) / 0.4); this.pBr.setAttribute('d', `M474 380 L474 ${(380 + 310 * db).toFixed(1)}`); this.pBr.style.opacity = db > 0 ? fB : 0; }
-    const eco = put(this.co, t, 149.38, tB, { from: 0.7, dy: 40 });
-    const land = 150.35, plus = env(t, 150.32, null, { from: 0.5, dur: 0.35 }); st(this.coPlus, plus.o, 0, 0, plus.s);
+      const db = eo((t - (c.vfee - 0.53)) / 0.4); this.pBr.setAttribute('d', `M474 380 L474 ${(380 + 310 * db).toFixed(1)}`); this.pBr.style.opacity = db > 0 ? fB : 0; }
+    const eco = put(this.co, t, c.vfee - 0.6, tB, { from: 0.7, dy: 40 });
+    const land = c.vfee + 0.37, plus = env(t, c.vfee + 0.34, null, { from: 0.5, dur: 0.35 }); st(this.coPlus, plus.o, 0, 0, plus.s);
     st(this.coGlow, (0.3 + 0.7 * (t >= land ? Math.exp(-(t - land) / 0.4) : 0)) * Math.min(eco.o, 1));
-    if (t >= 149.75 && t < land + 0.16) { const qa = cl((t - 149.75) / 0.16), q2 = cl((t - 149.9) / 0.45), qs = cl((t - land) / 0.16);
+    if (t >= c.vfee - 0.23 && t < land + 0.16) { const qa = cl((t - (c.vfee - 0.23)) / 0.16), q2 = cl((t - (c.vfee - 0.08)) / 0.45), qs = cl((t - land) / 0.16);
       pos(this.vc, 474 - 48, 424 + (800 - 424) * q2 * q2 - 48); st(this.vc, eo(qa) * (1 - qs), 0, 0, (0.5 + 0.5 * eb(qa)) * (1 - 0.6 * qs)); }
     else st(this.vc, 0);
     // ---------- C ----------
-    const up = eio((t - 153.1) / 0.5);
-    put(this.cGas2, t, 151.4, null, { from: 0.6, dy: 20 }, 0, (CH0 - CH1) * (1 - up) + bob(t, 3, 3.6));
-    const ev = put(this.vlt, t, 153.45, null, { from: 0.75, dy: 70, dur: 0.45 });
+    // Scott: "these gas fees (151.6) are typically (152.55) collected (153.16) by the developer (c.dev) of the currency and retained (c.keep)"
+    const tG = c.dev - 2.9, tCol = c.dev - 1.43, tAbs = c.dev + 0.3, up = eio((t - tCol) / 0.5);
+    put(this.cGas2, t, tG, null, { from: 0.6, dy: 20 }, 0, (CH0 - CH1) * (1 - up) + bob(t, 3, 3.6));
+    const ev = put(this.vlt, t, c.dev - 0.1, null, { from: 0.8, dy: 40, dur: 0.45 });   // The Developer arrives on "developer", after the coins are collected
     let lastIn = -9;
-    this.row.forEach((d, i) => { const j = ORDER.indexOf(i), tin = 151.55 + i * 0.13, ts = 153.95 + j * 0.26, q = cl((t - ts) / 0.6), x0 = ROWX(i), y0 = ROW1 + (ROW0 - ROW1) * (1 - up);
-      if (t >= ts + 0.6) lastIn = Math.max(lastIn, ts + 0.6);
-      if (t < ts) { const e = env(t, tin, null, { from: 0.4, dy: -30 }), wv = 18 * Math.sin(Math.PI * cl((t - 152.45 - i * 0.06) / 0.45)); pos(d, x0 - 48, y0 - 48); st(d, e.o, e.x, e.y + bob(t, 3, 2.8, i * 0.7) - wv, e.s); }
-      else { const x = x0 + (DOOR.cx - x0) * eio(q), y = ROW1 + (DOOR.cy - ROW1) * Math.pow(q, 1.7) - 36 * Math.sin(Math.PI * cl(q * 1.4)) * (1 - q);
-        pos(d, x - 48, y - 48); st(d, 1 - eio((q - 0.68) / 0.32), 0, 0, 1 - 0.5 * q); }
+    this.row.forEach((d, i) => { const j = ORDER.indexOf(i), tin = tG + 0.35 + i * 0.07, ts = tCol + 0.33 + j * 0.08, land = ts + 0.5, ta = tAbs + (7 - i) * 0.06;
+      const x0 = ROWX(i), y0 = ROW1 + (ROW0 - ROW1) * (1 - up), by = bob(t, 3, 2.8, i * 0.7), rx = DOOR.cx + RING.r * Math.cos(RA(i)), ry = DOOR.cy + RING.r * Math.sin(RA(i));
+      if (t >= ta + 0.42) lastIn = Math.max(lastIn, ta + 0.42);
+      if (t < ts) { const e = env(t, tin, null, { from: 0.4, dy: -30 }), wv = 18 * Math.sin(Math.PI * cl((t - (c.dev - 2.0) - i * 0.05) / 0.45)); pos(d, x0 - 48, y0 - 48); st(d, e.o, e.x, e.y + by - wv, e.s); }
+      else if (t < ta) { // "collected": one by one into the ring, a small hop, then a soft landing pop
+        const q = cl((t - ts) / 0.5), x = x0 + (rx - x0) * eio(q), y = y0 + by * (1 - q) + (ry - y0) * Math.pow(q, 1.7) - 36 * Math.sin(Math.PI * cl(q * 1.4)) * (1 - q);
+        const pop = 1 + 0.08 * Math.sin(Math.PI * cl((t - land) / 0.25));
+        pos(d, x - 48, y - 48); st(d, 1, 0, 0, (1 - (1 - RING.s) * eio(q)) * pop); }
+      else { // the ring swirls into the door: round and in, smaller, gone
+        const q = eio((t - ta) / 0.42), a = RA(i) + 2.1 * q, r = RING.r * (1 - q);
+        pos(d, DOOR.cx + r * Math.cos(a) - 48, DOOR.cy + r * Math.sin(a) - 48); st(d, 1 - eio((t - ta - 0.2) / 0.22), 0, 0, RING.s * (1 - 0.55 * q)); }
       st(this.slots[i], t < ts ? 0 : 0.9 * eo((t - ts) / 0.4)); });
     const dp = t >= lastIn ? Math.exp(-(t - lastIn) / 0.3) : 0;
     st(this.dglow, Math.min(ev.o, 1) * (0.32 + 0.12 * Math.sin(2 * Math.PI * t / 2.2) + 0.5 * dp), 0, 0, 1 + 0.06 * dp);
-    this.wheel.style.transform = `rotate(${(150 * eio((t - 156.15) / 0.7)).toFixed(1)}deg)`;
-    { const q = (t - (c.keep - 0.1)) / 0.24; if (q <= 0) st(this.stamp, 0, 0, 0, 2.1, -8);
-      else { const s = 2.1 - 1.1 * eo(q) + 0.05 * Math.sin(Math.PI * cl((q - 1) / 1.2)); st(this.stamp, cl(q * 2.5), 0, 0, s, -8); } }
+    this.wheel.style.transform = `rotate(${(150 * eio((t - (c.keep - 0.35)) / 0.7)).toFixed(1)}deg)`;   // the door locks on "retained"
+    { const q = (t - (c.keep - 0.1)) / 0.24; if (q <= 0) st(this.stamp, 0, 0, 0, 1.55, -8);
+      else { const s = 1.55 - 0.55 * eo(q) + 0.05 * Math.sin(Math.PI * cl((q - 1) / 1.2)); st(this.stamp, cl(q * 2.5), 0, 0, s, -8); } }
     const sh = t > c.keep + 0.14 && t < c.keep + 0.44 ? 7 * Math.sin((t - c.keep) * 70) * (1 - (t - c.keep - 0.14) / 0.3) : 0;
     if (ev.o > 0) this.vlt.style.transform += ` translateX(${sh.toFixed(1)}px)`;
   } };

@@ -175,7 +175,7 @@ def replay_vid():
     R_ = REPLAY
     lab = f'Play: {R_["t"]} ({R_["d"]})'
     # the cover's middle holds its headline, so the play button sits on the wallet (the cover's clear spot)
-    btn = (f'<button type="button" class="vplay pulse" data-code="replay" data-src="{R_["file"]}" aria-label="{esc(lab)}"><span class="pbtn" style="left:73%;top:83%">'
+    btn = (f'<button type="button" class="vplay pulse" data-code="replay" data-src="{R_["file"]}" style="--px:73%;--py:83%" aria-label="{esc(lab)}"><span class="pbtn">'
            '<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pf"/></svg></span></button>')
     fig = laptop('replay-video', btn, cover_img(R_['cover'], 'MoveMint replay: not another crypto deal, stocks dropped into your own wallet'),
                  R_['t'], 'Paul, Scott and Peter on Zoom · 30 Nov 2026 · ' + R_['d'], 'New Replay', 'o')

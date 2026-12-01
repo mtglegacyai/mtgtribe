@@ -146,6 +146,13 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
   pays $30 in USDT (BEP20). **Sixth client, Movewithbin** (Binyam, live 1 Dec 2026, mtgtribe.com/mint/movewithbin): YouTube @ClickBaitPaysDaily,
   Telegram @binontg, his ClickBaitPays link (`cbp`); photo to come; pays $30 in USDT (BEP20). His Zoom recording card (MoveMint Overview, with
   passcode; template option `zoom`) is on HIS page only (MTG, 1 Dec 2026: "Never put it on my website or other client websites"). Client letters end "My ... address for the $30 is in my next message below 👇" (MTG sends it himself).
+  **Seventh client, KryptoKingJack** (Jackson Armstrong Jr, live 1 Dec 2026, mtgtribe.com/mint/kryptokingjack): photo, iPhone link BL-RT2S, Facebook,
+  YouTube, Telegram, Instagram; no group yet; pays $30 in USDT (TRC20). Names longer than 12 letters shrink in the header (`LONG` in clone.py).
+  **The live call replay on MTG's /mint (MTG, 1 Dec 2026):** the 30 Nov replay (36:54, Paul Capuano, Scott, Peter) plays in the laptop where the
+  founder call was, with the free ChatGPT's thumbnail as its cover (MTG: it "beats you 10-0"), 15 key moments, its own VideoObject and video
+  sitemap entry; the founder call is now a smart button that plays in the page's pop-up laptop. The MP4 is on R2 (bucket bitcoinwealth-media,
+  folder mint/, media.bitcoinwealthpays.com; too big for Pages). MTG's page only (`OWN` in build.py): "if I like what I see, I may ask you to put
+  it on my clients websites as well, except Bin's because he already has it as a Zoom button".
   **Second client, Aston** (live 30 Nov 2026, MTG: "Put it live"): mtgtribe.com/mint/aston (`aston.json`; MTG chose the short address and name,
   his buy link stays app.movemint.vip/buy/successwithaston), iPhone link BL-EV5M, his Telegram t.me/successwithaston in the footer; no WhatsApp
   number or photo on the page. He pays $30 in SOL (MTG sends his Solana address).

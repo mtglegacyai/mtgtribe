@@ -483,3 +483,5 @@ button.ytcta:hover,button.ytcta:focus-visible{transform:translateY(-2px);box-sha
 button.ytcta:hover .yc-th img{transform:scale(1.05)}
 button.ytcta:hover .yc-go .ic,button.ytcta:focus-visible .yc-go .ic{transform:translateX(5px)}
 button.ytcta:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+/* a cover can name its own spot for the play button (--px, --py on the button, as on /bw) when its middle holds the headline */
+.vplay[style] .pbtn{left:var(--px,50%);top:var(--py,50%)}

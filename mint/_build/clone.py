@@ -75,6 +75,7 @@ def page(C):
     order = ORDER + '?from=' + slug
     # neutral videos, covers and posters; their buy link everywhere MTG's REF is used
     B.REF = C['buy']
+    B.OWN = False   # MTG's live call replay stays on his own page (MTG, 1 Dec 2026); copies keep the founder call in the laptop
     for k, (d, iso) in (('part1', ('5:11', 'PT5M11S')), ('part2', ('5:43', 'PT5M43S'))):    # the neutral videos and their lengths
         B.VIDEOS[k]['file'] = B.VIDEOS[k]['file'].replace('.mp4', '-neutral.mp4'); B.VIDEOS[k]['d'] = d; B.VIDEOS[k]['iso'] = iso
     for k, v in B.VIDEOS.items():

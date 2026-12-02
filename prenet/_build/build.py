@@ -29,6 +29,9 @@ PREVIEW = os.environ.get('PN_PREVIEW') == '1'
 TODAY = '2026-12-02'
 MODIFIED = '2026-12-02'
 PRIVACY = 'https://www.musathegiant.com/privacy-policy.html'
+# PRENET's registration count, from PRENET's own announcement, and that announcement's date (shown in the footer as the source).
+# MTG, 2 Dec 2026: "let's just put 100,000+" once it is real: change both here the day PRENET announces it, then build and publish.
+COUNT, COUNT_SRC = '70,000+', '29 November 2026'
 
 # MTG's Google Form: the formResponse address and each question's entry number (tools/prenet/README.md). Five answers:
 # first name, email, WhatsApp number, where the visitor came from, and the consent they gave by tapping the button.
@@ -152,7 +155,7 @@ def page():
 <section class="hero" id="top">
  <p class="tag"><i aria-hidden="true"></i>Pre-Launch · Free Registration</p>
  <h1><span class="sr">PRENET: </span>Get Your Free Place <span class="g">Before PRENET Launches.</span></h1>
- <p class="lead"><b>70,000+ already registered.</b> Watch the 93-second teaser, then claim yours.</p>
+ <p class="lead"><b>{COUNT} already registered.</b> Watch the 93-second teaser, then claim yours.</p>
  <div class="vidbox">{teaser()}</div>
  <div class="act">
   <button class="cta" type="button" data-claim>Claim My Free Place {ic('arrow', 'go')}</button>
@@ -162,7 +165,7 @@ def page():
 </section>
 </main>
 
-<footer class="foot"><p>MTG's own page as an independent PRENET member, not PRENET's official website (prenet.world). 70,000+ registrations: PRENET's update of 29 November 2026. Invited by someone else? Please use their link. <a href="{PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p></footer>
+<footer class="foot"><p>MTG's own page as an independent PRENET member, not PRENET's official website (prenet.world). {COUNT} registrations: PRENET's update of {COUNT_SRC}. Invited by someone else? Please use their link. <a href="{PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p></footer>
 
 <div class="mod" id="claim" role="dialog" aria-modal="true" aria-labelledby="m-title" hidden>
  <div class="mod-bg" data-close></div>

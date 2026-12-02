@@ -35,7 +35,9 @@ COUNT, COUNT_SRC = '70,000+', '29 November 2026'
 
 # MTG's Google Form: the formResponse address and each question's entry number (tools/prenet/README.md). Five answers:
 # first name, email, WhatsApp number, where the visitor came from, and the consent they gave by tapping the button.
-FORM = dict(action='', f=dict(name='', email='', phone='', source='', consent=''))
+# MTG's form "PRENET Leads" (made 2 Dec 2026, responder link https://forms.gle/kJx1yJUswx1v4gkr6), linked to the Sheet "PRENET Leads (Responses)"
+FORM = dict(action='https://docs.google.com/forms/d/e/1FAIpQLScDZGUZwzSDrY9eYb9C5A1399H22qKtzlOE2PH2pmV0CL6-ug/formResponse',
+            f=dict(name='entry.341298952', email='entry.1783528745', phone='entry.824124076', source='entry.237360595', consent='entry.1744393339'))
 
 def ver(rel):
     p = os.path.join(REPO, rel.lstrip('/'))
@@ -67,7 +69,7 @@ VIDEOS = {
    desc="PRENET's official 93 second teaser: members joining from every continent, one free registration, and opt-in projects such as NEX Generation Systems, Gaming and Entertainment, and Health and Lifestyle."),
  'intro': dict(file='prenet-intro.mp4', hd='prenet-intro-1080p.mp4', cover='prenet-intro', d='2:54', iso='PT2M54S', sec=174,
    t='What Is PRENET? The Official Intro', bar='PRENET · Official Intro', name='What is PRENET? The official intro video (2:54)',
-   desc="PRENET's official intro: one free registration in four structures (Matrix, Mono Line, Unilevel and Binary), 32 languages, and the projects on the way, such as NEX Generation and PAIOS."),
+   desc="PRENET's official intro: one free registration in four structures (Matrix, Unilevel, Binary and the Global Line), 32 languages, and the projects on the way, such as NEX Generation and PAIOS."),
 }
 UPLOADED = '2026-11-27T12:00:00+02:00'
 

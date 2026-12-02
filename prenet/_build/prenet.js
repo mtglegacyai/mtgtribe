@@ -114,6 +114,14 @@
     var full = cc + digits;
     return digits.length >= 6 && full.length >= 8 && full.length <= 15 ? '+' + full : '';
   }
+  /* for the Sheet: the country letters first (ZA +27 821234567), so Google Sheets always keeps it as text, never a formula or a number */
+  function sheetPhone(p) {
+    var n = p.replace(/\D/g, ''), best = '', iso = '', mine = byIso[sel ? sel.value : ''];
+    CC.forEach(function (c) { var k = String(c[2]).replace(/\D/g, ''); if (k && n.indexOf(k) === 0 && k.length > best.length) { best = k; iso = c[0]; } });
+    if (mine && best && String(mine[2]).replace(/\D/g, '') === best) iso = mine[0];
+    if (!best) { best = n.slice(0, Math.min(3, n.length - 6)); iso = 'Tel'; }
+    return iso + ' +' + best + ' ' + n.slice(best.length);
+  }
   function preview() { var p = phone(); if (hint) hint.innerHTML = p ? 'MTG will message you on <b>' + p + '</b>' : hintText; }
   fPhone.addEventListener('input', preview);
 
@@ -191,7 +199,7 @@
     busy(true);
     var stamp = new Date();
     deliver({
-      name: n, email: em.toLowerCase(), phone: ph, source: SRC,
+      name: n, email: em.toLowerCase(), phone: sheetPhone(ph), source: SRC,
       consent: 'Yes, by tapping the button: email and WhatsApp about PRENET (' + stamp.toISOString().slice(0, 16).replace('T', ' ') + ' UTC)'
     }, function (ok) {
       if (ok) { store.set('pn_lead', JSON.stringify({ n: n, t: +stamp })); success(n); }

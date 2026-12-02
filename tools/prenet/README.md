@@ -15,7 +15,8 @@ ClickBaitPays. (His first draft, a long guide page with sections and FAQs, was "
    guesses the country from the time zone, then the language, then South Africa). One line under the button gives the
    consent (POPIA: MTG may contact them about PRENET by email and WhatsApp, unsubscribe any time). X, Escape, a tap outside
    and the phone's Back button close it. mtgtribe.com/prenet#claim opens the card at once (for ads and posts).
-3. On submit: five answers go to MTG's Google Form, the card says "You're In, Name!", counts down 3 seconds and opens
+3. On submit: five answers go to MTG's Google Form (the WhatsApp number arrives as `ZA +27 821234567`: the country letters first, so
+   Google Sheets keeps it as text; a number starting with + became a formula there, tested 2 Dec 2026), the card says "You're In, Name!", counts down 3 seconds and opens
    https://prenet.world/ref/mtg (REF), so the visitor registers with MTG as sponsor. "Wait, Stay On This Page" stops the
    countdown. A returning visitor's button reads "Continue To PRENET Registration" and the card welcomes them back
    (`?new` shows the form again).
@@ -42,6 +43,11 @@ ClickBaitPays. (His first draft, a long guide page with sections and FAQs, was "
 2. From the form's public link (`.../viewform`), read each question's `entry.<number>` (the page source lists them in
    `FB_PUBLIC_LOAD_DATA_`, or use "Get pre-filled link"). The form's address with `/formResponse` at the end is `action`.
 3. Fill `FORM` in `build.py`, build, and send one test with a real email; check the row lands in the Sheet.
+
+## Connected (2 Dec 2026)
+
+MTG's form "PRENET Leads" (https://forms.gle/kJx1yJUswx1v4gkr6) feeds the Sheet "PRENET Leads (Responses)" in his Drive. Three
+test rows (TEST, TEST2, TEST3, example.com emails) were sent from the page and landed there; MTG deletes them.
 
 ## Go-live checklist
 

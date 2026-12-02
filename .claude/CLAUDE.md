@@ -68,6 +68,13 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
   `MY_STREAMS` (My Income Streams page and menu line) and its tile `tools/cbp/brand/streams/prenet-tile.webp`, the /bw menu line,
   and the PRENET lines in every llms.txt.
   prenet.world refuses automated reading, so its facts come from MTG's material only. The weekly Canton video says it "Prenet".
+- **The PRENET capture page, mtgtribe.com/prenet (MTG, 2 Dec 2026; built, waiting for his Google Form and approval):** one page in
+  PRENET's own look (ocean blue, white and gold headlines, Manrope, the gold "you" node) with PRENET's 1:33 teaser and 2:54 intro, every
+  button to a form (first name, email, WhatsApp number with a country picker, optional WhatsApp group box, required consent), the answers
+  to MTG's Google Form, "You're In" and a 5 second countdown to https://prenet.world/ref/mtg. Advertised on ClickBaitPays; the Source
+  answer carries the utm_ tags. `prenet/_build/build.py` refuses to build the live page until `FORM` holds the form's address and entry
+  numbers. Videos on R2 (bitcoinwealth-media, folder prenet/). Everything else: `tools/prenet/README.md`. Next with MTG: the Google Form
+  and Sheet, then follow-up emails from his Gmail (free, Google Apps Script), step by step.
 - Referral links carry `rel="sponsored noopener"` (PRENET, Aureus, the join links).
 
 ## MoveMint (MTG, 28 Nov 2026)

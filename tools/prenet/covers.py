@@ -5,11 +5,11 @@ python3 tools/prenet/covers.py teaser og  draws only those
 
 Writes, in the PRENET look (deep ocean blue, white and gold headline, the gold "you" node of PRENET's own explainer):
 - prenet/img/prenet-teaser-cover-1280.webp and -640.webp, prenet/img/prenet-intro-cover-1280.webp and -640.webp:
-  the page's 16:9 video covers. Text on the left, the still on the right, the middle kept clear for the play button
-  (MTG, 16 Nov 2026).
+  the page's 16:9 video covers: the clean still with a soft vignette and a calm middle for the play button, no words
+  (MTG, 2 Dec 2026: the page must be "clean, crystal clear"; the headline on the page carries the message).
 - prenet/img/og-prenet.jpg: the page's social preview, 1200x630, under 200 KB (tools/og/README.md).
 
-Stills: src/teaser-still.jpg (the teaser at 0:37, the globe of member cards) and src/intro-still.jpg (the intro at 2:17,
+Stills: src/teaser-still.jpg (the teaser at 0:38, the globe of member cards) and src/intro-still.jpg (the intro at 2:17,
 PRENET's terminal with NEX Generation, PAIOS and "?"). src/prenet-logo.png is the logo from PRENET's own presentation.
 Needs Playwright (Chromium) and the Google font Manrope. No em or en dashes anywhere."""
 import os, subprocess, sys, tempfile
@@ -135,18 +135,41 @@ SHOOT = r"""const { chromium } = require('playwright');
   await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(200); await p.screenshot({ path: dir + '/' + n + '.png' }); await p.close(); }
  await b.close(); })();"""
 
+def clean_cover(kind):
+    """A clean 16:9 cover: the still itself, a soft vignette, and a calmer middle so the gold play button stands out."""
+    from PIL import ImageDraw, ImageFilter
+    src = Image.open(os.path.join(SRC, kind + '-still.jpg')).convert('RGB')
+    w, h = 1280, 720
+    s = max(w / src.width, h / src.height)
+    im = src.resize((round(src.width * s), round(src.height * s)), Image.LANCZOS)
+    im = im.crop(((im.width - w) // 2, (im.height - h) // 2, (im.width - w) // 2 + w, (im.height - h) // 2 + h))
+    shade = Image.new('L', (w, h), 0); d = ImageDraw.Draw(shade)
+    for i in range(60):                                   # vignette: darker towards the edges
+        f = i / 60
+        d.rectangle((int(f * w * .5), int(f * h * .5), int(w - f * w * .5), int(h - f * h * .5)), fill=int(120 * (1 - f) ** 2.2))
+    spot = Image.new('L', (w, h), 0); ImageDraw.Draw(spot).ellipse((w // 2 - 190, h // 2 - 150, w // 2 + 190, h // 2 + 150), fill=70)
+    shade = Image.composite(Image.new('L', (w, h), 255), shade, Image.new('L', (w, h), 0))
+    mask = Image.eval(Image.blend(shade, spot.filter(ImageFilter.GaussianBlur(70)), .5), lambda v: min(150, v * 2))
+    out = Image.composite(Image.new('RGB', (w, h), (2, 10, 26)), im, mask)
+    for wd in (1280, 640):
+        dst = os.path.join(IMG, f'prenet-{kind}-cover-{wd}.webp')
+        out.resize((wd, wd * 9 // 16), Image.LANCZOS).save(dst, 'WEBP', quality=86, method=6)
+        print(dst, os.path.getsize(dst) // 1024, 'KB')
+
 def main(which):
     tmp = tempfile.mkdtemp(prefix='prenet-art-')
     open(os.path.join(tmp, 'shoot.js'), 'w').write(SHOOT)
     jobs = []
     for k in which:
         if k in ('teaser', 'intro'):
-            open(os.path.join(tmp, k + '.html'), 'w').write(cover_html(k)); jobs.append(f'{k}:1280:720:1.5')
+            clean_cover(k)
         elif k == 'og':
             open(os.path.join(tmp, 'og.html'), 'w').write(og_html()); jobs.append('og:1200:630:1')
+    if not jobs: return
     env = dict(os.environ, NODE_PATH=subprocess.run(['npm', 'root', '-g'], capture_output=True, text=True).stdout.strip())
     subprocess.run(['node', os.path.join(tmp, 'shoot.js'), tmp] + jobs, check=True, env=env)
-    for k in which:
+    if not jobs: return
+    for k in [k for k in which if k == 'og']:
         im = Image.open(os.path.join(tmp, k + '.png')).convert('RGB')
         if k == 'og':
             out = os.path.join(IMG, 'og-prenet.jpg')

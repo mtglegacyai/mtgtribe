@@ -31,7 +31,7 @@ MODIFIED = '2026-12-02'
 PRIVACY = 'https://www.musathegiant.com/privacy-policy.html'
 # PRENET's registration count, from PRENET's own announcement, and that announcement's date (shown in the footer as the source).
 # MTG, 2 Dec 2026: "let's just put 100,000+" once it is real: change both here the day PRENET announces it, then build and publish.
-COUNT, COUNT_SRC = '70,000+', '29 November 2026'
+COUNT, COUNT_SRC = '100,000+', '2 December 2026'   # MTG, 2 Dec 2026: "put 100,000+ in place of 70,000" (was 70,000+, PRENET's update of 29 Nov 2026)
 
 # MTG's Google Form: the formResponse address and each question's entry number (tools/prenet/README.md). Five answers:
 # first name, email, WhatsApp number, where the visitor came from, and the consent they gave by tapping the button.
@@ -167,7 +167,7 @@ def page():
 </section>
 </main>
 
-<footer class="foot"><p>MTG's own page as an independent PRENET member, not PRENET's official website (prenet.world). {COUNT} registrations: PRENET's update of {COUNT_SRC}. Invited by someone else? Please use their link. <a href="{PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p></footer>
+<footer class="foot"><p>MTG's own page as an independent PRENET member, not PRENET's official website (prenet.world). {COUNT} registrations as of {COUNT_SRC}. Invited by someone else? Please use their link. <a href="{PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p></footer>
 
 <div class="mod" id="claim" role="dialog" aria-modal="true" aria-labelledby="m-title" hidden>
  <div class="mod-bg" data-close></div>

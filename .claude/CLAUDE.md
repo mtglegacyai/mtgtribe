@@ -68,7 +68,7 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
   `MY_STREAMS` (My Income Streams page and menu line) and its tile `tools/cbp/brand/streams/prenet-tile.webp`, the /bw menu line,
   and the PRENET lines in every llms.txt.
   prenet.world refuses automated reading, so its facts come from MTG's material only. The weekly Canton video says it "Prenet".
-- **The PRENET capture page, mtgtribe.com/prenet (MTG, 2 Dec 2026; built, waiting for his Google Form and approval):** ONE clean
+- **The PRENET capture page, mtgtribe.com/prenet (MTG, 2 Dec 2026; **live since 2 Dec 2026**, connected to his Google Form "PRENET Leads" and its Sheet "PRENET Leads (Responses)"; WhatsApp numbers arrive as `ZA +27 821234567`):** ONE clean
   screen in PRENET's colours (MTG on the first, longer draft: "ugly ... too busy ... The purpose of this page is to capture their
   name, email address, and cell number ... They want to click and move"). The headline, one line, PRENET's 1:33 teaser in the
   laptop, one big gold "Claim My Free Place" button and a small "Watch The Full Intro (2:54)" link (pop-up laptop). **The form is

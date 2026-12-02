@@ -15,6 +15,10 @@
 - [Video: Join the MTG TRIBE, an invite from MTG](https://mtgtribe.com/assets/mtg-tribe-invite.mp4) (2:48): what the MTG TRIBE is and how to join at mtgtribe.com/group.
 - [Join the MTG TRIBE on WhatsApp](https://mtgtribe.com/group/)
 
+## PRENET by MTG
+
+- [PRENET: free registration in pre-launch](https://mtgtribe.com/prenet/): MTG's one-screen page for PRENET (The Ultimate Network, official website https://prenet.world), a community network in pre-launch where registration is free. It shows PRENET's official 1:33 teaser and 2:54 intro, then a short form (first name, email, WhatsApp number), after which PRENET's registration opens with MTG as sponsor (https://prenet.world/ref/mtg). MTG is an independent PRENET member; this is not PRENET's official website.
+
 ## MoveMint (MINT) guide by MTG
 
 - [MoveMint (MINT): what it is and how to buy it, step by step](https://mtgtribe.com/mint/): MTG's one-page guide to MoveMint, a Solana coin (MINT) and app. A share of the fees from MINT trades buys tokenized stocks (20+ companies), cash coins, gold, silver, copper and tokenized US Treasuries, dropped into holders' wallets with nothing to claim; the more MINT you hold, the bigger your share, and amounts depend on trading. Start in 4 steps: join with an invite and make the self-custody wallet (passkey, 12 recovery words), send SOL from an exchange such as Binance on the Solana network, swap SOL for MINT inside the app (+20% MINT invite bonus once approved; the app keeps a 10% fee on buys), then hold, walk (Mint Points) and share. Videos: MoveMint's How it works (1:25) and trailer (0:49), MTG's Part 1 and Part 2 tutorials, and the full founder call with jump-to moments.

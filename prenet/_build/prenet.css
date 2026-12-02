@@ -1,0 +1,175 @@
+/* mtgtribe.com/prenet: one clean screen in PRENET's colours (MTG, 2 Dec 2026: "clean, crystal clear ... capture their
+   attention quickly"). A short headline, one line, the teaser in the laptop and one big gold button. The form is not on the
+   page: the button opens it as a small card (first name, email, WhatsApp number), and after it is sent PRENET opens. */
+:root{--bg0:#031530;--bg1:#062a57;--gold:#f5c02a;--ink:#fff;--soft:#d6e5fb;--muted:#a3bcdf;--line:rgba(160,205,255,.2);--line2:rgba(160,205,255,.34);
+  --font:Manrope,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--ease:cubic-bezier(.16,1,.3,1);--hdr:72px;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--bg0);color:var(--ink);
+  font:500 1rem/1.55 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+[hidden]{display:none!important}
+::selection{background:var(--gold);color:#1b1300}
+img,svg{display:block;max-width:100%}
+button{font:inherit}
+a{color:inherit;text-underline-offset:3px}
+.ic{width:20px;height:20px;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:400;padding:10px 16px;border-radius:12px;background:var(--gold);color:#1b1300;font-weight:800;text-decoration:none}
+.skip:focus{top:12px}
+
+/* the sky: PRENET's ocean blue, light from above, a warm glow low on the right */
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(48% 40% at 100% 100%,rgba(255,138,36,.16),transparent 70%),
+             radial-gradient(115% 78% at 50% -14%,#10549c 0%,#0b3d79 34%,#072b5a 62%,#031530 100%)}
+
+/* the top: PRENET's logo and MTG's invitation */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(100% - 32px,1180px);margin:0 auto;
+  padding:max(14px,env(safe-area-inset-top,0px)) 0 10px}
+.logo{width:132px;height:auto}
+.inv{display:inline-flex;align-items:center;gap:8px;padding:4px 13px 4px 4px;border-radius:999px;background:rgba(255,255,255,.07);
+  border:1px solid var(--line2);font-weight:700;font-size:.8rem;color:var(--soft);white-space:nowrap}
+.inv img{width:28px;height:28px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--gold)}
+.inv b{color:#fff;font-weight:800}
+@media (min-width:980px){.top{padding-top:max(26px,env(safe-area-inset-top,0px))}.logo{width:168px}}
+.inv .it{white-space:pre}
+@media (max-width:380px){.logo{width:116px}.inv{font-size:.74rem;gap:6px}.inv img{width:26px;height:26px}}
+@media (max-width:345px){.inv .it{display:none}}
+
+/* the one screen */
+main{flex:1;display:flex;align-items:center}
+.hero{width:min(100% - 32px,1180px);margin:0 auto;padding:4px 0 22px;display:grid;gap:16px;justify-items:center;text-align:center}
+.hero>*{min-width:0}
+.tag{display:inline-flex;align-items:center;gap:9px;margin:0;padding:6px 14px;border-radius:999px;border:1.5px solid rgba(245,192,42,.8);
+  background:rgba(4,22,48,.6);font-weight:800;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#ffe29a}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:beat 2.2s ease-out infinite}
+@keyframes beat{0%{box-shadow:0 0 0 0 rgba(245,192,42,.65)}70%,100%{box-shadow:0 0 0 10px rgba(245,192,42,0)}}
+h1{margin:0;font-weight:800;font-size:clamp(2rem,8.6vw,3.7rem);line-height:1.04;letter-spacing:-.028em;text-wrap:balance}
+h1 .g{display:block;color:var(--gold)}
+.lead{margin:0;max-width:30em;font-size:1.06rem;color:var(--soft);text-wrap:pretty}
+.lead b{color:#fff;font-weight:800}
+.vidbox{position:relative;width:100%;max-width:620px}
+.vidbox:before{content:"";position:absolute;left:8%;right:8%;top:14%;bottom:-4%;z-index:-1;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(245,192,42,.24),transparent);filter:blur(28px)}
+.act{display:grid;gap:12px;justify-items:center;width:100%;max-width:460px}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:0;font-weight:700;font-size:.84rem;color:var(--muted)}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.meta .ic{width:16px;height:16px;color:var(--gold);stroke-width:3}
+.alt{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:0;border-radius:999px;background:none;color:#fff;font-weight:700;font-size:.95rem;
+  cursor:pointer;text-decoration:underline;text-decoration-color:rgba(245,192,42,.65);text-underline-offset:5px;-webkit-tap-highlight-color:transparent}
+.alt .ic{width:18px;height:18px;color:var(--gold)}
+.alt:hover{text-decoration-color:var(--gold)}
+.alt:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (min-width:980px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-areas:"tag vid" "h1 vid" "lead vid" "act vid";
+    column-gap:64px;row-gap:18px;justify-items:start;text-align:left;align-content:center;padding:8px 0 40px}
+  .tag{grid-area:tag;align-self:end}
+  h1{grid-area:h1;font-size:clamp(2.8rem,4.1vw,3.5rem)}
+  .lead{grid-area:lead}
+  .act{grid-area:act;justify-items:start;max-width:none;margin-top:8px}
+  .vidbox{grid-area:vid;max-width:none;align-self:center}
+  .meta{justify-content:flex-start}
+}
+
+/* very short phone screens (iPhone SE and smaller): tighter, so the button still shows without scrolling */
+@media (max-height:600px) and (max-width:979px){.top{padding-top:10px;padding-bottom:6px}.hero{gap:12px;padding-bottom:14px}h1{font-size:1.85rem}.lead{font-size:.97rem}.cta{min-height:56px}}
+
+/* the button: PRENET's yellow "Get started" button, with a slow shine */
+.cta{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:62px;
+  padding:14px 30px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffd955 0%,#f5b60f 100%);color:#1b1300;
+  font:800 1.14rem/1.1 var(--font);letter-spacing:-.005em;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(150,95,0,.25),0 16px 32px -12px rgba(245,182,15,.8);
+  transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.cta:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.62) 50%,transparent 65%);
+  transform:translateX(-130%);animation:shine 5s ease-in-out 1.6s infinite}
+@keyframes shine{0%{transform:translateX(-130%)}22%,100%{transform:translateX(130%)}}
+.cta:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(150,95,0,.25),0 22px 38px -12px rgba(245,182,15,.9)}
+.cta:active{transform:translateY(1px) scale(.99)}
+.cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cta .go{width:22px;height:22px;transition:transform .2s var(--ease)}
+.cta:hover .go{transform:translateX(4px)}
+.cta[disabled]{cursor:wait;opacity:.88}
+@media (min-width:980px){.act>.cta{width:auto;min-width:380px}}
+
+/* the shared laptop player, in PRENET's gold */
+.mtgp,.sheet.player{--gold:#f5c02a;--cyan:#f5c02a;--pink:#ffd955;--font:Manrope,system-ui,sans-serif;--display:Manrope,system-ui,sans-serif;--muted:#a3bcdf;--soft:#d6e5fb;--text:#fff}
+
+/* the footer: one quiet line */
+.foot{width:min(100% - 32px,860px);margin:0 auto;padding:6px 0 max(18px,env(safe-area-inset-bottom,0px));text-align:center}
+.foot p{margin:0;font-size:.74rem;line-height:1.55;color:var(--muted);text-wrap:pretty}
+.foot a{color:var(--soft)}
+
+/* the form card, only after the button */
+html.mod-open,html.mod-open body{overflow:hidden}
+.mod{position:fixed;inset:0;z-index:300;display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;overscroll-behavior:contain;
+  padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
+.mod-bg{position:fixed;inset:0;background:rgba(1,8,22,.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:fade .25s ease}
+.mod-card{position:relative;width:100%;max-width:440px;margin:min(6vh,48px) auto auto;padding:28px 22px 22px;border-radius:24px;border:1px solid var(--line2);
+  background:linear-gradient(180deg,#0d3d79 0%,#062550 100%);box-shadow:0 40px 90px -20px rgba(0,0,0,.75);animation:rise .38s var(--ease)}
+.mod-card:before{content:"";position:absolute;left:24px;top:-1px;width:60px;height:3px;border-radius:0 0 3px 3px;background:var(--gold)}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}}
+@media (min-height:760px){.mod{align-items:center}.mod-card{margin:auto}}
+.mod-x{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.08);
+  color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mod-x:hover{background:rgba(255,255,255,.16)}
+.mod-x:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mod h2{margin:0 44px 0 0;font-weight:800;font-size:1.5rem;line-height:1.15;letter-spacing:-.02em}
+.msub{margin:6px 0 18px;font-size:.92rem;color:var(--muted)}
+.f{display:grid;gap:6px;margin:0 0 14px}
+.f label{font-weight:800;font-size:.88rem}
+.in{width:100%;min-width:0;min-height:54px;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(160,205,255,.3);background:rgba(2,16,38,.7);color:#fff;
+  font:600 1rem var(--font);transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.in::placeholder{color:rgba(163,188,223,.62)}
+.in:hover{border-color:rgba(160,205,255,.5)}
+.in:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(245,192,42,.2)}
+.in[aria-invalid="true"]{border-color:#ff9b8a;box-shadow:0 0 0 4px rgba(255,120,100,.15)}
+.ph{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+.cc{position:relative;display:flex;align-items:center;min-height:54px;padding:0 32px 0 12px;border-radius:14px;border:1.5px solid rgba(160,205,255,.3);
+  background:rgba(2,16,38,.7);font-weight:800;white-space:nowrap}
+.cc:after{content:"";position:absolute;right:13px;top:50%;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);
+  transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.cc select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.cc:focus-within{border-color:var(--gold);box-shadow:0 0 0 4px rgba(245,192,42,.2)}
+.hint{font-size:.8rem;color:var(--muted)}
+.hint b{color:#ffe29a;font-weight:800}
+.fe{display:none;font-size:.84rem;font-weight:700;color:#ffb8aa}
+.fe.on{display:block}
+.fe button{margin-left:4px;padding:0;border:0;background:none;color:#ffe29a;font-weight:800;text-decoration:underline;cursor:pointer}
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.ferr{display:none;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:rgba(255,120,100,.12);border:1px solid rgba(255,155,138,.5);
+  font-size:.88rem;font-weight:700;color:#ffd2c9}
+.ferr.on{display:block}
+.sendb{margin-top:4px}
+.spin{width:20px;height:20px;border-radius:50%;border:3px solid rgba(27,19,0,.25);border-top-color:#1b1300;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.legal{display:flex;gap:8px;align-items:flex-start;margin:14px 0 0;font-size:.76rem;line-height:1.5;color:var(--muted);text-align:left}
+.legal .ic{width:14px;height:14px;margin-top:2px;color:var(--gold)}
+.legal a{color:var(--soft)}
+
+/* sent: the confirmation, then PRENET */
+.done{padding:4px 2px;text-align:center}
+.done:focus{outline:none}
+.done h2{margin:0;font-size:1.6rem}
+.done p{margin:10px 0 0;color:var(--soft)}
+.okm{width:84px;height:84px;margin:4px auto 14px}
+.okm circle{fill:rgba(245,192,42,.1);stroke:var(--gold);stroke-width:4;stroke-dasharray:240;stroke-dashoffset:240;animation:draw .8s var(--ease) forwards}
+.okm path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .5s .55s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.count{display:inline-flex;align-items:center;gap:10px;margin:14px 0 16px!important;font-weight:800;color:#ffe29a!important}
+.count svg{width:34px;height:34px;transform:rotate(-90deg)}
+.count circle{fill:none;stroke-width:4}
+.count .tr{stroke:rgba(255,255,255,.14)}
+.count .pr{stroke:var(--gold);stroke-dasharray:100;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+.done .cta{margin-top:2px}
+.lnk{display:inline-block;margin:12px auto 0;padding:6px 8px;border:0;border-radius:8px;background:none;color:var(--soft);font-weight:700;font-size:.86rem;
+  text-decoration:underline;cursor:pointer}
+.lnk:focus-visible{outline:3px solid #fff}
+.dprev{padding:10px 12px;border-radius:12px;background:rgba(245,192,42,.1);border:1px dashed rgba(245,192,42,.55);font-size:.84rem;color:#ffe29a!important}
+.done.back .okm{display:none}
+
+/* one calm entrance when the page opens */
+.js .hero>*{animation:up .7s var(--ease) both}
+.js .hero>:nth-child(2){animation-delay:.06s}.js .hero>:nth-child(3){animation-delay:.12s}
+.js .hero>:nth-child(4){animation-delay:.18s}.js .hero>:nth-child(5){animation-delay:.26s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

@@ -1,0 +1,68 @@
+# PRENET capture page (mtgtribe.com/prenet, MTG, 2 Dec 2026)
+
+MTG: "The purpose of this page is to capture their name, email address, and cell number ... People don't have time to read all
+of this, especially when they're watching ClickBaitPays ads. They want to click and move ... I want the ... form ... to not
+appear until they click a CTA button. So when they click the CTA button, only then a small form appears." It is advertised on
+ClickBaitPays. (His first draft, a long guide page with sections and FAQs, was "too busy": do not grow it back.)
+
+## What the page does
+
+1. ONE clean screen in PRENET's colours: the PRENET logo and "Invited By MTG", a small "Pre-Launch · Free Registration" tag,
+   the headline "Get Your Free Place Before PRENET Launches.", one line ("70,000+ already registered. Watch the 93-second
+   teaser, then claim yours."), PRENET's 1:33 teaser in the laptop player, one big gold "Claim My Free Place" button, and a
+   small "Watch The Full Intro (2:54)" link that plays PRENET's intro in the pop-up laptop. One quiet footer line.
+2. The form is NOT on the page. The button opens a small card: first name, email, WhatsApp number (a country picker that
+   guesses the country from the time zone, then the language, then South Africa). One line under the button gives the
+   consent (POPIA: MTG may contact them about PRENET by email and WhatsApp, unsubscribe any time). X, Escape, a tap outside
+   and the phone's Back button close it. mtgtribe.com/prenet#claim opens the card at once (for ads and posts).
+3. On submit: five answers go to MTG's Google Form (the WhatsApp number arrives as `ZA +27 821234567`: the country letters first, so
+   Google Sheets keeps it as text; a number starting with + became a formula there, tested 2 Dec 2026), the card says "You're In, Name!", counts down 3 seconds and opens
+   https://prenet.world/ref/mtg (REF), so the visitor registers with MTG as sponsor. "Wait, Stay On This Page" stops the
+   countdown. A returning visitor's button reads "Continue To PRENET Registration" and the card welcomes them back
+   (`?new` shows the form again).
+4. A hidden honeypot box stops simple robots. If Google cannot be reached it tries a beacon; if the phone is offline it says
+   so and keeps the details in the form.
+
+## Files
+
+- `prenet/_build/build.py` (words, videos, structured data, sitemap entry), `prenet.css`, `prenet.js`.
+- `python3 prenet/_build/build.py` writes `prenet/index.html` and its `sitemap-home.xml` entry. It **stops until the Google
+  Form is connected** (FORM), so no lead can be lost on the live site.
+- `PN_PREVIEW=1 python3 prenet/_build/build.py <dir>` writes the private preview copy (relative links, no outer document);
+  copy the light videos into `<dir>/media/` (made with ffmpeg: teaser 960 px CRF 29, intro 854 px CRF 30, both under 10 MB).
+- `tools/prenet/covers.py` draws the two clean 16:9 covers (the stills from `src/`, no words) and the social preview.
+- Videos: Cloudflare R2 bucket `bitcoinwealth-media` (Mtglegacyai account), folder `prenet/`, served at
+  https://media.bitcoinwealthpays.com/prenet/ : `prenet-teaser.mp4` (720p), `prenet-teaser-1080p.mp4`, `prenet-intro.mp4`,
+  `prenet-intro-1080p.mp4` (uploaded 2 Dec 2026, size and MD5 checked). The raw files stay in the private bucket `prenet-media`.
+
+## Connecting MTG's Google Form (before go-live)
+
+1. MTG makes a Google Form with five **Short answer** questions, none set to Required (the page checks everything):
+   First name, Email, WhatsApp number, Source, Consent. Settings: no sign-in, do not collect email addresses (the page
+   sends its own Email answer). Responses: Link to Sheets.
+2. From the form's public link (`.../viewform`), read each question's `entry.<number>` (the page source lists them in
+   `FB_PUBLIC_LOAD_DATA_`, or use "Get pre-filled link"). The form's address with `/formResponse` at the end is `action`.
+3. Fill `FORM` in `build.py`, build, and send one test with a real email; check the row lands in the Sheet.
+
+## Connected (2 Dec 2026)
+
+MTG's form "PRENET Leads" (https://forms.gle/kJx1yJUswx1v4gkr6) feeds the Sheet "PRENET Leads (Responses)" in his Drive. Three
+test rows (TEST, TEST2, TEST3, example.com emails) were sent from the page and landed there; MTG deletes them.
+
+## Go-live checklist
+
+When PRENET announces a new registration count, change `COUNT, COUNT_SRC` in build.py (MTG wants 100,000+ once it is real).
+
+
+`python3 prenet/_build/build.py`, then `tools/qa/hscroll.js` (0 problems), `PAGES=/prenet/ tools/qa/player-check.js`
+(0 failures), `python3 tools/og/check_og.py`, one real test lead, the `llms.txt` PRENET section (added 2 Dec 2026), merge main, PR, merge, check the live
+page and the redirect. Then, if MTG wants every PRENET visitor to pass through the form, point the PRENET buttons on the
+dashboards to mtgtribe.com/prenet.
+
+## Checked on 2 Dec 2026 (the one-screen version)
+
+hscroll 0 of 36 views; the form card at 320 to 1366 px with normal and 130% text, 0 problems; player-check 0 failures;
+check_og OK; Impeccable 0 quality findings at 360 and 1280 px; the button on the first screen from 320x568 to 1920x1080
+(portrait); the intro plays in the pop-up laptop (720p on phones, 1080p on computers) and Close brings the page back; the
+form flow (hidden until the button, errors, email typo fix, phone formats, saving, "You're In", 3 second redirect to
+prenet.world/ref/mtg, X, Escape and Back close it, return visit, #claim deep link) with a stand-in form address.

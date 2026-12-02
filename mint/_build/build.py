@@ -13,11 +13,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 SITE = 'https://mtgtribe.com'
 URL = SITE + '/mint/'
-REF = 'https://app.movemint.vip/buy/mtg'
+REF = 'https://app.movemint.world/buy/mtg'   # MoveMint moved from movemint.vip to movemint.world on 2 Dec 2026 (the old domain no longer answers)
 CA = '1PPQkxYy2wUvKkUXMnDkiDrqx5Hfp2nbDju11cvHeFW'
 YT = 'bPdUpYZ1H8k'
 # MoveMint's official channels (MTG, 28 Nov 2026: "make sure my tribe follows the official, correct, safe, and real MoveMint socials")
-OFFICIAL = [('MoveMint Telegram chat', 'https://t.me/TheMoveMint'), ('MoveMint Telegram bot', 'https://t.me/TheMoveMintBot'), ('MoveMint Live', 'https://movemint.vip/live')]
+OFFICIAL = [('MoveMint Telegram chat', 'https://t.me/TheMoveMint'), ('MoveMint Telegram bot', 'https://t.me/TheMoveMintBot'), ('MoveMint Live', 'https://movemint.world/live')]
 MEDIA = '/mint/media/'
 PREVIEW = os.environ.get('MINT_PREVIEW') == '1'
 TODAY = '2026-11-29'
@@ -212,7 +212,7 @@ FAQ = [
  ('What does buying cost?',
   ['The app keeps a 10% fee on buys, and the Solana network charges a tiny fee in SOL. With an invite you also receive +20% more MINT once approved. Keep a little SOL in your wallet so you can always pay network fees.']),
  ('Is there an Android app?',
-  ['The MoveMint World app is on the App Store for iPhone and iPad. On Android, use the web app at app.movemint.vip in your phone\'s browser: everything works there, and an Android app is on the way.']),
+  ['The MoveMint World app is on the App Store for iPhone and iPad. On Android, use the web app at app.movemint.world in your phone\'s browser: everything works there, and an Android app is on the way.']),
  ('Who controls my wallet?',
   ['You do. The MoveMint wallet is made on your device and locked with your Face ID or fingerprint. MoveMint cannot open it. Your 12 recovery words are the only way back in if you change phones, so write them on paper and never share them.']),
  ('Can I sell my MINT or my rewards?',
@@ -222,9 +222,9 @@ FAQ = [
  ('Can I start small?',
   ['Yes. MTG tested MoveMint first with just $10 to see every step for himself. Start with an amount that lets you sleep well, and add more when you are comfortable.']),
  ('What are the official MoveMint channels?',
-  ['The official MoveMint Telegram chat is t.me/TheMoveMint, and the official bot is t.me/TheMoveMintBot, where you can paste your wallet address to see your rewards. MoveMint Live, at movemint.vip/live, shows every round and every receipt on Solana. Follow only these, and never share your 12 words in any chat.']),
+  ['The official MoveMint Telegram chat is t.me/TheMoveMint, and the official bot is t.me/TheMoveMintBot, where you can paste your wallet address to see your rewards. MoveMint Live, at movemint.world/live, shows every round and every receipt on Solana. Follow only these, and never share your 12 words in any chat.']),
  ('Is this the official MoveMint website?',
-  ['No. This is MTG\'s independent guide. The official website is movemint.vip. MTG is a MoveMint member: when you buy with his invite link, he receives part of the app fee. It costs you nothing extra, and you get the +20% bonus. Invited by someone else? Use their link.']),
+  ['No. This is MTG\'s independent guide. The official website is movemint.world. MTG is a MoveMint member: when you buy with his invite link, he receives part of the app fee. It costs you nothing extra, and you get the +20% bonus. Invited by someone else? Use their link.']),
 ]
 
 # The hero headline carries data-overlay for tools/qa/overlap.js: Anton's glyph boxes are taller than its tight line height,
@@ -396,7 +396,7 @@ def page():
   <div class="off-grid">
    <a class="off-tile" href="{OFFICIAL[0][1]}" target="_blank" rel="noopener"><span class="oi">{ic('telegram')}</span><span class="ot"><b>MoveMint Telegram Chat</b><small>News, every drop and the community</small><em>t.me/TheMoveMint</em></span><span class="og">Join The Chat {ic('ext')}</span></a>
    <a class="off-tile" href="{OFFICIAL[1][1]}" target="_blank" rel="noopener"><span class="oi">{ic('bot')}</span><span class="ot"><b>MoveMint Telegram Bot</b><small>Paste your wallet address, see your rewards</small><em>t.me/TheMoveMintBot</em></span><span class="og">Open The Bot {ic('ext')}</span></a>
-   <a class="off-tile" href="{OFFICIAL[2][1]}" target="_blank" rel="noopener"><span class="oi">{ic('live')}</span><span class="ot"><b>MoveMint Live</b><small>Every round and every receipt, on Solana</small><em>movemint.vip/live</em></span><span class="og">See Every Round {ic('ext')}</span></a>
+   <a class="off-tile" href="{OFFICIAL[2][1]}" target="_blank" rel="noopener"><span class="oi">{ic('live')}</span><span class="ot"><b>MoveMint Live</b><small>Every round and every receipt, on Solana</small><em>movemint.world/live</em></span><span class="og">See Every Round {ic('ext')}</span></a>
   </div>
   <p class="off-note"><span class="tick" aria-hidden="true">{ic('check')}</span><span>Check the address before you tap: copycat chats can use the same name and picture. Nobody from MoveMint or MTG will ever ask for your 12 words.</span></p>
  </div>
@@ -433,7 +433,7 @@ def page():
  <p class="sig">Let's Get This Crypto! 💪</p>
  <a class="ownsite" href="{('https://mtgtribe.com' if PREVIEW else '')}/mintcopy/"><span>{ic('spark')}Want a website like this, with your own buy link on every button?</span><span class="btn btn-ghost cta-sm">{ic('link')}<span class="lbl">Get Your Own MoveMint Website</span></span></a>
  <div class="fl"><strong>MTG 👑 | Your Digital Architect</strong><span>{STREAMS}</span>
-  <span>Official MoveMint website, for reference: <a href="https://movemint.vip" target="_blank" rel="noopener">movemint.vip</a></span></div>
+  <span>Official MoveMint website, for reference: <a href="https://movemint.world" target="_blank" rel="noopener">movemint.world</a></span></div>
  <p class="fine">© 2026 MTG. An independent guide by a MoveMint member, not official MoveMint material. Education only, not financial advice. Always do your own research.</p>
 </div></footer>
 
@@ -497,7 +497,7 @@ def jsonld():
         vids.append({'@type': 'VideoObject', '@id': URL + '#video-' + k, 'name': v['name'], 'description': v['desc'],
                      'thumbnailUrl': [SITE + f'/mint/img/{v["cover"]}-cover-1280.webp'], 'uploadDate': v['up'] + 'T12:00:00+02:00', 'duration': v['iso'],
                      'contentUrl': SITE + MEDIA + v['file'], 'embedUrl': URL + '#v-' + k, 'inLanguage': 'en',
-                     'author': (mtg if k.startswith('part') else {'@type': 'Organization', 'name': 'MoveMint', 'url': 'https://movemint.vip'}), 'publisher': tribe})
+                     'author': (mtg if k.startswith('part') else {'@type': 'Organization', 'name': 'MoveMint', 'url': 'https://movemint.world'}), 'publisher': tribe})
     vids.append({'@type': 'VideoObject', '@id': URL + '#video-founder', 'name': 'MoveMint (MINT) explained: the full founder presentation',
                  'description': 'The MoveMint founder\'s live Zoom call: how holders receive tokenized stocks, cash, metals and bonds, the MoveMint World walking game, the self-custody wallet and questions from members.',
                  'thumbnailUrl': [SITE + '/mint/img/movemint-founder-presentation-cover-1280.webp'], 'uploadDate': TODAY + 'T12:00:00+02:00', 'duration': 'PT1H15M',
@@ -525,7 +525,7 @@ def jsonld():
     g = [
      {'@type': 'WebPage', '@id': URL + '#webpage', 'url': URL, 'name': TITLE, 'description': DESC, 'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#website'},
       'breadcrumb': {'@id': URL + '#breadcrumb'}, 'primaryImageOfPage': img, 'datePublished': TODAY, 'dateModified': MODIFIED if REPLAY_ON else TODAY, 'author': mtg,
-      'about': {'@type': 'Thing', 'name': 'MoveMint', 'alternateName': 'MINT', 'url': 'https://movemint.vip', 'sameAs': ['https://t.me/TheMoveMint', 'https://movemint.vip/live'], 'description': 'MoveMint (MINT), a Solana token whose holders receive tokenized stocks, cash, gold, silver and copper from trading fees. Contract address ' + CA + '.'},
+      'about': {'@type': 'Thing', 'name': 'MoveMint', 'alternateName': 'MINT', 'url': 'https://movemint.world', 'sameAs': ['https://t.me/TheMoveMint', 'https://movemint.world/live'], 'description': 'MoveMint (MINT), a Solana token whose holders receive tokenized stocks, cash, gold, silver and copper from trading fees. Contract address ' + CA + '.'},
       'video': [{'@id': URL + '#video-' + k} for k in list(VIDEOS) + ['replay' if REPLAY_ON else 'founder']]},
      {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'MTG TRIBE', 'publisher': tribe},
      {'@type': 'BreadcrumbList', '@id': URL + '#breadcrumb', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'MTG TRIBE', 'item': SITE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': 'MoveMint (MINT) guide', 'item': URL}]},

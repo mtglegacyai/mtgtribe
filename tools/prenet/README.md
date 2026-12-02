@@ -45,8 +45,11 @@ ClickBaitPays. (His first draft, a long guide page with sections and FAQs, was "
 
 ## Go-live checklist
 
+When PRENET announces a new registration count, change `COUNT, COUNT_SRC` in build.py (MTG wants 100,000+ once it is real).
+
+
 `python3 prenet/_build/build.py`, then `tools/qa/hscroll.js` (0 problems), `PAGES=/prenet/ tools/qa/player-check.js`
-(0 failures), `python3 tools/og/check_og.py`, one real test lead, an `llms.txt` line, merge main, PR, merge, check the live
+(0 failures), `python3 tools/og/check_og.py`, one real test lead, the `llms.txt` PRENET section (added 2 Dec 2026), merge main, PR, merge, check the live
 page and the redirect. Then, if MTG wants every PRENET visitor to pass through the form, point the PRENET buttons on the
 dashboards to mtgtribe.com/prenet.
 

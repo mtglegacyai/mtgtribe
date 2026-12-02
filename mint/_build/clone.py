@@ -5,10 +5,10 @@ python3 mint/_build/clone.py <slug>                       writes mint/<slug>/ind
 MINT_PREVIEW=1 python3 mint/_build/clone.py <slug> <dir>  writes a private preview copy into <dir>/index.html (relative links)
 
 Each client is one file, mint/_build/clients/<slug>.json (copy `_demo.json`, the template preview, never published):
-  {"slug": "zizi", "name": "Zizi", "buy": "https://app.movemint.vip/buy/zizi", "ios": "", "group": "", "socials": {"tiktok": "", ...}}
+  {"slug": "zizi", "name": "Zizi", "buy": "https://app.movemint.world/buy/zizi", "ios": "", "group": "", "socials": {"tiktok": "", ...}}
 Optional, each shown only when given:
   "ios"      their MoveMint World iPhone app invite link (themovemintapp.com/i/<code>), in five calm places
-  "join"     their app.movemint.vip/join/<code> link, for Android and web users who join before buying (first used for Susan)
+  "join"     their app.movemint.world/join/<code> link, for Android and web users who join before buying (first used for Susan)
   "site"     {"url", "label"}: a button back to their own website, in the menu and the footer
   "brand"    their business name, in the footer line
   "photo"    true: their photo at mint/<slug>/<slug>-photo-96.webp and -192.webp ("Your MoveMint guide" near the top, the footer)
@@ -53,12 +53,12 @@ ORDER = '/mintcopy/'
 def load(slug):
     C = json.load(open(os.path.join(CLIENTS, slug + '.json')))
     assert re.fullmatch(r'[a-z0-9]{2,24}', C['slug']), 'slug: letters and numbers only'
-    assert re.match(r'^https://app\.movemint\.vip/\S+$', C['buy']), 'buy link must be an app.movemint.vip link'
+    assert re.match(r'^https://app\.movemint\.world/\S+$', C['buy']), 'buy link must be an app.movemint.world link'
     C.setdefault('group', ''); C.setdefault('socials', {}); C.setdefault('ios', ''); C.setdefault('sample', False)
     C.setdefault('join', ''); C.setdefault('site', {}); C.setdefault('brand', ''); C.setdefault('photo', False)
     C.setdefault('intro', []); C.setdefault('tagline', ''); C.setdefault('cbp', ''); C.setdefault('zoom', [])
     assert not C['cbp'] or re.match(r'^https://\S+$', C['cbp']), 'cbp: their ClickBaitPays referral link (https://...)'
-    assert not C['join'] or re.match(r'^https://app\.movemint\.vip/join/\S+$', C['join']), 'join: their app.movemint.vip/join/<code> link'
+    assert not C['join'] or re.match(r'^https://app\.movemint\.world/join/\S+$', C['join']), 'join: their app.movemint.world/join/<code> link'
     assert not C['site'] or re.match(r'^https://\S+$', C['site'].get('url', '')), 'site: {"url": "https://...", "label": "..."}'
     assert not C['ios'] or re.match(r'^https://\S+$', C['ios']), 'ios: their MoveMint World iPhone app invite link (https://...)'
     return C
@@ -89,8 +89,8 @@ def page(C):
         ps = [p.replace("For many people in the tribe, it is their first time holding stocks at all.", "For many people, it is their first time holding stocks at all.")
                .replace("The steps above, and MTG's Part 1 and Part 2 videos, show every tap.", "The steps above, and the Part 1 and Part 2 videos, show every tap.")
                .replace("MTG tested MoveMint first with just $10 to see every step for himself.", "Every step in this guide was tested first with just $10.")
-               .replace("No. This is MTG's independent guide. The official website is movemint.vip. MTG is a MoveMint member: when you buy with his invite link, he receives part of the app fee.",
-                        f"No. This is {NS} independent guide. The official website is movemint.vip. {N} is a MoveMint member: when you buy with {NS} invite link, {N} receives part of the app fee.")
+               .replace("No. This is MTG's independent guide. The official website is movemint.world. MTG is a MoveMint member: when you buy with his invite link, he receives part of the app fee.",
+                        f"No. This is {NS} independent guide. The official website is movemint.world. {N} is a MoveMint member: when you buy with {NS} invite link, {N} receives part of the app fee.")
               for p in ps]
         FAQ.append((q, ps))
     B.FAQ = FAQ
@@ -176,13 +176,13 @@ def page(C):
         s = swap(s, 'Watch Part 1 (5:11)</button></div>', f'Watch Part 1 (5:11)</button><a class="btn btn-ghost" {I}>{ph}iPhone App</a></div>')
         s = swap(s, 'The MoveMint World app is on the App Store for iPhone and iPad.', f'The MoveMint World app is on the App Store for iPhone and iPad: <a class="lk" {I}>get it with {B.esc(NS)} invite</a>.')
         s = swap(s, '<span class="lbl">Copy Invite Link</span></button>', f'<span class="lbl">Copy Invite Link</span></button><a class="btn btn-ghost" {I}>{ph}<span class="lbl">Get The iPhone App</span></a>')
-    # ---- their join link (Android and web users, or anyone who wants to join before buying): app.movemint.vip/join/<code>
+    # ---- their join link (Android and web users, or anyone who wants to join before buying): app.movemint.world/join/<code>
     if C['join']:
         J = f'href="{B.esc(C["join"])}" target="_blank" rel="sponsored noopener"'
         us = B.ic('users')
         s = swap(s, f'<a href="{order}">{B.ic("link")}Get Your Own Site</a>', f'<a {J}>{us}Join On Android Or Web</a><a href="{order}">{B.ic("link")}Get Your Own Site</a>')
         s = swap(s, '\n  <p class="micro">', f'\n  <p class="iosl">{us}<span>On Android or the web, or want to join first and buy later? <a class="lk" {J}>Join MoveMint with {B.esc(NS)} invite</a></span></p>\n  <p class="micro">')
-        s = swap(s, 'On Android, use the web app at app.movemint.vip in your phone&#x27;s browser:', f'On Android, use the web app at app.movemint.vip in your phone&#x27;s browser (<a class="lk" {J}>join with {B.esc(NS)} invite</a>):')
+        s = swap(s, 'On Android, use the web app at app.movemint.world in your phone&#x27;s browser:', f'On Android, use the web app at app.movemint.world in your phone&#x27;s browser (<a class="lk" {J}>join with {B.esc(NS)} invite</a>):')
         s = swap(s, '<span class="lbl">Copy Invite Link</span></button>', f'<span class="lbl">Copy Invite Link</span></button><a class="btn btn-ghost" {J}>{us}<span class="lbl">Join MoveMint (Android And Web)</span></a>')
     # ---- their photo: a calm "Your MoveMint guide" line under the hero buttons
     if C['photo']:
@@ -228,7 +228,7 @@ def footer(C, order):
  <p class="slog">{who} · MoveMint Guide</p>
  {tag}
  <a class="ownsite" href="{order}"><span>{ic('spark')}Want a website like this, with your own buy link on every button?</span><span class="btn btn-ghost cta-sm">{ic('link')}<span class="lbl">Get Your Own MoveMint Website</span></span></a>
- <div class="fl"><span>Official MoveMint website, for reference: <a href="https://movemint.vip" target="_blank" rel="noopener">movemint.vip</a></span></div>
+ <div class="fl"><span>Official MoveMint website, for reference: <a href="https://movemint.world" target="_blank" rel="noopener">movemint.world</a></span></div>
  <p class="fine">© 2026 {who}. An independent guide by a MoveMint member, not official MoveMint material. Education only, not financial advice. Always do your own research.</p>
 </div></footer>'''
 
@@ -261,7 +261,7 @@ def leaks(s, sample=False, slug=''):
     for m in re.finditer(r'(?i)mtg|mtgtribe|musa|giant|movewith', s):
         ctx = s[max(0, m.start() - 40):m.end() + 40]
         if any(re.search(a, ctx) for a in ALLOWED): continue
-        if sample and re.search(r"app\.movemint\.vip/buy/mtg|MTG's invite|MTG receives", ctx): continue    # the sample says it uses MTG's link
+        if sample and re.search(r"app\.movemint\.world/buy/mtg|MTG's invite|MTG receives", ctx): continue    # the sample says it uses MTG's link
         if re.search(r'mtgtribe\.com/mint/[a-z0-9]+|mtgtribe\.com/mintcopy/|https://mtgtribe\.com/(assets|mint)/', ctx): continue
         out.append(ctx.replace('\n', ' '))
     # every guide picture on a client page must be a neutral one (MTG's covers and posters carry his line or his link)

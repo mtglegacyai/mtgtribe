@@ -8,7 +8,7 @@ ClickBaitPays. (His first draft, a long guide page with sections and FAQs, was "
 ## What the page does
 
 1. ONE clean screen in PRENET's colours: the PRENET logo and "Invited By MTG", a small "Pre-Launch · Free Registration" tag,
-   the headline "Get Your Free Place Before PRENET Launches.", one line ("70,000+ already registered. Watch the 93-second
+   the headline "Get Your Free Place Before PRENET Launches.", one line ("100,000+ already registered. Watch the 93-second
    teaser, then claim yours."), PRENET's 1:33 teaser in the laptop player, one big gold "Claim My Free Place" button, and a
    small "Watch The Full Intro (2:54)" link that plays PRENET's intro in the pop-up laptop. One quiet footer line.
 2. The form is NOT on the page. The button opens a small card: first name, email, WhatsApp number (a country picker that
@@ -51,7 +51,7 @@ test rows (TEST, TEST2, TEST3, example.com emails) were sent from the page and l
 
 ## Go-live checklist
 
-When PRENET announces a new registration count, change `COUNT, COUNT_SRC` in build.py (MTG wants 100,000+ once it is real).
+When PRENET announces a new registration count, change `COUNT, COUNT_SRC` in build.py (100,000+ since 2 Dec 2026, at MTG's request).
 
 
 `python3 prenet/_build/build.py`, then `tools/qa/hscroll.js` (0 problems), `PAGES=/prenet/ tools/qa/player-check.js`

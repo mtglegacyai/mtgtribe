@@ -29,7 +29,7 @@ publish without approval.
 
 **28 Nov 2026:** "List it as one of my income streams across all the websites, menus, sections, etc where other income streams
 are listed, position it below PRENET." So MoveMint is #4 everywhere (guide https://mtgtribe.com/mint/, his buy link
-https://app.movemint.vip/buy/mtg), and the list below runs 1 Bellver Cards, 2 ClickBaitPays, 3 PRENET, 4 MoveMint, 5 Bitcoin Wealth,
+https://app.movemint.world/buy/mtg), and the list below runs 1 Bellver Cards, 2 ClickBaitPays, 3 PRENET, 4 MoveMint, 5 Bitcoin Wealth,
 6 JetUp · TAG Markets, 7 Aureus Alliance. The mtgtribe.com dashboard: #1 the Bellver panel, #2 the wide card, a 2x2 (#3 to #6), #7
 Aureus as the closing wide card; musathegiant.com/dashboard.html: #1, #2 and #7 full width. The Bitcoin Wealth menu item was added
 to `NAV` in `bw/_build/build/config.py` and the built pages patched to match (the build needs mtg-studio, not in that session).
@@ -72,10 +72,12 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
 
 ## MoveMint (MTG, 28 Nov 2026)
 
-MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.movemint.vip/buy/mtg, `rel="sponsored noopener"`).
+**MoveMint moved from movemint.vip to movemint.world on 2 Dec 2026** (the old domain stopped answering; same /buy/ and /join/ paths and
+usernames, iPhone links unchanged). Every MoveMint link on every page uses movemint.world; the order form also accepts an old .vip link.
+MTG's newest stream, MINT on Solana (app.movemint.world, his buy link https://app.movemint.world/buy/mtg, `rel="sponsored noopener"`).
 - **Its home: mtgtribe.com/mint**, one short page: built 28 Nov 2026 by `mint/_build/build.py` (writes `mint/index.html` and its
   sitemap-home.xml entry; `MINT_PREVIEW=1 ... <dir>` writes the private preview copy). Covers: `tools/mint-covers/`. Every buy, sign-up and
-  copy button uses https://app.movemint.vip/buy/mtg, never the official site. MINT contract (checked on chain): 1PPQkxYy2wUvKkUXMnDkiDrqx5Hfp2nbDju11cvHeFW.
+  copy button uses https://app.movemint.world/buy/mtg, never the official site. MINT contract (checked on chain): 1PPQkxYy2wUvKkUXMnDkiDrqx5Hfp2nbDju11cvHeFW.
   Videos play from the site itself (`mint/media/`, `MEDIA` in build.py): mtgtribe.com is not on any of MTG's Cloudflare accounts, so R2 under
   his domain was not possible (28 Nov 2026). If the site nears GitHub Pages' 1 GB, move them to R2 and change `MEDIA`.
   **Live since 28 Nov 2026** (MTG: "put it live already"). His style for this page (MTG, 28 Nov 2026): his MTG TRIBE logo top left
@@ -117,7 +119,7 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
   for the client's **buy link** first (MTG: "the most important link"), with where to find it (Wallet, Buy link, Copy my buy link).
   **Live since 29 Nov 2026** (MTG: "put everything live"): the sample mtgtribe.com/mint/yourname (`yourname.json`, `sample: true`: a banner says it is a
   sample and its buttons use MTG's link; the order form's "See A Sample Page" opens it) and the first client, **Mr. Live** at mtgtribe.com/mint/mrlive
-  (buy link app.movemint.vip/buy/mrlive, iPhone link themovemintapp.com/i/BL-R79H; no group, socials or photo yet; his WhatsApp number is not on
+  (buy link app.movemint.world/buy/mrlive, iPhone link themovemintapp.com/i/BL-R79H; no group, socials or photo yet; his WhatsApp number is not on
   his page unless he agrees). Clients may give an iPhone app invite link (`ios`), shown in five calm places. MTG's own Part 2 had his profile photo
   on the Share my card screen (4:26 to 4:31): covered 29 Nov 2026.
   **White-label videos, live 29 Nov 2026** (MTG: "Approved"): the client videos carry no MTG at all: the MoveMint logo for his disc,
@@ -154,7 +156,7 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
   folder mint/, media.bitcoinwealthpays.com; too big for Pages). **On every client copy too, except Movewithbin's** (MTG, 1 Dec 2026: "push it on to
   my client's websites as well, except for Bin's"): `REPLAY_ON` in build.py, `"replay": false` in movewithbin.json keeps his founder laptop.
   **Second client, Aston** (live 30 Nov 2026, MTG: "Put it live"): mtgtribe.com/mint/aston (`aston.json`; MTG chose the short address and name,
-  his buy link stays app.movemint.vip/buy/successwithaston), iPhone link BL-EV5M, his Telegram t.me/successwithaston in the footer; no WhatsApp
+  his buy link stays app.movemint.world/buy/successwithaston), iPhone link BL-EV5M, his Telegram t.me/successwithaston in the footer; no WhatsApp
   number or photo on the page. He pays $30 in SOL (MTG sends his Solana address).
   **30 Nov 2026 (MTG):** the order form's payment options are USDT (BEP20), USDT (TRC20) and **SOL (Solana)** (rand by bank transfer removed),
   and the "Want a website like this, with your own buy link on every button?" card is on MTG's /mint page too, the **whole card one link** to the

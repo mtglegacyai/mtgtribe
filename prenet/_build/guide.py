@@ -20,6 +20,7 @@ import html, json, os, re, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build as B   # the capture page's helpers: a(), esc(), bar(), SPRITE, VIDEOS, REF, MEDIA
+import menu as M    # the menu button and its glass panel, shared with the capture page (MTG, 3 Dec 2026: like /mint)
 
 SITE, REF, MEDIA, esc, a = B.SITE, B.REF, B.MEDIA, B.esc, B.a
 URL = SITE + '/prenet/what-is-prenet/'
@@ -197,9 +198,11 @@ WHO = [
 ]
 
 # the section bar in the top bar (swipe it left and right; the part you are reading lights up)
-NAV = [('v-intro', 'intro', 'Watch'), ('what', 'what', 'What Is It?'), ('how', 'how', 'How It Works'), ('structures', 'structures', '4 Structures'),
-       ('join', 'join', 'How To Join'), ('legit', 'legit', 'Is It Legit?'), ('pay', 'pay', 'Does It Pay?'), ('next', 'next', "What's Next"),
-       ('ranks', 'ranks', 'Ranks'), ('countries', 'countries', 'Countries'), ('faq', 'faq', 'FAQ'), ('sources', 'sources', 'Sources')]
+# the menu's tiles: (icon, words, where it goes, the part that lights it up while you read it)
+MENU = [('play', 'Watch The Intro', 'v-intro', 'intro'), ('book', 'At A Glance', 'glance', 'glance'), ('info', 'What Is It?', 'what', 'what'),
+        ('net', 'How It Works', 'how', 'how'), ('layers', '4 Structures', 'structures', 'structures'), ('userplus', 'How To Join', 'join', 'join'),
+        ('shield', 'Is It Legit?', 'legit', 'legit'), ('scale', 'Does It Pay?', 'pay', 'pay'), ('spark', "What's Next", 'next', 'next'),
+        ('award', 'Ranks', 'ranks', 'ranks'), ('globe', 'Countries', 'countries', 'countries'), ('help', 'FAQ', 'faq', 'faq')]
 
 STEPS = [
  ('Claim your free place', 'Tap Claim My Free Place on mtgtribe.com/prenet and type your first name, email and WhatsApp number, so I can send you '
@@ -321,12 +324,15 @@ SOURCES = [
 def page():
     css = open(os.path.join(HERE, 'guide.css')).read()
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S); css = re.sub(r'\s*\n\s*', '', css)
+    css += M.css()
     js = open(os.path.join(HERE, 'guide.js')).read()
     sky = open(os.path.join(HERE, 'sky.js')).read()
     mtgv = {k: {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': 'h'} for k, v in VIDS.items()}
     claim = lambda txt='Claim My Free Place', cls='cta': f'<a class="{cls}" href="{CLAIM}">{txt} {ic("arrow", "go")}</a>'
     face = a('/assets/tribe/mtg-face-200.webp')
-    nav = ''.join(f'<li><a href="#{h}" data-s="{s}">{t}</a></li>' for h, s, t in NAV)
+    drop = M.panel('Jump To', [(i, t, f'href="#{h}" data-s="{s_}"') for i, t, h, s_ in MENU],
+                   [('chat', 'PRENET News On WhatsApp', 'class="wa" href="/group/"'), ('grid', "MTG's Income Streams", 'href="/dashboard/"')],
+                   ('Claim My Free Place', f'href="{CLAIM}"'), wide=True)
     tiles = ''.join(f'<div class="tile rv"><dt>{ic(i)}<span>{t}</span></dt><dd><b class="big"{(" data-n=\"" + str(n) + "\"") if n else ""}>{esc(v)}</b>'
                     f'<span>{esc(note)}</span></dd></div>' for i, t, v, note, n in TILES)
     who = ''.join(f'<div><dt>{t}</dt><dd>{esc(d) if t != "Official Website" else "<a href=\"https://prenet.world\" target=\"_blank\" rel=\"noopener\">prenet.world</a>"}</dd></div>' for t, d in WHO)
@@ -349,16 +355,15 @@ def page():
     R = f'href="{REF}" rel="sponsored noopener" target="_blank"'
     body = f'''<a class="skip" href="#main">Skip to the guide</a>
 <div class="sky" aria-hidden="true"><canvas></canvas></div>
-{SPRITE}
+{M.sprite(SPRITE)}
 <header class="top">
- <div class="slot">
-  <a class="home" href="/prenet/" aria-label="MTG's PRENET page"><img class="logo" src="{a('/prenet/img/prenet-logo-176.webp')}" srcset="{a('/prenet/img/prenet-logo-176.webp')} 1x, {a('/prenet/img/prenet-logo-352.webp')} 2x" width="176" height="44" alt="PRENET, The Ultimate Network"></a>
-  <nav class="secnav" aria-label="The parts of this guide"><button type="button" class="sb" data-sn="-1" aria-label="Scroll the parts left" tabindex="-1">{ic('chl')}</button><ol class="sn">{nav}</ol><button type="button" class="sb" data-sn="1" aria-label="Scroll the parts right" tabindex="-1">{ic('chr')}</button></nav>
- </div>
+ <a class="home" href="/prenet/" aria-label="MTG's PRENET page"><img class="logo" src="{a('/prenet/img/prenet-logo-176.webp')}" srcset="{a('/prenet/img/prenet-logo-176.webp')} 1x, {a('/prenet/img/prenet-logo-352.webp')} 2x" width="176" height="44" alt="PRENET, The Ultimate Network"></a>
  <span class="inv"><img src="{face}" width="28" height="28" alt=""><span class="it">Invited By </span><b>MTG</b></span>
  {claim('Join Free', 'cta sm')}
+ {M.button()}
  <i class="prog" aria-hidden="true"></i>
 </header>
+{drop}
 
 <main id="main">
 <article>
@@ -540,6 +545,7 @@ def page():
 <script src="{a('/assets/tribe/mtg-player.js')}" defer></script>
 <script>{sky}</script>
 <script>{js}</script>
+<script>{M.js()}</script>
 <script src="{a('/assets/video-return.js')}" defer></script>
 <script src="{a('/assets/updown.js')}" defer></script>'''
     og = SITE + a('/prenet/img/og-prenet-guide.jpg')

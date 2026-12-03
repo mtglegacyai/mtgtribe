@@ -91,12 +91,20 @@ Every button there goes to `/prenet/#claim`, so every reader can still leave the
   into easy to read blocks and cards ... nice transitions ... easy to navigate up and down, left and right"):** the 2:54 intro in the
   hero laptop (phones: title, video, gold button on the first screen; desktop: words left, laptop right), key moments as a row of
   cards to swipe, At A Glance tiles (numbers count up), every answer in cards, rows of cards to swipe on phones (structures, what is
-  coming) with arrows and dots, steps and phases as timelines, sections that rise into view, a section bar in the top bar (phones: it
-  takes the logo's place once the title has scrolled away; the part you read lights up), a gold progress line, and the gold Up and
+  coming) with arrows and dots, steps and phases as timelines, sections that rise into view, the menu button in the top bar (below:
+  it replaced the first section bar the same day), a gold progress line, and the gold Up and
   Down buttons (`/assets/updown.js`, loaded directly so the preview has them too). Rules that keep Down landing on headings: every
   section starts exactly at its heading (no padding above the h2; bands and dividers are drawn outside the section box), no `footer`
   element inside the page (updown stops at every footer), small card titles are h4, and `guide.js` sets the next screens' cards in their
   final place just before Down measures. The swipe rows (`.rail`) and the section bar (`ol.sn`) are scrollers by design in `hscroll.js`.
+- **The menu, on both PRENET pages (MTG, 3 Dec 2026: "I really, really liked how you designed the mint ... hamburger menu ... design a
+  same menu for the prenet pages as well. Even on the bigger screen"):** `menu.py`, `menu.css`, `menu.js` in `prenet/_build/`, used by
+  `build.py` and `guide.py`. One menu button in the top bar on every screen size; it opens /mint's floating glass panel in PRENET's
+  navy and gold, placed right under the button: the parts as icon tiles (3 a row, 4 a row on the guide from 760 px), Take Action
+  (PRENET News On WhatsApp, MTG's Income Streams), the gold Claim My Free Place last. Guide: 12 tiles jump to its parts and the part
+  you are reading glows gold (`guide.js`); capture page: Watch The Full Intro plays the 2:54 intro right there, 8 tiles open the
+  guide's parts, Claim opens the card. A tap outside only closes the menu; Escape closes it and gives the focus back; opened with the
+  keyboard, it starts on the lit tile. The guide's top bar: logo, Invited By MTG (from 561 px), Join Free, the menu button.
 - **The audit before go-live (MTG, 3 Dec 2026: "audit it thoroughly ... dominate the rankings, conversions, and beyond"):**
   - Speed: Manrope comes from this site (`/prenet/fonts/manrope-latin.woff2`, the latin variable file from Google Fonts, SIL Open
     Font Licence, preloaded), on the guide and the capture page; no blur behind cards (only the top bar), covers in 640, 960 and 1280

@@ -78,6 +78,11 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
   add sections, FAQs or long copy back. `prenet/_build/build.py` refuses to build the live page until `FORM` holds the form's address
   and entry numbers. Videos on R2 (bitcoinwealth-media, folder prenet/). Everything else: `tools/prenet/README.md`. Next with MTG: the
   Google Form and Sheet, then follow-up emails from his Gmail (free, Google Apps Script), step by step.
+- **The count on /prenet stays 100,000+** (MTG, 3 Dec 2026, when his back office showed about 92,900: "I'm confident that by the end
+  of this week, that number will be over 100,000 users. So leave it like that."). Do not raise it again.
+- **PRENET posts (MTG, 3 Dec 2026: "do what is best ... use your intuition"):** short 9:16 videos without voice, one a day, one true
+  proof point each, posting pack per platform with `?utm_source=` links. Kit, rules and the post list: `tools/prenet-posts/README.md`.
+  What the back office shows (rules, ranks, his numbers): `tools/prenet/BACKOFFICE.md`. PRENET forbids income talk: never money.
 - Referral links carry `rel="sponsored noopener"` (PRENET, Aureus, the join links).
 
 ## MoveMint (MTG, 28 Nov 2026)

@@ -3,14 +3,14 @@
 # raindrops ... the sound of an ocean, when the water comes ... nice, gentle. Think of a gentle breeze." So the bed is nature,
 # not a beat: slow ocean waves (one breaks as the number lands, one on the call to action), light rain with a few close drops,
 # a breeze that comes and goes, a very soft pad and a few water-drop notes on top. No kick, no riser, no hit.
-# MTG's four signature sounds (whoosh, tick, pop, click) stay, quieter. Master -18 LUFS (softer than other posts on purpose), true peak -2, silence on the last frame.
+# MTG's four signature sounds (whoosh, tick, pop, click) stay, quieter. Master -24 LUFS (MTG picked rain and asked for half the volume, 3 Dec 2026), true peak -2, silence on the last frame.
 # Usage: python3 mix.py p01 [ocean|rain]   (cues from pN/out/cues.json, written by render.js; writes pN/out/mix.wav)
 #   ocean: waves in front, breeze, a light rain far behind.   rain: gentle rain in front, waves far away, breeze.
 import json, os, re, subprocess, sys, wave
 import numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
 
-post = sys.argv[1]; STYLE = sys.argv[2] if len(sys.argv) > 2 else 'ocean'
+post = sys.argv[1]; STYLE = sys.argv[2] if len(sys.argv) > 2 else 'rain'
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), post)
 C = json.load(open(os.path.join(D, 'out', 'cues.json'))); T = C['T']; SR = 48000; N = int(round(T * SR))
 HIT = C.get('impact', [6.6])[0]; RISE0 = C.get('rise', [3.8])[0]; CTA = C.get('cta', [23.6])[0]
@@ -171,9 +171,9 @@ for kind in ('whoosh', 'tick', 'pop', 'click'):
     for t1 in C.get(kind, []):
         add(sfx, t1, bank[kind](), 1.0); cnt[kind] = cnt.get(kind, 0) + 1
 raw = os.path.join(D, 'out', 'mix_raw.wav'); write(raw, mus * .1 + sfx[:, None] * .45)
-o = subprocess.run(['ffmpeg', '-v', 'info', '-nostats', '-i', raw, '-af', 'loudnorm=I=-18:TP=-2:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+o = subprocess.run(['ffmpeg', '-v', 'info', '-nostats', '-i', raw, '-af', 'loudnorm=I=-24:TP=-8:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 m = json.loads(o[o.rindex('{'):o.rindex('}') + 1])
-af = f"loudnorm=I=-18:TP=-2:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"
+af = f"loudnorm=I=-24:TP=-8:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"
 out = os.path.join(D, 'out', 'mix.wav')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', af, '-ar', str(SR), out], check=True)
 o = subprocess.run(['ffmpeg', '-v', 'info', '-nostats', '-i', out, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr

@@ -319,6 +319,19 @@ clickbaitpaysus.com files by hand. Links to MTG's other guides and his group use
 the only address on the order form (MTG, 24 Nov 2026). The menu's More From MTG 👑 lists his income streams to promote there, in his
 order (Bellver Cards, PRENET, MoveMint, Bitcoin Wealth, JetUP, Aureus Alliance; never ALTRUVA): `MY_STREAMS`.
 
+## bitcoinwealthpays.com and clickbaitpaysus.com off GitHub Pages (3 Dec 2026)
+
+GitHub took the MusaTheGiant account offline (profile, repos and Pages answer "not found"; git through the session still works).
+That morning another session set a TEMPORARY Cloudflare forward on both domains to mtgtribe.com/bw and /cbp (302, "GitHub Pages
+down"). It looped Google's canonicals (Search Console: "Duplicate, Google chose different canonical than user") and broke about
+40 addresses (both order forms, the old addresses, robots and sitemaps). MTG approved the fix ("Yes, go ahead"): each domain is
+served from its own Cloudflare account, a private R2 bucket (`bitcoinwealthpays-site`, `clickbaitpaysus-site`, created and filled
+3 Dec) read by a small Worker that behaves like GitHub Pages: `tools/cf-site/` (worker.js, deploy.py, README in deploy.py).
+**Status 3 Dec 2026:** files uploaded and checked; the saved API token cannot create Workers or routes ("No access"), so MTG is
+adding Workers Scripts: Edit and Workers Routes: Edit to it; then `deploy.py SITE worker`, `routes`, `forward-off`, check live.
+Once live, **every /bw and /cbp change also runs `python3 tools/cf-site/deploy.py bwp sync` (or `cbpus sync`)** after its PR.
+The redirect rules can only be changed with MTG's say-so (the forward is his).
+
 ## Standing rule: one address per page in search (Google Search Console, 30 Nov 2026)
 
 Search Console reported "Duplicate, Google chose different canonical than user" on mtgtribe.com: the twin guides each named

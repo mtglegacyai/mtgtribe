@@ -1,0 +1,247 @@
+/* mtgtribe.com/prenet/what-is-prenet: MTG's PRENET guide, in the capture page's night sky and gold (MTG, 3 Dec 2026).
+   Built to be read on a phone first: one question per section, its answer in the first lines, then a picture of the idea. */
+:root{--bg0:#070c22;--bg1:#0d1640;--gold:#f5c02a;--ink:#fff;--soft:#d6e5fb;--muted:#a3bcdf;--line:rgba(160,205,255,.2);--line2:rgba(160,205,255,.34);
+  --card:rgba(18,28,72,.55);--font:Manrope,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--ease:cubic-bezier(.16,1,.3,1);color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;min-height:100vh;background:var(--bg0);color:var(--ink);font:500 1.02rem/1.65 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+[hidden]{display:none!important}
+::selection{background:var(--gold);color:#1b1300}
+img,svg{display:block;max-width:100%}
+button{font:inherit}
+a{color:#ffe29a;text-underline-offset:3px;text-decoration-color:rgba(245,192,42,.5)}
+a:hover{text-decoration-color:var(--gold)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+.ic{width:20px;height:20px;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:400;padding:10px 16px;border-radius:12px;background:var(--gold);color:#1b1300;font-weight:800;text-decoration:none}
+.skip:focus{top:12px}
+b,strong{font-weight:800;color:#fff}
+
+/* the sky: the same night sky as the capture page */
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background:radial-gradient(60% 50% at 78% 18%,rgba(52,74,170,.42),transparent 70%),
+             radial-gradient(50% 40% at 0% 100%,rgba(255,140,40,.10),transparent 70%),
+             linear-gradient(180deg,#070c22 0%,#0a1130 55%,#060a1c 100%)}
+.sky canvas{position:absolute;left:0;top:0;display:block;opacity:.75}
+
+/* the top bar: PRENET's logo, MTG's invitation and a small gold Join Free, always in reach */
+.top{position:sticky;top:0;z-index:90;display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top,0px)) max(16px,calc((100% - 1180px) / 2)) 10px;
+  background:rgba(7,12,34,.72);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);border-bottom:1px solid rgba(160,205,255,.12)}
+.home{display:block;margin-right:auto;border-radius:8px}
+.logo{width:120px;height:auto}
+.inv{display:inline-flex;align-items:center;gap:8px;padding:4px 13px 4px 4px;border-radius:999px;background:rgba(255,255,255,.07);
+  border:1px solid var(--line2);font-weight:700;font-size:.8rem;color:var(--soft);white-space:nowrap}
+.inv img{width:28px;height:28px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--gold)}
+.inv .it{white-space:pre}
+@media (max-width:520px){.inv{display:none}}
+@media (min-width:980px){.logo{width:150px}}
+
+/* the gold button: PRENET's yellow, with a slow shine */
+.cta{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;
+  padding:14px 30px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffd955 0%,#f5b60f 100%);color:#1b1300;
+  font:800 1.1rem/1.1 var(--font);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(150,95,0,.25),0 16px 32px -12px rgba(245,182,15,.8);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.cta:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.62) 50%,transparent 65%);
+  transform:translateX(-130%);animation:shine 5s ease-in-out 1.6s infinite}
+@keyframes shine{0%{transform:translateX(-130%)}22%,100%{transform:translateX(130%)}}
+.cta:hover{transform:translateY(-2px)}
+.cta:active{transform:translateY(1px) scale(.99)}
+.cta .go{width:22px;height:22px;transition:transform .2s var(--ease)}
+.cta:hover .go{transform:translateX(4px)}
+.cta.sm{min-height:42px;padding:9px 16px;font-size:.92rem;gap:8px;box-shadow:0 8px 20px -10px rgba(245,182,15,.8)}
+.cta.sm .go{width:18px;height:18px}
+@media (prefers-reduced-motion:reduce){.cta:before{animation:none}}
+.alt{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:8px;padding:8px 6px;color:#fff;font-weight:700;font-size:.98rem;text-decoration:underline;
+  text-decoration-color:rgba(245,192,42,.65);text-underline-offset:5px}
+.alt .ic{width:18px;height:18px;color:var(--gold)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.acts.c{justify-content:center}
+@media (max-width:560px){.acts .cta:not(.sm){width:100%}.acts{justify-content:center}}
+
+/* the page */
+main{width:min(100% - 32px,860px);margin:0 auto}
+.hero{padding:22px 0 8px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:16px}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:#fff}
+.crumbs [aria-current]{color:var(--soft)}
+.tag{display:inline-flex;align-items:center;gap:9px;margin:0 0 14px;padding:6px 14px;border-radius:999px;border:1.5px solid rgba(245,192,42,.8);
+  background:rgba(8,12,34,.55);font-weight:800;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#ffe29a}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+h1{margin:0 0 16px;font-weight:800;font-size:clamp(2.3rem,9vw,3.6rem);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+h1 .g{display:block;margin-top:8px;font-size:.5em;line-height:1.2;letter-spacing:-.015em;color:var(--gold)}
+.answer{margin:0 0 18px;padding:18px 18px 18px 20px;border-radius:18px;border:1px solid var(--line2);border-left:4px solid var(--gold);background:var(--card);
+  font-size:1.06rem;color:var(--soft)}
+.hero .acts{margin:0 0 18px}
+.by{display:flex;align-items:center;gap:12px;margin:0 0 20px;font-size:.88rem;color:var(--muted);line-height:1.45}
+.by img{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--gold);flex:none}
+
+.card{border-radius:20px;border:1px solid var(--line);background:var(--card);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.glance{margin:26px 0 0;padding:20px 18px 8px;border-radius:20px;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(26,36,86,.6),rgba(10,16,44,.6))}
+.glance h2{margin:0 0 12px;font-size:1.05rem;letter-spacing:.1em;text-transform:uppercase;color:#ffe29a}
+.glance dl{margin:0;display:grid;gap:0 22px}
+.glance dl>div{padding:10px 0;border-top:1px solid var(--line)}
+.glance dt{font-weight:800;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.glance dd{margin:2px 0 0;font-weight:700;color:#fff;overflow-wrap:anywhere}
+@media (min-width:640px){.glance dl{grid-template-columns:1fr 1fr}}
+
+.toc{margin:22px 0 0;padding:16px 18px;border-radius:18px;border:1px dashed var(--line2)}
+.toc h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.toc h2 .ic{color:var(--gold)}
+.toc ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.toc a{display:inline-block;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;font-weight:700;font-size:.86rem;text-decoration:none}
+.toc a:hover{border-color:var(--gold)}
+
+.sec{padding:46px 0 0}
+.sec h2{margin:0 0 14px;font-weight:800;font-size:clamp(1.65rem,6vw,2.3rem);line-height:1.12;letter-spacing:-.022em;text-wrap:balance}
+.sec h3{font-weight:800;letter-spacing:-.01em}
+.sec p{margin:0 0 14px;color:var(--soft)}
+.lead{font-size:1.06rem}
+.sub{margin:26px 0 12px;font-size:1.2rem}
+
+/* videos: the shared laptop, in PRENET's gold, with its key moments under it */
+.mtgp{--gold:#f5c02a;--cyan:#f5c02a;--pink:#ffd955;--font:Manrope,system-ui,sans-serif;--display:Manrope,system-ui,sans-serif;--muted:#a3bcdf;--soft:#d6e5fb;--text:#fff}
+.vid{margin:18px auto 0;max-width:760px}
+.moments{margin:16px 0 0;padding:14px;border-radius:18px;border:1px solid var(--line);background:rgba(8,14,40,.6)}
+.mh{display:flex;align-items:center;gap:8px;margin:0 0 10px!important;font-weight:800;font-size:.84rem;letter-spacing:.04em;color:#ffe29a!important}
+.mh .ic{width:16px;height:16px}
+.moments ol{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.moments a{display:flex;align-items:baseline;gap:12px;padding:8px 10px;border-radius:12px;color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;line-height:1.35}
+.moments a:hover{background:rgba(255,255,255,.07)}
+.moments time{flex:none;min-width:46px;padding:2px 8px;border-radius:8px;background:rgba(245,192,42,.16);color:#ffe29a;font-weight:800;font-size:.82rem;text-align:center;font-variant-numeric:tabular-nums}
+@media (min-width:760px){.moments ol{grid-template-columns:1fr 1fr;column-gap:10px}}
+
+/* old way, new way */
+.vs{display:grid;gap:14px;margin:20px 0}
+.vs .card{padding:18px 18px 8px}
+.vs h3{margin:0 0 10px;font-size:1.1rem}
+.vs ol{margin:0;padding:0 0 0 1.25em;color:var(--soft)}
+.vs li{margin:0 0 8px;padding-left:4px}
+.vs .old{opacity:.86}
+.vs .old h3{color:var(--muted)}
+.vs .new{border-color:rgba(245,192,42,.6);box-shadow:0 0 0 4px rgba(245,192,42,.06)}
+.vs .new h3{color:var(--gold)}
+.vs .new li::marker{color:var(--gold);font-weight:800}
+@media (min-width:700px){.vs{grid-template-columns:1fr 1fr}}
+
+.pic{margin:20px 0 0;padding:18px}
+.pic .ph{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-weight:800;color:#fff}
+.pic .ph .ic{color:var(--gold)}
+.pic p:last-child{margin-bottom:0}
+.diff{font-size:.95rem;color:var(--muted)!important}
+.plain{margin:0;padding:0 0 0 1.1em;color:var(--soft)}
+.plain li{margin:0 0 8px}
+
+/* numbered steps and phases */
+.phases,.steps{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.phases li,.steps li{display:flex;gap:14px;padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.num{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(180deg,#ffd955,#f5b60f);color:#1b1300;font-weight:800}
+.phases h4,.steps h3{margin:4px 0 4px;font-size:1.05rem;color:#fff}
+.phases p,.steps p{margin:0;font-size:.97rem}
+@media (min-width:760px){.phases{grid-template-columns:repeat(3,1fr)}.phases li{flex-direction:column}}
+.fair{display:flex;gap:10px;align-items:flex-start;margin:16px 0 18px!important;font-size:.94rem;color:var(--muted)!important}
+.fair .ic,.note .ic{color:var(--gold);margin-top:3px}
+.note{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0!important;font-size:.92rem;color:var(--muted)!important}
+
+/* the four structures */
+.grid4,.grid3{display:grid;gap:14px;margin:20px 0 0}
+.sc{padding:16px 16px 4px}
+.sc h3{margin:0 0 8px;font-size:1.1rem;color:var(--gold)}
+.st{width:100%;max-width:260px;height:auto;margin:0 auto 10px}
+.st line{stroke:rgba(140,195,255,.6);stroke-width:2}
+.st .n{fill:#0b2c57;stroke:rgba(190,222,255,.95);stroke-width:2}
+.st .g{fill:#f5c02a;stroke:#fff3c4;stroke-width:2.5}
+.st .tx{font:700 11px Manrope,sans-serif;fill:#a3bcdf}
+.st .tx.m{text-anchor:middle}
+.sc p{font-size:.95rem}
+@media (min-width:640px){.grid4{grid-template-columns:1fr 1fr}}
+.nx{padding:18px 18px 6px}
+.nx>.ic{width:28px;height:28px;color:var(--gold);margin-bottom:8px}
+.nx h3{margin:0 0 6px;font-size:1.1rem}
+.nx p{font-size:.95rem}
+@media (min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+
+/* is it legit: ticks in small circles */
+.checks{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks p{margin:0}
+.tick{flex:none;display:grid;place-items:center;width:26px;height:26px;margin-top:1px;border-radius:50%;background:rgba(245,192,42,.14);border:1.5px solid var(--gold);color:var(--gold)}
+.tick .ic{width:15px;height:15px;stroke-width:3}
+blockquote.me{margin:20px 0 0;padding:18px}
+.me p{margin:0 0 12px;font-size:1.06rem;font-weight:600;color:#fff}
+.me p .ic{display:inline-block;vertical-align:-3px;width:22px;height:22px;margin-right:8px;color:var(--gold)}
+.me footer{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--muted)}
+.me footer img{width:36px;height:36px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--gold)}
+
+/* ranks: a table on wide screens, one small card per rank on phones */
+.careers{margin:0 0 16px;padding:0 0 0 1.1em;color:var(--soft)}
+.careers li{margin:0 0 6px}
+.tw{border-radius:18px;border:1px solid var(--line);background:var(--card);overflow:hidden}
+.rt{width:100%;border-collapse:collapse;font-size:.92rem}
+.rt th,.rt td{padding:10px 12px;text-align:left;border-top:1px solid var(--line)}
+.rt thead th{border-top:0;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:#ffe29a;vertical-align:bottom}
+.rt thead small{display:block;font-size:.95em;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:600}
+.rt tbody th{font-weight:800;color:#fff}
+.rt td{font-variant-numeric:tabular-nums;color:var(--soft);font-weight:600}
+.rn{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:8px;border-radius:50%;background:rgba(255,255,255,.08);font-size:.74rem;color:var(--muted)}
+.rt tr.me{background:rgba(245,192,42,.1)}
+.rt tr.me .rn{background:var(--gold);color:#1b1300}
+@media (max-width:620px){
+  .rt{font-size:.8rem}
+  .rt th,.rt td{padding:8px 6px;vertical-align:top}
+  .rt th:first-child,.rt td:first-child{padding-left:12px}
+  .rt thead th{font-size:.64rem;letter-spacing:.03em}
+  .rn{width:20px;height:20px;margin-right:5px;font-size:.66rem}
+}
+/* phones: one small card per rank (rank on top, the three careers side by side), so large Android text never cuts a number */
+@media (max-width:440px){
+  .rt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%)}
+  .rt,.rt tbody{display:block}
+  .rt tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 10px;padding:10px 14px;border-top:1px solid var(--line)}
+  .rt tbody tr:first-child{border-top:0}
+  .rt th,.rt td{display:block;padding:0!important;border:0}
+  .rt tbody th{grid-column:1/-1;margin-bottom:4px;font-size:.95rem}
+  .rt td{font-size:.92rem;color:#fff;overflow-wrap:anywhere}
+  .rt td:before{content:attr(data-s);display:block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .rn{width:22px;height:22px;font-size:.7rem}
+}
+
+/* countries: simple gold bars */
+.bars{margin:16px 0 0;padding:16px;list-style:none;display:grid;gap:10px;border-radius:18px;border:1px solid var(--line);background:var(--card)}
+.bars li{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;align-items:center;gap:10px;font-weight:700;font-size:.92rem}
+.cn{overflow-wrap:anywhere;line-height:1.25}
+.bar{height:12px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,rgba(245,192,42,.55),#f5c02a)}
+.cv{font-variant-numeric:tabular-nums;color:var(--soft);min-width:3.6em;text-align:right}
+.bars .za .cn,.bars .za .cv{color:var(--gold)}
+@media (max-width:380px){.bars li{grid-template-columns:minmax(0,6.6em) minmax(0,1fr) auto;font-size:.86rem}}
+
+/* questions and answers */
+.faq{display:grid;gap:10px}
+.faq details{border-radius:16px;border:1px solid var(--line);background:var(--card)}
+.faq details[open]{border-color:rgba(245,192,42,.45)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary h3{margin:0;font-size:1.02rem;line-height:1.35;color:#fff}
+.faq summary .cv{width:20px;height:20px;min-width:0;color:var(--gold);transition:transform .25s var(--ease)}
+.faq details[open] summary .cv{transform:rotate(180deg)}
+.faq details p{margin:0;padding:0 16px 16px;font-size:.97rem}
+
+.end{margin-top:46px;padding:28px 20px 24px;text-align:center;border-color:rgba(245,192,42,.55);
+  background:radial-gradient(80% 120% at 50% 0%,rgba(245,192,42,.12),transparent 60%),var(--card)}
+.end h2{margin-bottom:10px}
+.end p{max-width:34em;margin:0 auto 18px}
+.src{margin:0;padding:0 0 0 1.1em;color:var(--soft);font-size:.92rem}
+.src li{margin:0 0 8px;overflow-wrap:anywhere}
+
+.foot{width:min(100% - 32px,860px);margin:56px auto 0;padding:22px 0 max(26px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);text-align:center}
+.foot p{margin:0 0 10px;font-size:.78rem;line-height:1.6;color:var(--muted);text-wrap:pretty}
+.foot a{color:var(--soft)}
+.fl{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:.88rem!important;font-weight:700}
+.brand{font-weight:800;letter-spacing:.08em;color:var(--soft)!important}
+
+/* small phones: the answer and the gold button both on the first screen, the button clear of the floating Down arrow */
+@media (max-width:420px){.hero{padding-top:14px}.crumbs{margin-bottom:12px}.tag{margin-bottom:12px}h1{margin-bottom:12px;font-size:2.25rem}
+  .answer{padding:14px 14px 14px 16px;font-size:.97rem;line-height:1.58}}

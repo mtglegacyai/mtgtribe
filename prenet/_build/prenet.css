@@ -100,6 +100,8 @@ h1 .g{display:block;color:var(--gold)}
 .foot{width:min(100% - 32px,860px);margin:0 auto;padding:6px 0 max(18px,env(safe-area-inset-bottom,0px));text-align:center}
 .foot p{margin:0;font-size:.74rem;line-height:1.55;color:var(--muted);text-wrap:pretty}
 .foot a{color:var(--soft)}
+.foot .gl{margin-bottom:4px;font-size:.8rem;font-weight:700;color:var(--soft)}
+.foot .gl a{color:#ffe29a}
 
 /* the form card, only after the button */
 html.mod-open,html.mod-open body{overflow:hidden}

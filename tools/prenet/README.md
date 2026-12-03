@@ -66,3 +66,26 @@ check_og OK; Impeccable 0 quality findings at 360 and 1280 px; the button on the
 (portrait); the intro plays in the pop-up laptop (720p on phones, 1080p on computers) and Close brings the page back; the
 form flow (hidden until the button, errors, email typo fix, phone formats, saving, "You're In", 3 second redirect to
 prenet.world/ref/mtg, X, Escape and Back close it, return visit, #claim deep link) with a stand-in form address.
+
+## The guide: mtgtribe.com/prenet/what-is-prenet/ (MTG, 3 Dec 2026)
+
+MTG: "optimize ... when people search for anything to do with prenet ... What is prenet? How does prenet works? Is it a scam? ...
+Google search results and AI search results ... optimize the videos." The capture page stays one screen, so the answers live on
+their own page, built by `prenet/_build/guide.py` (with `guide.css`, `guide.js`; `PN_PREVIEW=1 ... <dir>` for a private preview).
+Every button there goes to `/prenet/#claim`, so every reader can still leave their details.
+
+- Sections, each a question people type, answered in its first sentence: what it is (old way and PRENET way, the stadium picture),
+  how it works (three phases), the four structures (drawn, gold = you), how to join (6 steps), is it legit (checkable facts:
+  register HRB 284602 B, DPMA trade mark 3020262065201), does PRENET pay you (no, PRENET's own rules), what is coming (NEX, PAIOS,
+  project areas), ranks (13, three careers), countries (3 Dec 2026), 12 questions, sources.
+- Videos: the intro (2:54) and PRENET's explainer (4:12, `prenet-how-it-works.mp4` on R2 bitcoinwealth-media/prenet/, uploaded
+  3 Dec 2026, 848x480 like the original), each with key moments (time buttons, `?t=63#v-intro` opens it there). The capture page
+  keeps only the teaser in its structured data and sitemap entry (with 6 key moments, `?t=` works there too): each video is
+  listed once, where it is the main thing.
+- Structured data: Article, WebPage, BreadcrumbList, FAQPage, HowTo, PRENET as an Organization (legal name, register number;
+  `#prenet`, shared with the capture page), Person (MTG), both VideoObjects with Clips. `build.py` writes both sitemap entries.
+- Never: income, earnings or money; the total member count (the capture page keeps 100,000+); the managing director's name.
+- Dated facts to refresh when they change: countries and MTG's numbers (`COUNTRIES`, the spillover and Joined After Me lines),
+  `MODIFIED`/`CHECKED`. Covers: `tools/prenet/covers.py howitworks og-guide`.
+- Internal links (3 Dec 2026): the footers of the home page, /cc/, /cntn/ (and the Canton reports), /mint/ link PRENET to /prenet/;
+  the dashboard card's guide chip links the guide; `streams.json` and llms.txt name it.

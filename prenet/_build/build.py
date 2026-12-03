@@ -27,7 +27,7 @@ REF = 'https://prenet.world/ref/mtg'                       # MTG's PRENET link: 
 MEDIA = 'https://media.bitcoinwealthpays.com/prenet/'
 PREVIEW = os.environ.get('PN_PREVIEW') == '1'
 TODAY = '2026-12-02'
-MODIFIED = '2026-12-02'
+MODIFIED = '2026-12-03'   # 3 Dec 2026: search upgrade (title, teaser key moments, the link to the guide)
 PRIVACY = 'https://www.musathegiant.com/privacy-policy.html'
 # PRENET's registration count, from PRENET's own announcement, and that announcement's date (shown in the footer as the source).
 # MTG, 2 Dec 2026: "let's just put 100,000+" once it is real: change both here the day PRENET announces it, then build and publish.
@@ -66,12 +66,18 @@ SPRITE = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true
 VIDEOS = {
  'teaser': dict(file='prenet-teaser.mp4', hd='prenet-teaser-1080p.mp4', cover='prenet-teaser', d='1:33', iso='PT1M33S', sec=93,
    t='PRENET Teaser: When Will You Join?', bar='PRENET · Official Teaser', name='PRENET official teaser: when will you join? (1:33)',
-   desc="PRENET's official 93 second teaser: members joining from every continent, one free registration, and opt-in projects such as NEX Generation Systems, Gaming and Entertainment, and Health and Lifestyle."),
+   desc="PRENET's official 93 second teaser: members joining from every continent, one free registration, and opt-in projects such as NEX Generation Systems, Gaming and Entertainment, and Health and Lifestyle.",
+   moments=[(0, 'One question travels around the world'), (15, 'What is PRENET?'), (27, 'A new global community, joining live'),
+            (43, 'The power of timing'), (58, 'A global ecosystem for what follows'), (80, 'When will you join?')]),
  'intro': dict(file='prenet-intro.mp4', hd='prenet-intro-1080p.mp4', cover='prenet-intro', d='2:54', iso='PT2M54S', sec=174,
    t='What Is PRENET? The Official Intro', bar='PRENET · Official Intro', name='What is PRENET? The official intro video (2:54)',
    desc="PRENET's official intro: one free registration in four structures (Matrix, Unilevel, Binary and the Global Line), 32 languages, and the projects on the way, such as NEX Generation and PAIOS."),
 }
 UPLOADED = '2026-11-27T12:00:00+02:00'
+# Search (MTG, 3 Dec 2026): this page is the teaser's home in search; the intro plays here in the pop-up, but its home is the guide,
+# mtgtribe.com/prenet/what-is-prenet/ (guide.py), with PRENET's 4:12 explainer, so each video is listed once, where it is the main thing.
+GUIDE = SITE + '/prenet/what-is-prenet/'
+HOME_VIDEOS = ('teaser',)
 
 def bar(left, dur):
     return ('<div class="pl-bar"><span class="pl-l"><span class="pl-tx">' + esc(left) + '</span><button type="button" class="pl-b pl-max" data-pl-max aria-label="Full Screen">'
@@ -129,9 +135,9 @@ CC = [('AF','Afghanistan','93'),('AL','Albania','355'),('DZ','Algeria','213'),('
  ('UZ','Uzbekistan','998'),('VU','Vanuatu','678'),('VE','Venezuela','58'),('VN','Vietnam','84'),('YE','Yemen','967'),('ZM','Zambia','260'),('ZW','Zimbabwe','263')]
 
 # ------------------------------------------------------------------ words
-TITLE = 'PRENET: Free Registration in Pre-Launch, Official Videos and How to Join | MTG'
-DESC = ('PRENET is in pre-launch and registration is free. Watch the official teaser and claim your free place with MTG '
-        'in 20 seconds.')
+TITLE = 'Join PRENET Free: PRENET Registration & Sign Up With MTG'
+DESC = ('Join PRENET free: registration is open in pre-launch. Watch the official teaser, then claim your free PRENET place '
+        'with MTG as your sponsor in 20 seconds.')
 OG_T = 'Get your free place before PRENET launches'
 OG_D = 'Watch the 93-second teaser, then claim your free PRENET place with MTG.'
 
@@ -168,7 +174,7 @@ def page():
 </section>
 </main>
 
-<footer class="foot"><p>MTG's own page as an independent PRENET member, not PRENET's official website (prenet.world). {COUNT} registrations as of {COUNT_SRC}. Invited by someone else? Please use their link. <a href="{PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p></footer>
+<footer class="foot"><p class="gl"><a href="/prenet/what-is-prenet/">What Is PRENET? Read The Full Guide</a></p><p>MTG's own page as an independent PRENET member, not PRENET's official website (prenet.world). {COUNT} registrations as of {COUNT_SRC}. Invited by someone else? Please use their link. <a href="{PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p></footer>
 
 <div class="mod" id="claim" role="dialog" aria-modal="true" aria-labelledby="m-title" hidden>
  <div class="mod-bg" data-close></div>
@@ -214,7 +220,6 @@ def page():
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{esc(TITLE)}</title>
 <meta name="description" content="{esc(DESC)}">
-<meta name="keywords" content="PRENET, PRENET world, prenet.world, PRENET registration, join PRENET, PRENET sign up, PRENET pre-launch, PRENET video, what is PRENET">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="author" content="MTG">
 <link rel="canonical" href="{URL}">
@@ -248,18 +253,22 @@ def page():
 def jsonld():
     mtg = {'@id': SITE + '/altruva/#mtg'}
     tribe = {'@id': SITE + '/#tribe'}
-    prenet = {'@type': 'Organization', 'name': 'PRENET', 'url': 'https://prenet.world'}
+    prenet = {'@id': GUIDE + '#prenet'}   # PRENET itself, described once, on the guide
     img = {'@type': 'ImageObject', 'url': SITE + '/prenet/img/og-prenet.jpg', 'width': 1200, 'height': 630}
+    def clips(v):
+        ms = v['moments']
+        return [{'@type': 'Clip', 'name': t, 'startOffset': s, 'endOffset': ms[i + 1][0] if i + 1 < len(ms) else v['sec'], 'url': f'{URL}?t={s}#v-teaser'}
+                for i, (s, t) in enumerate(ms)]
     vids = [{'@type': 'VideoObject', '@id': URL + '#video-' + k, 'name': v['name'], 'description': v['desc'],
              'thumbnailUrl': [SITE + f'/prenet/img/{v["cover"]}-cover-1280.webp'], 'uploadDate': UPLOADED, 'duration': v['iso'],
-             'contentUrl': MEDIA + v['file'], 'embedUrl': URL + ('#v-teaser' if k == 'teaser' else ''), 'inLanguage': 'en', 'author': prenet, 'publisher': tribe}
-            for k, v in VIDEOS.items()]
+             'contentUrl': MEDIA + v['file'], 'embedUrl': URL + '#v-teaser', 'inLanguage': 'en', 'author': prenet, 'publisher': tribe,
+             'hasPart': clips(v)} for k, v in VIDEOS.items() if k in HOME_VIDEOS]
     g = [
      {'@type': 'WebPage', '@id': URL + '#webpage', 'url': URL, 'name': TITLE, 'description': DESC, 'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#website'},
       'breadcrumb': {'@id': URL + '#breadcrumb'}, 'primaryImageOfPage': img, 'datePublished': TODAY, 'dateModified': MODIFIED, 'author': mtg,
-      'about': {'@type': 'Organization', 'name': 'PRENET', 'alternateName': 'PreNet', 'url': 'https://prenet.world',
+      'about': {'@type': 'Organization', '@id': GUIDE + '#prenet', 'name': 'PRENET', 'alternateName': 'PreNet', 'url': 'https://prenet.world',
                 'description': 'PRENET, The Ultimate Network: a community network where one free registration places members in four structures, with partner projects connected later by opt-in.'},
-      'video': [{'@id': URL + '#video-' + k} for k in VIDEOS]},
+      'video': [{'@id': URL + '#video-' + k} for k in HOME_VIDEOS], 'significantLink': [GUIDE], 'potentialAction': {'@type': 'JoinAction', 'target': URL + '#claim', 'name': 'Claim your free PRENET place'}},
      {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'MTG TRIBE', 'publisher': tribe},
      {'@type': 'BreadcrumbList', '@id': URL + '#breadcrumb', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'MTG TRIBE', 'item': SITE + '/'},
                                                                               {'@type': 'ListItem', 'position': 2, 'name': 'PRENET', 'item': URL}]}] + vids
@@ -275,16 +284,17 @@ def sitemap_url():
     def x(s): return html.escape(s, quote=False)
     vs = ''.join(f'<video:video><video:thumbnail_loc>{SITE}/prenet/img/{v["cover"]}-cover-1280.webp</video:thumbnail_loc><video:title>{x(v["name"])}</video:title>'
                  f'<video:description>{x(v["desc"])}</video:description><video:content_loc>{MEDIA}{v["file"]}</video:content_loc><video:duration>{v["sec"]}</video:duration>'
-                 f'<video:publication_date>{UPLOADED}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>' for v in VIDEOS.values())
+                 f'<video:publication_date>{UPLOADED}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>' for k, v in VIDEOS.items() if k in HOME_VIDEOS)
     return (f'<url><loc>{URL}</loc><lastmod>{MODIFIED}</lastmod><image:image><image:loc>{SITE}/prenet/img/og-prenet.jpg</image:loc>'
             f'<image:title>Get your free place before PRENET launches</image:title></image:image>{vs}</url>')
 
 def update_sitemap():
     p = os.path.join(REPO, 'sitemap-home.xml'); s = open(p).read()
-    s = re.sub(r'<url><loc>' + re.escape(URL) + r'</loc>.*?</url>\n', '', s, flags=re.S)
+    sys.path.insert(0, HERE); import guide
+    for u in (URL, guide.URL): s = re.sub(r'<url><loc>' + re.escape(u) + r'</loc>.*?</url>\n', '', s, flags=re.S)
     anchor = '<url><loc>' + SITE + '/mint/</loc>'
     i = s.index(anchor); j = s.index('</url>\n', i) + len('</url>\n')
-    s = s[:j] + sitemap_url() + '\n' + s[j:]
+    s = s[:j] + sitemap_url() + '\n' + guide.sitemap_url() + '\n' + s[j:]
     open(p, 'w').write(s)
     q = os.path.join(REPO, 'sitemap.xml'); m = open(q).read()
     m = re.sub(r'(<loc>https://mtgtribe.com/sitemap-home.xml</loc><lastmod>)[^<]+', r'\g<1>' + MODIFIED, m)
@@ -319,4 +329,4 @@ if __name__ == '__main__':
             sys.exit('Connect MTG\'s Google Form first (FORM in prenet/_build/build.py): without it, leads would be lost.')
         open(os.path.join(REPO, 'prenet', 'index.html'), 'w').write(out)
         update_sitemap()
-        print('prenet/index.html', len(out) // 1024, 'KB; sitemap-home.xml updated')
+        print('prenet/index.html', len(out) // 1024, 'KB; sitemap-home.xml updated (this page and the guide)')

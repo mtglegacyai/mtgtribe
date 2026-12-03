@@ -78,6 +78,10 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
   add sections, FAQs or long copy back. `prenet/_build/build.py` refuses to build the live page until `FORM` holds the form's address
   and entry numbers. Videos on R2 (bitcoinwealth-media, folder prenet/). Everything else: `tools/prenet/README.md`. Next with MTG: the
   Google Form and Sheet, then follow-up emails from his Gmail (free, Google Apps Script), step by step.
+- **The PRENET guide, mtgtribe.com/prenet/what-is-prenet/ (MTG, 3 Dec 2026: "optimize ... when people search for anything to do with
+  prenet ... What is prenet? ... Is it a scam? ... optimize the videos"):** the search page, built by `prenet/_build/guide.py`; every button
+  goes to /prenet/#claim. The capture page keeps one screen and only gained its search title, the teaser's key moments and one footer
+  link. How it is built and what to refresh: `tools/prenet/README.md`, "The guide".
 - **The count on /prenet stays 100,000+** (MTG, 3 Dec 2026, when his back office showed about 92,900: "I'm confident that by the end
   of this week, that number will be over 100,000 users. So leave it like that."). Do not raise it again.
 - **PRENET posts (MTG, 3 Dec 2026: "do what is best ... use your intuition"):** short 9:16 videos without voice, one a day, one true

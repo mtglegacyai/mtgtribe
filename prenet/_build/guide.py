@@ -25,6 +25,8 @@ import menu as M    # the menu button and its glass panel, shared with the captu
 SITE, REF, MEDIA, esc, a = B.SITE, B.REF, B.MEDIA, B.esc, B.a
 URL = SITE + '/prenet/what-is-prenet/'
 CLAIM = '/prenet/#claim'
+PDF = '/prenet/pdf/prenet-business-presentation.pdf'   # PRENET's own business presentation, 23 slides (MTG, 3 Dec 2026)
+LOGIN = 'https://prenet.world/login'                   # PRENET's official login page (members who already have an account)
 PREVIEW = os.environ.get('PN_PREVIEW') == '1'
 PUBLISHED = '2026-12-03'
 MODIFIED = '2026-12-03'
@@ -96,6 +98,7 @@ MORE = {
  'net': '<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>',
  'file': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>',
  'map': '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+ 'download': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
  'ext': '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
 }
 SPRITE = B.SPRITE.replace('</defs>', ''.join(
@@ -331,7 +334,8 @@ def page():
     claim = lambda txt='Claim My Free Place', cls='cta': f'<a class="{cls}" href="{CLAIM}">{txt} {ic("arrow", "go")}</a>'
     face = a('/assets/tribe/mtg-face-200.webp')
     drop = M.panel('Jump To', [(i, t, f'href="#{h}" data-s="{s_}"') for i, t, h, s_ in MENU],
-                   [('chat', 'PRENET News On WhatsApp', 'class="wa" href="/group/"'), ('grid', "MTG's Income Streams", 'href="/dashboard/"')],
+                   [('login', 'Log In To PRENET', f'class="li" href="{LOGIN}" target="_blank" rel="noopener"'), ('download', 'Presentation (PDF)', 'href="#presentation"'),
+                    ('chat', 'PRENET News On WhatsApp', 'class="wa" href="/group/"'), ('grid', "MTG's Income Streams", 'href="/dashboard/"')],
                    ('Claim My Free Place', f'href="{CLAIM}"'), wide=True)
     tiles = ''.join(f'<div class="tile rv"><dt>{ic(i)}<span>{t}</span></dt><dd><b class="big"{(" data-n=\"" + str(n) + "\"") if n else ""}>{esc(v)}</b>'
                     f'<span>{esc(note)}</span></dd></div>' for i, t, v, note, n in TILES)
@@ -489,6 +493,31 @@ def page():
  </div>
 </section>
 
+<section class="sec dv" id="presentation" aria-labelledby="presentation-h">
+ <div class="wrap">
+  {sh('file', 'presentation-h', 'PRENET Business Presentation (PDF)')}
+  <div class="pres card rv">
+   <a class="deck" href="{PDF}" download="PRENET-Business-Presentation.pdf" aria-label="Download PRENET's business presentation: PDF, 23 slides, 5.4 MB">
+    <img class="s3" src="{a('/prenet/img/prenet-presentation-slide-17-640.webp')}" width="640" height="360" loading="lazy" decoding="async" alt="">
+    <img class="s2" src="{a('/prenet/img/prenet-presentation-slide-11-640.webp')}" width="640" height="360" loading="lazy" decoding="async" alt="">
+    <img class="s1" src="{a('/prenet/img/prenet-presentation-slide-01-640.webp')}" srcset="{a('/prenet/img/prenet-presentation-slide-01-640.webp')} 640w, {a('/prenet/img/prenet-presentation-slide-01-1280.webp')} 1280w" sizes="(max-width:860px) 80vw, 480px" width="640" height="360" loading="lazy" decoding="async" alt="The cover of PRENET's business presentation: Build once. Connect to what's next.">
+    <span class="pdfb" aria-hidden="true">PDF</span><span class="dlb" aria-hidden="true">{ic('download')}</span><span class="cnt" aria-hidden="true">23 Slides</span>
+   </a>
+   <div class="pres-t">
+    <p class="pres-l"><b>Prefer to read it, or want to share it?</b> This is PRENET's own business presentation: the whole idea in 23 clear slides, ready to save on your phone or send to a friend.</p>
+    <ul class="pres-k">
+     <li>{tick()}<span>Why PRENET builds the community first, and the projects after</span></li>
+     <li>{tick()}<span>The four structures, drawn out</span></li>
+     <li>{tick()}<span>What is coming: NEX Generation Systems and the project areas</span></li>
+    </ul>
+    <p class="pres-m"><span>{ic('file')}PDF</span><span>23 Slides</span><span>5.4 MB</span><span>English</span></p>
+    <div class="pres-a"><a class="dl" href="{PDF}" download="PRENET-Business-Presentation.pdf">{ic('download')}Download The Presentation</a><a class="op" href="{PDF}" target="_blank" rel="noopener">Open It In A New Tab {ic('ext')}</a></div>
+    <p class="note">{ic('info')}<span>PRENET's own slides, shared as they are. Some show how partner projects may reward a team later: each project has its own terms. Inside PRENET there are no payouts, and signing up is not a promise of income.</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section class="sec dv" id="ranks" aria-labelledby="ranks-h">
  <div class="wrap">
   {sh('award', 'ranks-h', 'What Are The PRENET Ranks?')}
@@ -610,10 +639,10 @@ def jsonld():
       'description': DESC, 'url': URL, 'mainEntityOfPage': {'@id': URL + '#webpage'}, 'image': img, 'inLanguage': 'en',
       'datePublished': PUBLISHED + 'T09:00:00+02:00', 'dateModified': MODIFIED + 'T09:00:00+02:00', 'author': mtg, 'publisher': {'@id': SITE + '/#tribe'},
       'about': {'@id': URL + '#prenet'}, 'video': [{'@id': URL + '#video-' + k} for k in VIDS],
-      'keywords': 'PRENET, PreNet, what is PRENET, how PRENET works, is PRENET legit, PRENET registration, join PRENET free, PRENET review'},
+      'keywords': 'PRENET, PreNet, what is PRENET, how PRENET works, is PRENET legit, PRENET registration, join PRENET free, PRENET review, PRENET presentation PDF'},
      {'@type': 'WebPage', '@id': URL + '#webpage', 'url': URL, 'name': TITLE, 'description': DESC, 'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#website'},
       'breadcrumb': {'@id': URL + '#breadcrumb'}, 'primaryImageOfPage': img, 'datePublished': PUBLISHED, 'dateModified': MODIFIED,
-      'author': mtg, 'about': {'@id': URL + '#prenet'}, 'mainEntity': {'@id': URL + '#article'}},
+      'author': mtg, 'about': {'@id': URL + '#prenet'}, 'mainEntity': {'@id': URL + '#article'}, 'hasPart': {'@id': URL + '#presentation'}},
      {'@type': 'BreadcrumbList', '@id': URL + '#breadcrumb', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'MTG TRIBE', 'item': SITE + '/'},
         {'@type': 'ListItem', 'position': 2, 'name': 'PRENET', 'item': B.URL},
@@ -623,6 +652,11 @@ def jsonld():
       'totalTime': 'PT2M', 'estimatedCost': {'@type': 'MonetaryAmount', 'currency': 'USD', 'value': '0'},
       'step': [{'@type': 'HowToStep', 'position': i + 1, 'name': t, 'text': d, 'url': f'{URL}#step-{i + 1}'} for i, (t, d) in enumerate(STEPS)]},
      prenet,
+     {'@type': 'DigitalDocument', '@id': URL + '#presentation', 'name': 'PRENET Business Presentation (PDF)',
+      'description': "PRENET's own business presentation in 23 slides: why PRENET builds the community first, the four structures "
+                     "(Matrix, Global Line, Unilevel and Binary), and what is coming, such as NEX Generation Systems.",
+      'url': SITE + PDF, 'encodingFormat': 'application/pdf', 'inLanguage': 'en', 'creator': {'@id': URL + '#prenet'},
+      'thumbnailUrl': SITE + '/prenet/img/prenet-presentation-slide-01-1280.webp', 'isPartOf': {'@id': URL + '#webpage'}},
      {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'MTG TRIBE', 'publisher': {'@id': SITE + '/#tribe'}},
      {'@type': 'Person', '@id': SITE + '/altruva/#mtg', 'name': 'MTG', 'alternateName': ['MusaTheGiant', 'Musa the Giant'],
       'jobTitle': 'Your Digital Architect', 'url': 'https://www.musathegiant.com', 'image': SITE + '/assets/tribe/mtg-photo-720.jpg?v=2',
@@ -639,7 +673,9 @@ def sitemap_url():
                  f'<video:description>{x(v["desc"])}</video:description><video:content_loc>{MEDIA}{v["file"]}</video:content_loc><video:duration>{v["sec"]}</video:duration>'
                  f'<video:publication_date>{v["uploaded"]}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>' for v in VIDS.values())
     return (f'<url><loc>{URL}</loc><lastmod>{MODIFIED}</lastmod><image:image><image:loc>{SITE}/prenet/img/og-prenet-guide.jpg</image:loc>'
-            f'<image:title>What is PRENET? One registration, four structures</image:title></image:image>{vs}</url>')
+            f'<image:title>What is PRENET? One registration, four structures</image:title></image:image>'
+            f'<image:image><image:loc>{SITE}/prenet/img/prenet-presentation-slide-01-1280.webp</image:loc><image:title>PRENET Business Presentation (PDF)</image:title></image:image>{vs}</url>'
+            f'\n<url><loc>{SITE}{PDF}</loc><lastmod>{MODIFIED}</lastmod></url>')
 
 if __name__ == '__main__':
     out = page()

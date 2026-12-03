@@ -105,6 +105,17 @@ Every button there goes to `/prenet/#claim`, so every reader can still leave the
   you are reading glows gold (`guide.js`); capture page: Watch The Full Intro plays the 2:54 intro right there, 8 tiles open the
   guide's parts, Claim opens the card. A tap outside only closes the menu; Escape closes it and gives the focus back; opened with the
   keyboard, it starts on the lit tile. The guide's top bar: logo, Invited By MTG (from 561 px), Join Free, the menu button.
+- **The presentation and Log In (MTG, 3 Dec 2026: "a small section just for the presentation PDF slides, to be downloadable ... a nice
+  thumbnail ... on the menu ... a button ... to log in"):** section `#presentation` right after What Is Coming To PRENET? (the slides
+  end on the same projects): three real slides fanned like a deck (`prenet/img/prenet-presentation-slide-*.webp`, cover in front), a red
+  PDF tag, the slide count, a gold download badge under the deck, the blue Download The Presentation button (`download` attribute, saves
+  as PRENET-Business-Presentation.pdf) and Open It In A New Tab. The file is `/prenet/pdf/prenet-business-presentation.pdf` (5.4 MB,
+  23 slides, from `prenet-media/presentations/`; every page checked identical to the original; the designer's name removed from the
+  file's hidden details; the names on its dashboard pictures are the designer's samples). One calm line says the bonus slides belong
+  to partner projects with their own terms. Search: a DigitalDocument in the structured data, the PDF in sitemap-home.xml, a line in
+  llms.txt. The menu's Take Action is now a 2 by 2: Log In To PRENET (https://prenet.world/login, new tab: the login page in the search
+  index; MTG's recording shows the back office at prenet.world/dashboard; prenet.world refuses automated checks), Presentation (PDF),
+  PRENET News On WhatsApp, MTG's Income Streams. Both pages.
 - **The audit before go-live (MTG, 3 Dec 2026: "audit it thoroughly ... dominate the rankings, conversions, and beyond"):**
   - Speed: Manrope comes from this site (`/prenet/fonts/manrope-latin.woff2`, the latin variable file from Google Fonts, SIL Open
     Font Licence, preloaded), on the guide and the capture page; no blur behind cards (only the top bar), covers in 640, 960 and 1280

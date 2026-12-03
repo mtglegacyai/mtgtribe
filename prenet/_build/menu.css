@@ -51,3 +51,4 @@
 /* short screens (small phones): compact tiles, so the whole menu fits or nearly fits */
 @media (max-height:700px){.drop{gap:6px;padding:12px}.drop .dt{min-height:70px;padding:8px 4px;gap:6px;font-size:.8rem}.drop .dt .ic{padding:7px;width:20px;height:20px}
   .drop .da{min-height:44px}.drop .dgo{min-height:48px;margin-top:2px}}
+.drop .da.li .ic{color:#ffd955}

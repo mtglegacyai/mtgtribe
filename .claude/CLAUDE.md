@@ -327,9 +327,13 @@ down"). It looped Google's canonicals (Search Console: "Duplicate, Google chose 
 40 addresses (both order forms, the old addresses, robots and sitemaps). MTG approved the fix ("Yes, go ahead"): each domain is
 served from its own Cloudflare account, a private R2 bucket (`bitcoinwealthpays-site`, `clickbaitpaysus-site`, created and filled
 3 Dec) read by a small Worker that behaves like GitHub Pages: `tools/cf-site/` (worker.js, deploy.py, README in deploy.py).
-**Status 3 Dec 2026:** files uploaded and checked; the saved API token cannot create Workers or routes ("No access"), so MTG is
-adding Workers Scripts: Edit and Workers Routes: Edit to it; then `deploy.py SITE worker`, `routes`, `forward-off`, check live.
-Once live, **every /bw and /cbp change also runs `python3 tools/cf-site/deploy.py bwp sync` (or `cbpus sync`)** after its PR.
+**Live since 3 Dec 2026** (MTG added Workers Scripts: Edit and Workers Routes: Edit to the saved key "MTG Website Videos", then
+"Done"): routes APEX/* and www.APEX/* on both zones run the Workers `bitcoinwealthpays-site` and `clickbaitpaysus-site`; the forward
+rules (one on bitcoinwealthpays.com, three on clickbaitpaysus.com) are switched off, not deleted (`deploy.py SITE forward-on` brings
+them back). Checked live: every file of both sites (166 and 151) answers 200 on its own domain, both sitemaps clean, www and http
+go to https://APEX, 404 page, order forms, videos on the media subdomains. No nameserver or DNS change was needed.
+**Every /bw and /cbp change also runs `python3 tools/cf-site/deploy.py bwp sync` (or `cbpus sync`)** after its PR is merged (it reads
+the repo's origin/main; if the MusaTheGiant repos ever stop taking pushes, point `files()` at the build's output folder instead).
 The redirect rules can only be changed with MTG's say-so (the forward is his).
 
 ## Standing rule: one address per page in search (Google Search Console, 30 Nov 2026)

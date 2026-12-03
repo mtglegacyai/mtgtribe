@@ -21,7 +21,7 @@ function reply(obj, key, req, status) {
   h.set('accept-ranges', 'bytes');
   if (!('body' in obj) || obj.body === undefined) return new Response(null, { status: 304, headers: h });   // If-None-Match matched
   let code = status || 200;
-  if (obj.range && status !== 404) {
+  if (obj.range && status !== 404 && req.headers.has('range')) {   // R2 reports a range even for a whole file: 206 only when one was asked for
     const r = obj.range, off = r.offset ?? (obj.size - r.suffix), len = r.length ?? (obj.size - off);
     h.set('content-range', `bytes ${off}-${off + len - 1}/${obj.size}`); h.set('content-length', String(len)); code = 206;
   } else h.set('content-length', String(obj.size));

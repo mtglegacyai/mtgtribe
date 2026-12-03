@@ -1,12 +1,12 @@
 # Sample 2 mix: MTG's V3 voice at -16 LUFS, his theme song "They Call Me MTG" in full (51.4 s) at half his usual level
-# (-23 LUFS instead of about -17), ending on the last frame, the four signature sounds; master -14 LUFS, TP -1.5.
+# (-29 LUFS: MTG asked for half, then half again, 3 Dec 2026; his usual level is about -17), ending on the last frame, the four signature sounds; master -14 LUFS, TP -1.5.
 # The song file is MTG's own: kept outside the repository (THEME env or theme.mp3 next to this script).
 import json, os, re, subprocess, sys, wave
 import numpy as np
 sys.path.insert(0, '/home/user/mtgtribe/tools/movemint-clips/common')
 import mtg_ending as ME
 D = os.path.dirname(os.path.abspath(__file__)); SR = 48000
-THEME = os.environ.get('THEME') or os.path.join(D, 'theme.mp3'); TRACK_LUFS = float(os.environ.get('TRACK_LUFS', '-23'))
+THEME = os.environ.get('THEME') or os.path.join(D, 'theme.mp3'); TRACK_LUFS = float(os.environ.get('TRACK_LUFS', '-29'))
 C = json.load(open(os.path.join(D, 'mixcues.json'))); T = C['T']; N = int(round(T * SR))
 def ff(path, ch, af=None):
     cmd = ['ffmpeg', '-v', 'error', '-i', path] + (['-af', af] if af else []) + ['-ac', str(ch), '-ar', str(SR), '-f', 'f32le', '-']

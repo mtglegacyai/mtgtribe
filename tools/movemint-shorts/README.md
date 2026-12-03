@@ -54,3 +54,20 @@ must be soft ... 50% ... play from start to finish in full ... up to 1 minute, b
 - **Sound (`mix.py`):** his voice at -16 LUFS, **"They Call Me MTG" in full (51.4 s) at -23 LUFS, half his usual level (about -17)**,
   a small dip at 2.5 kHz for his voice, ending on the last frame (it starts 1.9 s in, after the hook question), +3 dB on the end card,
   the four signature sounds; master -14 LUFS, TP -1.5. The song file stays outside the repository (`THEME` or `theme.mp3`).
+
+### Sample 2b: MTG's fixes (3 Dec 2026)
+
+MTG: "the music is too loud. Decrease it by another 50% ... I do not smile often ... a relaxed face, no smile ... I'm not walking in
+that video ... 1, 2, 3 steps at a time ... pausing a little bit and then continue ... both hands, body language must be in sync with
+my lips ... do not change what is already working ... don't waste my credit." So, with the script, graphics and timings unchanged:
+- **Song at -29 LUFS** (half of -23 again; `TRACK_LUFS` in `mix.py`), about 13 dB under his voice.
+- **New look "MTG MoveMint Park Walk (relaxed)"** (`7313166add82807861ca2f8bd5fbbf22`, `host/mtg-park-walk-relaxed.jpg`): the same park and
+  jacket, caught mid-stride, a calm closed-mouth face taken from his own digital twin footage.
+- **Avatar 6 Pro with his digital twin "Motion Look" (`a1d6d22228f947aabe42db2775288fd9`) as `reference_look_id`**: his own way of
+  moving his hands (both hands, the steeple) and his calm face, driven by the audio, so the gestures land on the words. The motion
+  prompt makes him really walk (camera walking backward with him). A 10.8 s test came first (about 7 credits), then the full render.
+- **Smiles fixed by part, not by a full re-render:** the full render smiled at 3 to 12 s, 38 to 42 s and on the goodbye, so only
+  0 to 18.0 s, 36.8 to 43.72 s and 49.72 s to the end were rendered again with a firmer "never smiles" prompt and joined on scene
+  changes (`splice.sh`). Each part gets its own **virtual camera** (`reframe.py`: YuNet face detection, smoothed over about 1.6 s,
+  zoom at most 1.55) so his face stays the same size and place under the graphics while his steps still show.
+- The YuNet model (`face_detection_yunet_2023mar.onnx`, from Hugging Face opencv/face_detection_yunet) is kept outside the repo.

@@ -21,3 +21,16 @@ Not part of the website (`tools/` is excluded).
   signature sounds; master -14 LUFS, TP -1.5. No theme song (as on the founder clips).
 - Build: avatar frames to `stage/av/fNNNNN.jpg` at 30 fps, serve the folder (`python3 -m http.server 8796`), `render.js range`
   in 4 workers, x264 CRF 17 with `mix.wav`.
+
+## Sample 1, MTG version (3 Dec 2026)
+
+MTG: "I love it ... swap that character with my own new avatar ... and the music ... something soft, something clean, something smooth,
+something refreshing." So (`sample1-mtg/`):
+- **MTG himself in the same park and framing:** a new look "MTG MoveMint Park" (`047db043d94feef8311ce93ad2825dfb`) in his group
+  "MTG Master Avatar V2", made from a portrait generated from his own looks (the digital twin frame and "Profile 1 - Natural MTG")
+  placed in Zola's scene, black and teal track jacket (`host/mtg-park-portrait.jpg`).
+- **His voice:** MTG Master Voice V3, the same script with "This is MoveMint." in place of "Meet MoveMint." (22.1 s).
+- **New bed** (`mix.py`): 84 bpm in D major (Dmaj9, Bm9, Gmaj9, A6sus), a soft FM electric piano, a warm pad, a smooth sine bass,
+  a sparse kalimba-like pluck line, a whisper of shaker, room reverb, no hard drums; about 14 dB under his voice, a gentle lift on the
+  end card, fading to silence on the last frame. No theme song (not in this container; on the founder clips MTG wanted none).
+- Cost: 4 credits (portraits) plus the voice and the 22 s avatar video.

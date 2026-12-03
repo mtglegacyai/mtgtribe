@@ -1,0 +1,37 @@
+# PRENET posts (MTG, 3 Dec 2026)
+
+MTG: "I want to post about PRENET regularly ... TikTok and all the socials ... Telegram status." On format he said "do what is
+best, use your intuition", so: short 9:16 videos (about 30 s), **no voice** (no HeyGen credits; most status and feed videos play
+muted first), text and motion carry the message, one true proof point each, the night-sky look of mtgtribe.com/prenet, and the
+link pill `mtgtribe.com/prenet` on screen the whole time. One post a day across his platforms, each with a posting pack.
+
+Rules for every post: PRENET's own rules forbid income talk (`tools/prenet/BACKOFFICE.md`): free, early position, community,
+never money, earnings or returns. Numbers come from MTG's back office and carry their date. Never show other members' names.
+Every link in a caption carries `?utm_source=<platform>` so his Sheet's Source column shows which platform brings leads
+(TikTok and Instagram captions are not clickable: "link in bio" and the plain address).
+
+## Build
+
+`npm install` here (fonts), serve this folder (`npx http-server@14.1.1 -p 8811 -s -c-1 .`), then:
+`node render.js p01 test 0,6.8,12.5` (look at moments), `bash build.sh p01 <name>` (900 frames, mix, x264 CRF 17).
+**The sound is soft nature, never a beat** (MTG on post 1's first mix, 3 Dec 2026: "too loud ... not soft at all ... soft, refreshing,
+almost like the raindrops ... an ocean ... a gentle breeze"; he loved the picture). **MTG picked the soft rain (3 Dec 2026) and asked for half the volume: `mix.py pN` is rain at -24 LUFS, every post.**
+(`mix.py pN ocean` still exists: waves in front, breeze, light rain behind.) Rain: gentle rain in front, distant waves: a wave breaks as the key number lands and on the call to
+action, a very soft pad and a few water-drop notes, MTG's four signature sounds quieter, master -24 LUFS (true peak -8), silence on
+the last frame. **Every moment on screen has its own sound (MTG, 3 Dec 2026: "each and every thing that pops up ... must not just appear
+silently ... mustn't irritate the ears"):** `sfx.py` (bubble pops, glass bells, checks, airy whooshes, the counting flutter that
+climbs with a counter and the "ding-DING" with sparkles when a number lands; no cash register sound, PRENET never suggests money)
+and each post's `pN/sfx.json` (time, kind, options: one line per thing that appears). The bed stays at -24 LUFS; the effects sit
+on top (`FXG`, default .75; a gentle limiter, true peak about -4). A new post is not done until every pop-in has its line.
+To change only the sound of a finished post: run `mix.py`, then put `out/mix.wav` on the existing mp4 (`-c:v copy`). Each post: `pN/stage/index.html` + `timeline.js`, `pN/pack.txt`.
+Finished files are kept in the private R2 bucket `prenet-media`, folder `posts/`.
+
+## Posts
+
+1. **p01 "64,863 People Joined After Me" (3 Dec 2026):** hook "11 Days Ago, I Joined Something Free. Since Then...", the counter
+   from ME down the Global Line, the queue picture (where it stops: "It Counts People, Not Money"), free / no investment / no
+   promises, 92,900+ members in 228 countries with South Africa #2, the live page in a gold phone.
+
+Next ideas, in order: the old way vs the PRENET way ("every new company makes you start from zero"); South Africa #2 (country
+pride, then Nigeria, the Philippines); what PRENET is and is NOT; spillover is real (Binary 15 vs 13 referred); the rank journey
+(Builder now, Starter next); inside the back office (32 languages, team broadcast, live counter). Vary the format every time.

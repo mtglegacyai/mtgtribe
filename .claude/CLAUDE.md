@@ -29,7 +29,7 @@ publish without approval.
 
 **28 Nov 2026:** "List it as one of my income streams across all the websites, menus, sections, etc where other income streams
 are listed, position it below PRENET." So MoveMint is #4 everywhere (guide https://mtgtribe.com/mint/, his buy link
-https://app.movemint.vip/buy/mtg), and the list below runs 1 Bellver Cards, 2 ClickBaitPays, 3 PRENET, 4 MoveMint, 5 Bitcoin Wealth,
+https://app.movemint.world/buy/mtg), and the list below runs 1 Bellver Cards, 2 ClickBaitPays, 3 PRENET, 4 MoveMint, 5 Bitcoin Wealth,
 6 JetUp · TAG Markets, 7 Aureus Alliance. The mtgtribe.com dashboard: #1 the Bellver panel, #2 the wide card, a 2x2 (#3 to #6), #7
 Aureus as the closing wide card; musathegiant.com/dashboard.html: #1, #2 and #7 full width. The Bitcoin Wealth menu item was added
 to `NAV` in `bw/_build/build/config.py` and the built pages patched to match (the build needs mtg-studio, not in that session).
@@ -68,14 +68,38 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
   `MY_STREAMS` (My Income Streams page and menu line) and its tile `tools/cbp/brand/streams/prenet-tile.webp`, the /bw menu line,
   and the PRENET lines in every llms.txt.
   prenet.world refuses automated reading, so its facts come from MTG's material only. The weekly Canton video says it "Prenet".
+- **The PRENET capture page, mtgtribe.com/prenet (MTG, 2 Dec 2026; **live since 2 Dec 2026**, connected to his Google Form "PRENET Leads" and its Sheet "PRENET Leads (Responses)"; WhatsApp numbers arrive as `ZA +27 821234567`):** ONE clean
+  screen in PRENET's colours (MTG on the first, longer draft: "ugly ... too busy ... The purpose of this page is to capture their
+  name, email address, and cell number ... They want to click and move"). The headline, one line, PRENET's 1:33 teaser in the
+  laptop, one big gold "Claim My Free Place" button and a small "Watch The Full Intro (2:54)" link (pop-up laptop). **The form is
+  not on the page:** the button opens a small card (first name, email, WhatsApp number with a country picker; consent in one line
+  under its button), the answers go to MTG's Google Form, then "You're In" and a 3 second countdown to https://prenet.world/ref/mtg.
+  mtgtribe.com/prenet#claim opens the card at once. Advertised on ClickBaitPays; the Source answer carries the utm_ tags. Never
+  add sections, FAQs or long copy back. `prenet/_build/build.py` refuses to build the live page until `FORM` holds the form's address
+  and entry numbers. Videos on R2 (bitcoinwealth-media, folder prenet/). Everything else: `tools/prenet/README.md`. Next with MTG: the
+  Google Form and Sheet, then follow-up emails from his Gmail (free, Google Apps Script), step by step.
+- **The PRENET guide, mtgtribe.com/prenet/what-is-prenet/ (MTG, 3 Dec 2026: "optimize ... when people search for anything to do with
+  prenet ... What is prenet? ... Is it a scam? ... optimize the videos"):** the search page, built by `prenet/_build/guide.py`; every button
+  goes to /prenet/#claim. The capture page keeps one screen and only gained its search title, the teaser's key moments and one footer
+  link. How it is built and what to refresh: `tools/prenet/README.md`, "The guide". **Both PRENET pages use the /mint-style menu on
+  every screen size** (MTG, 3 Dec 2026: "the same menu ... even on the bigger screen"): `prenet/_build/menu.py`, `menu.css`, `menu.js`.
+  The guide offers PRENET's business presentation as a download (section `#presentation`, `/prenet/pdf/`), and the menu has Log In To
+  PRENET (https://prenet.world/login): `tools/prenet/README.md`.
+- **The count on /prenet stays 100,000+** (MTG, 3 Dec 2026, when his back office showed about 92,900: "I'm confident that by the end
+  of this week, that number will be over 100,000 users. So leave it like that."). Do not raise it again.
+- **PRENET posts (MTG, 3 Dec 2026: "do what is best ... use your intuition"):** short 9:16 videos without voice, one a day, one true
+  proof point each, posting pack per platform with `?utm_source=` links. Kit, rules and the post list: `tools/prenet-posts/README.md`.
+  What the back office shows (rules, ranks, his numbers): `tools/prenet/BACKOFFICE.md`. **Sound (MTG, 3 Dec 2026):** the soft rain soundtrack (`mix.py`'s default, no beat), at half the volume of the first try (-24 LUFS), and a soft sound effect for every single thing that appears (`sfx.py`, `pN/sfx.json`); he disliked the loud music. PRENET forbids income talk: never money.
 - Referral links carry `rel="sponsored noopener"` (PRENET, Aureus, the join links).
 
 ## MoveMint (MTG, 28 Nov 2026)
 
-MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.movemint.vip/buy/mtg, `rel="sponsored noopener"`).
+**MoveMint moved from movemint.vip to movemint.world on 2 Dec 2026** (the old domain stopped answering; same /buy/ and /join/ paths and
+usernames, iPhone links unchanged). Every MoveMint link on every page uses movemint.world; the order form also accepts an old .vip link.
+MTG's newest stream, MINT on Solana (app.movemint.world, his buy link https://app.movemint.world/buy/mtg, `rel="sponsored noopener"`).
 - **Its home: mtgtribe.com/mint**, one short page: built 28 Nov 2026 by `mint/_build/build.py` (writes `mint/index.html` and its
   sitemap-home.xml entry; `MINT_PREVIEW=1 ... <dir>` writes the private preview copy). Covers: `tools/mint-covers/`. Every buy, sign-up and
-  copy button uses https://app.movemint.vip/buy/mtg, never the official site. MINT contract (checked on chain): 1PPQkxYy2wUvKkUXMnDkiDrqx5Hfp2nbDju11cvHeFW.
+  copy button uses https://app.movemint.world/buy/mtg, never the official site. MINT contract (checked on chain): 1PPQkxYy2wUvKkUXMnDkiDrqx5Hfp2nbDju11cvHeFW.
   Videos play from the site itself (`mint/media/`, `MEDIA` in build.py): mtgtribe.com is not on any of MTG's Cloudflare accounts, so R2 under
   his domain was not possible (28 Nov 2026). If the site nears GitHub Pages' 1 GB, move them to R2 and change `MEDIA`.
   **Live since 28 Nov 2026** (MTG: "put it live already"). His style for this page (MTG, 28 Nov 2026): his MTG TRIBE logo top left
@@ -94,20 +118,30 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
 - **Founder clips for Shorts and Reels (locked 29 Nov 2026, MTG: "Perfect, approved"):** one clip at a time from the founder Zoom call,
   each with its thumbnail and a posting pack marked per platform; MTG posts it, then says when to make the next. The style, the rules
   (no founder circle, no theme song, the link pill always on screen, the wide-phone end card ending on his screenshot) and the kit:
-  `tools/movemint-clips/README.md`. Clip 1 and clip 2 are out; next is clip 3 "Only You Can Open Your Wallet" (34:35).
+  `tools/movemint-clips/README.md`. Clip 1 and clip 2 are out; clip 3 "Even The Founder Can't Open Your Wallet" was made and approved 30 Nov 2026 (MTG: "Perfect");
+  clip 4 "AI Checks Every Push-Up, But The Workout Is Optional" made 30 Nov 2026 (MTG: "boring ... more or less the same thing");
+  **clip 5 "He Got Rug Pulled. So He Built This." (30 Nov 2026, MTG: "Build the best one, I trust your call") is a story with a new
+  cinematic format** (cold open on a 3D rug pull, a dictionary card, kinetic MOVEMENT to MOVEMINT, a warm ending): pick each next clip by what
+  it makes people feel, not by which feature is left, and vary the format (README "Clip 5"). Still open: "I could pump it, I won't" (1:01:00).
+- **Full video from Scott's explainer (30 Nov 2026, approved and published by MTG: "Too nice, I love this one, keep choosing only the best
+  moments like this one"):** MTG's WhatsApp video of Scott (a MoveMint holder) rebuilt
+  as a 9:17 vertical video: framed card, hook, 27 chapter titles, 14 graphics, word captions, the link pill, his Part 2 signature ending
+  (no new credits). Price talk, his 10% bonus and "send in $300" are cut. v2 (no white gap, softer bed) was rebuilt after three independent QA rounds and finished 1 Dec 2026 (lip sync 3 frames corrected, smooth motion, two-stage fades, caption onsets, kit `tools/movemint-full-video/v3/`); it waits for MTG's approval before publishing. MTG asked to finish it "without using too many credits": no more big review panels unless he asks. The clean (unbranded) version and the next video wait until MTG says he is ready:
+  `tools/movemint-full-video/README.md`.
 - **Client copies of the MoveMint guide (MTG, 29 Nov 2026):** order form mtgtribe.com/mintcopy ($30), each copy at mtgtribe.com/mint/theirname with the
   client's invite link on every button, the MoveMint logo top left and "Theirname / MINT guide" as the brand text. **Never search-optimise a client copy**
   ("I do not want to compete with my clients ... only my pages to be optimized"): `noindex, nofollow` (no canonical to his page: Google reads noindex plus a
   cross-page canonical as mixed signals), no structured data, no sitemap or video sitemap entry, not in llms.txt. The tutorials on client copies are neutral versions (no MTG link, username or name, soft
   music instead of his theme song, "use the link of the person who shared this video"), so they never need editing per client.
-  **The template (29 Nov 2026):** `mint/_build/clone.py <slug>` with `mint/_build/clients/<slug>.json` (name, buy link, optional group and socials)
+  **The template (29 Nov 2026, extended 1 Dec 2026):** `mint/_build/clone.py <slug>` with `mint/_build/clients/<slug>.json` (name, buy link; optional
+  ios, join, site, brand, photo, intro, tagline, group, socials: the full list and the new-client steps are in clone.py's opening comment)
   writes `mint/<slug>/index.html` and its social preview; `_demo.json` is the preview-only demo. It builds MTG's own page and swaps every MTG part
   (each swap checked, and it stops if MTG's link, name, logo or covers are left). MTG's order form appears on client pages in three calm places
   (menu, step 4, footer) as `/mintcopy/?from=<slug>`, and the WhatsApp order then says "Found on: mtgtribe.com/mint/<slug>". The order form asks
   for the client's **buy link** first (MTG: "the most important link"), with where to find it (Wallet, Buy link, Copy my buy link).
   **Live since 29 Nov 2026** (MTG: "put everything live"): the sample mtgtribe.com/mint/yourname (`yourname.json`, `sample: true`: a banner says it is a
   sample and its buttons use MTG's link; the order form's "See A Sample Page" opens it) and the first client, **Mr. Live** at mtgtribe.com/mint/mrlive
-  (buy link app.movemint.vip/buy/mrlive, iPhone link themovemintapp.com/i/BL-R79H; no group, socials or photo yet; his WhatsApp number is not on
+  (buy link app.movemint.world/buy/mrlive, iPhone link themovemintapp.com/i/BL-R79H; no group, socials or photo yet; his WhatsApp number is not on
   his page unless he agrees). Clients may give an iPhone app invite link (`ios`), shown in five calm places. MTG's own Part 2 had his profile photo
   on the Share my card screen (4:26 to 4:31): covered 29 Nov 2026.
   **White-label videos, live 29 Nov 2026** (MTG: "Approved"): the client videos carry no MTG at all: the MoveMint logo for his disc,
@@ -116,9 +150,57 @@ MTG's newest stream, MINT on Solana (app.movemint.vip, his buy link https://app.
   Part 1 ends "Thank you for watching this video, and I'll see you in the next one.", Part 2 "Thank you for watching this video.",
   "for most people" (V3, one request). How: `tools/movemint-neutral/WHITE-LABEL.md` and `white/`. Later, if many people order:
   client copies may move to their own domain (movemintguide.com looked unregistered), Mr. Live's too.
+  **Terms (MTG, 29 Nov 2026):** $30 once-off; if the copies move to their own domain, new copies will be $50, and Mr. Live (the first
+  client) moves with them at no extra cost, told first. **5 free edits per copy, never unlimited** (MTG: so people don't abuse it): only
+  ClickBaitPays copies get unlimited free edits. MTG named one possible domain to us: **do not write that name in any message, page or
+  file until he says so** (he has not decided). Mr. Live pays in SOL: once he is happy, MTG sends him his Solana wallet address.
+  **Client pages go live without waiting (MTG, 1 Dec 2026):** "with the next customers, always put their pages live as soon as you are done
+  with them, don't wait for my approval anymore." Build, check (links live, phone width, no MTG leaks), merge main, PR, merge, check the live
+  address, then give MTG the live link and the client letter. **Third client, Susan** (Feel Alive Inside, live 1 Dec 2026): mtgtribe.com/mint/susieq
+  (`susieq.json`), with the template's new options: a Join link for Android and web (`join`), a button back to her website (`site`) and her
+  business name in the footer (`brand`). She pays $30 in SOL. Still open: her short intro and photo (template has no spot yet), and MTG's OK on the
+  hosting and updates wording in her letter. Checklists in client messages use ✔️.
+  **ClickBaitPays on every MoveMint page (MTG, 1 Dec 2026):** the compact traffic-source card after the 4 steps and the Get Traffic menu
+  item open mtgtribe.com/cbp, on MTG's page and every client page ("push it out to all my client websites ... I'm helping them with the
+  traffic source"; clients are not told). The phone menu is a glass panel of icon tiles (MTG: "beautiful"), on every copy too.
+  **The founder presentation stays on client pages (MTG, 1 Dec 2026: "Leave it"):** its cover is neutral, but it opens on MTG's YouTube
+  channel (@mtgtribe, his title), the one place his branding shows on a client page. Everything else there is white-label.
+  **Fourth and fifth clients (1 Dec 2026):** Yardy (mtgtribe.com/mint/yardy, his photo) and Wealthy4ever (mtgtribe.com/mint/wealthy4ever, Nikos:
+  photo, Facebook, YouTube, and his own ClickBaitPays link on the card and Get Traffic at his request: the template's `cbp` option). Wealthy4ever
+  pays $30 in USDT (BEP20). **Sixth client, Movewithbin** (Binyam, live 1 Dec 2026, mtgtribe.com/mint/movewithbin): YouTube @ClickBaitPaysDaily,
+  Telegram @binontg, his ClickBaitPays link (`cbp`); photo to come; pays $30 in USDT (BEP20). His Zoom recording card (MoveMint Overview, with
+  passcode; template option `zoom`) is on HIS page only (MTG, 1 Dec 2026: "Never put it on my website or other client websites"). Client letters end "My ... address for the $30 is in my next message below 👇" (MTG sends it himself).
+  **Seventh client, KryptoKingJack** (Jackson Armstrong Jr, live 1 Dec 2026, mtgtribe.com/mint/kryptokingjack): photo, iPhone link BL-RT2S, Facebook,
+  YouTube, Telegram, Instagram; no group yet; pays $30 in USDT (TRC20). Names longer than 12 letters shrink in the header (`LONG` in clone.py).
+  **The live call replay on MTG's /mint (MTG, 1 Dec 2026):** the 30 Nov replay (36:54, Paul Capuano, Scott, Peter) plays in the laptop where the
+  founder call was, with the free ChatGPT's thumbnail as its cover (MTG: it "beats you 10-0"), 15 key moments, its own VideoObject and video
+  sitemap entry; the founder call is now a smart button that plays in the page's pop-up laptop. The MP4 is on R2 (bucket bitcoinwealth-media,
+  folder mint/, media.bitcoinwealthpays.com; too big for Pages). **On every client copy too, except Movewithbin's** (MTG, 1 Dec 2026: "push it on to
+  my client's websites as well, except for Bin's"): `REPLAY_ON` in build.py, `"replay": false` in movewithbin.json keeps his founder laptop.
+  **Second client, Aston** (live 30 Nov 2026, MTG: "Put it live"): mtgtribe.com/mint/aston (`aston.json`; MTG chose the short address and name,
+  his buy link stays app.movemint.world/buy/successwithaston), iPhone link BL-EV5M, his Telegram t.me/successwithaston in the footer; no WhatsApp
+  number or photo on the page. He pays $30 in SOL (MTG sends his Solana address).
+  **30 Nov 2026 (MTG):** the order form's payment options are USDT (BEP20), USDT (TRC20) and **SOL (Solana)** (rand by bank transfer removed),
+  and the "Want a website like this, with your own buy link on every button?" card is on MTG's /mint page too, the **whole card one link** to the
+  order form (`a.ownsite` in mint.css; client copies link to `/mintcopy/?from=<slug>`).
   **Merge main before every pull request** (29 Nov 2026): a ClickBaitPays merge built on an old copy of main (#147) removed the MoveMint
   client copies, the order form update and the Part 2 photo fix from the live site; they were restored in the next pull request.
   Before opening a PR, run `git fetch origin main && git merge origin/main` and check the PR's file list holds only your own work.
+
+## The site tour video on the dashboard (MTG, 1 Dec 2026)
+
+"A short step-by-step tutorial video ... on my mtgtribe.com/dashboard ... replace my picture ... in my voice ... 5 minutes or less
+... let them know that some of the income streams ... might change over time ... my signature ... shorter ... strong ... about
+them ... proper icons for those social media platforms." Kit and pipeline: `tools/site-tour/README.md`. The video replaces his
+photo in the dashboard's welcome (a laptop cover, it plays in the pop-up phone; `/dashboard/media/mtg-tribe-site-tour.mp4`, one
+720p file: the site is about 860 MB of Pages' 1 GB). The streams are never named in the voice, so it stays true when they change;
+re-record the screen (`record.js`) when the site changes a lot, the voice stays. **Cover (MTG, 1 Dec 2026):** the free ChatGPT's
+thumbnail ("beating you 10/10"), kept in `tools/site-tour/cover/chatgpt/`; live as a placeholder with a small "Video coming soon" label
+(`python3 tools/site-tour/dashcard.py soon`; no video structured data or sitemap entry until the video exists). **MTG pre-approved the
+rest (1 Dec 2026):** "Once I have HeyGen credits, finish and publish the video, tell me when it is live." So on 4 Dec (reminder set): one
+V3 request with `script.py`'s text, re-time, re-record, render, mix, every check, then `dashcard.py live SECONDS DATE`, the mp4 in
+`dashboard/media/`, publish, check live, and tell him with the link. The same job fixed the dashboard's "Active income streams" (7) and
+BitcoinWealthPays.com "Stream #5 guide".
 
 ## The favicon is the MTG TRIBE logo (MTG, 28 Nov 2026)
 
@@ -238,6 +320,38 @@ The 34 addresses of the old site (before 22 Nov 2026, kept in that repo's histor
 clickbaitpaysus.com files by hand. Links to MTG's other guides and his group use full mtgtribe.com addresses (`HUB`). Every personal copy lives at clickbaitpaysus.com/theirname,
 the only address on the order form (MTG, 24 Nov 2026). The menu's More From MTG 👑 lists his income streams to promote there, in his
 order (Bellver Cards, PRENET, MoveMint, Bitcoin Wealth, JetUP, Aureus Alliance; never ALTRUVA): `MY_STREAMS`.
+
+## bitcoinwealthpays.com and clickbaitpaysus.com off GitHub Pages (3 Dec 2026)
+
+GitHub took the MusaTheGiant account offline (profile, repos and Pages answer "not found"; git through the session still works).
+That morning another session set a TEMPORARY Cloudflare forward on both domains to mtgtribe.com/bw and /cbp (302, "GitHub Pages
+down"). It looped Google's canonicals (Search Console: "Duplicate, Google chose different canonical than user") and broke about
+40 addresses (both order forms, the old addresses, robots and sitemaps). MTG approved the fix ("Yes, go ahead"): each domain is
+served from its own Cloudflare account, a private R2 bucket (`bitcoinwealthpays-site`, `clickbaitpaysus-site`, created and filled
+3 Dec) read by a small Worker that behaves like GitHub Pages: `tools/cf-site/` (worker.js, deploy.py, README in deploy.py).
+**Live since 3 Dec 2026** (MTG added Workers Scripts: Edit and Workers Routes: Edit to the saved key "MTG Website Videos", then
+"Done"): routes APEX/* and www.APEX/* on both zones run the Workers `bitcoinwealthpays-site` and `clickbaitpaysus-site`; the forward
+rules (one on bitcoinwealthpays.com, three on clickbaitpaysus.com) are switched off, not deleted (`deploy.py SITE forward-on` brings
+them back). Checked live: every file of both sites (166 and 151) answers 200 on its own domain, both sitemaps clean, www and http
+go to https://APEX, 404 page, order forms, videos on the media subdomains. No nameserver or DNS change was needed.
+**Every /bw and /cbp change also runs `python3 tools/cf-site/deploy.py bwp sync` (or `cbpus sync`)** after its PR is merged (it reads
+the repo's origin/main; if the MusaTheGiant repos ever stop taking pushes, point `files()` at the build's output folder instead).
+The redirect rules can only be changed with MTG's say-so (the forward is his).
+
+## Standing rule: one address per page in search (Google Search Console, 30 Nov 2026)
+
+Search Console reported "Duplicate, Google chose different canonical than user" on mtgtribe.com: the twin guides each named
+themselves as canonical. MTG: "Fix all the attached issues across all my websites." So every page that exists twice names ONE
+original, the guide's own domain, and only that one is in a sitemap:
+
+- mtgtribe.com/cbp/* and /cbpcopy/ name clickbaitpaysus.com (`CANON` in `cbp/_build/build.py`); /cbp's sitemap is empty.
+- mtgtribe.com/bw/* and /bwcopy/ name bitcoinwealthpays.com (`CANON_SITE` in `bw/_build/build/config.py`); /bw's sitemap is empty.
+- musathegiant.com/cards/bellvercards/* name bellveraffiliates.com (`.github/sync/bellver.py` keeps the canonical out of the
+  link rewriting and stops if it is wrong).
+- The mtgtribe.com sitemap index and robots.txt list only mtgtribe.com's own pages. Client copies stay noindex.
+- Video structured data: `uploadDate` is always a full date, time and time zone (`2026-11-05T00:00:00+02:00`), and every
+  `Clip` in `hasPart` has `name`, `startOffset`, `endOffset` and `url` (the next moment's start; the last ends at the video's length).
+  Check before publishing: every VideoObject on all five sites (the scan in this job found 379, all valid).
 
 ## Standing rule: a real preview is a live page on a temporary private link (MTG, 16 Nov 2026)
 
@@ -426,6 +540,8 @@ How to buy Canton Coin, step by step:
   @joinmtgtribe) stays on one line. Links carry no trailing slash.
 - Emoji bullets for the "In this report" list, the risk line, then his signature (Let's Get This Crypto! 💪, Crypto-Regards,
   MTG 👑 | Your Digital Architect), hashtags last.
+- **Check mark bullets are always ✔️** (MTG, 3 Dec 2026: "My favourite check mark for bulleted list is this ✔️"), never ✅ or
+  other ticks: in every post, caption, description, prospect reply and client message.
 
 ## Standing rule: the ClickBaitPays message (MTG, 22 Nov 2026)
 

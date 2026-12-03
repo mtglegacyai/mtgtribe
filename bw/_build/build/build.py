@@ -231,6 +231,9 @@ def render(dst):
           'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n' + ''.join(
               f'<url><loc>{SITE}{BASE}{u}</loc><lastmod>{TODAY}</lastmod>{itags(u)}' + ''.join(vtag(c) for c in vids.get(u, [])) + '</url>\n' for u in urls)
           + f'<url><loc>{SITE}{ORDER}</loc><lastmod>{TODAY}</lastmod></url>\n</urlset>\n')
+    if SITE != CANON_SITE:     # mtgtribe.com/bw: its pages name bitcoinwealthpays.com as canonical, so this sitemap lists none
+        sm = ('<?xml version="1.0" encoding="UTF-8"?>\n<!-- The Bitcoin Wealth guide is indexed at https://bitcoinwealthpays.com/ '
+              '(sitemap: https://bitcoinwealthpays.com/sitemap.xml). -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>\n')
     open(base + '/sitemap.xml', 'w').write(sm)
     import llms
     order = [('land', '')]

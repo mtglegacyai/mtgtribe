@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Anton';src:url(../fonts/Anton-Regular.ttf)}
+@font-face{font-family:'Pop';font-weight:700;src:url(../fonts/Poppins-Bold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+body{position:relative;color:#fff;font-family:'Pop','Noto Color Emoji',sans-serif}
+.e{font-family:'Noto Color Emoji';font-weight:400}
+#frame{position:absolute;inset:0;display:none}
+#frame .bg{position:absolute;inset:0;background:radial-gradient(700px 520px at 50% 6%,rgba(64,228,168,.20),transparent 70%),radial-gradient(600px 500px at 50% 100%,rgba(255,213,107,.10),transparent 70%),linear-gradient(180deg,#05211b,#020a08);
+  -webkit-mask:linear-gradient(#000 0 0) exclude, url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect x='124' y='372' width='832' height='1480' rx='46' fill='black'/></svg>");mask:linear-gradient(#000 0 0) exclude,url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect x='124' y='372' width='832' height='1480' rx='46' fill='black'/></svg>")}
+#frame .grid{position:absolute;inset:0;opacity:.07;background-image:linear-gradient(rgba(64,228,168,1) 1px,transparent 1px),linear-gradient(90deg,rgba(64,228,168,1) 1px,transparent 1px);background-size:54px 54px;-webkit-mask-image:radial-gradient(ellipse at 50% 10%,#000 20%,transparent 60%)}
+#frame .rim{position:absolute;left:118px;top:366px;width:844px;height:1492px;border-radius:52px;border:6px solid transparent;background:linear-gradient(145deg,#f3dfa6,#b98d3d 30%,#f6e4b0 52%,#a8792c 78%,#e9cf8e) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);box-shadow:0 0 40px rgba(255,213,107,.25)}
+#frame .brand{position:absolute;left:0;width:1080px;top:22px;text-align:center;font:700 26px 'Pop','Noto Color Emoji';letter-spacing:5px;color:#e8c27a;text-transform:uppercase}
+#frame .credit{position:absolute;left:0;width:1080px;top:1864px;text-align:center;font:600 24px 'Pop';color:#7f9f96}
+#t{position:absolute;left:0;top:64px;width:1080px;height:186px;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.l1,.l2{font-family:'Anton','Noto Color Emoji';text-transform:uppercase;white-space:nowrap;line-height:1;font-size:72px}
+.l1{color:#fff;text-shadow:0 6px 22px rgba(0,0,0,.7)}.l2{margin-top:8px}
+.gr{background:linear-gradient(90deg,#40e4a8,#cbfb61 55%,#ffd56b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.l2 .e{-webkit-text-fill-color:initial;font-size:62px;margin-left:14px;vertical-align:6px}
+#hook{position:absolute;left:124px;top:372px;width:832px;height:1480px;border-radius:46px;overflow:hidden;display:none;background:linear-gradient(180deg,rgba(2,12,10,.92) 0,rgba(2,12,10,.82) 560px,rgba(2,12,10,0) 860px)}
+#hook div{position:absolute;left:0;width:832px;text-align:center;font-family:'Anton','Noto Color Emoji';text-transform:uppercase;line-height:1.02;white-space:nowrap}
+#pill{position:absolute;left:0;top:262px;width:1080px;display:none;justify-content:center}
+#pill .p{border-radius:999px;padding:4px;background:linear-gradient(90deg,#40e4a8,#cbfb61 50%,#ffd56b);box-shadow:0 0 34px rgba(203,251,97,.45),0 10px 26px rgba(0,0,0,.6)}
+#pill .in{border-radius:999px;background:linear-gradient(180deg,#0b2a24,#04120f);padding:9px 38px 12px;font:700 46px 'Pop';white-space:nowrap}
+#pill .in i{font-style:normal;color:#cbfb61}
+#hand{position:absolute;left:0;top:0;width:90px;height:90px;display:none;font:400 62px/90px 'Noto Color Emoji';text-align:center}
+</style></head><body>
+<div id="frame"><div class="bg"></div><div class="grid"></div><div class="rim"></div><div class="brand">MTG <span class="e">👑</span> | Your Digital Architect</div><div class="credit">Original video: Scott, MoveMint community</div></div>
+<div id="t"></div>
+<div id="hook"><div style="top:120px;font-size:112px;color:#fff">How MoveMint</div><div style="top:240px;font-size:112px" class="gr">Drops Stocks</div><div style="top:360px;font-size:92px;color:#fff">Into Your Wallet <span class="e" style="font-size:78px">📈</span></div><div style="top:500px;font:700 40px 'Pop';color:#cbfb61;letter-spacing:4px">EXPLAINED SIMPLY IN 9 MINUTES</div></div>
+<div id="pill"><div class="p"><div class="in">mtgtribe.com<i>/mint</i></div></div></div>
+<div id="hand">👉</div>
+<script>
+function fit(el, max) { el.style.transform = ''; const w = el.scrollWidth; if (w > max) el.style.transform = `scale(${(max / w).toFixed(3)})`; }
+window.SHOW = (what, d) => { ['frame', 't', 'hook', 'pill', 'hand'].forEach(id => document.getElementById(id).style.display = 'none');
+  const el = document.getElementById(what); el.style.display = what === 't' || what === 'pill' ? 'flex' : 'block';
+  if (what === 't') { el.innerHTML = `<div class="l1">${d.l1}</div><div class="l2"><span class="gr">${d.l2}</span><span class="e">${d.e}</span></div>`; [...el.children].forEach(c => fit(c, 960)); } };
+window.READY = true;
+</script></body></html>

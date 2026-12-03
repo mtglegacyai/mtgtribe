@@ -1,0 +1,31 @@
+Scene chain: on screen from 387.44 to 410.13 (22.7 s, edited video time).
+
+Cue times (C.<name> in the scene code; the moment Scott says the word):
+  every: 388.343
+  ledger: 389.448
+  tg: 391.638
+  sol: 393.905
+  made: 399.6
+  whole: 402.19
+  who: 403.505
+  sellg: 408.495
+  trans: 409.867
+
+Chapter title shown ABOVE the card (outside it) during this scene:
+  from 379.71: Everything Is On The Blockchain 🔍
+
+What Scott says around it (word@time):
+  more@386.74 importantly,@387.09 he's@387.60 showing@388.04 every@388.34 transaction@388.86 ledgered@389.45 on@389.90
+  the@390.21 blockchain.@390.36
+  There's@391.01 a@391.16 telegram@391.64 group@391.98 and@392.23 you@392.36 can@392.46 dive@392.61
+  in@392.82 there@392.97 and@393.12 you@393.22 can@393.30 put@393.47 your@393.66 Solana@393.90
+  address@394.29 in@394.59 there@394.82 and@395.05 you@395.50 put@395.62 your@395.81 Solana@395.98
+  address.@396.32
+  We'll@396.67 talk@396.74 more@396.88 about@397.03 that@397.18 in@397.35 just@397.45 a@397.56
+  second,@397.71 but@397.92 you@398.32 put@398.44 your@398.59 Solana@398.74 address@399.03 and@399.28
+  it'll@399.39 show@399.60 you@399.85 what@400.04 you've@400.19 made@400.48 and@400.67 you@400.80
+  can@400.91 see@401.09 what@401.33 the@402.06 whole@402.19 blockchain@402.40 is@402.78 doing.@402.99
+  Who's@403.50 getting@403.71 what,@403.90 which@404.36 wallet@404.50 addresses@404.80 are@405.16 getting@405.33
+  what,@405.52 which@405.92 wallet@406.06 addresses@406.34 own@406.74 more,@407.26 which@407.68 are@407.79
+  less,@407.92 which@408.29 are@408.38 selling.@408.50
+  Everything@409.35 is@409.66 transparency@409.87 on@410.59

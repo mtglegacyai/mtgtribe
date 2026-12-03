@@ -45,8 +45,8 @@ PERKS = [('globe', 'Your Own Address', f'{COPY_AT}yourname: short, easy to share
          ('users', 'Your Group And Socials', 'Your WhatsApp group and your social links on the page, if you want them there.'),
          ('pencil', '5 Free Edits', 'Change your name, links or socials later at no cost.')]
 FAQ = [('Do I need my own MoveMint account first?', 'Yes. Your page uses your own MoveMint buy link, and you get that link inside the MoveMint app (Wallet, Buy link, Copy my buy link). Many people start small: MTG tested every step with $10.'),
-       ('Where do I find my buy link?', 'Open the MoveMint app, go to your Wallet, tap Buy link at the top, then tap Copy my buy link. It looks like app.movemint.vip/buy/yourname. Paste it in the form.'),
-       ('How do I pay?', f'${PRICE_USD} once-off, in USDT (BEP20 or TRC20) or in rand by bank transfer. You only pay once your website is built and you have seen it. USDT is a digital dollar: 1 USDT is worth about $1.'),
+       ('Where do I find my buy link?', 'Open the MoveMint app, go to your Wallet, tap Buy link at the top, then tap Copy my buy link. It looks like app.movemint.world/buy/yourname. Paste it in the form.'),
+       ('How do I pay?', f'${PRICE_USD} once-off, in USDT (BEP20 or TRC20) or in SOL on Solana (the amount of SOL worth ${PRICE_USD} on the day you pay). You only pay once your website is built and you have seen it. USDT is a digital dollar: 1 USDT is worth about $1.'),
        ('What can I change later?', 'Your name, your links and your socials, with 5 free edits. Just message MTG on WhatsApp.'),
        ('Is this official MoveMint?', 'No. It is MTG\'s independent guide to MoveMint with your own links in it. It links to the official MoveMint channels for reference.')]
 
@@ -62,7 +62,7 @@ def page():
         + (f'<small>{hint}</small>' if hint else '') + '</div>')
     pay = ''.join(f'<label class="opt"><input type="radio" name="pay" value="{v}"{" checked" if i == 0 else ""}><span>{t}</span></label>'
                   for i, (v, t) in enumerate([(f'${PRICE_USD} in USDT BEP20', f'${PRICE_USD} In USDT (BEP20)'), (f'${PRICE_USD} in USDT TRC20', f'${PRICE_USD} In USDT (TRC20)'),
-                                              ('Rand by bank transfer', 'Rand By Bank Transfer (MTG confirms the amount)')]))
+                                              (f'${PRICE_USD} in SOL (Solana)', f'${PRICE_USD} In SOL (Solana)')]))
     perks = ''.join(f'<li class="perk rv">{ic(i)}<div><b>{esc(t)}</b><p>{esc(d)}</p></div></li>' for i, t, d in PERKS)
     faq = ''.join(f'<details><summary>{esc(q)}</summary><div class="a"><p>{esc(x)}</p></div></details>' for q, x in FAQ)
     phone = f'''<figure class="omock" aria-label="Preview of your own MoveMint website">
@@ -110,7 +110,7 @@ def page():
    <p class="addrprev">{ic('link')}<span>Your website: <b data-out="addr">{COPY_AT}yourname</b></span></p>
   </fieldset>
   <fieldset class="key"><legend>{ic('link')}Your MoveMint Buy Link <span class="must">Most Important</span></legend>
-   {f('ref', 'Paste your MoveMint buy link', 'https://app.movemint.vip/buy/yourname', True, 'Every Get MINT and Join button on your page will use it, so the people who join from your page are linked to you.', mode='url')}
+   {f('ref', 'Paste your MoveMint buy link', 'https://app.movemint.world/buy/yourname', True, 'Every Get MINT and Join button on your page will use it, so the people who join from your page are linked to you.', mode='url')}
    <ol class="findlink" aria-label="Where to find your buy link"><li><b>1</b><span>Open the MoveMint app and go to your <b>Wallet</b></span></li><li><b>2</b><span>Tap <b>Buy link</b> at the top</span></li><li><b>3</b><span>Tap <b>Copy my buy link</b> and paste it above</span></li></ol>
    {f('ios', 'Your MoveMint World iPhone app invite link (optional)', 'https://themovemintapp.com/i/...', hint='If you have one. Your page then gets an iPhone App button with your invite.', mode='url')}
   </fieldset>

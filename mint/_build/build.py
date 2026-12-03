@@ -13,14 +13,44 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 SITE = 'https://mtgtribe.com'
 URL = SITE + '/mint/'
-REF = 'https://app.movemint.vip/buy/mtg'
+REF = 'https://app.movemint.world/buy/mtg'   # MoveMint moved from movemint.vip to movemint.world on 2 Dec 2026 (the old domain no longer answers)
 CA = '1PPQkxYy2wUvKkUXMnDkiDrqx5Hfp2nbDju11cvHeFW'
 YT = 'bPdUpYZ1H8k'
 # MoveMint's official channels (MTG, 28 Nov 2026: "make sure my tribe follows the official, correct, safe, and real MoveMint socials")
-OFFICIAL = [('MoveMint Telegram chat', 'https://t.me/TheMoveMint'), ('MoveMint Telegram bot', 'https://t.me/TheMoveMintBot'), ('MoveMint Live', 'https://movemint.vip/live')]
+OFFICIAL = [('MoveMint Telegram chat', 'https://t.me/TheMoveMint'), ('MoveMint Telegram bot', 'https://t.me/TheMoveMintBot'), ('MoveMint Live', 'https://movemint.world/live')]
 MEDIA = '/mint/media/'
 PREVIEW = os.environ.get('MINT_PREVIEW') == '1'
 TODAY = '2026-11-29'
+MODIFIED = '2026-12-01'
+# The live call replay in the laptop and the founder call as a button (True), or the founder call in the laptop (False).
+# MTG's page and every client copy have the replay (MTG, 1 Dec 2026: "push it on to my client's websites as well, except for Bin's");
+# a client file with "replay": false keeps the founder call in the laptop (Movewithbin: his own Zoom card already covers it).
+REPLAY_ON = True
+# The live call replay (MTG, 1 Dec 2026): 36:54, too big for GitHub Pages, so it plays from Cloudflare R2 on MTG's Mtglegacyai
+# account (bucket bitcoinwealth-media, folder mint/, served at media.bitcoinwealthpays.com). Cover: the free ChatGPT's thumbnail.
+REPLAY = dict(file='https://media.bitcoinwealthpays.com/mint/movemint-replay-2026-11-30.mp4', d='36:54', sec=2214, iso='PT36M54S',
+              up='2026-12-01T12:00:00+02:00', cover='movemint-replay-30nov',
+              t='MoveMint Live Call Replay: Not Another Crypto Deal', bar='MoveMint · Live Call Replay',
+              name='MoveMint (MINT) live call replay, 30 November 2026: not another crypto deal',
+              desc='Replay of a MoveMint live Zoom call (30 November 2026). Paul Capuano explains how MoveMint pays holders in tokenized stocks, gold and digital dollars '
+                   'from real trading fees, why the wallet is held by you, the 1 billion coin supply, the free walking app and how to get started. Scott and Peter share why they hold MINT.')
+REPLAY_MOMENTS = [  # where each topic starts in the replay (seconds), from the call's own transcript
+ (0, 'Meet Paul: from Wall Street to MoveMint'),
+ (90, 'Not another crypto deal: why this one is different'),
+ (372, 'Not a staking deal: rewards come from real trading'),
+ (420, 'Paid in tokenized stocks, metals and digital dollars'),
+ (511, 'Your wallet, held and controlled by you'),
+ (702, 'A real account: gold, Apple, Nvidia and more'),
+ (753, 'Only 1 billion coins, ever'),
+ (795, 'The free app: walk, collect, earn points'),
+ (953, "MoveMint's own explainer: hold, share, move"),
+ (1119, "What's coming: shops, steps and partners"),
+ (1257, 'How to get started'),
+ (1346, 'Wallets that hold MINT'),
+ (1397, 'Scott: you hold it, you control it'),
+ (1792, 'Peter: no money to start? Move and earn points'),
+ (2018, "Paul's closing thoughts"),
+]
 
 def ver(rel):
     p = os.path.join(REPO, rel.lstrip('/'))
@@ -103,6 +133,7 @@ def tc(t):
     """Every word capitalised (MTG, 28 Nov 2026), names such as MoveMint, MINT and iPhone kept as they are."""
     return ' '.join(w if (w[:1].isupper() or w[:1].isdigit() or (w[:1] == 'i' and w[1:2].isupper())) else w[:1].upper() + w[1:] for w in t.split(' '))
 MOMENTS = [(sec, tc(t)) for sec, t in MOMENTS]
+REPLAY_MOMENTS = [(sec, tc(t)) for sec, t in REPLAY_MOMENTS]
 def mmss(s): h, r = divmod(s, 3600); m, s = divmod(r, 60); return (f'{h}:{m:02d}:{s:02d}' if h else f'{m}:{s:02d}')
 
 def media(f, prev_ok=True):
@@ -141,6 +172,25 @@ def founder_vid():
                  'MoveMint Explained By The Founder', 'The full founder call on Zoom · 1:15:00', 'Full Call', 'o')
     return fig.replace(bar('MoveMint Explained By The Founder', ''), bar('MoveMint · Founder Call', '1:15:00'))
 
+def replay_vid():
+    R_ = REPLAY
+    lab = f'Play: {R_["t"]} ({R_["d"]})'
+    # the cover's middle holds its headline, so the play button sits on the wallet (the cover's clear spot)
+    btn = (f'<button type="button" class="vplay pulse" data-code="replay" data-src="{R_["file"]}" style="--px:73%;--py:83%" aria-label="{esc(lab)}"><span class="pbtn">'
+           '<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pf"/></svg></span></button>')
+    fig = laptop('replay-video', btn, cover_img(R_['cover'], 'MoveMint replay: not another crypto deal, stocks dropped into your own wallet'),
+                 R_['t'], 'Paul, Scott and Peter on Zoom · 30 Nov 2026 · ' + R_['d'], 'New Replay', 'o')
+    return fig.replace(bar(R_['t'], ''), bar(R_['bar'], R_['d']))
+def founder_button():
+    """The full founder call as one compact button (MTG, 1 Dec 2026: "put the YouTube video as a smart button with strong CTA ... so that my
+    website does not look too long"). It plays in the page's own pop-up laptop, so the visitor never leaves the site."""
+    return (f'<button type="button" class="ytcta rv" data-play="founder" aria-label="Play: MoveMint Explained By The Founder, the full call (1:15:00)">'
+            f'<span class="yc-th"><img src="{a("/mint/img/movemint-founder-presentation-cover-640.webp")}" width="640" height="360" loading="lazy" decoding="async" alt="">'
+            '<span class="yc-pl"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pf"/></svg></span><span class="yc-d">1:15:00</span></span>'
+            '<span class="yc-tx"><small>Want The Whole Story?</small><b>Hear It Straight From The Founder</b>'
+            '<span>The full founder call: how holders get paid, the World game and your wallet.</span></span>'
+            f'<span class="yc-go">Watch Now{ic("arrow", "go")}</span></button>')
+
 # ------------------------------------------------------------------ words
 TITLE = 'MoveMint (MINT): What It Is and How to Buy It, Step by Step'
 DESC = ('MoveMint (MINT) on Solana drops tokenized stocks, gold, silver and cash into holders\' wallets. Watch the videos, copy the real '
@@ -162,7 +212,7 @@ FAQ = [
  ('What does buying cost?',
   ['The app keeps a 10% fee on buys, and the Solana network charges a tiny fee in SOL. With an invite you also receive +20% more MINT once approved. Keep a little SOL in your wallet so you can always pay network fees.']),
  ('Is there an Android app?',
-  ['The MoveMint World app is on the App Store for iPhone and iPad. On Android, use the web app at app.movemint.vip in your phone\'s browser: everything works there, and an Android app is on the way.']),
+  ['The MoveMint World app is on the App Store for iPhone and iPad. On Android, use the web app at app.movemint.world in your phone\'s browser: everything works there, and an Android app is on the way.']),
  ('Who controls my wallet?',
   ['You do. The MoveMint wallet is made on your device and locked with your Face ID or fingerprint. MoveMint cannot open it. Your 12 recovery words are the only way back in if you change phones, so write them on paper and never share them.']),
  ('Can I sell my MINT or my rewards?',
@@ -172,9 +222,9 @@ FAQ = [
  ('Can I start small?',
   ['Yes. MTG tested MoveMint first with just $10 to see every step for himself. Start with an amount that lets you sleep well, and add more when you are comfortable.']),
  ('What are the official MoveMint channels?',
-  ['The official MoveMint Telegram chat is t.me/TheMoveMint, and the official bot is t.me/TheMoveMintBot, where you can paste your wallet address to see your rewards. MoveMint Live, at movemint.vip/live, shows every round and every receipt on Solana. Follow only these, and never share your 12 words in any chat.']),
+  ['The official MoveMint Telegram chat is t.me/TheMoveMint, and the official bot is t.me/TheMoveMintBot, where you can paste your wallet address to see your rewards. MoveMint Live, at movemint.world/live, shows every round and every receipt on Solana. Follow only these, and never share your 12 words in any chat.']),
  ('Is this the official MoveMint website?',
-  ['No. This is MTG\'s independent guide. The official website is movemint.vip. MTG is a MoveMint member: when you buy with his invite link, he receives part of the app fee. It costs you nothing extra, and you get the +20% bonus. Invited by someone else? Use their link.']),
+  ['No. This is MTG\'s independent guide. The official website is movemint.world. MTG is a MoveMint member: when you buy with his invite link, he receives part of the app fee. It costs you nothing extra, and you get the +20% bonus. Invited by someone else? Use their link.']),
 ]
 
 # The hero headline carries data-overlay for tools/qa/overlap.js: Anton's glyph boxes are taller than its tight line height,
@@ -186,6 +236,8 @@ def page():
     for k, v in VIDEOS.items():
         if v['o'] != 'v': continue
         vjs[k] = {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': 'v', 's': f'{media(v["file"])}?v={ver(MEDIA + v["file"])}', 'p': a('/mint/img/' + v['poster'])}
+    if REPLAY_ON: vjs['founder'] = {'t': 'MoveMint Explained By The Founder', 'bar': 'MoveMint · Founder Call', 'd': '1:15:00', 'o': 'h', 'yt': YT,
+                              'p': a('/mint/img/movemint-founder-presentation-cover-1280.webp')}
     css = open(os.path.join(HERE, 'mint.css')).read()
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S); css = re.sub(r'\s*\n\s*', '', css)
     js = open(os.path.join(HERE, 'mint.js')).read()
@@ -193,6 +245,27 @@ def page():
     faq_html = ''.join(f'<details><summary>{esc(q)}</summary><div class="a">' + ''.join(f'<p>{esc(p)}</p>' for p in ps) + '</div></details>' for q, ps in FAQ).replace(CA + '.', f'<code class="ca-in">{CA}</code>.')
     li = lambda s, t: f'<li><a href="https://www.youtube.com/watch?v={YT}&amp;t={s}s" data-at="{s}" target="_blank" rel="noopener"><time datetime="PT{s // 60}M{s % 60}S">{mmss(s)}</time><span>{esc(t)}</span></a></li>'
     moments = '<ol>' + ''.join(li(s, t) for s, t in MOMENTS[:5]) + '</ol><details><summary>Show ' + str(len(MOMENTS) - 5) + ' More Moments</summary><ol start="6">' + ''.join(li(s, t) for s, t in MOMENTS[5:]) + '</ol></details>'
+    if REPLAY_ON:
+        rl = lambda s, t: f'<li><a href="?t={s}#replay-video" data-at="{s}" data-for="replay-video"><time datetime="PT{s // 60}M{s % 60}S">{mmss(s)}</time><span>{esc(t)}</span></a></li>'
+        RM_ = REPLAY_MOMENTS
+        moments = '<ol>' + ''.join(rl(s, t) for s, t in RM_[:5]) + '</ol><details><summary>Show ' + str(len(RM_) - 5) + ' More Moments</summary><ol start="6">' + ''.join(rl(s, t) for s, t in RM_[5:]) + '</ol></details>'
+    vsub = ('<p class="sub rv">MoveMint\'s own 85 second explainer, MTG\'s two step-by-step tutorials, and the full founder call. The 49 second trailer is at the top of the page. Every MoveMint video MTG makes lives right here.</p>')
+    if REPLAY_ON:
+        vsub = ('<p class="sub rv">MoveMint\'s own 85 second explainer, MTG\'s two step-by-step tutorials, the newest live call replay and the full founder call. The 49 second trailer is at the top of the page. Every MoveMint video MTG makes lives right here.</p>')
+        vblock = (f""" <h3 class="vhead rv">{ic('live')}Watch The Live Call Replay</h3>
+ <div class="founder">{replay_vid()}
+  <div class="moments rv"><h3>{ic('play')}Jump To A Topic</h3><p>Tap a moment and the replay starts right there.</p>{moments}
+   <p class="fine">A live Zoom call from 30 November 2026 with Paul Capuano, Scott and Peter, MoveMint holders. Prices, plans and opinions in it are the speakers' own, not promises or financial advice.</p></div>
+ </div>
+ {founder_button()}
+""")
+    else:
+        vblock = (f""" <h3 class="vhead rv">{ic('chat')}The Full Founder Call</h3>
+ <div class="founder">{founder_vid()}
+  <div class="moments rv"><h3>{ic('play')}Jump To A Topic</h3><p>Tap a moment and the call starts right there.</p>{moments}
+   <p class="fine">A live Zoom call with the MoveMint founder. Plans and opinions in it are the speakers' own, not promises.</p></div>
+ </div>
+""")
     tape_items = [('AAPL', 'Apple'), ('NVDA', 'Nvidia'), ('TSLA', 'Tesla'), ('MSFT', 'Microsoft'), ('AMZN', 'Amazon'), ('GOOGL', 'Google'), ('KO', 'Coca-Cola'),
                   ('MCD', "McDonald's"), ('GME', 'GameStop'), ('GOLD', 'Gold'), ('SILVER', 'Silver'), ('COPPER', 'Copper'), ('USDC', 'Cash coin'), ('T-BILL', 'US Treasury')]
     tape = ''.join(f'<li><b>{esc(t)}</b>{esc(n)}</li>' for t, n in tape_items)
@@ -207,7 +280,7 @@ def page():
  <a class="btn btn-gold cta-sm" {R}>Get MINT {ic('arrow', 'go')}</a>
  <button class="menu-b" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drop">{ic('menu', 'i-open')}<svg class="ic i-close" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
 </div></header>
-<nav class="drop" id="drop" aria-label="Sections"><a href="#top">{ic('home')}Top</a><a href="#what">{ic('coins')}How MoveMint Pays</a><a href="#videos">{ic('play')}Videos</a><a href="#start">{ic('steps')}Start In 4 Steps</a><a href="#faq">{ic('help')}Questions</a><a href="#official">{ic('shield')}Official MoveMint Channels</a><a href="/mintcopy/">{ic('link')}Get This Website With Your Link</a><a {R}>{ic('zap')}Get MINT With MTG's Invite</a></nav>
+<nav class="drop" id="drop" aria-label="Sections"><p class="dhead">Jump To</p><a href="#top">{ic('home')}Home</a><a href="#what">{ic('coins')}How It Pays</a><a href="#videos">{ic('play')}Videos</a><a href="#start">{ic('steps')}4 Easy Steps</a><a href="#faq">{ic('help')}FAQ</a><a href="#official">{ic('shield')}Official Channels</a><p class="dhead">Take Action</p><a class="dtraffic" href="/cbp/">{ic('trend')}Get Traffic</a><a href="/mintcopy/">{ic('link')}Get Your Own Site</a><a {R}>{ic('zap')}Get MINT +20% Bonus</a></nav>
 
 <main id="main">
 <section class="hero" id="top"><div class="wrap hero-in">
@@ -277,14 +350,9 @@ def page():
 <section class="sec" id="videos"><div class="wrap">
  <p class="kick rv">{ic('play')}Videos</p>
  <h2 class="rv">Watch First, <span class="k">Then Start</span></h2>
- <p class="sub rv">MoveMint's own 85 second explainer, MTG's two step-by-step tutorials, and the full founder call. The 49 second trailer is at the top of the page. Every MoveMint video MTG makes lives right here.</p>
+ {vsub}
  <div class="vgrid three" id="tutorials">{vid('hiw')}{vid('part1')}{vid('part2')}</div>
- <h3 class="vhead rv">{ic('chat')}The Full Founder Call</h3>
- <div class="founder">{founder_vid()}
-  <div class="moments rv"><h3>{ic('play')}Jump To A Topic</h3><p>Tap a moment and the call starts right there.</p>{moments}
-   <p class="fine">A live Zoom call with the MoveMint founder. Plans and opinions in it are the speakers' own, not promises.</p></div>
- </div>
- <div class="cta-band rv"><img src="{a('/mint/img/bolt-420.webp')}" width="420" height="446" alt="" loading="lazy" decoding="async">
+{vblock} <div class="cta-band rv"><img src="{a('/mint/img/bolt-420.webp')}" width="420" height="446" alt="" loading="lazy" decoding="async">
   <div class="cb-t"><b>Seen Enough? Start Now.</b><span>Join with MTG's invite and get +20% bonus MINT on your buy. Part 1 and Part 2 above show every tap.</span></div>
   <a class="btn btn-gold" {R}><span class="two">Get MINT With MTG's Invite<small>+20% Bonus MINT On Your Buy</small></span>{ic('arrow', 'go')}</a></div>
 </div></section>
@@ -309,6 +377,11 @@ def page():
    <ol><li>Hold your MINT: drops land in your wallet by themselves.</li><li>Take the World tour with Bolt. Tap the robot icon to replay it any time.</li><li>Walk to collect Mint Points, and share your own buy link from the Me page.</li></ol>
    <p class="check"><span class="tick" aria-hidden="true">{ic('check')}</span><span><b>Success Check:</b> your first holder drop shows in your wallet. You can also see it in the <a class="lk" href="#official">official bot or on MoveMint Live</a>.</span></p></li>
  </ol>
+ <!--cbp--><a class="cbpcard rv" href="/cbp/" aria-label="Get your buy link seen with ClickBaitPays">
+  <span class="cb-sweep" aria-hidden="true"></span>
+  <span class="cb-top"><span class="cb-badge">{ic('zap')}Traffic Source</span><span class="cb-brand">ClickBaitPays</span></span>
+  <span class="cb-row"><span class="cb-txt"><span class="cb-h">Got A Buy Link? <em>Get It Seen.</em></span><span class="cb-p">Real people open your link, every day.</span></span><span class="cb-cta">See How {ic('arrow', 'go')}</span></span>
+ </a><!--/cbp-->
  <div class="tips rv"><h3>{ic('shield')}Good To Know Before You Start</h3><ul>
   <li><span class="tick" aria-hidden="true">{ic('check')}</span><span><b>Use the contract address above.</b> Coins with the same name can exist.</span></li>
   <li><span class="tick" aria-hidden="true">{ic('check')}</span><span><b>Withdraw SOL on the Solana network</b>, and send a small amount first if it is your first time.</span></li>
@@ -323,7 +396,7 @@ def page():
   <div class="off-grid">
    <a class="off-tile" href="{OFFICIAL[0][1]}" target="_blank" rel="noopener"><span class="oi">{ic('telegram')}</span><span class="ot"><b>MoveMint Telegram Chat</b><small>News, every drop and the community</small><em>t.me/TheMoveMint</em></span><span class="og">Join The Chat {ic('ext')}</span></a>
    <a class="off-tile" href="{OFFICIAL[1][1]}" target="_blank" rel="noopener"><span class="oi">{ic('bot')}</span><span class="ot"><b>MoveMint Telegram Bot</b><small>Paste your wallet address, see your rewards</small><em>t.me/TheMoveMintBot</em></span><span class="og">Open The Bot {ic('ext')}</span></a>
-   <a class="off-tile" href="{OFFICIAL[2][1]}" target="_blank" rel="noopener"><span class="oi">{ic('live')}</span><span class="ot"><b>MoveMint Live</b><small>Every round and every receipt, on Solana</small><em>movemint.vip/live</em></span><span class="og">See Every Round {ic('ext')}</span></a>
+   <a class="off-tile" href="{OFFICIAL[2][1]}" target="_blank" rel="noopener"><span class="oi">{ic('live')}</span><span class="ot"><b>MoveMint Live</b><small>Every round and every receipt, on Solana</small><em>movemint.world/live</em></span><span class="og">See Every Round {ic('ext')}</span></a>
   </div>
   <p class="off-note"><span class="tick" aria-hidden="true">{ic('check')}</span><span>Check the address before you tap: copycat chats can use the same name and picture. Nobody from MoveMint or MTG will ever ask for your 12 words.</span></p>
  </div>
@@ -358,9 +431,9 @@ def page():
  </ul>
  <p class="slog">We learn best when we teach others.</p>
  <p class="sig">Let's Get This Crypto! 💪</p>
+ <a class="ownsite" href="{('https://mtgtribe.com' if PREVIEW else '')}/mintcopy/"><span>{ic('spark')}Want a website like this, with your own buy link on every button?</span><span class="btn btn-ghost cta-sm">{ic('link')}<span class="lbl">Get Your Own MoveMint Website</span></span></a>
  <div class="fl"><strong>MTG 👑 | Your Digital Architect</strong><span>{STREAMS}</span>
-  <span>Want this guide with your own invite link on every button? <a href="/mintcopy/">Get your own MoveMint website</a> ($30 once-off).</span>
-  <span>Official MoveMint website, for reference: <a href="https://movemint.vip" target="_blank" rel="noopener">movemint.vip</a></span></div>
+  <span>Official MoveMint website, for reference: <a href="https://movemint.world" target="_blank" rel="noopener">movemint.world</a></span></div>
  <p class="fine">© 2026 MTG. An independent guide by a MoveMint member, not official MoveMint material. Education only, not financial advice. Always do your own research.</p>
 </div></footer>
 
@@ -412,7 +485,7 @@ def page():
     return head + body + '\n</body>\n</html>\n'
 
 STREAMS = ('<a href="/">MTG TRIBE home</a><a href="https://bellveraffiliates.com/" target="_blank" rel="noopener">Bellver Cards</a><a href="/cbp/">ClickBaitPays</a>'
-           '<a href="https://prenet.world/ref/mtg" target="_blank" rel="sponsored noopener">PRENET</a><a href="https://bitcoinwealthpays.com/" target="_blank" rel="noopener">Bitcoin Wealth</a>'
+           '<a href="/prenet/">PRENET</a><a href="https://bitcoinwealthpays.com/" target="_blank" rel="noopener">Bitcoin Wealth</a>'
            '<a href="/jetup/">JetUp · TAG Markets</a><a href="https://www.aureus.africa/mtglegacy" target="_blank" rel="sponsored noopener">Aureus Alliance</a>')
 
 def jsonld():
@@ -424,12 +497,22 @@ def jsonld():
         vids.append({'@type': 'VideoObject', '@id': URL + '#video-' + k, 'name': v['name'], 'description': v['desc'],
                      'thumbnailUrl': [SITE + f'/mint/img/{v["cover"]}-cover-1280.webp'], 'uploadDate': v['up'] + 'T12:00:00+02:00', 'duration': v['iso'],
                      'contentUrl': SITE + MEDIA + v['file'], 'embedUrl': URL + '#v-' + k, 'inLanguage': 'en',
-                     'author': (mtg if k.startswith('part') else {'@type': 'Organization', 'name': 'MoveMint', 'url': 'https://movemint.vip'}), 'publisher': tribe})
+                     'author': (mtg if k.startswith('part') else {'@type': 'Organization', 'name': 'MoveMint', 'url': 'https://movemint.world'}), 'publisher': tribe})
     vids.append({'@type': 'VideoObject', '@id': URL + '#video-founder', 'name': 'MoveMint (MINT) explained: the full founder presentation',
                  'description': 'The MoveMint founder\'s live Zoom call: how holders receive tokenized stocks, cash, metals and bonds, the MoveMint World walking game, the self-custody wallet and questions from members.',
                  'thumbnailUrl': [SITE + '/mint/img/movemint-founder-presentation-cover-1280.webp'], 'uploadDate': TODAY + 'T12:00:00+02:00', 'duration': 'PT1H15M',
                  'embedUrl': f'https://www.youtube.com/embed/{YT}', 'url': f'https://www.youtube.com/watch?v={YT}', 'inLanguage': 'en',
-                 'hasPart': [{'@type': 'Clip', 'name': t, 'startOffset': s, 'url': f'https://www.youtube.com/watch?v={YT}&t={s}s'} for s, t in MOMENTS]})
+                 # each key moment ends where the next begins, the last one at the end of the call (1:15:00): Google wants an endOffset
+                 # on every Clip (Search Console, 30 Nov 2026: "Missing field 'endOffset' (in 'hasPart')")
+                 'hasPart': [{'@type': 'Clip', 'name': t, 'startOffset': s, 'endOffset': MOMENTS[i + 1][0] if i + 1 < len(MOMENTS) else 4500,
+                              'url': f'https://www.youtube.com/watch?v={YT}&t={s}s'} for i, (s, t) in enumerate(MOMENTS)]})
+    if REPLAY_ON:   # the replay plays on the page itself; the founder call is now a button, so it is no longer marked up as a video of this page
+        R_, RM_ = REPLAY, REPLAY_MOMENTS
+        vids[-1] = {'@type': 'VideoObject', '@id': URL + '#video-replay', 'name': R_['name'], 'description': R_['desc'],
+                    'thumbnailUrl': [SITE + f'/mint/img/{R_["cover"]}-cover-1280.webp'], 'uploadDate': R_['up'], 'duration': R_['iso'],
+                    'contentUrl': R_['file'], 'embedUrl': URL + '#replay-video', 'inLanguage': 'en', 'publisher': tribe,
+                    'hasPart': [{'@type': 'Clip', 'name': t, 'startOffset': s_, 'endOffset': RM_[i + 1][0] if i + 1 < len(RM_) else R_['sec'],
+                                 'url': f'{URL}?t={s_}#replay-video'} for i, (s_, t) in enumerate(RM_)]}
     howto = {'@type': 'HowTo', '@id': URL + '#howto', 'name': 'How to buy MoveMint (MINT)', 'description': 'Join MoveMint with an invite, make your wallet, send SOL and swap it for MINT inside the app.',
              'totalTime': 'PT15M', 'supply': [{'@type': 'HowToSupply', 'name': 'A phone with Face ID or a fingerprint reader'}, {'@type': 'HowToSupply', 'name': 'SOL, for example bought on Binance'}],
              'step': [
@@ -441,12 +524,20 @@ def jsonld():
     faq = {'@type': 'FAQPage', '@id': URL + '#faq', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': ' '.join(ps)}} for q, ps in FAQ]}
     g = [
      {'@type': 'WebPage', '@id': URL + '#webpage', 'url': URL, 'name': TITLE, 'description': DESC, 'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#website'},
-      'breadcrumb': {'@id': URL + '#breadcrumb'}, 'primaryImageOfPage': img, 'datePublished': TODAY, 'dateModified': TODAY, 'author': mtg,
-      'about': {'@type': 'Thing', 'name': 'MoveMint', 'alternateName': 'MINT', 'url': 'https://movemint.vip', 'sameAs': ['https://t.me/TheMoveMint', 'https://movemint.vip/live'], 'description': 'MoveMint (MINT), a Solana token whose holders receive tokenized stocks, cash, gold, silver and copper from trading fees. Contract address ' + CA + '.'},
-      'video': [{'@id': URL + '#video-' + k} for k in list(VIDEOS) + ['founder']]},
+      'breadcrumb': {'@id': URL + '#breadcrumb'}, 'primaryImageOfPage': img, 'datePublished': TODAY, 'dateModified': MODIFIED if REPLAY_ON else TODAY, 'author': mtg,
+      'about': {'@type': 'Thing', 'name': 'MoveMint', 'alternateName': 'MINT', 'url': 'https://movemint.world', 'sameAs': ['https://t.me/TheMoveMint', 'https://movemint.world/live'], 'description': 'MoveMint (MINT), a Solana token whose holders receive tokenized stocks, cash, gold, silver and copper from trading fees. Contract address ' + CA + '.'},
+      'video': [{'@id': URL + '#video-' + k} for k in list(VIDEOS) + ['replay' if REPLAY_ON else 'founder']]},
      {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'MTG TRIBE', 'publisher': tribe},
      {'@type': 'BreadcrumbList', '@id': URL + '#breadcrumb', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'MTG TRIBE', 'item': SITE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': 'MoveMint (MINT) guide', 'item': URL}]},
      howto, faq] + vids
+    # MTG and the MTG TRIBE are named on this page too, not only by reference: Google read the tutorials' author as a nameless
+    # item (Search Console, 30 Nov 2026: Part 1 and Part 2 still affected after the fix)
+    g += [{'@type': 'Person', '@id': SITE + '/altruva/#mtg', 'name': 'MTG', 'alternateName': ['MusaTheGiant', 'Musa the Giant'],
+           'jobTitle': 'Your Digital Architect', 'url': 'https://www.musathegiant.com', 'image': SITE + '/assets/tribe/mtg-photo-720.jpg?v=2',
+           'sameAs': ['https://www.musathegiant.com', 'https://www.tiktok.com/@joinmtgtribe', 'https://www.youtube.com/@mtgtribe', 'https://www.facebook.com/mtgtribe']},
+          {'@type': 'Organization', '@id': SITE + '/#tribe', 'name': 'MTG TRIBE', 'url': SITE + '/',
+           'logo': {'@type': 'ImageObject', 'url': SITE + '/assets/icon-512.png', 'width': 512, 'height': 512}, 'founder': mtg,
+           'sameAs': ['https://www.tiktok.com/@joinmtgtribe', 'https://www.youtube.com/@mtgtribe', 'https://t.me/mtgtribe', 'https://www.facebook.com/mtgtribe']}]
     return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False).replace('</', '<\\/')
 
 def sitemap_url():
@@ -460,7 +551,12 @@ def sitemap_url():
     vs += (f'<video:video><video:thumbnail_loc>{SITE}/mint/img/movemint-founder-presentation-cover-1280.webp</video:thumbnail_loc><video:title>MoveMint (MINT) explained: the full founder presentation</video:title>'
            f'<video:description>The MoveMint founder\'s live Zoom call: tokenized stocks, cash, metals and bonds for holders, the MoveMint World walking game and the self-custody wallet.</video:description>'
            f'<video:player_loc>https://www.youtube.com/embed/{YT}</video:player_loc><video:duration>4500</video:duration><video:publication_date>{TODAY}T12:00:00+02:00</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>')
-    return (f'<url><loc>{URL}</loc><lastmod>{TODAY}</lastmod><image:image><image:loc>{SITE}/mint/img/og-movemint.jpg</image:loc><image:title>MoveMint (MINT): hold it, get stocks in your wallet</image:title></image:image>'
+    if REPLAY_ON:
+        R_ = REPLAY
+        vs = vs[:vs.rindex('<video:video>')] + (f'<video:video><video:thumbnail_loc>{SITE}/mint/img/{R_["cover"]}-cover-1280.webp</video:thumbnail_loc><video:title>{x(R_["name"])}</video:title>'
+              f'<video:description>{x(R_["desc"])}</video:description><video:content_loc>{x(R_["file"])}</video:content_loc><video:duration>{R_["sec"]}</video:duration>'
+              f'<video:publication_date>{R_["up"]}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>')
+    return (f'<url><loc>{URL}</loc><lastmod>{MODIFIED}</lastmod><image:image><image:loc>{SITE}/mint/img/og-movemint.jpg</image:loc><image:title>MoveMint (MINT): hold it, get stocks in your wallet</image:title></image:image>'
             f'<image:image><image:loc>{SITE}/mint/img/bolt-720.webp</image:loc><image:title>Bolt, the MoveMint robot</image:title></image:image>{vs}</url>')
 
 def update_sitemap():
@@ -471,7 +567,7 @@ def update_sitemap():
     s = s[:j] + sitemap_url() + '\n' + s[j:]
     open(p, 'w').write(s)
     q = os.path.join(REPO, 'sitemap.xml'); m = open(q).read()
-    m = re.sub(r'(<loc>https://mtgtribe.com/sitemap-home.xml</loc><lastmod>)[^<]+', r'\g<1>' + TODAY, m)
+    m = re.sub(r'(<loc>https://mtgtribe.com/sitemap-home.xml</loc><lastmod>)[^<]+', r'\g<1>' + MODIFIED, m)
     open(q, 'w').write(m)
 
 if __name__ == '__main__':

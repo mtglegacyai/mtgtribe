@@ -18,7 +18,12 @@ Every link in a caption carries `?utm_source=<platform>` so his Sheet's Source c
 almost like the raindrops ... an ocean ... a gentle breeze"; he loved the picture). **MTG picked the soft rain (3 Dec 2026) and asked for half the volume: `mix.py pN` is rain at -24 LUFS, every post.**
 (`mix.py pN ocean` still exists: waves in front, breeze, light rain behind.) Rain: gentle rain in front, distant waves: a wave breaks as the key number lands and on the call to
 action, a very soft pad and a few water-drop notes, MTG's four signature sounds quieter, master -24 LUFS (true peak -8), silence on
-the last frame. To change only the sound of a finished post: run `mix.py`, then put `out/mix.wav` on the existing mp4 (`-c:v copy`). Each post: `pN/stage/index.html` + `timeline.js`, `pN/pack.txt`.
+the last frame. **Every moment on screen has its own sound (MTG, 3 Dec 2026: "each and every thing that pops up ... must not just appear
+silently ... mustn't irritate the ears"):** `sfx.py` (bubble pops, glass bells, checks, airy whooshes, the counting flutter that
+climbs with a counter and the "ding-DING" with sparkles when a number lands; no cash register sound, PRENET never suggests money)
+and each post's `pN/sfx.json` (time, kind, options: one line per thing that appears). The bed stays at -24 LUFS; the effects sit
+on top (`FXG`, default .75; a gentle limiter, true peak about -4). A new post is not done until every pop-in has its line.
+To change only the sound of a finished post: run `mix.py`, then put `out/mix.wav` on the existing mp4 (`-c:v copy`). Each post: `pN/stage/index.html` + `timeline.js`, `pN/pack.txt`.
 Finished files are kept in the private R2 bucket `prenet-media`, folder `posts/`.
 
 ## Posts

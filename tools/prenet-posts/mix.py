@@ -3,7 +3,7 @@
 # raindrops ... the sound of an ocean, when the water comes ... nice, gentle. Think of a gentle breeze." So the bed is nature,
 # not a beat: slow ocean waves (one breaks as the number lands, one on the call to action), light rain with a few close drops,
 # a breeze that comes and goes, a very soft pad and a few water-drop notes on top. No kick, no riser, no hit.
-# MTG's four signature sounds (whoosh, tick, pop, click) stay, quieter. Master -24 LUFS (MTG picked rain and asked for half the volume, 3 Dec 2026), true peak -2, silence on the last frame.
+# Every on-screen moment gets its sound effect (sfx.py, pN/sfx.json; MTG, 3 Dec 2026). The bed alone sits at -24 LUFS (MTG picked rain and asked for half the volume, 3 Dec 2026), true peak -2, silence on the last frame.
 # Usage: python3 mix.py p01 [ocean|rain]   (cues from pN/out/cues.json, written by render.js; writes pN/out/mix.wav)
 #   ocean: waves in front, breeze, a light rain far behind.   rain: gentle rain in front, waves far away, breeze.
 import json, os, re, subprocess, sys, wave
@@ -146,35 +146,32 @@ music = norm(verb(pad(), 3.0, .35)) * .16 + norm(verb(chimes(), 3.2, .45)) * .14
 mus = bed + music
 mus *= (np.clip(tt / 1.2, 0, 1) * np.clip((T - .1 - tt) / 2.4, 0, 1) ** 1.3)[:, None]   # in gently, silence on the last frame
 
-# --- MTG's four signature sounds (as in tools/movemint-clips/common/mtg_ending.py), softer than in the first mix
-def sfx_bank():
-    r = np.random.default_rng(7)
-    def whoosh():
-        n = int(0.5 * SR); x = r.standard_normal(n).astype(np.float32); o = np.zeros(n, np.float32)
-        for k in range(10):
-            a, b = k * n // 10, (k + 1) * n // 10; fc = 500 + 3500 * (k / 9)
-            o[a:b] = sosfilt(butter(2, [fc * 0.6, fc * 1.4], btype='band', fs=SR, output='sos'), x)[a:b]
-        o *= np.sin(np.pi * np.linspace(0, 1, n)) ** 2; return o / np.abs(o).max() * 0.08
-    def tick():
-        n = int(0.08 * SR); t1 = np.arange(n) / SR
-        x = (np.sin(2 * np.pi * 1760 * t1) + 0.4 * np.sin(2 * np.pi * 3520 * t1)) * np.exp(-t1 * 55); return x / np.abs(x).max() * 0.07
-    def pop():
-        n = int(0.12 * SR); t1 = np.arange(n) / SR; f = 380 + 700 * t1 / t1[-1]
-        x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t1 * 30); return x / np.abs(x).max() * 0.12
-    def click():
-        n = int(0.05 * SR); t1 = np.arange(n) / SR
-        x = r.standard_normal(n) * np.exp(-t1 * 180) + 0.6 * np.sin(2 * np.pi * 2200 * t1) * np.exp(-t1 * 120)
-        x = sosfilt(butter(2, [900, 6000], btype='band', fs=SR, output='sos'), x); return x / np.abs(x).max() * 0.10
-    return dict(whoosh=whoosh, tick=tick, pop=pop, click=click)
-bank = sfx_bank(); sfx = np.zeros(N); cnt = {}
-for kind in ('whoosh', 'tick', 'pop', 'click'):
-    for t1 in C.get(kind, []):
-        add(sfx, t1, bank[kind](), 1.0); cnt[kind] = cnt.get(kind, 0) + 1
-raw = os.path.join(D, 'out', 'mix_raw.wav'); write(raw, mus * .1 + sfx[:, None] * .45)
-o = subprocess.run(['ffmpeg', '-v', 'info', '-nostats', '-i', raw, '-af', 'loudnorm=I=-24:TP=-8:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
-m = json.loads(o[o.rindex('{'):o.rindex('}') + 1])
-af = f"loudnorm=I=-24:TP=-8:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"
-out = os.path.join(D, 'out', 'mix.wav')
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', af, '-ar', str(SR), out], check=True)
-o = subprocess.run(['ffmpeg', '-v', 'info', '-nostats', '-i', out, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
-print(STYLE, 'mix.wav', re.findall(r'I:\s+(-?[\d.]+) LUFS', o)[-1], 'LUFS, true peak', re.findall(r'Peak:\s+(-?[\d.]+) dBFS', o)[-1], 'dBFS, sounds', cnt, 'waves at', [round(c, 1) for c in crash])
+# --- the bed alone goes to -24 LUFS (MTG: "The volume, it's nice"), then the sound effects sit on top at fixed levels
+def loud(path):
+    o = subprocess.run(['ffmpeg', '-v', 'info', '-nostats', '-i', path, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', o)[-1]), float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', o)[-1])
+raw = os.path.join(D, 'out', 'mix_bed.wav'); write(raw, mus * .1)
+I0, _ = loud(raw); bedx = mus * .1 * 10 ** ((-24 - I0) / 20)
+ev = os.path.join(D, 'sfx.json')
+if os.path.exists(ev):   # every moment on screen has its sound (sfx.py)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import sfx as S
+    fx, cnt = S.render(T, json.load(open(ev)))
+else:                    # older posts: MTG's four signature sounds from CUES
+    import sfx as S
+    fx = np.zeros((N, 2)); cnt = {}
+    for kind, v in (('whoosh', lambda: S.whoosh(.5)), ('tick', lambda: S.tock(1760, .08)), ('pop', lambda: S.bubble(480)), ('click', lambda: S.click(.03))):
+        for t1 in C.get(kind, []):
+            y = S.st(v()); y = y / np.abs(y).max() * .1; i = int(t1 * SR); fx[i:i + len(y)] += y[:N - i]; cnt[kind] = cnt.get(kind, 0) + 1
+fade = (np.clip((T - .05 - tt) / .6, 0, 1))[:, None]          # silence on the last frame
+FXG = float(os.environ.get('FXG', '.75'))   # overall level of the effects (1 = as designed in sfx.json)
+fx = fx[:N] * fade * FXG
+def limit(y, ceil):   # a gentle look-ahead peak limiter: only the very tops of the loudest effects are held down
+    e = np.abs(y).max(1); g = np.minimum(1, ceil / np.maximum(e, 1e-9))
+    from scipy.ndimage import minimum_filter1d
+    g = minimum_filter1d(g, int(.004 * SR)); g = np.minimum(g, sosfilt(butter(1, 12, 'low', fs=SR, output='sos'), g - 1) + 1)
+    return y * g[:, None]
+pk = np.abs(bedx + fx).max(); fx = limit(fx, 10 ** (-2.5 / 20) - np.abs(bedx).max() * .5)
+x = bedx + fx; print('effects peak', round(20 * np.log10(np.abs(fx).max()), 1), 'dBFS, before the safety', round(20 * np.log10(pk), 1))
+out = os.path.join(D, 'out', 'mix.wav'); write(out, x)
+I1, P1 = loud(out)
+print(STYLE, 'bed', -24, 'LUFS; with sounds', I1, 'LUFS, true peak', P1, 'dBFS;', cnt if isinstance(cnt, dict) else f'{cnt} sound moments')

@@ -1,0 +1,47 @@
+// A small static web host on Cloudflare for a guide's own domain (bitcoinwealthpays.com, clickbaitpaysus.com), so the site
+// does not depend on GitHub Pages (3 Dec 2026: GitHub took the MusaTheGiant account's Pages offline). It serves the files of the
+// site's repository from a private R2 bucket (binding SITE), the way GitHub Pages did:
+//   /dir/ -> dir/index.html, /dir -> 301 /dir/, /page -> page.html, missing -> 404.html with status 404,
+//   www and http -> https://APEX, Range and If-None-Match answered by R2, one cache rule (10 minutes, like GitHub Pages).
+const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8',
+  mjs: 'text/javascript; charset=utf-8', json: 'application/json; charset=utf-8', xml: 'application/xml; charset=utf-8',
+  txt: 'text/plain; charset=utf-8', md: 'text/plain; charset=utf-8', csv: 'text/csv; charset=utf-8', ics: 'text/calendar; charset=utf-8',
+  vtt: 'text/vtt; charset=utf-8', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg',
+  jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', avif: 'image/avif', ico: 'image/x-icon', pdf: 'application/pdf',
+  mp4: 'video/mp4', webm: 'video/webm', mp3: 'audio/mpeg', m4a: 'audio/mp4', woff: 'font/woff', woff2: 'font/woff2', ttf: 'font/ttf' };
+const typeOf = k => TYPES[(k.split('.').pop() || '').toLowerCase()] || 'application/octet-stream';
+
+function reply(obj, key, req, status) {
+  const h = new Headers();
+  h.set('content-type', typeOf(key));
+  h.set('cache-control', 'public, max-age=600');
+  h.set('x-content-type-options', 'nosniff');
+  if (obj.httpEtag) h.set('etag', obj.httpEtag);
+  if (obj.uploaded) h.set('last-modified', obj.uploaded.toUTCString());
+  h.set('accept-ranges', 'bytes');
+  if (!('body' in obj) || obj.body === undefined) return new Response(null, { status: 304, headers: h });   // If-None-Match matched
+  let code = status || 200;
+  if (obj.range && status !== 404) {
+    const r = obj.range, off = r.offset ?? (obj.size - r.suffix), len = r.length ?? (obj.size - off);
+    h.set('content-range', `bytes ${off}-${off + len - 1}/${obj.size}`); h.set('content-length', String(len)); code = 206;
+  } else h.set('content-length', String(obj.size));
+  return new Response(req.method === 'HEAD' ? null : obj.body, { status: code, headers: h });
+}
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url), apex = env.APEX;
+    if (url.hostname !== apex || url.protocol !== 'https:') return Response.redirect(`https://${apex}${url.pathname}${url.search}`, 301);
+    if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
+    let path;
+    try { path = decodeURIComponent(url.pathname).replace(/^\/+/, ''); } catch (e) { path = null; }
+    const opts = { range: req.headers, onlyIf: req.headers };
+    if (path !== null && !path.split('/').some(s => s === '..' || s.startsWith('.'))) {
+      const keys = path === '' || path.endsWith('/') ? [path + 'index.html'] : [path, path + '.html'];
+      for (const k of keys) { const o = await env.SITE.get(k, opts); if (o) return reply(o, k, req); }
+      if (path && !path.endsWith('/') && await env.SITE.head(path + '/index.html')) return Response.redirect(`https://${apex}/${path}/${url.search}`, 301);
+    }
+    const nf = await env.SITE.get('404.html');
+    return nf ? reply(nf, '404.html', req, 404) : new Response('Not found', { status: 404 });
+  }
+};

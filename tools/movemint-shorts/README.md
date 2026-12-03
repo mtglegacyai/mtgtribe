@@ -34,3 +34,23 @@ something refreshing." So (`sample1-mtg/`):
   a sparse kalimba-like pluck line, a whisper of shaker, room reverb, no hard drums; about 14 dB under his voice, a gentle lift on the
   end card, fading to silence on the last frame. No theme song (not in this container; on the founder clips MTG wanted none).
 - Cost: 4 credits (portraits) plus the voice and the 22 s avatar video.
+
+## Sample 2, MTG walking (53 s, 3 Dec 2026, waits for MTG's verdict)
+
+MTG: "I want to be moving slowly as I am talking ... body language, the hands ... replace the background music with my music, but it
+must be soft ... 50% ... play from start to finish in full ... up to 1 minute, but not less than 51 seconds ... give it some more meat
+... end it by saying ... for more information, go to [mtgtribe.com/mint] ... see you on the other side." So (`sample2-mtg/`):
+- **Walking:** the same look (`047db043d94feef8311ce93ad2825dfb`) on **Avatar 6 Pro** (`engine: heygen-avatar-6`) with a motion prompt:
+  a slow stroll toward the camera along the park path, the camera gliding back with him, relaxed arm swing, open-hand gestures,
+  a hand to his chest on "your wallet". 25 fps, so the whole render runs at 25 fps (no 25 to 30 judder).
+- **Script (V3, 51.1 s):** the hook, MINT on Solana, 20+ companies (Apple, Nvidia, Google, Coca-Cola, McDonald's, gold, silver),
+  nothing to claim, they just arrive, keep or sell any time, follows the price of the real shares and what you receive depends on
+  trading, first time holding stocks, only you hold the keys (not even the founder), buy inside the app with an invite for the +20%
+  MINT bonus once approved, then "For more information, and every step-by-step video, go to MTG tribe dot com slash mint. See you
+  on the other side."
+- **Scenes added:** an On Solana tag, seven wallet rows, three ticks, a price chart (real shares and tokenized stock on one line, with
+  the calm "depends on trading, never guaranteed" line), a padlock that shuts with the key on "only you", the three buy steps, the
+  +20% MINT Bonus badge (once approved, with an invite), the end card "See You On The Other Side".
+- **Sound (`mix.py`):** his voice at -16 LUFS, **"They Call Me MTG" in full (51.4 s) at -23 LUFS, half his usual level (about -17)**,
+  a small dip at 2.5 kHz for his voice, ending on the last frame (it starts 1.9 s in, after the hook question), +3 dB on the end card,
+  the four signature sounds; master -14 LUFS, TP -1.5. The song file stays outside the repository (`THEME` or `theme.mp3`).

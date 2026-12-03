@@ -87,5 +87,15 @@ Every button there goes to `/prenet/#claim`, so every reader can still leave the
 - Never: income, earnings or money; the total member count (the capture page keeps 100,000+); the managing director's name.
 - Dated facts to refresh when they change: countries and MTG's numbers (`COUNTRIES`, the spillover and Joined After Me lines),
   `MODIFIED`/`CHECKED`. Covers: `tools/prenet/covers.py howitworks og-guide`.
+- **Layout (MTG, 3 Dec 2026, second version: "people are visual ... in the hero section there must be a video ... break the text down
+  into easy to read blocks and cards ... nice transitions ... easy to navigate up and down, left and right"):** the 2:54 intro in the
+  hero laptop (phones: title, video, gold button on the first screen; desktop: words left, laptop right), key moments as a row of
+  cards to swipe, At A Glance tiles (numbers count up), every answer in cards, rows of cards to swipe on phones (structures, what is
+  coming) with arrows and dots, steps and phases as timelines, sections that rise into view, a section bar in the top bar (phones: it
+  takes the logo's place once the title has scrolled away; the part you read lights up), a gold progress line, and the gold Up and
+  Down buttons (`/assets/updown.js`, loaded directly so the preview has them too). Rules that keep Down landing on headings: every
+  section starts exactly at its heading (no padding above the h2; bands and dividers are drawn outside the section box), no `footer`
+  element inside the page (updown stops at every footer), small card titles are h4, and `guide.js` sets the next screens' cards in their
+  final place just before Down measures. The swipe rows (`.rail`) and the section bar (`ol.sn`) are scrollers by design in `hscroll.js`.
 - Internal links (3 Dec 2026): the footers of the home page, /cc/, /cntn/ (and the Canton reports), /mint/ link PRENET to /prenet/;
   the dashboard card's guide chip links the guide; `streams.json` and llms.txt name it.

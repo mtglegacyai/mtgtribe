@@ -75,34 +75,66 @@ MORE = {
  'users': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
  'info': '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
  'chev': '<path d="m6 9 6 6 6-6"/>',
+ 'chl': '<path d="m15 18-6-6 6-6"/>',
+ 'chr': '<path d="m9 18 6-6-6-6"/>',
  'book': '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
  'spark': '<path d="M9.94 14.06 4 20"/><path d="m14.5 4.5 1.4 3.1 3.1 1.4-3.1 1.4-1.4 3.1-1.4-3.1-3.1-1.4 3.1-1.4z"/><path d="M5 3v4"/><path d="M3 5h4"/>',
  'chat': '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
  'quote': '<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>',
  'up': '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
+ 'clock': '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ 'layers': '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+ 'gift': '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
+ 'flag': '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+ 'userplus': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/>',
+ 'lang': '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+ 'building': '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/>',
+ 'award': '<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
+ 'help': '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+ 'refresh': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+ 'net': '<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>',
+ 'file': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>',
+ 'map': '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+ 'ext': '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
 }
 SPRITE = B.SPRITE.replace('</defs>', ''.join(
     f'<symbol id="i-{k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{v}</symbol>'
     for k, v in MORE.items()) + '</defs>', 1)
 def ic(name, cls=''): return f'<svg class="ic{(" " + cls) if cls else ""}" aria-hidden="true" focusable="false"><use href="#i-{name}"/></svg>'
 def tick(): return '<span class="tick" aria-hidden="true">' + ic('check') + '</span>'
+def badge(name): return f'<span class="badge" aria-hidden="true">{ic(name)}</span>'
+def sh(icon, hid, text): return f'<div class="sh">{badge(icon)}<h2 id="{hid}">{text}</h2></div>'
 
 def media(f): return MEDIA + f   # the preview plays the same public files
 
-# ------------------------------------------------------------------ a video in the laptop, with its moments under it
-def video(k, eager=False):
+# ------------------------------------------------------------------ a video in the laptop; its key moments are a row of cards to swipe
+def video_fig(k, eager=False):
     v = VIDS[k]
     s640, s1280 = f'/prenet/img/{v["cover"]}-cover-640.webp', f'/prenet/img/{v["cover"]}-cover-1280.webp'
-    img = (f'<img src="{a(s640)}" srcset="{a(s640)} 640w, {a(s1280)} 1280w" sizes="(max-width:860px) 92vw, 760px" width="1280" height="720" '
+    img = (f'<img src="{a(s640)}" srcset="{a(s640)} 640w, {a(s1280)} 1280w" sizes="(max-width:980px) 92vw, 600px" width="1280" height="720" '
            f'loading="{"eager" if eager else "lazy"}"{" fetchpriority=\"high\"" if eager else ""} decoding="async" alt="{esc(v["t"])}: the video\'s cover">')
     hd = f' data-src-hd="{media(v["hd"])}"' if v.get('hd') else ''
     btn = (f'<button type="button" class="vplay pulse" data-code="{k}" data-src="{media(v["file"])}"{hd} aria-label="{esc("Play: " + v["t"] + " (" + v["d"] + ")")}">'
            '<span class="pbtn"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pf"/></svg></span></button>')
-    lis = ''.join(f'<li><a href="?t={s}#{v["fig"]}" data-at="{s}" data-for="{v["fig"]}"><time datetime="PT{s // 60}M{s % 60}S">{mmss(s)}</time>'
-                  f'<span>{esc(t)}</span></a></li>' for s, t in v['moments'])
     return (f'<figure class="vid mtgp" id="{v["fig"]}"><div class="pl pl-h"><div class="pl-dev">{B.bar(v["bar"], v["d"])}<div class="pl-scr">{img}{btn}</div></div>'
-            f'<i class="pl-deck" aria-hidden="true"><i></i></i></div><figcaption class="sr">{esc(v["name"])}</figcaption></figure>'
-            f'<div class="moments"><p class="mh">{ic("play")}Key Moments: Tap One To Jump There</p><ol>{lis}</ol></div>')
+            f'<i class="pl-deck" aria-hidden="true"><i></i></i></div><figcaption class="sr">{esc(v["name"])}</figcaption></figure>')
+
+def arrows(rid, what):
+    return ''.join(f'<button type="button" class="ab" data-rail="{rid}" data-dir="{d}" aria-label="{"Previous" if d < 0 else "Next"} {what}">{ic("chl" if d < 0 else "chr")}</button>' for d in (-1, 1))
+
+def moments(k):
+    v, rid = VIDS[k], 'mo-' + k
+    lis = ''.join(f'<li><a href="?t={s}#{v["fig"]}" data-at="{s}" data-for="{v["fig"]}"><span class="mt"><span class="mp">{ic("pf")}</span>'
+                  f'<time datetime="PT{s // 60}M{s % 60}S">{mmss(s)}</time></span><span class="mx">{esc(t)}</span></a></li>' for s, t in v['moments'])
+    return (f'<div class="moments"><div class="rh"><p class="mh">{ic("play")}<span>Key Moments</span><small>Tap One To Jump There</small></p>'
+            f'<div class="arw" data-ctl="{rid}">{arrows(rid, "moments")}</div></div>'
+            f'<ol class="rail mo" id="{rid}" tabindex="0" aria-label="Key moments of {esc(v["t"])}">{lis}</ol></div>')
+
+def card_rail(rid, cls, items, what):
+    """Cards in a row to swipe on phones (arrows and dots under it); on wider screens the same cards sit in a grid."""
+    dots = ''.join('<i></i>' for _ in range(len(items)))
+    return (f'<div class="rail cards {cls}" id="{rid}" tabindex="0" aria-label="{esc(what)}: swipe to see them all">{"".join(items)}</div>'
+            f'<div class="rd {cls}" data-ctl="{rid}">{arrows(rid, "card").replace("</button><button", "</button><span class=\"dots\" aria-hidden=\"true\" data-dots=\"" + rid + "\">" + dots + "</span><button", 1)}</div>')
 
 # ------------------------------------------------------------------ the four structures, drawn small (gold = you)
 def struct_svg(kind):
@@ -131,23 +163,43 @@ def struct_svg(kind):
     h = H + (16 if kind in ('binary', 'line') else 0)
     return f'<svg class="st" viewBox="0 0 {W} {h}" role="img" aria-hidden="true">{"".join(L)}{"".join(N)}</svg>'
 
+# ------------------------------------------------------------------ the stadium picture: earlier arrivals in front, you in gold, later arrivals behind
+def stadium_svg():
+    import math
+    cx, cy, out = 160, 178, []
+    out.append(f'<path class="fld" d="M{cx - 36} {cy} A36 36 0 0 1 {cx + 36} {cy} Z"/><path class="fl2" d="M{cx - 16} {cy} A16 16 0 0 1 {cx + 16} {cy}"/>')
+    for row, r in enumerate((56, 78, 100, 122, 144)):
+        n = max(5, round(r * math.radians(156) / 15))
+        for k in range(n):
+            th = 12 + k * 156 / (n - 1)
+            x, y = cx + r * math.cos(math.radians(th)), cy - r * math.sin(math.radians(th))
+            if row == 2 and abs(th - 90) < 1: continue
+            cls = 'b' if row < 3 else ('o' if row == 4 and abs(th - 90) > 46 else 'a')
+            out.append(f'<circle class="{cls}" cx="{x:.1f}" cy="{y:.1f}" r="3.7"/>')
+    out.append(f'<circle class="you" cx="{cx}" cy="{cy - 100}" r="11"/><circle class="g" cx="{cx}" cy="{cy - 100}" r="6"/>')
+    return f'<svg class="stad" viewBox="0 26 320 158" role="img" aria-label="A stadium: you in gold, earlier arrivals in the rows in front, later arrivals in the rows behind">{"".join(out)}</svg>'
+
 # ------------------------------------------------------------------ the words
-FACTS = [
- ('Cost To Join', 'Free, no purchase needed'),
+# At a glance: six tiles (the numbers count up as they come into view), then who runs it
+TILES = [
+ ('gift', 'Cost To Join', 'Free', 'No purchase needed', None),
+ ('layers', 'Structures', '4', 'At once: Matrix, Global Line, Unilevel, Binary', 4),
+ ('globe', 'Countries', '228', 'Members on 6 continents', 228),
+ ('lang', 'Languages', '38', 'The presentation in 32', 38),
+ ('flag', 'Stage', 'Pre-Launch', 'Free registration open', None),
+ ('userplus', 'Sponsor', 'Needed', "A member's invitation link", None),
+]
+WHO = [
  ('Who Runs It', 'PreNet Enterprise Systems UG (haftungsbeschränkt), Berlin, Germany'),
  ('Company Register', 'Amtsgericht Charlottenburg, HRB 284602 B'),
  ('Trade Mark', 'PRENET, registered 6 August 2026 (DPMA, Germany)'),
- ('Structures', '4 at once: Matrix, Global Line, Unilevel, Binary'),
- ('Where', 'Members in 228 countries on 6 continents'),
- ('Languages', '38 (the presentation in 32)'),
- ('Stage', 'Pre-launch, free registration open'),
- ('Sponsor', 'Needed: a member\'s invitation link'),
  ('Official Website', 'prenet.world'),
 ]
 
-TOC = [('video', 'Watch The Intro'), ('what', 'What Is PRENET?'), ('how', 'How Does It Work?'), ('structures', 'The Four Structures'),
-       ('join', 'How To Join Free'), ('legit', 'Is PRENET Legit?'), ('pay', 'Does PRENET Pay You?'), ('next', 'What Is Coming'),
-       ('ranks', 'Ranks And Careers'), ('countries', 'Where It Is Growing'), ('faq', 'Questions And Answers'), ('sources', 'Sources')]
+# the section bar in the top bar (swipe it left and right; the part you are reading lights up)
+NAV = [('v-intro', 'intro', 'Watch'), ('what', 'what', 'What Is It?'), ('how', 'how', 'How It Works'), ('structures', 'structures', '4 Structures'),
+       ('join', 'join', 'How To Join'), ('legit', 'legit', 'Is It Legit?'), ('pay', 'pay', 'Does It Pay?'), ('next', 'next', "What's Next"),
+       ('ranks', 'ranks', 'Ranks'), ('countries', 'countries', 'Countries'), ('faq', 'faq', 'FAQ'), ('sources', 'sources', 'Sources')]
 
 STEPS = [
  ('Claim your free place', 'Tap Claim My Free Place on mtgtribe.com/prenet and type your first name, email and WhatsApp number, so I can send you '
@@ -162,15 +214,20 @@ STEPS = [
   "honest: PRENET's fair use rules ask every member to avoid spam, false promises and aggressive advertising."),
 ]
 
+NORTH = 'https://www.northdata.de/PreNet%20Enterprise%20Systems%20UG,%20Berlin/Amtsgericht%20Charlottenburg%20(Berlin)%20HRB%20284602%20B'
+DPMA = 'https://register.dpma.de/DPMAregister/marke/register/3020262065201/DE?lang=en'
+REGS = [
+ ('building', 'A Registered German Company', 'PreNet Enterprise Systems UG (haftungsbeschränkt), Berlin, in the company register of the Amtsgericht '
+  'Charlottenburg under HRB 284602 B, first entered on 4 March 2026.', 'Check The Company Register', NORTH),
+ ('award', 'A Registered Trade Mark', 'The word mark PRENET, German Patent and Trade Mark Office (DPMA) file 3020262065201, registered on 6 August 2026.',
+  'Check The Trade Mark Register', DPMA),
+]
 CHECKS = [
- ('A registered German company', 'PreNet Enterprise Systems UG (haftungsbeschränkt), Berlin, in the company register of the Amtsgericht '
-  'Charlottenburg under HRB 284602 B, first entered on 4 March 2026.'),
- ('A registered trade mark', 'The word mark PRENET, German Patent and Trade Mark Office (DPMA) file 3020262065201, registered on 6 August 2026.'),
- ('Free to join', 'No purchase is needed to register.'),
- ('No income promise', "PRENET's own small print says signing up is not a promise of income."),
- ('Not an investment', 'PRENET says no money is invested in it and no returns are promised.'),
- ('Your choice, every time', 'Each partner project opens only if you opt in.'),
- ('Fair use rules', 'Spam, false promises and aggressive advertising can get a member excluded.'),
+ ('Free To Join', 'No purchase is needed to register.'),
+ ('No Income Promise', "PRENET's own small print says signing up is not a promise of income."),
+ ('Not An Investment', 'PRENET says no money is invested in it and no returns are promised.'),
+ ('Your Choice, Every Time', 'Each partner project opens only if you opt in.'),
+ ('Fair Use Rules', 'Spam, false promises and aggressive advertising can get a member excluded.'),
 ]
 
 STRUCTS = [
@@ -183,11 +240,27 @@ STRUCTS = [
   'which keeps both sides growing.'),
 ]
 
+POINTS = [
+ ('clock', 'Your Place Is Set By Time', 'Your place is set by the moment you register: everyone who registers after you is added below you.'),
+ ('users', 'Your Team Comes With You', 'When partner projects open, the structure built in PRENET is carried into them, so your team comes with you.'),
+ ('shield', 'You Choose Every Project', 'You only take part in a project if you opt in. Nothing opens for you without your yes.'),
+]
+PHASES = [
+ ('Build Phase (Pre-Launch)', 'Invite people, build your structure, and see spillover place members in your team.'),
+ ('Structure Transfer', 'When the pre-launch time ends, every structure that was built is carried over in full into the new system.'),
+ ('One Login For Everything', 'Your PRENET account becomes your login for every partner project. No new sign-up each time.'),
+]
+
 RANKS = [('Fusor', 'Start', 'Start', 'Start'), ('Starter', '50', '3 + 25', '5'), ('Builder', '200', '8 + 100', '10'), ('Leader', '800', '15 + 400', '25'),
          ('Diamond', '2,000', '25 + 1,000', '50'), ('Titan', '10,000', '35 + 5,000', '100'), ('Supreme', '20,000', '50 + 10,000', '200'),
          ('Architect', '50,000', '75 + 25,000', '350'), ('Legend', '100,000', '100 + 50,000', '500'), ('Imperator', '200,000', '150 + 100,000', '1,000'),
          ('Network Icon', '500,000', '250 + 250,000', '2,000'), ('Mastermind', '1,000,000', '500 + 500,000', '5,000'),
          ('Apex of PreNet', '2,000,000', '1,000 + 1,000,000', '10,000')]
+CAREERS = [
+ ('users', 'Team Career', "Your whole team, counted by PRENET's 40/40/20 principle across your legs."),
+ ('net', 'Network Career', 'Your direct partners and your team size together.'),
+ ('userplus', 'Firstline Career', 'Only the people you registered yourself.'),
+]
 STEPS = [(tc(t), d) for t, d in STEPS]
 
 COUNTRIES = [('Philippines', 11466), ('South Africa', 8413), ('Nigeria', 6194), ('Germany', 6158), ("Côte d'Ivoire", 6057), ('India', 5398),
@@ -239,9 +312,8 @@ NEX = [
 
 SOURCES = [
  ('PRENET, the official website', 'https://prenet.world'),
- ('German company register entry: PreNet Enterprise Systems UG (haftungsbeschränkt), HRB 284602 B (via North Data)',
-  'https://www.northdata.de/PreNet%20Enterprise%20Systems%20UG,%20Berlin/Amtsgericht%20Charlottenburg%20(Berlin)%20HRB%20284602%20B'),
- ('German trade mark register (DPMA): the PRENET word mark, file 3020262065201', 'https://register.dpma.de/DPMAregister/marke/register/3020262065201/DE?lang=en'),
+ ('German company register entry: PreNet Enterprise Systems UG (haftungsbeschränkt), HRB 284602 B (via North Data)', NORTH),
+ ('German trade mark register (DPMA): the PRENET word mark, file 3020262065201', DPMA),
  ("MTG's PRENET back office: Getting Started, Network Plans, Career and Ranks, Partners per Country (seen on 3 December 2026)", None),
  ("PRENET's official videos (the 2:54 intro, the 4:12 explainer, the 1:33 teaser) and its business presentation (23 slides)", None),
 ]
@@ -254,149 +326,205 @@ def page():
     mtgv = {k: {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': 'h'} for k, v in VIDS.items()}
     claim = lambda txt='Claim My Free Place', cls='cta': f'<a class="{cls}" href="{CLAIM}">{txt} {ic("arrow", "go")}</a>'
     face = a('/assets/tribe/mtg-face-200.webp')
-    toc = ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t in TOC)
-    facts = ''.join(f'<div><dt>{t}</dt><dd>{esc(d) if t != "Official Website" else "<a href=\"https://prenet.world\" target=\"_blank\" rel=\"noopener\">prenet.world</a>"}</dd></div>' for t, d in FACTS)
-    steps = ''.join(f'<li id="step-{i + 1}"><span class="num" aria-hidden="true">{i + 1}</span><div><h3>{esc(t)}</h3><p>{esc(d)}</p></div></li>' for i, (t, d) in enumerate(STEPS))
-    checks = ''.join(f'<li>{tick()}<p><b>{esc(t)}.</b> {esc(d)}</p></li>' for t, d in CHECKS)
-    structs = ''.join(f'<article class="card sc"><h3>{t}</h3>{struct_svg(k)}<p>{esc(d)}</p></article>' for k, t, d in STRUCTS)
-    ranks = ''.join(f'<tr{" class=\"me\"" if r == "Builder" else ""}><th scope="row"><span class="rn">{i + 1}</span>{esc(r)}</th><td data-s="Team">{tc_}</td>'
+    nav = ''.join(f'<li><a href="#{h}" data-s="{s}">{t}</a></li>' for h, s, t in NAV)
+    tiles = ''.join(f'<div class="tile rv"><dt>{ic(i)}<span>{t}</span></dt><dd><b class="big"{(" data-n=\"" + str(n) + "\"") if n else ""}>{esc(v)}</b>'
+                    f'<span>{esc(note)}</span></dd></div>' for i, t, v, note, n in TILES)
+    who = ''.join(f'<div><dt>{t}</dt><dd>{esc(d) if t != "Official Website" else "<a href=\"https://prenet.world\" target=\"_blank\" rel=\"noopener\">prenet.world</a>"}</dd></div>' for t, d in WHO)
+    points = ''.join(f'<div class="pt card lift rv">{badge(i)}<h4>{t}</h4><p>{esc(d)}</p></div>' for i, t, d in POINTS)
+    phases = ''.join(f'<li class="rv"><span class="num" aria-hidden="true">{i + 1}</span><div class="pc card"><h4>{t}</h4><p>{esc(d)}</p></div></li>' for i, (t, d) in enumerate(PHASES))
+    steps = ''.join(f'<li id="step-{i + 1}" class="rv"><span class="num" aria-hidden="true">{i + 1}</span><div class="pc card lift"><h3>{esc(t)}</h3><p>{esc(d)}</p></div></li>' for i, (t, d) in enumerate(STEPS))
+    regs = ''.join(f'<div class="reg card lift rv">{badge(i)}<div><h4>{t}</h4><p>{esc(d)}</p><a class="chk" href="{u}" target="_blank" rel="noopener">{l} {ic("ext")}</a></div></div>' for i, t, d, l, u in REGS)
+    checks = ''.join(f'<li class="card lift rv">{tick()}<div><h4>{t}</h4><p>{esc(d)}</p></div></li>' for t, d in CHECKS)
+    structs = [f'<article class="card sc lift rv"><h3>{t}</h3>{struct_svg(k)}<p>{esc(d)}</p></article>' for k, t, d in STRUCTS]
+    careers = ''.join(f'<li class="card lift rv">{badge(i)}<div><h4>{t}</h4><p>{esc(d)}</p></div></li>' for i, t, d in CAREERS)
+    ranks = ''.join(f'<tr{" class=\"me\"" if r == "Builder" else (" class=\"x\"" if i > 4 else "")}><th scope="row"><span class="rn">{i + 1}</span>{esc(r)}</th><td data-s="Team">{tc_}</td>'
                     f'<td data-s="Network">{nc}</td><td data-s="Firstline">{fc}</td></tr>' for i, (r, tc_, nc, fc) in enumerate(RANKS))
     top = COUNTRIES[0][1]
-    bars = ''.join(f'<li{" class=\"za\"" if n == "South Africa" else ""}><span class="cn">{esc(n)}</span><span class="bar"><i style="width:{v / top * 100:.1f}%"></i></span>'
-                   f'<span class="cv">{v:,}</span></li>' for n, v in COUNTRIES)
-    faq = ''.join(f'<details{" open" if i == 0 else ""}><summary><h3>{esc(q)}</h3>{ic("chev", "cv")}</summary><p>{esc(ans)}</p></details>' for i, (q, ans) in enumerate(FAQ))
-    nex = ''.join(f'<article class="card nx">{ic(i)}<h3>{t}</h3><p>{esc(d)}</p></article>' for i, t, d in NEX)
+    bars = ''.join(f'<li{" class=\"za\"" if n == "South Africa" else ""} style="--bd:{i * 90}ms"><span class="cn">{esc(n)}</span><span class="bar"><i style="width:{v / top * 100:.1f}%"></i></span>'
+                   f'<span class="cv">{v:,}</span></li>' for i, (n, v) in enumerate(COUNTRIES))
+    faq = ''.join(f'<details class="rv"{" open" if i == 0 else ""}><summary><h3>{esc(q)}</h3>{ic("chev", "cv")}</summary><p>{esc(ans)}</p></details>' for i, (q, ans) in enumerate(FAQ))
+    nex = [f'<article class="card nx lift rv">{badge(i)}<h3>{t}</h3><p>{esc(d)}</p></article>' for i, t, d in NEX]
     src = ''.join(f'<li>{(f"<a href=\"{u}\" target=\"_blank\" rel=\"noopener\">{esc(t)}</a>") if u else esc(t)}</li>' for t, u in SOURCES)
+    spill = ''.join('<i></i>' for _ in range(13)) + '<i class="up"></i><i class="up"></i>'
     R = f'href="{REF}" rel="sponsored noopener" target="_blank"'
     body = f'''<a class="skip" href="#main">Skip to the guide</a>
 <div class="sky" aria-hidden="true"><canvas></canvas></div>
 {SPRITE}
 <header class="top">
- <a class="home" href="/prenet/" aria-label="MTG's PRENET page"><img class="logo" src="{a('/prenet/img/prenet-logo-176.webp')}" srcset="{a('/prenet/img/prenet-logo-176.webp')} 1x, {a('/prenet/img/prenet-logo-352.webp')} 2x" width="176" height="44" alt="PRENET, The Ultimate Network"></a>
+ <div class="slot">
+  <a class="home" href="/prenet/" aria-label="MTG's PRENET page"><img class="logo" src="{a('/prenet/img/prenet-logo-176.webp')}" srcset="{a('/prenet/img/prenet-logo-176.webp')} 1x, {a('/prenet/img/prenet-logo-352.webp')} 2x" width="176" height="44" alt="PRENET, The Ultimate Network"></a>
+  <nav class="secnav" aria-label="The parts of this guide"><button type="button" class="sb" data-sn="-1" aria-label="Scroll the parts left" tabindex="-1">{ic('chl')}</button><ol class="sn">{nav}</ol><button type="button" class="sb" data-sn="1" aria-label="Scroll the parts right" tabindex="-1">{ic('chr')}</button></nav>
+ </div>
  <span class="inv"><img src="{face}" width="28" height="28" alt=""><span class="it">Invited By </span><b>MTG</b></span>
  {claim('Join Free', 'cta sm')}
+ <i class="prog" aria-hidden="true"></i>
 </header>
 
 <main id="main">
 <article>
-<header class="hero">
- <nav class="crumbs" aria-label="Breadcrumb"><a href="/">MTG TRIBE</a><span aria-hidden="true">/</span><a href="/prenet/">PRENET</a><span aria-hidden="true">/</span><span aria-current="page">What Is PRENET?</span></nav>
- <p class="tag"><i aria-hidden="true"></i>Independent Guide · {SHORT}</p>
- <h1>What Is PRENET? <span class="g">How It Works, Is It Legit, And How To Join Free</span></h1>
- <p class="answer"><b>PRENET (also written PreNet) is a free community network, run by a registered company in Berlin, Germany.</b> You register once, for free, and PRENET places you in four team structures at the same time: Matrix, Global Line, Unilevel and Binary. New projects connect to the network later, and you decide which ones you join. PRENET is in pre-launch: there is nothing to buy, and no payouts, inside PRENET.</p>
- <div class="acts">{claim()}<a class="alt" href="#video">{ic('pf')}Watch The 2:54 Intro</a></div>
- <p class="by"><img src="{face}" width="40" height="40" alt="MTG"><span>By <b>MTG</b>, Your Digital Architect, an independent PRENET member since 22 November 2026. <time datetime="{MODIFIED}">Updated {CHECKED}</time>.</span></p>
+<header class="hero" id="intro">
+ <div class="wrap hg">
+  <div class="h-head">
+   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">MTG TRIBE</a><span aria-hidden="true">/</span><a href="/prenet/">PRENET</a><span aria-hidden="true">/</span><span aria-current="page">What Is PRENET?</span></nav>
+   <p class="tag"><i aria-hidden="true"></i>Independent Guide · {SHORT}</p>
+   <h1>What Is PRENET? <span class="g">How It Works, Is It Legit, And How To Join Free</span></h1>
+  </div>
+  <div class="h-vid">{video_fig('intro', True)}<p class="vcap">{ic('pf')}<span><b>Watch first, it is 2:54.</b> PRENET's own intro, in under three minutes.</span></p></div>
+  <div class="h-acts acts">{claim()}<a class="alt" href="#legit">{ic('shield')}Is It Legit? See The Facts</a></div>
+  <p class="answer h-ans"><b>PRENET (also written PreNet) is a free community network, run by a registered company in Berlin, Germany.</b> You register once, for free, and PRENET places you in four team structures at the same time: Matrix, Global Line, Unilevel and Binary. New projects connect to the network later, and you decide which ones you join. PRENET is in pre-launch: there is nothing to buy, and no payouts, inside PRENET.</p>
+  <p class="by h-by"><img src="{face}" width="40" height="40" alt="MTG"><span>By <b>MTG</b>, Your Digital Architect, an independent PRENET member since 22 November 2026. <time datetime="{MODIFIED}">Updated {CHECKED}</time>.</span></p>
+  <div class="h-mom">{moments('intro')}</div>
+ </div>
 </header>
 
-<section class="glance" aria-labelledby="glance-h">
- <h2 id="glance-h">PRENET At A Glance</h2>
- <dl>{facts}</dl>
-</section>
-
-<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">{ic('book')}On This Page</h2><ol>{toc}</ol></nav>
-
-<section class="sec" id="video" aria-labelledby="video-h">
- <h2 id="video-h">Watch: What Is PRENET? (Official Intro, 2:54)</h2>
- <p>PRENET's own intro, in under three minutes. Tap a moment under the video to jump straight to it.</p>
- {video('intro', True)}
-</section>
-
-<section class="sec" id="what" aria-labelledby="what-h">
- <h2 id="what-h">What Is PRENET, In Plain Words?</h2>
- <p class="lead"><b>PRENET is a place to build your network before the next project arrives.</b> Normally a network is built around one company. When that company changes or closes, everyone starts again from zero with the next one. PRENET turns that order around: first the community, then the projects.</p>
- <div class="vs">
-  <div class="card old"><h3>The Old Way</h3><ol><li>A company launches a product.</li><li>You build a team around it.</li><li>The company changes or closes.</li><li>You start again from zero: same contacts, same doubts.</li></ol></div>
-  <div class="card new"><h3>The PRENET Way</h3><ol><li>You join free and take your position.</li><li>The community grows across countries.</li><li>New projects open inside the network.</li><li>You choose the ones that fit you. Your community stays.</li></ol></div>
+<section class="sec glance" id="glance" aria-labelledby="glance-h">
+ <div class="wrap">
+  {sh('book', 'glance-h', 'PRENET At A Glance')}
+  <dl class="tiles">{tiles}</dl>
+  <div class="who card rv"><p class="wh">{ic('building')}<span>The Company Behind PRENET</span></p><dl>{who}</dl></div>
  </div>
- <div class="pic card"><p class="ph">{ic('info')}Picture It Like This</p>
-  <p>Think of a big new stadium that opens its doors before the first match is even announced. Walking in is free, and the seat you take is yours. Everyone who arrives after you sits in the rows behind you. When matches are announced later, you decide which ones you want to watch, from the seat you already have.</p>
-  <p class="diff">One difference: a stadium seat is about the view, while a PRENET position is about people, the members who join after you and the people you invite. And nothing is sold at the door.</p></div>
 </section>
 
-<section class="sec" id="how" aria-labelledby="how-h">
- <h2 id="how-h">How Does PRENET Work?</h2>
- <p class="lead"><b>You register once, free, with a member's invitation link, and PRENET places you in four structures at the same time.</b> Your place is set by the moment you register: everyone who registers after you is added below you. When partner projects open, the structure built in PRENET is carried into them, so your team comes with you. You only take part in a project if you opt in.</p>
- <h3 class="sub">The Three Phases</h3>
- <ol class="phases">
-  <li><span class="num" aria-hidden="true">1</span><div><h4>Build Phase (Pre-Launch)</h4><p>Invite people, build your structure, and see spillover place members in your team.</p></div></li>
-  <li><span class="num" aria-hidden="true">2</span><div><h4>Structure Transfer</h4><p>When the pre-launch time ends, every structure that was built is carried over in full into the new system.</p></div></li>
-  <li><span class="num" aria-hidden="true">3</span><div><h4>One Login For Everything</h4><p>Your PRENET account becomes your login for every partner project. No new sign-up each time.</p></div></li>
- </ol>
- <h3 class="sub">Watch: How PRENET Works (Official Explainer, 4:12)</h3>
- {video('how')}
+<section class="sec dv" id="what" aria-labelledby="what-h">
+ <div class="wrap">
+  {sh('info', 'what-h', 'What Is PRENET, In Plain Words?')}
+  <p class="lead rv"><b>PRENET is a place to build your network before the next project arrives.</b> Normally a network is built around one company. When that company changes or closes, everyone starts again from zero with the next one. PRENET turns that order around: first the community, then the projects.</p>
+  <div class="vs">
+   <div class="card old rv l"><p class="vh">{ic('refresh')}</p><h3>The Old Way</h3><ol><li>A company launches a product.</li><li>You build a team around it.</li><li>The company changes or closes.</li><li>You start again from zero: same contacts, same doubts.</li></ol></div>
+   <div class="vs-arrow rv z" aria-hidden="true">{ic('arrow')}</div>
+   <div class="card new rv r"><p class="vh">{ic('spark')}</p><h3>The PRENET Way</h3><ol><li>You join free and take your position.</li><li>The community grows across countries.</li><li>New projects open inside the network.</li><li>You choose the ones that fit you. Your community stays.</li></ol></div>
+  </div>
+  <div class="pic card rv">
+   <div class="pic-art">{stadium_svg()}<ul class="lg" aria-hidden="true"><li><i class="g"></i>You</li><li><i class="b"></i>Before You</li><li><i class="a"></i>After You</li><li><i class="o"></i>Still To Come</li></ul></div>
+   <div class="pic-txt"><h3 class="ph">{ic('info')}Picture It Like This</h3>
+    <p>Think of a big new stadium that opens its doors before the first match is even announced. Walking in is free, and the seat you take is yours. Everyone who arrives after you sits in the rows behind you. When matches are announced later, you decide which ones you want to watch, from the seat you already have.</p>
+    <p class="diff">One difference: a stadium seat is about the view, while a PRENET position is about people, the members who join after you and the people you invite. And nothing is sold at the door.</p></div>
+  </div>
+ </div>
 </section>
 
-<section class="sec" id="structures" aria-labelledby="structures-h">
- <h2 id="structures-h">What Are The Four PRENET Structures?</h2>
- <p class="lead"><b>One free registration places you in all four at once: Matrix, Global Line, Unilevel and Binary.</b> Each one counts your team in a different way, and your back office shows all four side by side. In the drawings, the gold circle is you.</p>
- <div class="grid4">{structs}</div>
- <div class="pic card"><p class="ph">{ic('users')}What Is Spillover?</p>
-  <p>Spillover is when someone above you places a new member in your team. In my own back office on 3 December 2026, my Binary team had 15 people, but only 13 came through my own invitations. The other 2 were placed there from above.</p>
-  <p class="diff">And the Global Line: I registered on 22 November 2026. By 3 December 2026, <b>64,863 people had joined PRENET after me</b>, and every one of them sits after me in the Global Line.</p></div>
+<section class="sec band" id="how" aria-labelledby="how-h">
+ <div class="wrap">
+  {sh('net', 'how-h', 'How Does PRENET Work?')}
+  <p class="lead rv"><b>You register once, free, with a member's invitation link, and PRENET places you in four structures at the same time.</b></p>
+  <div class="pts">{points}</div>
+  <h3 class="sub rv">The Three Phases</h3>
+  <ol class="phases">{phases}</ol>
+  <h3 class="sub rv">Watch: How PRENET Works (Official Explainer, 4:12)</h3>
+  <div class="vwrap rv">{video_fig('how')}</div>
+  {moments('how')}
+ </div>
 </section>
 
-<section class="sec" id="join" aria-labelledby="join-h">
- <h2 id="join-h">How Do I Join PRENET For Free?</h2>
- <p class="lead"><b>It is free, it takes about 2 minutes, and you need a sponsor's link.</b> Here are the steps, with me as your sponsor.</p>
- <ol class="steps">{steps}</ol>
- <p class="fair">{ic('info')}<span>Invited by someone else? Please use their link. That is fair, and it keeps you with the person who told you about PRENET.</span></p>
- <div class="acts c">{claim()}</div>
+<section class="sec dv" id="structures" aria-labelledby="structures-h">
+ <div class="wrap">
+  {sh('layers', 'structures-h', 'What Are The Four PRENET Structures?')}
+  <p class="lead rv"><b>One free registration places you in all four at once: Matrix, Global Line, Unilevel and Binary.</b> Each one counts your team in a different way, and your back office shows all four side by side. In the drawings, the gold circle is you.</p>
+  {card_rail('r-structs', 'c4', structs, 'The four structures')}
+  <div class="duo">
+   <div class="card spill rv l"><h3 class="ph">{ic('users')}What Is Spillover?</h3>
+    <p>Spillover is when someone above you places a new member in your team. In my own back office on 3 December 2026, my Binary team had 15 people, but only 13 came through my own invitations. The other 2 were placed there from above.</p>
+    <p class="sp" role="img" aria-label="My Binary team of 15: 13 invited by me, 2 placed from above">{spill}</p>
+    <ul class="lg" aria-hidden="true"><li><i class="a"></i>Invited By Me: 13</li><li><i class="up"></i>Placed From Above: 2</li></ul></div>
+   <div class="card stat rv r"><h3 class="ph">{ic('globe')}And The Global Line</h3>
+    <p class="big2"><b data-n="64863">64,863</b></p><p class="stl">Joined PRENET After Me</p>
+    <p>I registered on 22 November 2026. By 3 December 2026, <b>64,863 people had joined PRENET after me</b>, and every one of them sits after me in the Global Line.</p></div>
+  </div>
+ </div>
 </section>
 
-<section class="sec" id="legit" aria-labelledby="legit-h">
- <h2 id="legit-h">Is PRENET Legit Or A Scam?</h2>
- <p class="lead"><b>Here are the facts you can check yourself, today.</b> PRENET is run by a company in the German company register, its name is a registered German trade mark, registration is free, and PRENET does not ask you to invest or promise you income. It is also new: the company was registered in March 2026 and PRENET is still in pre-launch, so it has no long track record yet. Look at the facts below and decide for yourself.</p>
- <h3 class="sub">Facts You Can Check</h3>
- <ul class="checks">{checks}</ul>
- <div class="pic card"><p class="ph">{ic('info')}Good To Know</p>
-  <ul class="plain"><li>Some online reviews say PRENET does not show who runs it. The public company register does: see the first fact above.</li>
-  <li>Automatic website checkers often score new websites low, because of signals like a young domain or private owner details. Those scores are not a review of the business.</li>
-  <li>Partner projects will come with their own products, prices and terms. Read them before you opt in, and join only what fits you.</li></ul></div>
- <blockquote class="me card"><p>{ic('quote')}I registered on 22 November 2026. It cost me nothing, nobody asked me for money, and I can see my four structures in my back office every day.</p><footer><img src="{face}" width="36" height="36" alt=""><span><b>MTG</b>, Your Digital Architect</span></footer></blockquote>
+<section class="sec band" id="join" aria-labelledby="join-h">
+ <div class="wrap">
+  {sh('userplus', 'join-h', 'How Do I Join PRENET For Free?')}
+  <p class="lead rv"><b>It is free, it takes about 2 minutes, and you need a sponsor's link.</b> Here are the steps, with me as your sponsor.</p>
+  <ol class="steps">{steps}</ol>
+  <p class="fair rv">{ic('info')}<span>Invited by someone else? Please use their link. That is fair, and it keeps you with the person who told you about PRENET.</span></p>
+  <div class="acts c rv">{claim()}</div>
+ </div>
 </section>
 
-<section class="sec" id="pay" aria-labelledby="pay-h">
- <h2 id="pay-h">Does PRENET Pay You?</h2>
- <p class="lead"><b>No, not inside PRENET.</b> PRENET says it is not an income system: there are no products, commissions or payouts inside PRENET, and signing up is not a promise of income. What you build in PRENET is your position and your network. Partner projects that connect later will each have their own products, conditions and rules, and you decide, project by project, whether you want to take part.</p>
+<section class="sec dv" id="legit" aria-labelledby="legit-h">
+ <div class="wrap">
+  {sh('shield', 'legit-h', 'Is PRENET Legit Or A Scam?')}
+  <p class="lead rv"><b>Here are the facts you can check yourself, today.</b> PRENET is run by a company in the German company register, its name is a registered German trade mark, registration is free, and PRENET does not ask you to invest or promise you income.</p>
+  <p class="lead2 rv">It is also new: the company was registered in March 2026 and PRENET is still in pre-launch, so it has no long track record yet. Look at the facts below and decide for yourself.</p>
+  <h3 class="sub rv">Facts You Can Check</h3>
+  <div class="regs">{regs}</div>
+  <ul class="checks">{checks}</ul>
+  <div class="duo">
+   <div class="pic card good rv l"><h3 class="ph">{ic('info')}Good To Know</h3>
+    <ul class="plain"><li>Some online reviews say PRENET does not show who runs it. The public company register does: see the first fact above.</li>
+    <li>Automatic website checkers often score new websites low, because of signals like a young domain or private owner details. Those scores are not a review of the business.</li>
+    <li>Partner projects will come with their own products, prices and terms. Read them before you opt in, and join only what fits you.</li></ul></div>
+   <figure class="me card rv r"><blockquote><p>{ic('quote')}I registered on 22 November 2026. It cost me nothing, nobody asked me for money, and I can see my four structures in my back office every day.</p></blockquote><figcaption><img src="{face}" width="44" height="44" alt=""><span><b>MTG</b>, Your Digital Architect</span></figcaption></figure>
+  </div>
+ </div>
 </section>
 
-<section class="sec" id="next" aria-labelledby="next-h">
- <h2 id="next-h">What Is Coming To PRENET?</h2>
- <p class="lead"><b>PRENET is being built as the community layer for future projects, products and services.</b> The first project it names is NEX Generation Systems, and PAIOS is the second name in its intro video. Each one opens only by opt-in, with its own terms.</p>
- <div class="grid3">{nex}</div>
+<section class="sec dv" id="pay" aria-labelledby="pay-h">
+ <div class="wrap">
+  {sh('help', 'pay-h', 'Does PRENET Pay You?')}
+  <div class="pay card rv z">
+   <p class="pay-a"><b>No, not inside PRENET.</b> PRENET says it is not an income system: there are no products, commissions or payouts inside PRENET, and signing up is not a promise of income.</p>
+   <div class="pay-g">
+    <div class="pay-i"><span class="pn">{ic('users')}</span><div><h4>What You Build In PRENET</h4><p>Your position and your network.</p></div></div>
+    <div class="pay-i"><span class="pn">{ic('layers')}</span><div><h4>Partner Projects, Later</h4><p>Each will have its own products, conditions and rules, and you decide, project by project, whether you want to take part.</p></div></div>
+   </div>
+  </div>
+ </div>
 </section>
 
-<section class="sec" id="ranks" aria-labelledby="ranks-h">
- <h2 id="ranks-h">What Are The PRENET Ranks?</h2>
- <p class="lead"><b>PRENET has 13 ranks and three careers. Your main rank is the highest rank you reach in any of the three.</b> A rank is recognition inside PRENET, not a payout.</p>
- <ul class="careers"><li><b>Team Career:</b> your whole team, counted by PRENET's 40/40/20 principle across your legs.</li><li><b>Network Career:</b> your direct partners and your team size together.</li><li><b>Firstline Career:</b> only the people you registered yourself.</li></ul>
- <div class="tw"><table class="rt"><caption class="sr">The 13 PRENET ranks and what each career asks for</caption>
-  <thead><tr><th scope="col">Rank</th><th scope="col">Team Career<small>team</small></th><th scope="col">Network Career<small>direct + team</small></th><th scope="col">Firstline Career<small>direct</small></th></tr></thead>
-  <tbody>{ranks}</tbody></table></div>
- <p class="note">{ic('info')}<span>From PRENET's back office, 3 December 2026. My own rank that day: <b>Builder</b> (rank 3 of 13), reached in the Firstline Career with 10 people I registered myself.</span></p>
+<section class="sec band" id="next" aria-labelledby="next-h">
+ <div class="wrap">
+  {sh('spark', 'next-h', 'What Is Coming To PRENET?')}
+  <p class="lead rv"><b>PRENET is being built as the community layer for future projects, products and services.</b> The first project it names is NEX Generation Systems, and PAIOS is the second name in its intro video. Each one opens only by opt-in, with its own terms.</p>
+  {card_rail('r-next', 'c3', nex, 'What is coming to PRENET')}
+ </div>
 </section>
 
-<section class="sec" id="countries" aria-labelledby="countries-h">
- <h2 id="countries-h">Where Is PRENET Growing?</h2>
- <p class="lead"><b>Almost everywhere: on 3 December 2026, PRENET's back office showed members in 228 countries on 6 continents.</b> These were the biggest countries that day, with South Africa second in the world:</p>
- <ol class="bars" aria-label="PRENET members per country, 3 December 2026">{bars}</ol>
+<section class="sec dv" id="ranks" aria-labelledby="ranks-h">
+ <div class="wrap">
+  {sh('award', 'ranks-h', 'What Are The PRENET Ranks?')}
+  <p class="lead rv"><b>PRENET has 13 ranks and three careers. Your main rank is the highest rank you reach in any of the three.</b> A rank is recognition inside PRENET, not a payout.</p>
+  <ul class="careers">{careers}</ul>
+  <div class="tw rv"><table class="rt" id="ranks-t"><caption class="sr">The 13 PRENET ranks and what each career asks for</caption>
+   <thead><tr><th scope="col">Rank</th><th scope="col">Team Career<small>team</small></th><th scope="col">Network Career<small>direct + team</small></th><th scope="col">Firstline Career<small>direct</small></th></tr></thead>
+   <tbody>{ranks}</tbody></table><button type="button" class="more" aria-expanded="false" aria-controls="ranks-t">{ic('chev')}<span>Show All 13 Ranks</span></button></div>
+  <p class="note rv">{ic('info')}<span>From PRENET's back office, 3 December 2026. My own rank that day: <b>Builder</b> (rank 3 of 13), reached in the Firstline Career with 10 people I registered myself.</span></p>
+ </div>
 </section>
 
-<section class="sec" id="faq" aria-labelledby="faq-h">
- <h2 id="faq-h">PRENET Questions And Answers</h2>
- <div class="faq">{faq}</div>
+<section class="sec band" id="countries" aria-labelledby="countries-h">
+ <div class="wrap">
+  {sh('map', 'countries-h', 'Where Is PRENET Growing?')}
+  <p class="lead rv"><b>Almost everywhere: on 3 December 2026, PRENET's back office showed members in 228 countries on 6 continents.</b> These were the biggest countries that day, with South Africa second in the world:</p>
+  <ol class="bars rv" aria-label="PRENET members per country, 3 December 2026">{bars}</ol>
+ </div>
 </section>
 
-<section class="sec end card" id="start" aria-labelledby="start-h">
- <h2 id="start-h">Ready To Take Your Free Place?</h2>
- <p>Registration is free and takes about 2 minutes. Leave your details, and PRENET opens with me as your sponsor. I'll help you find your way around your back office.</p>
- <div class="acts c">{claim()}<a class="alt" href="/group/">{ic('chat')}Get PRENET News On WhatsApp</a></div>
+<section class="sec dv" id="faq" aria-labelledby="faq-h">
+ <div class="wrap">
+  {sh('help', 'faq-h', 'PRENET Questions And Answers')}
+  <div class="faq">{faq}</div>
+ </div>
+</section>
+
+<section class="sec" id="start" aria-labelledby="start-h">
+ <div class="wrap">
+  <div class="end card rv z">
+   <h2 id="start-h">Ready To Take Your Free Place?</h2>
+   <p>Registration is free and takes about 2 minutes. Leave your details, and PRENET opens with me as your sponsor. I'll help you find your way around your back office.</p>
+   <div class="acts c">{claim()}<a class="alt" href="/group/">{ic('chat')}Get PRENET News On WhatsApp</a></div>
+  </div>
+ </div>
 </section>
 
 <section class="sec" id="sources" aria-labelledby="sources-h">
- <h2 id="sources-h">Sources</h2>
- <p>Checked on {CHECKED}. PRENET's website refuses automated reading, so its facts here come from PRENET's back office, its official videos and its business presentation.</p>
- <ul class="src">{src}</ul>
+ <div class="wrap">
+  {sh('file', 'sources-h', 'Sources')}
+  <p>Checked on {CHECKED}. PRENET's website refuses automated reading, so its facts here come from PRENET's back office, its official videos and its business presentation.</p>
+  <ul class="src">{src}</ul>
+ </div>
 </section>
 </article>
 </main>
@@ -410,7 +538,8 @@ def page():
 <script src="{a('/assets/tribe/mtg-player.js')}" defer></script>
 <script>{sky}</script>
 <script>{js}</script>
-<script src="{a('/assets/video-return.js')}" defer></script>'''
+<script src="{a('/assets/video-return.js')}" defer></script>
+<script src="{a('/assets/updown.js')}" defer></script>'''
     og = SITE + a('/prenet/img/og-prenet-guide.jpg')
     head = f'''<!doctype html>
 <html lang="en">
@@ -441,7 +570,7 @@ def page():
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
 <link rel="preconnect" href="https://media.bitcoinwealthpays.com">
 <link rel="stylesheet" href="{a('/assets/tribe/mtg-player.css')}">
-<script>if(location.protocol==='http:'&&location.hostname==='mtgtribe.com')location.replace('https:'+location.href.slice(5));if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('js');</script>
+<script>if(location.protocol==='http:'&&location.hostname==='mtgtribe.com')location.replace('https:'+location.href.slice(5));if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('js');setTimeout(function(){{if(!window.__rvok)document.documentElement.classList.add('rv-all')}},2500);</script>
 <style>{css}</style>
 <script type="application/ld+json">{jsonld()}</script>
 </head>

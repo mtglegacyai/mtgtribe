@@ -520,6 +520,8 @@ How to buy Canton Coin, step by step:
   @joinmtgtribe) stays on one line. Links carry no trailing slash.
 - Emoji bullets for the "In this report" list, the risk line, then his signature (Let's Get This Crypto! 💪, Crypto-Regards,
   MTG 👑 | Your Digital Architect), hashtags last.
+- **Check mark bullets are always ✔️** (MTG, 3 Dec 2026: "My favourite check mark for bulleted list is this ✔️"), never ✅ or
+  other ticks: in every post, caption, description, prospect reply and client message.
 
 ## Standing rule: the ClickBaitPays message (MTG, 22 Nov 2026)
 

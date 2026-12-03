@@ -26,8 +26,8 @@ The check measures against the real screen width (`documentElement.clientWidth`)
 which grows with a page that is too wide in phone mode, so a page wider than the screen was never reported.
 
 It prints how many page views had a problem and writes the details to the JSON file. Things that are fine by design
-and can be ignored: screen-reader-only text (`.sr`, `caption.sr`), the moving ticker tape on /jetup/ (`.tape`) and
-ALTRUVA video titles that end in "..." (`.vt`). Text clipped to nothing for screen readers (`clip:rect(0 0 0 0)`) is skipped by the check
+and can be ignored: screen-reader-only text (`.sr`, `caption.sr`), the moving ticker tape on /jetup/ (`.tape`), ALTRUVA video titles that end in "..." (`.vt`), and rows of cards made to swipe sideways with arrows and dots (`.rail`, and the
+section bar `ol.sn` on the PRENET guide). Text clipped to nothing for screen readers (`clip:rect(0 0 0 0)`) is skipped by the check
 itself. `/group/` forwards to WhatsApp, so what the check measures there is WhatsApp's own page, not ours.
 
 ## How tables stay on the screen

@@ -66,3 +66,51 @@ check_og OK; Impeccable 0 quality findings at 360 and 1280 px; the button on the
 (portrait); the intro plays in the pop-up laptop (720p on phones, 1080p on computers) and Close brings the page back; the
 form flow (hidden until the button, errors, email typo fix, phone formats, saving, "You're In", 3 second redirect to
 prenet.world/ref/mtg, X, Escape and Back close it, return visit, #claim deep link) with a stand-in form address.
+
+## The guide: mtgtribe.com/prenet/what-is-prenet/ (MTG, 3 Dec 2026)
+
+MTG: "optimize ... when people search for anything to do with prenet ... What is prenet? How does prenet works? Is it a scam? ...
+Google search results and AI search results ... optimize the videos." The capture page stays one screen, so the answers live on
+their own page, built by `prenet/_build/guide.py` (with `guide.css`, `guide.js`; `PN_PREVIEW=1 ... <dir>` for a private preview).
+Every button there goes to `/prenet/#claim`, so every reader can still leave their details.
+
+- Sections, each a question people type, answered in its first sentence: what it is (old way and PRENET way, the stadium picture),
+  how it works (three phases), the four structures (drawn, gold = you), how to join (6 steps), is it legit (checkable facts:
+  register HRB 284602 B, DPMA trade mark 3020262065201), does PRENET pay you (no, PRENET's own rules), what is coming (NEX, PAIOS,
+  project areas), ranks (13, three careers), countries (3 Dec 2026), 12 questions, sources.
+- Videos: the intro (2:54) and PRENET's explainer (4:12, `prenet-how-it-works.mp4` on R2 bitcoinwealth-media/prenet/, uploaded
+  3 Dec 2026, 848x480 like the original), each with key moments (time buttons, `?t=63#v-intro` opens it there). The capture page
+  keeps only the teaser in its structured data and sitemap entry (with 6 key moments, `?t=` works there too): each video is
+  listed once, where it is the main thing.
+- Structured data: Article, WebPage, BreadcrumbList, FAQPage, HowTo, PRENET as an Organization (legal name, register number;
+  `#prenet`, shared with the capture page), Person (MTG), both VideoObjects with Clips. `build.py` writes both sitemap entries.
+- Never: income, earnings or money; the total member count (the capture page keeps 100,000+); the managing director's name.
+- Dated facts to refresh when they change: countries and MTG's numbers (`COUNTRIES`, the spillover and Joined After Me lines),
+  `MODIFIED`/`CHECKED`. Covers: `tools/prenet/covers.py howitworks og-guide`.
+- **Layout (MTG, 3 Dec 2026, second version: "people are visual ... in the hero section there must be a video ... break the text down
+  into easy to read blocks and cards ... nice transitions ... easy to navigate up and down, left and right"):** the 2:54 intro in the
+  hero laptop (phones: title, video, gold button on the first screen; desktop: words left, laptop right), key moments as a row of
+  cards to swipe, At A Glance tiles (numbers count up), every answer in cards, rows of cards to swipe on phones (structures, what is
+  coming) with arrows and dots, steps and phases as timelines, sections that rise into view, a section bar in the top bar (phones: it
+  takes the logo's place once the title has scrolled away; the part you read lights up), a gold progress line, and the gold Up and
+  Down buttons (`/assets/updown.js`, loaded directly so the preview has them too). Rules that keep Down landing on headings: every
+  section starts exactly at its heading (no padding above the h2; bands and dividers are drawn outside the section box), no `footer`
+  element inside the page (updown stops at every footer), small card titles are h4, and `guide.js` sets the next screens' cards in their
+  final place just before Down measures. The swipe rows (`.rail`) and the section bar (`ol.sn`) are scrollers by design in `hscroll.js`.
+- **The audit before go-live (MTG, 3 Dec 2026: "audit it thoroughly ... dominate the rankings, conversions, and beyond"):**
+  - Speed: Manrope comes from this site (`/prenet/fonts/manrope-latin.woff2`, the latin variable file from Google Fonts, SIL Open
+    Font Licence, preloaded), on the guide and the capture page; no blur behind cards (only the top bar), covers in 640, 960 and 1280
+    with `sizes` matching the laptop screen (86vw on phones). Lighthouse mobile, local server: guide 95 / 100 / 100 / 100, capture
+    page 100 / 100 / 96 / 100 (performance, accessibility, best practices, SEO); GitHub Pages also compresses, so live is faster.
+  - Card titles right under a section heading (the three points, Does PRENET Pay You?, the three careers) are
+    `<p class="ct" role="heading" aria-level="3">`: the right level for screen readers, and not an h3, so Down does not stop on them.
+  - Slide-in cards: the "revealed" rule comes after the slide-in rules, so on phones they settle exactly in place (before the audit
+    they stayed 30 px low and crowded the next block).
+  - Two calm gold strips (`.strip`): after the stadium picture (the Global Line timing line) and after Is It Legit? ("Checked the
+    facts?"). With the hero, How To Join and the end card, the guide has a Claim button in every part of the read.
+  - **Where guide leads come from:** the gold buttons stay plain `/prenet/#claim` (one clean address in search). `guide.js` hands the
+    source to the capture page through this visit's `pn_src`: a tagged link to the guide (`?utm_source=facebook`) or the site that sent
+    the visitor (`from www.google.com`), then `via=guide`. In MTG's Sheet a Google reader who signs up shows as
+    `mtgtribe.com/prenet | from www.google.com | via=guide`.
+- Internal links (3 Dec 2026): the footers of the home page, /cc/, /cntn/ (and the Canton reports), /mint/ link PRENET to /prenet/;
+  the dashboard card's guide chip links the guide; `streams.json` and llms.txt name it.

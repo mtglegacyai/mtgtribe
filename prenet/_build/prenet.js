@@ -250,4 +250,17 @@
   if (lead() && !/[?&]new\b/.test(location.search)) {
     var b = $('.act .cta'); if (b) b.firstChild.nodeValue = 'Continue To PRENET Registration ';
   }
+  /* a key moment from search (?t=43#v-teaser): the teaser starts at that second when the visitor presses play */
+  var qt = /[?&]t=(\d+)/.exec(location.search), tpl = $('#v-teaser .pl');
+  if (qt && tpl) {
+    var qat = parseInt(qt[1], 10);
+    tpl.addEventListener('click', function (e) {
+      if (!e.target.closest('.vplay')) return;
+      setTimeout(function () {
+        var v = $('video', tpl); if (!v) return;
+        var f = function () { try { v.currentTime = qat; } catch (x) {} };
+        if (v.readyState >= 1) f(); else v.addEventListener('loadedmetadata', f, { once: true });
+      }, 0);
+    }, { once: true });
+  }
 })();

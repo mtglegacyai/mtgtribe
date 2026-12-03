@@ -116,3 +116,41 @@ markets, new projects open in the ecosystem, you decide which ones fit you; your
 content, dashboards, community tools, workplace, university, competitions. Three steps: Register for free (no purchase needed), Understand
 and build, Explore what opens. "Ready to join the movement? Take ten minutes. See how it works. Decide if it's worth building from here."
 "You were invited by @mtg, builder." Official socials: @prenetofficial (Instagram, TikTok, YouTube, Facebook, X), Telegram Chat and News.
+
+## "PreNet: How It Works", a summary MTG copied from the WhatsApp group (3 Dec 2026)
+
+MTG: "Keep it in your memory and use it where it fits in as we continue to create our content." Saved as he sent it (only the
+dash in its title changed). It is a member's summary, not PRENET's own text: use its plain picture, check its numbers against the
+back office above.
+
+> **PreNet is a free global networking platform where you build your network first, before joining products or business opportunities.**
+>
+> **1. Registration:** 100% FREE to join. No compulsory starter packs or monthly fees. Access to a back office and four network structures.
+>
+> **2. The Four Structures.** Once registered, you are automatically placed in all four:
+> 1. 3x10 Matrix: 3 positions per member, 10 levels deep. Pays 5% commission across all 10 levels.
+> 2. Powerline / Global Line: one continuous global line capturing worldwide registrations in real time.
+> 3. Unilevel: tracks your personal invitations and multiple team branches.
+> 4. Binary: two teams (Left and Right), designed for balanced growth.
+>
+> **3. How You Earn:** through personal referrals and team building; through global network growth and positioning; the 3x10 has
+> a stated 5% commission across 10 levels; other structures have their own earning rules and conditions.
+>
+> **4. Future Opportunities:** PreNet separates free registration from optional business opportunities. Future projects may
+> include AI tools, software, health and wellness, gaming and education.
+>
+> **5. Global Reach. The main idea:** Build your global network for free today, secure your position in four structures, and
+> access optional business opportunities as they launch.
+
+**Use freely in posts and pages (fits PRENET's rules and what we already say):** "build your network first, before joining
+products or business opportunities"; free, no starter packs, no monthly fees; placed in all four structures automatically at
+sign-up; the Global Line captures registrations worldwide in real time; Unilevel tracks your own invitations; Binary is two
+teams, left and right; free registration is kept separate from optional business opportunities; future project areas: AI tools,
+software, health and wellness, gaming, education (say "may include", they are not announced); the main idea line.
+
+**Never use in content:**
+- Section 3 "How You Earn" and the "5% commission" line: PRENET's own rules say there are no commissions or payouts within
+  PRENET and that members who talk income can be excluded (see "What PRENET is NOT" above). Earnings would belong to the future
+  projects, under their own terms, and we do not speculate about them.
+- "3x10 Matrix, 10 levels deep": MTG's back office shows **Matrix 3x3** (3 Dec 2026). Say "Matrix" without a size, or 3x3 if the
+  size matters, until PRENET's own material shows otherwise.

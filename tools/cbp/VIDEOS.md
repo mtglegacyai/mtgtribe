@@ -180,6 +180,13 @@ similar to this one"):
 
 The dedicated video for the copy (clickbaitpaysus.com/yourname) is E5 in the lineup: these mentions stay short.
 
+**"Did you know?" moments (MTG, 1 Dec 2026), in every video script going forward, videos only** ("the text would make the website longer to read"): a short question, then a short,
+crystal-clear answer that makes people think "oh, I didn't know that, but now I know" or "I never looked at it like that". Shown, not
+just said: emojis, icons, simple drawings, shapes, a diagram, a sound on each beat, an everyday picture, a worked example. One or two
+per short video. First one (MTG loved it): "Did you know that repeat purchases count?" A sale is any campaign a referral buys, not just
+a new sign-up: someone who runs campaigns back to back, or 3 at once, gives the sponsor a sale each time (10% of each campaign, paid by
+the platform, prices unchanged). Never an income promise; the platform's own rules only.
+
 **Say the address right (MTG, 29 Nov 2026):** "clickbait pays us dot com" (the word "us", never the letters U S); on screen
 clickbaitpaysus.com. And every word is heard to its last sound (one cut point per sentence pair, see the tutorial skill's
 `references/voice.md`).
@@ -202,7 +209,7 @@ anything goes live.
 
 | Video | Word made clear | Everyday picture | Eye-opener | Next |
 |---|---|---|---|---|
-| T1 Create and protect | Sponsor link, Security PIN | The guest list at a function: whoever invited you is your host; the PIN is your bank card PIN, shared with nobody, not even MTG | Free to join: look around before you spend a cent; home Wi-Fi, one account per person | T2 |
+| T1 Create and protect | Sponsor link, Security PIN | The guest list at a function: whoever invited you is your host; the PIN is your bank card PIN, shared with nobody, not even MTG | Free to join: look around before you spend a cent; no VPN, one account per person (never "home Wi-Fi" or "no mobile data", MTG 30 Nov 2026) | T2 |
 | T2 Back office tour | Available Balance, Earned Wallet, on hold | A car's dashboard: you need the fuel gauge, not the engine | Two sides of one account: advertise (Buy Ad Campaigns, Login Ads) and earn (Click Ads) | T3 |
 | T3 Deposit | USDT, a digital dollar ($1); deposit address | A one-time payment reference on a bank slip: a fresh one every time | Members fund in USDT every day, which is why crypto offers click fast here | T4 |
 | T4 First campaign | Activation, click day | A season ticket for a stadium level: pay once, come back to every game on that level | Your title is your headline (30 characters), your link is the door: Preview it; MTG's BellverCards campaign | T5 |

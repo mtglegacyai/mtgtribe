@@ -110,8 +110,8 @@ def media(f): return MEDIA + f   # the preview plays the same public files
 # ------------------------------------------------------------------ a video in the laptop; its key moments are a row of cards to swipe
 def video_fig(k, eager=False):
     v = VIDS[k]
-    s640, s1280 = f'/prenet/img/{v["cover"]}-cover-640.webp', f'/prenet/img/{v["cover"]}-cover-1280.webp'
-    img = (f'<img src="{a(s640)}" srcset="{a(s640)} 640w, {a(s1280)} 1280w" sizes="(max-width:980px) 92vw, 600px" width="1280" height="720" '
+    s640, s960, s1280 = (f'/prenet/img/{v["cover"]}-cover-{w}.webp' for w in (640, 960, 1280))
+    img = (f'<img src="{a(s640)}" srcset="{a(s640)} 640w, {a(s960)} 960w, {a(s1280)} 1280w" sizes="(max-width:980px) 86vw, {580 if eager else 780}px" width="1280" height="720" '
            f'loading="{"eager" if eager else "lazy"}"{" fetchpriority=\"high\"" if eager else ""} decoding="async" alt="{esc(v["t"])}: the video\'s cover">')
     hd = f' data-src-hd="{media(v["hd"])}"' if v.get('hd') else ''
     btn = (f'<button type="button" class="vplay pulse" data-code="{k}" data-src="{media(v["file"])}"{hd} aria-label="{esc("Play: " + v["t"] + " (" + v["d"] + ")")}">'
@@ -133,7 +133,7 @@ def moments(k):
 def card_rail(rid, cls, items, what):
     """Cards in a row to swipe on phones (arrows and dots under it); on wider screens the same cards sit in a grid."""
     dots = ''.join('<i></i>' for _ in range(len(items)))
-    return (f'<div class="rail cards {cls}" id="{rid}" tabindex="0" aria-label="{esc(what)}: swipe to see them all">{"".join(items)}</div>'
+    return (f'<div class="rail cards {cls}" id="{rid}" role="region" tabindex="0" aria-label="{esc(what)}: swipe to see them all">{"".join(items)}</div>'
             f'<div class="rd {cls}" data-ctl="{rid}">{arrows(rid, "card").replace("</button><button", "</button><span class=\"dots\" aria-hidden=\"true\" data-dots=\"" + rid + "\">" + dots + "</span><button", 1)}</div>')
 
 # ------------------------------------------------------------------ the four structures, drawn small (gold = you)
@@ -161,7 +161,7 @@ def struct_svg(kind):
         N.append(f'<text x="{cx - 52}" y="{top + 122}" class="tx m">Left</text><text x="{cx + 52}" y="{top + 122}" class="tx m">Right</text>')
     nd(cx, top, 9.5, True)
     h = H + (16 if kind in ('binary', 'line') else 0)
-    return f'<svg class="st" viewBox="0 0 {W} {h}" role="img" aria-hidden="true">{"".join(L)}{"".join(N)}</svg>'
+    return f'<svg class="st" viewBox="0 0 {W} {h}" aria-hidden="true">{"".join(L)}{"".join(N)}</svg>'
 
 # ------------------------------------------------------------------ the stadium picture: earlier arrivals in front, you in gold, later arrivals behind
 def stadium_svg():
@@ -330,13 +330,13 @@ def page():
     tiles = ''.join(f'<div class="tile rv"><dt>{ic(i)}<span>{t}</span></dt><dd><b class="big"{(" data-n=\"" + str(n) + "\"") if n else ""}>{esc(v)}</b>'
                     f'<span>{esc(note)}</span></dd></div>' for i, t, v, note, n in TILES)
     who = ''.join(f'<div><dt>{t}</dt><dd>{esc(d) if t != "Official Website" else "<a href=\"https://prenet.world\" target=\"_blank\" rel=\"noopener\">prenet.world</a>"}</dd></div>' for t, d in WHO)
-    points = ''.join(f'<div class="pt card lift rv">{badge(i)}<h4>{t}</h4><p>{esc(d)}</p></div>' for i, t, d in POINTS)
+    points = ''.join(f'<div class="pt card lift rv">{badge(i)}<p class="ct" role="heading" aria-level="3">{t}</p><p>{esc(d)}</p></div>' for i, t, d in POINTS)
     phases = ''.join(f'<li class="rv"><span class="num" aria-hidden="true">{i + 1}</span><div class="pc card"><h4>{t}</h4><p>{esc(d)}</p></div></li>' for i, (t, d) in enumerate(PHASES))
     steps = ''.join(f'<li id="step-{i + 1}" class="rv"><span class="num" aria-hidden="true">{i + 1}</span><div class="pc card lift"><h3>{esc(t)}</h3><p>{esc(d)}</p></div></li>' for i, (t, d) in enumerate(STEPS))
     regs = ''.join(f'<div class="reg card lift rv">{badge(i)}<div><h4>{t}</h4><p>{esc(d)}</p><a class="chk" href="{u}" target="_blank" rel="noopener">{l} {ic("ext")}</a></div></div>' for i, t, d, l, u in REGS)
     checks = ''.join(f'<li class="card lift rv">{tick()}<div><h4>{t}</h4><p>{esc(d)}</p></div></li>' for t, d in CHECKS)
     structs = [f'<article class="card sc lift rv"><h3>{t}</h3>{struct_svg(k)}<p>{esc(d)}</p></article>' for k, t, d in STRUCTS]
-    careers = ''.join(f'<li class="card lift rv">{badge(i)}<div><h4>{t}</h4><p>{esc(d)}</p></div></li>' for i, t, d in CAREERS)
+    careers = ''.join(f'<li class="card lift rv">{badge(i)}<div><p class="ct" role="heading" aria-level="3">{t}</p><p>{esc(d)}</p></div></li>' for i, t, d in CAREERS)
     ranks = ''.join(f'<tr{" class=\"me\"" if r == "Builder" else (" class=\"x\"" if i > 4 else "")}><th scope="row"><span class="rn">{i + 1}</span>{esc(r)}</th><td data-s="Team">{tc_}</td>'
                     f'<td data-s="Network">{nc}</td><td data-s="Firstline">{fc}</td></tr>' for i, (r, tc_, nc, fc) in enumerate(RANKS))
     top = COUNTRIES[0][1]
@@ -400,6 +400,7 @@ def page():
     <p>Think of a big new stadium that opens its doors before the first match is even announced. Walking in is free, and the seat you take is yours. Everyone who arrives after you sits in the rows behind you. When matches are announced later, you decide which ones you want to watch, from the seat you already have.</p>
     <p class="diff">One difference: a stadium seat is about the view, while a PRENET position is about people, the members who join after you and the people you invite. And nothing is sold at the door.</p></div>
   </div>
+  <div class="strip rv"><p><b>Your seat is free today.</b> Everyone who joins after you sits after you in the Global Line, so the sooner you take your place, the more people join after you.</p>{claim()}</div>
  </div>
 </section>
 
@@ -458,6 +459,7 @@ def page():
     <li>Partner projects will come with their own products, prices and terms. Read them before you opt in, and join only what fits you.</li></ul></div>
    <figure class="me card rv r"><blockquote><p>{ic('quote')}I registered on 22 November 2026. It cost me nothing, nobody asked me for money, and I can see my four structures in my back office every day.</p></blockquote><figcaption><img src="{face}" width="44" height="44" alt=""><span><b>MTG</b>, Your Digital Architect</span></figcaption></figure>
   </div>
+  <div class="strip rv"><p><b>Checked the facts?</b> Joining is free, it takes about 2 minutes, and there is nothing to buy.</p>{claim()}</div>
  </div>
 </section>
 
@@ -467,8 +469,8 @@ def page():
   <div class="pay card rv z">
    <p class="pay-a"><b>No, not inside PRENET.</b> PRENET says it is not an income system: there are no products, commissions or payouts inside PRENET, and signing up is not a promise of income.</p>
    <div class="pay-g">
-    <div class="pay-i"><span class="pn">{ic('users')}</span><div><h4>What You Build In PRENET</h4><p>Your position and your network.</p></div></div>
-    <div class="pay-i"><span class="pn">{ic('layers')}</span><div><h4>Partner Projects, Later</h4><p>Each will have its own products, conditions and rules, and you decide, project by project, whether you want to take part.</p></div></div>
+    <div class="pay-i"><span class="pn">{ic('users')}</span><div><p class="ct" role="heading" aria-level="3">What You Build In PRENET</p><p>Your position and your network.</p></div></div>
+    <div class="pay-i"><span class="pn">{ic('layers')}</span><div><p class="ct" role="heading" aria-level="3">Partner Projects, Later</p><p>Each will have its own products, conditions and rules, and you decide, project by project, whether you want to take part.</p></div></div>
    </div>
   </div>
  </div>
@@ -541,6 +543,7 @@ def page():
 <script src="{a('/assets/video-return.js')}" defer></script>
 <script src="{a('/assets/updown.js')}" defer></script>'''
     og = SITE + a('/prenet/img/og-prenet-guide.jpg')
+    FONT = a('/prenet/fonts/manrope-latin.woff2')   # Manrope (SIL Open Font Licence), latin, all weights in one file
     head = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -566,12 +569,11 @@ def page():
 <meta name="twitter:image" content="{og}">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="preload" href="{FONT}" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://media.bitcoinwealthpays.com">
 <link rel="stylesheet" href="{a('/assets/tribe/mtg-player.css')}">
 <script>if(location.protocol==='http:'&&location.hostname==='mtgtribe.com')location.replace('https:'+location.href.slice(5));if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('js');setTimeout(function(){{if(!window.__rvok)document.documentElement.classList.add('rv-all')}},2500);</script>
-<style>{css}</style>
+<style>@font-face{{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url({FONT}) format('woff2')}}{css}</style>
 <script type="application/ld+json">{jsonld()}</script>
 </head>
 <body>
@@ -642,7 +644,8 @@ if __name__ == '__main__':
         out = out.replace('href="/assets/favicon-32.png?v=2"', 'href="assets/favicon-32.png?v=2"').replace('href="/assets/apple-touch-icon.png?v=2"', 'href="assets/apple-touch-icon.png?v=2"')
         out = re.sub(r'(src|srcset)="/(prenet|assets)/', r'\1="\2/', out)
         out = re.sub(r'(, )/(prenet|assets)/', r'\1\2/', out)
-        out = re.sub(r'href="/(prenet|assets)/([^"]*\.(?:css|webp|jpg|png))', r'href="\1/\2', out)
+        out = re.sub(r'href="/(prenet|assets)/([^"]*\.(?:css|webp|jpg|png|woff2))', r'href="\1/\2', out)
+        out = out.replace('url(/prenet/fonts/', 'url(prenet/fonts/')
         out = re.sub(r'href="/(?!/)', 'href="https://mtgtribe.com/', out)
         out = out.replace('<title>' + esc(TITLE) + '</title>', '<title>PRENET Guide Preview</title>\n<link rel="artifact-thumbnail" href="prenet/img/og-prenet-guide.jpg">')
         for tag in ('<!doctype html>\n', '<html lang="en">\n', '<head>\n', '<meta charset="utf-8">\n',

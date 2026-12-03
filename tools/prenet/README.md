@@ -97,5 +97,20 @@ Every button there goes to `/prenet/#claim`, so every reader can still leave the
   section starts exactly at its heading (no padding above the h2; bands and dividers are drawn outside the section box), no `footer`
   element inside the page (updown stops at every footer), small card titles are h4, and `guide.js` sets the next screens' cards in their
   final place just before Down measures. The swipe rows (`.rail`) and the section bar (`ol.sn`) are scrollers by design in `hscroll.js`.
+- **The audit before go-live (MTG, 3 Dec 2026: "audit it thoroughly ... dominate the rankings, conversions, and beyond"):**
+  - Speed: Manrope comes from this site (`/prenet/fonts/manrope-latin.woff2`, the latin variable file from Google Fonts, SIL Open
+    Font Licence, preloaded), on the guide and the capture page; no blur behind cards (only the top bar), covers in 640, 960 and 1280
+    with `sizes` matching the laptop screen (86vw on phones). Lighthouse mobile, local server: guide 95 / 100 / 100 / 100, capture
+    page 100 / 100 / 96 / 100 (performance, accessibility, best practices, SEO); GitHub Pages also compresses, so live is faster.
+  - Card titles right under a section heading (the three points, Does PRENET Pay You?, the three careers) are
+    `<p class="ct" role="heading" aria-level="3">`: the right level for screen readers, and not an h3, so Down does not stop on them.
+  - Slide-in cards: the "revealed" rule comes after the slide-in rules, so on phones they settle exactly in place (before the audit
+    they stayed 30 px low and crowded the next block).
+  - Two calm gold strips (`.strip`): after the stadium picture (the Global Line timing line) and after Is It Legit? ("Checked the
+    facts?"). With the hero, How To Join and the end card, the guide has a Claim button in every part of the read.
+  - **Where guide leads come from:** the gold buttons stay plain `/prenet/#claim` (one clean address in search). `guide.js` hands the
+    source to the capture page through this visit's `pn_src`: a tagged link to the guide (`?utm_source=facebook`) or the site that sent
+    the visitor (`from www.google.com`), then `via=guide`. In MTG's Sheet a Google reader who signs up shows as
+    `mtgtribe.com/prenet | from www.google.com | via=guide`.
 - Internal links (3 Dec 2026): the footers of the home page, /cc/, /cntn/ (and the Canton reports), /mint/ link PRENET to /prenet/;
   the dashboard card's guide chip links the guide; `streams.json` and llms.txt name it.

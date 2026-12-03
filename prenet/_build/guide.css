@@ -4,7 +4,7 @@
    the 2:54 intro in the hero, every answer in cards, rows of cards to swipe, sections that rise into view, a section bar in the top bar,
    and the gold Up and Down buttons (/assets/updown.js). Each section starts exactly at its heading, so Down goes one section at a time. */
 :root{--bg0:#070c22;--gold:#f5c02a;--gold2:#ffd955;--ink:#fff;--soft:#d6e5fb;--muted:#a3bcdf;--line:rgba(160,205,255,.18);--line2:rgba(160,205,255,.32);
-  --card:rgba(18,28,72,.58);--font:Manrope,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--ease:cubic-bezier(.16,1,.3,1);
+  --card:rgba(16,25,66,.76);--font:Manrope,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--ease:cubic-bezier(.16,1,.3,1);
   --hh:60px;--gap:92px;--gut:max(16px,env(safe-area-inset-left,0px));color-scheme:dark}
 @media (min-width:980px){:root{--hh:68px;--gap:124px}}
 *{box-sizing:border-box}
@@ -102,13 +102,13 @@ html.past .secnav{opacity:1;visibility:visible;transform:none;transition:opacity
   background:linear-gradient(180deg,rgba(245,192,42,.24),rgba(245,192,42,.05));border:1px solid rgba(245,192,42,.55);box-shadow:0 0 26px -8px rgba(245,192,42,.7)}
 .badge .ic{width:22px;height:22px}
 .sec p{margin:0 0 14px;color:var(--soft)}
-.sec h3,.sec h4{font-weight:800;letter-spacing:-.01em;color:#fff}
+.sec h3,.sec h4,.sec .ct{font-weight:800;letter-spacing:-.01em;color:#fff}
 .lead{max-width:50em;font-size:1.08rem}
 .lead b{color:#fff}
 .lead2{max-width:50em}
 .sub{display:flex;align-items:center;gap:10px;margin:36px 0 14px;font-size:1.22rem}
 .sub:before{content:"";width:22px;height:3px;border-radius:3px;background:var(--gold)}
-.card{border-radius:20px;border:1px solid var(--line);background:var(--card);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.card{border-radius:20px;border:1px solid var(--line);background:var(--card)}
 .lift{transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
 @media (hover:hover){.lift:hover{transform:translateY(-5px);border-color:rgba(245,192,42,.55);box-shadow:0 22px 40px -22px rgba(0,0,0,.8),0 0 0 4px rgba(245,192,42,.06)}}
 
@@ -142,7 +142,7 @@ h1 .g{display:block;margin-top:8px;font-size:.5em;line-height:1.22;letter-spacin
 .vcap .ic{width:16px;height:16px;margin-top:3px;color:var(--gold)}
 .vcap b{color:#fff}
 .answer{margin:0;padding:18px 18px 18px 20px;border-radius:18px;border:1px solid var(--line2);border-left:4px solid var(--gold);background:var(--card);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:1.04rem;color:var(--soft)}
+  font-size:1.04rem;color:var(--soft)}
 .by{display:flex;align-items:center;gap:12px;margin:0;font-size:.88rem;color:var(--muted);line-height:1.45}
 .by img{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--gold);flex:none}
 .h-mom{margin-top:6px}
@@ -224,7 +224,7 @@ h1 .g{display:block;margin-top:8px;font-size:.5em;line-height:1.22;letter-spacin
 @media (min-width:760px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1080px){.tiles{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .tile{position:relative;overflow:hidden;padding:16px 14px 16px;border-radius:18px;border:1px solid var(--line);
-  background:linear-gradient(160deg,rgba(32,48,112,.7),rgba(12,20,54,.66));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  background:linear-gradient(160deg,rgba(32,48,112,.84),rgba(12,20,54,.8))}
 .tile:after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(245,192,42,.22),transparent);pointer-events:none}
 .tile dt{display:flex;align-items:center;gap:7px;font-weight:800;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .tile dt .ic{width:17px;height:17px;color:var(--gold)}
@@ -286,7 +286,7 @@ h1 .g{display:block;margin-top:8px;font-size:.5em;line-height:1.22;letter-spacin
 .pts{display:grid;gap:12px;margin:20px 0 0}
 .pt{padding:18px 18px 6px}
 .pt .badge{width:42px;height:42px;margin-bottom:12px}
-.pt h4{margin:0 0 6px;font-size:1.08rem}
+.pt .ct{margin:0 0 6px;font-size:1.08rem}
 .pt p{font-size:.97rem}
 @media (min-width:760px){.pts{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 .num{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,#ffd955,#f5b60f);color:#1b1300;font-weight:800;
@@ -368,7 +368,7 @@ figure.me{display:flex;flex-direction:column;justify-content:space-between;borde
 @media (min-width:760px){.pay-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 .pay-i{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
 .pn{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(245,192,42,.14);color:var(--gold)}
-.pay-i h4{margin:2px 0 4px;font-size:1rem}
+.pay-i .ct{margin:2px 0 4px;font-size:1rem}
 .pay-i p{margin:0;font-size:.94rem}
 
 /* ------------------------------------------------------------------ what is coming */
@@ -381,7 +381,7 @@ figure.me{display:flex;flex-direction:column;justify-content:space-between;borde
 .careers{margin:20px 0 16px;padding:0;list-style:none;display:grid;gap:12px}
 .careers li{display:flex;gap:14px;align-items:flex-start;padding:16px}
 .careers .badge{width:40px;height:40px;border-radius:12px}
-.careers h4{margin:2px 0 4px;font-size:1.02rem}
+.careers .ct{margin:2px 0 4px;font-size:1.02rem}
 .careers p{margin:0;font-size:.94rem}
 @media (min-width:760px){.careers{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 .tw{border-radius:18px;border:1px solid var(--line);background:var(--card);overflow:hidden}
@@ -463,9 +463,10 @@ figure.me{display:flex;flex-direction:column;justify-content:space-between;borde
   transform .35s var(--ease),border-color .35s,box-shadow .35s}
 .js .rv.l{translate:-34px 0}.js .rv.r{translate:34px 0}
 .js .rv.z{translate:0 14px;scale:.95}
-.js .rv.in,.rv-all .rv{opacity:1;translate:none;scale:none}
-.js .rv.snap{translate:none!important;scale:none!important;transition:opacity .85s var(--ease) var(--d,0s),transform .35s var(--ease),border-color .35s,box-shadow .35s}
 @media (max-width:759px){.js .rv.l,.js .rv.r{translate:0 30px}}
+/* revealed (or the 2.5 s fallback): every card in its place; written after the slide-in rules so it wins on every screen */
+.js .rv.in,.rv-all .rv,.rv-all .rv.l,.rv-all .rv.r,.rv-all .rv.z{opacity:1;translate:none;scale:none}
+.js .rv.snap{translate:none!important;scale:none!important;transition:opacity .85s var(--ease) var(--d,0s),transform .35s var(--ease),border-color .35s,box-shadow .35s}
 
 /* small phones: the title, the video and the gold button on the first screen */
 @media (max-width:420px){.hero{padding-top:12px}.crumbs{margin-bottom:10px}.tag{margin-bottom:10px}.hg{gap:16px}
@@ -486,3 +487,11 @@ figure.me{display:flex;flex-direction:column;justify-content:space-between;borde
 /* nothing ever pokes out sideways: cards that slide in from the side are clipped by the page, and long words (haftungsbeschränkt) wrap */
 main{overflow-x:clip}
 .reg>div,.checks li>div,.careers li>div,.pay-i>div,.pt,.nx,.sc,.pc{min-width:0;overflow-wrap:anywhere}
+
+/* ------------------------------------------------------------------ a calm gold button between the long parts (MTG's audit, 3 Dec 2026) */
+.strip{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin:30px 0 0;padding:18px 18px 18px 20px;border-radius:20px;
+  border:1px solid rgba(245,192,42,.42);background:linear-gradient(120deg,rgba(245,192,42,.16),rgba(16,25,66,.82) 62%);
+  box-shadow:0 20px 44px -26px rgba(245,192,42,.45)}
+.strip p{margin:0;color:var(--soft);max-width:38em;min-width:0}
+.strip .cta{width:100%}
+@media (min-width:640px){.strip{flex-direction:row;align-items:center;justify-content:space-between;gap:26px;padding:20px 22px 20px 26px}.strip .cta{width:auto;flex:none}}

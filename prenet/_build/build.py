@@ -91,8 +91,8 @@ def media(f):
 
 def teaser():
     v = VIDEOS['teaser']
-    s640, s1280 = f'/prenet/img/{v["cover"]}-cover-640.webp', f'/prenet/img/{v["cover"]}-cover-1280.webp'
-    img = (f'<img src="{a(s640)}" srcset="{a(s640)} 640w, {a(s1280)} 1280w" sizes="(max-width:980px) 92vw, 620px" width="1280" height="720" '
+    s640, s960, s1280 = (f'/prenet/img/{v["cover"]}-cover-{w}.webp' for w in (640, 960, 1280))
+    img = (f'<img src="{a(s640)}" srcset="{a(s640)} 640w, {a(s960)} 960w, {a(s1280)} 1280w" sizes="(max-width:980px) 92vw, 620px" width="1280" height="720" '
            f'loading="eager" fetchpriority="high" decoding="async" alt="PRENET members joining from around the world: the teaser\'s cover">')
     hd = '' if PREVIEW else f' data-src-hd="{media(v["hd"])}"'
     btn = (f'<button type="button" class="vplay pulse" data-code="teaser" data-src="{media(v["file"])}"{hd} aria-label="{esc("Play: " + v["t"] + " (" + v["d"] + ")")}">'
@@ -237,13 +237,12 @@ def page():
 <meta name="twitter:image" content="{SITE}{a('/prenet/img/og-prenet.jpg')}">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=2">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="preload" href="{a('/prenet/fonts/manrope-latin.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://media.bitcoinwealthpays.com">
-<link rel="preload" as="image" href="{a('/prenet/img/prenet-teaser-cover-640.webp')}" imagesrcset="{a('/prenet/img/prenet-teaser-cover-640.webp')} 640w, {a('/prenet/img/prenet-teaser-cover-1280.webp')} 1280w" imagesizes="(max-width:980px) 92vw, 620px">
+<link rel="preload" as="image" href="{a('/prenet/img/prenet-teaser-cover-640.webp')}" imagesrcset="{a('/prenet/img/prenet-teaser-cover-640.webp')} 640w, {a('/prenet/img/prenet-teaser-cover-960.webp')} 960w, {a('/prenet/img/prenet-teaser-cover-1280.webp')} 1280w" imagesizes="(max-width:980px) 92vw, 620px">
 <link rel="stylesheet" href="{a('/assets/tribe/mtg-player.css')}">
 <script>if(location.protocol==='http:'&&location.hostname==='mtgtribe.com')location.replace('https:'+location.href.slice(5));if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('js');</script>
-<style>{css}</style>
+<style>@font-face{{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url({a('/prenet/fonts/manrope-latin.woff2')}) format('woff2')}}{css}</style>
 <script type="application/ld+json">{jsonld()}</script>
 </head>
 <body>

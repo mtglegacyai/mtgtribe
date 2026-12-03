@@ -37,6 +37,24 @@
     w.addEventListener('load', function () { qpl.scrollIntoView({ behavior: 'auto', block: 'center' }); });
   }
 
+  /* ---------------------------------------------------------------- where the lead came from
+     The capture page (/prenet/) writes the Source answer in MTG's Sheet from this visit's 'pn_src' when its own address carries no tags.
+     So the guide keeps the address clean (one address per page in search) and hands the source over here instead:
+     a tagged link to the guide (?utm_source=facebook) or the site that sent the visitor (Google), then "via=guide". */
+  try {
+    var ss = w.sessionStorage, q = new URLSearchParams(location.search), tags = [];
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'src', 'ref'].forEach(function (k) { if (q.get(k)) tags.push(k + '=' + q.get(k).slice(0, 60)); });
+    if (tags.length) ss.setItem('pn_src', tags.join(' | '));
+    else if (!ss.getItem('pn_src')) {
+      var rh = ''; try { rh = d.referrer ? new URL(d.referrer).hostname : ''; } catch (x) {}
+      if (rh && rh !== location.hostname) ss.setItem('pn_src', 'from ' + rh);
+    }
+    d.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('a[href^="/prenet/#claim"]')) return;
+      try { var s = ss.getItem('pn_src') || ''; if (!/via=guide/.test(s)) ss.setItem('pn_src', (s ? s + ' | ' : '') + 'via=guide'); } catch (x) {}
+    }, true);
+  } catch (x) {}
+
   /* ---------------------------------------------------------------- rise into view, count up */
   function count(el) {
     if (el.__c) return; el.__c = 1;

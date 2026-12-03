@@ -139,6 +139,7 @@ def page():
     css = open(os.path.join(HERE, 'prenet.css')).read()
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S); css = re.sub(r'\s*\n\s*', '', css)
     js = open(os.path.join(HERE, 'prenet.js')).read()
+    sky = open(os.path.join(HERE, 'sky.js')).read()
     cfg = {'ref': REF, 'page': 'mtgtribe.com/prenet', 'form': FORM}
     if PREVIEW: cfg['preview'] = 1
     iv = VIDEOS['intro']
@@ -146,7 +147,7 @@ def page():
     if not PREVIEW: mtgv['intro']['h'] = media(iv['hd'])
     R = f'href="{REF}" rel="sponsored noopener"' + (' target="_blank"' if PREVIEW else '')
     body = f'''<a class="skip" href="#top">Skip to the page</a>
-<div class="sky" aria-hidden="true"></div>
+<div class="sky" aria-hidden="true"><canvas></canvas></div>
 {SPRITE}
 <header class="top">
  <img class="logo" src="{a('/prenet/img/prenet-logo-176.webp')}" srcset="{a('/prenet/img/prenet-logo-176.webp')} 1x, {a('/prenet/img/prenet-logo-352.webp')} 2x" width="176" height="44" alt="PRENET, The Ultimate Network">
@@ -203,6 +204,7 @@ def page():
 <div class="sheet player" id="player" role="dialog" aria-modal="true" aria-label="Video player" hidden><div class="sheet-in"><div class="pl pl-h" id="pl-pop"><div class="pl-dev">{bar('', '')}<div class="pl-scr"></div></div><i class="pl-deck" aria-hidden="true"><i></i></i></div></div></div>
 <script>window.PN={json.dumps(cfg, separators=(',', ':'))};window.PNCC={json.dumps(CC, ensure_ascii=False, separators=(',', ':'))};window.MTGV={json.dumps(mtgv, separators=(',', ':'))};{'window.MTG_PREVIEW=1;' if PREVIEW else ''}</script>
 <script src="{a('/assets/tribe/mtg-player.js')}" defer></script>
+<script>{sky}</script>
 <script>{js}</script>
 <script src="{a('/assets/video-return.js')}" defer></script>'''
     head = f'''<!doctype html>

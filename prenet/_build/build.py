@@ -160,7 +160,9 @@ def page():
                     ('net', 'How It Works', f'href="{G}#how"'), ('layers', '4 Structures', f'href="{G}#structures"'),
                     ('userplus', 'How To Join', f'href="{G}#join"'), ('shield', 'Is It Legit?', f'href="{G}#legit"'),
                     ('scale', 'Does It Pay?', f'href="{G}#pay"'), ('spark', "What's Next", f'href="{G}#next"'), ('help', 'FAQ', f'href="{G}#faq"')],
-                   [('chat', 'PRENET News On WhatsApp', 'class="wa" href="/group/"'), ('grid', "MTG's Income Streams", 'href="/dashboard/"')],
+                   [('login', 'Log In To PRENET', 'class="li" href="https://prenet.world/login" target="_blank" rel="noopener"'),
+                    ('download', 'Presentation (PDF)', f'href="{G}#presentation"'),
+                    ('chat', 'PRENET News On WhatsApp', 'class="wa" href="/group/"'), ('grid', "MTG's Income Streams", 'href="/dashboard/"')],
                    ('Claim My Free Place', 'type="button" data-claim'))
     body = f'''<a class="skip" href="#top">Skip to the page</a>
 <div class="sky" aria-hidden="true"><canvas></canvas></div>

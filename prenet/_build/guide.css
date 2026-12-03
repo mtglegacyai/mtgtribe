@@ -475,3 +475,46 @@ main{overflow-x:clip}
 .strip p{margin:0;color:var(--soft);max-width:38em;min-width:0}
 .strip .cta{width:100%}
 @media (min-width:640px){.strip{flex-direction:row;align-items:center;justify-content:space-between;gap:26px;padding:20px 22px 20px 26px}.strip .cta{width:auto;flex:none}}
+
+/* ------------------------------------------------------------------ PRENET's business presentation (MTG, 3 Dec 2026: "a small section just for the
+   presentation PDF slides ... downloadable ... a nice thumbnail"): three real slides fanned like a deck (the cover in front), a red PDF tag,
+   a gold download badge in the middle and the slide count; the deck and the blue button both download the PDF. */
+.pres{display:grid;gap:24px;padding:18px 16px 20px;overflow:hidden;border-color:rgba(245,192,42,.28);
+  background:radial-gradient(90% 70% at 0 0,rgba(47,107,255,.16),transparent 60%),var(--card)}
+@media (min-width:860px){.pres{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:40px;padding:30px 32px 30px 28px}}
+.deck{position:relative;display:block;aspect-ratio:16/9;margin:14px 9% 44px;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.deck img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px;
+  box-shadow:0 22px 44px -18px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.1);transition:transform .55s var(--ease),box-shadow .4s}
+.deck .s3{transform:translate(7%,7%) rotate(6deg) scale(.9);filter:brightness(.8)}
+.deck .s2{transform:translate(-7%,5%) rotate(-5deg) scale(.92);filter:brightness(.88)}
+.deck .s1{z-index:2}
+@media (hover:hover){.deck:hover .s3{transform:translate(12%,9%) rotate(9deg) scale(.9)}.deck:hover .s2{transform:translate(-12%,7%) rotate(-8deg) scale(.92)}
+  .deck:hover .s1{transform:translateY(-4px) scale(1.02);box-shadow:0 30px 60px -20px rgba(0,0,0,.9),0 0 0 1.5px rgba(245,192,42,.6)}}
+.pdfb{position:absolute;left:-10px;top:-12px;z-index:3;padding:6px 11px;border-radius:9px;background:linear-gradient(180deg,#ff6a57,#df3326);
+  color:#fff;font-weight:800;font-size:.8rem;letter-spacing:.1em;box-shadow:0 8px 18px -6px rgba(223,51,38,.7)}
+.dlb{position:absolute;left:50%;bottom:-30px;z-index:3;display:grid;place-items:center;width:60px;height:60px;margin-left:-30px;border-radius:50%;
+  background:linear-gradient(180deg,#ffd955,#f5b60f);color:#1b1300;box-shadow:0 0 0 8px rgba(245,192,42,.2),0 14px 30px rgba(0,0,0,.55)}
+.dlb .ic{width:26px;height:26px;stroke-width:2.4}
+.js .dlb:before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(245,192,42,.55);animation:dlring 2.4s ease-out infinite}
+@keyframes dlring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.45);opacity:0}}
+.cnt{position:absolute;right:-10px;top:-12px;z-index:3;padding:6px 12px;border-radius:999px;background:rgba(8,14,40,.94);
+  border:1px solid rgba(245,192,42,.55);color:#ffe29a;font-weight:800;font-size:.78rem;white-space:nowrap}
+.pres-t{min-width:0}
+.pres-l{margin:0 0 14px;color:var(--soft)}
+.pres-k{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.pres-k li{display:flex;gap:10px;align-items:flex-start;color:var(--soft);font-size:.97rem;line-height:1.5}
+.pres-k li span:last-child{min-width:0;padding-top:3px}
+.pres-m{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.pres-m span{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);
+  font-size:.8rem;font-weight:700;color:var(--soft)}
+.pres-m .ic{width:15px;height:15px;color:#ff8a7a}
+.pres-a{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.dl{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:13px 26px;border-radius:999px;
+  background:linear-gradient(180deg,#3b78ff,#1f4fd6);color:#fff;font-weight:800;font-size:1.04rem;text-decoration:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 30px -12px rgba(47,107,255,.85);transition:transform .2s var(--ease),box-shadow .2s}
+.dl .ic{width:22px;height:22px}
+.dl:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 20px 38px -12px rgba(47,107,255,1)}
+.op{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.95rem}
+.op .ic{width:16px;height:16px}
+@media (max-width:520px){.dl{width:100%}.pres-a{justify-content:center}}
+@media (prefers-reduced-motion:reduce){.deck img{transition:none}.js .dlb:before{animation:none}}

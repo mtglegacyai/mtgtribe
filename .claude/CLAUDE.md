@@ -83,6 +83,8 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
   goes to /prenet/#claim. The capture page keeps one screen and only gained its search title, the teaser's key moments and one footer
   link. How it is built and what to refresh: `tools/prenet/README.md`, "The guide". **Both PRENET pages use the /mint-style menu on
   every screen size** (MTG, 3 Dec 2026: "the same menu ... even on the bigger screen"): `prenet/_build/menu.py`, `menu.css`, `menu.js`.
+  The guide offers PRENET's business presentation as a download (section `#presentation`, `/prenet/pdf/`), and the menu has Log In To
+  PRENET (https://prenet.world/login): `tools/prenet/README.md`.
 - **The count on /prenet stays 100,000+** (MTG, 3 Dec 2026, when his back office showed about 92,900: "I'm confident that by the end
   of this week, that number will be over 100,000 users. So leave it like that."). Do not raise it again.
 - **PRENET posts (MTG, 3 Dec 2026: "do what is best ... use your intuition"):** short 9:16 videos without voice, one a day, one true

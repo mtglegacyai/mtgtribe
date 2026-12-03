@@ -3,7 +3,7 @@
      opens the page at that video, which starts at that second when the visitor presses play. The same way as the /mint replay.
    - Cards, steps and sections rise into view as they reach the screen; numbers count up; the country bars grow.
    - Rows of cards to swipe: arrow buttons, dots, and the arrow keys.
-   - The top bar: the section bar lights up the part you are reading; the gold line shows how far down you are.
+   - The top bar: the gold line shows how far down you are; the menu's tile for the part you are reading glows (menu.js opens it).
    Nothing here hides words from anyone: without this script (or with less motion asked for) everything simply shows. */
 (function () {
   'use strict';
@@ -139,30 +139,25 @@
     });
   });
 
-  /* ---------------------------------------------------------------- the top bar: progress, the section bar, where you are */
-  var top = $('.top'), prog = $('.prog'), h1 = $('.hero h1'), sn = $('.sn');
-  var links = $$('.sn a'), secs = links.map(function (a) { return d.getElementById(a.getAttribute('data-s')); });
+  /* ---------------------------------------------------------------- the top bar: the gold progress line, and the part you are
+     reading glows in the menu (its tile, the same way as on /mint) */
+  var top = $('.top'), prog = $('.prog');
+  var links = $$('.drop .dt[data-s]'), secs = links.map(function (a) { return d.getElementById(a.getAttribute('data-s')); });
   var cur = -1, ticking = false;
   function frame() {
     ticking = false;
     var y = w.scrollY || html.scrollTop, max = html.scrollHeight - w.innerHeight, hh = top ? top.getBoundingClientRect().height : 60;
     if (prog) prog.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ')';
-    html.classList.toggle('past', h1 ? h1.getBoundingClientRect().bottom < hh : y > 240);
     var line = hh + w.innerHeight * 0.3, k = 0;
     for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].getBoundingClientRect().top <= line) k = i; }
     if (y >= max - 4) k = secs.length - 1;
-    if (k !== cur && sn) {
-      if (links[cur]) links[cur].removeAttribute('aria-current');
-      cur = k; links[k].setAttribute('aria-current', 'true');
-      var a = links[k], left = a.offsetLeft - (sn.clientWidth - a.offsetWidth) / 2;
-      sn.scrollTo({ left: Math.max(0, left), behavior: smooth() });
+    if (k !== cur && links[k]) {
+      if (links[cur]) { links[cur].classList.remove('on'); links[cur].removeAttribute('aria-current'); }
+      cur = k; links[k].classList.add('on'); links[k].setAttribute('aria-current', 'location');
     }
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   w.addEventListener('scroll', onScroll, { passive: true });
   w.addEventListener('resize', onScroll);
   frame();
-  $$('.sb').forEach(function (b) {
-    b.addEventListener('click', function () { sn.scrollBy({ left: +b.getAttribute('data-sn') * sn.clientWidth * 0.7, behavior: smooth() }); });
-  });
 })();

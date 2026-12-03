@@ -20,6 +20,8 @@ tools/prenet/covers.py. No em or en dashes anywhere."""
 import hashlib, html, json, os, re, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import menu as M    # the menu button and its glass panel, shared with the guide (MTG, 3 Dec 2026: like /mint)
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 SITE = 'https://mtgtribe.com'
 URL = SITE + '/prenet/'
@@ -144,6 +146,7 @@ OG_D = 'Watch the 93-second teaser, then claim your free PRENET place with MTG.'
 def page():
     css = open(os.path.join(HERE, 'prenet.css')).read()
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S); css = re.sub(r'\s*\n\s*', '', css)
+    css += M.css()
     js = open(os.path.join(HERE, 'prenet.js')).read()
     sky = open(os.path.join(HERE, 'sky.js')).read()
     cfg = {'ref': REF, 'page': 'mtgtribe.com/prenet', 'form': FORM}
@@ -152,13 +155,21 @@ def page():
     mtgv = {'intro': {'t': iv['t'], 'bar': iv['bar'], 'd': iv['d'], 'o': 'h', 's': media(iv['file']), 'p': a('/prenet/img/prenet-intro-cover-1280.webp')}}
     if not PREVIEW: mtgv['intro']['h'] = media(iv['hd'])
     R = f'href="{REF}" rel="sponsored noopener"' + (' target="_blank"' if PREVIEW else '')
+    G = '/prenet/what-is-prenet/'   # the menu's tiles open the guide's parts; the first one plays the 2:54 intro right here
+    drop = M.panel('Learn About PRENET', [('play', 'Watch The Full Intro', 'type="button" data-play="intro"'), ('info', 'What Is PRENET?', f'href="{G}"'),
+                    ('net', 'How It Works', f'href="{G}#how"'), ('layers', '4 Structures', f'href="{G}#structures"'),
+                    ('userplus', 'How To Join', f'href="{G}#join"'), ('shield', 'Is It Legit?', f'href="{G}#legit"'),
+                    ('scale', 'Does It Pay?', f'href="{G}#pay"'), ('spark', "What's Next", f'href="{G}#next"'), ('help', 'FAQ', f'href="{G}#faq"')],
+                   [('chat', 'PRENET News On WhatsApp', 'class="wa" href="/group/"'), ('grid', "MTG's Income Streams", 'href="/dashboard/"')],
+                   ('Claim My Free Place', 'type="button" data-claim'))
     body = f'''<a class="skip" href="#top">Skip to the page</a>
 <div class="sky" aria-hidden="true"><canvas></canvas></div>
-{SPRITE}
+{M.sprite(SPRITE)}
 <header class="top">
  <img class="logo" src="{a('/prenet/img/prenet-logo-176.webp')}" srcset="{a('/prenet/img/prenet-logo-176.webp')} 1x, {a('/prenet/img/prenet-logo-352.webp')} 2x" width="176" height="44" alt="PRENET, The Ultimate Network">
- <span class="inv"><img src="{a('/assets/tribe/mtg-face-200.webp')}" width="28" height="28" alt=""><span class="it">Invited By </span><b>MTG</b></span>
+ <div class="tr"><span class="inv"><img src="{a('/assets/tribe/mtg-face-200.webp')}" width="28" height="28" alt=""><span class="it">Invited By </span><b>MTG</b></span>{M.button()}</div>
 </header>
+{drop}
 
 <main id="main">
 <section class="hero" id="top">
@@ -212,6 +223,7 @@ def page():
 <script src="{a('/assets/tribe/mtg-player.js')}" defer></script>
 <script>{sky}</script>
 <script>{js}</script>
+<script>{M.js()}</script>
 <script src="{a('/assets/video-return.js')}" defer></script>'''
     head = f'''<!doctype html>
 <html lang="en">

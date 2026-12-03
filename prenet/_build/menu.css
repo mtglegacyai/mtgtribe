@@ -1,0 +1,53 @@
+/* The PRENET menu (MTG, 3 Dec 2026: "the same menu" as /mint, "even on the bigger screen"): the menu button in the top bar on every
+   screen, and /mint's floating glass panel in PRENET's navy and gold. The parts are icon tiles (the one you are reading glows gold),
+   then the actions, the gold Claim button last. menu.js places the panel right under the button. */
+.menu-b{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:1px solid rgba(160,205,255,.24);
+  border-radius:12px;background:rgba(255,255,255,.07);color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background-color .2s,border-color .2s,box-shadow .2s}
+.menu-b:hover{border-color:rgba(245,192,42,.65);box-shadow:0 0 18px rgba(245,192,42,.18)}
+.menu-b .ic{width:22px;height:22px}
+.menu-b .i-close{display:none}
+.menu-open .menu-b{background:rgba(245,192,42,.14);border-color:rgba(245,192,42,.6)}
+.menu-open .menu-b .i-open{display:none}
+.menu-open .menu-b .i-close{display:block}
+.menu-b:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.drop{--mt:72px;position:fixed;top:var(--mt);left:10px;right:10px;z-index:95;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;
+  max-height:calc(100vh - var(--mt) - 14px);max-height:calc(100svh - var(--mt) - 14px);overflow:auto;overscroll-behavior:contain;
+  padding:14px;border-radius:24px;font-family:Manrope,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  background:radial-gradient(120% 80% at 100% 0,rgba(245,192,42,.13),transparent 55%),radial-gradient(120% 90% at 0 100%,rgba(70,110,255,.18),transparent 60%),rgba(8,14,40,.95);
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);
+  box-shadow:inset 0 0 0 1px rgba(160,205,255,.2),0 30px 70px rgba(0,0,0,.6),0 0 0 100vmax rgba(3,6,20,0);
+  transform-origin:calc(100% - 30px) 0;transform:translateY(-10px) scale(.96);opacity:0;visibility:hidden;
+  transition:opacity .25s,transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s,visibility 0s .4s}
+.menu-open .drop{transform:none;opacity:1;visibility:visible;
+  box-shadow:inset 0 0 0 1px rgba(160,205,255,.2),0 30px 70px rgba(0,0,0,.6),0 0 0 100vmax rgba(3,6,20,.62);
+  transition:opacity .25s,transform .45s cubic-bezier(.16,1,.3,1),box-shadow .4s,visibility 0s}
+.drop .dhead{grid-column:1/-1;margin:2px 4px;font-weight:800;font-size:.72rem;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:#a3bcdf}
+.drop .dhead~.dhead{margin-top:8px}
+.drop .dt,.drop .da,.drop .dgo{display:flex;align-items:center;gap:10px;margin:0;border:0;border-radius:16px;color:#fff;font:inherit;font-weight:700;
+  font-size:.9rem;line-height:1.2;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  opacity:0;transform:translateY(8px);transition:opacity .3s,transform .4s cubic-bezier(.16,1,.3,1),background-color .2s,box-shadow .2s}
+.menu-open .drop .dt,.menu-open .drop .da,.menu-open .drop .dgo{opacity:1;transform:none;transition-delay:calc(var(--i,0) * 28ms + 30ms),calc(var(--i,0) * 28ms + 30ms),0s,0s}
+.drop .dt{grid-column:span 2;flex-direction:column;justify-content:center;gap:8px;min-height:84px;padding:12px 6px;text-align:center;font-size:.84rem;
+  background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(160,205,255,.15)}
+.drop .dt .ic{width:22px;height:22px;padding:9px;box-sizing:content-box;border-radius:50%;color:#ffd955;background:rgba(245,192,42,.13)}
+.drop .dt:hover,.drop .dt:active{background:rgba(245,192,42,.08)}
+.drop .dt.on{box-shadow:inset 0 0 0 1.5px #f5c02a,0 0 22px rgba(245,192,42,.22);background:rgba(245,192,42,.08)}
+.drop .dt.on .ic{color:#1b1300;background:linear-gradient(180deg,#ffd955,#f5b60f)}
+.drop .da{grid-column:span 3;min-height:50px;padding:6px 12px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.drop .da .ic{width:20px;height:20px;flex:none;color:#8fc1ff}
+.drop .da.wa .ic{color:#25d366}
+.drop .da:hover,.drop .da:active{background:rgba(255,255,255,.07)}
+.drop .dgo{grid-column:1/-1;justify-content:center;min-height:54px;margin-top:4px;color:#1b1300;font-weight:800;font-size:1rem;
+  background:linear-gradient(180deg,#ffd955,#f5b60f);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 26px rgba(245,192,42,.32)}
+.drop .dgo .ic{width:20px;height:20px;color:#1b1300}
+.drop .dgo:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 32px rgba(245,192,42,.5)}
+.drop :focus-visible{outline:3px solid #fff;outline-offset:2px}
+.drop .dt span,.drop .da span{min-width:0;overflow-wrap:anywhere}
+@media (min-width:600px){.drop{left:auto;right:var(--mr,10px);width:520px}}
+@media (min-width:760px){.drop.c4{width:640px;grid-template-columns:repeat(12,minmax(0,1fr))}.drop.c4 .dt{grid-column:span 3}.drop.c4 .da{grid-column:span 6}}
+@media (prefers-reduced-motion:reduce){.drop,.drop .dt,.drop .da,.drop .dgo{transition:none}.drop .dt,.drop .da,.drop .dgo{opacity:1;transform:none}}
+/* short screens (small phones): compact tiles, so the whole menu fits or nearly fits */
+@media (max-height:700px){.drop{gap:6px;padding:12px}.drop .dt{min-height:70px;padding:8px 4px;gap:6px;font-size:.8rem}.drop .dt .ic{padding:7px;width:20px;height:20px}
+  .drop .da{min-height:44px}.drop .dgo{min-height:48px;margin-top:2px}}

@@ -26,7 +26,7 @@ a{color:inherit;text-underline-offset:3px}
 .sky canvas{position:absolute;left:0;top:0;display:block}
 
 /* the top: PRENET's logo and MTG's invitation */
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(100% - 32px,1180px);margin:0 auto;
+.top{position:relative;z-index:96;display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(100% - 32px,1180px);margin:0 auto;
   padding:max(14px,env(safe-area-inset-top,0px)) 0 10px}
 .logo{width:132px;height:auto}
 .inv{display:inline-flex;align-items:center;gap:8px;padding:4px 13px 4px 4px;border-radius:999px;background:rgba(255,255,255,.07);
@@ -37,6 +37,7 @@ a{color:inherit;text-underline-offset:3px}
 .inv .it{white-space:pre}
 @media (max-width:380px){.logo{width:116px}.inv{font-size:.74rem;gap:6px}.inv img{width:26px;height:26px}}
 @media (max-width:345px){.inv .it{display:none}}
+.tr{display:flex;align-items:center;gap:10px}   /* MTG's invitation and the menu button (menu.css), on the right */
 
 /* the one screen */
 main{flex:1;display:flex;align-items:center}

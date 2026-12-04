@@ -285,7 +285,7 @@ window.R = function (t) {
   const u1 = pop(t, C.url1 - 0.1, 0.45); css($('u1'), u1.o, `translateX(-50%) scale(${u1.s})`);
   const ug = (t0) => t >= t0 ? '1' : '0.45';
   $('u1a').style.opacity = ug(C.url1 - 0.05); $('u1b').style.opacity = ug(C.url1 + 0.55); $('u1c').style.opacity = ug(C.url1end - 0.55);
-  [['f1', C.url1end + 0.1], ['f2', C.url1end + 0.35], ['f3', C.url1end + 0.6]].forEach(([id, t0]) => { const p = pop(t, t0, 0.35); css($(id), p.o, `translateX(${(1 - eo((t - t0) / 0.35)) * -40}px)`); });
+  [['f1', C.url1 + 0.55], ['f2', C.url1 + 0.95], ['f3', C.url1 + 1.35]].forEach(([id, t0]) => { const p = pop(t, t0, 0.35); css($(id), p.o, `translateX(${(1 - eo((t - t0) / 0.35)) * -40}px)`); });
   // 7 the group
   css($('s7'), win(t, C.grp0 - 0.1, C.end0 + 0.2));
   const u2 = pop(t, C.url2 - 0.1, 0.45); css($('u2'), u2.o, `translateX(-50%) scale(${u2.s})`);

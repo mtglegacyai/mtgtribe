@@ -89,7 +89,7 @@ cue = dict(
     end0=first('cta2'), url3=find('mtg', first('cta2')), endVo=END_VO, T=T)
 sfx = {'whoosh': [cue['hookOut'], cue['oldOut'], cue['flipOut'], cue['seatOut'], cue['proofOut'], cue['grp0'] - 0.15, cue['end0'] - 0.15],
        'pop': [cue['hookB'], cue['hookBefore'], cue['zero'], cue['comm'], cue['proj'], cue['four'], cue['behind'], cue['hundred'], cue['url1'], cue['url2'], cue['url3']],
-       'tick': [cue['newteam'], cue['same1'], cue['same2'], cue['choose'], cue['upd'], cue['zoom'], cue['other']],
+       'tick': [cue['newteam'], cue['same1'], cue['same2'], cue['choose'], cue['upd'], cue['zoom'], cue['other']] + [cue['url1'] + x for x in (0.55, 0.95, 1.35)],
        'click': [cue['claim'], cue['wa']]}
 for k in sfx: sfx[k] = [round(t, 3) for t in sfx[k]]
 os.makedirs(OUT, exist_ok=True)

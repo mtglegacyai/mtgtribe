@@ -1,6 +1,7 @@
 # Walk-friendly virtual camera: unlike reframe.py it does NOT lock the face. Zoom follows the face size only over
 # SZ seconds (slow drift), framing follows the head over SX/SY seconds, so steps, bob, sway and hands stay visible.
 # Usage: reframe_walk.py in.mp4 outdir target_face_px face_cy [SZ SX SY zmin zmax]
+# Re-cut take: set CUTS to the cut times from kit/edl.json, so each piece is smoothed on its own.
 import sys, os, cv2, numpy as np
 src, out = sys.argv[1], sys.argv[2]; TF = float(sys.argv[3]); FCY = float(sys.argv[4])
 SZ, SX, SY, ZMIN, ZMAX = [float(v) for v in (sys.argv[5:10] + ['6', '3', '2.5', '1.0', '1.4'][len(sys.argv[5:10]):])]
@@ -22,9 +23,14 @@ full = np.stack([np.interp(np.arange(n), idx, arr[:, k]) for k in range(3)], 1)
 med = np.array([np.median(full[max(0, i - 12):i + 13, 2]) for i in range(n)])
 good = np.where(np.abs(full[:, 2] / med - 1) <= 0.25)[0]
 full = np.stack([np.interp(np.arange(n), good, full[good, k]) for k in range(3)], 1)
-def smooth(x, sec):
+# CUTS="t1,t2,..." (seconds): the take was re-cut there, so the camera smooths each piece on its own and jumps with the cut
+CUTS = [round(float(c) * fps) for c in os.environ.get('CUTS', '').split(',') if c.strip()]
+def smooth1(x, sec):
     k = max(1, int(sec * fps)) | 1; pad = np.pad(x, (k // 2, k // 2), mode='edge'); w = np.hanning(k + 2)[1:-1]; w /= w.sum()
     return np.convolve(pad, w, 'valid')
+def smooth(x, sec):
+    b = [0] + [c for c in CUTS if 0 < c < len(x)] + [len(x)]
+    return np.concatenate([smooth1(x[b[j]:b[j + 1]], sec) for j in range(len(b) - 1)])
 cx = smooth(full[:, 0], SX); cy = smooth(full[:, 1], SY); fh = smooth(full[:, 2], SZ)
 s = np.clip(TF / fh, ZMIN, ZMAX)
 for i, f in enumerate(frames):

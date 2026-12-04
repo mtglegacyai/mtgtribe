@@ -93,3 +93,21 @@ face size and place, which cancels any approach. Now:
 - **Keep the walk visible:** frame with a slow virtual camera (zoom follows the face size over about 6 s, framing over 2.5 to
   3 s) instead of `reframe.py`'s face lock, so his steps, bob, sway and hands stay in the picture.
 
+- **The voice drives the grins (found 4 Dec 2026).** The avatar's face follows the voice's energy: the default V3 reading gave
+  big grins, `expressivenessBoost` 0.3 ("calm") fewer, 0 with `pitchVariance` 0.5 ("flat") the calmest face. The grins come back
+  on the same happy lines in every take ("and cash", "get a little slice", "busy night", "quiet night", the last words), so a
+  new take alone does not fix them. What shipped:
+  1. **Final voice:** the calm V3 reading (boost 0.3). **Driver:** the flat reading, re-timed phrase by phrase onto the calm
+     one (`v3-pizza-shop/driver.py`), drives the avatar take only, so the take moves with the calm reading's timing.
+  2. **Re-cut the take from its own calm frames** (`edl.json`, `remap.py`): wherever a frame still grins or lifts the eyebrows,
+     jump to a calm stretch of the same take. Cuts sit on pauses or scene changes, and every cut gets a zoom punch (`gen_tl.py`
+     reads `edl.json`), so it reads as an edit, not a glitch.
+  3. **Precision lip sync of the re-cut** with the calm reading (pad +23 ms), then `mouthpatch`, then `reframe_walk.py` with
+     `CUTS=` set to the cut times (each piece is smoothed on its own, so the framing never slides across a cut).
+  4. **Check:** face grids of the final (every 0.5 s, labelled), `qa/bilabial.py` (median about -50 ms is good), Whisper
+     transcript against the script, -14 LUFS.
+- **Credits for video 3 with MTG: 282** (2640 before, 2358 after): his look, short motion tests, one 40 s take with its lip sync
+  (about 48 together), and **159 for the lip sync of the re-cut**. A precision lip sync on a HeyGen take (its own video link)
+  cost about 15; the same 40.8 s lip sync on an uploaded video cost about ten times more. Next time, check the price of an
+  uploaded lip sync first (a 5 s test), or re-cut the take AFTER its lip sync with the same voice re-timed to the cuts.
+  Speech teeth on open words ("cash", "MTG") are normal talking, not a grin.

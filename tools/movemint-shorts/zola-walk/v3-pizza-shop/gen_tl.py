@@ -1,4 +1,4 @@
-# Zola video 3, "Picture A Pizza Shop" (MTG, 4 Dec 2026): her word timings -> stage/timeline.js and mixcues.json.
+# Video 3, "Picture A Pizza Shop" (MTG, 4 Dec 2026; presenter MTG since the same evening): his word timings -> stage/timeline.js and mixcues.json.
 # One single HeyGen take (precision lip sync patched onto the sharp take): no splices, no held frames.
 # words.json is HeyGen's word list shifted onto the audio with Whisper (fixwords.py): the TTS stamps run up to 0.3 s early.
 import json, os, sys
@@ -71,8 +71,12 @@ titles = [
     st(C['sI0'], C['sI1'], 'More MINT traded', 'A <span class="gold">Fuller Pot</span><span class="e">🍲</span>'),
     st(C['cta'], C['end'] - 0.05, 'Every step by step video', 'Free, Right Here<span class="e">👇</span>'),
 ]
-punch = [[0, 1.0], [C['sA0'], 1.04], [C['sB0'], 1.0], [C['sD0'], 1.05], [C['sE0'], 1.0], [C['sF0'], 1.05], [C['sG0'], 1.0],
-         [C['sH0'], 1.05], [C['sI0'], 1.0], [C['cta'], 1.04]]
+# a zoom punch on every scene change and on every cut in edl.json (the re-cut take jumps there), alternating 1.0 / 1.05;
+# a scene change within 0.1 s of a cut takes the cut's exact frame
+EDL = json.load(open(os.path.join(W, 'edl.json'))); cuts = [round(r[0] * EDL['fps']) / EDL['fps'] for r in EDL['rows'][1:]]   # on the frame
+pts = sorted(cuts + [t for t in (C['sA0'], C['sB0'], C['sD0'], C['sE0'], C['sF0'], C['sG0'], C['sH0'], C['sI0'], C['cta'])
+                     if all(abs(t - c) > 0.1 for c in cuts)])
+punch = [[0, 1.0]] + [[round(t, 3), 1.05 if k % 2 == 0 else 1.0] for k, t in enumerate(pts)]
 TLd = dict(fps=25, T=T, avN=AVN, cue=C, caps=caps, titles=titles, punch=punch)
 open(os.path.join(W, 'stage', 'timeline.js'), 'w').write('window.TL=' + json.dumps(TLd, ensure_ascii=False) + ';')
 # the slices that drop into the pot in scene B (the stage uses the same times)

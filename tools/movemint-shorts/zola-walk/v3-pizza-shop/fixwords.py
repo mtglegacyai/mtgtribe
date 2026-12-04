@@ -1,6 +1,8 @@
 # HeyGen's TTS word stamps drift up to ~0.3 s early against its own audio; shift them by a rolling median of Whisper's offsets.
 import json, difflib, re, numpy as np, sys
-t = json.load(open('s/words_tts.json')); w = json.load(open('s/words_whisper.json'))
+# fixwords.py [tts_words.json whisper_words.json]: video 3's final voice is the calm reading (words_tts_calm.json, words_whisper_calm.json)
+TA, WA = (sys.argv[1:3] if len(sys.argv) > 2 else ('s/words_tts.json', 's/words_whisper.json'))
+t = json.load(open(TA)); w = json.load(open(WA))
 n = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
 sm = difflib.SequenceMatcher(None, [n(x[0]) for x in t], [n(x[0]) for x in w], autojunk=False); m = {}
 for a, b, k in sm.get_matching_blocks():

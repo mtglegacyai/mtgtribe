@@ -1,0 +1,4 @@
+{"note": "Video 3 with MTG: the take's own calm frames re-cut so no grin or raised eyebrow reaches the lip sync. Each row: output start (s), source start (s) in take 3. Cuts sit on pauses or scene changes, and every cut gets a zoom punch in the stage.",
+ "fps": 25, "len": 40.80,
+ "rows": [[0.00, 0.00], [12.18, 35.20], [12.98, 13.40], [19.19, 9.30], [21.26, 31.00], [23.46, 16.75], [24.50, 24.50],
+          [27.63, 14.85], [28.70, 28.95], [29.74, 38.00], [31.05, 31.05], [39.38, 24.60]]}

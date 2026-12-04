@@ -47,3 +47,17 @@ background ... leave only the transition effects sounds."
 - Checks: lips closed on the M of "Meet" and "MINT" as the sound starts; `qa/lipsync.py` moved from a 2 to 4 frame mouth
   lead to 0 to 1 frame (exact on the address); Whisper small and medium hear "mtgtribe.com slash mint".
 - For the next videos in the series: render the walking take, then the precision lip sync and the mouth patch, every time.
+
+## The series: one video per topic, down the /mint page (MTG, 4 Dec 2026)
+"We're starting from the top and going down the website ... covering each and every single bigger topic ... anything from
+15 to 60 seconds per video." Order (from `mint/index.html`): 1 the hero, "Your wallet collects stocks?" (done, live);
+2 "3 Ways MoveMint Rewards You" (hold, share, move: `v2-three-ways/`); then the pizza shop picture; what can land in your
+wallet; watch first (the live call replay); the 4 steps to start; good to know; official channels; then each FAQ.
+Each one: Zola walking (Tori voice), the precision lip sync and mouth patch, her voice plus the four effect sounds only,
+moving graphics for every idea, the address said as "MTG-tribe dot com slash mint" with the pill lighting up, a cover,
+a thumbnail (`tools/youtube-thumbnails/zola-*`) and a posting pack (`POSTING-PACK-<n>.txt`).
+
+**Word timings (found on video 2):** HeyGen's speech timestamps ran up to 0.3 s early against its own audio from about
+15 s on, so captions, graphics and sounds would land early (the lips follow the audio and were fine).
+`v2-three-ways/fixwords.py` shifts every word by a rolling median of Whisper medium's offsets; then
+`qa/mouthsheet.py` must show each word's yellow frame where its sound starts. Run it on every new voice before `gen_tl.py`.

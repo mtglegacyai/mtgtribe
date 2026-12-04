@@ -12,7 +12,7 @@ def end(i): return words[i][2]
 assert len(words) == 127 and words[0][0] == 'Picture' and words[118][0] == 'MTG' and words[123][0] == 'mint' and words[124][0] == 'See', 'word list changed'
 KEY = {'mint', 'pizza', 'pizzas', 'slice', 'pot', 'treats', 'stocks', 'gold', 'silver', 'cash', 'wallets', 'claim', 'bigger', 'busy',
        'quiet', 'fast', 'smaller', 'fuller', 'clever', 'sold', 'round'}
-EM = {3: '🏪', 13: '🍕', 24: '🍲', 29: '💡', 33: '🎁', 35: '📈', 39: '💵', 54: '👛', 58: '✔️', 65: '🍕', 71: '🍕', 85: '🔥', 91: '🌙',
+EM = {3: '🏪', 13: '🍕', 24: '🍲', 29: '💡', 33: '🎁', 35: '📈', 39: '💵', 54: 'wallet', 58: '✔️', 65: '🍕', 71: '🍕', 85: '🔥', 91: '🌙',
       100: '🔄', 110: '🍲', 115: '🎬'}
 # caption groups by word index (short, 2 to 4 words); the address is spelled by the pill and "See you there" by the end card
 groups = [(0, 3), (4, 6), (7, 8), (9, 11), (12, 13), (14, 16), (17, 19), (20, 22), (23, 24), (25, 27), (28, 29), (30, 33), (34, 35),
@@ -63,7 +63,7 @@ titles = [
     st(C['sB0'], at(25) - 0.15, 'A slice of every sale', 'Into A <span class="gold">Shared Pot</span><span class="e">🍲</span>'),
     st(at(25) - 0.1, C['sB1'], 'Now', 'The <span class="gold">Clever</span> Part<span class="e">💡</span>'),
     st(C['sD0'], C['sD1'], 'The pot buys', '<span class="gold">Treats</span><span class="e">🎁</span>'),
-    st(C['sE0'], C['sE1'], 'Shared out to every holder', 'Into <span class="gold">Wallets</span><span class="e">👛</span>'),
+    st(C['sE0'], C['sE1'], 'Shared out to every holder', 'Into <span class="gold">Wallets</span><img class="ewl" src="wallet.svg" alt="">'),
     st(C['sF0'], C['sF1'], 'Your slice follows your hold', 'Hold More, <span class="gold">Bigger Slice</span>'),
     st(C['sG0'], at(86) - 0.15, 'On a busy night', 'The Pot <span class="gold">Fills Fast</span><span class="e">🔥</span>'),
     st(at(86) - 0.1, C['sG1'], 'On a quiet night', 'A <span class="gold">Smaller</span> Pot<span class="e">🌙</span>'),
@@ -71,12 +71,9 @@ titles = [
     st(C['sI0'], C['sI1'], 'More MINT traded', 'A <span class="gold">Fuller Pot</span><span class="e">🍲</span>'),
     st(C['cta'], C['end'] - 0.05, 'Every step by step video', 'Free, Right Here<span class="e">👇</span>'),
 ]
-# a zoom punch on every scene change and on every cut in edl.json (the re-cut take jumps there), alternating 1.0 / 1.05;
-# a scene change within 0.1 s of a cut takes the cut's exact frame
-EDL = json.load(open(os.path.join(W, 'edl.json'))); cuts = [round(r[0] * EDL['fps']) / EDL['fps'] for r in EDL['rows'][1:]]   # on the frame
-pts = sorted(cuts + [t for t in (C['sA0'], C['sB0'], C['sD0'], C['sE0'], C['sF0'], C['sG0'], C['sH0'], C['sI0'], C['cta'])
-                     if all(abs(t - c) > 0.1 for c in cuts)])
-punch = [[0, 1.0]] + [[round(t, 3), 1.05 if k % 2 == 0 else 1.0] for k, t in enumerate(pts)]
+# one continuous take (no edits): a slow 3 % camera drift on each scene change, eased over 1.2 s in the stage, never a punch
+pts = [C['sA0'], C['sB0'], C['sD0'], C['sE0'], C['sF0'], C['sG0'], C['sH0'], C['sI0'], C['cta']]
+punch = [[0, 1.0]] + [[round(t, 3), 1.03 if k % 2 == 0 else 1.0] for k, t in enumerate(pts)]
 TLd = dict(fps=25, T=T, avN=AVN, cue=C, caps=caps, titles=titles, punch=punch)
 open(os.path.join(W, 'stage', 'timeline.js'), 'w').write('window.TL=' + json.dumps(TLd, ensure_ascii=False) + ';')
 # the slices that drop into the pot in scene B (the stage uses the same times)

@@ -56,7 +56,7 @@ window.R=async function(t){
  if(!fitted){fitted=true;document.querySelectorAll('#tz .bg').forEach(b=>{let fs=112;b.parentNode.style.opacity=1;while(b.scrollWidth>1000&&fs>60){fs-=4;b.style.fontSize=fs+'px'}b.parentNode.style.opacity=0})}
  const f=Math.min(Math.floor(t*TL.fps+1e-6),TL.avN-1);
  if(f!==lastF){lastF=f;av.src=`av/f${String(f+1).padStart(5,'0')}.jpg`;await av.decode().catch(()=>{})}
- const zp=TL.punch.reduce((m,p)=>t>=p[0]?p:m,[0,1]);const zk=eo((t-zp[0])/0.35);
+ const zp=TL.punch.reduce((m,p)=>t>=p[0]?p:m,[0,1]);const zk=sm((t-zp[0])/1.2);
  const zprev=TL.punch.reduce((m,p,i,arr)=>p===zp&&i>0?arr[i-1][1]:m,1.0);
  av.style.transform=`scale(${zprev+(zp[1]-zprev)*zk})`;
  $('#dim').style.opacity=.62*sm((t-C.end)/0.5);
@@ -166,7 +166,7 @@ window.R=async function(t){
  const cap=$('#cap');let html='';
  for(const g of TL.caps){if(t>=g.t0&&t<g.t1){
    html=g.w.map(w=>{const a=(t-w.a)/0.18;if(t<w.a)return '';const s=a<1?0.6+0.4*eb(a):1;
-     return `<span class="w${w.k?' k':''}${(t>=w.a&&t<w.b+0.08&&!w.k)?' on':''}" style="transform:scale(${s.toFixed(3)})">${w.w}</span>${w.em?`<span class="em" style="transform:scale(${s.toFixed(3)})">${w.em}</span>`:''}`}).join('');break}}
+     return `<span class="w${w.k?' k':''}${(t>=w.a&&t<w.b+0.08&&!w.k)?' on':''}" style="transform:scale(${s.toFixed(3)})">${w.w}</span>${w.em==='wallet'?`<img class="emw" src="wallet.svg" alt="" style="transform:scale(${s.toFixed(3)})">`:w.em?`<span class="em" style="transform:scale(${s.toFixed(3)})">${w.em}</span>`:''}`}).join('');break}}
  cap.innerHTML=html;cap.style.transform='';{const r=[...cap.children].reduce((s,e)=>s+e.offsetWidth+28,0);if(r>1010)cap.style.transform=`scale(${(1010/r).toFixed(3)})`;}
  // the link pill: bottom band, then centre stage for the call to action
  const pw=$('#pillw');

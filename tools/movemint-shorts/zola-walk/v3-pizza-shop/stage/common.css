@@ -27,6 +27,8 @@ body{position:relative;color:#fff;font-family:'Pop','Noto Color Emoji',sans-seri
 .sm{font:700 40px 'Pop';color:#7ff5ea;letter-spacing:4px;text-transform:uppercase;margin-bottom:4px;text-shadow:0 0 14px #000,0 3px 10px #000}
 .bg{font-family:'Anton','Noto Color Emoji';font-size:112px;line-height:1.02;text-transform:uppercase;white-space:nowrap;text-shadow:0 8px 28px rgba(0,0,0,.7)}
 .bg .e{font-size:92px;margin-left:14px;vertical-align:6px;display:inline-block}
+.bg .ewl{height:96px;width:auto;margin-left:16px;vertical-align:-12px;display:inline-block}
+#cap .emw{display:inline-block;height:72px;width:auto;margin-left:4px;vertical-align:-14px}
 /* shared panel */
 .pn{position:absolute;left:74px;top:800px;width:932px;height:560px;border-radius:40px;background:linear-gradient(180deg,rgba(10,36,38,.94),rgba(4,18,20,.96));border:3px solid rgba(25,196,196,.7);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 50px rgba(25,196,196,.28),inset 0 1px 0 rgba(255,255,255,.12);opacity:0;overflow:hidden}
 .pn .hd{position:absolute;left:34px;top:24px;font:700 36px 'Pop';display:flex;align-items:center;gap:12px;color:#eafffd}

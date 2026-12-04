@@ -85,6 +85,9 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
   every screen size** (MTG, 3 Dec 2026: "the same menu ... even on the bigger screen"): `prenet/_build/menu.py`, `menu.css`, `menu.js`.
   The guide offers PRENET's business presentation as a download (section `#presentation`, `/prenet/pdf/`), and the menu has Log In To
   PRENET (https://prenet.world/login): `tools/prenet/README.md`.
+  **Every PRENET menu item and stream-list link opens the guide** (MTG, 4 Dec 2026: "Link the PRENET income stream menu item to this link
+  https://mtgtribe.com/prenet/what-is-prenet/ across all my websites"): the dashboard menu, the footers, `streams.json` (so musathegiant.com),
+  `MY_STREAMS` (/cbp, "Open The PRENET Guide"), `NAV` (/bw), musathegiant.com/dashboard.html. Join buttons stay join buttons.
 - **The count on /prenet stays 100,000+** (MTG, 3 Dec 2026, when his back office showed about 92,900: "I'm confident that by the end
   of this week, that number will be over 100,000 users. So leave it like that."). Do not raise it again.
 - **PRENET posts (MTG, 3 Dec 2026: "do what is best ... use your intuition"):** short 9:16 videos without voice, one a day, one true
@@ -337,6 +340,10 @@ go to https://APEX, 404 page, order forms, videos on the media subdomains. No na
 **Every /bw and /cbp change also runs `python3 tools/cf-site/deploy.py bwp sync` (or `cbpus sync`)** after its PR is merged (it reads
 the repo's origin/main; if the MusaTheGiant repos ever stop taking pushes, point `files()` at the build's output folder instead).
 The redirect rules can only be changed with MTG's say-so (the forward is his).
+**The MusaTheGiant repos take pushes but no merges** (their API answers 404 since 3 Dec): publish a site from its branch with
+`CF_REF=origin/<branch> python3 tools/cf-site/deploy.py SITE dry` (it must say 0 to remove), then `sync`. On 4 Dec 2026 both sites were live from
+`claude/confident-brown-ahlp4c` (clickbaitpaysus.com built on `claude/inspiring-dirac-8w81tw`, the 3 Dec ClickBaitPays update; bitcoinwealthpays.com
+on main): start the next change from the branch that is live (compare a live page with each branch), never from main alone.
 
 ## Standing rule: one address per page in search (Google Search Console, 30 Nov 2026)
 

@@ -7,7 +7,7 @@
   python3 tools/cf-site/deploy.py SITE forward-off / forward-on   switch the temporary forward to mtgtribe.com off (or back on)
   SITE: bwp (bitcoinwealthpays.com) or cbpus (clickbaitpaysus.com)
 
-The files are the repo's main branch (git ls-tree origin/main), so run `git fetch` in the repo first. After every /bw or /cbp
+The files are the repo's main branch (git ls-tree origin/main; CF_REF=origin/<branch> publishes a branch), so run `git fetch` first. After every /bw or /cbp
 build and its pull request, run `sync` for that site. The API token is the one saved on MTG's Default cloud environment."""
 import hashlib, json, subprocess, sys, urllib.parse, urllib.request
 from pathlib import Path
@@ -20,6 +20,9 @@ SITES = {
                   bucket='clickbaitpaysus-site', worker='clickbaitpaysus-site', repo='/home/user/clickbaitpays'),
 }
 SKIP = {'CNAME', 'README.md', 'LICENSE'}
+# What to publish: the repo's main branch, or CF_REF=origin/<branch> while the MusaTheGiant account is offline and pull requests
+# cannot be merged there (4 Dec 2026). Always run `dry` first: it must say 0 to remove unless files really go.
+REF = __import__('os').environ.get('CF_REF', 'origin/main')
 
 
 def call(method, url, data=None, ctype='application/json'):
@@ -34,7 +37,7 @@ def call(method, url, data=None, ctype='application/json'):
 
 
 def files(repo):
-    out = subprocess.run(['git', '-C', repo, 'ls-tree', '-r', '-z', 'origin/main'], capture_output=True, check=True).stdout.split(b'\0')
+    out = subprocess.run(['git', '-C', repo, 'ls-tree', '-r', '-z', REF], capture_output=True, check=True).stdout.split(b'\0')
     res = {}
     for line in filter(None, out):
         meta, path = line.split(b'\t', 1); path = path.decode()

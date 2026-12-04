@@ -46,10 +46,9 @@
         "Full guide: What is PRENET?",
         "Launch news in the WhatsApp group"
       ],
-      "url": "https://prenet.world/ref/mtg",
-      "cta": "Join PRENET free with MTG",
-      "badge": "New",
-      "sponsored": true
+      "url": "https://mtgtribe.com/prenet/what-is-prenet/",
+      "cta": "Read the PRENET guide",
+      "badge": "New"
     },
     {
       "id": "movemint",

@@ -31,23 +31,36 @@ The streams are never named in the voice: the screen shows whatever the site lis
 
 ```bash
 B=<scratchpad>/tour/build; T=tools/site-tour
-python3 $T/script.py $B/tts.txt                      # the text for HeyGen: MTG Master Voice V3, one request, with timestamps
-python3 $T/timeline.py real $B/timeline.json $B/voice.json
+python3 $T/script.py $B/tts.txt                      # the text for HeyGen: MTG Master Voice V3, one request, with_timestamps
+#   save the reply's words as {"words": [[word, start, end], ...]} in $B/voice.json, the audio as $B/voice.wav
+python3 $T/timeline.py real $B/timeline.json $B/voice.json   # captions take the script's words (with punctuation), HeyGen's times
 python3 $T/shots.py $B/timeline.json $B/screen.json
 python3 -m http.server 8766 &                        # in the repo root
-node $T/record.js $B/screen.json $B/rec http://localhost:8766
-python3 $T/make_data.py $B/timeline.json $B/screen.json $B/rec/overlay_*.json $T/stage/data.js
+node $T/record.js $B/screen.json $B/rec http://localhost:8766 [FROM TO]   # parts can run in parallel; then merge overlay_*_*.json
+python3 $T/make_data.py $B/timeline.json $B/screen.json $B/rec/overlay_all.json $T/stage/data.js
 # stage dir for rendering: links to stage/* plus rec -> $B/rec
-node $T/render.js $B/stage $B/frames 6
-python3 $T/mix.py $B/timeline.json $B/frames/sfx.json $B/theme.mp3 $B/mix.wav $B/voice.wav
+node $T/render.js $B/stage $B/frames 4
+python3 $T/place_voice.py $B/timeline.json $B/voice.wav $B/voice_placed.wav   # each paragraph at its own time (LEAD + HOLD)
+python3 $T/mix.py $B/timeline.json $B/frames/sfx.json $B/theme.mp3 $B/mix.wav $B/voice_placed.wav
 ffmpeg -framerate 30 -i $B/frames/f%05d.jpg -i $B/mix.wav -c:v libx264 -crf 24 -preset slow -pix_fmt yuv420p -vf scale=720:1280 \
   -c:a aac -b:a 160k -movflags +faststart -shortest dashboard/media/mtg-tribe-site-tour.mp4
 python3 $T/dashcard.py live <seconds> <publish date>      # play button, duration, structured data, video sitemap
 ```
 
-The site is about 860 MB of GitHub Pages' 1 GB (1 Dec 2026), so the tour is one 720p file only.
+- **The theme song** ("They Call Me MTG", 51.36 s) is HeyGen asset `aef5170534fa4430b6789ea5cd7335c0` (get_asset gives its address).
+  Never commit it: it is MTG's own song.
+- **The voice take of 4 Dec 2026 is kept privately** in the R2 bucket `prenet-media` (Mtglegacyai account), folder `site-tour/`:
+  `2026-12-04-voice.wav`, `-voice.json`, `-timeline.json`, `-tts.txt`. When the website changes a lot, re-record the screen and render
+  again with this take: no new credits. A new voice is only needed when the words change.
+- `record.js` waits at most 12 s for the network to go quiet (the home page's live prices never do), so it no longer stops there.
+- `place_voice.py` was missing in the 1 Dec kit: without it the voice ran up to 11.6 s ahead of the screen by the end.
 
-## Status (1 Dec 2026)
+The site is about 872 MB of GitHub Pages' 1 GB with this video (4 Dec 2026), so the tour is one 720p file only (16.3 MB).
 
-HeyGen had 0 credits until 3 Dec 2026, 16:09 UTC, so MTG first gets a silent preview with captions (the words, the look, the
-timing on estimated word times). After his OK on the words, one voice request (about 4,100 characters) finishes it.
+## Status: live since 4 Dec 2026
+
+The tour plays from the top of mtgtribe.com/dashboard (4:04, MTG pre-approved it on 1 Dec: "Once I have HeyGen credits, finish and
+publish the video, tell me when it is live"). One V3 request of 4,064 characters (750 words; HeyGen's 750 timed words match the
+script word for word). Checked: speech to text on the final mix (every word heard), voice onset 0.01 to 0.32 s after each caption,
+-14 LUFS and -1.5 dB true peak, player-check 167 checks 0 failures, the video return test (back to the exact spot, phone and laptop).
+Posting pack: `POSTING-PACK.md` (chapters from the timeline).

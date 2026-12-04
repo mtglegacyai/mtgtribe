@@ -24,21 +24,23 @@ body.v{width:1080px;height:1920px}body.h{width:1920px;height:1080px}
 .pill-s{display:flex;align-items:center;gap:12px;padding:10px 22px;border-radius:999px;border:2px solid rgba(245,192,42,.7);background:rgba(8,14,40,.75);font:800 30px 'Man';color:#ffe29a}
 .pill-s i{width:12px;height:12px;border-radius:50%;background:#f5c02a;box-shadow:0 0 12px #f5c02a}
 /* the avatar card */
-#avc{position:absolute;overflow:hidden;border-radius:44px;border:3px solid rgba(245,192,42,.55);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 10px rgba(47,107,255,.10)}
-.v #avc{left:60px;top:150px;width:960px;height:880px}.h #avc{left:70px;top:112px;width:860px;height:860px;border-radius:40px}
-#av{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 75%}
-#avshade{position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(0deg,rgba(5,10,30,.92),rgba(5,10,30,.55) 45%,rgba(5,10,30,0))}
-.h #avshade{height:30%}
-#tag{position:absolute;left:28px;top:28px;display:flex;align-items:center;gap:12px;padding:12px 24px 12px 14px;border-radius:999px;background:rgba(5,10,30,.78);border:2px solid rgba(245,192,42,.6);font:800 30px 'Man'}
+/* MTG in a circle (MTG, 4 Dec 2026: "my avatar to be in a circle ... a good headroom"): the frames carry 160 px of extended ceiling
+   above his head (frames.sh), so the circle has space all round; a gold rim, a thin outer ring with a slow gold arc */
+#avw{position:absolute}
+.v #avw{left:150px;top:172px;width:780px;height:780px}.h #avw{left:80px;top:130px;width:840px;height:840px}
+#avc{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:6px solid transparent;background:linear-gradient(160deg,#fff1b8,#f5c02a 35%,#b97c00 70%,#ffd955) border-box;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 70px rgba(245,192,42,.18)}
+#av{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+#orb{position:absolute;left:-30px;top:-30px;width:calc(100% + 60px);height:calc(100% + 60px);overflow:visible}
+#tag{position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:12px;padding:12px 24px 12px 14px;border-radius:999px;background:rgba(5,10,30,.78);border:2px solid rgba(245,192,42,.6);font:800 30px 'Man'}
 #tag img{width:48px;height:48px;border-radius:50%;border:2px solid #f5c02a}
 #tag .bar{display:inline-block;width:2px;height:28px;background:rgba(255,255,255,.6);margin:0 4px;vertical-align:-5px}
-#endov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(5,10,30,.62);opacity:0}
-#endov .l1{font-size:84px;white-space:nowrap}.h #endov .l1{font-size:74px}
-#endov .l2{font:800 38px 'Man';color:#fff}
+#endov{position:absolute;inset:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(5,10,30,.62);opacity:0}
+#endov .l1{font-size:68px;white-space:nowrap}
+#endov .l2{font:800 34px 'Man';color:#fff}
 /* captions */
 #cap{position:absolute;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:20px;row-gap:6px;text-align:center}
-.v #cap{left:90px;width:900px;top:868px;height:150px}.h #cap{left:1000px;width:860px;top:880px;height:150px}
-#cap span{font:900 64px/1.1 'Mont';color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.55),0 8px 24px rgba(0,0,0,.6);display:inline-block;transform-origin:50% 70%}
+.v #cap{left:90px;width:900px;top:968px;height:140px}.h #cap{left:1000px;width:860px;top:880px;height:150px}
+#cap span{font:900 60px/1.1 'Mont';color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.55),0 8px 24px rgba(0,0,0,.6);display:inline-block;transform-origin:50% 70%}
 .h #cap span{font-size:54px}
 #cap span.k{color:#ffd955}
 #cap span.u{color:#1b1300;background:linear-gradient(180deg,#ffe58a,#f5b60f);padding:6px 22px 10px;border-radius:16px;text-shadow:none;text-transform:lowercase;font-size:56px}
@@ -89,9 +91,11 @@ body.v{width:1080px;height:1920px}body.h{width:1920px;height:1080px}
 <body>
 <div id="bg"></div><canvas id="net"></canvas>
 <div id="hdr"><img id="logo" src="prenet-logo.webp" alt=""><div class="pill-s" id="hpill"><i></i>mtgtribe.com/prenet</div></div>
-<div id="avc"><img id="av" src="av/f00000.jpg" alt=""><div id="avshade"></div>
-  <div id="tag"><img src="mtg-tribe-logo.webp" alt=""><span>MTG 👑 <i class="bar"></i> Your Digital Architect</span></div>
+<div id="avw"><svg id="orb" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="none" stroke="rgba(143,193,255,.30)" stroke-width=".22"/><g id="arcs"><circle cx="50" cy="50" r="49" fill="none" stroke="#ffd955" stroke-width=".55" stroke-linecap="round" stroke-dasharray="26 128"/></g></svg>
+  <div id="avc"><img id="av" src="av/f00000.jpg" alt="">
   <div id="endov"><div class="l1 A gold">Let's Get This Crypto! <span class="e">💪</span></div><div class="l2">MTG 👑 <i class="bar" style="display:inline-block;width:3px;height:34px;background:rgba(255,255,255,.7);margin:0 6px;vertical-align:-6px"></i> Your Digital Architect</div></div>
+  </div>
+  <div id="tag"><img src="mtg-tribe-logo.webp" alt=""><span>MTG 👑 <i class="bar"></i> Your Digital Architect</span></div>
 </div>
 <div id="cap"></div>
 <div id="gz">
@@ -202,7 +206,7 @@ function net(t) {
 }
 // layout of the graphics box
 const gz = $('gz');
-if (L === 'v') { const s = Math.min(880 / 900, 600 / 560); gz.style.left = '80px'; gz.style.top = '1068px'; gz.style.transform = `scale(${s})`; }
+if (L === 'v') { const s = Math.min(880 / 900, 540 / 560); gz.style.left = (520 - 450 * s) + 'px'; gz.style.top = '1112px'; gz.style.transform = `scale(${s})`; }
 else { const s = Math.min(860 / 900, 700 / 560); gz.style.left = (1000 + (860 - 900 * s) / 2) + 'px'; gz.style.top = (140 + (700 - 560 * s) / 2) + 'px'; gz.style.transform = `scale(${s})`; }
 // motion helpers
 const cl = x => Math.max(0, Math.min(1, x));
@@ -230,6 +234,7 @@ window.R = function (t) {
   $('hpill').style.opacity = t < C.cta10 - 0.2 ? 1 : 0;
   css($('tag'), win(t, 0.4, C.hookOut + 0.4, 0.35, 0.35));
   const eo1 = cl((t - (C.endVo + 0.25)) / 0.5); css($('endov'), eo1);
+  $('arcs').setAttribute('transform', `rotate(${(-90 + t * 14).toFixed(2)} 50 50)`);
   captions(t);
   // 1 hook (frame 0 shows it all: the thumbnail)
   const s1 = t < 0.05 ? 1 : win(t, -1, C.hookOut + 0.25, 0.3, 0.3); css($('s1'), s1);

@@ -24,7 +24,8 @@ These are different from the voiceless daily posts in `tools/prenet-posts/`: MTG
 - **PRENET's rules** (`tools/prenet/BACKOFFICE.md`): free, early position, structure, community, what opens later. Never income,
   earnings, returns or money amounts about PRENET. Member count in the voice: "close to one hundred thousand" until MTG's back office
   shows 100,000 (the page keeps 100,000+). Never other members' names.
-- **Look:** PRENET's navy, blue and gold, his avatar in a gold-rimmed card, a drifting network behind, word captions (gold key words,
+- **Look:** PRENET's navy, blue and gold, **MTG in a gold circle with good headroom** (MTG, 4 Dec 2026: "my avatar to be in a circle, not in a
+  rectangle ... create a good headroom"; his name tag sits on the ring's top), a drifting network behind, word captions (gold key words,
   addresses as gold pills), one scene per idea, the first frame shows the whole hook (it is the preview). Vertical graphics stay inside
   x 80 to 960 and above y 1620, clear of the TikTok and Reels buttons and captions.
 - **Sound:** his voice at -16 LUFS, his theme "They Call Me MTG" in full at -29 LUFS ending on the last frame (+3 dB after his last word),
@@ -38,7 +39,8 @@ These are different from the voiceless daily posts in `tools/prenet-posts/`: MTG
    and the audio as `voice.wav` in a build folder outside the repo.
 2. Avatar render from the same audio; download `avatar.mp4` to the build folder.
 3. Build folder `stage/`: `stage.html`, the fonts (Anton, Manrope, Montserrat 900), `prenet-logo.webp` (`prenet/img/prenet-logo-352.webp`),
-   `mtg-tribe-logo.webp` (`mint/img/mtg-tribe-logo-192.webp`), avatar frames `av/f%05d.jpg` at 30 fps (`ffmpeg -vf fps=30 -start_number 0`).
+   `mtg-tribe-logo.webp` (`mint/img/mtg-tribe-logo-192.webp`), avatar frames from `bash frames.sh avatar.mp4 stage/av` (30 fps, with
+   160 px of the room's ceiling extended above his head: HeyGen's square render leaves almost no headroom).
 4. `python3 gen_tl.py voice.json stage <avatar frames>`: timeline and captions (it stops if the voice does not match the script).
 5. `python3 mix.py <build>` (needs `theme.mp3` in the build folder: MTG's song, never in the repo).
 6. Serve the build folder on port 8799, `node render.js v|h test t1,t2 out` to look, then `range` for every frame; x264 CRF 18 with `mix.wav`.

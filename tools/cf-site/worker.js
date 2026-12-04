@@ -30,18 +30,28 @@ function reply(obj, key, req, status) {
 
 export default {
   async fetch(req, env) {
-    const url = new URL(req.url), apex = env.APEX;
-    if (url.hostname !== apex || url.protocol !== 'https:') return Response.redirect(`https://${apex}${url.pathname}${url.search}`, 301);
-    if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
-    let path;
-    try { path = decodeURIComponent(url.pathname).replace(/^\/+/, ''); } catch (e) { path = null; }
-    const opts = { range: req.headers, onlyIf: req.headers };
-    if (path !== null && !path.split('/').some(s => s === '..' || s.startsWith('.'))) {
-      const keys = path === '' || path.endsWith('/') ? [path + 'index.html'] : [path, path + '.html'];
-      for (const k of keys) { const o = await env.SITE.get(k, opts); if (o) return reply(o, k, req); }
-      if (path && !path.endsWith('/') && await env.SITE.head(path + '/index.html')) return Response.redirect(`https://${apex}/${path}/${url.search}`, 301);
-    }
-    const nf = await env.SITE.get('404.html');
-    return nf ? reply(nf, '404.html', req, 404) : new Response('Not found', { status: 404 });
+    const r = await serve(req, env), url = new URL(req.url);
+    if (!(env.PREVIEW && url.hostname === env.PREVIEW)) return r;
+    const h = new Headers(r.headers); h.set('x-robots-tag', 'noindex, nofollow');   // the private preview and standby copy is never indexed
+    return new Response(r.body, { status: r.status, headers: h });
   }
 };
+
+// The private preview (and standby) host, env.PREVIEW (e.g. preview.mtgtribe.com): the same site, never indexed, robots.txt says
+// Disallow: /, redirects stay on that host. The real domain (env.APEX) behaves like GitHub Pages; www and http go to https://APEX.
+async function serve(req, env) {
+  const url = new URL(req.url), apex = env.APEX, preview = env.PREVIEW && url.hostname === env.PREVIEW, host = preview ? url.hostname : apex;
+  if (!preview && (url.hostname !== apex || url.protocol !== 'https:')) return Response.redirect(`https://${apex}${url.pathname}${url.search}`, 301);
+  if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
+  if (preview && url.pathname === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n', { headers: { 'content-type': 'text/plain; charset=utf-8' } });
+  let path;
+  try { path = decodeURIComponent(url.pathname).replace(/^\/+/, ''); } catch (e) { path = null; }
+  const opts = { range: req.headers, onlyIf: req.headers };
+  if (path !== null && !path.split('/').some(s => s === '..' || s.startsWith('.'))) {
+    const keys = path === '' || path.endsWith('/') ? [path + 'index.html'] : [path, path + '.html'];
+    for (const k of keys) { const o = await env.SITE.get(k, opts); if (o) return reply(o, k, req); }
+    if (path && !path.endsWith('/') && await env.SITE.head(path + '/index.html')) return Response.redirect(`https://${host}/${path}/${url.search}`, 301);
+  }
+  const nf = await env.SITE.get('404.html');
+  return nf ? reply(nf, '404.html', req, 404) : new Response('Not found', { status: 404 });
+}

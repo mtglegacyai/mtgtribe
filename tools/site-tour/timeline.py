@@ -47,7 +47,11 @@ def real(voice_json):
     for pid, text in PARAS:
         n = len(words_of(text))
         seg = W[i:i + n]; i += n
-        ws = [{'w': w, 't0': round(a + shift, 3), 't1': round(b + shift, 3), 'src': [a, b]} for (w, a, b) in seg]
+        # HeyGen's words come without punctuation: the captions take the script's words (with their commas and full stops,
+        # where the caption chunks break) and HeyGen's times; the two lists must match word for word
+        sw = words_of(text)
+        assert [re.sub(r'[^a-z0-9]', '', x.lower()) for x in sw] == [re.sub(r'[^a-z0-9]', '', x[0].lower()) for x in seg], pid
+        ws = [{'w': w, 't0': round(a + shift, 3), 't1': round(b + shift, 3), 'src': [a, b]} for w, (_, a, b) in zip(sw, seg)]
         out.append({'id': pid, 'text': text, 't0': ws[0]['t0'], 't1': ws[-1]['t1'], 'words': ws, 'shift': shift})
         shift += HOLD.get(pid, 0)
     assert i == len(W), (i, len(W))

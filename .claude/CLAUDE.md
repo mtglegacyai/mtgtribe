@@ -197,9 +197,9 @@ photo in the dashboard's welcome (a laptop cover, it plays in the pop-up phone; 
 re-record the screen (`record.js`) when the site changes a lot, the voice stays. **Cover (MTG, 1 Dec 2026):** the free ChatGPT's
 thumbnail ("beating you 10/10"), kept in `tools/site-tour/cover/chatgpt/`; live as a placeholder with a small "Video coming soon" label
 (`python3 tools/site-tour/dashcard.py soon`; no video structured data or sitemap entry until the video exists). **MTG pre-approved the
-rest (1 Dec 2026):** "Once I have HeyGen credits, finish and publish the video, tell me when it is live." So on 4 Dec (reminder set): one
-V3 request with `script.py`'s text, re-time, re-record, render, mix, every check, then `dashcard.py live SECONDS DATE`, the mp4 in
-`dashboard/media/`, publish, check live, and tell him with the link. The same job fixed the dashboard's "Active income streams" (7) and
+rest (1 Dec 2026):** "Once I have HeyGen credits, finish and publish the video, tell me when it is live." **Live since 4 Dec 2026**
+(4:04, one V3 request; `dashboard/media/mtg-tribe-site-tour.mp4`). His voice take is kept privately in R2 (`prenet-media/site-tour/`):
+when the site changes a lot, re-record the screen and render again with it, no new credits (`tools/site-tour/README.md`). The same job fixed the dashboard's "Active income streams" (7) and
 BitcoinWealthPays.com "Stream #5 guide".
 
 ## The favicon is the MTG TRIBE logo (MTG, 28 Nov 2026)

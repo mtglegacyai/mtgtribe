@@ -1,0 +1,16 @@
+{
+ "slug": "twitch",
+ "name": "Twitch",
+ "buy": "https://app.movemint.world/buy/twitch",
+ "ios": "",
+ "join": "https://app.movemint.world/join/twitch",
+ "group": "",
+ "socials": {
+  "tiktok": "https://www.tiktok.com/@dmgord",
+  "facebook": "https://www.facebook.com/llerrod.nitram",
+  "telegram": "https://t.me/twitchie01",
+  "instagram": "https://www.instagram.com/martingordon905/"
+ },
+ "photo": true,
+ "ordered": "2026-12-04, via the order form. Dorrell M Gordon (MoveMint shows 'Dorrell M Gordon' on his buy and join links). Pays $30 in USDT BEP20 once built. The link he gave as his iPhone app invite is his app.movemint.world/join/twitch link, so it is used as `join` (Android and web); no iPhone code yet. His Facebook share link opens facebook.com/llerrod.nitram; TikTok and Instagram tracking parameters removed. No WhatsApp group or YouTube. Photo sent by MTG. WhatsApp number given but not shown unless he agrees. All links checked live 4 Dec 2026."
+}

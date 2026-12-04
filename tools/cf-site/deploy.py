@@ -5,7 +5,8 @@
   python3 tools/cf-site/deploy.py SITE worker     upload worker.js with its bucket binding
   python3 tools/cf-site/deploy.py SITE routes     send APEX and www.APEX to the worker
   python3 tools/cf-site/deploy.py SITE forward-off / forward-on   switch the temporary forward to mtgtribe.com off (or back on)
-  SITE: bwp (bitcoinwealthpays.com) or cbpus (clickbaitpaysus.com)
+  python3 tools/cf-site/deploy.py SITE bucket / preview   create the private bucket / the private preview host (mtgtribe)
+  SITE: bwp (bitcoinwealthpays.com), cbpus (clickbaitpaysus.com) or mtgtribe (mtgtribe.com: preview and standby copy only)
 
 The files are the repo's main branch (git ls-tree origin/main; CF_REF=origin/<branch> publishes a branch), so run `git fetch` first. After every /bw or /cbp
 build and its pull request, run `sync` for that site. The API token is the one saved on MTG's Default cloud environment."""
@@ -18,6 +19,11 @@ SITES = {
                 bucket='bitcoinwealthpays-site', worker='bitcoinwealthpays-site', repo='/home/user/bitcoinwealthpays'),
     'cbpus': dict(apex='clickbaitpaysus.com', account='b230d3c389ad52e95d275c1ede82d422', zone='fcc4509e7c648b15fecf69829971a0dc',
                   bucket='clickbaitpaysus-site', worker='clickbaitpaysus-site', repo='/home/user/clickbaitpays'),
+    # mtgtribe.com (4 Dec 2026): GitHub Pages stays the live host; this is the private preview (preview.mtgtribe.com, never indexed)
+    # and the standby copy that takes over with `routes` if GitHub ever fails. exclude = _config.yml's exclude list.
+    'mtgtribe': dict(apex='mtgtribe.com', account='8d9ff9dc58dffd8b2e6c4cf78df823f3', zone='a3af20362333d2fee2da2a568225d697',
+                     bucket='mtgtribe-site', worker='mtgtribe-site', repo='/home/user/mtgtribe', preview='preview.mtgtribe.com',
+                     exclude=('tools/', 'jetup/media/', 'altruva/media/', 'mint/media/', 'Gemfile', 'node_modules/', 'vendor/')),
 }
 SKIP = {'CNAME', 'README.md', 'LICENSE'}
 # What to publish: the repo's main branch, or CF_REF=origin/<branch> while the MusaTheGiant account is offline and pull requests
@@ -36,12 +42,13 @@ def call(method, url, data=None, ctype='application/json'):
     return j
 
 
-def files(repo):
+def files(repo, exclude=()):
     out = subprocess.run(['git', '-C', repo, 'ls-tree', '-r', '-z', REF], capture_output=True, check=True).stdout.split(b'\0')
     res = {}
     for line in filter(None, out):
         meta, path = line.split(b'\t', 1); path = path.decode()
         if path in SKIP or any(seg.startswith(('.', '_')) for seg in path.split('/')): continue   # as GitHub Pages (Jekyll) leaves them out
+        if any(path == e.rstrip('/') or path.startswith(e) for e in exclude): continue                 # the site's own _config.yml exclude
         res[path] = meta.split()[2].decode()
     return res
 
@@ -62,7 +69,7 @@ def stored(c):
 def main():
     site, step = sys.argv[1], sys.argv[2]; c = SITES[site]
     if step in ('dry', 'sync'):
-        want = files(c['repo']); have = stored(c) if step == 'sync' else {}
+        want = files(c['repo'], c.get('exclude', ())); have = stored(c) if step == 'sync' else {}
         todo = []
         for k, sha in sorted(want.items()):
             data = blob(c['repo'], sha)
@@ -83,6 +90,7 @@ def main():
         code = (Path(__file__).parent / 'worker.js').read_text()
         meta = {'main_module': 'worker.js', 'compatibility_date': '2026-11-01',
                 'bindings': [{'type': 'r2_bucket', 'name': 'SITE', 'bucket_name': c['bucket']}, {'type': 'plain_text', 'name': 'APEX', 'text': c['apex']}]}
+        if c.get('preview'): meta['bindings'].append({'type': 'plain_text', 'name': 'PREVIEW', 'text': c['preview']})
         b = 'cfsite' + hashlib.md5(code.encode()).hexdigest()
         body = (f'--{b}\r\nContent-Disposition: form-data; name="metadata"\r\nContent-Type: application/json\r\n\r\n{json.dumps(meta)}\r\n'
                 f'--{b}\r\nContent-Disposition: form-data; name="worker.js"; filename="worker.js"\r\nContent-Type: application/javascript+module\r\n\r\n{code}\r\n--{b}--\r\n').encode()
@@ -94,6 +102,20 @@ def main():
             if pat in have and have[pat].get('script') == c['worker']: print('route ok', pat); continue
             r = call('POST', f"{API}/zones/{c['zone']}/workers/routes", {'pattern': pat, 'script': c['worker']})
             print('route', pat, 'added' if r.get('success') else r.get('errors'))
+    elif step == 'bucket':
+        r = call('POST', f"{API}/accounts/{c['account']}/r2/buckets", {'name': c['bucket']})
+        print('bucket', c['bucket'], 'created' if r.get('success') else r.get('errors'))
+    elif step == 'preview':                       # the private preview host: an originless proxied record and a route to the worker
+        host = c['preview']; have = call('GET', f"{API}/zones/{c['zone']}/dns_records?name={host}").get('result') or []
+        if not have:
+            r = call('POST', f"{API}/zones/{c['zone']}/dns_records", {'type': 'AAAA', 'name': host, 'content': '100::', 'proxied': True,
+                     'comment': 'private preview and standby copy of the site (Worker), never indexed'})
+            print('dns', host, 'added' if r.get('success') else r.get('errors'))
+        routes = {x['pattern'] for x in call('GET', f"{API}/zones/{c['zone']}/workers/routes").get('result') or []}
+        if f'{host}/*' not in routes:
+            r = call('POST', f"{API}/zones/{c['zone']}/workers/routes", {'pattern': f'{host}/*', 'script': c['worker']})
+            print('route', f'{host}/*', 'added' if r.get('success') else r.get('errors'))
+        else: print('route ok', f'{host}/*')
     elif step in ('forward-off', 'forward-on'):
         rs = [x for x in call('GET', f"{API}/zones/{c['zone']}/rulesets")['result'] if x['phase'] == 'http_request_dynamic_redirect']
         for s in rs:

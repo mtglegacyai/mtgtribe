@@ -158,7 +158,7 @@ MY_STREAMS = [
     dict(key='prenet', name='PRENET', tag='Join free, be in position before the next big trend', img='prenet-tile.webp', w=640, h=382, accent='gold',
          line='One free sign-up places you in four team structures at once: Matrix, Unilevel, Binary and the Global Line. Build your network now, and new projects, like AI tools from NEX Generation Systems, plug in later when you opt in. Timing counts: the sooner you join, the more people join after you. MTG\'s full guide shows what it is, how it works and how to join free.',
          facts=['Free sign-up, 4 structures', 'Is it legit? The facts', 'Join free with MTG'],
-         cta='Open The PRENET Guide', url=PRENET, ext=False, menu='PRENET', sub='Join free, get in early', icon='sparkles'),
+         cta='Join PRENET Free With MTG', url=PRENET, ext=False, menu='PRENET', sub='Join free, get in early', icon='sparkles'),
     dict(key='movemint', name='MoveMint', tag='Hold MINT, get stocks dropped in your wallet', img='movemint-tile.webp', w=640, h=382, accent='lime',
          line='Hold MINT on Solana and a share of every trade\'s fee lands in your own wallet as tokenized stocks from 20+ companies, plus gold, silver and cash. Nothing to claim, sell any time.',
          facts=['Tokenized stocks, gold, silver', '+20% MINT with an invite', 'Videos and 4 simple steps'],

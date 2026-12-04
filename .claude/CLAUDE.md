@@ -85,9 +85,12 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
   every screen size** (MTG, 3 Dec 2026: "the same menu ... even on the bigger screen"): `prenet/_build/menu.py`, `menu.css`, `menu.js`.
   The guide offers PRENET's business presentation as a download (section `#presentation`, `/prenet/pdf/`), and the menu has Log In To
   PRENET (https://prenet.world/login): `tools/prenet/README.md`.
-  **Every PRENET menu item and stream-list link opens the guide** (MTG, 4 Dec 2026: "Link the PRENET income stream menu item to this link
-  https://mtgtribe.com/prenet/what-is-prenet/ across all my websites"): the dashboard menu, the footers, `streams.json` (so musathegiant.com),
-  `MY_STREAMS` (/cbp, "Open The PRENET Guide"), `NAV` (/bw), musathegiant.com/dashboard.html. Join buttons stay join buttons.
+  **The "Join PRENET free with MTG" card buttons open the guide** (MTG, 4 Dec 2026, correcting his first message: "a CTA button that says
+  join prenet free with MTG, the button on the card, not on the menu item itself ... so that all the menu items work the same. It's only
+  when people click on the CTA buttons for that income stream that they need to be redirected to the page of that income stream"): the
+  mtgtribe.com and musathegiant.com dashboard cards, musathegiant.com's home card (`streams.json`), the /cbp My Income Streams card. The
+  dashboard menu items jump to the card, like every other stream. Stream links that open each stream's page (the footers, the /cbp and /bw
+  More From MTG menus) open the guide, like the other streams' links.
 - **The count on /prenet stays 100,000+** (MTG, 3 Dec 2026, when his back office showed about 92,900: "I'm confident that by the end
   of this week, that number will be over 100,000 users. So leave it like that."). Do not raise it again.
 - **PRENET posts (MTG, 3 Dec 2026: "do what is best ... use your intuition"):** short 9:16 videos without voice, one a day, one true

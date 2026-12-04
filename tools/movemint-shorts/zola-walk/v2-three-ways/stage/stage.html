@@ -1,0 +1,396 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Anton';src:url(Anton-Regular.ttf)}
+@font-face{font-family:'Pop';font-weight:700;src:url(Poppins-Bold.ttf)}
+@font-face{font-family:'Pop';font-weight:600;src:url(Poppins-SemiBold.ttf)}
+@font-face{font-family:'Mont';font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#020807}
+body{position:relative;color:#fff;font-family:'Pop','Noto Color Emoji',sans-serif}
+.e{font-family:'Noto Color Emoji';font-weight:400;-webkit-text-fill-color:initial}
+#avw{position:absolute;inset:0;overflow:hidden}
+#av{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 34%}
+#gT{position:absolute;left:0;top:0;width:1080px;height:640px;background:linear-gradient(180deg,rgba(2,14,14,.86),rgba(2,14,14,.62) 300px,rgba(2,14,14,0))}
+#gB{position:absolute;left:0;bottom:0;width:1080px;height:1100px;background:linear-gradient(0deg,rgba(2,12,12,.92),rgba(2,12,12,.78) 420px,rgba(2,12,12,.35) 760px,rgba(2,12,12,0))}
+#dim{position:absolute;inset:0;background:#020a0a;opacity:0}
+.gold{background:linear-gradient(180deg,#fffbe8,#ffe07a 40%,#ffc23d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.teal{background:linear-gradient(90deg,#7ff5ea,#19c4c4 60%,#cbfb61);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* hook (frame 0 is the thumbnail) */
+#hook{position:absolute;left:0;top:104px;width:1080px;text-align:center}
+#hook div{font-family:'Anton','Noto Color Emoji';text-transform:uppercase;white-space:nowrap;line-height:1.0;text-shadow:0 8px 30px rgba(0,0,0,.75)}
+#hook .h1{font-size:176px}
+#hook .h2{font-size:104px;color:#fff}
+#hook .h3{font-size:104px;color:#fff}
+#hook .e{font-size:88px;margin-left:14px;vertical-align:8px;display:inline-block}
+/* title zone */
+#tz{position:absolute;left:0;top:150px;width:1080px;height:250px;perspective:900px}
+#tz .st{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform-origin:50% 50%;opacity:0}
+.sm{font:700 40px 'Pop';color:#7ff5ea;letter-spacing:4px;text-transform:uppercase;margin-bottom:4px;text-shadow:0 0 14px #000,0 3px 10px #000}
+.bg{font-family:'Anton','Noto Color Emoji';font-size:112px;line-height:1.02;text-transform:uppercase;white-space:nowrap;text-shadow:0 8px 28px rgba(0,0,0,.7)}
+.bg .e{font-size:92px;margin-left:14px;vertical-align:6px;display:inline-block}
+/* shared panel */
+.pn{position:absolute;left:74px;top:800px;width:932px;height:560px;border-radius:40px;background:linear-gradient(180deg,rgba(10,36,38,.94),rgba(4,18,20,.96));border:3px solid rgba(25,196,196,.7);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 50px rgba(25,196,196,.28),inset 0 1px 0 rgba(255,255,255,.12);opacity:0;overflow:hidden}
+.pn .hd{position:absolute;left:34px;top:24px;font:700 36px 'Pop';display:flex;align-items:center;gap:12px;color:#eafffd}
+.pn .hd .e{font-size:40px}
+.ab{position:absolute}
+.chip{position:absolute;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;font:700 32px 'Pop';white-space:nowrap}
+.tick{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#cbfb61;color:#03110d;font:900 24px 'Mont'}
+/* trio badges */
+.bd{position:absolute;top:820px;width:300px;height:330px;border-radius:36px;background:linear-gradient(180deg,rgba(10,36,38,.95),rgba(4,18,20,.97));border:3px solid rgba(25,196,196,.75);box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 40px rgba(25,196,196,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
+.bd .no{position:absolute;left:18px;top:18px;width:62px;height:62px;border-radius:50%;background:linear-gradient(180deg,#fff0b8,#ffc23d);color:#3a2600;font:400 40px/62px 'Anton';text-align:center}
+.bd .ic{font-size:112px;line-height:1.1}
+.bd b{font:400 70px/1 'Anton';text-transform:uppercase;margin-top:10px}
+.bd .ok{position:absolute;right:16px;top:16px;width:66px;height:66px;font-size:40px;opacity:0}
+/* way 1: trades, fee pool, what it buys, wallets */
+#w1a .trk{position:absolute;left:0;right:0;top:92px;height:64px;border-top:2px dashed rgba(127,245,234,.18);border-bottom:2px dashed rgba(127,245,234,.18)}
+.tr{position:absolute;top:8px;height:46px;padding:0 22px;font:700 26px/46px 'Pop';border-radius:999px;white-space:nowrap}
+.tr.b{background:rgba(203,251,97,.16);color:#cbfb61;border:2px solid rgba(203,251,97,.5)}
+.tr.s{background:rgba(255,143,177,.14);color:#ffb3c8;border:2px solid rgba(255,143,177,.45)}
+#pot{position:absolute;left:356px;top:176px;width:220px;height:140px;border-radius:20px 20px 60px 60px;border:4px solid rgba(255,213,107,.85);background:rgba(255,213,107,.06);overflow:hidden;box-shadow:0 0 30px rgba(255,213,107,.2)}
+#potf{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#ffe07a,#d9a53a)}
+#potl{position:absolute;left:0;right:0;top:46px;text-align:center;font:400 40px 'Anton';color:#fff;text-transform:uppercase;text-shadow:0 3px 10px rgba(0,0,0,.7);letter-spacing:1px}
+.fc{position:absolute;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#ffc23d 60%,#b37a10);box-shadow:0 0 12px rgba(255,213,107,.8);font:700 18px/34px 'Pop';color:#5a3a00;text-align:center}
+.it{position:absolute;top:338px;width:200px;height:64px;border-radius:999px;background:linear-gradient(180deg,#123c3e,#062022);border:3px solid #ffd56b;display:flex;align-items:center;justify-content:center;gap:8px;font:400 34px/1 'Anton';text-transform:uppercase;opacity:0;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.it .e{font-size:34px}
+.wl{position:absolute;top:430px;width:200px;text-align:center;opacity:0}
+.wl .e{font-size:86px;line-height:1;display:block}
+.wl small{display:block;font:700 24px 'Pop';color:rgba(234,255,253,.75);margin-top:2px}
+.wl .plus{position:absolute;right:30px;top:-6px;opacity:0}
+/* way 1b: bigger hold, bigger share */
+.cl{position:absolute;bottom:72px;width:170px}
+.cl .bar{position:absolute;left:0;bottom:0;width:170px;border-radius:16px 16px 6px 6px;background:linear-gradient(180deg,#7ff5ea,#19c4c4 60%,#0b6f73);transform-origin:50% 100%;display:flex;align-items:flex-start;justify-content:center;padding-top:10px;font:400 36px 'Anton';color:#03201d}
+.cl .lb{position:absolute;left:-30px;right:-30px;bottom:-56px;text-align:center;font:700 28px 'Pop';color:#eafffd;white-space:nowrap}
+.sc{position:absolute;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#ffc23d 60%,#b37a10);box-shadow:0 0 14px rgba(255,213,107,.7);font-size:30px;line-height:56px;text-align:center;opacity:0}
+#w1b .ft{position:absolute;right:34px;top:28px;text-align:right;font:700 30px 'Pop';color:#cbfb61;opacity:0}
+/* way 2a: the link reaches a friend */
+#lnk{position:absolute;left:60px;right:60px;top:96px;height:92px;border-radius:999px;padding:4px;background:linear-gradient(90deg,#7ff5ea,#19c4c4 40%,#cbfb61 75%,#ffd56b)}
+#lnk div{height:84px;border-radius:999px;background:linear-gradient(180deg,#0b2a2a,#041212);display:flex;align-items:center;padding:0 30px;gap:14px;font:700 36px 'Pop';white-space:nowrap;overflow:hidden}
+#lnk .e{font-size:38px}
+#lnk .cur{display:inline-block;width:4px;height:42px;background:#cbfb61;margin-left:2px}
+#plane{position:absolute;left:0;top:0;font-size:80px;line-height:1;opacity:0;filter:drop-shadow(0 8px 20px rgba(0,0,0,.6))}
+#fr{position:absolute;left:356px;top:240px;width:220px;text-align:center;opacity:0}
+#fr .av{width:170px;height:170px;margin:0 auto;border-radius:50%;background:linear-gradient(180deg,#123c3e,#062022);border:4px solid #7ff5ea;font-size:100px;line-height:166px;box-shadow:0 0 40px rgba(127,245,234,.35)}
+#fr small{display:block;margin-top:8px;font:700 30px 'Pop';color:#eafffd}
+#frb{left:226px;top:470px;width:480px;height:66px;background:linear-gradient(90deg,#cbfb61,#7ff5ea);color:#03201d;opacity:0}
+/* way 2b: the fee split */
+#w2b .lbl{position:absolute;font:700 30px 'Pop';color:rgba(234,255,253,.85)}
+#buyb{position:absolute;left:36px;top:130px;width:860px;height:84px;border-radius:20px;background:linear-gradient(180deg,#7ff5ea,#19c4c4);display:flex;align-items:center;padding-left:28px;font:400 40px 'Anton';color:#03201d;text-transform:uppercase}
+#feep{position:absolute;top:130px;height:84px;border-radius:20px;background:linear-gradient(180deg,#fff0b8,#ffc23d);display:flex;align-items:center;justify-content:center;font:400 40px 'Anton';color:#3a2600;box-shadow:0 0 24px rgba(255,213,107,.55);overflow:hidden;white-space:nowrap}
+#feep .y{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,#e9ff9c,#9fdc1f);display:flex;align-items:center;justify-content:center;color:#122300;box-shadow:0 0 30px rgba(203,251,97,.9);overflow:hidden}
+#feel{left:36px;top:244px;opacity:0}
+.cn{position:absolute;top:388px;height:72px;padding:0 30px;border-radius:999px;font:400 44px/72px 'Anton';text-transform:uppercase;opacity:0;white-space:nowrap}
+#cSol{left:186px;background:linear-gradient(90deg,#9945ff,#19c4c4 55%,#14f195);color:#fff}
+#cOr{left:420px;top:398px;font:700 34px/52px 'Pop';color:rgba(234,255,253,.8);opacity:0;position:absolute}
+#cMint{left:500px;background:linear-gradient(180deg,#bafcf6,#19c4c4);color:#03201d}
+#evr{left:166px;top:478px;width:600px;height:60px;background:rgba(203,251,97,.14);border:2px solid rgba(203,251,97,.6);color:#cbfb61;opacity:0}
+/* way 2c: the 10 SOL example */
+.ex{position:absolute;left:30px;right:30px;height:124px;border-radius:26px;background:rgba(6,30,32,.9);border:3px solid rgba(127,245,234,.45);display:flex;align-items:center;justify-content:space-between;padding:0 34px;opacity:0}
+.ex span{font:700 32px 'Pop';color:rgba(234,255,253,.9)}
+.ex b{font:400 86px/1 'Anton';text-transform:uppercase}
+.ex.y{border:4px solid #cbfb61;box-shadow:0 0 40px rgba(203,251,97,.45)}
+.ex.y b{color:#cbfb61}
+.ar{position:absolute;left:446px;width:40px;height:40px;font:900 40px/40px 'Mont';color:#7ff5ea;text-align:center;opacity:0}
+#w2c .ft{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:600 25px 'Pop';color:rgba(234,255,253,.7);opacity:0}
+/* bonus */
+#bonus{position:absolute;left:0;top:800px;width:1080px;text-align:center;opacity:0}
+#bonus .bx{display:inline-block;padding:26px 70px 30px;border-radius:48px;background:linear-gradient(180deg,rgba(14,40,30,.95),rgba(4,18,14,.97));border:5px solid #ffd56b;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 70px rgba(255,213,107,.45)}
+#bonus .fd{font:700 34px 'Pop';color:#7ff5ea;letter-spacing:3px;text-transform:uppercase}
+#bonus .pc{font:400 210px/0.95 'Anton';display:block}
+#bonus .lb{font:400 80px/1 'Anton';text-transform:uppercase;color:#fff;display:block;margin-top:6px}
+#bonus .lb .e{font-size:68px;margin-left:12px;vertical-align:4px}
+#bonus .sb{margin-top:18px;font:700 36px 'Pop';color:#cbfb61;opacity:0}
+#bbar{position:relative;margin:22px auto 0;width:700px;height:74px;text-align:left}
+#bbar .base{position:absolute;left:0;top:0;height:74px;border-radius:37px 0 0 37px;background:linear-gradient(180deg,#7ff5ea,#19c4c4);display:flex;align-items:center;padding-left:26px;font:700 32px 'Pop';color:#03201d;white-space:nowrap;overflow:hidden}
+#bbar .ext{position:absolute;top:0;height:74px;border-radius:0 37px 37px 0;background:linear-gradient(180deg,#fff0b8,#ffc23d);display:flex;align-items:center;justify-content:center;font:700 32px 'Pop';color:#3a2600;white-space:nowrap;overflow:hidden;box-shadow:0 0 30px rgba(255,213,107,.6)}
+/* way 3a: the map walk */
+#w3a{background:linear-gradient(180deg,rgba(8,40,30,.95),rgba(4,22,18,.97))}
+#w3a .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(127,245,234,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(127,245,234,.07) 2px,transparent 2px);background-size:62px 62px}
+#w3a svg{position:absolute;left:0;top:0}
+#walker{position:absolute;left:0;top:0;font-size:84px;line-height:1;filter:drop-shadow(0 8px 16px rgba(0,0,0,.6))}
+#gemw{position:absolute;left:0;top:0;font-size:76px;line-height:1;opacity:0;filter:drop-shadow(0 0 22px rgba(127,245,234,.9))}
+.fp{position:absolute;font-size:34px;line-height:1;opacity:0}
+#ptc{position:absolute;right:26px;top:20px;height:66px;padding:0 26px;border-radius:999px;background:linear-gradient(180deg,#123c3e,#062022);border:3px solid #cbfb61;display:flex;align-items:center;gap:12px;font:700 30px 'Pop';color:#eafffd;opacity:0}
+#ptc b{font:400 40px 'Anton';color:#cbfb61;min-width:64px;text-align:right}
+.pp{position:absolute;font:400 44px 'Anton';color:#cbfb61;text-shadow:0 3px 10px rgba(0,0,0,.7);opacity:0}
+/* way 3b: points into MINT */
+#ptsB{position:absolute;left:40px;top:150px;width:330px;height:150px;border-radius:30px;background:linear-gradient(180deg,#123c3e,#062022);border:4px solid #cbfb61;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
+#ptsB .e{font-size:60px;line-height:1}
+#ptsB b{font:400 46px 'Anton';text-transform:uppercase;margin-top:6px}
+#arw{position:absolute;left:390px;top:200px;width:160px;height:50px}
+#mcoin{position:absolute;left:590px;top:110px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bafcf6,#19c4c4 38%,#0b6f73 72%,#043a3d);box-shadow:0 0 0 10px #c9d4d8,0 0 0 16px #6d8288,0 20px 60px rgba(0,0,0,.6),0 0 70px rgba(25,196,196,.55);display:flex;align-items:center;justify-content:center;opacity:0}
+#mcoin b{font:400 78px 'Anton';color:#eafffd;letter-spacing:3px;text-shadow:0 5px 0 #075154}
+#stamp{position:absolute;left:226px;top:400px;width:480px;height:96px;border-radius:24px;border:5px solid #cbfb61;color:#cbfb61;font:400 56px/86px 'Anton';text-transform:uppercase;text-align:center;opacity:0;background:rgba(203,251,97,.08)}
+/* way 3c: friends' points flow to you */
+.fd{position:absolute;top:44px;width:170px;text-align:center;opacity:0}
+.fd .av{width:130px;height:130px;margin:0 auto;border-radius:50%;background:linear-gradient(180deg,#123c3e,#062022);border:3px solid #7ff5ea;font-size:76px;line-height:126px}
+.fd small{display:block;font:700 24px 'Pop';color:rgba(234,255,253,.8);margin-top:4px}
+#you{position:absolute;left:120px;top:330px;width:220px;text-align:center;opacity:0}
+#you .av{width:150px;height:150px;margin:0 auto;border-radius:50%;background:linear-gradient(180deg,#fff0b8,#ffc23d);border:4px solid #fff;font:400 50px/142px 'Anton';color:#3a2600;box-shadow:0 0 50px rgba(255,213,107,.6)}
+#pct{position:absolute;left:380px;top:366px;height:78px;padding:0 30px;border-radius:999px;background:linear-gradient(90deg,#cbfb61,#7ff5ea);color:#03201d;font:400 50px/78px 'Anton';opacity:0;white-space:nowrap}
+.dt{position:absolute;width:20px;height:20px;border-radius:50%;background:#cbfb61;box-shadow:0 0 12px #cbfb61;opacity:0}
+#conf{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+/* captions */
+#cap{position:absolute;left:0;width:1080px;top:1378px;display:flex;justify-content:center;align-items:baseline;white-space:nowrap}
+#cap .w{display:inline-block;font:900 76px/1 'Mont';text-transform:uppercase;color:#fff;-webkit-text-stroke:13px #021310;paint-order:stroke fill;text-shadow:0 8px 24px rgba(0,0,0,.7);margin:0 14px;transform-origin:50% 80%}
+#cap .w.k{color:#ffd56b}#cap .w.on{color:#7ff5ea}
+#cap .em{display:inline-block;font:400 66px 'Noto Color Emoji';margin-left:-2px;vertical-align:4px}
+/* link pill, always on screen */
+#pillw{position:absolute;left:0;top:0;display:flex;align-items:center;gap:12px;transform-origin:50% 50%}
+#hand{font-size:62px;line-height:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+#pill{position:relative;border-radius:999px;padding:4px;background:linear-gradient(90deg,#7ff5ea,#19c4c4 40%,#cbfb61 75%,#ffd56b)}
+#pin{position:relative;overflow:hidden;border-radius:999px;background:linear-gradient(180deg,#0b2a2a,#041212);padding:10px 36px 13px;font:700 50px 'Pop';white-space:nowrap}
+#pin span.on{color:#cbfb61;text-shadow:0 0 18px rgba(203,251,97,.8)}
+#shine{position:absolute;top:-20%;bottom:-20%;width:120px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg)}
+#ripple{position:absolute;left:50%;top:50%;border-radius:999px;border:5px solid #cbfb61;opacity:0}
+/* end card */
+#end{position:absolute;left:0;top:300px;width:1080px;text-align:center;opacity:0}
+#end img{width:210px;height:210px;border-radius:50%;box-shadow:0 0 60px rgba(25,196,196,.6)}
+#end .l1{margin-top:34px;font:400 120px/1.04 'Anton','Noto Color Emoji';text-transform:uppercase;color:#fff;text-shadow:0 8px 26px rgba(0,0,0,.8)}
+#end .l1 .e{font-size:96px;margin-left:12px;vertical-align:8px}
+#end .l3{margin-top:26px;font:600 40px 'Pop';color:rgba(234,255,253,.85)}
+</style></head><body>
+<div id="avw"><img id="av"></div>
+<div id="gT"></div><div id="gB"></div><div id="dim"></div>
+<div id="hook"><div class="h1"><span class="gold">3 Ways</span></div><div class="h2">MoveMint</div><div class="h3">Rewards You<span class="e">🎁</span></div></div>
+<div id="tz"></div>
+<div class="bd" id="bd0" style="left:60px"><div class="no">1</div><div class="ic e">🪙</div><b>Hold</b><span class="tick ok">✓</span></div>
+<div class="bd" id="bd1" style="left:390px"><div class="no">2</div><div class="ic e">🔗</div><b>Share</b><span class="tick ok">✓</span></div>
+<div class="bd" id="bd2" style="left:720px"><div class="no">3</div><div class="ic e">👟</div><b>Move</b><span class="tick ok">✓</span></div>
+
+<div class="pn" id="w1a"><div class="hd"><span class="e">⇄</span>Every MINT Trade</div><div class="trk" id="trk"></div>
+ <div id="pot"><div id="potf"></div><div id="potl">Fees</div></div><div id="fcs"></div>
+ <div class="it" id="it0" style="left:22px"><span class="e">📈</span>Stocks</div><div class="it" id="it1" style="left:248px"><span class="e">🥇</span>Gold</div>
+ <div class="it" id="it2" style="left:474px"><span class="e">🥈</span>Silver</div><div class="it" id="it3" style="left:700px"><span class="e">💵</span>Cash</div>
+ <div class="wl" id="wl0" style="left:66px"><span class="e">👛</span><small>Holder</small><span class="tick plus">✓</span></div>
+ <div class="wl" id="wl1" style="left:366px"><span class="e">👛</span><small>Holder</small><span class="tick plus">✓</span></div>
+ <div class="wl" id="wl2" style="left:666px"><span class="e">👛</span><small>Holder</small><span class="tick plus">✓</span></div></div>
+
+<div class="pn" id="w1b"><div class="hd"><span class="e">🪙</span>MINT Held</div>
+ <div class="cl" id="cl0" style="left:90px"><div class="bar" style="height:90px"></div><div class="lb">Hold</div></div>
+ <div class="cl" id="cl1" style="left:381px"><div class="bar" style="height:180px"></div><div class="lb">Hold More</div></div>
+ <div class="cl" id="cl2" style="left:672px"><div class="bar" style="height:300px"></div><div class="lb">Hold The Most</div></div>
+ <div id="scs"></div><div class="ft">Your share follows your hold</div></div>
+
+<div class="pn" id="w2a"><div class="hd"><span class="e">🔗</span>Your Buy Link</div>
+ <div id="lnk"><div><span class="e">🔗</span><span id="lnkt"></span><span class="cur"></span></div></div>
+ <div id="fr"><div class="av e">🙋‍♀️</div><small>Your Friend</small></div>
+ <div class="chip" id="frb">Buys MINT In The App<span class="e">🪙</span></div></div>
+<div id="plane" class="e">✈️</div>
+
+<div class="pn" id="w2b"><div class="lbl" style="left:36px;top:84px">Your friend's buy</div>
+ <div id="buyb">Their Buy</div><div id="feep"><span id="feet">10%</span><div class="y" id="fy">30% Yours</div></div>
+ <div class="lbl" id="feel">The app's fee, 10% of the buy</div>
+ <div class="cn" id="cSol">◎ SOL</div><div id="cOr">or</div><div class="cn" id="cMint">🪙 MINT</div>
+ <div class="chip" id="evr"><span class="e">♻️</span>On Every Buy They Make</div></div>
+
+<div class="pn" id="w2c">
+ <div class="ex" id="ex0" style="top:28px"><span>Your friend buys with</span><b>10 SOL</b></div><div class="ar" id="ar0" style="top:158px">↓</div>
+ <div class="ex" id="ex1" style="top:204px"><span>App fee, 10%</span><b>1 SOL</b></div><div class="ar" id="ar1" style="top:334px">↓</div>
+ <div class="ex y" id="ex2" style="top:380px"><span>Yours, 30% of the fee</span><b>0.3 SOL</b></div>
+ <div class="ft">Example from MoveMint's own video</div></div>
+
+<div id="bonus"><div class="bx"><div class="fd">For your friend</div><span class="pc gold">+20%</span><span class="lb">MINT Bonus<span class="e">🎁</span></span><div id="bbar"><div class="base">Their MINT</div><div class="ext">+20%</div></div><div class="sb">Once approved</div></div></div>
+
+<div class="pn" id="w3a"><div class="grid"></div>
+ <svg width="932" height="560" viewBox="0 0 932 560"><path id="road" d="M 60 470 C 220 470, 200 190, 420 250 S 690 470, 860 170" fill="none" stroke="rgba(203,251,97,.25)" stroke-width="44" stroke-linecap="round"/>
+ <path id="trail" d="M 60 470 C 220 470, 200 190, 420 250 S 690 470, 860 170" fill="none" stroke="#cbfb61" stroke-width="8" stroke-linecap="round" stroke-dasharray="4 22"/></svg>
+ <div id="fps"></div><div id="gemw" class="e">💎</div><div id="walker" class="e">🚶‍♀️</div>
+ <div id="ptc"><span class="e">✨</span>Mint Points<b id="ptn">0</b></div><div id="pps"></div></div>
+
+<div class="pn" id="w3b"><div class="hd"><span class="e">🔄</span>Turn Points Into MINT</div>
+ <div id="ptsB"><span class="e">✨</span><b>Mint Points</b></div>
+ <svg id="arw" viewBox="0 0 160 50"><path id="arp" d="M 4 25 L 140 25 M 118 6 L 144 25 L 118 44" fill="none" stroke="#cbfb61" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="260" stroke-dashoffset="260"/></svg>
+ <div id="mcoin"><b>MINT</b></div>
+ <div id="stamp">Once Approved ✓</div></div>
+
+<div class="pn" id="w3c"><div class="fd" id="fd0" style="left:80px"><div class="av e">🙋‍♀️</div><small>Friend</small></div>
+ <div class="fd" id="fd1" style="left:381px"><div class="av e">🧑</div><small>Friend</small></div>
+ <div class="fd" id="fd2" style="left:682px"><div class="av e">🙋‍♂️</div><small>Friend</small></div>
+ <div id="dts"></div>
+ <div id="you"><div class="av">YOU</div></div>
+ <div id="pct">+10% Of Their Points</div></div>
+
+<canvas id="conf" width="1080" height="1920"></canvas>
+<div id="end"><img src="logo.webp"><div class="l1">See You There<span class="e">👋</span></div><div class="l3">Every step by step video, free to watch</div></div>
+<div id="cap"></div>
+<div id="pillw"><span id="hand" class="e">👉</span><div id="pill"><div id="pin"><span id="p1">mtg</span><span id="p2">tribe</span><span id="p3">.com</span><span id="p4">/mint</span><div id="shine"></div></div><div id="ripple"></div></div></div>
+<script src="timeline.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const eb=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const sm=x=>{x=cl(x);return x*x*(3-2*x)};
+const env=(t,a,b,fi=.3,fo=.25)=>cl(Math.min((t-a)/fi,(b-t)/fo));
+const TL=window.TL,C=TL.cue;
+const mk=(par,cls,html,st)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html||'';Object.assign(d.style,st||{});par.appendChild(d);return d};
+// titles (auto-fit to 1000 px)
+const tz=$('#tz');
+TL.titles.forEach((s,i)=>{const d=document.createElement('div');d.className='st';d.id='st'+i;d.innerHTML=s.html;tz.appendChild(d)});
+// a panel slides in, holds, lifts away
+function panel(id,t,a,b){const e=$(id),o=env(t,a,b,.35,.3);e.style.opacity=o;
+ e.style.transform=`translateY(${(1-eo((t-a)/0.45))*120+eo((t-b+0.3)/0.3)*-60}px) scale(${0.92+0.08*eo((t-a)/0.45)})`;return o>0}
+function pop(e,t,t0,dur=.4){const a=(t-t0)/dur;e.style.opacity=t<t0?0:cl(a*2.5);return t<t0?0.3:eb(a)}
+// way 1 pieces
+const trk=$('#trk'),TR=[];for(let i=0;i<7;i++)TR.push(mk(trk,'tr '+(i%3==1?'s':'b'),i%3==1?'SELL':'BUY'));
+const FD=[];for(let k=0;k<14;k++)FD.push(C.fee+0.05+0.42*k);
+const fcs=$('#fcs'),FC=FD.map(()=>mk(fcs,'fc','%'));
+const scs=$('#scs'),SC=[];[[0,1],[1,2],[2,4]].forEach(([c,n])=>{for(let j=0;j<n;j++)SC.push({c,j,e:mk(scs,'sc e','📈')})});
+// way 3 pieces
+const road=$('#road'),RL=road.getTotalLength();
+const fps=$('#fps'),FP=[];for(let k=0;k<11;k++)FP.push(mk(fps,'fp e','👣'));
+const pps=$('#pps'),PP=[];for(let k=0;k<5;k++)PP.push(mk(pps,'pp',k==0?'+25':'+10'));
+const dts=$('#dts'),DT=[];for(let k=0;k<18;k++)DT.push(mk(dts,'dt'));
+// confetti (deterministic)
+const CF=[];let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+for(let i=0;i<110;i++)CF.push({a:rnd()*Math.PI*2,v:500+rnd()*900,c:['#ffd56b','#7ff5ea','#cbfb61','#ffffff','#19c4c4','#ff8fb1'][i%6],s:10+rnd()*14,r:rnd()*6,vr:(rnd()-.5)*14});
+const cx=$('#conf').getContext('2d');
+const BY=[1260,1080];
+function confetti(t){cx.clearRect(0,0,1080,1920);C.bursts.forEach((b,bi)=>{const a=t-b;if(a<0||a>2.2)return;
+ for(const p of CF){const x=540+Math.cos(p.a)*p.v*a*.9,y=BY[bi]+Math.sin(p.a)*p.v*a*.8+700*a*a;
+  cx.save();cx.globalAlpha=cl(1.6-a*.75);cx.translate(x,y);cx.rotate(p.r+p.vr*a);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()}})}
+const LINK='app.movemint.world/buy/you';
+const av=$('#av');let lastF=-1,fitted=false;
+window.R=async function(t){
+ if(!fitted){fitted=true;document.querySelectorAll('#tz .bg').forEach(b=>{let fs=112;b.parentNode.style.opacity=1;while(b.scrollWidth>1000&&fs>60){fs-=4;b.style.fontSize=fs+'px'}b.parentNode.style.opacity=0})}
+ const f=Math.min(Math.floor(t*TL.fps+1e-6),TL.avN-1);
+ if(f!==lastF){lastF=f;av.src=`av/f${String(f+1).padStart(5,'0')}.jpg`;await av.decode().catch(()=>{})}
+ const zp=TL.punch.reduce((m,p)=>t>=p[0]?p:m,[0,1]);const zk=eo((t-zp[0])/0.35);
+ const zprev=TL.punch.reduce((m,p,i,arr)=>p===zp&&i>0?arr[i-1][1]:m,1.0);
+ av.style.transform=`scale(${zprev+(zp[1]-zprev)*zk})`;
+ $('#dim').style.opacity=.62*sm((t-C.end)/0.5);
+ // hook
+ const hk=$('#hook'),hq=eo((t-C.hookOut)/0.35);hk.style.opacity=t<C.hookOut?1:1-hq;
+ hk.style.transform=`translateY(${-140*(t<C.hookOut?0:hq)}px) scale(${1+0.025*Math.sin(t*5)*(t>0.05?1:0)})`;
+ TL.titles.forEach((s,i)=>{const e=$('#st'+i),a=(t-s.t0)/0.32,b=(s.t1-t)/0.22;
+  if(t<s.t0||t>s.t1){e.style.opacity=0;return}
+  const k=a<1?eb(a):1;e.style.opacity=Math.min(cl(a*1.6),cl(b));e.style.transform=`rotateX(${(1-cl(a))*-80}deg) scale(${0.7+0.3*k})`;});
+ // trio badges: the three ways, then the recap with ticks
+ for(let i=0;i<3;i++){const e=$('#bd'+i);let o=0,s=1,y=0;
+  if(t>=C.tri0&&t<C.tri1+0.3){o=env(t,C.tri[i]-0.05,C.tri1,.15,.25);s=eb((t-C.tri[i]+0.05)/0.45);y=(1-eo((t-C.tri[i]+0.05)/0.4))*200}
+  else if(t>=C.rc0&&t<C.rc1+0.3){o=env(t,C.rc0+i*0.06,C.rc1,.2,.25);s=0.85+0.15*eb((t-C.rc0-i*0.06)/0.4)+0.06*Math.max(0,1-(t-C.rc[i])/0.3)*(t>=C.rc[i]?1:0);}
+  e.style.opacity=o;e.style.transform=`translateY(${y}px) scale(${Math.max(0.01,s)})`;
+  const ok=e.querySelector('.ok');const oa=(t-C.rc[i])/0.35;ok.style.opacity=t>=C.rc[i]&&t<C.rc1+0.3?cl(oa*2):0;ok.style.transform=`scale(${eb(oa)})`;
+  e.style.borderColor=(t>=C.rc[i]&&t<C.rc1+0.3)?'#cbfb61':'';}
+ // WAY 1a: trades pay a fee, the fees buy stocks, gold, silver and cash, dropped into holders' wallets
+ if(panel('#w1a',t,C.w1a0,C.w1a1)){
+  const tv=Math.max(0,t-C.trade+0.6);const ta=cl((t-C.trade+0.6)/0.3);
+  TR.forEach((e,i)=>{e.style.left=((tv*230+i*150)%1050-120)+'px';e.style.opacity=ta*(1-cl((t-C.drop)/0.4)*0.6)});
+  let n=0;FC.forEach((e,k)=>{const a=(t-FD[k])/0.55;if(t<FD[k]||a>1||FD[k]>C.feeEnd){e.style.opacity=0;if(a>1&&FD[k]<=C.feeEnd)n++;return}
+   e.style.opacity=1;e.style.left=(449+Math.sin(k*2.1)*30)+'px';e.style.top=(150+a*a*110)+'px';});
+  $('#potf').style.height=(Math.min(n,8)/8*100*0.85)+'%';
+  const pt=$('#pot');pt.style.opacity=1-cl((t-C.drop)/0.4);pt.style.boxShadow=t>=C.part&&t<C.drop?`0 0 ${40+20*Math.sin(t*9)}px rgba(255,213,107,.75)`:'';
+  pt.style.transform=`scale(${1+0.04*Math.max(0,1-(t-C.part)/0.3)*(t>=C.part?1:0)})`;
+  C.items.forEach((t0,i)=>{const e=$('#it'+i),a=(t-t0)/0.45;
+   if(t<t0){e.style.opacity=0;return}
+   const sx=466-100-[22,248,474,700][i],sy=246-338;   // from the pool's mouth to its spot in the row
+   let x=sx*(1-eo(a)),y=sy*(1-eo(a)),s=0.4+0.6*eb(a),o=cl(a*3);
+   const d=(t-C.drop-i*0.13)/0.45;  // then down into a holder's wallet
+   if(d>0){const wx=[66,366,666][i%3]+0-[22,248,474,700][i],wy=440-338;x=wx*eo(d);y=wy*eo(d);s=1-0.75*eo(d);o=1-cl((d-0.75)/0.25)}
+   e.style.opacity=o;e.style.transform=`translate(${x}px,${y}px) scale(${s})`;});
+  for(let w=0;w<3;w++){const e=$('#wl'+w),a=(t-C.drop+0.25-w*0.08)/0.4;e.style.opacity=t<C.drop-0.25?0:cl(a*2.5);
+   const hit=C.drop+0.4+[0,0.13,0.26][w];const hb=t>=hit?Math.max(0,1-(t-hit)/0.35):0;
+   e.style.transform=`translateY(${(1-eo(a))*60}px) scale(${1+0.14*hb})`;
+   const pl=e.querySelector('.plus'),pa=(t-hit)/0.3;pl.style.opacity=t<hit?0:cl(pa*2);pl.style.transform=`scale(${t<hit?0.3:eb(pa)})`;}
+ }
+ // WAY 1b: the more you hold, the bigger your share
+ if(panel('#w1b',t,C.w1b0,C.w1b1)){
+  for(let c=0;c<3;c++){const b=$('#cl'+c+' .bar'),a=(t-C.grow-c*0.12)/0.5;b.style.transform=`scaleY(${t<C.grow?0.02:Math.max(0.02,eb(a))})`}
+  const H=[90,180,300];let seen={};
+  SC.forEach(s=>{const t0=C.bigger+s.j*0.16+s.c*0.05,a=(t-t0)/0.4;const e=s.e;
+   const x=[90,381,672][s.c]+57,yb=560-72-H[s.c]-56-s.j*0;  // stack sideways then up
+   const col=s.j%2,row=Math.floor(s.j/2);const fx=x+(s.c==0?0:(col?32:-32)),fy=560-72-H[s.c]-60-row*58;
+   e.style.left=fx+'px';e.style.top=(fy-(1-eo(a))*260)+'px';e.style.opacity=t<t0?0:cl(a*3);});
+  const ft=$('#w1b .ft');ft.style.opacity=cl((t-C.sharelbl)/0.35);
+ }
+ // WAY 2a: your buy link reaches a friend, who buys MINT in the app
+ if(panel('#w2a',t,C.w2a0,C.w2a1)){
+  const nc=Math.round(LINK.length*cl((t-C.typ)/0.7));$('#lnkt').textContent=LINK.slice(0,nc);
+  $('.cur').style.opacity=Math.floor(t*3)%2?1:0.2;
+  const fr=$('#fr'),fa=(t-C.plane-0.35)/0.4;fr.style.opacity=t<C.plane?0:cl((t-C.plane)/0.3);fr.style.transform=`scale(${t<C.plane?0.5:0.7+0.3*eb((t-C.plane)/0.45)+0.1*Math.max(0,1-(t-C.plane-0.75)/0.3)*(t>C.plane+0.75?1:0)})`;
+  const fb=$('#frb'),fs=pop(fb,t,C.buys,.45);fb.style.transform=`scale(${fs})`;
+ }
+ const pl=$('#plane'),pa=(t-C.plane)/0.8;
+ if(pa>0&&pa<1&&t<C.w2a1){pl.style.opacity=1-cl((pa-0.8)/0.2);const x=74+300+pa*170,y=800+150+Math.sin(pa*Math.PI)*-60+pa*130;pl.style.left=x+'px';pl.style.top=y+'px';pl.style.transform=`rotate(${-20+pa*50}deg) scale(${1-pa*0.3})`}else pl.style.opacity=0;
+ // WAY 2b: the app keeps a 10% fee, 30% of that fee is yours
+ if(panel('#w2b',t,C.w2b0,C.w2b1)){
+  const ca=eo((t-C.cut)/0.6),fp=$('#feep');
+  const L0=36+860-86,W0=86,L1=36,W1=860;const tp=130+ca*170;
+  fp.style.left=(L0+(L1-L0)*ca)+'px';fp.style.width=(W0+(W1-W0)*ca)+'px';fp.style.top=tp+'px';
+  $('#buyb').style.width=(860-86-ca*0)+'px';$('#buyb').style.opacity=1-0.5*ca;
+  $('#feet').textContent=ca>0.5?'App fee':'10%';$('#feel').style.opacity=cl((t-C.cut-0.4)/0.3);$('#feel').style.top=(tp-40)+'px';
+  const ya=eo((t-C.yours30)/0.5),fy=$('#fy');fy.style.width=(W1*0.3*ya)+'px';fy.style.opacity=t<C.yours30?0:1;
+  fp.style.transform=`scale(${1+0.04*Math.max(0,1-(t-C.yours30)/0.35)*(t>=C.yours30?1:0)})`;
+  [['#cSol',C.sol],['#cMint',C.mint]].forEach(([id,t0])=>{const e=$(id);e.style.transform=`scale(${pop(e,t,t0)})`});
+  $('#cOr').style.opacity=cl((t-C.sol-0.3)/0.3);
+  const ev=$('#evr');ev.style.transform=`scale(${pop(ev,t,C.every,.45)})`;
+ }
+ // WAY 2c: the 10 SOL example
+ if(panel('#w2c',t,C.w2c0,C.w2c1)){
+  C.ex.forEach((t0,i)=>{const e=$('#ex'+i),a=(t-t0+0.08)/0.45;e.style.opacity=t<t0-0.08?0:cl(a*2.5);e.style.transform=`translateX(${(1-eo(a))*-240}px) scale(${0.9+0.1*eb(a)})`;
+   if(i<2){const ar=$('#ar'+i),aa=(t-C.ex[i+1]+0.3)/0.3;ar.style.opacity=cl(aa*2);ar.style.transform=`translateY(${(1-eo(aa))*-20}px)`}});
+  const y=$('#ex2');y.style.boxShadow=t>=C.exY?`0 0 ${50+25*Math.sin((t-C.exY)*8)}px rgba(203,251,97,.7)`:'';
+  $('#w2c .ft').style.opacity=cl((t-C.ex[0]-0.3)/0.4)*0.9;
+ }
+ // friend's bonus
+ const bo=$('#bonus'),ba=(t-C.bo0)/0.5;bo.style.opacity=env(t,C.bo0,C.bo1,.15,.3);bo.querySelector('.bx').style.transform=`scale(${t<C.bo0?0.3:eb(ba)}) rotate(${(1-eo(ba))*-8}deg)`;
+ bo.querySelector('.sb').style.opacity=cl((t-C.boSub)/0.35);
+ const cu=cl((t-C.boCnt)/0.6);bo.querySelector('.pc').textContent='+'+Math.round(20*eo(cu))+'%';
+ const bw=560*eo((t-C.boCnt+0.1)/0.5),ew=112*eb((t-C.boCnt-0.45)/0.5);
+ bo.querySelector('.base').style.width=bw+'px';const ex=bo.querySelector('.ext');ex.style.left=bw+'px';ex.style.width=Math.max(0,ew)+'px';ex.style.opacity=t<C.boCnt+0.45?0:1;
+ // WAY 3a: walk the MoveMint World, catch a treasure, collect Mint Points
+ if(panel('#w3a',t,C.w3a0,C.w3a1)){
+  const GEMP=0.55;let p;if(t<C.gem)p=GEMP*sm((t-C.walk0+0.3)/(C.gem-C.walk0+0.3));else p=GEMP+(1-GEMP)*sm((t-C.gem)/(C.walk1-C.gem));
+  p=cl(p);const pt=road.getPointAtLength(p*RL);
+  const wk=$('#walker');wk.style.left=(pt.x-40)+'px';wk.style.top=(pt.y-80+Math.abs(Math.sin(t*9))*-8)+'px';
+  $('#trail').style.strokeDashoffset=(-t*40).toFixed(1);
+  FP.forEach((e,k)=>{const q=(k+1)/12;if(p<q){e.style.opacity=0;return}const P=road.getPointAtLength(q*RL);e.style.left=(P.x-16)+'px';e.style.top=(P.y-16)+'px';e.style.opacity=0.75});
+  const gp=road.getPointAtLength(GEMP*RL),gw=$('#gemw');const ga=(t-C.gem+0.9)/0.4,gc=(t-C.gem)/0.5;
+  if(t<C.gem){gw.style.opacity=cl(ga*2);gw.style.left=(gp.x-38)+'px';gw.style.top=(gp.y-110+Math.sin(t*6)*8)+'px';gw.style.transform=`scale(${eb(ga)})`}
+  else{gw.style.opacity=1-cl(gc);gw.style.left=(gp.x-38+(800-gp.x)*eo(gc))+'px';gw.style.top=(gp.y-110+(30-gp.y+110)*eo(gc))+'px';gw.style.transform=`scale(${1-0.6*eo(gc)})`}
+  const pc=$('#ptc');pc.style.transform=`scale(${pop(pc,t,C.gem+0.1,.4)})`;
+  const PT=[C.gem+0.45,C.pts,C.pts+0.4,C.pts+0.8,C.pts+1.2],PV=[25,10,10,10,10];let tot=0;
+  PP.forEach((e,k)=>{const a=(t-PT[k])/0.8;if(t>=PT[k])tot+=PV[k];if(a<0||a>1||k==0){e.style.opacity=0;return}
+   e.style.opacity=1-cl((a-0.6)/0.4);e.style.left=(pt.x-10)+'px';e.style.top=(pt.y-110-a*90)+'px';});
+  $('#ptn').textContent=tot;
+ }
+ // WAY 3b: points can turn into MINT once approved
+ if(panel('#w3b',t,C.w3b0,C.w3b1)){
+  const pb=$('#ptsB');pb.style.transform=`scale(${pop(pb,t,C.w3b0+0.1,.4)})`;
+  $('#arp').style.strokeDashoffset=(260*(1-eo((t-C.arrow)/0.5))).toFixed(1);
+  $('#arw').style.transform=`translateX(${t>C.arrow+0.5?Math.sin((t-C.arrow)*6)*6:0}px)`;
+  const mc=$('#mcoin');const ms=pop(mc,t,C.coin,.5);mc.style.transform=`scale(${ms}) rotateY(${(1-eo((t-C.coin)/0.6))*180}deg)`;
+  const sp=$('#stamp'),sa=(t-C.stamp)/0.35;sp.style.opacity=t<C.stamp?0:cl(sa*3);sp.style.transform=`rotate(-4deg) scale(${t<C.stamp?2:2-eo(sa)})`;
+ }
+ // WAY 3c: 10% of the points your friends collect
+ if(panel('#w3c',t,C.w3c0,C.w3c1)){
+  for(let i=0;i<3;i++){const e=$('#fd'+i);e.style.transform=`translateY(${Math.abs(Math.sin(t*5+i))*-8}px) scale(${pop(e,t,C.w3c0+0.1+i*0.12,.4)})`}
+  const yu=$('#you');yu.style.transform=`scale(${pop(yu,t,C.w3c0+0.4,.4)*(1+0.05*Math.sin(t*6)*(t>C.flow?1:0))})`;
+  const pc=$('#pct');pc.style.transform=`scale(${pop(pc,t,C.pct,.45)})`;
+  DT.forEach((e,k)=>{const fi=k%3,t0=C.flow+Math.floor(k/3)*0.45+fi*0.15,a=(t-t0)/0.9;if(a<0||a>1){e.style.opacity=0;return}
+   const sx=[80,381,682][fi]+75,sy=190,ex=230,ey=400;e.style.opacity=Math.min(1,a*4,(1-a)*4);
+   e.style.left=(sx+(ex-sx)*sm(a)-10)+'px';e.style.top=(sy+(ey-sy)*a-10)+'px';});
+ }
+ confetti(t);
+ // captions
+ const cap=$('#cap');let html='';
+ for(const g of TL.caps){if(t>=g.t0&&t<g.t1){
+   html=g.w.map(w=>{const a=(t-w.a)/0.18;if(t<w.a)return '';const s=a<1?0.6+0.4*eb(a):1;
+     return `<span class="w${w.k?' k':''}${(t>=w.a&&t<w.b+0.08&&!w.k)?' on':''}" style="transform:scale(${s.toFixed(3)})">${w.w}</span>${w.em?`<span class="em" style="transform:scale(${s.toFixed(3)})">${w.em}</span>`:''}`}).join('');break}}
+ cap.innerHTML=html;cap.style.transform='';{const r=[...cap.children].reduce((s,e)=>s+e.offsetWidth+28,0);if(r>1010)cap.style.transform=`scale(${(1010/r).toFixed(3)})`;}
+ // the link pill: bottom band, then centre stage for the call to action
+ const pw=$('#pillw');
+ const k1=eo((t-C.cta)/0.55);const y0=1515,y1=1080;const sc=1+0.32*k1+0.05*Math.max(0,1-((t-C.tap)/0.3))*(t>=C.tap?1:0);
+ const yy=y0+(y1-y0)*k1;
+ pw.style.left=(540-pw.offsetWidth/2)+'px';pw.style.top=(yy-pw.offsetHeight/2)+'px';pw.style.transform=`scale(${sc})`;
+ $('#hand').style.transform=`translateX(${Math.sin(t*7)*10}px)`;
+ const sp=((t%2.6)/2.6);$('#shine').style.left=(-160+sp*1100)+'px';
+ ['p1','p2','p3','p4'].forEach((id,i)=>{$('#'+id).className=(t>=C.spell[i]&&t<C.spellEnd)||(t>=C.end+0.2)?'on':''});
+ const rp=$('#ripple'),ra=(t-C.tap)/0.7;
+ if(ra>0&&ra<1){rp.style.opacity=1-ra;const w=pw.offsetWidth*(1+ra*0.5),h=110*(1+ra*1.2);rp.style.width=w+'px';rp.style.height=h+'px';rp.style.marginLeft=(-w/2+20)+'px';rp.style.marginTop=(-h/2)+'px'}else rp.style.opacity=0;
+ const en=$('#end');en.style.opacity=cl((t-C.end)/0.4);en.style.transform=`translateY(${(1-eo((t-C.end)/0.5))*60}px)`;
+ return true;
+};
+document.fonts.ready.then(()=>{window.READY=true});
+</script></body></html>

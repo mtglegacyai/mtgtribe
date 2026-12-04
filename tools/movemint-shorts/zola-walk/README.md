@@ -61,3 +61,5 @@ a thumbnail (`tools/youtube-thumbnails/zola-*`) and a posting pack (`POSTING-PAC
 15 s on, so captions, graphics and sounds would land early (the lips follow the audio and were fine).
 `v2-three-ways/fixwords.py` shifts every word by a rolling median of Whisper medium's offsets; then
 `qa/mouthsheet.py` must show each word's yellow frame where its sound starts. Run it on every new voice before `gen_tl.py`.
+
+**Telegram is a status (MTG, 4 Dec 2026):** one short line and one CTA link, never a long channel post.

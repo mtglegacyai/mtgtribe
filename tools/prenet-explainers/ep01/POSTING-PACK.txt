@@ -1,7 +1,8 @@
 PRENET EXPLAINER 1: "Build Your Team Before The Opportunity Launches" (4 Dec 2026, approved by MTG: "Perfect")
 Video: 52 s, MTG's avatar in a gold circle, V3 voice. Files: PRENET-Explainer-1-9x16.mp4 (TikTok, Reels, Shorts, Facebook,
 Telegram, WhatsApp) and PRENET-Explainer-1-16x9.mp4 (YouTube). YouTube thumbnail: tools/youtube-thumbnails/prenet-explainer-01/thumbnail.jpg.
-Vertical cover: the first frame (the hook). Member count as in the video: close to 100,000 (back office 92,890 on 3 Dec 2026).
+Vertical cover (TikTok, Instagram Reels, Facebook Reels): tools/youtube-thumbnails/prenet-explainer-01/cover-9x16.jpg (1080 x 1920; the
+headline, MTG and the cards sit in the middle 3:4 part that TikTok's profile grid shows). YouTube Shorts takes a frame of the video, not an upload: pick the first frame. Member count as in the video: close to 100,000 (back office 92,890 on 3 Dec 2026).
 Every link carries ?utm_source=<platform> so the Source column of the PRENET Leads Sheet shows where each lead came from.
 
 ===== YOUTUBE (16:9 video + thumbnail.jpg) =====
@@ -103,7 +104,7 @@ MTG 👑 | Your Digital Architect
 
 #PRENET #PreLaunch #Shorts
 
-===== TIKTOK (9:16 video, cover: first frame; links are not clickable: link in bio) =====
+===== TIKTOK (9:16 video; cover: Edit cover, then Upload, cover-9x16.jpg; links are not clickable: link in bio) =====
 
 Every new company makes you start from zero. 😩 PRENET flips that.
 
@@ -126,7 +127,7 @@ MTG 👑 | Your Digital Architect
 
 #PRENET #PreLaunch #BuildYourTeam #MTGTribe #SouthAfrica
 
-===== INSTAGRAM REELS (9:16 video; link in bio) =====
+===== INSTAGRAM REELS (9:16 video; cover: Edit cover, Add from camera roll, cover-9x16.jpg; link in bio) =====
 
 What if your team was ready BEFORE the next big opportunity launches? 🤔
 
@@ -149,7 +150,7 @@ MTG 👑 | Your Digital Architect
 
 #PRENET #PreLaunch #BuildYourTeam #MTGTribe
 
-===== FACEBOOK REELS (9:16 video) =====
+===== FACEBOOK REELS (9:16 video; cover: cover-9x16.jpg) =====
 
 New company, new team, same contacts, same doubts. 😩 Sound familiar?
 

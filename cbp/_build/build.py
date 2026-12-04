@@ -88,8 +88,9 @@ V = {
     'e1': dict(label='Explainer', title='Got a link? Get it seen', short='Promote your link', src='got-a-link', secs=273, up='2026-11-30T05:00:00+02:00',
                # motion graphics in MTG's V3 voice, approved 30 Nov 2026 ("Approved, put it live"); 16:9
                line='Put any program in front of real people, and get paid while you do.'),
-    'e2': dict(label='Explainer', title='How to join ClickBaitPays', short='How to join', status='soon',
-               line='Free sign-up through a member\'s link, the house rules and your first steps.'),
+    'e2': dict(label='Explainer', title='How to join ClickBaitPays', short='How to join', src='how-to-join', secs=366, up='2026-12-03T21:30:00+02:00',
+               # motion graphics and MTG's own registration form on his phone, his V3 voice over every field, approved 3 Dec 2026; 16:9
+               line='The real sign-up form, field by field, the house rules and the one rule most people miss.'),
     'e3': dict(label='Explainer', title='Levels, activation and earnings', short='The levels', status='soon',
                line='Seven levels, one activation per level, and what each click pays.'),
     'e4': dict(label='Explainer', title='The 12 + 7 timeline', short='12 + 7 timeline', status='soon',
@@ -148,16 +149,16 @@ STREAMS = [
 # They are what a member can promote here: ClickBaitPays itself cannot be (everyone watching the ads is already in).
 # ref=True: the button carries MTG's referral link straight to the program (rel="sponsored").
 AUREUS = 'https://www.aureus.africa/mtglegacy'     # Aureus Alliance Holdings (Aureus Africa): gold mining shares; MTG's link
-PRENET = 'https://prenet.world/ref/mtg'            # PRENET: MTG's newest income stream (26 Nov 2026), his referral link; guide coming at mtgtribe.com/prenet
+PRENET = HUB + '/prenet/what-is-prenet/'         # PRENET: MTG's guide What Is PRENET? (MTG, 4 Dec 2026: the menu item links here on every site)
 MY_STREAMS = [
     dict(key='bellver', name='BellverCards', tag='The crypto cards that can pay your bills', img='bellver-card.webp', w=640, h=385, accent='gold',
          line='Spend your crypto like cash with your own card, and earn monthly rewards when the people you refer use theirs. MTG found it through an ad on ClickBaitPays.',
          facts=['Spend crypto like cash', 'Monthly rewards from your referrals', 'Order from $99'],
          cta='Open The BellverCards Guide', url='https://bellveraffiliates.com/', ext=True, menu='Bellver Cards', sub='Spend your crypto', icon='card'),
     dict(key='prenet', name='PRENET', tag='Join free, be in position before the next big trend', img='prenet-tile.webp', w=640, h=382, accent='gold',
-         line='One free sign-up places you in four team structures at once: Matrix, Unilevel, Binary and the Global Line. Build your network now, and new projects, like AI tools from NEX Generation Systems, plug in later when you opt in. Timing counts: the sooner you join, the more people join after you. MTG\'s full guide is coming soon at mtgtribe.com/prenet.',
-         facts=['Free sign-up, 4 structures', 'Full guide coming soon', 'Join with MTG\'s link'],
-         cta='Join PRENET Free With MTG', url=PRENET, ext=True, ref=True, menu='PRENET', sub='Join free, get in early', icon='sparkles'),
+         line='One free sign-up places you in four team structures at once: Matrix, Unilevel, Binary and the Global Line. Build your network now, and new projects, like AI tools from NEX Generation Systems, plug in later when you opt in. Timing counts: the sooner you join, the more people join after you. MTG\'s full guide shows what it is, how it works and how to join free.',
+         facts=['Free sign-up, 4 structures', 'Is it legit? The facts', 'Join free with MTG'],
+         cta='Open The PRENET Guide', url=PRENET, ext=False, menu='PRENET', sub='Join free, get in early', icon='sparkles'),
     dict(key='movemint', name='MoveMint', tag='Hold MINT, get stocks dropped in your wallet', img='movemint-tile.webp', w=640, h=382, accent='lime',
          line='Hold MINT on Solana and a share of every trade\'s fee lands in your own wallet as tokenized stocks from 20+ companies, plus gold, silver and cash. Nothing to claim, sell any time.',
          facts=['Tokenized stocks, gold, silver', '+20% MINT with an invite', 'Videos and 4 simple steps'],
@@ -255,7 +256,7 @@ SEO = {
     'how': ('How ClickBaitPays Works: 5 Steps From Sign-Up to Payout',
             'How ClickBaitPays works in 5 steps: join free, fund your account, buy and activate a campaign, click your daily ads, then use your Available Balance.'),
     'join': ('How to Join ClickBaitPays Free: 3 Steps and the House Rules',
-             'Join ClickBaitPays free in 3 steps through a member\'s link. The house rules: home Wi-Fi only, one account per person, up to 3 per household, same sponsor.'),
+             'Join ClickBaitPays free in 3 steps through a member\'s link. The house rules: no VPN, one account per person, up to 3 per household, same sponsor.'),
     'levels': ('ClickBaitPays Levels: Prices, Activation and Pay Per Click',
                'All 7 ClickBaitPays levels in one table: the campaign price, the one-time activation fee, pay per click, clicks a day and the platform\'s own campaign total.'),
     'timeline': ('ClickBaitPays 12 + 7 Timeline: When Your Earnings Are Yours',
@@ -535,12 +536,13 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 # (MTG, 26 Nov 2026: "higher rankings on search engines, AI searches/mentions"). The sitemap lists each video once, on the
 # page where it is the main thing (SITEMAP_VIDEOS). uploadDate: the day the files went up on ClickBaitPays' own Cloudflare.
 PAGE_VIDEOS = {'landing': ['welcome', 'strategy', 'backoffice'], 'what': ['welcome'], 'plan': ['strategy'], 'how': ['presentation'],
-               'legit': ['qa'], 'faq': ['qa'], 'grow': ['e1'], 'videos': ['welcome', 'e1', 'strategy', 'backoffice', 'presentation', 'qa', 't3', 't4', 't6', 't7'], 't3': ['t3'], 't4': ['t4'], 't6': ['t6'], 't7': ['t7'], 'tutorials': ['t3', 't4', 't6', 't7']}
-SITEMAP_VIDEOS = {'landing': ['welcome', 'backoffice'], 'grow': ['e1'], 'plan': ['strategy'], 'how': ['presentation'], 'legit': ['qa'], 't3': ['t3'], 't4': ['t4'], 't6': ['t6'], 't7': ['t7']}
+               'legit': ['qa'], 'faq': ['qa'], 'grow': ['e1'], 'join': ['e2'], 'videos': ['welcome', 'e1', 'e2', 'strategy', 'backoffice', 'presentation', 'qa', 't3', 't4', 't6', 't7'], 't3': ['t3'], 't4': ['t4'], 't6': ['t6'], 't7': ['t7'], 'tutorials': ['t3', 't4', 't6', 't7']}
+SITEMAP_VIDEOS = {'landing': ['welcome', 'backoffice'], 'grow': ['e1'], 'join': ['e2'], 'plan': ['strategy'], 'how': ['presentation'], 'legit': ['qa'], 't3': ['t3'], 't4': ['t4'], 't6': ['t6'], 't7': ['t7']}
 VIDEO_UPLOADED = '2026-11-22T12:00:00+02:00'
 VIDEO_ABOUT = {
     'welcome': 'MTG\'s welcome to ClickBaitPays: what the platform is, who it is for, how any link gets seen by real people and how a click turns into USDT.',
     'e1': 'Got a link? Get it seen: what ClickBaitPays really is, a traffic source for whatever you promote. What traffic means, the billboard on the busiest street in town, the programs people promote (BellverCards, PRENET, MoveMint, Bitcoin Wealth, JetUP, XFUSION, Aureus Alliance, stokvels, MLM and affiliate programs, digital products, your own business), why members act on ads, MTG\'s own BellverCards story and the three streams in one account.',
+    'e2': 'How to join ClickBaitPays, free: the word sponsor (a wedding guest list), every Join button and fair play, then the 3 steps on MTG\'s own phone with the real sign-up form field by field (your sponsor already filled in, no VPN, name and address, 5 zeros for no postal code, email and saving the support address, username, password, 6-digit Security PIN, Join, checking your sponsor before you confirm), the house rules and the one most people miss (everyone at home under the same sponsor), and why repeat purchases count.',
     'strategy': 'The ClickBaitPays compensation plan with real-world examples: pay per click at each level, the one-time activation and the 10% referral commission.',
     'backoffice': 'A walkthrough of the ClickBaitPays member back office: every menu and page, so you know your way around before your first campaign.',
     'presentation': 'The full ClickBaitPays presentation of 14 September 2026: how ads, campaigns, levels and withdrawals work, from start to finish.',
@@ -850,7 +852,7 @@ def sec(title, body, id_=None, lead=None):
 
 # ============================================================== content
 STEPS = [
-    ('userplus', 'Join free', 'Use a Join button in this guide, or the link of the person who invited you. Register from your home Wi-Fi.', 'join'),
+    ('userplus', 'Join free', 'Use a Join button in this guide, or the link of the person who invited you. No VPN while you register.', 'join'),
     ('wallet', 'Fund your account', 'Deposit crypto on the Deposit page. Your balance shows in USDT.', 't2'),
     ('layers', 'Buy a campaign and activate the level', 'Pick a level, add your ad title (30 characters at most) and link, tap <b>Preview</b>, then <b>Confirm Purchase</b>. The first time at a level, pay its one-time activation fee so you can earn from clicking.', 't3'),
     ('cursor', 'Click your daily ads', 'Log in once a day, open each ad, wait for the 15-second countdown and tap <b>Confirm &amp; Earn</b>.', 'daily'),
@@ -1114,13 +1116,13 @@ def p_how(here):
 
 def p_join(here):
     js = [('Tap Join', 'The official sign-up page opens on clickbaitpays.me with MTG as your sponsor.'),
-          ('Create your free account', 'From your home Wi-Fi: no VPN or mobile data while you register.'),
+          ('Create your free account', 'On your phone or computer. No VPN while you register.'),
           ('Follow the tutorials', 'Log in, then follow Tutorial 2 (deposit) and Tutorial 3 (your first campaign).')]
     st = ''.join(f'<li class="step"><span class="num">{i + 1}</span><div><h3>{a}</h3><p>{b}</p></div></li>' for i, (a, b) in enumerate(js))
     box = (f'<div class="join-box">{join_btn(size="lg")}<p class="fair-big">{ic("users")}<span><b>Invited by someone else?</b> Please use their link instead. Fair is fair. 🤝</span></p></div>'
            f'<p class="disc">The Join buttons carry MTG\'s referral link (sponsor code <b>{OWNER["code"]}</b>). If you join through it, MTG becomes your sponsor and receives 10% of the campaigns you buy. Your prices stay exactly the same.</p>')
     return (phead('join', here, 'How to join ClickBaitPays (free)', 'ClickBaitPays is joined through a member\'s link. Three steps and you are in.')
-            + two(vid('e2', here), side_box('The house rules', ['Sign up from your home Wi-Fi', 'One account per person', 'Up to 3 per household, each adult with their own email', 'All under the same sponsor']))
+            + two(vid('e2', here), side_box('The house rules', ['One account per person', 'Up to 3 per household, each adult with their own email', 'All under the same sponsor', 'Click your ads yourself: no bots, auto-clickers or VPN']))
             + sec('3 steps', f'<ol class="steps">{st}</ol>{box}'))
 
 
@@ -1302,10 +1304,10 @@ def p_tut(key):
 
 
 def p_videos(here):
-    now = ''.join(vrow(k, here) for k in ['welcome', 'e1', 'strategy', 'backoffice', 'presentation', 'qa', 't3', 't4', 't6', 't7'])
-    links = {'tour': 'home', 'e2': 'join', 'e3': 'levels', 'e4': 'timeline', 't1': 't1', 't2': 't2', 't5': 't5'}
+    now = ''.join(vrow(k, here) for k in ['welcome', 'e1', 'e2', 'strategy', 'backoffice', 'presentation', 'qa', 't3', 't4', 't6', 't7'])
+    links = {'tour': 'home', 'e3': 'levels', 'e4': 'timeline', 't1': 't1', 't2': 't2', 't5': 't5'}
     soon = ''.join(vrow(k, here, page_link(p, here)) for k, p in links.items())
-    return (phead('videos', here, 'Every ClickBaitPays video', 'Ten to watch today, with MTG\'s step-by-step tutorials, and more tutorials and explainers as they arrive.')
+    return (phead('videos', here, 'Every ClickBaitPays video', 'Eleven to watch today, with MTG\'s step-by-step tutorials, and more tutorials and explainers as they arrive.')
             + sec('Watch now', f'<div class="vrows">{now}</div>')
             + sec('On the way', f'<div class="vrows">{soon}</div>', lead=f'More on the <a href="{CBP_YT}" target="_blank" rel="noopener">ClickBaitPays Us YouTube channel</a>.'))
 
@@ -1468,7 +1470,7 @@ def llms():
     pages = '\n'.join(f'- [{label}]({SITE}{prod_url(p)}): {SEO[k][1]}' for k, p, label, *_ in NAV)
     where = {c: k for k, cs in SITEMAP_VIDEOS.items() for c in cs}
     vlist = '\n'.join(f'- [{V[c]["title"]}]({SITE}{BASE if where[c] == "landing" else prod_url(NAVD[where[c]][1])}) ({mmss(V[c]["secs"])}): {VIDEO_ABOUT[c]}'
-                      for c in ['welcome', 'e1', 'strategy', 'backoffice', 'presentation', 'qa', 't3', 't4', 't6', 't7'] if c in where)
+                      for c in ['welcome', 'e1', 'e2', 'strategy', 'backoffice', 'presentation', 'qa', 't3', 't4', 't6', 't7'] if c in where)
     return f'''# ClickBaitPays Guide by MTG ({SITE_LABEL})
 
 > An independent, plain-English guide to ClickBaitPays (clickbaitpays.me), a paid-to-click advertising platform: members buy ad campaigns to advertise their own link and are paid in USDT for viewing other members' ads. By MTG (MusaTheGiant), "Your Digital Architect", an active member. Education only, not official ClickBaitPays material, not financial advice. Figures checked {CHECKED}.
@@ -1487,7 +1489,7 @@ def llms():
 
 ## Key facts
 
-- Joining is free, through a member's referral link. Register from home Wi-Fi (no VPN or mobile data during sign-up). One account per person, up to 3 per household under the same sponsor.
+- Joining is free, through a member's referral link. No VPN during sign-up. One account per person, up to 3 per household under the same sponsor. Click your ads yourself: bots, auto-clickers and VPNs are not allowed.
 - Each campaign runs 12 click days. A click day counts when all of that level's daily clicks are done; clicks reset at midnight Panama time (7:00 AM in South Africa).
 - Each in-dashboard ad has a 15-second countdown, then Confirm & Earn. Members receive 90% of the advertiser's cost per click.
 - To earn at a level, pay its one-time activation fee once; it never expires. These fees also support the platform's sustainability.

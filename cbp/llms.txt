@@ -10,6 +10,7 @@
 
 - [Welcome to ClickBaitPays](https://mtgtribe.com/cbp/) (5:51): MTG's welcome to ClickBaitPays: what the platform is, who it is for, how any link gets seen by real people and how a click turns into USDT.
 - [Got a link? Get it seen](https://mtgtribe.com/cbp/dashboard/promote-your-link/) (4:33): Got a link? Get it seen: what ClickBaitPays really is, a traffic source for whatever you promote. What traffic means, the billboard on the busiest street in town, the programs people promote (BellverCards, PRENET, MoveMint, Bitcoin Wealth, JetUP, XFUSION, Aureus Alliance, stokvels, MLM and affiliate programs, digital products, your own business), why members act on ads, MTG's own BellverCards story and the three streams in one account.
+- [How to join ClickBaitPays](https://mtgtribe.com/cbp/dashboard/join/) (6:06): How to join ClickBaitPays, free: the word sponsor (a wedding guest list), every Join button and fair play, then the 3 steps on MTG's own phone with the real sign-up form field by field (your sponsor already filled in, no VPN, name and address, 5 zeros for no postal code, email and saving the support address, username, password, 6-digit Security PIN, Join, checking your sponsor before you confirm), the house rules and the one most people miss (everyone at home under the same sponsor), and why repeat purchases count.
 - [Compensation plan and income strategy](https://mtgtribe.com/cbp/dashboard/compensation-plan/) (7:37): The ClickBaitPays compensation plan with real-world examples: pay per click at each level, the one-time activation and the 10% referral commission.
 - [Back office walkthrough](https://mtgtribe.com/cbp/) (11:26): A walkthrough of the ClickBaitPays member back office: every menu and page, so you know your way around before your first campaign.
 - [The full presentation (14 Sept 2026)](https://mtgtribe.com/cbp/dashboard/how-it-works/) (15:47): The full ClickBaitPays presentation of 14 September 2026: how ads, campaigns, levels and withdrawals work, from start to finish.
@@ -26,7 +27,7 @@
 - [Promote Your Link](https://mtgtribe.com/cbp/dashboard/promote-your-link/): Promote BellverCards, PRENET, MoveMint, Bitcoin Wealth, JetUP, XFUSION, MLM, affiliate or stokvel links to real people on ClickBaitPays, and get paid in USDT too.
 - [Compensation Plan](https://mtgtribe.com/cbp/dashboard/compensation-plan/): The ClickBaitPays compensation plan in plain English: pay per click at all 7 levels, the one-time activation, the 10% referral commission and the 12 + 7 payout.
 - [How It Works](https://mtgtribe.com/cbp/dashboard/how-it-works/): How ClickBaitPays works in 5 steps: join free, fund your account, buy and activate a campaign, click your daily ads, then use your Available Balance.
-- [How To Join](https://mtgtribe.com/cbp/dashboard/join/): Join ClickBaitPays free in 3 steps through a member's link. The house rules: home Wi-Fi only, one account per person, up to 3 per household, same sponsor.
+- [How To Join](https://mtgtribe.com/cbp/dashboard/join/): Join ClickBaitPays free in 3 steps through a member's link. The house rules: no VPN, one account per person, up to 3 per household, same sponsor.
 - [The 7 Levels](https://mtgtribe.com/cbp/dashboard/levels/): All 7 ClickBaitPays levels in one table: the campaign price, the one-time activation fee, pay per click, clicks a day and the platform's own campaign total.
 - [The 12 + 7 Timeline](https://mtgtribe.com/cbp/dashboard/timeline/): Click your ClickBaitPays ads on 12 days, the earnings rest 7 days, then they reach your Available Balance. Clicks reset at 7:00 AM in South Africa.
 - [Calculator](https://mtgtribe.com/cbp/calculator/): Pick a ClickBaitPays level and see what you pay today, your clicks a day, the platform's campaign total and roughly when it reaches your Available Balance.
@@ -48,7 +49,7 @@
 
 ## Key facts
 
-- Joining is free, through a member's referral link. Register from home Wi-Fi (no VPN or mobile data during sign-up). One account per person, up to 3 per household under the same sponsor.
+- Joining is free, through a member's referral link. No VPN during sign-up. One account per person, up to 3 per household under the same sponsor. Click your ads yourself: bots, auto-clickers and VPNs are not allowed.
 - Each campaign runs 12 click days. A click day counts when all of that level's daily clicks are done; clicks reset at midnight Panama time (7:00 AM in South Africa).
 - Each in-dashboard ad has a 15-second countdown, then Confirm & Earn. Members receive 90% of the advertiser's cost per click.
 - To earn at a level, pay its one-time activation fee once; it never expires. These fees also support the platform's sustainability.

@@ -24,13 +24,14 @@ fs.mkdirSync(OUT, { recursive: true });
   const frames = [], taps = [];
   const pageAt = t => { let u = null; for (const g of S.pages) if (g.t <= t + 1e-6) u = g; return u; };
   async function load(g) {
-    await p.goto(BASE + g.url, { waitUntil: 'networkidle' });
+    await p.goto(BASE + g.url, { waitUntil: 'load' }); await p.waitForLoadState('networkidle', { timeout: 12000 }).catch(() => {});
     await p.addStyleTag({ content: '#toast{display:none!important}html{scroll-behavior:auto!important}*{scroll-behavior:auto!important}' +
       '.md-side,.md-scrim,.md-toggle{transition:none!important}.rv,.rv.pre{opacity:1!important;transform:none!important}' });
     // load every lazy picture first, so the page does not jump while it is filmed
     const H = await p.evaluate(() => document.documentElement.scrollHeight);
     for (let yy = 0; yy < H; yy += 500) { await p.evaluate(v => scrollTo(0, v), yy); await p.waitForTimeout(25); }
-    await p.waitForLoadState('networkidle'); await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(300);
+    // the home page's live prices never let the network go quiet: wait up to 12 s, then go on
+    await p.waitForLoadState('networkidle', { timeout: 12000 }).catch(() => {}); await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(1200);
     await p.evaluate(() => document.querySelectorAll('video').forEach(v => { v.muted = true; v.pause(); }));
     url = g.url; pageT = g.t; y = 0; sideTop = 0; dp = 0; actS.clear(); actD.clear(); actSide.clear();
   }

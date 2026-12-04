@@ -28,6 +28,7 @@ const CASES = [
   ['ALTRUVA dashboard, tutorial 2 (sheet)', '/altruva/dashboard/', '[data-play="t2"]'],
   ['Canton report (inline)', '/canton-weekly/2026-11-08/', '.vcover'],
   ['MoveMint, How it works (pop-up phone)', '/mint/', '.vplay[data-play="hiw"]'],
+  ['Dashboard, site tour (pop-up phone)', '/dashboard/', '.vplay[data-play="tour"]'],
   ['MoveMint, Part 1 tutorial (pop-up phone)', '/mint/', '.vplay[data-play="part1"]'],
   ['MoveMint, trailer (inline, laptop frame)', '/mint/', '.vplay[data-code="trailer"]'],
   ['BW dashboard, The Missing Piece (inline, laptop frame)', '/bw/dashboard/', '.vplay[data-code="s1"]'],

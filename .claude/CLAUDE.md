@@ -68,6 +68,31 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
   `MY_STREAMS` (My Income Streams page and menu line) and its tile `tools/cbp/brand/streams/prenet-tile.webp`, the /bw menu line,
   and the PRENET lines in every llms.txt.
   prenet.world refuses automated reading, so its facts come from MTG's material only. The weekly Canton video says it "Prenet".
+- **The PRENET capture page, mtgtribe.com/prenet (MTG, 2 Dec 2026; **live since 2 Dec 2026**, connected to his Google Form "PRENET Leads" and its Sheet "PRENET Leads (Responses)"; WhatsApp numbers arrive as `ZA +27 821234567`):** ONE clean
+  screen in PRENET's colours (MTG on the first, longer draft: "ugly ... too busy ... The purpose of this page is to capture their
+  name, email address, and cell number ... They want to click and move"). The headline, one line, PRENET's 1:33 teaser in the
+  laptop, one big gold "Claim My Free Place" button and a small "Watch The Full Intro (2:54)" link (pop-up laptop). **The form is
+  not on the page:** the button opens a small card (first name, email, WhatsApp number with a country picker; consent in one line
+  under its button), the answers go to MTG's Google Form, then "You're In" and a 3 second countdown to https://prenet.world/ref/mtg.
+  mtgtribe.com/prenet#claim opens the card at once. Advertised on ClickBaitPays; the Source answer carries the utm_ tags. Never
+  add sections, FAQs or long copy back. `prenet/_build/build.py` refuses to build the live page until `FORM` holds the form's address
+  and entry numbers. Videos on R2 (bitcoinwealth-media, folder prenet/). Everything else: `tools/prenet/README.md`. Next with MTG: the
+  Google Form and Sheet, then follow-up emails from his Gmail (free, Google Apps Script), step by step.
+- **The PRENET guide, mtgtribe.com/prenet/what-is-prenet/ (MTG, 3 Dec 2026: "optimize ... when people search for anything to do with
+  prenet ... What is prenet? ... Is it a scam? ... optimize the videos"):** the search page, built by `prenet/_build/guide.py`; every button
+  goes to /prenet/#claim. The capture page keeps one screen and only gained its search title, the teaser's key moments and one footer
+  link. How it is built and what to refresh: `tools/prenet/README.md`, "The guide". **Both PRENET pages use the /mint-style menu on
+  every screen size** (MTG, 3 Dec 2026: "the same menu ... even on the bigger screen"): `prenet/_build/menu.py`, `menu.css`, `menu.js`.
+  The guide offers PRENET's business presentation as a download (section `#presentation`, `/prenet/pdf/`), and the menu has Log In To
+  PRENET (https://prenet.world/login): `tools/prenet/README.md`.
+  **Every PRENET menu item and stream-list link opens the guide** (MTG, 4 Dec 2026: "Link the PRENET income stream menu item to this link
+  https://mtgtribe.com/prenet/what-is-prenet/ across all my websites"): the dashboard menu, the footers, `streams.json` (so musathegiant.com),
+  `MY_STREAMS` (/cbp, "Open The PRENET Guide"), `NAV` (/bw), musathegiant.com/dashboard.html. Join buttons stay join buttons.
+- **The count on /prenet stays 100,000+** (MTG, 3 Dec 2026, when his back office showed about 92,900: "I'm confident that by the end
+  of this week, that number will be over 100,000 users. So leave it like that."). Do not raise it again.
+- **PRENET posts (MTG, 3 Dec 2026: "do what is best ... use your intuition"):** short 9:16 videos without voice, one a day, one true
+  proof point each, posting pack per platform with `?utm_source=` links. Kit, rules and the post list: `tools/prenet-posts/README.md`.
+  What the back office shows (rules, ranks, his numbers): `tools/prenet/BACKOFFICE.md`. **Sound (MTG, 3 Dec 2026):** the soft rain soundtrack (`mix.py`'s default, no beat), at half the volume of the first try (-24 LUFS), and a soft sound effect for every single thing that appears (`sfx.py`, `pN/sfx.json`); he disliked the loud music. PRENET forbids income talk: never money.
 - Referral links carry `rel="sponsored noopener"` (PRENET, Aureus, the join links).
 
 ## MoveMint (MTG, 28 Nov 2026)
@@ -175,9 +200,9 @@ photo in the dashboard's welcome (a laptop cover, it plays in the pop-up phone; 
 re-record the screen (`record.js`) when the site changes a lot, the voice stays. **Cover (MTG, 1 Dec 2026):** the free ChatGPT's
 thumbnail ("beating you 10/10"), kept in `tools/site-tour/cover/chatgpt/`; live as a placeholder with a small "Video coming soon" label
 (`python3 tools/site-tour/dashcard.py soon`; no video structured data or sitemap entry until the video exists). **MTG pre-approved the
-rest (1 Dec 2026):** "Once I have HeyGen credits, finish and publish the video, tell me when it is live." So on 4 Dec (reminder set): one
-V3 request with `script.py`'s text, re-time, re-record, render, mix, every check, then `dashcard.py live SECONDS DATE`, the mp4 in
-`dashboard/media/`, publish, check live, and tell him with the link. The same job fixed the dashboard's "Active income streams" (7) and
+rest (1 Dec 2026):** "Once I have HeyGen credits, finish and publish the video, tell me when it is live." **Live since 4 Dec 2026**
+(4:04, one V3 request; `dashboard/media/mtg-tribe-site-tour.mp4`). His voice take is kept privately in R2 (`prenet-media/site-tour/`):
+when the site changes a lot, re-record the screen and render again with it, no new credits (`tools/site-tour/README.md`). The same job fixed the dashboard's "Active income streams" (7) and
 BitcoinWealthPays.com "Stream #5 guide".
 
 ## The favicon is the MTG TRIBE logo (MTG, 28 Nov 2026)
@@ -298,6 +323,27 @@ The 34 addresses of the old site (before 22 Nov 2026, kept in that repo's histor
 clickbaitpaysus.com files by hand. Links to MTG's other guides and his group use full mtgtribe.com addresses (`HUB`). Every personal copy lives at clickbaitpaysus.com/theirname,
 the only address on the order form (MTG, 24 Nov 2026). The menu's More From MTG 👑 lists his income streams to promote there, in his
 order (Bellver Cards, PRENET, MoveMint, Bitcoin Wealth, JetUP, Aureus Alliance; never ALTRUVA): `MY_STREAMS`.
+
+## bitcoinwealthpays.com and clickbaitpaysus.com off GitHub Pages (3 Dec 2026)
+
+GitHub took the MusaTheGiant account offline (profile, repos and Pages answer "not found"; git through the session still works).
+That morning another session set a TEMPORARY Cloudflare forward on both domains to mtgtribe.com/bw and /cbp (302, "GitHub Pages
+down"). It looped Google's canonicals (Search Console: "Duplicate, Google chose different canonical than user") and broke about
+40 addresses (both order forms, the old addresses, robots and sitemaps). MTG approved the fix ("Yes, go ahead"): each domain is
+served from its own Cloudflare account, a private R2 bucket (`bitcoinwealthpays-site`, `clickbaitpaysus-site`, created and filled
+3 Dec) read by a small Worker that behaves like GitHub Pages: `tools/cf-site/` (worker.js, deploy.py, README in deploy.py).
+**Live since 3 Dec 2026** (MTG added Workers Scripts: Edit and Workers Routes: Edit to the saved key "MTG Website Videos", then
+"Done"): routes APEX/* and www.APEX/* on both zones run the Workers `bitcoinwealthpays-site` and `clickbaitpaysus-site`; the forward
+rules (one on bitcoinwealthpays.com, three on clickbaitpaysus.com) are switched off, not deleted (`deploy.py SITE forward-on` brings
+them back). Checked live: every file of both sites (166 and 151) answers 200 on its own domain, both sitemaps clean, www and http
+go to https://APEX, 404 page, order forms, videos on the media subdomains. No nameserver or DNS change was needed.
+**Every /bw and /cbp change also runs `python3 tools/cf-site/deploy.py bwp sync` (or `cbpus sync`)** after its PR is merged (it reads
+the repo's origin/main; if the MusaTheGiant repos ever stop taking pushes, point `files()` at the build's output folder instead).
+The redirect rules can only be changed with MTG's say-so (the forward is his).
+**The MusaTheGiant repos take pushes but no merges** (their API answers 404 since 3 Dec): publish a site from its branch with
+`CF_REF=origin/<branch> python3 tools/cf-site/deploy.py SITE dry` (it must say 0 to remove), then `sync`. On 4 Dec 2026 both sites were live from
+`claude/confident-brown-ahlp4c` (clickbaitpaysus.com built on `claude/inspiring-dirac-8w81tw`, the 3 Dec ClickBaitPays update; bitcoinwealthpays.com
+on main): start the next change from the branch that is live (compare a live page with each branch), never from main alone.
 
 ## Standing rule: one address per page in search (Google Search Console, 30 Nov 2026)
 
@@ -501,6 +547,8 @@ How to buy Canton Coin, step by step:
   @joinmtgtribe) stays on one line. Links carry no trailing slash.
 - Emoji bullets for the "In this report" list, the risk line, then his signature (Let's Get This Crypto! 💪, Crypto-Regards,
   MTG 👑 | Your Digital Architect), hashtags last.
+- **Check mark bullets are always ✔️** (MTG, 3 Dec 2026: "My favourite check mark for bulleted list is this ✔️"), never ✅ or
+  other ticks: in every post, caption, description, prospect reply and client message.
 
 ## Standing rule: the ClickBaitPays message (MTG, 22 Nov 2026)
 

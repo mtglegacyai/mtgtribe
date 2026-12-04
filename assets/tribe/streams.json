@@ -43,13 +43,12 @@
       "blurb": "One free sign-up places you in four team structures at once: Matrix, Unilevel, Binary and the Global Line. Build your network now, and new projects, like AI tools from NEX Generation Systems, plug in later when you opt in. Timing counts: the sooner you join, the more people join after you.",
       "facts": [
         "Free sign-up, 4 structures",
-        "Full guide coming soon",
+        "Full guide: What is PRENET?",
         "Launch news in the WhatsApp group"
       ],
-      "url": "https://prenet.world/ref/mtg",
-      "cta": "Join PRENET free with MTG",
-      "badge": "New",
-      "sponsored": true
+      "url": "https://mtgtribe.com/prenet/what-is-prenet/",
+      "cta": "Read the PRENET guide",
+      "badge": "New"
     },
     {
       "id": "movemint",

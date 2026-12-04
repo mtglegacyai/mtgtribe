@@ -116,6 +116,8 @@ face size and place, which cancels any approach. Now:
      every 0.25 s; `qa/bilabial.py`; Whisper against the script; -14 LUFS.
 - **The wallet is a crypto wallet, never 👛** (MTG: "I don't know why you're using the woman purses ... think of a crypto
   wallet"): `stage/wallet.svg` (coins, a circuit and a gold clasp) in the title, the caption (`em: 'wallet'`) and the holders.
+- **The v2 fix (smooth, one take) cost 42 credits** (2358 to 2316): an 11 s test, the failed hum test (not charged), take 4 and
+  its lip sync on HeyGen's own link. Total for video 3 with MTG: 324.
 - **Credits for video 3 with MTG: 282** (2640 before, 2358 after): his look, short motion tests, one 40 s take with its lip sync
   (about 48 together), and **159 for the lip sync of the re-cut**. A precision lip sync on a HeyGen take (its own video link)
   cost about 15; the same 40.8 s lip sync on an uploaded video cost about ten times more: always lip sync HeyGen's own take link.

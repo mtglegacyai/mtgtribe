@@ -51,7 +51,8 @@ background ... leave only the transition effects sounds."
 ## The series: one video per topic, down the /mint page (MTG, 4 Dec 2026)
 "We're starting from the top and going down the website ... covering each and every single bigger topic ... anything from
 15 to 60 seconds per video." Order (from `mint/index.html`): 1 the hero, "Your wallet collects stocks?" (done, live);
-2 "3 Ways MoveMint Rewards You" (hold, share, move: `v2-three-ways/`); then the pizza shop picture; what can land in your
+2 "3 Ways MoveMint Rewards You" (hold, share, move: `v2-three-ways/`); 3 "MoveMint Explained With Pizza" (`v3-pizza-shop/`,
+42.6 s, made 4 Dec 2026, waits for MTG's OK); what can land in your
 wallet; watch first (the live call replay); the 4 steps to start; good to know; official channels; then each FAQ.
 Each one: Zola walking (Tori voice), the precision lip sync and mouth patch, her voice plus the four effect sounds only,
 moving graphics for every idea, the address said as "MTG-tribe dot com slash mint" with the pill lighting up, a cover,
@@ -63,3 +64,8 @@ a thumbnail (`tools/youtube-thumbnails/zola-*`) and a posting pack (`POSTING-PAC
 `qa/mouthsheet.py` must show each word's yellow frame where its sound starts. Run it on every new voice before `gen_tl.py`.
 
 **Telegram is a status (MTG, 4 Dec 2026):** one short line and one CTA link, never a long channel post.
+
+**Video 3 notes:** its stage is built from parts (`stage/common.css` shared, `scenes.css`, `body.html`, `scenes.js`;
+`stage/build_stage.py` joins them, `build.sh` runs it first). Gold words get a drop shadow, not a text-shadow: a text-shadow
+paints over the clipped gradient and turns the gold muddy. At the call to action the caption before it ends as the pill
+starts to fly up, and the next caption waits 0.35 s until the pill has passed the caption band.

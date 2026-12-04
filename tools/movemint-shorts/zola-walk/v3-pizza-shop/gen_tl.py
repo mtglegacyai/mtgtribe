@@ -52,6 +52,10 @@ C = dict(
     cta=at(111) - 0.1, spell=[at(118), at(118) + 0.42, at(120), at(122)], spellEnd=end(123) + 0.25,
     end=at(iSee) - 0.12, tap=end(123) + 0.02)
 C['bursts'] = [C['claim'], C['fuller']]
+# the pill flies up through the caption band at the call to action: the caption before it ends as it starts, the next waits until it has passed
+for c in caps:
+    if c['t0'] < C['cta'] < c['t1']: c['t1'] = C['cta']
+    elif C['cta'] <= c['t0'] < C['cta'] + 0.35: c['t0'] = C['cta'] + 0.35
 T = round(END_VO + 2.6, 3)
 def st(t0, t1, small, big): return dict(t0=t0, t1=t1, html=(f'<div class="sm">{small}</div>' if small else '') + f'<div class="bg">{big}</div>')
 titles = [

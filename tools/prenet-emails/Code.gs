@@ -1,0 +1,185 @@
+/**
+ * PRENET lead emails for MTG (4 Dec 2026). Lives inside the Google Sheet "PRENET Leads (Responses)":
+ * Extensions > Apps Script, paste this whole file over Code.gs, Save, then run setup() once (Run button) and allow access.
+ *
+ * What it does:
+ *  - Every new lead gets the welcome email straight after they opt in (the form's "On form submit" trigger).
+ *  - Leads already in the Sheet get it once, in row order (PRENET Emails menu > Send welcome to everyone waiting).
+ *  - Broadcasts: PRENET Emails menu > New broadcast. Type a subject and a message; it goes to every lead, in the same design.
+ *  - Free Gmail sends about 100 emails a day from a script. When the day's allowance runs out, the rest wait and an hourly
+ *    check carries on the next day, by itself.
+ *  - Unsubscribe: type STOP in a lead's "Unsubscribed" column (when they reply STOP) and they get nothing more.
+ * Columns are found by their headings, so the order in the Sheet does not matter. The script adds "Welcome sent",
+ * "Last broadcast" and "Unsubscribed" at the end the first time it runs.
+ */
+
+var SENDER_NAME = 'MTG | Your Digital Architect';
+var LINKS = {
+  register: 'https://prenet.world/ref/mtg',
+  guide: 'https://mtgtribe.com/prenet/what-is-prenet?utm_source=email',
+  whatsapp: 'https://wa.me/27721714626?text=Hi%20MTG%2C%20I%20just%20joined%20PRENET%20and%20I%20have%20a%20question.',
+  telegram: 'https://t.me/Prenetofficial_Global',
+  login: 'https://prenet.world/login',
+  site: 'https://mtgtribe.com'
+};
+var WELCOME = {
+  subject: 'Welcome to PRENET, {{FirstName}} 🎉',
+  preview: 'Your 5 PRENET links in one place. Save this email.',
+  title: 'Welcome to PRENET 🎉',
+  body: '<p style="margin:0 0 14px">Welcome, and thank you for taking the time to join PRENET with me. 🙌 You are now one of over 100,000 people building their network before the first project launches.</p>'
+};
+var KEEP_FOR_TOMORROW = 5;   // never use the very last emails of the day's allowance
+
+// ---------- the email design (the same as 01-welcome.html) ----------
+function esc_(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function btn_(href, bg, color, text) {
+  return '<tr><td style="padding:8px 0"><a href="' + href + '" style="display:block;background:' + bg + ';color:' + color + ';text-decoration:none;border-radius:10px;padding:14px 16px;font-size:16px;font-weight:bold">' + text + '</a></td></tr>';
+}
+function buildEmail_(o) {   // o: {preview, title, firstName, bodyHtml, campaign}
+  var c = '&utm_campaign=' + encodeURIComponent(o.campaign || 'email');
+  return '<div style="display:none;max-height:0;overflow:hidden">' + esc_(o.preview) + '</div>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef1f8;padding:20px 0;font-family:Arial,Helvetica,sans-serif"><tr><td align="center">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:14px;overflow:hidden">' +
+    '<tr><td style="background:#0a1440;padding:22px 26px;text-align:center"><div style="color:#ffd955;font-size:13px;font-weight:bold;letter-spacing:2px">MTG 👑 | YOUR DIGITAL ARCHITECT</div>' +
+    '<div style="color:#ffffff;font-size:24px;font-weight:bold;margin-top:8px">' + esc_(o.title) + '</div></td></tr>' +
+    '<tr><td style="padding:24px 26px 6px;color:#1a2033;font-size:16px;line-height:1.55"><p style="margin:0 0 14px">Hi ' + esc_(o.firstName || 'there') + ',</p>' + o.bodyHtml + '</td></tr>' +
+    '<tr><td style="padding:4px 26px 10px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff8e1;border:2px solid #f5c02a;border-radius:12px"><tr><td style="padding:16px 18px;color:#1a2033;font-size:16px;line-height:1.5">' +
+    '<b>Not registered yet?</b> Your free place only counts once your PRENET account exists, and it is free:' +
+    '<a href="' + LINKS.register + '" style="display:block;margin-top:12px;background:#f5b60f;color:#1b1300;text-decoration:none;border-radius:10px;padding:14px 16px;font-size:17px;font-weight:bold;text-align:center">Create My Free PRENET Account 👉</a></td></tr></table></td></tr>' +
+    '<tr><td style="padding:10px 26px 0;color:#1a2033;font-size:16px;line-height:1.55"><p style="margin:0 0 6px"><b>Save this email.</b> Here are the 4 links you will need:</p></td></tr>' +
+    '<tr><td style="padding:6px 26px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">' +
+    btn_(LINKS.guide + c, '#0a1440', '#ffffff', '📘 What Is PRENET? My Simple Guide') +
+    btn_(LINKS.whatsapp, '#1fbf5f', '#ffffff', '💬 Chat With Me On WhatsApp') +
+    btn_(LINKS.telegram, '#229ed9', '#ffffff', '📣 Join The Official PRENET Telegram') +
+    btn_(LINKS.login, '#2f3a5c', '#ffffff', '🔐 Log In To PRENET (Bookmark It)') +
+    '</table><p style="margin:8px 0 0;color:#4d5770;font-size:14px;line-height:1.5">The Telegram channel is where PRENET makes its big announcements: the first project, the marketing materials and every important update.</p></td></tr>' +
+    '<tr><td style="padding:20px 26px 24px;color:#1a2033;font-size:16px;line-height:1.55"><p style="margin:0 0 14px">Let\'s Get This Crypto! 💪</p>' +
+    '<p style="margin:0">Crypto-Regards,<br><b>MTG 👑 | Your Digital Architect</b><br><a href="' + LINKS.site + '" style="color:#1a56d6">mtgtribe.com</a></p></td></tr>' +
+    '<tr><td style="padding:14px 26px 20px;border-top:1px solid #e3e7f0;color:#7a8299;font-size:12px;line-height:1.5">PRENET registration is free. Signing up is not a promise of income.<br>' +
+    'You are getting this email because you claimed your free place at mtgtribe.com/prenet. Not for you? Reply STOP and I will remove you.</td></tr>' +
+    '</table></td></tr></table>';
+}
+function plain_(o) {   // the text version, for email apps that do not show designs
+  return 'Hi ' + (o.firstName || 'there') + ',\n\n' + o.bodyText + '\n\nNot registered yet? Create your free PRENET account: ' + LINKS.register +
+    '\n\nSave this email. Your links:\nWhat is PRENET? ' + LINKS.guide + '\nChat with me on WhatsApp: ' + LINKS.whatsapp +
+    '\nOfficial PRENET Telegram: ' + LINKS.telegram + '\nLog in to PRENET: ' + LINKS.login +
+    "\n\nLet's Get This Crypto! 💪\n\nCrypto-Regards,\nMTG 👑 | Your Digital Architect\nmtgtribe.com\n\nPRENET registration is free. Signing up is not a promise of income. Reply STOP to unsubscribe.";
+}
+function textToHtml_(t) {   // a broadcast typed in the Sheet: paragraphs, line breaks and links
+  return esc_(t).split(/\n\s*\n/).map(function (p) {
+    return '<p style="margin:0 0 14px">' + p.replace(/\n/g, '<br>').replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" style="color:#1a56d6">$1</a>') + '</p>';
+  }).join('');
+}
+
+// ---------- the Sheet ----------
+function sheet_() { return SpreadsheetApp.getActiveSpreadsheet().getSheets()[0]; }
+function cols_(sh) {
+  var head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(function (h) { return String(h).trim(); });
+  ['Welcome sent', 'Last broadcast', 'Unsubscribed'].forEach(function (h) {
+    if (head.indexOf(h) < 0) { head.push(h); sh.getRange(1, head.length).setValue(h); }
+  });
+  function find(re) { for (var i = 0; i < head.length; i++) if (re.test(head[i])) return i; return -1; }
+  return { name: find(/first\s*name/i), email: find(/e-?mail/i), consent: find(/consent/i),
+           welcome: head.indexOf('Welcome sent'), bcast: head.indexOf('Last broadcast'), unsub: head.indexOf('Unsubscribed') };
+}
+function leads_() {
+  var sh = sheet_(), c = cols_(sh), n = sh.getLastRow();
+  if (n < 2) return { sh: sh, c: c, rows: [] };
+  var v = sh.getRange(2, 1, n - 1, sh.getLastColumn()).getValues(), seen = {}, rows = [];
+  v.forEach(function (r, i) {
+    var email = String(r[c.email] || '').trim().toLowerCase();
+    var ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) && !String(r[c.unsub] || '').trim();
+    rows.push({ row: i + 2, email: email, name: cap_(String(r[c.name] || '').trim().split(/\s+/)[0]), ok: ok, dup: !!seen[email],
+                welcome: r[c.welcome], bcast: String(r[c.bcast] || '') });
+    if (email) seen[email] = true;
+  });
+  return { sh: sh, c: c, rows: rows };
+}
+function cap_(n) { return n ? n.charAt(0).toUpperCase() + n.slice(1) : n; }
+function quota_() { return MailApp.getRemainingDailyQuota() - KEEP_FOR_TOMORROW; }
+function send_(to, subject, o) {
+  MailApp.sendEmail({ to: to, subject: subject, name: SENDER_NAME, htmlBody: buildEmail_(o), body: plain_(o) });
+}
+
+// ---------- the welcome ----------
+function sendWelcomes_() {
+  var L = leads_(), sent = 0;
+  for (var i = 0; i < L.rows.length; i++) {
+    var r = L.rows[i];
+    if (!r.ok || r.welcome) continue;
+    if (r.dup) { L.sh.getRange(r.row, L.c.welcome + 1).setValue('same email as an earlier row'); continue; }
+    if (quota_() <= 0) break;
+    var o = { preview: WELCOME.preview, title: WELCOME.title, firstName: r.name, bodyHtml: WELCOME.body, campaign: 'welcome',
+              bodyText: 'Welcome, and thank you for taking the time to join PRENET with me. 🙌 You are now one of over 100,000 people building their network before the first project launches.' };
+    send_(r.email, WELCOME.subject.replace('{{FirstName}}', r.name || 'friend'), o);
+    L.sh.getRange(r.row, L.c.welcome + 1).setValue(new Date()); sent++;
+  }
+  return sent;
+}
+function onLeadSubmitted(e) { sendWelcomes_(); }
+
+// ---------- broadcasts ----------
+function bsheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), b = ss.getSheetByName('Broadcasts');
+  if (!b) { b = ss.insertSheet('Broadcasts'); b.appendRow(['ID', 'Created', 'Subject', 'Message', 'Status']); }
+  return b;
+}
+function newBroadcast() {
+  var ui = SpreadsheetApp.getUi();
+  var s = ui.prompt('New broadcast (1 of 2)', 'Subject line (for example: Zoom call tonight at 8 pm SAST 🎥):', ui.ButtonSet.OK_CANCEL);
+  if (s.getSelectedButton() !== ui.Button.OK || !s.getResponseText().trim()) return;
+  var m = ui.prompt('New broadcast (2 of 2)', 'Your message. Leave an empty line between paragraphs; links can be pasted as they are.\nYour 5 PRENET links and your signature are added for you.', ui.ButtonSet.OK_CANCEL);
+  if (m.getSelectedButton() !== ui.Button.OK || !m.getResponseText().trim()) return;
+  var L = leads_(), n = L.rows.filter(function (r) { return r.ok && !r.dup; }).length;
+  var go = ui.alert('Send it?', 'Subject: ' + s.getResponseText() + '\n\nThis goes to ' + n + ' leads. Today you can send about ' + Math.max(0, quota_()) +
+                    ' more; the rest go out automatically over the next days.\n\nTip: use "Send me a test first" before a real broadcast.', ui.ButtonSet.YES_NO);
+  if (go !== ui.Button.YES) return;
+  var id = 'B' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyyMMdd-HHmm');
+  bsheet_().appendRow([id, new Date(), s.getResponseText().trim(), m.getResponseText(), 'Sending']);
+  var k = continueBroadcasts_();
+  ui.alert('Broadcast started', k + ' sent now. The rest (if any) go out by themselves as the daily allowance allows.', ui.ButtonSet.OK);
+}
+function continueBroadcasts_() {
+  var b = bsheet_(), v = b.getDataRange().getValues(), sent = 0;
+  for (var i = 1; i < v.length; i++) {
+    if (v[i][4] !== 'Sending') continue;
+    var id = v[i][0], subject = v[i][2], text = String(v[i][3]), L = leads_(), left = 0;
+    for (var j = 0; j < L.rows.length; j++) {
+      var r = L.rows[j];
+      if (!r.ok || r.dup || r.bcast === id) continue;
+      if (quota_() <= 0) { left++; continue; }
+      send_(r.email, subject, { preview: text.split('\n')[0].slice(0, 90), title: subject, firstName: r.name, bodyHtml: textToHtml_(text), bodyText: text, campaign: id });
+      L.sh.getRange(r.row, L.c.bcast + 1).setValue(id); sent++;
+    }
+    if (!left) b.getRange(i + 1, 5).setValue('Done ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'd MMM yyyy HH:mm'));
+  }
+  return sent;
+}
+function sendTestToMe() {   // a broadcast preview, or the welcome, to the Sheet owner only
+  var me = Session.getEffectiveUser().getEmail(), ui = SpreadsheetApp.getUi();
+  var m = ui.prompt('Send me a test', 'Paste a broadcast message to test it, or leave this empty to test the welcome email.', ui.ButtonSet.OK_CANCEL);
+  if (m.getSelectedButton() !== ui.Button.OK) return;
+  var t = m.getResponseText().trim();
+  if (!t) send_(me, '[TEST] ' + WELCOME.subject.replace('{{FirstName}}', 'MTG'), { preview: WELCOME.preview, title: WELCOME.title, firstName: 'MTG', bodyHtml: WELCOME.body, bodyText: 'Welcome test.', campaign: 'test' });
+  else send_(me, '[TEST] Broadcast', { preview: t.slice(0, 90), title: 'Broadcast test', firstName: 'MTG', bodyHtml: textToHtml_(t), bodyText: t, campaign: 'test' });
+  ui.alert('Sent to ' + me + '. Check your inbox (and Promotions or Spam the first time).');
+}
+
+// ---------- the hourly check, the menu, the one-time setup ----------
+function hourly() { sendWelcomes_(); continueBroadcasts_(); }
+function sendWelcomeNow() { var k = sendWelcomes_(); SpreadsheetApp.getUi().alert(k + ' welcome emails sent. ' + Math.max(0, quota_()) + ' left for today.'); }
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('PRENET Emails')
+    .addItem('Send me a test first', 'sendTestToMe')
+    .addItem('Send welcome to everyone waiting', 'sendWelcomeNow')
+    .addItem('New broadcast', 'newBroadcast')
+    .addToUi();
+}
+function setup() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('onLeadSubmitted').forSpreadsheet(ss).onFormSubmit().create();
+  ScriptApp.newTrigger('hourly').timeBased().everyHours(1).create();
+  cols_(sheet_()); bsheet_();
+  Logger.log('Ready. Emails left today: ' + MailApp.getRemainingDailyQuota());
+}

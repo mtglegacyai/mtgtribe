@@ -30,3 +30,20 @@ lighting up word by word as she says it; the end card.
   start to end (natural speech leads by about 100 to 200 ms); any drift or a jump between windows means something is wrong.
 - Whisper small and medium on the final file: "mtgtribe.com slash mint" and "Meet MoveMint" must come through.
   No sound effect may land on the first 150 ms of a key word (a whoosh turned "Meet" into "Eat").
+
+## v2 (MTG, 4 Dec 2026): lip sync to the letter, no background
+MTG: "I'm still not happy with the lip sync. It's not exactly to the split second each word is said ... get rid of the
+background ... leave only the transition effects sounds."
+
+- **No background bed.** `mix.py` keeps the rain generator but silences it (`RAIN=1` brings it back): her voice and the
+  four effect sounds only.
+- **Why a time shift could not fix the lips:** the walking take was early on some words ("Meet": the lips opened before
+  the M) and late on others ("slash mint"). `qa/mouthsheet.py` shows it: mouth close-ups, 40 ms apart, over the waveform.
+- **The fix:** HeyGen `create_lipsync`, mode `precision`, on the same walking take with the same voice (cfr, no dynamic
+  duration, keep the format): about 1.5 credits a second (a 12 s test cost 18; the full 49.6 s about 75). Its output
+  keeps the voice at 0 ms and lines up with the take to under half a pixel, but the face comes back softer (about half
+  the detail). So `mouthpatch.py orig_frames lipsync_frames out_frames` keeps the sharp take and blends in only the
+  mouth and chin (a soft oval from YuNet's mouth corners, sharpened back and colour matched). Then `reframe.py` as before.
+- Checks: lips closed on the M of "Meet" and "MINT" as the sound starts; `qa/lipsync.py` moved from a 2 to 4 frame mouth
+  lead to 0 to 1 frame (exact on the address); Whisper small and medium hear "mtgtribe.com slash mint".
+- For the next videos in the series: render the walking take, then the precision lip sync and the mouth patch, every time.

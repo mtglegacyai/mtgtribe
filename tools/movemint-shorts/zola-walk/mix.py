@@ -1,4 +1,4 @@
-# Zola walking explainer mix (MTG, 4 Dec 2026): her voice at -16 LUFS, a light rain that never stops ("soft raindrops ...
+# Zola walking explainer mix (MTG, 4 Dec 2026; v2 the same day: "get rid of the background ... leave only the transition effects sounds"): her voice at -16 LUFS, a light rain that never stops ("soft raindrops ...
 # light, but it doesn't stop raining ... that sound that makes you want to go to sleep"), no music, the four signature
 # sounds kept soft; master -14 LUFS, true peak -1.5. The rain is made here (no files): a steady hush plus many tiny drops.
 import json, os, re, subprocess, sys, wave
@@ -62,6 +62,7 @@ for kind, ts in C['sfx'].items():
         if t1 - last < (0.35 if kind == 'whoosh' else 0.06): continue
         s = bank[kind]().astype(np.float32) * ME.SFX_GAIN_AT_MINUS16 * 0.6; i = int(t1 * SR)
         if 0 <= i < N: sfx[i:i + len(s)] += s[:N - i]; last = t1; cnt[kind] = cnt.get(kind, 0) + 1
+if os.environ.get('RAIN', '0') != '1': bed[:] = 0   # MTG, 4 Dec 2026: no background bed at all, only her voice and the effect sounds
 mix = voice[:, None] * np.ones((1, 2)) + bed + sfx[:, None]
 write(os.path.join(D, 'mix_raw.wav'), mix)
 write(os.path.join(D, 'rain_only.wav'), bed)

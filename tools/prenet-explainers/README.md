@@ -22,8 +22,8 @@ These are different from the voiceless daily posts in `tools/prenet-posts/`: MTG
   together to the last frame**, mtgtribe.com/prenet first and larger. The small `mtgtribe.com/prenet` pill sits in the header until the
   big addresses take over.
 - **PRENET's rules** (`tools/prenet/BACKOFFICE.md`): free, early position, structure, community, what opens later. Never income,
-  earnings, returns or money amounts about PRENET. Member count in the voice: "close to one hundred thousand" until MTG's back office
-  shows 100,000 (the page keeps 100,000+). Never other members' names.
+  earnings, returns or money amounts about PRENET. Member count: PRENET announced 100,000+ members (14 days, 229 countries) on
+  4 Dec 2026, so new episodes say "over one hundred thousand" (episode 1's voice says "close to", recorded the day before). Never other members' names.
 - **Look:** PRENET's navy, blue and gold, **MTG in a gold circle with good headroom** (MTG, 4 Dec 2026: "my avatar to be in a circle, not in a
   rectangle ... create a good headroom"; his name tag sits on the ring's top), a drifting network behind, word captions (gold key words,
   addresses as gold pills), one scene per idea, the first frame shows the whole hook (it is the preview). Vertical graphics stay inside

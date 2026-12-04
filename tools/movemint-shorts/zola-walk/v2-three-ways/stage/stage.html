@@ -95,7 +95,7 @@ body{position:relative;color:#fff;font-family:'Pop','Noto Color Emoji',sans-seri
 /* bonus */
 #bonus{position:absolute;left:0;top:800px;width:1080px;text-align:center;opacity:0}
 #bonus .bx{display:inline-block;padding:26px 70px 30px;border-radius:48px;background:linear-gradient(180deg,rgba(14,40,30,.95),rgba(4,18,14,.97));border:5px solid #ffd56b;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 70px rgba(255,213,107,.45)}
-#bonus .fd{font:700 34px 'Pop';color:#7ff5ea;letter-spacing:3px;text-transform:uppercase}
+#bonus .fdl{font:700 34px 'Pop';color:#7ff5ea;letter-spacing:3px;text-transform:uppercase}
 #bonus .pc{font:400 210px/0.95 'Anton';display:block}
 #bonus .lb{font:400 80px/1 'Anton';text-transform:uppercase;color:#fff;display:block;margin-top:6px}
 #bonus .lb .e{font-size:68px;margin-left:12px;vertical-align:4px}
@@ -190,7 +190,7 @@ body{position:relative;color:#fff;font-family:'Pop','Noto Color Emoji',sans-seri
  <div class="ex y" id="ex2" style="top:380px"><span>Yours, 30% of the fee</span><b>0.3 SOL</b></div>
  <div class="ft">Example from MoveMint's own video</div></div>
 
-<div id="bonus"><div class="bx"><div class="fd">For your friend</div><span class="pc gold">+20%</span><span class="lb">MINT Bonus<span class="e">🎁</span></span><div id="bbar"><div class="base">Their MINT</div><div class="ext">+20%</div></div><div class="sb">Once approved</div></div></div>
+<div id="bonus"><div class="bx"><div class="fdl">For your friend</div><span class="pc gold">+20%</span><span class="lb">MINT Bonus<span class="e">🎁</span></span><div id="bbar"><div class="base">Their MINT</div><div class="ext">+20%</div></div><div class="sb">Once approved</div></div></div>
 
 <div class="pn" id="w3a"><div class="grid"></div>
  <svg width="932" height="560" viewBox="0 0 932 560"><path id="road" d="M 60 470 C 220 470, 200 190, 420 250 S 690 470, 860 170" fill="none" stroke="rgba(203,251,97,.25)" stroke-width="44" stroke-linecap="round"/>
@@ -336,7 +336,7 @@ window.R=async function(t){
  // friend's bonus
  const bo=$('#bonus'),ba=(t-C.bo0)/0.5;bo.style.opacity=env(t,C.bo0,C.bo1,.15,.3);bo.querySelector('.bx').style.transform=`scale(${t<C.bo0?0.3:eb(ba)}) rotate(${(1-eo(ba))*-8}deg)`;
  bo.querySelector('.sb').style.opacity=cl((t-C.boSub)/0.35);
- const cu=cl((t-C.boCnt)/0.6);bo.querySelector('.pc').textContent='+'+Math.round(20*eo(cu))+'%';
+ const cu=cl((t-C.boCnt)/0.6),pcE=bo.querySelector('.pc');pcE.textContent='+'+Math.max(1,Math.round(20*eo(cu)))+'%';pcE.style.opacity=cl((t-C.boCnt+0.08)/0.12);pcE.style.transform=`scale(${t<C.boCnt-0.08?0.5:0.5+0.5*eb((t-C.boCnt+0.08)/0.4)})`;
  const bw=560*eo((t-C.boCnt+0.1)/0.5),ew=112*eb((t-C.boCnt-0.45)/0.5);
  bo.querySelector('.base').style.width=bw+'px';const ex=bo.querySelector('.ext');ex.style.left=bw+'px';ex.style.width=Math.max(0,ew)+'px';ex.style.opacity=t<C.boCnt+0.45?0:1;
  // WAY 3a: walk the MoveMint World, catch a treasure, collect Mint Points

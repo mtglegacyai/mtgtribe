@@ -116,6 +116,17 @@ face size and place, which cancels any approach. Now:
      every 0.25 s; `qa/bilabial.py`; Whisper against the script; -14 LUFS.
 - **The wallet is a crypto wallet, never 👛** (MTG: "I don't know why you're using the woman purses ... think of a crypto
   wallet"): `stage/wallet.svg` (coins, a circuit and a gold clasp) in the title, the caption (`em: 'wallet'`) and the holders.
+  Swapped the same evening in videos 1 and 2 too (their stage, captions, video 1's cover and thumbnail): a stage rebuild only,
+  no credits, the voice and the take unchanged.
+- **Hands: do better next time (MTG, 4 Dec 2026, after v2: "Thank you, but let's do better work with those hands next
+  time").** v2 is smooth but the gestures are still generic. For the next video with MTG:
+  1. **Show MTG a hands test before the full take:** one 8 to 10 s line with a clear key word, rendered two ways (the gentle
+     prompt, and arms swinging only with no gestures), side by side. The full take only after he picks.
+  2. **A gesture must land on a stressed word.** Check it: the wrist speed peaks from `qa/motion.py` against Whisper's word times;
+     a hand that lifts in a pause, mid-word or on a filler word fails, and so does a gesture that does not match the meaning
+     (an open palm on "only you", a small count on "three ways").
+  3. Fewer gestures beat many: if the test shows random lifts, ship arms swinging with his steps and let the graphics carry
+     the emphasis.
 - **The v2 fix (smooth, one take) cost 42 credits** (2358 to 2316): an 11 s test, the failed hum test (not charged), take 4 and
   its lip sync on HeyGen's own link. Total for video 3 with MTG: 324.
 - **Credits for video 3 with MTG: 282** (2640 before, 2358 after): his look, short motion tests, one 40 s take with its lip sync

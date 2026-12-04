@@ -1,5 +1,7 @@
 MoveMint with Zola, video 1: "Your Wallet Collects Stocks?" (51.6 s, 9:16)
-Posting pack, 4 Dec 2026. Cover: cover-1080x1920.jpg. YouTube / Facebook thumbnail: thumbnail.jpg (1280x720).
+Posting pack, 4 Dec 2026. Cover: tools/youtube-thumbnails/zola-wallet-stocks/cover-1080x1920.jpg.
+YouTube / Facebook thumbnail: tools/youtube-thumbnails/zola-wallet-stocks/thumbnail.jpg (1280x720).
+Wallet icon: the crypto wallet, never the purse emoji (MTG, 4 Dec 2026), in the video, cover and thumbnail.
 
 === BEFORE YOU POST (every platform)
 
@@ -112,7 +114,13 @@ MTG 👑 | Your Digital Architect
 
 Which one would you want in your wallet first? 🍎 Apple, 💚 Nvidia, 🍔 McDonald's or 🥇 Gold? Every step by step video is at mtgtribe.com/mint 👇
 
-=== TELEGRAM / WHATSAPP STATUS
+=== TELEGRAM STATUS (MTG, 4 Dec 2026: a status, so short, one CTA link)
+
+What if your crypto wallet could collect stocks? 📈 Watch every step free 👇
+
+👉 https://mtgtribe.com/mint?utm_source=telegram
+
+=== WHATSAPP STATUS
 
 What if your crypto wallet could collect stocks? 📈 Hold MINT, and tokenized stocks drop into your own wallet.
 

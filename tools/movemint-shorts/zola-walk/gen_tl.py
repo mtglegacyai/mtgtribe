@@ -12,7 +12,7 @@ def find(w, after=0.0):
         if x[1] >= after - 1e-6 and x[0].lower().strip('.,?!') == w.lower(): return i
     raise KeyError(w)
 KEY = {'stocks', 'movemint', 'mint', 'solana', 'twenty', 'wallet', 'real', 'keys', 'founder', 'information', 'step-by-step'}
-EM = {'stocks': '📈', 'mint': '🪙', 'wallet': '👛', 'keys': '🔑', 'shares': '📊', 'trading': '', 'video': '🎬'}
+EM = {'stocks': '📈', 'mint': '🪙', 'wallet': 'wallet', 'keys': '🔑', 'shares': '📊', 'trading': '', 'video': '🎬'}
 SHOW = {'twenty': '20'}
 # caption groups by word index (graphics carry the token list, the checks, the 1ST, the steps, the bonus and the address)
 groups = [(0, 2), (3, 4), (5, 7), (8, 9), (10, 13), (14, 15), (16, 17), (18, 22),
@@ -58,7 +58,7 @@ titles = [
     st(at(iTok) - 0.15, at(iTw) - 0.1, 'Holders receive', 'Tokenized Stocks<span class="e">📈</span>'),
     st(at(iTw) - 0.1, at(iPlus) - 0.1, 'From', '<span class="gold">20+</span> Companies<span class="e">🏢</span>'),
     st(at(iPlus) - 0.1, at(iDrop) - 0.1, 'Plus', '<span class="gold">Gold</span> &amp; Silver<span class="e">✨</span>'),
-    st(at(iDrop) - 0.1, at(iNoth) - 0.1, 'Straight into', 'Your Own Wallet<span class="e">👛</span>'),
+    st(at(iDrop) - 0.1, at(iNoth) - 0.1, 'Straight into', 'Your Own Wallet<img class="ewl" src="wallet.svg" alt="">'),
     st(at(iNoth) - 0.1, at(iEach) - 0.15, 'Your stocks', 'Your Call<span class="e">🙌</span>'),
     st(at(iEach) - 0.15, at(iFor) - 0.15, 'Tokenized stocks follow', 'The <span class="gold">Real</span> Price<span class="e">📊</span>'),
     st(at(iFor) - 0.1, at(iAnd3) - 0.15, 'For most people', 'It Is A First<span class="e">🎉</span>'),

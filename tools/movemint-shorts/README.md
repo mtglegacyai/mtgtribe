@@ -71,3 +71,21 @@ my lips ... do not change what is already working ... don't waste my credit." So
   changes (`splice.sh`). Each part gets its own **virtual camera** (`reframe.py`: YuNet face detection, smoothed over about 1.6 s,
   zoom at most 1.55) so his face stays the same size and place under the graphics while his steps still show.
 - The YuNet model (`face_detection_yunet_2023mar.onnx`, from Hugging Face opencv/face_detection_yunet) is kept outside the repo.
+
+### Sample 2c: a composed face, no grins (4 Dec 2026)
+
+MTG: "too much teeth and an exaggerated, fake-looking smile towards the end ... No excessive teeth showing. No fake or exaggerated
+smiles. No wide, forced grins ... natural, subtle and authentic ... realistic, composed and natural-looking avatar throughout the entire
+video, especially towards the end." Script, graphics, song level (-29 LUFS) and walking unchanged. What worked, for every avatar video of him:
+- **Say nothing about the face in the motion prompt.** Every face word primes the model, negated or not ("no smile", "never smiles",
+  even "composed and serious, lips soft and close together" still gave grins at the start and end). The prompt that works is body only:
+  "He walks slowly along the park path toward the camera, the camera moving backward in front of him at the same distance: two or three
+  slow steps, a brief pause, then on again. Both hands move with the words he stresses, palms open or fingertips together, then relax at
+  his sides." Plus `motion_expressiveness: "less"` (engine and top level), Avatar 6 Pro, his twin as `reference_look_id`.
+- **One full render first, then patch only what still smiles.** The model smiles on the same moments in every take (the bonus line, the
+  pause after "your keys", "slash mint" before the goodbye), so re-rolling those exact words rarely helps (three re-rolls, all smiled).
+  `splice2c.py`: the full render, the calm 6.4 s test for the bonus line (36.8 to 43.2 s, colour matched at partial strength so his skin
+  does not go orange), the calm frames before the pause after "your keys" slowed 2.5x to fill it, and the calm frame at 48.84 s held with
+  a slow push-in until the end card covers him (the goodbye is under the card).
+- Check with face grids every 0.2 to 1 s (YuNet crops); a smile meter by numbers did not separate real smiles, the eye does.
+- Credits for 2c: about 60 (14 s ending test, 6.4 s test, 51 s full render, three short re-rolls that were not used).

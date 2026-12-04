@@ -52,7 +52,8 @@ background ... leave only the transition effects sounds."
 "We're starting from the top and going down the website ... covering each and every single bigger topic ... anything from
 15 to 60 seconds per video." Order (from `mint/index.html`): 1 the hero, "Your wallet collects stocks?" (done, live);
 2 "3 Ways MoveMint Rewards You" (hold, share, move: `v2-three-ways/`); 3 "MoveMint Explained With Pizza" (`v3-pizza-shop/`,
-42.6 s, made 4 Dec 2026, waits for MTG's OK); what can land in your
+made 4 Dec 2026 with Zola; the same evening MTG asked for himself instead: "replace Zola with my avatar ... the one where I'm
+wearing a blazer and a white t-shirt ... make me walk", so video 3 is presented by MTG, see "MTG as presenter" below); what can land in your
 wallet; watch first (the live call replay); the 4 steps to start; good to know; official channels; then each FAQ.
 Each one: Zola walking (Tori voice), the precision lip sync and mouth patch, her voice plus the four effect sounds only,
 moving graphics for every idea, the address said as "MTG-tribe dot com slash mint" with the pill lighting up, a cover,
@@ -69,3 +70,26 @@ a thumbnail (`tools/youtube-thumbnails/zola-*`) and a posting pack (`POSTING-PAC
 `stage/build_stage.py` joins them, `build.sh` runs it first). Gold words get a drop shadow, not a text-shadow: a text-shadow
 paints over the clipped gradient and turns the gold muddy. At the call to action the caption before it ends as the pill
 starts to fly up, and the next caption waits 0.35 s until the pill has passed the caption band.
+
+## MTG as presenter (video 3 onward when he asks; MTG, 4 Dec 2026)
+"Zola is just standing there ... replace Zola with MTG ... same environment, background and everything ... I must be walking
+nice and slow as I explain." Why Zola looked static: her video 3 prompt had no camera-backward walk, and `reframe.py` locks the
+face size and place, which cancels any approach. Now:
+- **His look:** "MTG MoveMint Park Walk (blazer)", look `bd4d0f22f3b06f51ae7fd1e65f6460ad` in his avatar group: made with
+  create_image (gpt-image-2.6) from a Zola frame of the same park (scene and framing), his "MTG Blazer Profile" look (face and
+  outfit: navy blazer, white crew-neck t-shirt) and his park walk look (full-body identity); calm face, lips closed.
+- **His voice:** MTG Master Voice V3 only, the same script, then Whisper word fix (`fixwords.py`) before `gen_tl.py`.
+- **No motion reference for this look.** With `reference_look_id` (his digital twin "Motion Look") plus "less expressive" and a
+  walking-and-hands-only prompt, the pizza take still grinned with teeth and raised eyebrows in about half the frames (MTG hates
+  that). 5 s tests on the worst line ("Hold a little ... bigger slice"): Avatar 6 Pro, NO reference, `motion_expressiveness`
+  "less", the body-only prompt below: calm, composed face, still walking with hands. Avatar 6 Turbo WITH the reference: still
+  grinned. The lip sync pass keeps the take's expression (checked on Zola), so the take itself must be calm.
+- **Prompt (body only, never face words):** "He walks slowly along the park path toward the camera the whole time, the camera
+  moving backward in front of him at the same distance so the trees and the path move past behind him: two or three slow steps,
+  a brief pause on a key point, then on again. Both hands move with the words he stresses, palms open or fingertips together,
+  then relax at his sides."
+- **Check before the lip sync credits:** `facegrid.py` style close-ups every 0.25 to 0.5 s labelled with the word spoken; any
+  grin with teeth, raised eyebrows or a big smile on the last words fails the take.
+- **Keep the walk visible:** frame with a slow virtual camera (zoom follows the face size over about 6 s, framing over 2.5 to
+  3 s) instead of `reframe.py`'s face lock, so his steps, bob, sway and hands stay in the picture.
+

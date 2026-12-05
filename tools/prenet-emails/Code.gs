@@ -9,8 +9,9 @@
  *  - Free Gmail sends about 100 emails a day from a script. When the day's allowance runs out, the rest wait and an hourly
  *    check carries on the next day, by itself.
  *  - Unsubscribe: type STOP in a lead's "Unsubscribed" column (when they reply STOP) and they get nothing more.
+ *  - The follow-up series (SERIES below): day 1, day 3 and onwards after each lead's welcome, by the hourly check.
  * Columns are found by their headings, so the order in the Sheet does not matter. The script adds "Welcome sent",
- * "Last broadcast" and "Unsubscribed" at the end the first time it runs.
+ * "Series step", "Last broadcast" and "Unsubscribed" at the end the first time it runs.
  */
 
 var SENDER_NAME = 'MTG | Your Digital Architect';
@@ -75,12 +76,12 @@ function textToHtml_(t) {   // a broadcast typed in the Sheet: paragraphs, line 
 function sheet_() { return SpreadsheetApp.getActiveSpreadsheet().getSheets()[0]; }
 function cols_(sh) {
   var head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(function (h) { return String(h).trim(); });
-  ['Welcome sent', 'Last broadcast', 'Unsubscribed'].forEach(function (h) {
+  ['Welcome sent', 'Series step', 'Last broadcast', 'Unsubscribed'].forEach(function (h) {
     if (head.indexOf(h) < 0) { head.push(h); sh.getRange(1, head.length).setValue(h); }
   });
   function find(re) { for (var i = 0; i < head.length; i++) if (re.test(head[i])) return i; return -1; }
   return { name: find(/first\s*name/i), email: find(/e-?mail/i), consent: find(/consent/i),
-           welcome: head.indexOf('Welcome sent'), bcast: head.indexOf('Last broadcast'), unsub: head.indexOf('Unsubscribed') };
+           welcome: head.indexOf('Welcome sent'), step: head.indexOf('Series step'), bcast: head.indexOf('Last broadcast'), unsub: head.indexOf('Unsubscribed') };
 }
 function leads_() {
   var sh = sheet_(), c = cols_(sh), n = sh.getLastRow();
@@ -90,7 +91,7 @@ function leads_() {
     var email = String(r[c.email] || '').trim().toLowerCase();
     var ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) && !String(r[c.unsub] || '').trim();
     rows.push({ row: i + 2, email: email, name: cap_(String(r[c.name] || '').trim().split(/\s+/)[0]), ok: ok, dup: !!seen[email],
-                welcome: r[c.welcome], bcast: String(r[c.bcast] || '') });
+                welcome: r[c.welcome], step: r[c.step], bcast: String(r[c.bcast] || '') });
     if (email) seen[email] = true;
   });
   return { sh: sh, c: c, rows: rows };
@@ -117,6 +118,45 @@ function sendWelcomes_() {
   return sent;
 }
 function onLeadSubmitted(e) { sendWelcomes_(); }
+
+// ---------- the follow-up series: each lead moves through it from the day of their welcome ----------
+// day = days after the welcome. body = the email's own words (HTML); text = the same words for the text version.
+// The gold box, the four links, the signature and the footer are added to every one. {{FirstName}} works in subjects.
+var EXPLAINER_1 = '{{EXPLAINER_1_YOUTUBE}}';   // MTG's YouTube link for PRENET Explainer 1, once posted
+var SERIES = [
+  { day: 1, subject: '{{FirstName}}, is your PRENET account really active? 🔐', preview: 'A quick check that takes one tap.',
+    title: 'One Quick Check 🔐',
+    body: '<p style="margin:0 0 14px">Opting in on my page is not the same as having a PRENET account. Your place in the four team structures only exists once your account does.</p>' +
+          '<p style="margin:0 0 14px">So tap <b>Log In To PRENET</b> below. If you can log in, you are set ✔️ Bookmark that page.</p>' +
+          '<p style="margin:0 0 14px">If you cannot, tap <b>Create My Free PRENET Account</b> in the gold box. It is free, and your place in line starts the moment you register.</p>' +
+          '<p style="margin:0 0 14px">Stuck anywhere? Tap <b>Chat With Me On WhatsApp</b> and I will help you myself.</p>',
+    text: 'Opting in on my page is not the same as having a PRENET account. Your place in the four team structures only exists once your account does.\n\nSo log in to PRENET (link below). If you can, you are set. Bookmark that page.\n\nIf you cannot, create your free PRENET account. It is free, and your place in line starts the moment you register.\n\nStuck anywhere? Chat with me on WhatsApp and I will help you myself.' },
+  { day: 3, subject: 'PRENET in 60 seconds 🏟️', preview: 'Picture a stadium that opens before the first match.',
+    title: 'PRENET In 60 Seconds 🏟️',
+    body: '<p style="margin:0 0 14px">Picture a stadium that opens before the first match is even announced. Your seat is free, and everyone who arrives after you sits behind you.</p>' +
+          '<p style="margin:0 0 14px">That is PRENET: first the community, then the projects. One free sign-up places you in four team structures at once, and new projects connect later, only if you choose.</p>' +
+          '<p style="margin:0 0 14px">Over 100,000 people have already taken their seat.</p>' +
+          '<a href="' + EXPLAINER_1 + '" style="display:block;margin:0 0 16px;background:#e62117;color:#ffffff;text-decoration:none;border-radius:10px;padding:14px 16px;font-size:16px;font-weight:bold;text-align:center">▶ Watch My 52 Second Explainer</a>' +
+          '<p style="margin:0 0 14px">In my next email: the four team structures, in plain words.</p>',
+    text: 'Picture a stadium that opens before the first match is even announced. Your seat is free, and everyone who arrives after you sits behind you.\n\nThat is PRENET: first the community, then the projects. One free sign-up places you in four team structures at once, and new projects connect later, only if you choose.\n\nOver 100,000 people have already taken their seat.\n\nWatch my 52 second explainer: ' + EXPLAINER_1 + '\n\nIn my next email: the four team structures, in plain words.' }
+];
+function sendSeries_() {
+  var L = leads_(), sent = 0, now = new Date();
+  for (var i = 0; i < L.rows.length; i++) {
+    var r = L.rows[i];
+    if (!r.ok || r.dup || !(r.welcome instanceof Date)) continue;
+    var step = Number(r.step) || 0;
+    if (step >= SERIES.length) continue;
+    var e = SERIES[step];
+    if ((now - r.welcome) / 86400000 < e.day) continue;
+    if (e.body.indexOf('{{') >= 0) continue;            // an email still waiting for a link from MTG is never sent
+    if (quota_() <= 0) break;
+    send_(r.email, e.subject.replace('{{FirstName}}', r.name || 'friend'),
+          { preview: e.preview, title: e.title, firstName: r.name, bodyHtml: e.body, bodyText: e.text, campaign: 'day' + e.day });
+    L.sh.getRange(r.row, L.c.step + 1).setValue(step + 1); sent++;
+  }
+  return sent;
+}
 
 // ---------- broadcasts ----------
 function bsheet_() {
@@ -166,7 +206,7 @@ function sendTestToMe() {   // a broadcast preview, or the welcome, to the Sheet
 }
 
 // ---------- the hourly check, the menu, the one-time setup ----------
-function hourly() { sendWelcomes_(); continueBroadcasts_(); }
+function hourly() { sendWelcomes_(); continueBroadcasts_(); sendSeries_(); }
 function sendWelcomeNow() { var k = sendWelcomes_(); SpreadsheetApp.getUi().alert(k + ' welcome emails sent. ' + Math.max(0, quota_()) + ' left for today.'); }
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('PRENET Emails')

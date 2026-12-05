@@ -11,7 +11,7 @@
  *  - Unsubscribe: type STOP in a lead's "Unsubscribed" column (when they reply STOP) and they get nothing more.
  *  - The follow-up series (SERIES below): day 1, day 3 and onwards after each lead's welcome, by the hourly check.
  * Columns are found by their headings, so the order in the Sheet does not matter. The script adds "Welcome sent",
- * "Series step", "Last broadcast" and "Unsubscribed" at the end the first time it runs.
+ * "Series step", "Series sent", "Last broadcast" and "Unsubscribed" at the end the first time it runs.
  */
 
 var SENDER_NAME = 'MTG | Your Digital Architect';
@@ -76,12 +76,12 @@ function textToHtml_(t) {   // a broadcast typed in the Sheet: paragraphs, line 
 function sheet_() { return SpreadsheetApp.getActiveSpreadsheet().getSheets()[0]; }
 function cols_(sh) {
   var head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(function (h) { return String(h).trim(); });
-  ['Welcome sent', 'Series step', 'Last broadcast', 'Unsubscribed'].forEach(function (h) {
+  ['Welcome sent', 'Series step', 'Series sent', 'Last broadcast', 'Unsubscribed'].forEach(function (h) {
     if (head.indexOf(h) < 0) { head.push(h); sh.getRange(1, head.length).setValue(h); }
   });
   function find(re) { for (var i = 0; i < head.length; i++) if (re.test(head[i])) return i; return -1; }
   return { name: find(/first\s*name/i), email: find(/e-?mail/i), consent: find(/consent/i),
-           welcome: head.indexOf('Welcome sent'), step: head.indexOf('Series step'), bcast: head.indexOf('Last broadcast'), unsub: head.indexOf('Unsubscribed') };
+           welcome: head.indexOf('Welcome sent'), step: head.indexOf('Series step'), last: head.indexOf('Series sent'), bcast: head.indexOf('Last broadcast'), unsub: head.indexOf('Unsubscribed') };
 }
 function leads_() {
   var sh = sheet_(), c = cols_(sh), n = sh.getLastRow();
@@ -91,7 +91,7 @@ function leads_() {
     var email = String(r[c.email] || '').trim().toLowerCase();
     var ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) && !String(r[c.unsub] || '').trim();
     rows.push({ row: i + 2, email: email, name: cap_(String(r[c.name] || '').trim().split(/\s+/)[0]), ok: ok, dup: !!seen[email],
-                welcome: r[c.welcome], step: r[c.step], bcast: String(r[c.bcast] || '') });
+                welcome: r[c.welcome], step: r[c.step], last: r[c.last], bcast: String(r[c.bcast] || '') });
     if (email) seen[email] = true;
   });
   return { sh: sh, c: c, rows: rows };
@@ -122,7 +122,14 @@ function onLeadSubmitted(e) { sendWelcomes_(); }
 // ---------- the follow-up series: each lead moves through it from the day of their welcome ----------
 // day = days after the welcome. body = the email's own words (HTML); text = the same words for the text version.
 // The gold box, the four links, the signature and the footer are added to every one. {{FirstName}} works in subjects.
-var EXPLAINER_1 = '{{EXPLAINER_1_YOUTUBE}}';   // MTG's YouTube link for PRENET Explainer 1, once posted
+// The explainer videos play from MTG's Cloudflare storage (vertical, for phones). When MTG posts them on YouTube, put those links here.
+var EXPLAINER_1 = 'https://media.bitcoinwealthpays.com/downloads/prenet-explainers/PRENET-Explainer-1-9x16.mp4';
+var EXPLAINER_2 = 'https://media.bitcoinwealthpays.com/downloads/prenet-explainers/PRENET-Explainer-2-9x16.mp4';
+var GUIDE = 'https://mtgtribe.com/prenet/what-is-prenet?utm_source=email&utm_campaign=series';
+function cta_(href, bg, color, text) {
+  return '<a href="' + href + '" style="display:block;margin:0 0 16px;background:' + bg + ';color:' + color + ';text-decoration:none;border-radius:10px;padding:14px 16px;font-size:16px;font-weight:bold;text-align:center">' + text + '</a>';
+}
+function p_(t) { return '<p style="margin:0 0 14px">' + t + '</p>'; }
 var SERIES = [
   { day: 1, subject: '{{FirstName}}, is your PRENET account really active? 🔐', preview: 'A quick check that takes one tap.',
     title: 'One Quick Check 🔐',
@@ -138,7 +145,48 @@ var SERIES = [
           '<p style="margin:0 0 14px">Over 100,000 people have already taken their seat.</p>' +
           '<a href="' + EXPLAINER_1 + '" style="display:block;margin:0 0 16px;background:#e62117;color:#ffffff;text-decoration:none;border-radius:10px;padding:14px 16px;font-size:16px;font-weight:bold;text-align:center">▶ Watch My 52 Second Explainer</a>' +
           '<p style="margin:0 0 14px">In my next email: the four team structures, in plain words.</p>',
-    text: 'Picture a stadium that opens before the first match is even announced. Your seat is free, and everyone who arrives after you sits behind you.\n\nThat is PRENET: first the community, then the projects. One free sign-up places you in four team structures at once, and new projects connect later, only if you choose.\n\nOver 100,000 people have already taken their seat.\n\nWatch my 52 second explainer: ' + EXPLAINER_1 + '\n\nIn my next email: the four team structures, in plain words.' }
+    text: 'Picture a stadium that opens before the first match is even announced. Your seat is free, and everyone who arrives after you sits behind you.\n\nThat is PRENET: first the community, then the projects. One free sign-up places you in four team structures at once, and new projects connect later, only if you choose.\n\nOver 100,000 people have already taken their seat.\n\nWatch my 52 second explainer: ' + EXPLAINER_1 + '\n\nIn my next email: the four team structures, in plain words.' },
+  { day: 5, subject: 'Your 4 PRENET teams, in plain words 🧩', preview: 'Matrix, Global Line, Unilevel and Binary, explained simply.',
+    title: 'Your 4 Teams 🧩',
+    body: p_('One free registration placed you in four team structures at once. Here they are, in plain words:') +
+          p_('<b>1. Global Line:</b> everyone who joins PRENET after you, anywhere in the world, lines up behind you.') +
+          p_('<b>2. Matrix:</b> up to 3 people sit directly under each person, and the levels fill up one by one.') +
+          p_('<b>3. Unilevel:</b> the people you invite yourself, and the people they invite.') +
+          p_('<b>4. Binary:</b> two team sides, left and right. People placed from above can land in your team too.') +
+          cta_(GUIDE + '#structures', '#0a1440', '#ffffff', '🧩 See The 4 Structures, Drawn Out') +
+          p_('In my next email: a 50 second video on why so many people keep starting from zero.'),
+    text: 'One free registration placed you in four team structures at once:\n\n1. Global Line: everyone who joins PRENET after you, anywhere in the world, lines up behind you.\n2. Matrix: up to 3 people sit directly under each person, and the levels fill up one by one.\n3. Unilevel: the people you invite yourself, and the people they invite.\n4. Binary: two team sides, left and right. People placed from above can land in your team too.\n\nSee the 4 structures, drawn out: ' + GUIDE + '#structures' },
+  { day: 7, subject: 'Why start from zero every time? 📱', preview: 'The phone that deletes all your contacts.',
+    title: 'Never Start From Zero Again 📱',
+    body: p_('You join a new company and build a team for months. Then it closes, or you move on, and your team is gone. Back to zero.') +
+          p_('It is like a phone that deletes all your contacts every time you upgrade.') +
+          p_('PRENET fixes that: you build your network once, and when new projects launch, your structure moves with you, fully preserved, with one PRENET login.') +
+          cta_(EXPLAINER_2, '#e62117', '#ffffff', '▶ Watch My 50 Second Explainer'),
+    text: 'You join a new company and build a team for months. Then it closes, or you move on, and your team is gone. Back to zero.\n\nIt is like a phone that deletes all your contacts every time you upgrade.\n\nPRENET fixes that: you build your network once, and when new projects launch, your structure moves with you, fully preserved, with one PRENET login.\n\nWatch my 50 second explainer: ' + EXPLAINER_2 },
+  { day: 10, subject: 'Your PRENET link is your seat number 🎟️', preview: 'Where to find it, and how to share it the right way.',
+    title: 'Your Link Is Your Seat Number 🎟️',
+    body: p_('Your PRENET account comes with your own personal invitation link. Everyone who registers through it joins your team.') +
+          p_('<b>Where to find it:</b> tap Log In To PRENET below, and look for your personal invitation link in your back office. Copy it.') +
+          p_('<b>How to share it:</b> send it to people you know who are tired of starting from zero. Forward them my short videos so they understand first. No spam: PRENET asks every member to share in a fair and friendly way.') +
+          p_('Not sure where to start? Tap <b>Chat With Me On WhatsApp</b> and I will show you.'),
+    text: 'Your PRENET account comes with your own personal invitation link. Everyone who registers through it joins your team.\n\nWhere to find it: log in to PRENET and look for your personal invitation link in your back office. Copy it.\n\nHow to share it: send it to people you know who are tired of starting from zero. Forward them my short videos so they understand first. No spam: PRENET asks every member to share in a fair and friendly way.\n\nNot sure where to start? Chat with me on WhatsApp and I will show you.' },
+  { day: 14, subject: 'What PRENET is, and what it is NOT ✔️', preview: 'Straight answers, so you can share it with confidence.',
+    title: 'What PRENET Is, And Is NOT',
+    body: p_('Straight answers, from PRENET\'s own rules:') +
+          p_('✔️ <b>It is</b> a free platform to build your network in advance, before the projects arrive.') +
+          p_('✖️ <b>It is not an investment:</b> no money goes in, and no returns are promised.') +
+          p_('✖️ <b>It is not an income system:</b> PRENET itself pays no commissions or payouts.') +
+          p_('✖️ <b>It is not a product seller:</b> partner projects connect later, and you choose which ones you join. Each project may have its own terms.') +
+          cta_(GUIDE + '#legit', '#0a1440', '#ffffff', '🛡️ Is PRENET Legit? Read My Answer'),
+    text: 'Straight answers, from PRENET\'s own rules:\n\nIt is a free platform to build your network in advance, before the projects arrive.\nIt is not an investment: no money goes in, and no returns are promised.\nIt is not an income system: PRENET itself pays no commissions or payouts.\nIt is not a product seller: partner projects connect later, and you choose which ones you join. Each project may have its own terms.\n\nIs PRENET legit? Read my answer: ' + GUIDE + '#legit' },
+  { day: 21, subject: "Don't miss the first project 📣", preview: 'Where the big announcements happen.',
+    title: "Don't Miss The First Project 📣",
+    body: p_('The first projects are on their way, and PRENET announces them in its official Telegram channel: the launch news, the marketing materials and every important update.') +
+          p_('So two things today:') +
+          p_('<b>1.</b> Tap <b>Join The Official PRENET Telegram</b> below, if you have not yet.') +
+          p_('<b>2.</b> Join my WhatsApp group for my Zoom trainings, where I walk you through each step live.') +
+          cta_('https://mtgtribe.com/group', '#1fbf5f', '#ffffff', '💬 Join My WhatsApp Group'),
+    text: 'The first projects are on their way, and PRENET announces them in its official Telegram channel: the launch news, the marketing materials and every important update.\n\n1. Join the official PRENET Telegram (link below), if you have not yet.\n2. Join my WhatsApp group for my Zoom trainings: https://mtgtribe.com/group' }
 ];
 function sendSeries_() {
   var L = leads_(), sent = 0, now = new Date();
@@ -149,11 +197,12 @@ function sendSeries_() {
     if (step >= SERIES.length) continue;
     var e = SERIES[step];
     if ((now - r.welcome) / 86400000 < e.day) continue;
+    if (r.last instanceof Date && (now - r.last) / 3600000 < 20) continue;   // never two series emails within 20 hours
     if (e.body.indexOf('{{') >= 0) continue;            // an email still waiting for a link from MTG is never sent
     if (quota_() <= 0) break;
     send_(r.email, e.subject.replace('{{FirstName}}', r.name || 'friend'),
           { preview: e.preview, title: e.title, firstName: r.name, bodyHtml: e.body, bodyText: e.text, campaign: 'day' + e.day });
-    L.sh.getRange(r.row, L.c.step + 1).setValue(step + 1); sent++;
+    L.sh.getRange(r.row, L.c.step + 1).setValue(step + 1); L.sh.getRange(r.row, L.c.last + 1).setValue(now); sent++;
   }
   return sent;
 }

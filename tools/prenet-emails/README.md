@@ -11,7 +11,11 @@ a broadcast ... a Zoom call announcement or training." Short emails, the stronge
 - Email 1, the welcome: `01-welcome.html` is the design reference; `Code.gs` builds the same email (checked side by side).
 - Broadcasts: menu PRENET Emails > New broadcast (subject, message; the shell is added). "Send me a test first" sends to MTG only.
 - Free Gmail allows about 100 script emails a day: the rest wait, and the hourly check carries on by itself.
-- Next: the follow-up series (days 2, 4, 7 and onwards), each one short, one idea, one call to action.
+- The follow-up series (MTG approved Day 1 and Day 3 on 5 Dec 2026 and asked for the rest in one paste): Day 1 account check, Day 3 PRENET
+  in 60 seconds (Explainer 1), Day 5 the 4 teams in plain words, Day 7 never start from zero (Explainer 2), Day 10 your link is your seat
+  number, Day 14 what PRENET is and is NOT, Day 21 don't miss the first project. Counted from each lead's welcome, by the hourly check,
+  never two within 20 hours. The explainer buttons play the vertical videos from R2 (`EXPLAINER_1`, `EXPLAINER_2`); swap in YouTube
+  links when MTG posts them. A new email: add it to `SERIES` (it goes to everyone who has not had it yet, in order).
 
 Setup (once, on a computer): open the Sheet > Extensions > Apps Script > replace Code.gs with this file > Save > choose `setup` > Run >
 allow access (Advanced > Go to ... if Google warns, it is his own script) > reload the Sheet: the PRENET Emails menu appears.

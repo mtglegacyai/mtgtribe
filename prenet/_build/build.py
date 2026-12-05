@@ -310,7 +310,7 @@ def update_sitemap():
     s = s[:j] + sitemap_url() + '\n' + guide.sitemap_url() + '\n' + s[j:]
     open(p, 'w').write(s)
     q = os.path.join(REPO, 'sitemap.xml'); m = open(q).read()
-    m = re.sub(r'(<loc>https://mtgtribe.com/sitemap-home.xml</loc><lastmod>)[^<]+', r'\g<1>' + MODIFIED, m)
+    m = re.sub(r'(<loc>https://mtgtribe.com/sitemap-home.xml</loc><lastmod>)[^<]+', r'\g<1>' + max(MODIFIED, guide.MODIFIED), m)
     open(q, 'w').write(m)
 
 if __name__ == '__main__':

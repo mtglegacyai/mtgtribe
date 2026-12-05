@@ -1,0 +1,307 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- PRENET explainer 1 (MTG, 4 Dec 2026): MTG on camera (his blazer avatar) in a square card, PRENET's navy, blue and gold, eight scenes on
+     his words, word captions, the two addresses. One stage, two sizes: ?L=v 1080 x 1920 (TikTok, Reels, Shorts, status) and ?L=h 1920 x 1080
+     (YouTube). Every element is a function of time: window.R(t). Fonts and the avatar frames (av/fNNNNN.jpg) sit next to this file. -->
+<style>
+@font-face{font-family:'Anton';src:url(fonts/Anton-Regular.ttf)}
+@font-face{font-family:'Man';font-weight:200 800;src:url(fonts/Manrope.ttf)}
+@font-face{font-family:'Mont';font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow:hidden;background:#050a1e}
+body{position:relative;color:#fff;font-family:'Man','Noto Color Emoji',sans-serif}
+body.v{width:1080px;height:1920px}body.h{width:1920px;height:1080px}
+.e{font-family:'Noto Color Emoji';font-weight:400;-webkit-text-fill-color:initial}
+.A{font-family:'Anton','Noto Color Emoji';text-transform:uppercase;letter-spacing:.5px;line-height:1}
+.gold{background:linear-gradient(180deg,#fff6cf,#ffd955 42%,#f5b60f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.org{background:linear-gradient(180deg,#ffd38a,#ff9a2e 50%,#ff7a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+#bg{position:absolute;inset:0;background:radial-gradient(60% 45% at 85% 10%,rgba(47,107,255,.45),transparent 70%),radial-gradient(55% 40% at 0% 100%,rgba(255,122,0,.22),transparent 70%),linear-gradient(180deg,#081236 0%,#0a1440 45%,#050a1e 100%)}
+#net{position:absolute;inset:0}
+/* header */
+#hdr{position:absolute;display:flex;align-items:center;justify-content:space-between}
+.v #hdr{left:60px;right:60px;top:58px;height:70px}.h #hdr{left:70px;right:70px;top:26px;height:64px}
+#hdr img{height:54px}.h #hdr img{height:48px}
+.pill-s{display:flex;align-items:center;gap:12px;padding:10px 22px;border-radius:999px;border:2px solid rgba(245,192,42,.7);background:rgba(8,14,40,.75);font:800 30px 'Man';color:#ffe29a}
+.pill-s i{width:12px;height:12px;border-radius:50%;background:#f5c02a;box-shadow:0 0 12px #f5c02a}
+/* the avatar card */
+/* MTG in a circle (MTG, 4 Dec 2026: "my avatar to be in a circle ... a good headroom"): the frames carry 160 px of extended ceiling
+   above his head (frames.sh), so the circle has space all round; a gold rim, a thin outer ring with a slow gold arc */
+#avw{position:absolute}
+.v #avw{left:150px;top:172px;width:780px;height:780px}.h #avw{left:80px;top:130px;width:840px;height:840px}
+#avc{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:6px solid transparent;background:linear-gradient(160deg,#fff1b8,#f5c02a 35%,#b97c00 70%,#ffd955) border-box;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 70px rgba(245,192,42,.18)}
+#av{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+#orb{position:absolute;left:-30px;top:-30px;width:calc(100% + 60px);height:calc(100% + 60px);overflow:visible}
+#tag{position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:12px;padding:12px 24px 12px 14px;border-radius:999px;background:rgba(5,10,30,.78);border:2px solid rgba(245,192,42,.6);font:800 30px 'Man'}
+#tag img{width:48px;height:48px;border-radius:50%;border:2px solid #f5c02a}
+#tag .bar{display:inline-block;width:2px;height:28px;background:rgba(255,255,255,.6);margin:0 4px;vertical-align:-5px}
+#endov{position:absolute;inset:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(5,10,30,.62);opacity:0}
+#endov .l1{font-size:68px;white-space:nowrap}
+#endov .l2{font:800 34px 'Man';color:#fff}
+/* captions */
+#cap{position:absolute;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:20px;row-gap:6px;text-align:center}
+.v #cap{left:90px;width:900px;top:968px;height:140px}.h #cap{left:1000px;width:860px;top:880px;height:150px}
+#cap span{font:900 60px/1.1 'Mont';color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.55),0 8px 24px rgba(0,0,0,.6);display:inline-block;transform-origin:50% 70%}
+.h #cap span{font-size:54px}
+#cap span.k{color:#ffd955}
+#cap span.u{color:#1b1300;background:linear-gradient(180deg,#ffe58a,#f5b60f);padding:6px 22px 10px;border-radius:16px;text-shadow:none;text-transform:lowercase;font-size:56px}
+.h #cap span.u{font-size:48px}
+/* the graphics box: 900 x 560, scaled into each layout */
+#gz{position:absolute;width:900px;height:560px;transform-origin:0 0}
+.sc{position:absolute;inset:0;opacity:0}
+.ctr{position:absolute;left:0;width:900px;text-align:center}
+.chip{position:absolute;display:flex;align-items:center;gap:16px;padding:14px 28px;border-radius:999px;background:rgba(10,18,52,.92);border:2px solid rgba(160,205,255,.35);font:800 40px 'Man';white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.chip .e{font-size:40px}
+.lbl{font:800 30px 'Man';letter-spacing:6px;text-transform:uppercase;color:#a3bcdf}
+/* 2 the old way */
+#ring{position:absolute;left:40px;top:110px;width:320px;height:320px}
+#zero{position:absolute;left:40px;top:110px;width:320px;height:320px;display:grid;place-items:center;font-size:210px}
+#ask{position:absolute;left:0;width:900px;top:478px;text-align:center;font:700 32px 'Man';color:#cfe0ff}
+#ask b{color:#ffd955}
+/* 3 the flip */
+.tile{position:absolute;top:120px;width:380px;height:250px;border-radius:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,rgba(20,34,90,.96),rgba(10,18,52,.96));border:3px solid rgba(160,205,255,.35);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.tile .n{position:absolute;left:-18px;top:-18px;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font:400 46px 'Anton';color:#1b1300;background:linear-gradient(180deg,#ffd955,#f5b60f);box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.tile .ic{font-size:92px}.tile .t{font-size:58px}
+.tile.on{border-color:#f5c02a;box-shadow:0 0 0 6px rgba(245,192,42,.2),0 20px 60px rgba(245,192,42,.25)}
+#su{position:absolute;left:0;top:96px;width:300px;height:300px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#fff1b8,#ffd955 35%,#f5b60f 70%,#b97c00);color:#1b1300;box-shadow:0 0 0 10px rgba(245,192,42,.18),0 20px 60px rgba(245,192,42,.35)}
+#su .a{font:400 120px/1 'Anton'}#su .b{font:800 34px/1.1 'Man';text-align:center}
+.st{position:absolute;width:262px;height:118px;white-space:nowrap;border-radius:24px;display:flex;align-items:center;gap:14px;padding:0 18px;background:rgba(10,18,52,.95);border:3px solid rgba(255,154,46,.7);font:400 40px/1 'Anton';text-transform:uppercase}
+.st svg{flex:none;width:60px;height:60px}
+.st span{font-size:36px}
+#opt{position:absolute;left:0;width:900px;top:488px;display:flex;justify-content:center;align-items:center;gap:16px;font:800 36px 'Man'}
+.tk{display:inline-grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#1fd17a;color:#04210f;font:900 30px 'Mont'}
+/* 4 the stadium */
+#stad{position:absolute;left:0;top:30px;width:900px;height:440px}
+#seatlbl{position:absolute;left:0;width:900px;top:470px;text-align:center;font:400 52px 'Anton';text-transform:uppercase}
+#score{position:absolute;left:330px;top:4px;width:240px;padding:8px 0;border-radius:14px;background:#0b1236;border:2px solid rgba(255,154,46,.7);text-align:center;font:800 24px 'Man';color:#ffb15c;letter-spacing:2px}
+/* 5 proof */
+#num{font-size:210px}
+/* 6 to 8 addresses */
+.url{position:absolute;left:50%;display:flex;align-items:center;gap:20px;padding:26px 46px;border-radius:999px;font:800 64px 'Man';white-space:nowrap;transform:translateX(-50%)}
+.url.g{background:linear-gradient(180deg,#ffe58a,#ffd955 40%,#f5b60f);color:#1b1300;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 18px 50px rgba(245,192,42,.45)}
+.url.w{background:linear-gradient(180deg,#3fe28a,#1fbf5f);color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 18px 50px rgba(37,211,102,.35)}
+.url svg{width:62px;height:62px;flex:none}
+.url .seg{transition:none}
+.ulbl{position:absolute;left:0;width:900px;text-align:center;font:400 54px 'Anton';text-transform:uppercase}
+.fact{position:absolute;left:170px;display:flex;align-items:center;gap:18px;font:800 40px 'Man';color:#eaf2ff;white-space:nowrap}
+.wchip{position:absolute;display:flex;align-items:center;gap:12px;padding:14px 26px;border-radius:999px;background:rgba(10,30,24,.92);border:2px solid rgba(37,211,102,.6);font:800 38px 'Man';white-space:nowrap}
+.e2{position:absolute;left:0;width:900px;display:flex;align-items:center;justify-content:center;gap:16px}
+.e2 .num{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;font:400 32px 'Anton';color:#1b1300;background:#fff}
+.e2 .t{font:800 30px 'Man';letter-spacing:3px;text-transform:uppercase;color:#cfe0ff}
+</style></head>
+<body>
+<div id="bg"></div><canvas id="net"></canvas>
+<div id="hdr"><img id="logo" src="prenet-logo.webp" alt=""><div class="pill-s" id="hpill"><i></i>mtgtribe.com/prenet</div></div>
+<div id="avw"><svg id="orb" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="none" stroke="rgba(143,193,255,.30)" stroke-width=".22"/><g id="arcs"><circle cx="50" cy="50" r="49" fill="none" stroke="#ffd955" stroke-width=".55" stroke-linecap="round" stroke-dasharray="26 128"/></g></svg>
+  <div id="avc"><img id="av" src="av/f00000.jpg" alt="">
+  <div id="endov"><div class="l1 A gold">Let's Get This Crypto! <span class="e">💪</span></div><div class="l2">MTG 👑 <i class="bar" style="display:inline-block;width:3px;height:34px;background:rgba(255,255,255,.7);margin:0 6px;vertical-align:-6px"></i> Your Digital Architect</div></div>
+  </div>
+  <div id="tag"><img src="mtg-tribe-logo.webp" alt=""><span>MTG 👑 <i class="bar"></i> Your Digital Architect</span></div>
+</div>
+<div id="cap"></div>
+<div id="gz">
+  <!-- 1 hook -->
+  <div class="sc" id="s1">
+    <div class="ctr A" id="h1" style="top:20px;font-size:118px">Build Your Team</div>
+    <div class="ctr A gold" id="h2" style="top:150px;font-size:190px">Before</div>
+    <div class="ctr A org" id="h3" style="top:358px;font-size:82px">The Opportunity Launches?</div>
+  </div>
+  <!-- 2 the old way -->
+  <div class="sc" id="s2">
+    <div class="ctr lbl" style="top:20px">The Old Way</div>
+    <svg id="ring" viewBox="0 0 320 320"><circle cx="160" cy="160" r="138" fill="none" stroke="rgba(160,205,255,.18)" stroke-width="18"/><path id="arc" d="" fill="none" stroke="#ff9a2e" stroke-width="18" stroke-linecap="round"/><path id="arh" d="" fill="#ff9a2e"/></svg>
+    <div id="zero" class="A gold">0</div>
+    <div class="chip" id="c1" style="left:420px;top:110px"><span class="e">👥</span>New team</div>
+    <div class="chip" id="c2" style="left:420px;top:226px"><span class="e">📇</span>Same contacts</div>
+    <div class="chip" id="c3" style="left:420px;top:342px"><span class="e">🤔</span>Same doubts</div>
+    <div id="ask">Ever had to start from zero? <b>Tell me below</b> <span class="e">👇</span></div>
+  </div>
+  <!-- 3 the flip -->
+  <div class="sc" id="s3">
+    <div class="ctr A" id="ft" style="top:0;font-size:76px"><span class="gold">PRENET</span> Flips The Order</div>
+    <div class="tile" id="tP"><div class="n" id="nP">1</div><div class="ic e">🚀</div><div class="t A">Projects</div></div>
+    <div class="tile" id="tC"><div class="n" id="nC">2</div><div class="ic e">👥</div><div class="t A">Community</div></div>
+    <div id="su"><div class="a">1</div><div class="b">free<br>sign-up</div></div>
+    <div class="st" id="st1" style="left:360px;top:96px"></div>
+    <div class="st" id="st2" style="left:638px;top:96px"></div>
+    <div class="st" id="st3" style="left:360px;top:258px"></div>
+    <div class="st" id="st4" style="left:638px;top:258px"></div>
+    <div id="opt"><span>Projects connect later:</span><span style="color:#1fd17a">opt-in only</span><span class="tk" id="optk">✓</span></div>
+  </div>
+  <!-- 4 the stadium -->
+  <div class="sc" id="s4">
+    <svg id="stad" viewBox="0 0 900 440"></svg>
+    <div id="score">FIRST MATCH: SOON</div>
+    <div id="seatlbl"></div>
+  </div>
+  <!-- 5 proof -->
+  <div class="sc" id="s5">
+    <div class="ctr lbl" style="top:40px">Close To</div>
+    <div class="ctr A gold" id="num" style="top:96px">100,000</div>
+    <div class="ctr" style="top:330px;font:800 44px 'Man'">people have taken their seat</div>
+    <div class="chip" id="cty" style="left:50%;top:420px;transform:translateX(-50%)"><span class="e">🌍</span>228 countries</div>
+  </div>
+  <!-- 6 claim -->
+  <div class="sc" id="s6">
+    <div class="ulbl gold" style="top:36px;font-size:62px">Claim Your Free Place</div>
+    <div class="url g" id="u1" style="top:150px"><span><span id="u1a">mtgtribe</span><span id="u1b">.com</span><span id="u1c">/prenet</span></span></div>
+    <div class="fact" id="f1" style="top:330px"><span class="tk">✓</span>Free sign-up</div>
+    <div class="fact" id="f2" style="top:400px"><span class="tk">✓</span>4 team structures at once</div>
+    <div class="fact" id="f3" style="top:470px"><span class="tk">✓</span>Projects only if you choose</div>
+  </div>
+  <!-- 7 the group -->
+  <div class="sc" id="s7">
+    <div class="ulbl" style="top:20px">Join My <span style="color:#3fe28a">WhatsApp</span> Group</div>
+    <div class="url w" id="u2" style="top:120px"><svg viewBox="0 0 24 24" fill="#fff"><path id="wa1" d=""/></svg><span><span id="u2a">mtgtribe.com</span><span id="u2b">/group</span></span></div>
+    <div class="wchip" id="w1" style="left:10px;top:300px"><span class="e">📣</span>PRENET updates</div>
+    <div class="wchip" id="w2" style="left:480px;top:300px"><span class="e">🎥</span>Zoom trainings</div>
+    <div class="wchip" id="w3" style="left:50%;top:410px;transform:translateX(-50%)"><span class="e">💼</span>My other income streams</div>
+  </div>
+  <!-- 8 both addresses, to the last frame -->
+  <div class="sc" id="s8">
+    <div class="e2" style="top:6px"><span class="num" style="background:#ffd955">1</span><span class="t">Claim your free place</span></div>
+    <div class="url g" id="e1" style="top:66px"><span>mtgtribe.com/prenet</span></div>
+    <div class="e2" style="top:300px"><span class="num" style="background:#3fe28a">2</span><span class="t">Join the WhatsApp group</span></div>
+    <div class="url w" id="e2u" style="top:360px;font-size:56px;padding:20px 40px"><svg viewBox="0 0 24 24" fill="#fff"><path id="wa2" d=""/></svg><span>mtgtribe.com/group</span></div>
+  </div>
+</div>
+<script src="timeline.js"></script>
+<script>
+(function () {
+const L = new URLSearchParams(location.search).get('L') || 'v';
+document.body.className = L;
+const WW = L === 'v' ? 1080 : 1920, HH = L === 'v' ? 1920 : 1080;
+const C = TL.cue, FPS = TL.fps;
+const $ = id => document.getElementById(id);
+// WhatsApp mark (simple-icons, CC0)
+const WA = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z';
+$('wa1').setAttribute('d', WA); $('wa2').setAttribute('d', WA);
+// the four structures, drawn small (gold = you)
+const G = '#ffd955', B = '#8fc1ff';
+const SV = {
+  'Matrix': `<svg viewBox="0 0 66 66"><circle cx="33" cy="12" r="8" fill="${G}"/><g fill="${B}"><circle cx="13" cy="40" r="7"/><circle cx="33" cy="40" r="7"/><circle cx="53" cy="40" r="7"/></g><g stroke="${B}" stroke-width="2.5"><line x1="33" y1="20" x2="13" y2="33"/><line x1="33" y1="20" x2="33" y2="33"/><line x1="33" y1="20" x2="53" y2="33"/></g><g fill="${B}" opacity=".55"><circle cx="9" cy="60" r="4"/><circle cx="17" cy="60" r="4"/><circle cx="29" cy="60" r="4"/><circle cx="37" cy="60" r="4"/><circle cx="49" cy="60" r="4"/><circle cx="57" cy="60" r="4"/></g></svg>`,
+  'Global Line': `<svg viewBox="0 0 66 66"><line x1="6" y1="33" x2="60" y2="33" stroke="${B}" stroke-width="3"/><circle cx="10" cy="33" r="8" fill="${G}"/><g fill="${B}"><circle cx="28" cy="33" r="6"/><circle cx="43" cy="33" r="6"/><circle cx="57" cy="33" r="6"/></g></svg>`,
+  'Unilevel': `<svg viewBox="0 0 66 66"><circle cx="33" cy="12" r="8" fill="${G}"/><g stroke="${B}" stroke-width="2.5"><line x1="33" y1="20" x2="8" y2="44"/><line x1="33" y1="20" x2="22" y2="44"/><line x1="33" y1="20" x2="33" y2="44"/><line x1="33" y1="20" x2="44" y2="44"/><line x1="33" y1="20" x2="58" y2="44"/></g><g fill="${B}"><circle cx="8" cy="48" r="6"/><circle cx="22" cy="48" r="6"/><circle cx="33" cy="48" r="6"/><circle cx="44" cy="48" r="6"/><circle cx="58" cy="48" r="6"/></g></svg>`,
+  'Binary': `<svg viewBox="0 0 66 66"><circle cx="33" cy="12" r="8" fill="${G}"/><g stroke="${B}" stroke-width="2.5"><line x1="33" y1="20" x2="17" y2="38"/><line x1="33" y1="20" x2="49" y2="38"/><line x1="17" y1="44" x2="9" y2="58"/><line x1="17" y1="44" x2="25" y2="58"/><line x1="49" y1="44" x2="41" y2="58"/><line x1="49" y1="44" x2="57" y2="58"/></g><g fill="${B}"><circle cx="17" cy="42" r="7"/><circle cx="49" cy="42" r="7"/></g><g fill="${B}" opacity=".55"><circle cx="9" cy="60" r="4.5"/><circle cx="25" cy="60" r="4.5"/><circle cx="41" cy="60" r="4.5"/><circle cx="57" cy="60" r="4.5"/></g></svg>`};
+['Matrix', 'Global Line', 'Unilevel', 'Binary'].forEach((n, i) => { $('st' + (i + 1)).innerHTML = SV[n] + `<span>${n}</span>`; });
+// the stadium: rows of seats around the pitch; you in row 2 (gold), rows behind fill up
+const stad = $('stad'); let sv = '<rect x="330" y="360" width="240" height="70" rx="10" fill="#164d2b" stroke="#2f8a4f" stroke-width="3"/><line x1="450" y1="360" x2="450" y2="430" stroke="#2f8a4f" stroke-width="3"/><circle cx="450" cy="395" r="16" fill="none" stroke="#2f8a4f" stroke-width="3"/>';
+const seats = []; const cx = 450, cy = 400;
+for (let r = 0; r < 5; r++) { const R = 105 + r * 62, n = 13 + r * 4; for (let i = 0; i < n; i++) { const a = Math.PI * (1.08 + (0.84 * i) / (n - 1)); const x = cx + R * Math.cos(a), y = cy + R * Math.sin(a) * 0.98; seats.push({ r, x, y, i, n }); } }
+const you = seats.findIndex(s => s.r === 1 && s.i === Math.floor(s.n / 2));
+seats.forEach((s, k) => { sv += `<circle id="se${k}" cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="${k === you ? 17 : 11}" fill="rgba(160,205,255,.14)" stroke="rgba(160,205,255,.25)" stroke-width="2"/>`; });
+sv += `<g id="youl" opacity="0"><rect x="${(seats[you].x - 50).toFixed(1)}" y="${(seats[you].y - 72).toFixed(1)}" width="100" height="42" rx="21" fill="#ffd955"/><text x="${seats[you].x.toFixed(1)}" y="${(seats[you].y - 43).toFixed(1)}" text-anchor="middle" font-family="Anton" font-size="28" fill="#1b1300">YOU</text></g>`;
+stad.innerHTML = sv;
+const behind = seats.map((s, k) => k).filter(k => seats[k].r >= 2).sort((a, b) => (seats[a].r - seats[b].r) || (Math.abs(seats[a].i - seats[a].n / 2) - Math.abs(seats[b].i - seats[b].n / 2)));
+const front = seats.map((s, k) => k).filter(k => seats[k].r === 0 || (seats[k].r === 1 && k !== you));
+// background network: slow drifting dots, a function of time
+const cv = $('net'); cv.width = WW; cv.height = HH; const cx2 = cv.getContext('2d');
+const pts = []; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 70; i++) pts.push({ x: rnd() * WW, y: rnd() * HH, vx: (rnd() - .5) * 14, vy: (rnd() - .5) * 14, r: 1 + rnd() * 2.4 });
+function net(t) {
+  cx2.clearRect(0, 0, WW, HH);
+  const P = pts.map(p => ({ x: ((p.x + p.vx * t) % WW + WW) % WW, y: ((p.y + p.vy * t) % HH + HH) % HH, r: p.r }));
+  cx2.lineWidth = 1;
+  for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const d = Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y); if (d < 190) { cx2.strokeStyle = `rgba(143,193,255,${(0.16 * (1 - d / 190)).toFixed(3)})`; cx2.beginPath(); cx2.moveTo(P[i].x, P[i].y); cx2.lineTo(P[j].x, P[j].y); cx2.stroke(); } }
+  P.forEach(p => { cx2.fillStyle = 'rgba(255,217,85,.55)'; cx2.beginPath(); cx2.arc(p.x, p.y, p.r, 0, 7); cx2.fill(); });
+}
+// layout of the graphics box
+const gz = $('gz');
+if (L === 'v') { const s = Math.min(880 / 900, 540 / 560); gz.style.left = (520 - 450 * s) + 'px'; gz.style.top = '1112px'; gz.style.transform = `scale(${s})`; }
+else { const s = Math.min(860 / 900, 700 / 560); gz.style.left = (1000 + (860 - 900 * s) / 2) + 'px'; gz.style.top = (140 + (700 - 560 * s) / 2) + 'px'; gz.style.transform = `scale(${s})`; }
+// motion helpers
+const cl = x => Math.max(0, Math.min(1, x));
+const eo = x => 1 - Math.pow(1 - cl(x), 3);
+const back = x => { x = cl(x); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function pop(t, t0, d = 0.38) { const q = (t - t0) / d; return { o: cl(q * 2), s: q <= 0 ? 0.6 : 0.6 + 0.4 * back(q) }; }
+function win(t, a, b, fi = 0.3, fo = 0.3) { return cl((t - a) / fi) * (1 - cl((t - (b - fo)) / fo)); }
+function css(el, o, extra) { el.style.opacity = o; if (extra !== undefined) el.style.transform = extra; }
+// captions
+const cap = $('cap'); let capI = -1;
+function captions(t) {
+  let i = TL.caps.findIndex(c => t >= c.t0 && t < c.t1);
+  if (t >= C.end0 - 0.05) i = -1;                              // the end card carries the addresses
+  if (i !== capI) { capI = i; cap.innerHTML = i < 0 ? '' : TL.caps[i].w.map(w => `<span class="${w.url ? 'u' : (w.k ? 'k' : '')}">${w.w}</span>`).join(''); }
+  if (i < 0) return;
+  [...cap.children].forEach((sp, j) => { const w = TL.caps[i].w[j]; const q = (t - w.a) / 0.18; sp.style.opacity = t < w.a - 0.02 ? 0.28 : 1; sp.style.transform = `scale(${q > 0 && q < 1 ? 1 + 0.12 * Math.sin(q * Math.PI) : 1})`; });
+}
+// the avatar frames
+const av = $('av'); let avF = -1; const AVN = TL.avn || 1;
+window.R = function (t) {
+  net(t);
+  const f = Math.max(0, Math.min(AVN - 1, Math.round((t - TL.lead) * FPS)));
+  if (f !== avF) { avF = f; av.src = `av/f${String(f).padStart(5, '0')}.jpg`; }
+  // header pill rests while the big addresses are on
+  $('hpill').style.opacity = t < C.cta10 - 0.2 ? 1 : 0;
+  css($('tag'), win(t, 0.4, C.hookOut + 0.4, 0.35, 0.35));
+  const eo1 = cl((t - (C.endVo + 0.25)) / 0.5); css($('endov'), eo1);
+  $('arcs').setAttribute('transform', `rotate(${(-90 + t * 14).toFixed(2)} 50 50)`);
+  captions(t);
+  // 1 hook (frame 0 shows it all: the thumbnail)
+  const s1 = t < 0.05 ? 1 : win(t, -1, C.hookOut + 0.25, 0.3, 0.3); css($('s1'), s1);
+  const pB = t < 0.05 ? { o: 1, s: 1 } : pop(t, C.hookBefore - 0.08, 0.42);
+  css($('h2'), t < 0.05 ? 1 : Math.max(0.35, pB.o), `scale(${t < C.hookBefore - 0.08 && t >= 0.05 ? 0.92 : pB.s})`);
+  css($('h1'), 1, `scale(${1 + 0.05 * Math.sin(cl((t - C.hookB) / 0.4) * Math.PI)})`);
+  css($('h3'), t < 0.05 ? 1 : cl((t - C.hookOpp + 0.15) / 0.3) * 0.65 + 0.35);
+  // 2 the old way: the ring runs back to 0
+  css($('s2'), win(t, C.old0 - 0.15, C.oldOut + 0.3));
+  const rq = eo((t - (C.old0 + 0.2)) / (C.zero - C.old0 - 0.2)); const ang = 340 * (1 - rq) + 20; const a1 = -Math.PI / 2, a2 = a1 + (ang * Math.PI / 180);
+  const P = a => [160 + 138 * Math.cos(a), 160 + 138 * Math.sin(a)];
+  const [x1, y1] = P(a1), [x2, y2] = P(a2);
+  $('arc').setAttribute('d', `M${x1.toFixed(1)} ${y1.toFixed(1)} A138 138 0 ${ang > 180 ? 1 : 0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+  const ta = a2 + Math.PI / 2; $('arh').setAttribute('d', `M${(x2 + 22 * Math.cos(ta)).toFixed(1)} ${(y2 + 22 * Math.sin(ta)).toFixed(1)} L${(x2 + 20 * Math.cos(a2)).toFixed(1)} ${(y2 + 20 * Math.sin(a2)).toFixed(1)} L${(x2 - 20 * Math.cos(a2)).toFixed(1)} ${(y2 - 20 * Math.sin(a2)).toFixed(1)}Z`);
+  const z = pop(t, C.zero - 0.06, 0.45); $('zero').textContent = t < C.zero - 0.06 ? String(Math.max(1, Math.round(37 * (1 - rq)))) : '0'; css($('zero'), 1, `scale(${t < C.zero - 0.06 ? 0.85 : z.s})`);
+  [['c1', C.newteam], ['c2', C.same1], ['c3', C.same2]].forEach(([id, t0]) => { const p = pop(t, t0 - 0.05); css($(id), p.o, `translateX(${(1 - eo((t - t0 + 0.05) / 0.35)) * 60}px) scale(${p.s})`); });
+  css($('ask'), cl((t - (C.zero + 0.35)) / 0.4));
+  // 3 the flip: the tiles swap, then 1 free sign-up opens into 4 structures
+  css($('s3'), win(t, C.flip0 - 0.15, C.flipOut + 0.3));
+  const sw = eo((t - (C.flips - 0.05)) / 0.7), phB = cl((t - (C.one - 0.15)) / 0.35);
+  const xP = 40 + (480 - 40) * sw, xC = 480 + (40 - 480) * sw, lift = Math.sin(sw * Math.PI) * 50;
+  $('tP').style.left = xP + 'px'; $('tC').style.left = xC + 'px';
+  $('tP').style.transform = `translateY(${-lift}px) scale(${1 - 0.25 * phB})`; $('tC').style.transform = `translateY(${lift}px) scale(${1 - 0.25 * phB})`;
+  $('tP').style.opacity = 1 - phB; $('tC').style.opacity = 1 - phB;
+  $('nP').textContent = sw > 0.5 ? '2' : '1'; $('nC').textContent = sw > 0.5 ? '1' : '2';
+  $('tC').classList.toggle('on', t >= C.comm - 0.05 && t < C.proj - 0.05); $('tP').classList.toggle('on', t >= C.proj - 0.05);
+  css($('ft'), 1, `scale(${1 + 0.06 * Math.sin(cl((t - C.flips) / 0.4) * Math.PI)})`);
+  const su = pop(t, C.one - 0.05, 0.45); css($('su'), su.o * phB, `scale(${su.s})`);
+  [1, 2, 3, 4].forEach(i => { const p = pop(t, C.four + (i - 1) * 0.24, 0.4); css($('st' + i), p.o, `scale(${p.s})`); });
+  css($('opt'), cl((t - (C.later - 0.1)) / 0.35)); const ok = pop(t, C.choose - 0.05, 0.4); css($('optk'), ok.o, `scale(${ok.s})`);
+  // 4 the stadium
+  css($('s4'), win(t, C.seat0 - 0.15, C.seatOut + 0.3));
+  const dr = eo((t - C.stadium) / 0.9);
+  $('stad').style.transform = `translateY(${(1 - dr) * 40}px) scale(${0.92 + 0.08 * dr})`; $('stad').style.opacity = dr;
+  css($('score'), cl((t - (C.announced - 0.3)) / 0.35));
+  front.forEach((k, j) => { const on = t >= C.stadium + 0.4 + j * 0.03; const e = $('se' + k); e.setAttribute('fill', on ? '#3b6fd8' : 'rgba(160,205,255,.14)'); });
+  const yp = pop(t, C.yourseat - 0.05, 0.45); const ye = $('se' + you);
+  ye.setAttribute('fill', t >= C.yourseat - 0.05 ? '#ffd955' : 'rgba(160,205,255,.14)'); ye.setAttribute('r', (17 * (t >= C.yourseat - 0.05 ? yp.s : 1)).toFixed(1));
+  ye.setAttribute('stroke', t >= C.yourseat - 0.05 ? '#fff6cf' : 'rgba(160,205,255,.25)');
+  $('youl').setAttribute('opacity', yp.o.toFixed(2));
+  const fillN = Math.round(behind.length * eo((t - C.everyone) / (C.behind - C.everyone + 0.5)));
+  behind.forEach((k, j) => { const e = $('se' + k); const on = j < fillN; e.setAttribute('fill', on ? '#ff9a2e' : 'rgba(160,205,255,.14)'); e.setAttribute('stroke', on ? '#ffd38a' : 'rgba(160,205,255,.25)'); });
+  const lb = $('seatlbl');
+  if (t < C.everyone) { lb.innerHTML = t >= C.free - 0.05 ? 'Your seat: <span class="gold">Free</span>' : ''; css(lb, cl((t - (C.yourseat)) / 0.3)); }
+  else { lb.innerHTML = 'Everyone after you sits <span class="org">behind you</span>'; css(lb, 1); lb.style.fontSize = '46px'; }
+  // 5 proof
+  css($('s5'), win(t, C.proof0 - 0.15, C.proofOut + 0.25));
+  const n = eo((t - (C.hundred - 0.2)) / 0.9); $('num').textContent = Math.round(100000 * n / 100) * 100 >= 100000 ? '100,000' : (Math.round(100000 * n / 100) * 100).toLocaleString('en-US');
+  css($('num'), 1, `scale(${0.9 + 0.1 * eo((t - C.hundred) / 0.5)})`);
+  const ct = pop(t, C.taken - 0.1); css($('cty'), ct.o, `translateX(-50%) scale(${ct.s})`);
+  // 6 claim: the address lights up as he says it
+  css($('s6'), win(t, C.cta10 - 0.1, C.grp0 + 0.2));
+  const u1 = pop(t, C.url1 - 0.1, 0.45); css($('u1'), u1.o, `translateX(-50%) scale(${u1.s})`);
+  const ug = (t0) => t >= t0 ? '1' : '0.45';
+  $('u1a').style.opacity = ug(C.url1 - 0.05); $('u1b').style.opacity = ug(C.url1 + 0.55); $('u1c').style.opacity = ug(C.url1end - 0.55);
+  [['f1', C.url1 + 0.55], ['f2', C.url1 + 0.95], ['f3', C.url1 + 1.35]].forEach(([id, t0]) => { const p = pop(t, t0, 0.35); css($(id), p.o, `translateX(${(1 - eo((t - t0) / 0.35)) * -40}px)`); });
+  // 7 the group
+  css($('s7'), win(t, C.grp0 - 0.1, C.end0 + 0.2));
+  const u2 = pop(t, C.url2 - 0.1, 0.45); css($('u2'), u2.o, `translateX(-50%) scale(${u2.s})`);
+  $('u2a').style.opacity = ug(C.url2 - 0.05); $('u2b').style.opacity = ug(C.url2 + 1.0);
+  [['w1', C.upd], ['w2', C.zoom], ['w3', C.other]].forEach(([id, t0], j) => { const p = pop(t, t0 - 0.08, 0.4); css($(id), p.o, (j === 2 ? 'translateX(-50%) ' : '') + `scale(${p.s})`); });
+  // 8 both addresses to the last frame
+  css($('s8'), cl((t - (C.end0 - 0.1)) / 0.35));
+  const e1 = pop(t, C.end0 - 0.05, 0.45); css($('e1'), e1.o, `translateX(-50%) scale(${e1.s * (1 + 0.04 * Math.sin(cl((t - C.url3) / 0.5) * Math.PI))})`);
+  const e2 = pop(t, C.end0 + 0.35, 0.45); css($('e2u'), e2.o, `translateX(-50%) scale(${e2.s})`);
+};
+document.fonts.ready.then(() => { window.R(0); window.READY = true; });
+})();
+</script>
+</body></html>

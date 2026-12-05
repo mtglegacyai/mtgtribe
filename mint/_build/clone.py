@@ -304,3 +304,4 @@ if __name__ == '__main__':
         d = os.path.join(B.REPO, 'mint', slug); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w').write(out)
         print(f'mint/{slug}/index.html', len(out) // 1024, 'KB (noindex, not in the sitemap)')
+        sys.path.insert(0, os.path.join(B.REPO, 'tools', 'media')); import rewrite; rewrite.main()   # the videos play from media.mtgtribe.com (4 Dec 2026)

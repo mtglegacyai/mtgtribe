@@ -207,7 +207,7 @@ MTG's newest stream, MINT on Solana (app.movemint.world, his buy link https://ap
 ... let them know that some of the income streams ... might change over time ... my signature ... shorter ... strong ... about
 them ... proper icons for those social media platforms." Kit and pipeline: `tools/site-tour/README.md`. The video replaces his
 photo in the dashboard's welcome (a laptop cover, it plays in the pop-up phone; `/dashboard/media/mtg-tribe-site-tour.mp4`, one
-720p file: the site is about 860 MB of Pages' 1 GB). The streams are never named in the voice, so it stays true when they change;
+720p file). The streams are never named in the voice, so it stays true when they change;
 re-record the screen (`record.js`) when the site changes a lot, the voice stays. **Cover (MTG, 1 Dec 2026):** the free ChatGPT's
 thumbnail ("beating you 10/10"), kept in `tools/site-tour/cover/chatgpt/`; live as a placeholder with a small "Video coming soon" label
 (`python3 tools/site-tour/dashcard.py soon`; no video structured data or sitemap entry until the video exists). **MTG pre-approved the
@@ -355,6 +355,23 @@ The redirect rules can only be changed with MTG's say-so (the forward is his).
 `CF_REF=origin/<branch> python3 tools/cf-site/deploy.py SITE dry` (it must say 0 to remove), then `sync`. On 4 Dec 2026 both sites were live from
 `claude/confident-brown-ahlp4c` (clickbaitpaysus.com built on `claude/inspiring-dirac-8w81tw`, the 3 Dec ClickBaitPays update; bitcoinwealthpays.com
 on main): start the next change from the branch that is live (compare a live page with each branch), never from main alone.
+
+## mtgtribe.com and musathegiant.com on Cloudflare; the videos on media.mtgtribe.com (MTG, 4 Dec 2026)
+
+MTG: "let's start", then "Go". Both domains moved their nameservers from GoDaddy to his **Mtglegacyai Cloudflare account** (Free plan,
+DNSSEC off, every record copied, no email on either domain). **GitHub Pages is still the live host**: the website records are
+"DNS only" (grey cloud), so every merge to main still goes live by itself.
+- **The videos (the site had reached 872 MB of Pages' 1 GB, 794 MB of it MP4s):** the JetUP, ALTRUVA and MoveMint videos (50 files) stay
+  in the repo for the builders but `_config.yml` excludes `jetup/media`, `altruva/media` and `mint/media` from the website; the pages load
+  them from **https://media.mtgtribe.com/<same path>** (R2 bucket `mtgtribe-media`); Download buttons use saving copies at
+  `download/<path>`. The site is now about 202 MB. **A new or changed video in those folders: `python3 tools/media/r2media.py sync`**
+  (MD5 checked) before its page goes live. `tools/media/rewrite.py` points every page at media.mtgtribe.com and runs at the end of the JetUP
+  and MoveMint builds (and the client copies); after an ALTRUVA rebuild run it by hand. Canton weekly, /cc, /assets and the dashboard tour
+  still keep their videos on Pages (small).
+- **Private preview and standby copy:** `python3 tools/cf-site/deploy.py mtgtribe ...` (`CF_REF=HEAD` publishes your branch) fills the
+  private bucket `mtgtribe-site`, served by the Worker `mtgtribe-site` at **https://preview.mtgtribe.com** (never indexed: noindex header and
+  robots Disallow). It is the real-preview link for MTG for site changes, and if GitHub ever fails: sync main, set the website records to
+  proxied and run `routes` (mtgtribe.com/* and www) so Cloudflare serves the copy.
 
 ## Standing rule: one address per page in search (Google Search Console, 30 Nov 2026)
 

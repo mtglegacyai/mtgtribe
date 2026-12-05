@@ -55,6 +55,7 @@ body{position:relative;color:#fff;font-family:'Pop','Noto Color Emoji',sans-seri
 .it .e{font-size:34px}
 .wl{position:absolute;top:430px;width:200px;text-align:center;opacity:0}
 .wl .e{font-size:86px;line-height:1;display:block}
+.wl .ew{height:88px;width:auto;display:block;margin:0 auto;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5))}
 .wl small{display:block;font:700 24px 'Pop';color:rgba(234,255,253,.75);margin-top:2px}
 .wl .plus{position:absolute;right:30px;top:-6px;opacity:0}
 /* way 1b: bigger hold, bigger share */
@@ -134,6 +135,8 @@ body{position:relative;color:#fff;font-family:'Pop','Noto Color Emoji',sans-seri
 #cap{position:absolute;left:0;width:1080px;top:1378px;display:flex;justify-content:center;align-items:baseline;white-space:nowrap}
 #cap .w{display:inline-block;font:900 76px/1 'Mont';text-transform:uppercase;color:#fff;-webkit-text-stroke:13px #021310;paint-order:stroke fill;text-shadow:0 8px 24px rgba(0,0,0,.7);margin:0 14px;transform-origin:50% 80%}
 #cap .w.k{color:#ffd56b}#cap .w.on{color:#7ff5ea}
+#cap .emw{display:inline-block;height:72px;width:auto;margin-left:4px;vertical-align:-14px}
+.bg .ewl{height:96px;width:auto;margin-left:16px;vertical-align:-12px;display:inline-block}
 #cap .em{display:inline-block;font:400 66px 'Noto Color Emoji';margin-left:-2px;vertical-align:4px}
 /* link pill, always on screen */
 #pillw{position:absolute;left:0;top:0;display:flex;align-items:center;gap:12px;transform-origin:50% 50%}
@@ -162,9 +165,9 @@ body{position:relative;color:#fff;font-family:'Pop','Noto Color Emoji',sans-seri
  <div id="pot"><div id="potf"></div><div id="potl">Fees</div></div><div id="fcs"></div>
  <div class="it" id="it0" style="left:22px"><span class="e">📈</span>Stocks</div><div class="it" id="it1" style="left:248px"><span class="e">🥇</span>Gold</div>
  <div class="it" id="it2" style="left:474px"><span class="e">🥈</span>Silver</div><div class="it" id="it3" style="left:700px"><span class="e">💵</span>Cash</div>
- <div class="wl" id="wl0" style="left:66px"><span class="e">👛</span><small>Holder</small><span class="tick plus">✓</span></div>
- <div class="wl" id="wl1" style="left:366px"><span class="e">👛</span><small>Holder</small><span class="tick plus">✓</span></div>
- <div class="wl" id="wl2" style="left:666px"><span class="e">👛</span><small>Holder</small><span class="tick plus">✓</span></div></div>
+ <div class="wl" id="wl0" style="left:66px"><img class="ew" src="wallet.svg" alt=""><small>Holder</small><span class="tick plus">✓</span></div>
+ <div class="wl" id="wl1" style="left:366px"><img class="ew" src="wallet.svg" alt=""><small>Holder</small><span class="tick plus">✓</span></div>
+ <div class="wl" id="wl2" style="left:666px"><img class="ew" src="wallet.svg" alt=""><small>Holder</small><span class="tick plus">✓</span></div></div>
 
 <div class="pn" id="w1b"><div class="hd"><span class="e">🪙</span>MINT Held</div>
  <div class="cl" id="cl0" style="left:90px"><div class="bar" style="height:90px"></div><div class="lb">Hold</div></div>
@@ -377,7 +380,7 @@ window.R=async function(t){
  const cap=$('#cap');let html='';
  for(const g of TL.caps){if(t>=g.t0&&t<g.t1){
    html=g.w.map(w=>{const a=(t-w.a)/0.18;if(t<w.a)return '';const s=a<1?0.6+0.4*eb(a):1;
-     return `<span class="w${w.k?' k':''}${(t>=w.a&&t<w.b+0.08&&!w.k)?' on':''}" style="transform:scale(${s.toFixed(3)})">${w.w}</span>${w.em?`<span class="em" style="transform:scale(${s.toFixed(3)})">${w.em}</span>`:''}`}).join('');break}}
+     return `<span class="w${w.k?' k':''}${(t>=w.a&&t<w.b+0.08&&!w.k)?' on':''}" style="transform:scale(${s.toFixed(3)})">${w.w}</span>${w.em==='wallet'?`<img class="emw" src="wallet.svg" alt="" style="transform:scale(${s.toFixed(3)})">`:w.em?`<span class="em" style="transform:scale(${s.toFixed(3)})">${w.em}</span>`:''}`}).join('');break}}
  cap.innerHTML=html;cap.style.transform='';{const r=[...cap.children].reduce((s,e)=>s+e.offsetWidth+28,0);if(r>1010)cap.style.transform=`scale(${(1010/r).toFixed(3)})`;}
  // the link pill: bottom band, then centre stage for the call to action
  const pw=$('#pillw');

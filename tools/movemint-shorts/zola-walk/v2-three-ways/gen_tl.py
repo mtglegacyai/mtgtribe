@@ -15,7 +15,7 @@ def find(w, after=0.0):
 assert words[0][0] == 'MoveMint' and words[160][0].startswith('MTG') and words[164][0].startswith('mint'), 'word list changed'
 KEY = {'mint', 'movemint', 'three', 'fee', 'fees', 'yours', 'sol', 'stocks', 'share', 'link', 'points', 'approved', 'gold', 'silver',
        'cash', 'treasures', 'world', 'step-by-step', 'hold', '10%', '30%', '20%'}
-EM = {'stocks': '📈', 'link': '🔗', 'treasures': '💎', 'points': '✨', 'approved': '✅', 'wallets': '👛', 'share': '📊', 'play': '👟',
+EM = {'stocks': '📈', 'link': '🔗', 'treasures': '💎', 'points': '✨', 'approved': '✅', 'wallets': 'wallet', 'share': '📊', 'play': '👟',
       'yours': '🙌', 'fee': '💸', 'make': '♻️', 'collect': '🤝', 'video': '🎬'}
 NUM = {'ten': '10', 'thirty': '30', 'twenty': '20'}
 # caption groups by word index; the badges, the 10 SOL example, the bonus card and the address carry their own words

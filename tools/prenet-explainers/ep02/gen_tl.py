@@ -81,7 +81,7 @@ cue = dict(
     old0=first('old'), join=find('join'), build=find('build'), months=find('months'), closes=find('closes'), gone=find('gone'),
     back0=find('back'), zero2=find('zero', first('old')), oldOut=first('phone') - 0.2,
     phone0=first('phone'), deletes=find('deletes'), contacts=find('contacts'), upgrade=find('upgrade'), phoneOut=first('flip') - 0.2,
-    flip0=first('flip'), fixes=find('fixes'), once=find('once'), four=find('four'), launch=find('launch'), moves=find('moves'),
+    flip0=first('flip'), fixes=find('fixes'), build2=find('build', first('flip')), once=find('once'), four=find('four'), launch=find('launch'), moves=find('moves'),
     preserved=find('preserved'), login=find('login'), flipOut=first('proof') - 0.2,
     proof0=first('proof'), hundred=find('hundred'), fourteen=find('fourteen'), proofOut=first('cta1') - 0.15,
     cta10=first('cta1'), claim=find('claim'), url1=find('mtg', first('cta1')), url1end=last('cta1'),

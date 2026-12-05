@@ -131,6 +131,7 @@ body.v{width:1080px;height:1920px}body.h{width:1920px;height:1080px}
   </div>
   <!-- 4 build once -->
   <div class="sc" id="s4">
+    <div class="ctr A" id="fx" style="top:150px;font-size:120px"><span class="gold">PRENET</span> Fixes That <span class="e" style="font-size:96px">✅</span></div>
     <div class="box" id="bxA" style="left:0"><h5>Your Network</h5><div class="grid4" id="gA"></div></div>
     <div class="box" id="bxB" style="left:500px"><h5 id="bxBt">New Project</h5></div>
     <div id="ghost"><div class="grid4" id="gB"></div></div>
@@ -220,7 +221,7 @@ function captions(t) {
   if (t >= C.end0 - 0.05) i = -1;                              // the end card carries the addresses
   if (i !== capI) { capI = i; cap.innerHTML = i < 0 ? '' : TL.caps[i].w.map(w => `<span class="${w.url ? 'u' : (w.k ? 'k' : '')}">${w.w}</span>`).join(''); }
   if (i < 0) return;
-  [...cap.children].forEach((sp, j) => { const w = TL.caps[i].w[j]; const q = (t - w.a) / 0.18; sp.style.opacity = t < w.a - 0.02 ? 0.28 : 1; sp.style.transform = `scale(${q > 0 && q < 1 ? 1 + 0.12 * Math.sin(q * Math.PI) : 1})`; });
+  [...cap.children].forEach((sp, j) => { const w = TL.caps[i].w[j]; const q = (t - w.a) / 0.18; sp.style.opacity = t < w.a - 0.02 ? 0.28 : 1; sp.style.transform = `scale(${q > 0 && q < 1 ? 1 + 0.07 * Math.sin(q * Math.PI) : 1})`; });
 }
 // the avatar frames
 const av = $('av'); let avF = -1; const AVN = TL.avn || 1;
@@ -259,7 +260,8 @@ window.R = function (t) {
   css($('sdL'), cl((t - (C.upgrade - 0.3)) / 0.3)); const dr = pop(t, C.upgrade + 0.2, 0.4); css($('sdR'), dr.o, `scale(${dr.s})`);
   // 4 build once: the network moves into the new project, whole
   css($('s4'), win(t, C.flip0 - 0.15, C.flipOut + 0.3));
-  const ba = pop(t, C.once - 0.3, 0.45); css($('bxA'), ba.o, `scale(${ba.s})`);
+  const fx = pop(t, C.flip0 + 0.05, 0.45); css($('fx'), fx.o * (1 - cl((t - (C.build2 - 0.25)) / 0.25)), `scale(${fx.s})`);
+  const ba = pop(t, C.build2 - 0.05, 0.45); css($('bxA'), ba.o, `scale(${ba.s})`);
   [...$('gA').children].forEach((m, k) => { const p = pop(t, C.four + k * 0.18, 0.35); css(m, p.o, `scale(${p.s})`); });
   const bb = pop(t, C.launch - 0.4, 0.45); css($('bxB'), bb.o, `scale(${bb.s})`);
   const mv = eo((t - C.moves) / 0.9); $('ghost').style.left = (500 * mv) + 'px'; css($('ghost'), t >= C.moves ? 1 : 0);
@@ -268,7 +270,7 @@ window.R = function (t) {
   [['fc1', C.preserved], ['fc2', C.login]].forEach(([id, t0]) => { const p = pop(t, t0 - 0.1, 0.4); css($(id), p.o, `scale(${p.s})`); });
   // 5 proof
   css($('s5'), win(t, C.proof0 - 0.15, C.proofOut + 0.25));
-  const n = eo((t - (C.hundred - 0.3)) / 0.9); $('num').textContent = (Math.round(100000 * n / 100) * 100).toLocaleString('en-US') + (n >= 0.999 ? '+' : '');
+  const n = eo((t - (C.proof0 + 0.1)) / (C.hundred + 0.7 - C.proof0)); $('num').textContent = (Math.round(100000 * n / 100) * 100).toLocaleString('en-US') + (n >= 0.999 ? '+' : '');
   css($('num'), 1, `scale(${0.9 + 0.1 * eo((t - C.hundred) / 0.5)})`);
   const ct = pop(t, C.fourteen + 0.3); css($('cty'), ct.o, `translateX(-50%) scale(${ct.s})`);
   // 6 claim: the address lights up as he says it

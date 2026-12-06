@@ -180,6 +180,10 @@ similar to this one"):
 
 The dedicated video for the copy (clickbaitpaysus.com/yourname) is E5 in the lineup: these mentions stay short.
 
+**Amounts are said in full (MTG, 6 Dec 2026):** MTG says $1,200 as "one thousand two hundred dollars" and $2,400 as "two thousand
+four hundred dollars", never "twelve hundred" or "twenty four hundred" ("People in my country don't understand that"). The voice reads
+"$1,200" the short way, so every amount of 1,000 or more goes to the voice in words; captions and screens keep $1,200.
+
 **"Did you know?" moments (MTG, 1 Dec 2026), in every video script going forward, videos only** ("the text would make the website longer to read"): a short question, then a short,
 crystal-clear answer that makes people think "oh, I didn't know that, but now I know" or "I never looked at it like that". Shown, not
 just said: emojis, icons, simple drawings, shapes, a diagram, a sound on each beat, an everyday picture, a worked example. One or two

@@ -5,7 +5,9 @@
  * What it does:
  *  - Every new lead gets the welcome email straight after they opt in (the form's "On form submit" trigger).
  *  - Leads already in the Sheet get it once, in row order (PRENET Emails menu > Send welcome to everyone waiting).
- *  - Broadcasts: PRENET Emails menu > New broadcast. Type a subject and a message; it goes to every lead, in the same design.
+ *  - Broadcasts: write the subject and the message in a new row of the "Broadcasts" tab (paragraphs and links as you like), then
+ *    PRENET Emails menu > Test my broadcast draft (to you only) > Send my broadcast draft (to every lead, in the same design).
+ *    Quick broadcast: a one-paragraph message typed in a pop-up box.
  *  - Free Gmail sends about 100 emails a day from a script. When the day's allowance runs out, the rest wait and an hourly
  *    check carries on the next day, by itself.
  *  - Unsubscribe: type STOP in a lead's "Unsubscribed" column (when they reply STOP) and they get nothing more.
@@ -117,7 +119,13 @@ function sendWelcomes_() {
   }
   return sent;
 }
-function onLeadSubmitted(e) { sendWelcomes_(); }
+// one at a time: a new opt-in and the hourly check never send at the same moment (no double welcomes)
+function locked_(fn) {
+  var l = LockService.getScriptLock();
+  if (!l.tryLock(60000)) return 0;
+  try { return fn(); } finally { l.releaseLock(); }
+}
+function onLeadSubmitted(e) { locked_(sendWelcomes_); }
 
 // ---------- the follow-up series: each lead moves through it from the day of their welcome ----------
 // day = days after the welcome. body = the email's own words (HTML); text = the same words for the text version.
@@ -211,13 +219,39 @@ function sendSeries_() {
 function bsheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet(), b = ss.getSheetByName('Broadcasts');
   if (!b) { b = ss.insertSheet('Broadcasts'); b.appendRow(['ID', 'Created', 'Subject', 'Message', 'Status']); }
+  if (!b.getRange(1, 4).getNote()) b.getRange(1, 4).setNote('Write your message in a new row: subject in C, message in D, Status (E) empty. New line inside a cell: Ctrl+Enter (Mac: Cmd+Enter). An empty line between paragraphs. Paste links as they are.');
   return b;
+}
+function draft_() {   // the newest row of the Broadcasts tab with a subject and a message, not sent yet
+  var b = bsheet_(), v = b.getDataRange().getValues();
+  for (var i = v.length - 1; i >= 1; i--) {
+    if (String(v[i][2]).trim() && String(v[i][3]).trim() && !String(v[i][4]).trim()) return { row: i + 1, subject: String(v[i][2]).trim(), text: String(v[i][3]) };
+  }
+  return null;
+}
+function testDraft() {
+  var ui = SpreadsheetApp.getUi(), d = draft_(), me = Session.getEffectiveUser().getEmail();
+  if (!d) { ui.alert('No draft found', 'In the Broadcasts tab, write the subject in column C and your message in column D of a new row, and leave Status (column E) empty. Then try again.', ui.ButtonSet.OK); return; }
+  send_(me, '[TEST] ' + d.subject, { preview: d.text.split('\n')[0].slice(0, 90), title: d.subject, firstName: 'MTG', bodyHtml: textToHtml_(d.text), bodyText: d.text, campaign: 'test' });
+  ui.alert('Test sent to ' + me, 'Open it on your phone and tap every link. If it looks right, choose PRENET Emails > Send my broadcast draft.', ui.ButtonSet.OK);
+}
+function sendDraft() {
+  var ui = SpreadsheetApp.getUi(), d = draft_();
+  if (!d) { ui.alert('No draft found', 'In the Broadcasts tab, write the subject in column C and your message in column D of a new row, and leave Status (column E) empty.', ui.ButtonSet.OK); return; }
+  var L = leads_(), n = L.rows.filter(function (r) { return r.ok && !r.dup; }).length;
+  var go = ui.alert('Send it?', 'Subject: ' + d.subject + '\n\nThis goes to ' + n + ' leads. Today you can send about ' + Math.max(0, quota_()) +
+                    ' more; the rest go out automatically over the next days.', ui.ButtonSet.YES_NO);
+  if (go !== ui.Button.YES) return;
+  var b = bsheet_(), id = 'B' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyyMMdd-HHmm');
+  b.getRange(d.row, 1).setValue(id); b.getRange(d.row, 2).setValue(new Date()); b.getRange(d.row, 5).setValue('Sending');
+  var k = locked_(continueBroadcasts_);
+  ui.alert('Broadcast started', k + ' sent now. The rest (if any) go out by themselves as the daily allowance allows. Column E says Done when everyone has it.', ui.ButtonSet.OK);
 }
 function newBroadcast() {
   var ui = SpreadsheetApp.getUi();
-  var s = ui.prompt('New broadcast (1 of 2)', 'Subject line (for example: Zoom call tonight at 8 pm SAST 🎥):', ui.ButtonSet.OK_CANCEL);
+  var s = ui.prompt('Quick broadcast (1 of 2)', 'Subject line (for example: Zoom call tonight at 8 pm SAST 🎥):', ui.ButtonSet.OK_CANCEL);
   if (s.getSelectedButton() !== ui.Button.OK || !s.getResponseText().trim()) return;
-  var m = ui.prompt('New broadcast (2 of 2)', 'Your message. Leave an empty line between paragraphs; links can be pasted as they are.\nYour 5 PRENET links and your signature are added for you.', ui.ButtonSet.OK_CANCEL);
+  var m = ui.prompt('Quick broadcast (2 of 2)', 'Your message, one paragraph (this box takes one line; for paragraphs, use the Broadcasts tab). Links can be pasted as they are. Your PRENET links and your signature are added for you.', ui.ButtonSet.OK_CANCEL);
   if (m.getSelectedButton() !== ui.Button.OK || !m.getResponseText().trim()) return;
   var L = leads_(), n = L.rows.filter(function (r) { return r.ok && !r.dup; }).length;
   var go = ui.alert('Send it?', 'Subject: ' + s.getResponseText() + '\n\nThis goes to ' + n + ' leads. Today you can send about ' + Math.max(0, quota_()) +
@@ -225,7 +259,7 @@ function newBroadcast() {
   if (go !== ui.Button.YES) return;
   var id = 'B' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyyMMdd-HHmm');
   bsheet_().appendRow([id, new Date(), s.getResponseText().trim(), m.getResponseText(), 'Sending']);
-  var k = continueBroadcasts_();
+  var k = locked_(continueBroadcasts_);
   ui.alert('Broadcast started', k + ' sent now. The rest (if any) go out by themselves as the daily allowance allows.', ui.ButtonSet.OK);
 }
 function continueBroadcasts_() {
@@ -255,13 +289,16 @@ function sendTestToMe() {   // a broadcast preview, or the welcome, to the Sheet
 }
 
 // ---------- the hourly check, the menu, the one-time setup ----------
-function hourly() { sendWelcomes_(); continueBroadcasts_(); sendSeries_(); }
-function sendWelcomeNow() { var k = sendWelcomes_(); SpreadsheetApp.getUi().alert(k + ' welcome emails sent. ' + Math.max(0, quota_()) + ' left for today.'); }
+function hourly() { locked_(function () { sendWelcomes_(); continueBroadcasts_(); sendSeries_(); }); }
+function sendWelcomeNow() { var k = locked_(sendWelcomes_); SpreadsheetApp.getUi().alert(k + ' welcome emails sent. ' + Math.max(0, quota_()) + ' left for today.'); }
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('PRENET Emails')
     .addItem('Send me a test first', 'sendTestToMe')
     .addItem('Send welcome to everyone waiting', 'sendWelcomeNow')
-    .addItem('New broadcast', 'newBroadcast')
+    .addSeparator()
+    .addItem('Test my broadcast draft', 'testDraft')
+    .addItem('Send my broadcast draft', 'sendDraft')
+    .addItem('Quick broadcast (one paragraph)', 'newBroadcast')
     .addToUi();
 }
 function setup() {

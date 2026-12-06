@@ -54,7 +54,7 @@ VIDS = {
             (158, "Build once. Connect to what's next.")]),
  'what': dict(file='prenet-what-is-prenet.mp4', hd='prenet-what-is-prenet-1080p.mp4', cover='prenet-whatisprenet', d='6:48', iso='PT6M48S', sec=408,
    fig='v-what', uploaded='2026-12-06T19:00:00+02:00', t='What Is PRENET? The Official Explainer', bar='PRENET · What Is PRENET?',
-   name='What is PRENET? The official PRENET explainer (6:48)',
+   name='What is PRENET? The full official PRENET explainer (6:48)',
    desc=("PRENET's official explainer: why the old model makes you start again, PRENET's answer (community first, projects later), the four "
          "structures (Unilevel, Binary, Matrix, Global Powerline), how opt-in and mirroring connect new projects such as NEX Generation Systems, "
          "and why you build your community once."),

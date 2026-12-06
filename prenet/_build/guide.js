@@ -161,3 +161,15 @@
   w.addEventListener('resize', onScroll);
   frame();
 })();
+/* the 4 Sleeping Giants: each card leans towards the pointer on a desktop (3D), and rests flat again when the pointer leaves */
+(function () {
+  if (!(window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.giant').forEach(function (g) {
+    var c = g.querySelector('.gin');
+    g.addEventListener('pointermove', function (e) {
+      var r = g.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.transform = 'rotateX(' + (-y * 10).toFixed(2) + 'deg) rotateY(' + (x * 12).toFixed(2) + 'deg) translateY(-8px) scale(1.015)';
+    });
+    g.addEventListener('pointerleave', function () { c.style.transform = ''; });
+  });
+})();

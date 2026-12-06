@@ -96,6 +96,14 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
 - **PRENET posts (MTG, 3 Dec 2026: "do what is best ... use your intuition"):** short 9:16 videos without voice, one a day, one true
   proof point each, posting pack per platform with `?utm_source=` links. Kit, rules and the post list: `tools/prenet-posts/README.md`.
   What the back office shows (rules, ranks, his numbers): `tools/prenet/BACKOFFICE.md`. **Sound (MTG, 3 Dec 2026):** the soft rain soundtrack (`mix.py`'s default, no beat), at half the volume of the first try (-24 LUFS), and a soft sound effect for every single thing that appears (`sfx.py`, `pN/sfx.json`); he disliked the loud music. PRENET forbids income talk: never money.
+- **PRENET lead emails (MTG, 4 Dec 2026; live since 4 Dec 2026):** Google Apps Script inside his Sheet "PRENET Leads (Responses)"
+  (project "PRENET Emails", his Gmail, about 100 emails a day), code and notes in `tools/prenet-emails/`. Every email: the gold "Not
+  registered yet?" box with his referral link at the TOP (MTG's choice), then his four links in his order (the guide, his WhatsApp
+  +27 72 171 4626, the official PRENET Telegram https://t.me/Prenetofficial_Global, the PRENET login), his signature and mtgtribe.com.
+  Short emails only. Email 1, the welcome, goes out on every opt-in and to the leads already in the Sheet; broadcasts from the Sheet's
+  PRENET Emails menu. MTG tested it (Inbox, every button works). Next: the follow-up series. When the script changes, MTG pastes the
+  new Code.gs over the old one in Apps Script and saves (no new setup unless the triggers change). Open Apps Script in a private
+  window with only his Sheet's account signed in (several accounts gave "unable to open the file").
 - Referral links carry `rel="sponsored noopener"` (PRENET, Aureus, the join links).
 
 ## MoveMint (MTG, 28 Nov 2026)

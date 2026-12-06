@@ -135,3 +135,13 @@ Every button there goes to `/prenet/#claim`, so every reader can still leave the
     `mtgtribe.com/prenet | from www.google.com | via=guide`.
 - Internal links (3 Dec 2026): the footers of the home page, /cc/, /cntn/ (and the Canton reports), /mint/ link PRENET to /prenet/;
   the dashboard card's guide chip links the guide; `streams.json` and llms.txt name it.
+
+## The bottom bar on both PRENET pages (MTG, 6 Dec 2026)
+
+"Like the Mint page ... 4 primary buttons ... the one at the center ... my registration link ... premium app." `M.dock()` in
+`prenet/_build/menu.py` (styles and the active-tab script in `menu.css`, `menu.js`): Home (/prenet/), Guide (the guide's top), the raised
+gold **Join Free** in the middle (https://prenet.world/ref/mtg, `rel="sponsored noopener"`: straight to PRENET's registration with MTG as
+sponsor, his choice, not the form), Roadmap (the 4 Sleeping Giants, #next) and FAQ. Phones and tablets: a full-width glass bar; above
+820 px a floating dock. On the guide the tab of the part you read glows gold. The Up and Down pair sits above it. On short phones
+(720 px tall or less) the capture page drops its Pre-Launch pill and tightens the headline so the Claim button stays clear of the bar.
+

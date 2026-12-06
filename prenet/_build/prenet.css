@@ -181,3 +181,6 @@ html.mod-open,html.mod-open body{overflow:hidden}
 .js .hero>:nth-child(4){animation-delay:.18s}.js .hero>:nth-child(5){animation-delay:.26s}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* short phones (iPhone SE and the like): the bottom bar (menu.css) takes the last 66px, so the gold Claim button moves up to stay
+   clear of it: the Pre-Launch pill steps aside (the button's own line says Free) and the headline tightens (MTG, 6 Dec 2026) */
+@media (max-height:720px) and (max-width:979px){.tag{display:none}.hero{gap:12px;padding-top:0}h1{font-size:clamp(1.75rem,7.6vw,2.5rem)}.lead{font-size:.98rem}}

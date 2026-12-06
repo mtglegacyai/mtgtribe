@@ -52,3 +52,53 @@
 @media (max-height:700px){.drop{gap:6px;padding:12px}.drop .dt{min-height:70px;padding:8px 4px;gap:6px;font-size:.8rem}.drop .dt .ic{padding:7px;width:20px;height:20px}
   .drop .da{min-height:44px}.drop .dgo{min-height:48px;margin-top:2px}}
 .drop .da.li .ic{color:#ffd955}
+
+/* The bottom bar (MTG, 6 Dec 2026, like /mint): Home, Guide, the raised gold Join Free (PRENET's registration with MTG), Roadmap, FAQ.
+   Phones and tablets: a full-width glass bar. Bigger screens: a floating dock. It sits under the menu panel, the form and the players. */
+:root{--foot:66px}
+body{padding-bottom:calc(var(--foot) + 10px + env(safe-area-inset-bottom,0px))}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:90;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;
+ height:calc(var(--foot) + env(safe-area-inset-bottom,0px));padding:0 max(6px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(6px,env(safe-area-inset-left,0px));
+ background:linear-gradient(180deg,rgba(9,26,60,.84),rgba(4,12,32,.95));-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+ border-top:1px solid rgba(160,205,255,.14);box-shadow:0 -12px 34px rgba(0,0,0,.42)}
+.dock:before{content:"";position:absolute;left:12%;right:12%;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(245,192,42,.75),transparent);pointer-events:none}
+.dock a{position:relative;display:grid;justify-items:center;align-content:center;gap:5px;height:var(--foot);min-width:0;color:#9db1d4;
+ font:800 .7rem/1 Manrope,system-ui,sans-serif;letter-spacing:.02em;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:color .25s}
+.dock a .ic{width:23px;height:23px;transition:transform .35s cubic-bezier(.16,1,.3,1),color .25s,filter .25s}
+.dock a:hover{color:#fff}
+.dock a.on{color:#fff}
+.dock a.on .ic{color:#f5c02a;transform:translateY(-2px);filter:drop-shadow(0 0 8px rgba(245,192,42,.55))}
+.dock a[data-k]:after{content:"";position:absolute;top:0;left:50%;width:26px;height:3px;margin-left:-13px;border-radius:0 0 4px 4px;background:#f5c02a;
+ box-shadow:0 0 12px rgba(245,192,42,.8);transform:scaleX(0);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.dock a.on:after{transform:scaleX(1)}
+.dock a:active .ic{transform:scale(.9)}
+.dock a:focus-visible{outline:none}.dock a:focus-visible span:last-child{outline:2px solid #ffd98e;outline-offset:4px;border-radius:4px}
+.dock .go{align-content:end;padding-bottom:10px;color:#ffd76a}
+.dock .go:hover{color:#ffe7a3}
+.dock .go .disc{position:relative;display:grid;place-items:center;width:58px;height:58px;margin-top:-30px;border-radius:50%;color:#1b1300;
+ background:radial-gradient(circle at 34% 26%,#fff6cf 0,#ffd862 38%,#f5b42e 70%,#cf8a19 100%);
+ box-shadow:0 0 0 5px #06122e,0 0 0 6px rgba(245,192,42,.45),0 12px 28px rgba(245,170,40,.5),inset 0 -4px 8px rgba(140,80,0,.35),inset 0 3px 6px rgba(255,255,255,.6);
+ transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.dock .go .disc .ic{width:26px;height:26px;color:#1b1300;filter:none;transform:none}
+.dock .go .disc:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(245,192,42,.7);animation:dkp 2.4s cubic-bezier(.16,1,.3,1) infinite;pointer-events:none}
+@keyframes dkp{0%{transform:scale(.9);opacity:.9}70%,100%{transform:scale(1.35);opacity:0}}
+.dock .go:hover .disc{transform:translateY(-2px) scale(1.04)}
+.dock .go:active .disc{transform:scale(.95)}
+.dock .go:focus-visible .disc{outline:3px solid #ffd98e;outline-offset:4px}
+@media (min-width:821px){
+ :root{--foot:68px}
+ body{padding-bottom:calc(var(--foot) + 40px)}
+ .dock{left:50%;right:auto;bottom:18px;width:min(540px,calc(100vw - 40px));height:var(--foot);padding:0 10px;border:1px solid rgba(245,192,42,.32);border-radius:24px;
+  transform:translateX(-50%);box-shadow:0 22px 54px rgba(0,0,0,.6),0 0 44px -12px rgba(245,192,42,.4)}
+ .dock:before{left:18%;right:18%}
+ .dock a{font-size:.74rem}
+ .dock .go .disc{margin-top:-26px}
+}
+@media (max-width:360px){.dock a{font-size:.64rem}.dock .go .disc{width:52px;height:52px}}
+@media (prefers-reduced-motion:reduce){.dock .go .disc:after{animation:none;opacity:0}.dock a,.dock a .ic,.dock a:after,.dock .go .disc{transition:none}}
+html.menu-open .dock{opacity:.35;pointer-events:none}
+/* the gold Up and Down pair (/assets/updown.js) sits above the bar */
+.mtg-ud.mtg-up{bottom:calc(var(--foot) + 16px + env(safe-area-inset-bottom,0px))!important}
+@media (min-width:821px){.mtg-ud.mtg-up{bottom:24px!important}}
+@media print{.dock{display:none}}
+@media (max-height:600px){.dock .go .disc{width:48px;height:48px;margin-top:-16px}.dock .go .disc .ic{width:22px;height:22px}}

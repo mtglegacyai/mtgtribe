@@ -462,6 +462,7 @@ def page():
  <i class="prog" aria-hidden="true"></i>
 </header>
 {drop}
+{M.dock("guide", PREVIEW)}
 
 <main id="main">
 <article>

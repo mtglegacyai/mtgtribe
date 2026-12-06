@@ -32,6 +32,7 @@ ICONS = {
  'grid': '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
  'arrow': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
  'login': '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/>',
+ 'home': '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
  'download': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
 }
 
@@ -65,6 +66,25 @@ def panel(head, tiles, actions, gold, wide=False):
     tag = 'button' if attrs.startswith('type=') else 'a'
     out.append(f'<{tag} class="dgo" {attrs} style="--i:{i}"><span>{label}</span>{ic("arrow")}</{tag}>')
     return f'<nav class="drop{" c4" if wide else ""}" id="drop" aria-label="Menu">{"".join(out)}</nav>'
+
+# ------------------------------------------------------------------ the bottom bar (MTG, 6 Dec 2026)
+# "Like the Mint page ... 4 primary buttons ... the one at the center, I want it to link to my registration link ... sleek, clean,
+# themed ... look and feel like a premium app." Four tabs and the raised gold Join Free in the middle, on both PRENET pages: phones and
+# tablets a full-width bar, bigger screens a floating dock. Join Free opens PRENET's registration with MTG as sponsor (REF, his choice:
+# straight to the registration page, not the form). The tab of the page or part you are in glows gold (menu.js).
+REF = 'https://prenet.world/ref/mtg'
+GUIDE = '/prenet/what-is-prenet/'
+
+def dock(here, preview=False):
+    """here: 'home' (the capture page) or 'guide'. On the guide, its tabs jump inside the page."""
+    g = '' if here == 'guide' else GUIDE
+    tabs = [('home', 'Home', '/prenet/', 'home'), ('book', 'Guide', (g or '') + '#intro', 'guide')]
+    tabs2 = [('spark', 'Roadmap', g + '#next', 'next'), ('help', 'FAQ', g + '#faq', 'faq')]
+    def tab(i, t, h, k): return f'<a href="{h}" data-k="{k}"{" class=\"on\" aria-current=\"page\"" if k == here else ""}>{ic(i)}<span>{t}</span></a>'
+    blank = ' target="_blank"' if preview else ''
+    go = (f'<a class="go" href="{REF}" rel="sponsored noopener"{blank} aria-label="Join PRENET free with MTG: opens PRENET\'s registration page">'
+          f'<span class="disc">{ic("userplus")}</span><span>Join Free</span></a>')
+    return (f'<nav class="dock" aria-label="Quick links">{"".join(tab(*t) for t in tabs)}{go}{"".join(tab(*t) for t in tabs2)}</nav>')
 
 def css():
     s = open(os.path.join(HERE, 'menu.css')).read()

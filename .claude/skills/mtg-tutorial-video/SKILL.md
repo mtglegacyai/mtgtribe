@@ -127,7 +127,7 @@ and do it properly (the key warning, the number that matters, the step not to mi
 
 ## 4. Voice
 
-Only MTG Master Voice V3 (`65f1b9ff3f1e418496de5715a801e7dd`, MTG's voice since 10 Nov 2026; no model or engine override, no break tags: one paragraph per pause). The older V2 is retired, but its banked lines stay usable. Build from the voice bank first (branch
+Only MTG Master Voice V3 (`65f1b9ff3f1e418496de5715a801e7dd`, MTG's voice since 10 Nov 2026; no model or engine override, no break tags: one paragraph per pause). **Numbers (MTG, 1 and 6 Dec 2026):** write them as digits (10%, 3 steps), but every amount of 1,000 or more goes to the voice in words ("one thousand two hundred dollars", never the "twelve hundred" V3 makes of $1,200); captions and screens keep $1,200. The older V2 is retired, but its banked lines stay usable. Build from the voice bank first (branch
 `jetup-video-work`, `jetup-work/voice-bank/`, `sentences.tsv`). Write the new lines for the part (In this video, step
 lines, recap, next video) as one script and generate them in **one** request; MTG's request for the part is the approval.
 Write "Jet Up" as two words. Cut at real silences, measure word times, save the new file to the voice bank with its

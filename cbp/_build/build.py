@@ -91,8 +91,8 @@ V = {
     'e2': dict(label='Explainer', title='How to join ClickBaitPays', short='How to join', src='how-to-join', secs=366, up='2026-12-03T21:30:00+02:00',
                # motion graphics and MTG's own registration form on his phone, his V3 voice over every field, approved 3 Dec 2026; 16:9
                line='The real sign-up form, field by field, the house rules and the one rule most people miss.'),
-    'e3': dict(label='Explainer', title='The 7 ClickBaitPays levels', short='The 7 levels', src='the-7-levels', secs=305, up='2026-12-06T21:30:00+02:00',
-               # motion graphics in MTG's V3 voice, approved 6 Dec 2026 ("Approved"); 16:9
+    'e3': dict(label='Explainer', title='The 7 ClickBaitPays levels', short='The 7 levels', src='the-7-levels', secs=307, up='2026-12-06T21:30:00+02:00',
+               # motion graphics in MTG's V3 voice, approved 6 Dec 2026 ("Approved"); v2 the same day: amounts said in full ($1,200 as one thousand two hundred); 16:9
                line='Seven levels from $13 to $2,400, what you pay the first time, and why activation is paid only once.'),
     'e4': dict(label='Explainer', title='The 12 + 7 timeline', short='12 + 7 timeline', status='soon',
                line='Click for 12 days, a 7-day hold, then your Available Balance.'),

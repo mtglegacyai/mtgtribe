@@ -304,13 +304,14 @@ def sitemap_url():
 def update_sitemap():
     p = os.path.join(REPO, 'sitemap-home.xml'); s = open(p).read()
     sys.path.insert(0, HERE); import guide
-    for u in (URL, guide.URL): s = re.sub(r'<url><loc>' + re.escape(u) + r'</loc>.*?</url>\n', '', s, flags=re.S)
+    for u in (URL, guide.URL, SITE + guide.PDF):   # the page, the guide and the guide's PDF: each exactly once
+        s = re.sub(r'<url><loc>' + re.escape(u) + r'</loc>.*?</url>\n', '', s, flags=re.S)
     anchor = '<url><loc>' + SITE + '/mint/</loc>'
     i = s.index(anchor); j = s.index('</url>\n', i) + len('</url>\n')
     s = s[:j] + sitemap_url() + '\n' + guide.sitemap_url() + '\n' + s[j:]
     open(p, 'w').write(s)
     q = os.path.join(REPO, 'sitemap.xml'); m = open(q).read()
-    m = re.sub(r'(<loc>https://mtgtribe.com/sitemap-home.xml</loc><lastmod>)[^<]+', r'\g<1>' + MODIFIED, m)
+    m = re.sub(r'(<loc>https://mtgtribe.com/sitemap-home.xml</loc><lastmod>)[^<]+', r'\g<1>' + max(MODIFIED, guide.MODIFIED), m)
     open(q, 'w').write(m)
 
 if __name__ == '__main__':

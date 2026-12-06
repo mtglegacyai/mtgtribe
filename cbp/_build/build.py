@@ -149,16 +149,16 @@ STREAMS = [
 # They are what a member can promote here: ClickBaitPays itself cannot be (everyone watching the ads is already in).
 # ref=True: the button carries MTG's referral link straight to the program (rel="sponsored").
 AUREUS = 'https://www.aureus.africa/mtglegacy'     # Aureus Alliance Holdings (Aureus Africa): gold mining shares; MTG's link
-PRENET = 'https://prenet.world/ref/mtg'            # PRENET: MTG's newest income stream (26 Nov 2026), his referral link; guide coming at mtgtribe.com/prenet
+PRENET = HUB + '/prenet/what-is-prenet/'         # PRENET: MTG's guide What Is PRENET? (MTG, 4 Dec 2026: the menu item links here on every site)
 MY_STREAMS = [
     dict(key='bellver', name='BellverCards', tag='The crypto cards that can pay your bills', img='bellver-card.webp', w=640, h=385, accent='gold',
          line='Spend your crypto like cash with your own card, and earn monthly rewards when the people you refer use theirs. MTG found it through an ad on ClickBaitPays.',
          facts=['Spend crypto like cash', 'Monthly rewards from your referrals', 'Order from $99'],
          cta='Open The BellverCards Guide', url='https://bellveraffiliates.com/', ext=True, menu='Bellver Cards', sub='Spend your crypto', icon='card'),
     dict(key='prenet', name='PRENET', tag='Join free, be in position before the next big trend', img='prenet-tile.webp', w=640, h=382, accent='gold',
-         line='One free sign-up places you in four team structures at once: Matrix, Unilevel, Binary and the Global Line. Build your network now, and new projects, like AI tools from NEX Generation Systems, plug in later when you opt in. Timing counts: the sooner you join, the more people join after you. MTG\'s full guide is coming soon at mtgtribe.com/prenet.',
-         facts=['Free sign-up, 4 structures', 'Full guide coming soon', 'Join with MTG\'s link'],
-         cta='Join PRENET Free With MTG', url=PRENET, ext=True, ref=True, menu='PRENET', sub='Join free, get in early', icon='sparkles'),
+         line='One free sign-up places you in four team structures at once: Matrix, Unilevel, Binary and the Global Line. Build your network now, and new projects, like AI tools from NEX Generation Systems, plug in later when you opt in. Timing counts: the sooner you join, the more people join after you. MTG\'s full guide shows what it is, how it works and how to join free.',
+         facts=['Free sign-up, 4 structures', 'Is it legit? The facts', 'Join free with MTG'],
+         cta='Join PRENET Free With MTG', url=PRENET, ext=False, menu='PRENET', sub='Join free, get in early', icon='sparkles'),
     dict(key='movemint', name='MoveMint', tag='Hold MINT, get stocks dropped in your wallet', img='movemint-tile.webp', w=640, h=382, accent='lime',
          line='Hold MINT on Solana and a share of every trade\'s fee lands in your own wallet as tokenized stocks from 20+ companies, plus gold, silver and cash. Nothing to claim, sell any time.',
          facts=['Tokenized stocks, gold, silver', '+20% MINT with an invite', 'Videos and 4 simple steps'],

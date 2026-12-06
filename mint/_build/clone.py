@@ -17,6 +17,9 @@ Optional, each shown only when given:
   "zoom"     [{"url", "title", "code"}]: Zoom recordings, a card each at the end of the Videos section with the passcode and a Copy
              Passcode button. Only on the page of the client whose file has it: Movewithbin's recording stays on his page only
              (MTG, 1 Dec 2026), never on MTG's page (build.py never reads it) or another client's
+  "streams"  [{"name", "url", "line"}]: their other income streams, a section of link tiles before the FAQ ("More From <name>"),
+             with a menu item; "line" is optional (one short, neutral line, never an income claim). A calm note says they are
+             separate from MoveMint and this guide (first used for Twitch, 6 Dec 2026). Only on the page of the client whose file has it
   "replay"   false: no live call replay, the founder call stays in the laptop (Movewithbin: he has his own Zoom card). Default: the replay
              in the laptop with its key moments, and the founder call as a button that plays in the pop-up (MTG, 1 Dec 2026)
   "cbp"      their own ClickBaitPays referral link: the ClickBaitPays card and Get Traffic open it (first used for Wealthy4ever);
@@ -56,7 +59,8 @@ def load(slug):
     assert re.match(r'^https://app\.movemint\.world/\S+$', C['buy']), 'buy link must be an app.movemint.world link'
     C.setdefault('group', ''); C.setdefault('socials', {}); C.setdefault('ios', ''); C.setdefault('sample', False)
     C.setdefault('join', ''); C.setdefault('site', {}); C.setdefault('brand', ''); C.setdefault('photo', False)
-    C.setdefault('intro', []); C.setdefault('tagline', ''); C.setdefault('cbp', ''); C.setdefault('zoom', [])
+    C.setdefault('intro', []); C.setdefault('tagline', ''); C.setdefault('cbp', ''); C.setdefault('zoom', []); C.setdefault('streams', [])
+    for x in C['streams']: assert x.get('name') and re.match(r'^https://\S+$', x.get('url', '')), 'streams: [{"name": ..., "url": "https://..."}]'
     assert not C['cbp'] or re.match(r'^https://\S+$', C['cbp']), 'cbp: their ClickBaitPays referral link (https://...)'
     assert not C['join'] or re.match(r'^https://app\.movemint\.world/join/\S+$', C['join']), 'join: their app.movemint.world/join/<code> link'
     assert not C['site'] or re.match(r'^https://\S+$', C['site'].get('url', '')), 'site: {"url": "https://...", "label": "..."}'
@@ -195,6 +199,19 @@ def page(C):
                         + (f'''<span class="zc">Passcode <code>{esc(z['code'])}</code><button class="btn btn-ghost cta-sm" type="button" data-copy="{esc(z['code'])}" data-copied="Passcode Copied">{ic('copy')}<span class="lbl">Copy Passcode</span></button></span>''' if z.get('code') else '')
                         + f'''</div><a class="btn btn-gold" href="{esc(z['url'])}" target="_blank" rel="noopener">{ic('play')}Watch The Recording</a></div>''' for z in C['zoom'])
         s = swap(s, '</div></section>\n\n<section class="sec" id="start">', f'{cards}</div></section>\n\n<section class="sec" id="start">')
+    # ---- their other income streams: link tiles before the FAQ, and a menu item
+    if C['streams']:
+        ic, esc = B.ic, B.esc
+        def host(u): return re.sub(r'^https://(www\.)?', '', u).split('/')[0]
+        tiles = ''.join(f'''<a class="off-tile" href="{esc(x['url'])}" target="_blank" rel="sponsored noopener"><span class="oi">{ic('trend')}</span><span class="ot"><b>{esc(x['name'])}</b>'''
+                        + (f'<small>{esc(x["line"])}</small>' if x.get('line') else '')
+                        + f'''<em>{esc(host(x['url']))}</em></span><span class="og">Join With {esc(N)} {ic('arrow')}</span></a>''' for x in C['streams'])
+        sec = (f'''<section class="sec" id="more"><div class="wrap">\n <p class="kick rv">{ic('coins')}More From {esc(N)}</p>\n <h2 class="rv">My Other <span class="k">Income Streams</span></h2>\n'''
+               f''' <div class="official more rv"><div class="off-grid">{tiles}</div>\n'''
+               f'''  <p class="off-note"><span class="tick" aria-hidden="true">{ic('check')}</span><span>These are {esc(NS)} other programs, separate from MoveMint and from this guide. Read each one's terms and do your own research before you join.</span></p>\n </div>\n</div></section>\n\n''')
+        s = swap(s, '<section class="sec" id="faq">', sec + '<section class="sec" id="faq">')
+        s = swap(s, '<a href="#start">4 Steps</a><a href="#faq">FAQ</a>', '<a href="#start">4 Steps</a><a href="#more">More Streams</a><a href="#faq">FAQ</a>')
+        s = swap(s, f'{ic("steps")}4 Easy Steps</a>', f'{ic("steps")}4 Easy Steps</a><a href="#more">{ic("coins")}My Other Streams</a>')
     # ---- a short note from them, right after the hero
     if C['intro']:
         ps = ''.join(f'<p>{B.esc(x)}</p>' for x in C['intro'])
@@ -304,3 +321,4 @@ if __name__ == '__main__':
         d = os.path.join(B.REPO, 'mint', slug); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w').write(out)
         print(f'mint/{slug}/index.html', len(out) // 1024, 'KB (noindex, not in the sitemap)')
+        sys.path.insert(0, os.path.join(B.REPO, 'tools', 'media')); import rewrite; rewrite.main()   # the videos play from media.mtgtribe.com (4 Dec 2026)

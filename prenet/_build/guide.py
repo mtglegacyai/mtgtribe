@@ -10,7 +10,7 @@ answers live here, on their own page, and every button here leads to the capture
 
 How it is built to be found (the skill library's ai-search.md): every section is a question people type, answered in its first
 sentence; facts are dated and sourced (the German company and trade mark registers, PRENET's back office, its official videos and
-presentation); MTG's first-hand experience (registered 22 Nov 2026); PRENET's two longer official videos with key moments;
+presentation); MTG's first-hand experience (registered 22 Nov 2026); PRENET's three longer official videos with key moments;
 structured data for the article, the FAQ, the steps to join, both videos (with their moments) and the breadcrumb. Nothing hidden,
 no keyword lists. PRENET's own rules apply to every line: never income, earnings or money (members who talk income can be excluded).
 The total member count is left out (the capture page keeps MTG's 100,000+), and so is the managing director's name.
@@ -29,7 +29,7 @@ PDF = '/prenet/pdf/prenet-business-presentation.pdf'   # PRENET's own business p
 LOGIN = 'https://prenet.world/login'                   # PRENET's official login page (members who already have an account)
 PREVIEW = os.environ.get('PN_PREVIEW') == '1'
 PUBLISHED = '2026-12-03'
-MODIFIED = '2026-12-03'
+MODIFIED = '2026-12-06'
 CHECKED = '3 December 2026'
 SHORT = '3 Dec 2026'  # the badge: one line on a phone
 
@@ -39,7 +39,8 @@ DESC = ('PRENET explained in plain words: what it is, how one free registration 
 OG_T = 'What Is PRENET? How it works, is it legit, how to join free'
 OG_D = 'PRENET in plain words: one free registration, four structures, the company behind it, and the steps to join with MTG.'
 
-# ------------------------------------------------------------------ the two videos on this page (PRENET's own, both 16:9)
+# ------------------------------------------------------------------ the three videos on this page (PRENET's own, all 16:9)
+# The 6:48 "What is Prenet" explainer (MTG, 6 Dec 2026: "insert it exactly where it will make sense") sits in #what, PRENET's own answer to the page's question.
 # moments: (second, title) in this page's own words, from each video's transcript (Whisper, 3 Dec 2026)
 VIDS = {
  'intro': dict(B.VIDEOS['intro'], fig='v-intro', uploaded=B.UPLOADED,
@@ -51,6 +52,20 @@ VIDS = {
             (80, 'Global from day one, in 32 languages'), (96, 'You decide what you take part in'),
             (111, 'What comes next: NEX Generation Systems and PAIOS'), (133, 'New projects connect to the network'),
             (158, "Build once. Connect to what's next.")]),
+ 'what': dict(file='prenet-what-is-prenet.mp4', hd='prenet-what-is-prenet-1080p.mp4', cover='prenet-whatisprenet', d='6:48', iso='PT6M48S', sec=408,
+   fig='v-what', uploaded='2026-12-06T19:00:00+02:00', t='What Is PRENET? The Official Explainer', bar='PRENET · What Is PRENET?',
+   name='What is PRENET? The full official PRENET explainer (6:48)',
+   desc=("PRENET's official explainer: why the old model makes you start again, PRENET's answer (community first, projects later), the four "
+         "structures (Unilevel, Binary, Matrix, Global Powerline), how opt-in and mirroring connect new projects such as NEX Generation Systems, "
+         "and why you build your community once."),
+   moments=[(0, 'What is PRENET? A platform built around community'), (13, 'The old model: product first, network second'),
+            (37, 'Three problems with starting again'), (61, 'PRENET changes the order: community first'),
+            (79, 'Build individually, grow collectively'), (111, 'Four structures, starting with the Unilevel'),
+            (133, 'The Binary: two main teams'), (145, 'The Matrix: three positions wide'),
+            (168, 'The Global Powerline: one shared line'), (191, 'One community, projects connect on top'),
+            (212, 'Opt-in: each person decides'), (239, 'Mirroring: a project builds on your structure'),
+            (271, 'Example: NEX Generation Systems'), (317, 'Then another project may come'),
+            (374, "Build once. Connect to what's next.")]),
  'how': dict(file='prenet-how-it-works.mp4', hd=None, cover='prenet-howitworks', d='4:12', iso='PT4M12S', sec=252, fig='v-how',
    uploaded='2026-12-03T11:42:00+02:00', t='How PRENET Works: The Official Explainer', bar='PRENET · How It Works',
    name='How does PRENET work? The official PRENET explainer (4:12)',
@@ -166,6 +181,74 @@ def struct_svg(kind):
     nd(cx, top, 9.5, True)
     h = H + (16 if kind in ('binary', 'line') else 0)
     return f'<svg class="st" viewBox="0 0 {W} {h}" aria-hidden="true">{"".join(L)}{"".join(N)}</svg>'
+
+# ------------------------------------------------------------------ the 4 Sleeping Giants (PRENET's slide, 5 Dec 2026; MTG: "mind-boggling ... 3D ...
+# impossible to miss"). Each giant is one of the member's four structures; each phase wakes one up with a project. Drawn here, the slide is not used.
+GIANTS = [
+ dict(n=1, s='Matrix', kind='matrix', proj='NEX Generation Systems', tag='First In Line', tone='b',
+      line='Your structured growth. Depth and stability.', note='3, 9, 27, 81: it fills level by level. The project: an AI workspace in preparation.'),
+ dict(n=2, s='Unilevel', kind='uni', proj='AURIVA', tag='Phase 2', tone='o',
+      line='Your personal level. Your direct build.', note='Everyone you invite, side by side. Details follow as soon as PRENET shares them.'),
+ dict(n=3, s='Powerline', kind='power', proj='PAIOS', tag='Phase 3', tone='b',
+      line='Your strong second system. Dynamics and balance.', note='Your Global Line: everyone who joins after you, worldwide.'),
+ dict(n=4, s='Binary', kind='binary', proj='Future Project', tag='Coming Soon', tone='o',
+      line='Your global network. Unlimited reach.', note='Two team sides, left and right. PRENET names the project later.'),
+]
+def giant_svg(kind):
+    """The structure as a lit-up network: every node carries --k, so it wakes node by node when the card comes into view."""
+    L, N, k = [], [], [0]
+    def nd(x, y, r=6.5, g=False):
+        N.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" class="{"y" if g else "d"}" style="--k:{k[0]}"/>'); k[0] += 1
+    def ln(x1, y1, x2, y2): L.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}"/>')
+    cx = 120
+    if kind == 'matrix':
+        nd(cx, 16, 9, True)
+        for a in (cx - 66, cx, cx + 66):
+            ln(cx, 16, a, 58)
+            for b in (a - 20, a, a + 20): ln(a, 58, b, 100)
+        for a in (cx - 66, cx, cx + 66): nd(a, 58)
+        for a in (cx - 66, cx, cx + 66):
+            for b in (a - 20, a, a + 20): nd(b, 100, 5)
+    elif kind == 'uni':
+        nd(cx, 16, 9, True); xs = [cx - 96 + i * 32 for i in range(7)]
+        for x in xs: ln(cx, 16, x, 62)
+        for x in xs: nd(x, 62, 6)
+        for x in (xs[1], xs[3], xs[5]):
+            for b in (x - 12, x + 12): ln(x, 62, b, 102); nd(b, 102, 4.5)
+    elif kind == 'power':
+        L.append(f'<ellipse cx="{cx}" cy="62" rx="98" ry="50" class="gl"/><ellipse cx="{cx}" cy="62" rx="44" ry="50" class="gl"/><line x1="{cx}" y1="12" x2="{cx}" y2="112" class="gl"/>')
+        ln(cx - 96, 62, cx + 96, 62); nd(cx - 96, 62, 9, True)
+        for i in range(1, 9): nd(cx - 96 + i * 24, 62, 5.5)
+    else:
+        nd(cx, 16, 9, True)
+        for a in (cx - 56, cx + 56):
+            ln(cx, 16, a, 56)
+            for b in (a - 28, a + 28):
+                ln(a, 56, b, 92)
+                for c in (b - 12, b + 12): ln(b, 92, c, 116)
+        for a in (cx - 56, cx + 56): nd(a, 56, 7)
+        for a in (cx - 56, cx + 56):
+            for b in (a - 28, a + 28): nd(b, 92, 5.5)
+        for a in (cx - 56, cx + 56):
+            for b in (a - 28, a + 28):
+                for c in (b - 12, b + 12): nd(c, 116, 3.8)
+    return f'<svg class="gsv" viewBox="0 0 240 126" aria-hidden="true">{"".join(L)}{"".join(N)}</svg>'
+def giants():
+    cards = []
+    for g in GIANTS:
+        cards.append(
+            f'<li class="giant t{g["tone"]} rv" style="--d:{(g["n"] - 1) * .12:.2f}s"><div class="gin">'
+            f'<div class="gstage" aria-hidden="true"><span class="zz"><i>z</i><i>z</i><i>z</i></span>{giant_svg(g["kind"])}<span class="ped"></span></div>'
+            f'<p class="gph"><span class="gnum">{g["n"]}</span>Phase {g["n"]} · {g["s"]} Activated</p>'
+            f'<div class="gproj"><span class="portal" aria-hidden="true"></span><h3>{g["proj"]}</h3></div>'
+            f'<p class="gline"><b>{g["n"]}. {g["s"]}:</b> {g["line"]}</p><p class="gnote">{g["note"]}</p>'
+            f'<span class="gtag">{g["tag"]}</span></div></li>')
+    four = [('net', 'One Ecosystem.', 'Endless opportunities.'), ('users', 'With Every New Person,', 'all 4 giants become stronger.'),
+            ('shield', 'Full Control', 'over your participation.'), ('up', 'Your Structure.', 'Your future.')]
+    fl = ''.join(f'<li>{badge(i)}<span><b>{a}</b> {b}</span></li>' for i, a, b in four)
+    return (f'<ol class="giants" aria-label="PRENET\'s four phases: the 4 Sleeping Giants">{"".join(cards)}</ol>'
+            f'<p class="grow rv"><span class="inf" aria-hidden="true">∞</span><span>In your <b>PRENET back office</b>, your 4 sleeping giants grow further, with every new person who joins.</span></p>'
+            f'<ul class="gfour rv">{fl}</ul>')
 
 # ------------------------------------------------------------------ the stadium picture: earlier arrivals in front, you in gold, later arrivals behind
 def stadium_svg():
@@ -285,7 +368,7 @@ FAQ = [
   'how it works) before you opt in.'),
  ('What is the PRENET Global Line?', 'The Global Line is one line of every PRENET member worldwide, in the order they registered. Everyone who '
   'registers after you is in your Global Line, whoever invited them. The dashboard calls it OneLine and counts these members as Joined After Me. '
-  "PRENET's videos also call it the Power Line or the Monoline."),
+  "PRENET's videos and slides also call it the Powerline (Power Line) or the Monoline."),
  ('What is spillover in PRENET?', 'Spillover is when someone above you places a new member in your team, so your team grows from your own '
   'invitations and from above. You see it in the Matrix and the Binary, and in the Global Line everyone who joins after you counts.'),
  ('When does PRENET launch?', 'Public registration opened worldwide in November 2026, and PRENET still calls this stage the pre-launch. During '
@@ -293,9 +376,18 @@ FAQ = [
   'open by opt-in.'),
  ('Is prenet.world the official PRENET website?', "Yes. prenet.world is PRENET's official website, where you register and log in "
   '(prenet.world/login). The older address prenet.io forwards there. mtgtribe.com/prenet is MTG\'s own page as an independent member.'),
- ('What is NEX Generation Systems?', 'NEX Generation Systems is the first project PRENET names: an AI workspace in preparation, where you describe '
-  'what you need in everyday words and an AI Director picks the right AI tools to write, design and make videos. It is separate from PRENET and '
-  'opens by opt-in only.'),
+ ('What are the 4 Sleeping Giants in PRENET?', "PRENET calls the four structures every member is placed in (Matrix, Unilevel, Powerline and Binary) its "
+  '4 Sleeping Giants. They keep growing in the back office with every new person, and they wake up one by one, in four phases, as partner '
+  'projects launch: Phase 1 activates the Matrix with NEX Generation Systems, Phase 2 the Unilevel with AURIVA, Phase 3 the Powerline with PAIOS, '
+  'and Phase 4 the Binary with a future project (5 December 2026). Each project opens by opt-in, with its own terms.'),
+ ('What is NEX Generation Systems?', 'NEX Generation Systems (also searched as Next Generation Systems) is the first project PRENET names, and the '
+  'project of Phase 1, which activates the Matrix: an AI workspace in preparation, where you describe what you need in everyday words and an AI '
+  'Director picks the right AI tools to write, design and make videos. It is separate from PRENET and opens by opt-in only.'),
+ ('What is AURIVA in PRENET?', "AURIVA (sometimes searched as Oriva) is the Phase 2 project on PRENET's 4 Sleeping Giants roadmap: the project "
+  'that activates the Unilevel. PRENET has not shared its details yet; MTG adds them to this page as soon as it does. It opens by opt-in, with its own terms.'),
+ ('What is PAIOS in PRENET?', "PAIOS (sometimes searched as PIOS) is the Phase 3 project on PRENET's 4 Sleeping Giants roadmap: the project that "
+  "activates the Powerline, the line of everyone who joins after you. PRENET's official intro names it as one of the next projects, and the "
+  'company behind PRENET has registered PAIOS as a trade mark. Its details are not public yet. It opens by opt-in, with its own terms.'),
  ('In which languages is PRENET available?', "PRENET's back office says it is available worldwide in 38 languages, and its business "
   'presentation can be viewed or downloaded in 32 of them (3 December 2026).'),
  ('Can I join if someone else invited me?', 'Yes, and please use their link: it keeps you with the person who told you about PRENET. '
@@ -309,9 +401,11 @@ FAQ = [(tc(q), ans) for q, ans in FAQ]
 NEX = [
  ('spark', 'NEX Generation Systems', 'An AI workspace in preparation. Describe what you need in everyday words, and its AI Director picks the right AI '
   "tools and agents to write emails, flyers and social posts, and to make presentations, websites, images and videos. PRENET's presentation also "
-  'shows NEX University (learning by doing) and a NEX competition platform for creators.'),
- ('shield', 'PAIOS', "Named in PRENET's official intro as one of the next projects, and registered as a trade mark by the company behind PRENET. "
-  'The details are not public yet: I will add them here as soon as PRENET shares them.'),
+  'shows NEX University (learning by doing) and a NEX competition platform for creators. Phase 1: it activates your Matrix.'),
+ ('award', 'AURIVA', "Phase 2 on PRENET's 4 Sleeping Giants roadmap: the project that activates your Unilevel. PRENET has not shared its details "
+  'yet: I will add them here as soon as it does.'),
+ ('shield', 'PAIOS', "Phase 3 on the roadmap: the project that activates your Powerline. Named in PRENET's official intro as one of the next projects, "
+  'and registered as a trade mark by the company behind PRENET. The details are not public yet: I will add them here as soon as PRENET shares them.'),
  ('globe', 'Project Areas', "PRENET's presentation names the areas it is preparing: artificial intelligence, software and SaaS, health and wellness, "
   'tech innovations, gaming and entertainment, and immersive learning.'),
 ]
@@ -321,7 +415,7 @@ SOURCES = [
  ('German company register entry: PreNet Enterprise Systems UG (haftungsbeschränkt), HRB 284602 B (via North Data)', NORTH),
  ('German trade mark register (DPMA): the PRENET word mark, file 3020262065201', DPMA),
  ("MTG's PRENET back office: Getting Started, Network Plans, Career and Ranks, Partners per Country (seen on 3 December 2026)", None),
- ("PRENET's official videos (the 2:54 intro, the 4:12 explainer, the 1:33 teaser) and its business presentation (23 slides)", None),
+ ("PRENET's official videos (the 2:54 intro, the 6:48 What Is PRENET explainer, the 4:12 explainer, the 1:33 teaser) and its business presentation (23 slides)", None),
 ]
 
 def page():
@@ -403,6 +497,9 @@ def page():
    <div class="vs-arrow rv z" aria-hidden="true">{ic('arrow')}</div>
    <div class="card new rv r"><p class="vh">{ic('spark')}</p><h3>The PRENET Way</h3><ol><li>You join free and take your position.</li><li>The community grows across countries.</li><li>New projects open inside the network.</li><li>You choose the ones that fit you. Your community stays.</li></ol></div>
   </div>
+  <h3 class="sub rv">Watch: What Is PRENET? (Official Explainer, 6:48)</h3>
+  <div class="vwrap rv">{video_fig('what')}</div>
+  {moments('what')}
   <div class="pic card rv">
    <div class="pic-art">{stadium_svg()}<ul class="lg" aria-hidden="true"><li><i class="g"></i>You</li><li><i class="b"></i>Before You</li><li><i class="a"></i>After You</li><li><i class="o"></i>Still To Come</li></ul></div>
    <div class="pic-txt"><h3 class="ph">{ic('info')}Picture It Like This</h3>
@@ -487,9 +584,12 @@ def page():
 
 <section class="sec band" id="next" aria-labelledby="next-h">
  <div class="wrap">
-  {sh('spark', 'next-h', 'What Is Coming To PRENET?')}
-  <p class="lead rv"><b>PRENET is being built as the community layer for future projects, products and services.</b> The first project it names is NEX Generation Systems, and PAIOS is the second name in its intro video. Each one opens only by opt-in, with its own terms.</p>
-  {card_rail('r-next', 'c3', nex, 'What is coming to PRENET')}
+  {sh('spark', 'next-h', 'What Is Coming To PRENET? The 4 Sleeping Giants')}
+  <p class="lead rv"><b>One network. Four growth dimensions.</b> Your one free registration already placed you in four structures. PRENET calls them the <b>4 Sleeping Giants</b>: they grow with every new person, and they wake up one by one, in four phases, as the projects launch: <b>NEX Generation Systems</b>, <b>AURIVA</b>, <b>PAIOS</b>, and a future project.</p>
+  {giants()}
+  <h3 class="nxh rv">The Projects, In Detail</h3>
+  {card_rail('r-next', 'c4', nex, 'What is coming to PRENET')}
+  <p class="note rv">{ic('info')}<span>From PRENET's own roadmap slide, The 4 Sleeping Giants (5 December 2026). Each project opens by opt-in, with its own terms; dates and details follow when PRENET announces them, and I add them here.</span></p>
  </div>
 </section>
 
@@ -639,7 +739,8 @@ def jsonld():
       'description': DESC, 'url': URL, 'mainEntityOfPage': {'@id': URL + '#webpage'}, 'image': img, 'inLanguage': 'en',
       'datePublished': PUBLISHED + 'T09:00:00+02:00', 'dateModified': MODIFIED + 'T09:00:00+02:00', 'author': mtg, 'publisher': {'@id': SITE + '/#tribe'},
       'about': {'@id': URL + '#prenet'}, 'video': [{'@id': URL + '#video-' + k} for k in VIDS],
-      'keywords': 'PRENET, PreNet, what is PRENET, how PRENET works, is PRENET legit, PRENET registration, join PRENET free, PRENET review, PRENET presentation PDF'},
+      'keywords': 'PRENET, PreNet, what is PRENET, how PRENET works, is PRENET legit, PRENET registration, join PRENET free, PRENET review, PRENET presentation PDF, '
+                  'PRENET 4 Sleeping Giants, PRENET roadmap, PRENET phases, NEX Generation Systems, Next Generation Systems, AURIVA, PAIOS, PRENET Powerline'},
      {'@type': 'WebPage', '@id': URL + '#webpage', 'url': URL, 'name': TITLE, 'description': DESC, 'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#website'},
       'breadcrumb': {'@id': URL + '#breadcrumb'}, 'primaryImageOfPage': img, 'datePublished': PUBLISHED, 'dateModified': MODIFIED,
       'author': mtg, 'about': {'@id': URL + '#prenet'}, 'mainEntity': {'@id': URL + '#article'}, 'hasPart': {'@id': URL + '#presentation'}},
@@ -647,6 +748,10 @@ def jsonld():
         {'@type': 'ListItem', 'position': 1, 'name': 'MTG TRIBE', 'item': SITE + '/'},
         {'@type': 'ListItem', 'position': 2, 'name': 'PRENET', 'item': B.URL},
         {'@type': 'ListItem', 'position': 3, 'name': 'What Is PRENET?', 'item': URL}]},
+     {'@type': 'ItemList', '@id': URL + '#roadmap', 'name': "PRENET roadmap: the 4 Sleeping Giants", 'itemListOrder': 'https://schema.org/ItemListOrderAscending',
+      'description': 'The four phases in which partner projects activate the four PRENET structures.', 'url': URL + '#next',
+      'itemListElement': [{'@type': 'ListItem', 'position': g['n'], 'url': URL + '#next',
+                           'name': f"Phase {g['n']}: {g['s']} activated, {g['proj']}", 'description': g['line'] + ' ' + g['note']} for g in GIANTS]},
      {'@type': 'FAQPage', '@id': URL + '#faq', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': ans}} for q, ans in FAQ]},
      {'@type': 'HowTo', '@id': URL + '#join', 'name': 'How to join PRENET for free', 'description': "Register with PRENET free, with MTG as your sponsor.",
       'totalTime': 'PT2M', 'estimatedCost': {'@type': 'MonetaryAmount', 'currency': 'USD', 'value': '0'},

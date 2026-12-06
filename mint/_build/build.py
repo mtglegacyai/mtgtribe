@@ -4,8 +4,9 @@ python3 mint/_build/build.py            writes mint/index.html
 MINT_PREVIEW=1 python3 mint/_build/build.py <out dir>   writes a private preview copy (relative links, lighter videos,
                                                          YouTube shown as a note: the preview host cannot embed it)
 
-Videos: MEDIA below. The MP4s are not in the repository (GitHub Pages size): they live in mint/media/ locally until MTG picks
-where they are hosted for the live site (Cloudflare R2, like /bw, is the plan). Change MEDIA to that address when it exists.
+Videos: the MP4s live in mint/media/ (MEDIA) in the repository, but GitHub Pages does not publish that folder (`_config.yml`): since
+4 Dec 2026 they play from https://media.mtgtribe.com/mint/media/ (Cloudflare R2). After a new or changed video: python3 tools/media/r2media.py sync.
+The page is written with /mint/media/ addresses and tools/media/rewrite.py (run at the end of this build) points them at media.mtgtribe.com.
 Every buy, sign-up and copy button uses MTG's invite link (REF), never the official site. No em or en dashes anywhere."""
 import hashlib, html, json, os, re, shutil, sys
 
@@ -485,7 +486,7 @@ def page():
     return head + body + '\n</body>\n</html>\n'
 
 STREAMS = ('<a href="/">MTG TRIBE home</a><a href="https://bellveraffiliates.com/" target="_blank" rel="noopener">Bellver Cards</a><a href="/cbp/">ClickBaitPays</a>'
-           '<a href="/prenet/">PRENET</a><a href="https://bitcoinwealthpays.com/" target="_blank" rel="noopener">Bitcoin Wealth</a>'
+           '<a href="/prenet/what-is-prenet/">PRENET</a><a href="https://bitcoinwealthpays.com/" target="_blank" rel="noopener">Bitcoin Wealth</a>'
            '<a href="/jetup/">JetUp · TAG Markets</a><a href="https://www.aureus.africa/mtglegacy" target="_blank" rel="sponsored noopener">Aureus Alliance</a>')
 
 def jsonld():
@@ -588,3 +589,4 @@ if __name__ == '__main__':
         open(os.path.join(REPO, 'mint', 'index.html'), 'w').write(out)
         update_sitemap()
         print('mint/index.html', len(out) // 1024, 'KB; sitemap-home.xml updated')
+        sys.path.insert(0, os.path.join(REPO, 'tools', 'media')); import rewrite; rewrite.main()   # the videos play from media.mtgtribe.com (4 Dec 2026)

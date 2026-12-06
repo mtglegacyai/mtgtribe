@@ -25,7 +25,7 @@ md = f"""# Posting pack: the MTG TRIBE site tour ({dur}, vertical 9:16)
 Made {__import__('datetime').date.today().isoformat()} from the timeline. Post the full video (no short cut-downs: MTG, 23 Nov 2026).
 Its home is the top of mtgtribe.com/dashboard. The income streams are never named in the voice, so it stays true when they change.
 
-Thumbnails: `thumbs/` (upright 9:16 first, 16:9 at 1920 and 1280, 1.91:1 link preview, 1:1, 4:5).
+Thumbnails, made when MTG wants to post it: `node tools/site-tour/cover/make.js OUT_DIR` (upright 9:16 first, 16:9, 1.91:1 link preview, 1:1, 4:5); the dashboard cover is MTG's chosen one in `cover/chatgpt/`.
 
 ## YouTube (a regular video: it is longer than 3 minutes, so it is not a Short)
 

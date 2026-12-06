@@ -54,11 +54,11 @@ ORDER = '/bwcopy/'                          # order form for your own Bitcoin We
 JETUP_GUIDE = 'https://mtgtribe.com/jetup/'   # MTG's JetUP and TAG Markets guide (lower case: the address is case-sensitive)
 CBP_SITE = 'https://clickbaitpaysus.com'
 AUREUS = 'https://www.aureus.africa/mtglegacy'   # Aureus Alliance: a gold mining company that sells gold mining shares (MTG, 24 Nov 2026); MTG's link
-PRENET = 'https://prenet.world/ref/mtg'          # PRENET: MTG's newest income stream (MTG, 26 Nov 2026); his referral link, guide coming at mtgtribe.com/prenet
+PRENET = 'https://mtgtribe.com/prenet/what-is-prenet/'   # PRENET: MTG's guide What Is PRENET? (MTG, 4 Dec 2026: the menu item links here)
 MOVEMINT = 'https://mtgtribe.com/mint/'           # MoveMint (MINT on Solana): MTG's guide, right below PRENET in his order (MTG, 28 Nov 2026)
 # menu items that lead to MTG's other sites (MTG, 22 Nov 2026: "After Crypto Card, add: JetUp ... then ClickBaitPays")
 MENU_EXT = {'card': CARD_GUIDE, 'jetup': JETUP_GUIDE, 'aureus': AUREUS, 'prenet': PRENET, 'movemint': MOVEMINT, 'cbp': CBP_SITE}
-MENU_REF = {'aureus', 'prenet'}   # menu items that are MTG's referral links straight to the program: rel="sponsored"
+MENU_REF = {'aureus'}   # menu items that are MTG's referral links straight to the program: rel="sponsored"
 
 # on-chain facts (read from BNB Smart Chain on 14 Nov 2026; see mtg-studio ONCHAIN-CHECK-2026-11-14.md)
 CONTRACT = '0x1ad09b043E0Fe59243C9a18ee1c855bd7792Cd29'

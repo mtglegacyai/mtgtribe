@@ -172,12 +172,13 @@ def page():
  <div class="tr"><span class="inv"><img src="{a('/assets/tribe/mtg-face-200.webp')}" width="28" height="28" alt=""><span class="it">Invited By </span><b>MTG</b></span>{M.button()}</div>
 </header>
 {drop}
+{M.dock("home", PREVIEW)}
 
 <main id="main">
 <section class="hero" id="top">
  <p class="tag"><i aria-hidden="true"></i>Pre-Launch · Free Registration</p>
  <h1><span class="sr">PRENET: </span>Get Your Free Place <span class="g">Before PRENET Launches.</span></h1>
- <p class="lead"><b>{COUNT} already registered.</b> Watch the 93-second teaser, then claim yours.</p>
+ <p class="lead"><b>{COUNT} already registered.</b> Watch the 93&#8209;second teaser, then claim yours.</p>
  <div class="vidbox">{teaser()}</div>
  <div class="act">
   <button class="cta" type="button" data-claim>Claim My Free Place {ic('arrow', 'go')}</button>

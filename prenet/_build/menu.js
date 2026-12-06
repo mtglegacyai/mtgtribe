@@ -34,3 +34,22 @@
   w.addEventListener('resize', function () { if (isOpen()) place(); });
   w.addEventListener('scroll', function () { if (isOpen()) place(); }, { passive: true });
 })();
+/* The bottom bar's tabs (MTG, 6 Dec 2026): on the guide, the tab of the part you are reading glows gold (Guide, then Roadmap at the
+   4 Sleeping Giants, FAQ at the questions); the capture page keeps Home. */
+(function () {
+  'use strict';
+  var d = document, bar = d.querySelector('.dock'); if (!bar || !d.querySelector('#next')) return;
+  var tabs = {}; Array.prototype.forEach.call(bar.querySelectorAll('a[data-k]'), function (a) { tabs[a.getAttribute('data-k')] = a; });
+  function set(k) {
+    Object.keys(tabs).forEach(function (n) { var on = n === k; tabs[n].classList.toggle('on', on); if (on) tabs[n].setAttribute('aria-current', 'location'); else tabs[n].removeAttribute('aria-current'); });
+  }
+  var parts = [['next', d.getElementById('next')], ['guide', d.getElementById('presentation')], ['faq', d.getElementById('faq')], ['guide', d.getElementById('start')]];
+  var tick = false;
+  function paint() {
+    tick = false; var mid = window.innerHeight * 0.4, k = 'guide';
+    parts.forEach(function (p) { if (p[1] && p[1].getBoundingClientRect().top <= mid) k = p[0]; });
+    set(k);
+  }
+  window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(paint); } }, { passive: true });
+  window.addEventListener('resize', paint); paint();
+})();

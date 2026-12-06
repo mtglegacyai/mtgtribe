@@ -53,3 +53,13 @@
   window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(paint); } }, { passive: true });
   window.addEventListener('resize', paint); paint();
 })();
+/* A playing video hides the bar (html.vid-on); pause or the end brings it back. */
+(function () {
+  'use strict';
+  var d = document, html = d.documentElement; if (!d.querySelector('.dock')) return;
+  function sync() {
+    var on = Array.prototype.some.call(d.querySelectorAll('video'), function (v) { return !v.paused && !v.ended && !(v.loop && v.muted && !v.controls); });
+    html.classList.toggle('vid-on', on);
+  }
+  ['play', 'playing', 'pause', 'ended', 'emptied'].forEach(function (t) { d.addEventListener(t, function (e) { if (e.target.tagName === 'VIDEO') sync(); }, true); });
+})();

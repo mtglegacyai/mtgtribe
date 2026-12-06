@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- PRENET explainer 3, vertical cover for TikTok, Instagram Reels and Facebook Reels (4 Dec 2026). The YouTube thumbnail's look,
+     stacked. TikTok's profile grid shows only the middle 3:4 part (y 240 to 1680): the headline, MTG and the cards sit inside it. -->
+<style>
+@font-face{font-family:'Anton';src:url(../Anton-Regular.ttf)}
+@font-face{font-family:'Manrope';font-weight:200 800;src:url(../../../prenet/fonts/manrope-latin.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:'Manrope','Noto Color Emoji',sans-serif;color:#fff;position:relative;background:
+ radial-gradient(760px 700px at 50% 66%,rgba(47,107,255,.55),transparent 70%),
+ radial-gradient(700px 520px at 0% 100%,rgba(255,122,0,.30),transparent 70%),
+ radial-gradient(700px 520px at 50% 20%,rgba(245,192,42,.16),transparent 70%),
+ linear-gradient(175deg,#0a1440 0%,#071030 50%,#040818 100%)}
+.e{font-family:'Noto Color Emoji'}
+canvas{position:absolute;inset:0}
+.logo{position:absolute;left:50%;top:110px;height:96px;transform:translateX(-50%);filter:drop-shadow(0 0 24px rgba(255,190,60,.55))}
+.pill{position:absolute;left:50%;top:262px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:16px;height:78px;padding:0 36px;border-radius:999px;background:#ff3b5c;color:#fff;font:800 36px/1 'Manrope';letter-spacing:.08em;white-space:nowrap;box-shadow:0 0 50px rgba(255,59,92,.5)}
+.pill i{width:18px;height:18px;border-radius:50%;background:#fff;display:inline-block}
+.h{position:absolute;left:0;width:1080px;text-align:center;font-family:'Anton';text-transform:uppercase;white-space:nowrap;transform:skewX(-9deg);transform-origin:50% 100%}
+.w{color:#fff;filter:drop-shadow(0 7px 0 #7c8fbf) drop-shadow(0 18px 30px rgba(0,0,0,.75))}
+.g{background:linear-gradient(180deg,#fffbe6 0%,#ffe27a 38%,#f5b60f 62%,#c98700 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 9px 0 #7a4a00) drop-shadow(0 0 40px rgba(255,190,40,.55)) drop-shadow(0 20px 30px rgba(0,0,0,.7))}
+.l1{top:368px;font-size:150px;line-height:1}
+.l2{top:500px;font-size:320px;line-height:1}
+.l3{top:800px;font-size:150px;line-height:1}
+.sw{position:absolute;border-radius:50%;border:6px solid transparent;border-top-color:rgba(255,217,85,.95);filter:drop-shadow(0 0 18px rgba(255,200,60,.9))}
+.sw1{left:200px;top:948px;width:680px;height:680px;transform:rotate(-58deg)}
+.sw2{left:222px;top:970px;width:636px;height:636px;transform:rotate(128deg);border-top-color:rgba(255,166,60,.85)}
+.ring{position:absolute;left:260px;top:1008px;width:560px;height:560px;border-radius:50%;padding:11px;background:linear-gradient(160deg,#fff1b8,#f5c02a 35%,#b97c00 70%,#ffd955);box-shadow:0 0 0 13px rgba(5,10,30,.9),0 0 0 16px rgba(245,192,42,.45),0 0 90px rgba(245,192,42,.45),0 40px 90px rgba(0,0,0,.6)}
+.ring .in{width:100%;height:100%;border-radius:50%;overflow:hidden}
+.ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;transform:scale(1.22);transform-origin:50% 30%}
+.cards{position:absolute;left:0;width:1080px;top:1540px;display:flex;justify-content:center;gap:26px}
+.card{height:128px;display:flex;align-items:center;gap:18px;padding:0 26px 0 18px;border-radius:28px;background:#fff;color:#0b1236;box-shadow:0 0 0 5px rgba(245,192,42,.9),0 0 50px rgba(245,192,42,.4),0 26px 60px rgba(0,0,0,.6)}
+.card .ic{width:90px;height:90px;border-radius:22px;display:grid;place-items:center;font-size:54px;flex:none}
+.card b{display:block;font:800 40px/1.05 'Manrope';white-space:nowrap}
+.card small{display:block;margin-top:7px;font:800 22px/1 'Manrope';letter-spacing:.08em;color:#4d5b86;white-space:nowrap}
+.c1{transform:rotate(-2deg)}.c1 .ic{background:linear-gradient(160deg,#ffe27a,#f5b60f)}
+.c2{transform:rotate(1.5deg)}.c2 .ic{background:linear-gradient(160deg,#6fa8ff,#2a62d8)}
+.url{position:absolute;left:50%;top:1748px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:16px 38px;border-radius:999px;background:linear-gradient(180deg,#ffe58a,#ffd955 40%,#f5b60f);color:#1b1300;font:800 44px/1 'Manrope';white-space:nowrap;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 14px 40px rgba(245,192,42,.45)}
+</style></head><body>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<img class="logo" src="../../../prenet/img/prenet-logo-352.webp" alt="">
+<div class="pill"><i></i>PRENET · FREE TO JOIN</div>
+<div class="h w l1">4 Sleeping</div>
+<div class="h g l2">Giants</div>
+<div class="h w l3">Are Waking Up</div>
+<div class="sw sw1"></div><div class="sw sw2"></div>
+<div class="ring"><div class="in"><img src="mtg.jpg" alt=""></div></div>
+<div class="cards"><div class="card c1"><div class="ic e">🚀</div><div><b>3 Projects Coming</b><small>NEX · AURIVA · PAIOS</small></div></div>
+<div class="card c2"><div class="ic e">🌍</div><div><b>100K+ Already In</b><small>FREE TO JOIN</small></div></div></div>
+<div class="url">mtgtribe.com/prenet</div>
+<script>
+const c = document.getElementById('cv').getContext('2d'); let s = 11; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+const P = []; for (let i = 0; i < 110; i++) P.push([r() * 1080, r() * 1920, 1 + r() * 3]);
+c.lineWidth = 1; for (const a of P) for (const b of P) { const d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (d < 170) { c.strokeStyle = `rgba(143,193,255,${0.12 * (1 - d / 170)})`; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); } }
+for (const [x, y, rr] of P) { c.fillStyle = 'rgba(255,217,85,.7)'; c.shadowColor = '#ffd955'; c.shadowBlur = 12; c.beginPath(); c.arc(x, y, rr, 0, 7); c.fill(); }
+</script>
+</body></html>

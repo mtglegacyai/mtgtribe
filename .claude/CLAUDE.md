@@ -91,6 +91,11 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
   mtgtribe.com and musathegiant.com dashboard cards, musathegiant.com's home card (`streams.json`), the /cbp My Income Streams card. The
   dashboard menu items jump to the card, like every other stream. Stream links that open each stream's page (the footers, the /cbp and /bw
   More From MTG menus) open the guide, like the other streams' links.
+- **The 4 Sleeping Giants on the guide (MTG, 5 Dec 2026, pre-approved and live the same day, PR #197):** PRENET's roadmap slide as a 3D section
+  in #next (`GIANTS` and `giants()` in `prenet/_build/guide.py`, "4 Sleeping Giants" in guide.css): Phase 1 Matrix, NEX Generation Systems;
+  Phase 2 Unilevel, AURIVA (the slide's spelling; MTG said "Oriva"); Phase 3 Powerline (the Global Line), PAIOS; Phase 4 Binary, a future project.
+  Never insert the slide image. FAQ answers, an ItemList and llms.txt carry the names and the searched spellings (Next Generation Systems,
+  Oriva, PIOS). MTG will send more material and videos on each project: update GIANTS, NEX (the detail cards) and the FAQ, then rebuild.
 - **The count on /prenet stays 100,000+** (MTG, 3 Dec 2026, when his back office showed about 92,900: "I'm confident that by the end
   of this week, that number will be over 100,000 users. So leave it like that."). Do not raise it again.
 - **PRENET posts (MTG, 3 Dec 2026: "do what is best ... use your intuition"):** short 9:16 videos without voice, one a day, one true

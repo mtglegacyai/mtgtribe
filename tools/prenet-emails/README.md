@@ -9,7 +9,10 @@ a broadcast ... a Zoom call announcement or training." Short emails, the stronge
   Telegram https://t.me/Prenetofficial_Global (announcements, the first project, marketing materials), the PRENET login (bookmark).
   Then his signature with mtgtribe.com, the free / not a promise of income line and "Reply STOP" (type STOP in the Unsubscribed column).
 - Email 1, the welcome: `01-welcome.html` is the design reference; `Code.gs` builds the same email (checked side by side).
-- Broadcasts: menu PRENET Emails > New broadcast (subject, message; the shell is added). "Send me a test first" sends to MTG only.
+- Broadcasts (6 Dec 2026): MTG writes a new row in the Broadcasts tab (subject in C, message in D with paragraphs, Status E empty), then
+  PRENET Emails > Test my broadcast draft (to him) > Send my broadcast draft (everyone; E says Sending, then Done). The pop-up "Quick broadcast"
+  takes one paragraph only (Google's prompt box has one line). The greeting "Hi Name," is added, so a message never starts with Hi.
+- A script lock (`locked_`) keeps the opt-in trigger, the hourly check and the menu from sending at the same moment.
 - Free Gmail allows about 100 script emails a day: the rest wait, and the hourly check carries on by itself.
 - The follow-up series (MTG approved Day 1 and Day 3 on 5 Dec 2026 and asked for the rest in one paste): Day 1 account check, Day 3 PRENET
   in 60 seconds (Explainer 1), Day 5 the 4 teams in plain words, Day 7 never start from zero (Explainer 2), Day 10 your link is your seat

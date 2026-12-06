@@ -133,3 +133,19 @@ face size and place, which cancels any approach. Now:
   (about 48 together), and **159 for the lip sync of the re-cut**. A precision lip sync on a HeyGen take (its own video link)
   cost about 15; the same 40.8 s lip sync on an uploaded video cost about ten times more: always lip sync HeyGen's own take link.
   Speech teeth on open words ("cash", "MTG") are normal talking, not a grin.
+
+## Video 4, "What Actually Lands In Your Wallet?" (MTG, 5 and 6 Dec 2026)
+
+- **Hands: MTG chose B, arms swinging with no gestures** ("B of course, A is weird"). The hands test (`MoveMint-4-Hands-Test-A-vs-B`,
+  one 9 s line rendered with the gentle gesture prompt and with arms only) came first, as planned above. From now on, MTG walks with his
+  arms swinging naturally and makes no gestures; the graphics carry the emphasis. The prompt: "He strolls slowly along the park path
+  toward the camera the whole time, the camera moving backward in front of him at the same distance so the trees and the path move past
+  behind him. He is calm and relaxed. His arms hang loosely at his sides and swing naturally with his steps the whole time. His hands
+  stay low and make no gestures. Every movement is slow and smooth."
+- **Story:** a delivery box that arrives every round (round 1 company shares, round 2 gold, silver, copper, round 3 digital dollars and
+  US T-bills), one kind per round, straight into your wallet, nothing to claim; a tokenized stock follows the real price, not broker
+  shares, yours to keep or sell; where the picture stops: you don't pick what comes, and how much depends on trading.
+- **Kit:** `v4-wallet-box/` (same pipeline as video 3: driver, calm voice, take on HeyGen, precision lip sync on its own link,
+  `mouthpatch.py`, `v3-pizza-shop/reframe_walk.py ... 230 670`). The stage is split into parts: edit `stage/_mid.js` (the pieces) and
+  `stage/_r.js` (the motion), then `python3 stage/assemble.py` and `python3 stage/build_stage.py`. `build.sh` renders on port 8802.
+- Cover and thumbnail: `tools/youtube-thumbnails/mtg-wallet-box/`. Posting pack: `POSTING-PACK-4.txt`.

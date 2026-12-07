@@ -163,6 +163,7 @@ COVERS = {
     'e4': ('EXPLAINER · THE TIMELINE', '12 click days', '+ 7 day hold', '<div class="stack">' + dots() + '<div class="keys"><span>Click</span><span>Hold</span><span>Yours</span></div></div>', 'sm'),
     'e6': ('EXPLAINER · STAGGERING', '3 campaigns', 'A week apart',
            '<div class="stg"><span><b>Day 1</b><i style="width:300px"></i></span><span><b>Day 8</b><i style="width:300px;margin-left:110px"></i></span><span><b>Day 15</b><i style="width:300px;margin-left:220px"></i></span></div>', 'sm'),
+    'e7': ('EXPLAINER · CHECK IT YOURSELF', 'Is ClickBaitPays', 'Legit?', chip('eye', 'Link seen?') + chip('coins', 'Views paid?', 'g') + chip('check', 'Small start', 'p'), ''),
     't1': ('TUTORIAL 1', 'Your back office', 'Quick tour',
            '<div class="dash"><span class="k"><small>Click Ads</small><b>→</b></span><span class="k"><small>Campaigns</small><b>→</b></span>'
            '<span class="k"><small>Deposit</small><b>→</b></span><span class="k"><small>Withdraw</small><b>→</b></span></div>', ''),

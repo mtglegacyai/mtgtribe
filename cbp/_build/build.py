@@ -94,7 +94,8 @@ V = {
     'e3': dict(label='Explainer', title='The 7 ClickBaitPays levels', short='The 7 levels', src='the-7-levels', secs=307, up='2026-12-06T21:30:00+02:00',
                # motion graphics in MTG's V3 voice, approved 6 Dec 2026 ("Approved"); v2 the same day: amounts said in full ($1,200 as one thousand two hundred); 16:9
                line='Seven levels from $13 to $2,400, what you pay the first time, and why activation is paid only once.'),
-    'e4': dict(label='Explainer', title='The 12 + 7 timeline', short='12 + 7 timeline', status='soon',
+    'e4': dict(label='Explainer', title='The 12 + 7 ClickBaitPays timeline', short='12 + 7 timeline', src='the-12-7-timeline', secs=298, up='2026-12-07T04:30:00+02:00',
+               # motion graphics in MTG's V3 voice, approved 7 Dec 2026 ("Approved"); 16:9
                line='Click for 12 days, a 7-day hold, then your Available Balance.'),
     't1': dict(label='Tutorial 1', title='Your back office: a quick tour', short='Back office tour', status='record',
                line='Every menu item, so you always know where things are.'),
@@ -537,14 +538,15 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 # (MTG, 26 Nov 2026: "higher rankings on search engines, AI searches/mentions"). The sitemap lists each video once, on the
 # page where it is the main thing (SITEMAP_VIDEOS). uploadDate: the day the files went up on ClickBaitPays' own Cloudflare.
 PAGE_VIDEOS = {'landing': ['welcome', 'strategy', 'backoffice'], 'what': ['welcome'], 'plan': ['strategy'], 'how': ['presentation'],
-               'legit': ['qa'], 'faq': ['qa'], 'grow': ['e1'], 'join': ['e2'], 'levels': ['e3'], 'videos': ['welcome', 'e1', 'e2', 'e3', 'strategy', 'backoffice', 'presentation', 'qa', 't3', 't4', 't6', 't7'], 't3': ['t3'], 't4': ['t4'], 't6': ['t6'], 't7': ['t7'], 'tutorials': ['t3', 't4', 't6', 't7']}
-SITEMAP_VIDEOS = {'landing': ['welcome', 'backoffice'], 'grow': ['e1'], 'join': ['e2'], 'levels': ['e3'], 'plan': ['strategy'], 'how': ['presentation'], 'legit': ['qa'], 't3': ['t3'], 't4': ['t4'], 't6': ['t6'], 't7': ['t7']}
+               'legit': ['qa'], 'faq': ['qa'], 'grow': ['e1'], 'join': ['e2'], 'levels': ['e3'], 'timeline': ['e4'], 'videos': ['welcome', 'e1', 'e2', 'e3', 'e4', 'strategy', 'backoffice', 'presentation', 'qa', 't3', 't4', 't6', 't7'], 't3': ['t3'], 't4': ['t4'], 't6': ['t6'], 't7': ['t7'], 'tutorials': ['t3', 't4', 't6', 't7']}
+SITEMAP_VIDEOS = {'landing': ['welcome', 'backoffice'], 'grow': ['e1'], 'join': ['e2'], 'levels': ['e3'], 'timeline': ['e4'], 'plan': ['strategy'], 'how': ['presentation'], 'legit': ['qa'], 't3': ['t3'], 't4': ['t4'], 't6': ['t6'], 't7': ['t7']}
 VIDEO_UPLOADED = '2026-11-22T12:00:00+02:00'
 VIDEO_ABOUT = {
     'welcome': 'MTG\'s welcome to ClickBaitPays: what the platform is, who it is for, how any link gets seen by real people and how a click turns into USDT.',
     'e1': 'Got a link? Get it seen: what ClickBaitPays really is, a traffic source for whatever you promote. What traffic means, the billboard on the busiest street in town, the programs people promote (BellverCards, PRENET, MoveMint, Bitcoin Wealth, JetUP, XFUSION, Aureus Alliance, stokvels, MLM and affiliate programs, digital products, your own business), why members act on ads, MTG\'s own BellverCards story and the three streams in one account.',
     'e2': 'How to join ClickBaitPays, free: the word sponsor (a wedding guest list), every Join button and fair play, then the 3 steps on MTG\'s own phone with the real sign-up form field by field (your sponsor already filled in, no VPN, name and address, 5 zeros for no postal code, email and saving the support address, username, password, 6-digit Security PIN, Join, checking your sponsor before you confirm), the house rules and the one most people miss (everyone at home under the same sponsor), and why repeat purchases count.',
     'e3': 'The 7 ClickBaitPays levels: the word activation (a season ticket you pay for once, and it never expires), the 7 levels from $13 to $2,400 and the 12 click days of every campaign, higher levels pay more per click and from Level 4 up give more clicks a day (3 a day at $0.48 at Level 1, 20 a day at $13.50 at Level 7, platform figures), what you pay the first time on a level (Level 1: $13 + $1 = $14; Level 4: $300 + $30 = $330), and why you pay a level\'s activation only once, ever.',
+    'e4': 'The 12 + 7 ClickBaitPays timeline: the word click day (all of your level\'s clicks for that day done; Level 1 is 3 ads, Level 7 is 20), new clicks every day at 7:00 AM South Africa time (midnight in Panama), every campaign runs 12 click days while earnings collect in the campaign\'s Earned Wallet, then a 7-day hold, then the Available Balance (click every day: day 19), pictured as baking bread (knead, rest, ready). Missing a day costs no click day: the 12 just take a little longer. From the Available Balance: withdraw once a week, Pay It Forward, or start the next campaign with no new deposit. Includes the Level 3 example (3 clicks a day at $5.40 for 12 click days, $194.40, the platform\'s own figures).',
     'strategy': 'The ClickBaitPays compensation plan with real-world examples: pay per click at each level, the one-time activation and the 10% referral commission.',
     'backoffice': 'A walkthrough of the ClickBaitPays member back office: every menu and page, so you know your way around before your first campaign.',
     'presentation': 'The full ClickBaitPays presentation of 14 September 2026: how ads, campaigns, levels and withdrawals work, from start to finish.',
@@ -1306,10 +1308,10 @@ def p_tut(key):
 
 
 def p_videos(here):
-    now = ''.join(vrow(k, here) for k in ['welcome', 'e1', 'e2', 'e3', 'strategy', 'backoffice', 'presentation', 'qa', 't3', 't4', 't6', 't7'])
-    links = {'tour': 'home', 'e4': 'timeline', 't1': 't1', 't2': 't2', 't5': 't5'}
+    now = ''.join(vrow(k, here) for k in ['welcome', 'e1', 'e2', 'e3', 'e4', 'strategy', 'backoffice', 'presentation', 'qa', 't3', 't4', 't6', 't7'])
+    links = {'tour': 'home', 't1': 't1', 't2': 't2', 't5': 't5'}
     soon = ''.join(vrow(k, here, page_link(p, here)) for k, p in links.items())
-    return (phead('videos', here, 'Every ClickBaitPays video', 'Twelve to watch today, with MTG\'s step-by-step tutorials, and more tutorials and explainers as they arrive.')
+    return (phead('videos', here, 'Every ClickBaitPays video', 'Thirteen to watch today, with MTG\'s step-by-step tutorials, and more tutorials and explainers as they arrive.')
             + sec('Watch now', f'<div class="vrows">{now}</div>')
             + sec('On the way', f'<div class="vrows">{soon}</div>', lead=f'More on the <a href="{CBP_YT}" target="_blank" rel="noopener">ClickBaitPays Us YouTube channel</a>.'))
 
@@ -1472,7 +1474,7 @@ def llms():
     pages = '\n'.join(f'- [{label}]({SITE}{prod_url(p)}): {SEO[k][1]}' for k, p, label, *_ in NAV)
     where = {c: k for k, cs in SITEMAP_VIDEOS.items() for c in cs}
     vlist = '\n'.join(f'- [{V[c]["title"]}]({SITE}{BASE if where[c] == "landing" else prod_url(NAVD[where[c]][1])}) ({mmss(V[c]["secs"])}): {VIDEO_ABOUT[c]}'
-                      for c in ['welcome', 'e1', 'e2', 'e3', 'strategy', 'backoffice', 'presentation', 'qa', 't3', 't4', 't6', 't7'] if c in where)
+                      for c in ['welcome', 'e1', 'e2', 'e3', 'e4', 'strategy', 'backoffice', 'presentation', 'qa', 't3', 't4', 't6', 't7'] if c in where)
     return f'''# ClickBaitPays Guide by MTG ({SITE_LABEL})
 
 > An independent, plain-English guide to ClickBaitPays (clickbaitpays.me), a paid-to-click advertising platform: members buy ad campaigns to advertise their own link and are paid in USDT for viewing other members' ads. By MTG (MusaTheGiant), "Your Digital Architect", an active member. Education only, not official ClickBaitPays material, not financial advice. Figures checked {CHECKED}.

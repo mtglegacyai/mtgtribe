@@ -100,7 +100,7 @@ COPY = {
     't2': ('Deposit <em>USDT</em>, safely', 'Check the fee, pick the network, send. 5 steps.'),
     't3': ('Your <em>first</em> campaign', 'Buy it, activate the level, click your ads.'),
     't4': ('<em>Another</em> campaign', 'No activation fee the second time.'),
-    't5': ('How to <em>withdraw</em>', 'Once a week, $10 USDT minimum, 10% fee.'),
+    't5': ('How to <em>withdraw</em>', 'Coin, address, PIN, email. 5 steps.'),
     't6': ('Create a <em>Login Ad</em>', '$20 USDT, 30 days, seen by every member.'),
     't7': ('<em>Pay It Forward</em>', 'Send funds to a team member, safely.'),
     'videos': ('Every ClickBaitPays <em>video</em>', 'Watch today, and what is on the way.'),

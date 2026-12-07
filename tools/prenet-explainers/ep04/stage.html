@@ -45,6 +45,7 @@ body.v{width:1080px;height:1920px}body.h{width:1920px;height:1080px}
 #cap span.k{color:#ffd955}
 #cap span.u{color:#1b1300;background:linear-gradient(180deg,#ffe58a,#f5b60f);padding:6px 22px 10px;border-radius:16px;text-shadow:none;text-transform:lowercase;font-size:56px}
 .h #cap span.u{font-size:48px}
+.v #cap.sm span{font-size:52px}.v #cap.sm span.u{font-size:50px}
 /* the graphics box: 900 x 560, scaled into each layout */
 #gz{position:absolute;width:900px;height:560px;transform-origin:0 0}
 .sc{position:absolute;inset:0;opacity:0}
@@ -233,8 +234,8 @@ function css(el, o, extra) { el.style.opacity = o; if (extra !== undefined) el.s
 const cap = $('cap'); let capI = -1;
 function captions(t) {
   let i = TL.caps.findIndex(c => t >= c.t0 && t < c.t1);
-  if (t >= C.end0 - 0.05) i = -1;                              // the end card carries the addresses
-  if (i !== capI) { capI = i; cap.innerHTML = i < 0 ? '' : TL.caps[i].w.map(w => `<span class="${w.url ? 'u' : (w.k ? 'k' : '')}">${w.w}</span>`).join(''); }
+  if (t >= C.url3 - 0.05) i = -1;                              // the closing line keeps its caption; the end card carries the addresses
+  if (i !== capI) { capI = i; cap.innerHTML = i < 0 ? '' : TL.caps[i].w.map(w => `<span class="${w.url ? 'u' : (w.k ? 'k' : '')}">${w.w}</span>`).join(''); cap.classList.toggle('sm', i >= 0 && TL.caps[i].w.map(w => w.w).join(' ').length > 23); }
   if (i < 0) return;
   [...cap.children].forEach((sp, j) => { const w = TL.caps[i].w[j]; const q = (t - w.a) / 0.18; sp.style.opacity = t < w.a - 0.02 ? 0.28 : 1; sp.style.transform = `scale(${q > 0 && q < 1 ? 1 + 0.07 * Math.sin(q * Math.PI) : 1})`; });
 }
@@ -296,13 +297,13 @@ window.R = function (t) {
   $('u1a').style.opacity = ug(C.url1 - 0.05); $('u1b').style.opacity = ug(C.url1 + 0.55); $('u1c').style.opacity = ug(C.url1end - 0.55);
   [['f1', C.url1 + 0.55], ['f2', C.url1 + 0.95], ['f3', C.url1 + 1.35]].forEach(([id, t0]) => { const p = pop(t, t0, 0.35); css($(id), p.o, `translateX(${(1 - eo((t - t0) / 0.35)) * -40}px)`); });
   // 7 the group
-  css($('s7'), win(t, C.grp0 - 0.1, C.end0 + 0.2));
+  css($('s7'), win(t, C.grp0 - 0.1, C.end0 + 0.05, 0.3, 0.25));
   const u2 = pop(t, C.url2 - 0.1, 0.45); css($('u2'), u2.o, `translateX(-50%) scale(${u2.s})`);
   $('u2a').style.opacity = ug(C.url2 - 0.05); $('u2b').style.opacity = ug(C.url2 + 1.0);
   [['w1', C.upd], ['w2', C.zoom]].forEach(([id, t0]) => { const p = pop(t, t0 - 0.08, 0.4); css($(id), p.o, `translateX(-50%) scale(${p.s})`); });
   // 8 both addresses to the last frame
-  css($('s8'), cl((t - (C.end0 - 0.1)) / 0.35));
-  const e1 = pop(t, C.end0 - 0.05, 0.45); css($('e1'), e1.o, `translateX(-50%) scale(${e1.s * (1 + 0.04 * Math.sin(cl((t - C.url3) / 0.5) * Math.PI))})`);
+  css($('s8'), cl((t - (C.end0 + 0.05)) / 0.35));
+  const e1 = pop(t, C.end0 + 0.05, 0.45); css($('e1'), e1.o, `translateX(-50%) scale(${e1.s * (1 + 0.04 * Math.sin(cl((t - C.url3) / 0.5) * Math.PI))})`);
   const e2 = pop(t, C.end0 + 0.35, 0.45); css($('e2u'), e2.o, `translateX(-50%) scale(${e2.s})`);
 };
 document.fonts.ready.then(() => { window.R(0); window.READY = true; });

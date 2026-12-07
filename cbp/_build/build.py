@@ -97,6 +97,9 @@ V = {
     'e4': dict(label='Explainer', title='The 12 + 7 ClickBaitPays timeline', short='12 + 7 timeline', src='the-12-7-timeline', secs=298, up='2026-12-07T04:30:00+02:00',
                # motion graphics in MTG's V3 voice, approved 7 Dec 2026 ("Approved"); 16:9
                line='Click for 12 days, a 7-day hold, then your Available Balance.'),
+    'e6': dict(label='Explainer', title='ClickBaitPays staggering, explained simply', short='Staggering', src='staggering', secs=348, up='2026-12-07T05:30:00+02:00',
+               # motion graphics in MTG's V3 voice, the garden picture; approved and published 7 Dec 2026 ("publish the staggering video"); 16:9
+               line='Start your campaigns a week apart, and one is always running.'),
     't1': dict(label='Tutorial 1', title='Your back office: a quick tour', short='Back office tour', status='record',
                line='Every menu item, so you always know where things are.'),
     't2': dict(label='Tutorial 2', title='How to deposit USDT', short='Deposit', status='record',
@@ -537,9 +540,9 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 # The videos each page plays, described to search engines (schema.org VideoObject), so they can show in video results
 # (MTG, 26 Nov 2026: "higher rankings on search engines, AI searches/mentions"). The sitemap lists each video once, on the
 # page where it is the main thing (SITEMAP_VIDEOS). uploadDate: the day the files went up on ClickBaitPays' own Cloudflare.
-PAGE_VIDEOS = {'landing': ['welcome', 'strategy', 'backoffice'], 'what': ['welcome'], 'plan': ['strategy'], 'how': ['presentation'],
-               'legit': ['qa'], 'faq': ['qa'], 'grow': ['e1'], 'join': ['e2'], 'levels': ['e3'], 'timeline': ['e4'], 'videos': ['welcome', 'e1', 'e2', 'e3', 'e4', 'strategy', 'backoffice', 'presentation', 'qa', 't3', 't4', 't6', 't7'], 't3': ['t3'], 't4': ['t4'], 't6': ['t6'], 't7': ['t7'], 'tutorials': ['t3', 't4', 't6', 't7']}
-SITEMAP_VIDEOS = {'landing': ['welcome', 'backoffice'], 'grow': ['e1'], 'join': ['e2'], 'levels': ['e3'], 'timeline': ['e4'], 'plan': ['strategy'], 'how': ['presentation'], 'legit': ['qa'], 't3': ['t3'], 't4': ['t4'], 't6': ['t6'], 't7': ['t7']}
+PAGE_VIDEOS = {'landing': ['welcome', 'strategy', 'backoffice'], 'what': ['welcome'], 'plan': ['strategy', 'e6'], 'how': ['presentation'],
+               'legit': ['qa'], 'faq': ['qa'], 'grow': ['e1'], 'join': ['e2'], 'levels': ['e3'], 'timeline': ['e4'], 'videos': ['welcome', 'e1', 'e2', 'e3', 'e4', 'e6', 'strategy', 'backoffice', 'presentation', 'qa', 't3', 't4', 't6', 't7'], 't3': ['t3'], 't4': ['t4'], 't6': ['t6'], 't7': ['t7'], 'tutorials': ['t3', 't4', 't6', 't7']}
+SITEMAP_VIDEOS = {'landing': ['welcome', 'backoffice'], 'grow': ['e1'], 'join': ['e2'], 'levels': ['e3'], 'timeline': ['e4'], 'plan': ['strategy', 'e6'], 'how': ['presentation'], 'legit': ['qa'], 't3': ['t3'], 't4': ['t4'], 't6': ['t6'], 't7': ['t7']}
 VIDEO_UPLOADED = '2026-11-22T12:00:00+02:00'
 VIDEO_ABOUT = {
     'welcome': 'MTG\'s welcome to ClickBaitPays: what the platform is, who it is for, how any link gets seen by real people and how a click turns into USDT.',
@@ -547,6 +550,7 @@ VIDEO_ABOUT = {
     'e2': 'How to join ClickBaitPays, free: the word sponsor (a wedding guest list), every Join button and fair play, then the 3 steps on MTG\'s own phone with the real sign-up form field by field (your sponsor already filled in, no VPN, name and address, 5 zeros for no postal code, email and saving the support address, username, password, 6-digit Security PIN, Join, checking your sponsor before you confirm), the house rules and the one most people miss (everyone at home under the same sponsor), and why repeat purchases count.',
     'e3': 'The 7 ClickBaitPays levels: the word activation (a season ticket you pay for once, and it never expires), the 7 levels from $13 to $2,400 and the 12 click days of every campaign, higher levels pay more per click and from Level 4 up give more clicks a day (3 a day at $0.48 at Level 1, 20 a day at $13.50 at Level 7, platform figures), what you pay the first time on a level (Level 1: $13 + $1 = $14; Level 4: $300 + $30 = $330), and why you pay a level\'s activation only once, ever.',
     'e4': 'The 12 + 7 ClickBaitPays timeline: the word click day (all of your level\'s clicks for that day done; Level 1 is 3 ads, Level 7 is 20), new clicks every day at 7:00 AM South Africa time (midnight in Panama), every campaign runs 12 click days while earnings collect in the campaign\'s Earned Wallet, then a 7-day hold, then the Available Balance (click every day: day 19), pictured as baking bread (knead, rest, ready). Missing a day costs no click day: the 12 just take a little longer. From the Available Balance: withdraw once a week, Pay It Forward, or start the next campaign with no new deposit. Includes the Level 3 example (3 clicks a day at $5.40 for 12 click days, $194.40, the platform\'s own figures).',
+    'e6': 'ClickBaitPays staggering, explained simply: the word staggering (starting things one after another, a little apart, so they never all stop at once), two ways to run 3 campaigns (all on the same day, so they all end together and leave gaps, or a week apart on days 1, 8 and 15, so their Available Balances arrive on days 19, 26 and 33 when you click every day and one is always running), the clever part (from the Available Balance you can start the next campaign with no new deposit), pictured as a vegetable garden planted one row a week, withdrawals once a week, the 3 steps, and that staggering works the same way on every level. No earnings figures.',
     'strategy': 'The ClickBaitPays compensation plan with real-world examples: pay per click at each level, the one-time activation and the 10% referral commission.',
     'backoffice': 'A walkthrough of the ClickBaitPays member back office: every menu and page, so you know your way around before your first campaign.',
     'presentation': 'The full ClickBaitPays presentation of 14 September 2026: how ads, campaigns, levels and withdrawals work, from start to finish.',
@@ -1198,6 +1202,8 @@ def p_plan(here):
                   + f'<p class="tnote">* The platform\'s own figures, read in the back office on {CHECKED}. Every amount is in USDT, a digital dollar: 1 USDT is worth about $1. The total assumes all 12 click days. You are paid only for the ads you view, and nothing is guaranteed.</p>'
                   + f'<div class="cta-row">{btn("Work Out Your Numbers", page_link("calc", here), "ghost", "calc")}{btn("The 7 Levels In Detail", page_link("levels", here), "ghost", "layers")}</div>')
             + sec('When your earnings are yours', timeline() + then)
+            + sec('Staggering: one campaign always running', two(vid('e6', here), side_box('In this video', ['Staggering, in plain words', 'Same day or a week apart: the difference', 'Days 1, 8 and 15: always one running', 'The next campaign with no new deposit'], 'film')),
+                  lead='Start your campaigns a week apart, and something is always growing.')
             + sec('Want the full picture?', more, lead='The complete presentation and a live Q&amp;A with members\' questions.'))
 
 
@@ -1285,8 +1291,8 @@ def p_tut(key):
         # round 4 (MTG, 29 Nov 2026): every ClickBaitPays video now says this, so its page does too
         good = note('<b>Good to know: start on any level.</b> You don\'t have to begin at Level 1: if your budget allows, start higher. At higher levels each click pays more, '
                     'and your ad is seen by the advertisers at that level. Up to 3 ad campaigns can run at the same time, at any levels, in any mix: Levels 1, 2 and 4, '
-                    'or all three at Level 5. Stagger them a week apart and one is always running: the official strategy video on the '
-                    '<a href="' + page_link('plan', here) + '">Compensation Plan</a> page explains it best.', 'info')
+                    'or all three at Level 5. Stagger them a week apart and one is always running: the staggering explainer and the official strategy video on the '
+                    '<a href="' + page_link('plan', here) + '">Compensation Plan</a> page show you how.', 'info')
         if key == 't6':
             cmp_rows = [['Cost', '$20 USDT', 'From $13 USDT (Level 1)'], ['Runs for', '30 days', '12 click days'],
                         ['Who sees it', 'Every member, 30 seconds at login', 'Members clicking ads at that level'],
@@ -1308,10 +1314,10 @@ def p_tut(key):
 
 
 def p_videos(here):
-    now = ''.join(vrow(k, here) for k in ['welcome', 'e1', 'e2', 'e3', 'e4', 'strategy', 'backoffice', 'presentation', 'qa', 't3', 't4', 't6', 't7'])
+    now = ''.join(vrow(k, here) for k in ['welcome', 'e1', 'e2', 'e3', 'e4', 'e6', 'strategy', 'backoffice', 'presentation', 'qa', 't3', 't4', 't6', 't7'])
     links = {'tour': 'home', 't1': 't1', 't2': 't2', 't5': 't5'}
     soon = ''.join(vrow(k, here, page_link(p, here)) for k, p in links.items())
-    return (phead('videos', here, 'Every ClickBaitPays video', 'Thirteen to watch today, with MTG\'s step-by-step tutorials, and more tutorials and explainers as they arrive.')
+    return (phead('videos', here, 'Every ClickBaitPays video', 'Fourteen to watch today, with MTG\'s step-by-step tutorials, and more tutorials and explainers as they arrive.')
             + sec('Watch now', f'<div class="vrows">{now}</div>')
             + sec('On the way', f'<div class="vrows">{soon}</div>', lead=f'More on the <a href="{CBP_YT}" target="_blank" rel="noopener">ClickBaitPays Us YouTube channel</a>.'))
 
@@ -1474,7 +1480,7 @@ def llms():
     pages = '\n'.join(f'- [{label}]({SITE}{prod_url(p)}): {SEO[k][1]}' for k, p, label, *_ in NAV)
     where = {c: k for k, cs in SITEMAP_VIDEOS.items() for c in cs}
     vlist = '\n'.join(f'- [{V[c]["title"]}]({SITE}{BASE if where[c] == "landing" else prod_url(NAVD[where[c]][1])}) ({mmss(V[c]["secs"])}): {VIDEO_ABOUT[c]}'
-                      for c in ['welcome', 'e1', 'e2', 'e3', 'e4', 'strategy', 'backoffice', 'presentation', 'qa', 't3', 't4', 't6', 't7'] if c in where)
+                      for c in ['welcome', 'e1', 'e2', 'e3', 'e4', 'e6', 'strategy', 'backoffice', 'presentation', 'qa', 't3', 't4', 't6', 't7'] if c in where)
     return f'''# ClickBaitPays Guide by MTG ({SITE_LABEL})
 
 > An independent, plain-English guide to ClickBaitPays (clickbaitpays.me), a paid-to-click advertising platform: members buy ad campaigns to advertise their own link and are paid in USDT for viewing other members' ads. By MTG (MusaTheGiant), "Your Digital Architect", an active member. Education only, not official ClickBaitPays material, not financial advice. Figures checked {CHECKED}.

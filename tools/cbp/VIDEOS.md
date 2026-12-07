@@ -65,8 +65,9 @@ Explainers (16:9, 60 to 120 seconds, motion graphics and MTG's voice, nothing to
 | E2 | How to join ClickBaitPays (free, a member's link, the house rules) | join |
 | E3 | Levels, activation and earnings (the staircase, $13 to $2,400, once per level) | levels |
 | E4 | The 12 + 7 timeline (12 click days, 7-day hold, Available Balance) | timeline |
-| E5 | Get this website (your link on every Join button, pay only if you like it) (new proposal) | cbpcopy |
-| E6 | Is ClickBaitPays legit? Judge it as a traffic source (new proposal) | is-clickbaitpays-legit |
+| E5 | Get this website (your link on every Join button, pay only if you like it): made 7 Dec 2026 (6:08), **waiting for MTG's approval** | cbpcopy |
+| Staggering | Staggering, explained simply (the garden, days 1, 8 and 15, always one running; MTG asked for it first, 7 Dec 2026): **LIVE 7 Dec 2026** (5:48, `e6` in build.py, sources in MTG's studio repo) | compensation-plan |
+| E7 | Is ClickBaitPays legit? Judge it as a traffic source (MTG pre-approved publishing it, 7 Dec 2026) | is-clickbaitpays-legit |
 | Tour | How to use this guide (made last) | dashboard |
 
 Members' versions (on the website) may show the platform's own earnings figures next to the risk line. Social versions
@@ -139,7 +140,8 @@ similar to this one"):
   begin at Level 1; if the budget allows, start higher: at higher levels each click pays more and the ad is seen by the
   advertisers at that level; up to 3 ad campaigns at the same time, any levels, any mix (Level 1 + Level 2 + Level 4, or three at
   Level 5); staggering in brief (start them a week apart, so they finish at different times and one is always running); a video
-  just about staggering is coming; until then the official ClickBaitPays strategy video explains it best, on the Compensation Plan
+  just about staggering is coming (it is live since 7 Dec 2026, on the Compensation Plan page; MTG decides later whether older videos
+  get a new line); until then the official ClickBaitPays strategy video explains it best, on the Compensation Plan
   page (it is the `strategy` video there: "start one campaign in week one, another in week two ... three active campaigns").
   No "make more money": say what the platform shows (each click pays more).
 - **Numbers show** ("Unhide the numbers such as my balances, number of campaigns I have, number of clicks, the dollar amount that I

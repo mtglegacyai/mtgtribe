@@ -110,8 +110,9 @@ V = {
                line='Judge it as a traffic source: does your link get seen, and do your views get paid?'),
     't1': dict(label='Tutorial 1', title='Your back office: a quick tour', short='Back office tour', status='record',
                line='Every menu item, so you always know where things are.'),
-    't2': dict(label='Tutorial 2', title='How to deposit USDT', short='Deposit', status='record',
-               line='Fund your account through the Deposit page, safely.'),
+    't2': dict(label='Tutorial 2', title='How to deposit USDT', short='Deposit', src='deposit-usdt', secs=433, o='v', up='2026-12-07T17:00:00+02:00',
+               poster='assets/v/t2-v.webp',   # MTG's own phone recording (VALR, NOWPayments), edited 7 Dec 2026, pre-approved ("push it live"); 9:16, opens the pop-up's phone
+               line='Check the network fees, then fund your account from your exchange, in 5 steps on your phone.'),
     't3': dict(label='Tutorial 3', title='Your first campaign on a new level', short='First campaign', src='first-campaign', secs=438, up='2026-11-29T23:00:00+02:00',
                # MTG's own desktop recording (Level 4 walkthrough) and the Preview clip of recording C, edited 29 Nov 2026 (MTG: "publish everything"); 16:9
                line='Buy a Level 4 campaign, activate Level 4 once and click the 5 daily ads.'),
@@ -283,7 +284,7 @@ SEO = {
     't1': ('ClickBaitPays Back Office Tour: Every Menu Item Explained',
            'A quick tour of the ClickBaitPays back office: your dashboard, ad campaigns, activation, Click Ads, deposits, withdrawals and Pay It Forward, step by step.'),
     't2': ('How to Deposit USDT Into ClickBaitPays, Step by Step',
-           'How to deposit USDT into ClickBaitPays safely: enter the amount, pay through NOWPayments, use a fresh address every time and wait for the confirmation.'),
+           'Deposit USDT into ClickBaitPays on your phone: check the network fees, open Deposit, pick USDT and the network, send on the same network, see your new balance.'),
     't3': ('How to Buy and Activate Your First ClickBaitPays Campaign',
            'Buy your first ClickBaitPays ad campaign on a new level, activate earning once, and click your daily ads: title, link, Preview, Confirm Purchase, step by step.'),
     't4': ('ClickBaitPays: Buy Another Campaign on an Active Level',
@@ -549,8 +550,8 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 # (MTG, 26 Nov 2026: "higher rankings on search engines, AI searches/mentions"). The sitemap lists each video once, on the
 # page where it is the main thing (SITEMAP_VIDEOS). uploadDate: the day the files went up on ClickBaitPays' own Cloudflare.
 PAGE_VIDEOS = {'landing': ['welcome', 'strategy', 'backoffice'], 'what': ['welcome'], 'plan': ['strategy', 'e6'], 'how': ['presentation'],
-               'legit': ['e7', 'qa'], 'faq': ['qa'], 'grow': ['e1'], 'join': ['e2'], 'levels': ['e3'], 'timeline': ['e4'], 'copy': ['e5'], 'home': ['tour'], 'videos': ['tour', 'welcome', 'e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'strategy', 'backoffice', 'presentation', 'qa', 't3', 't4', 't6', 't7'], 't3': ['t3'], 't4': ['t4'], 't6': ['t6'], 't7': ['t7'], 'tutorials': ['t3', 't4', 't6', 't7']}
-SITEMAP_VIDEOS = {'landing': ['welcome', 'backoffice'], 'home': ['tour'], 'grow': ['e1'], 'join': ['e2'], 'levels': ['e3'], 'timeline': ['e4'], 'copy': ['e5'], 'plan': ['strategy', 'e6'], 'how': ['presentation'], 'legit': ['e7', 'qa'], 't3': ['t3'], 't4': ['t4'], 't6': ['t6'], 't7': ['t7']}
+               'legit': ['e7', 'qa'], 'faq': ['qa'], 'grow': ['e1'], 'join': ['e2'], 'levels': ['e3'], 'timeline': ['e4'], 'copy': ['e5'], 'home': ['tour'], 'videos': ['tour', 'welcome', 'e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'strategy', 'backoffice', 'presentation', 'qa', 't2', 't3', 't4', 't6', 't7'], 't2': ['t2'], 't3': ['t3'], 't4': ['t4'], 't6': ['t6'], 't7': ['t7'], 'tutorials': ['t2', 't3', 't4', 't6', 't7']}
+SITEMAP_VIDEOS = {'landing': ['welcome', 'backoffice'], 'home': ['tour'], 'grow': ['e1'], 'join': ['e2'], 'levels': ['e3'], 'timeline': ['e4'], 'copy': ['e5'], 'plan': ['strategy', 'e6'], 'how': ['presentation'], 'legit': ['e7', 'qa'], 't2': ['t2'], 't3': ['t3'], 't4': ['t4'], 't6': ['t6'], 't7': ['t7']}
 VIDEO_UPLOADED = '2026-11-22T12:00:00+02:00'
 VIDEO_ABOUT = {
     'welcome': 'MTG\'s welcome to ClickBaitPays: what the platform is, who it is for, how any link gets seen by real people and how a click turns into USDT.',
@@ -566,6 +567,7 @@ VIDEO_ABOUT = {
     'backoffice': 'A walkthrough of the ClickBaitPays member back office: every menu and page, so you know your way around before your first campaign.',
     'presentation': 'The full ClickBaitPays presentation of 14 September 2026: how ads, campaigns, levels and withdrawals work, from start to finish.',
     'qa': 'A live ClickBaitPays Q&A of 29 August 2026: ad viewing, affiliates, Pay It Forward, withdrawals and strategy, answered for members.',
+    't2': 'How to deposit USDT into ClickBaitPays, step by step on your phone: check the network fees on your exchange (on VALR: $0.71 on Ethereum, $0.50 on Solana, $10 on Tron; on Binance, BSC or BEP20 is often cheaper), open Deposit from the menu and enter the amount (minimum $20), pick USDT and the network on NOWPayments, copy the deposit address (this deposit only, before the timer runs out), send it from your exchange on the same network with the first and last characters checked, and see the new balance. Pictured as a parcel and its courier. Plus: a Web3 wallet is often quicker, the one-time activation per level, start on any level, and up to 3 ad campaigns at once.',
     't3': 'How to buy and activate your first ClickBaitPays campaign on a new level, step by step: log in, Buy Ad Campaigns (start on any level; MTG picks Level 4 at $300 USDT), a title of 30 characters and your link, Preview, activate the level once ($30 USDT at Level 4, it never expires), then click your 5 daily ads and save the ones you like. Up to 3 campaigns can run at once.',
     't4': 'How to buy another ClickBaitPays campaign on a level you already activated, step by step: the dashboard (12 click days, then the 7-day hold), Buy Ad Campaigns (MTG picks Level 3 again, $150 USDT), a title of 30 characters and your link, Preview, Confirm Purchase, no activation question and no new fee (Activate Earnings shows Already Activated), then one tab per campaign on Click Ads, and what to do when an ad page does not load. Plus: start on any level, and run up to 3 ad campaigns at once.',
     't6': 'How to create a ClickBaitPays Login Ad, step by step: see where your ad shows when members log in, open Buy Login Ads, add a title that hooks (30 characters) and your link, preview it, tick both boxes and buy it for $20 USDT, for 30 days. Plus: start on any level, and run up to 3 ad campaigns at once.',
@@ -924,13 +926,13 @@ TUT = {
                       ('On a phone', 'Tap the menu button (the three lines) to open the menu.')],
                soon='MTG\'s own click-by-click tour is being recorded. Until then, the Back Office Walkthrough above shows every part of it.'),
     't2': dict(h1='How to deposit USDT into ClickBaitPays',
-               lead='Fund your account through the Deposit page, safely, in a few minutes.',
-               learn=['Enter the USDT amount', 'Pay through NOWPayments', 'A fresh address every time', 'Wait for the confirmation'],
-               steps=[('Open Deposit', 'In the menu, tap <b>Deposit</b> and enter the amount in USDT.'),
-                      ('Pay through NOWPayments', 'The payment page opens with the address and the network to send on.'),
-                      ('Copy the new address', 'Copy the address shown for this deposit. Never reuse an old one: every deposit gets its own.'),
-                      ('Send from your wallet', 'Send the exact amount on the network shown, from your wallet or exchange.'),
-                      ('Wait for the confirmation', 'Once the network confirms, your balance shows in USDT.')]),
+               lead='Fund your account from your exchange through the Deposit page, safely. 5 steps, on your phone.',
+               learn=['Check the network fees on your exchange', 'Open Deposit and enter the amount', 'Pick USDT and the network', 'Send it from your exchange, address checked', 'Check your new balance'],
+               steps=[('Check the network fees', 'On your exchange, tap your USDT, then <b>Withdraw</b>, then the network. Each network charges its own fee: on VALR, MTG saw $0.71 on Ethereum, $0.50 on Solana and $10 on Tron. On Binance, BSC (also called BEP20) is often cheaper. Check first.'),
+                      ('Open Deposit', 'Log in to ClickBaitPays. Open the menu (top left on your phone), scroll down to <b>Financial</b> and tap <b>Deposit</b>. Enter the amount in USDT (the minimum is $20), tap <b>Deposit Funds</b>, then <b>I Confirm</b>.'),
+                      ('Pick USDT and the network', 'NOWPayments opens: it processes your deposit. Tap the asset, search USDT and pick a network your exchange offers too, with a low fee (MTG picks Ethereum). Tap <b>Next step</b> and your deposit address appears: copy it, or tap <b>Show QR</b> to scan it. It is for this deposit only, so never reuse an old one, and send before the timer runs out.'),
+                      ('Send it from your exchange', 'On your exchange, paste the address and choose the same network. NOWPayments asked MTG for about $20, so he sent $21 to be on the safe side; on VALR the fee is added on top, so the full $21 arrives. Before you confirm, check that the first few and the last few characters of the address match on both sides. Then confirm, and approve it the way your exchange asks (MTG: email and authenticator code).'),
+                      ('Check your new balance', 'Go back to NOWPayments and stay on the page (adding your email for a notice is optional). On Ethereum it took a few minutes: <b>Payment Processing</b>, then <b>Paid successfully</b>, and you are back on ClickBaitPays. Open your dashboard: MTG\'s Available Balance went from $31.30 to $51.30.')]),
     't3': dict(h1='How to buy and activate your first ClickBaitPays campaign',
                lead='MTG buys a Level 4 campaign, activates Level 4 once, and clicks his 5 daily ads. 5 steps.',
                learn=['Log in and the Login Ad', 'Buy Ad Campaigns: start on any level', 'Your title (30 characters), your link, then Preview', 'Activate the level once: it never expires', 'Click your 5 ads and save the ones you like'],
@@ -1315,6 +1317,10 @@ def p_tut(key):
             extra = good + note('<b>The activation fee, once per level.</b> It unlocks earning from clicking at that level and never expires. These once-per-level fees also support the platform\'s sustainability.', 'layers')
         if key == 't4':
             extra = note('<b>One activation per level.</b> It covers every campaign you buy on that level. Each campaign has its own 12 click days, then its own 7-day hold, and its own tab on Click Ads.', 'layers') + good
+        if key == 't2':
+            extra = (note('<b>Did you know?</b> Sending from your own Web3 wallet, like MetaMask or Trust Wallet, is often quicker than sending from an exchange: your wallet sends straight away, while an exchange processes your withdrawal first.', 'info')
+                     + note('<b>Next: your ad campaign.</b> The first time on a level you also pay a one-time activation, about 10% of that level\'s price: Level 1 is $13 plus $1, Level 4 is $300 plus $30. You pay it once and it never expires. '
+                            f'<a href="{page_link("t3", here)}">Tutorial 3</a> shows your first campaign on a new level, and <a href="{page_link("t4", here)}">Tutorial 4</a> another campaign on a level you already activated.', 'layers') + good)
         if key == 't7':
             extra = note('<b>Good to know.</b> A Pay It Forward transfer cannot be undone, and what a member receives is for their ad campaigns: they cannot withdraw it or send it on. '
                          'A team member who only has rands, or is new to crypto, can pay you in cash while you pay it forward in USDT: only with people you know and trust.', 'info') + good
@@ -1326,10 +1332,10 @@ def p_tut(key):
 
 
 def p_videos(here):
-    now = ''.join(vrow(k, here) for k in ['tour', 'welcome', 'e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'strategy', 'backoffice', 'presentation', 'qa', 't3', 't4', 't6', 't7'])
-    links = {'t1': 't1', 't2': 't2', 't5': 't5'}
+    now = ''.join(vrow(k, here) for k in ['tour', 'welcome', 'e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'strategy', 'backoffice', 'presentation', 'qa', 't2', 't3', 't4', 't6', 't7'])
+    links = {'t1': 't1', 't5': 't5'}
     soon = ''.join(vrow(k, here, page_link(p, here)) for k, p in links.items())
-    return (phead('videos', here, 'Every ClickBaitPays video', 'Seventeen to watch today, with MTG\'s step-by-step tutorials, and more tutorials and explainers as they arrive.')
+    return (phead('videos', here, 'Every ClickBaitPays video', 'Eighteen to watch today, with MTG\'s step-by-step tutorials, and more tutorials and explainers as they arrive.')
             + sec('Watch now', f'<div class="vrows">{now}</div>')
             + sec('On the way', f'<div class="vrows">{soon}</div>', lead=f'More on the <a href="{CBP_YT}" target="_blank" rel="noopener">ClickBaitPays Us YouTube channel</a>.'))
 
@@ -1493,7 +1499,7 @@ def llms():
     pages = '\n'.join(f'- [{label}]({SITE}{prod_url(p)}): {SEO[k][1]}' for k, p, label, *_ in NAV)
     where = {c: k for k, cs in SITEMAP_VIDEOS.items() for c in cs}
     vlist = '\n'.join(f'- [{V[c]["title"]}]({SITE}{BASE if where[c] == "landing" else prod_url(NAVD[where[c]][1])}) ({mmss(V[c]["secs"])}): {VIDEO_ABOUT[c]}'
-                      for c in ['tour', 'welcome', 'e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'strategy', 'backoffice', 'presentation', 'qa', 't3', 't4', 't6', 't7'] if c in where)
+                      for c in ['tour', 'welcome', 'e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'strategy', 'backoffice', 'presentation', 'qa', 't2', 't3', 't4', 't6', 't7'] if c in where)
     return f'''# ClickBaitPays Guide by MTG ({SITE_LABEL})
 
 > An independent, plain-English guide to ClickBaitPays (clickbaitpays.me), a paid-to-click advertising platform: members buy ad campaigns to advertise their own link and are paid in USDT for viewing other members' ads. By MTG (MusaTheGiant), "Your Digital Architect", an active member. Education only, not official ClickBaitPays material, not financial advice. Figures checked {CHECKED}.

@@ -97,7 +97,7 @@ COPY = {
     'daily': ('Your <em>daily</em> routine', 'Log in, click, done. New clicks at 7:00 AM.'),
     'tutorials': ('7 step-by-step <em>tutorials</em>', 'Every ClickBaitPays job, in the right order.'),
     't1': ('Back office <em>tour</em>', 'Every menu item, so you know your way around.'),
-    't2': ('Deposit <em>USDT</em>, safely', 'Amount, NOWPayments, a fresh address every time.'),
+    't2': ('Deposit <em>USDT</em>, safely', 'Check the fee, pick the network, send. 5 steps.'),
     't3': ('Your <em>first</em> campaign', 'Buy it, activate the level, click your ads.'),
     't4': ('<em>Another</em> campaign', 'No activation fee the second time.'),
     't5': ('How to <em>withdraw</em>', 'Once a week, $10 USDT minimum, 10% fee.'),

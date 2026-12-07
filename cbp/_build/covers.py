@@ -161,6 +161,7 @@ COVERS = {
     'e2': ('EXPLAINER · GET STARTED', 'How to', 'Join free', chip('link', '1 Tap Join') + chip('user', '2 Sign up', 'p') + chip('play', '3 Start', 'g'), ''),
     'e3': ('EXPLAINER · THE LEVELS', '7 levels', 'One activation', '<div class="stack">' + bars(['$13', '$77', '$150', '$300', '$600', '$1.2K', '$2.4K']) + '</div>', 'sm'),
     'e4': ('EXPLAINER · THE TIMELINE', '12 click days', '+ 7 day hold', '<div class="stack">' + dots() + '<div class="keys"><span>Click</span><span>Hold</span><span>Yours</span></div></div>', 'sm'),
+    'e5': ('EXPLAINER · YOUR OWN COPY', 'Get this', 'Website', chip('user', 'Your name') + chip('link', 'Your link', 'p') + chip('check', 'R1,000 once', 'g'), ''),
     'e6': ('EXPLAINER · STAGGERING', '3 campaigns', 'A week apart',
            '<div class="stg"><span><b>Day 1</b><i style="width:300px"></i></span><span><b>Day 8</b><i style="width:300px;margin-left:110px"></i></span><span><b>Day 15</b><i style="width:300px;margin-left:220px"></i></span></div>', 'sm'),
     'e7': ('EXPLAINER · CHECK IT YOURSELF', 'Is ClickBaitPays', 'Legit?', chip('eye', 'Link seen?') + chip('coins', 'Views paid?', 'g') + chip('check', 'Small start', 'p'), ''),

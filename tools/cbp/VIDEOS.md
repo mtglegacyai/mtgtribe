@@ -139,10 +139,12 @@ similar to this one"):
 - **Good to know: levels and three campaigns** (two cards, lines g00 to g11 in V3, reuse them): start on any level, no need to
   begin at Level 1; if the budget allows, start higher: at higher levels each click pays more and the ad is seen by the
   advertisers at that level; up to 3 ad campaigns at the same time, any levels, any mix (Level 1 + Level 2 + Level 4, or three at
-  Level 5); staggering in brief (start them a week apart, so they finish at different times and one is always running); a video
-  just about staggering is coming (it is live since 7 Dec 2026, on the Compensation Plan page; MTG decides later whether older videos
-  get a new line); until then the official ClickBaitPays strategy video explains it best, on the Compensation Plan
-  page (it is the `strategy` video there: "start one campaign in week one, another in week two ... three active campaigns").
+  Level 5); staggering in brief (start them a week apart, so they finish at different times and one is always running); then
+  (since 7 Dec 2026, MTG: "Yes, I want that") lines h00 to h02 in V3: "And I've made a video just about staggering. It's on the
+  Compensation Plan page of my website, right next to the official ClickBaitPays strategy video. Watch them, or watch them again to
+  refresh." (h02 in the tutorials only). They replaced g08 to g11 ("We'll make a video just about staggering. Until then ...") in
+  Tutorials 3, 4, 6 and 7 and Explainers 1 to 5, spliced in place at the same length (studio repo, `projects/clickbaitpays/videos/round4/swap/`).
+  The official video is the `strategy` video on the Compensation Plan page ("start one campaign in week one, another in week two ...").
   No "make more money": say what the platform shows (each click pays more).
 - **Numbers show** ("Unhide the numbers such as my balances, number of campaigns I have, number of clicks, the dollar amount that I
   sent as a PIF ... as long as personal information of other people in my dashboard is protected, and my personal information such

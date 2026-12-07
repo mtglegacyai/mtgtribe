@@ -356,6 +356,11 @@ go to https://APEX, 404 page, order forms, videos on the media subdomains. No na
 **Every /bw and /cbp change also runs `python3 tools/cf-site/deploy.py bwp sync` (or `cbpus sync`)** after its PR is merged (it reads
 the repo's origin/main; if the MusaTheGiant repos ever stop taking pushes, point `files()` at the build's output folder instead).
 The redirect rules can only be changed with MTG's say-so (the forward is his).
+**The old addresses answer with a real 301 (MTG, 7 Dec 2026: "help me fix them or fix them yourself"):** Search Console listed the old
+clickbaitpaysus.com pages (contact.html, resources.html ...) as "Excluded by 'noindex' tag", because GitHub Pages could only serve the builders'
+forward pages (noindex + meta refresh). The Worker now answers every such page (under 4 KB, noindex, refresh 0) with a 301 to its target on the
+live domain (`forwardTarget()` in worker.js; the preview host still shows the page): 36 on clickbaitpaysus.com, 41 on bitcoinwealthpays.com.
+Nothing to change in the builders. After a worker.js change: `deploy.py SITE worker` for cbpus, bwp and mtgtribe.
 **The MusaTheGiant repos take pushes but no merges** (their API answers 404 since 3 Dec): publish a site from its branch with
 `CF_REF=origin/<branch> python3 tools/cf-site/deploy.py SITE dry` (it must say 0 to remove), then `sync`. On 4 Dec 2026 both sites were live from
 `claude/confident-brown-ahlp4c` (clickbaitpaysus.com built on `claude/inspiring-dirac-8w81tw`, the 3 Dec ClickBaitPays update; bitcoinwealthpays.com

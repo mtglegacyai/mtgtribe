@@ -3,6 +3,7 @@
 // site's repository from a private R2 bucket (binding SITE), the way GitHub Pages did:
 //   /dir/ -> dir/index.html, /dir -> 301 /dir/, /page -> page.html, missing -> 404.html with status 404,
 //   www and http -> https://APEX, Range and If-None-Match answered by R2, one cache rule (10 minutes, like GitHub Pages).
+//   One step better than GitHub Pages: a forward page (noindex + instant meta refresh) answers with a real 301 (7 Dec 2026).
 const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8',
   mjs: 'text/javascript; charset=utf-8', json: 'application/json; charset=utf-8', xml: 'application/xml; charset=utf-8',
   txt: 'text/plain; charset=utf-8', md: 'text/plain; charset=utf-8', csv: 'text/csv; charset=utf-8', ics: 'text/calendar; charset=utf-8',
@@ -10,6 +11,13 @@ const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8'
   jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', avif: 'image/avif', ico: 'image/x-icon', pdf: 'application/pdf',
   mp4: 'video/mp4', webm: 'video/webm', mp3: 'audio/mpeg', m4a: 'audio/mp4', woff: 'font/woff', woff2: 'font/woff2', ttf: 'font/ttf' };
 const typeOf = k => TYPES[(k.split('.').pop() || '').toLowerCase()] || 'application/octet-stream';
+
+// The target of a forward page: robots noindex and <meta http-equiv="refresh" content="0; url=..."> (the builders' old-address pages).
+function forwardTarget(html) {
+  if (!/<meta\s+name=["']?robots["']?\s+content=["'][^"']*noindex/i.test(html)) return null;
+  const m = /<meta\s+http-equiv=["']?refresh["']?\s+content=["']\s*0\s*;\s*url=([^"'>]+)["']/i.exec(html);
+  return m ? m[1].trim().replace(/&amp;/g, '&') : null;
+}
 
 function reply(obj, key, req, status) {
   const h = new Headers();
@@ -49,7 +57,21 @@ async function serve(req, env) {
   const opts = { range: req.headers, onlyIf: req.headers };
   if (path !== null && !path.split('/').some(s => s === '..' || s.startsWith('.'))) {
     const keys = path === '' || path.endsWith('/') ? [path + 'index.html'] : [path, path + '.html'];
-    for (const k of keys) { const o = await env.SITE.get(k, opts); if (o) return reply(o, k, req); }
+    for (const k of keys) {
+      const o = await env.SITE.get(k, opts);
+      if (!o) continue;
+      // A forward page (an old address: noindex plus an instant meta refresh) answers with a real 301 on the live domain, so Google
+      // moves the old address to its new page instead of listing it as "Excluded by noindex" (Search Console, 7 Dec 2026).
+      // GitHub Pages could only serve the forward page; visitors and social previews end on the same page either way.
+      if (!preview && k.endsWith('.html') && o.size < 4096 && !req.headers.has('range')) {
+        const full = 'body' in o && o.body ? o : await env.SITE.get(k);   // a conditional hit has no body: read it anyway
+        const bytes = new Uint8Array(await full.arrayBuffer()), to = forwardTarget(new TextDecoder().decode(bytes));
+        if (to) return new Response(null, { status: 301, headers: { location: new URL(to, `https://${host}/${path}`).href, 'cache-control': 'public, max-age=600' } });
+        if (!('body' in o) || !o.body) return reply(o, k, req);         // not a forward page: 304 as before
+        return reply({ httpEtag: full.httpEtag, uploaded: full.uploaded, size: bytes.length, body: bytes }, k, req);
+      }
+      return reply(o, k, req);
+    }
     if (path && !path.endsWith('/') && await env.SITE.head(path + '/index.html')) return Response.redirect(`https://${host}/${path}/${url.search}`, 301);
   }
   const nf = await env.SITE.get('404.html');

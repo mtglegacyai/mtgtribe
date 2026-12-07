@@ -67,7 +67,7 @@ Explainers (16:9, 60 to 120 seconds, motion graphics and MTG's voice, nothing to
 | E4 | The 12 + 7 timeline (12 click days, 7-day hold, Available Balance) | timeline |
 | E5 | Get this website (your link on every Join button, pay only if you like it): made 7 Dec 2026 (6:08), **waiting for MTG's approval** | cbpcopy |
 | Staggering | Staggering, explained simply (the garden, days 1, 8 and 15, always one running; MTG asked for it first, 7 Dec 2026): **LIVE 7 Dec 2026** (5:48, `e6` in build.py, sources in MTG's studio repo) | compensation-plan |
-| E7 | Is ClickBaitPays legit? Judge it as a traffic source (MTG pre-approved publishing it, 7 Dec 2026) | is-clickbaitpays-legit |
+| E7 | Is ClickBaitPays legit? Judge it as a traffic source: **LIVE 7 Dec 2026** (5:32, pre-approved by MTG, `e7` in build.py, sources in MTG's studio repo; its next video is E5) | is-clickbaitpays-legit |
 | Tour | How to use this guide (made last) | dashboard |
 
 Members' versions (on the website) may show the platform's own earnings figures next to the risk line. Social versions

@@ -68,7 +68,7 @@ Explainers (16:9, 60 to 120 seconds, motion graphics and MTG's voice, nothing to
 | E5 | Get this website (your link on every Join button, pay only if you like it): **LIVE 7 Dec 2026** (5:37, approved by MTG, `e5` in build.py; not on buyers' copies) | cbpcopy |
 | Staggering | Staggering, explained simply (the garden, days 1, 8 and 15, always one running; MTG asked for it first, 7 Dec 2026): **LIVE 7 Dec 2026** (5:48, `e6` in build.py, sources in MTG's studio repo) | compensation-plan |
 | E7 | Is ClickBaitPays legit? Judge it as a traffic source: **LIVE 7 Dec 2026** (5:32, pre-approved by MTG, `e7` in build.py, sources in MTG's studio repo; its next video is E5) | is-clickbaitpays-legit |
-| Tour | How to use this guide (made last) | dashboard |
+| Tour | How to use this guide: **LIVE 7 Dec 2026** (4:24, 9:16, the real guide filmed tap by tap, pre-approved by MTG; `tour` in build.py, kit `tools/cbp-tour/`) | dashboard |
 
 Members' versions (on the website) may show the platform's own earnings figures next to the risk line. Social versions
 (YouTube, TikTok, Facebook) leave them out (MTG, 21 Nov 2026).

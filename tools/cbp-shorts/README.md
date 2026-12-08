@@ -15,7 +15,7 @@ The website keeps the long explainers and the tutorials. These shorts exist to s
   the deeper things (campaigns, Login Ads, staggering, the 7 levels, the calculators) and send people to the website for them.
 - **Every episode names:** MTG's income streams in his order (Bellver Cards, PRENET, MoveMint, Bitcoin Wealth, JetUP, Aureus Alliance;
   spoken "Bellver Cards, Prenet, Move Mint, Bitcoin Wealth, Jet Up, Aureus Alliance") and the categories (network marketing, MLM and
-  affiliate programs, digital products, stokvels said "stock-fells", your own business); ClickBaitPays is a traffic source AND an
+  affiliate programs, digital products, stokvel programs said "stock-fell programs", smart contract platforms, your own business); ClickBaitPays is a traffic source AND an
   income stream with streams inside it (paid for the ads you view, 10% of the campaigns your referrals buy): win, win, win;
   sign-ups are never promised (one calm line); the website copy (clickbaitpaysus.com/yourname, your link on every button).
 - **Calls to action, like the website explainers:** clickbaitpaysus.com said at least twice ("clickbait pays us dot com"), big on
@@ -44,8 +44,14 @@ The website keeps the long explainers and the tutorials. These shorts exist to s
 5. `python3 mix.py BUILD` (needs `theme.mp3` in BUILD: MTG's song, never in the repo).
 6. `BUILD=... node render.js v|h test t1,t2 OUT`, then `range` for every frame; x264 CRF 18 with `mix.wav`.
 7. QA: speech to text, frames at full and phone size, no dashes, addresses right, nothing private.
+   **Nothing overlaps or touches** (MTG, 8 Dec 2026: "make sure that nothing overlaps. Nothing is touching each other ... Everything
+   has a nice space"): `BUILD=... node check_overlap.js` must say NOTHING OVERLAPS (every box of every scene, 10 px apart, in both sizes).
+   Groups of chips go in a flex-wrap row with gaps, never at hand-placed positions.
+8. **Say "leads" as "leeds" in the voice text** (V3 says "lads" or "leds" for "leads"; MTG, 8 Dec 2026: "It's a lead"). Captions
+   show "leads" (`SHOW` in cues.py). Check each such word alone with speech to text.
 
 ## Episodes
 
 1. **A Secret, Not A Business** (8 Dec 2026, 1:39): what traffic is (clicks, leads, sign-ups), whatever you promote, a TikTok live
-   ends but ClickBaitPays runs 24/7, 1 account 3 wins, the teaser list, your own copy, the quote. Waiting for MTG's verdict.
+   ends but ClickBaitPays runs 24/7, 1 account 3 wins, the teaser list, your own copy, the quote. v2 (MTG's notes, 8 Dec 2026): no
+   overlapping boxes, "leads" said right, "stokvel programs" and "smart contract platforms" added. Waiting for MTG's verdict.

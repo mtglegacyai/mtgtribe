@@ -112,8 +112,9 @@ V = {
     'e7': dict(label='Explainer', title='Is ClickBaitPays legit? Check it yourself', short='Is it legit?', src='is-clickbaitpays-legit', secs=332, up='2026-12-07T07:30:00+02:00',
                # motion graphics in MTG's V3 voice, his own back office (money figures blurred); pre-approved by MTG 7 Dec 2026 ("publish that one too"); 16:9
                line='Judge it as a traffic source: does your link get seen, and do your views get paid?'),
-    't1': dict(label='Tutorial 1', title='Your back office: a quick tour', short='Back office tour', status='record',
-               line='Every menu item, so you always know where things are.'),
+    't1': dict(label='Tutorial 1', title='Your back office: a quick tour', short='Back office tour', src='back-office-tour', secs=570, up='2026-12-08T16:30:00+02:00',
+               # MTG's own narrated desktop walkthrough ("CBP Dashboard Walkthrough"), his V3 voice, approved 8 Dec 2026 ("Approved"); 16:9
+               line='Every page, one by one, in MTG\'s own account: your numbers, where you advertise, click and manage your money.'),
     't2': dict(label='Tutorial 2', title='How to deposit USDT', short='Deposit', src='deposit-usdt', secs=433, o='v', up='2026-12-07T17:00:00+02:00',
                poster='assets/v/t2-v.webp',   # MTG's own phone recording (VALR, NOWPayments), edited 7 Dec 2026, pre-approved ("push it live"); 9:16, opens the pop-up's phone
                line='Check the network fees, then fund your account from your exchange, in 5 steps on your phone.'),
@@ -286,8 +287,8 @@ SEO = {
               'Your ClickBaitPays daily routine in 4 steps: log in, open Click Ads, view each ad for 15 seconds, Confirm and Earn. New clicks every day from 7:00 AM SAST.'),
     'tutorials': ('ClickBaitPays Tutorials: 7 Step-by-Step Videos, in Order',
                   'Every ClickBaitPays tutorial in order: back office tour, deposit, your first campaign, another campaign, withdrawal, Login Ads and Pay It Forward.'),
-    't1': ('ClickBaitPays Back Office Tour: Every Menu Item Explained',
-           'A quick tour of the ClickBaitPays back office: your dashboard, ad campaigns, activation, Click Ads, deposits, withdrawals and Pay It Forward, step by step.'),
+    't1': ('ClickBaitPays Back Office Tour: Every Page Explained (Video)',
+           'MTG opens every page of his own ClickBaitPays back office: dashboard, campaigns, Click Ads, Login Ads, stats, deposits, withdrawals, Pay It Forward and tools.'),
     't2': ('How to Deposit USDT Into ClickBaitPays, Step by Step',
            'Deposit USDT into ClickBaitPays on your phone: check the network fees, open Deposit, pick USDT and the network, send on the same network, see your new balance.'),
     't3': ('How to Buy and Activate Your First ClickBaitPays Campaign',
@@ -555,8 +556,8 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 # (MTG, 26 Nov 2026: "higher rankings on search engines, AI searches/mentions"). The sitemap lists each video once, on the
 # page where it is the main thing (SITEMAP_VIDEOS). uploadDate: the day the files went up on ClickBaitPays' own Cloudflare.
 PAGE_VIDEOS = {'landing': ['welcome', 'strategy', 'backoffice'], 'what': ['welcome'], 'plan': ['strategy', 'e6'], 'how': ['presentation'],
-               'legit': ['e7', 'qa'], 'faq': ['qa'], 'grow': ['e1'], 'join': ['e2'], 'levels': ['e3'], 'timeline': ['e4'], 'copy': ['e5'], 'home': ['tour'], 'calc': ['calc'], 'videos': ['tour', 'calc', 'welcome', 'e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'strategy', 'backoffice', 'presentation', 'qa', 't2', 't3', 't4', 't5', 't6', 't7'], 't2': ['t2'], 't3': ['t3'], 't4': ['t4'], 't5': ['t5'], 't6': ['t6'], 't7': ['t7'], 'tutorials': ['t2', 't3', 't4', 't5', 't6', 't7']}
-SITEMAP_VIDEOS = {'landing': ['welcome', 'backoffice'], 'home': ['tour'], 'calc': ['calc'], 'grow': ['e1'], 'join': ['e2'], 'levels': ['e3'], 'timeline': ['e4'], 'copy': ['e5'], 'plan': ['strategy', 'e6'], 'how': ['presentation'], 'legit': ['e7', 'qa'], 't2': ['t2'], 't3': ['t3'], 't4': ['t4'], 't5': ['t5'], 't6': ['t6'], 't7': ['t7']}
+               'legit': ['e7', 'qa'], 'faq': ['qa'], 'grow': ['e1'], 'join': ['e2'], 'levels': ['e3'], 'timeline': ['e4'], 'copy': ['e5'], 'home': ['tour'], 'calc': ['calc'], 'videos': ['tour', 'calc', 'welcome', 'e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'strategy', 'backoffice', 'presentation', 'qa', 't1', 't2', 't3', 't4', 't5', 't6', 't7'], 't1': ['t1'], 't2': ['t2'], 't3': ['t3'], 't4': ['t4'], 't5': ['t5'], 't6': ['t6'], 't7': ['t7'], 'tutorials': ['t1', 't2', 't3', 't4', 't5', 't6', 't7']}
+SITEMAP_VIDEOS = {'landing': ['welcome', 'backoffice'], 'home': ['tour'], 'calc': ['calc'], 'grow': ['e1'], 'join': ['e2'], 'levels': ['e3'], 'timeline': ['e4'], 'copy': ['e5'], 'plan': ['strategy', 'e6'], 'how': ['presentation'], 'legit': ['e7', 'qa'], 't1': ['t1'], 't2': ['t2'], 't3': ['t3'], 't4': ['t4'], 't5': ['t5'], 't6': ['t6'], 't7': ['t7']}
 VIDEO_UPLOADED = '2026-11-22T12:00:00+02:00'
 VIDEO_ABOUT = {
     'welcome': 'MTG\'s welcome to ClickBaitPays: what the platform is, who it is for, how any link gets seen by real people and how a click turns into USDT.',
@@ -570,6 +571,7 @@ VIDEO_ABOUT = {
     'calc': 'How to use the ClickBaitPays calculator, step by step on a phone, from Level 1 to Level 7: what it is (a map app for your campaign: the route and the arrival time before you leave), where to find it (Menu, Levels And Earnings, Calculator, or clickbaitpaysus.com/calculator), the 4 questions (the level, your first campaign at this level or not, how many campaigns from 1 to 3, the first click day) and Reset, every result at Level 4 ($330 to pay today with the one-time activation, 5 clicks a day, $32.40 per click day, the platform\'s campaign total of $388.80, the day it reaches your Available Balance, day 19 if you click every day, and $349.92 after the 10% withdrawal fee), why the activation is paid once per level ($300 the second time), all 7 levels on the real calculator from $14 to $2,640 to pay today and from 3 to 20 clicks a day, and staggering live: 3 Level 4 campaigns a week apart (their dates 22 January, 29 January and 5 February) against all 3 on one day ($930 today), so one campaign is always running. Platform figures, assuming every click day is completed; nothing is guaranteed.',
     'e7': 'Is ClickBaitPays legit? How to check it yourself: the word traffic source (any place that sends real people to your link), the right question (many reviews judge it as an investment, it is not one: like judging a billboard as a savings account), two simple questions (does your link get seen, do your views get paid), where the pay comes from (the ad campaigns members buy; members receive 90% of each click\'s cost; once-per-level activation fees support the platform\'s sustainability), what MTG sees in his own account and his BellverCards story, a test drive as the picture for a small start, joining is free, and 4 steps to check it (join free and look around, start small: Level 1 is $14 the first time, click every day and watch the Earned Wallet grow, see it reach the Available Balance after 12 click days and the 7-day rest, withdraw from $10 or use it). No earnings figures.',
     'strategy': 'The ClickBaitPays compensation plan with real-world examples: pay per click at each level, the one-time activation and the 10% referral commission.',
+    't1': 'MTG\'s ClickBaitPays back office tour, every page one by one in his own account: the word back office (a shop: your ads are the window, your back office is the back room), the dashboard (the welcome, Meet Your Admins, his real stats, the referral link, the two official Telegram groups to join so you stay clear of fake groups, his ad campaigns, earning activations and completed campaigns), the official pages (Home, Announcements with the fake Telegram groups warning, How It Works with the Getting Started guide), buying a second Level 4 campaign live (title, link, Preview first, Confirm Purchase, no activation fee the second time: each level is activated once), Click Ads (a tab per campaign, View and Earn, Save Ad, do your own research), $32.40 a day per Level 4 campaign while it runs, Activate Earnings (Levels 1 to 4 activated), a $20 Login Ad for 30 days, Click History, Saved Ads, Stats, Deposit, Withdraw (once every 7 days), Purchase History, Pay It Forward (internal transfer, no fee), Promotional Center, Profile, FAQ, the Marketing Guidelines and Contact Us. His plan: started at Level 1 with $14, 2 Level 4 campaigns paid from what he earns on the platform, next Level 5, 6, then 3 staggered campaigns at Level 7; his plan, not a promise. Other members\' details and his private information stay hidden.',
     'backoffice': 'A walkthrough of the ClickBaitPays member back office: every menu and page, so you know your way around before your first campaign.',
     'presentation': 'The full ClickBaitPays presentation of 14 September 2026: how ads, campaigns, levels and withdrawals work, from start to finish.',
     'qa': 'A live ClickBaitPays Q&A of 29 August 2026: ad viewing, affiliates, Pay It Forward, withdrawals and strategy, answered for members.',
@@ -922,16 +924,15 @@ FAQ = [
 
 # every tutorial page: its video (a tutorial's own recording when ready; until then the closest real video), what it covers, and every step in writing
 TUT = {
-    't1': dict(video='backoffice', h1='Your ClickBaitPays back office: a quick tour',
-               lead='Know your way around before you spend a cent: every menu item and what it is for.',
-               learn=['Your dashboard: stats and your referral link', 'Where you advertise and unlock earning', 'Where you click your daily ads', 'Where your money comes and goes'],
-               steps=[('Log in', f'Go to <a href="{LOGIN}" target="_blank" rel="noopener">clickbaitpays.me/login.php</a>. A login ad shows for 30 seconds, then your dashboard opens.'),
-                      ('Your dashboard', 'Your stats at a glance, and your referral link with a <b>Copy</b> button.'),
-                      ('Advertise and unlock earning', '<b>Buy Ad Campaigns</b>, <b>Activate Earnings</b> and <b>Buy Login Ads</b>.'),
-                      ('Your daily clicks', '<b>Click Ads</b>, <b>Saved Ads</b> and <b>Click History</b>.'),
-                      ('Your money', '<b>Deposit</b>, <b>Withdraw</b>, <b>Purchase History</b> and <b>Pay It Forward</b>.'),
-                      ('On a phone', 'Tap the menu button (the three lines) to open the menu.')],
-               soon='MTG\'s own click-by-click tour is being recorded. Until then, the Back Office Walkthrough above shows every part of it.'),
+    't1': dict(h1='Your ClickBaitPays back office: a quick tour',
+               lead='MTG opens every page of his own back office, one by one, so you know your way around before you spend a cent. 6 steps.',
+               learn=['Your dashboard: your stats, your referral link, your campaigns', 'The official pages: Home, Announcements, How It Works', 'Advertise: a campaign, its ads, then a Login Ad', 'Your clicks and your stats', 'Your money: Deposit, Withdraw, Purchase History, Pay It Forward', 'Your tools: Promotional Center, Profile, FAQ, Guidelines, Contact'],
+               steps=[('Your dashboard', f'Log in at <a href="{LOGIN}" target="_blank" rel="noopener">clickbaitpays.me/login.php</a>. The dashboard welcomes you by your username and shows your stats: your Available Balance, your active campaigns, your Earned Wallets, the clicks left today and your referral earnings. Below: your referral link with a <b>Copy</b> button, <b>View My Referrals</b>, the two official Telegram groups (English and Spanish: join only these, so you stay clear of fake groups), your ad campaigns, your earning activations and your completed campaigns.'),
+                      ('The official pages', '<b>Home</b> opens the official ClickBaitPays website. <b>Announcements</b> has the latest news, like the warning about fake Telegram groups. <b>How It Works</b> explains it all in 4 steps, with the official Getting Started guide to download.'),
+                      ('Advertise', '<b>Buy Ad Campaigns</b> lists every level, Level 1 to Level 7. Type your title, paste your link and always tap <b>Preview</b> before you buy, so you never pay to send people to a page that does not work. <b>Confirm Purchase</b>, then <b>Yes, I Am Sure</b>. On a level you already activated there is no activation fee: each level is activated once. <b>Click Ads</b> has a tab for each campaign: <b>Done</b> means its ads are clicked for today. Tap <b>View &amp; Earn</b> on each ad, and <b>Save Ad</b> to keep one. Members promote all kinds of things: do your own research before you buy or join anything. <b>Activate Earnings</b> shows the levels you unlocked. <b>Buy Login Ads</b>: a Login Ad is $20 and members see it when they log in, for 30 days.'),
+                      ('Your clicks and your stats', '<b>Click History</b> shows every click, by campaign and by day. <b>Saved Ads</b> keeps the ads you saved, newest on top. <b>Stats</b> shows your account in numbers: what you earned, your Earned Wallets, your referral earnings, what is available, your sponsor and your referrals.'),
+                      ('Your money', '<b>Deposit</b> shows every deposit you made. <b>Withdraw</b> is where you request a withdrawal, once every 7 days. <b>Purchase History</b> lists every campaign and activation you bought, with a report to download. <b>Pay It Forward</b> sends USDT to another member: an internal transfer, so there is no fee. Each of these has its own tutorial on this site.'),
+                      ('Your tools', '<b>Promotional Center</b> has your referral link and ready-made banners for your website or blog. <b>Profile</b> is where you update your details and change your password (there is even a <b>Delete My Account</b> button). <b>FAQ</b> answers the common questions. Read the <b>Marketing Guidelines</b> before you run big campaigns on social media. <b>Contact Us</b> sends a message to support, and you can attach a file.')]),
     't2': dict(h1='How to deposit USDT into ClickBaitPays',
                lead='Fund your account from your exchange through the Deposit page, safely. 5 steps, on your phone.',
                learn=['Check the network fees on your exchange', 'Open Deposit and enter the amount', 'Pick USDT and the network', 'Send it from your exchange, address checked', 'Check your new balance'],
@@ -1345,12 +1346,10 @@ def p_tut(key):
 
 
 def p_videos(here):
-    now = ''.join(vrow(k, here) for k in ['tour', 'calc', 'welcome', 'e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'strategy', 'backoffice', 'presentation', 'qa', 't2', 't3', 't4', 't5', 't6', 't7'])
-    links = {'t1': 't1'}
-    soon = ''.join(vrow(k, here, page_link(p, here)) for k, p in links.items())
-    return (phead('videos', here, 'Every ClickBaitPays video', 'Twenty to watch today, with MTG\'s step-by-step tutorials, and more tutorials and explainers as they arrive.')
-            + sec('Watch now', f'<div class="vrows">{now}</div>')
-            + sec('On the way', f'<div class="vrows">{soon}</div>', lead=f'More on the <a href="{CBP_YT}" target="_blank" rel="noopener">ClickBaitPays Us YouTube channel</a>.'))
+    now = ''.join(vrow(k, here) for k in ['tour', 'calc', 'welcome', 'e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'strategy', 'backoffice', 'presentation', 'qa', 't1', 't2', 't3', 't4', 't5', 't6', 't7'])
+    return (phead('videos', here, 'Every ClickBaitPays video', '21 to watch today, with MTG\'s step-by-step tutorials, and more tutorials and explainers as they arrive.')
+            + sec('Watch now', f'<div class="vrows">{now}</div>',
+                  lead=f'More on the <a href="{CBP_YT}" target="_blank" rel="noopener">ClickBaitPays Us YouTube channel</a>.'))
 
 
 def p_faq(here):
@@ -1512,7 +1511,7 @@ def llms():
     pages = '\n'.join(f'- [{label}]({SITE}{prod_url(p)}): {SEO[k][1]}' for k, p, label, *_ in NAV)
     where = {c: k for k, cs in SITEMAP_VIDEOS.items() for c in cs}
     vlist = '\n'.join(f'- [{V[c]["title"]}]({SITE}{BASE if where[c] == "landing" else prod_url(NAVD[where[c]][1])}) ({mmss(V[c]["secs"])}): {VIDEO_ABOUT[c]}'
-                      for c in ['tour', 'calc', 'welcome', 'e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'strategy', 'backoffice', 'presentation', 'qa', 't2', 't3', 't4', 't5', 't6', 't7'] if c in where)
+                      for c in ['tour', 'calc', 'welcome', 'e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'strategy', 'backoffice', 'presentation', 'qa', 't1', 't2', 't3', 't4', 't5', 't6', 't7'] if c in where)
     return f'''# ClickBaitPays Guide by MTG ({SITE_LABEL})
 
 > An independent, plain-English guide to ClickBaitPays (clickbaitpays.me), a paid-to-click advertising platform: members buy ad campaigns to advertise their own link and are paid in USDT for viewing other members' ads. By MTG (MusaTheGiant), "Your Digital Architect", an active member. Education only, not official ClickBaitPays material, not financial advice. Figures checked {CHECKED}.

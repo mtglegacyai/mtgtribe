@@ -165,9 +165,8 @@ COVERS = {
     'e6': ('EXPLAINER · STAGGERING', '3 campaigns', 'A week apart',
            '<div class="stg"><span><b>Day 1</b><i style="width:300px"></i></span><span><b>Day 8</b><i style="width:300px;margin-left:110px"></i></span><span><b>Day 15</b><i style="width:300px;margin-left:220px"></i></span></div>', 'sm'),
     'e7': ('EXPLAINER · CHECK IT YOURSELF', 'Is ClickBaitPays', 'Legit?', chip('eye', 'Link seen?') + chip('coins', 'Views paid?', 'g') + chip('check', 'Small start', 'p'), ''),
-    't1': ('TUTORIAL 1', 'Your back office', 'Quick tour',
-           '<div class="dash"><span class="k"><small>Click Ads</small><b>→</b></span><span class="k"><small>Campaigns</small><b>→</b></span>'
-           '<span class="k"><small>Deposit</small><b>→</b></span><span class="k"><small>Withdraw</small><b>→</b></span></div>', ''),
+    't1': ('TUTORIAL 1 · EVERY PAGE', 'Your back office', 'Quick tour',
+           chip('menu', 'Dashboard') + chip('mega', 'Advertise', 'p') + chip('wallet', 'Money', 'g'), 'sm'),
     't2': ('TUTORIAL 2', 'How to', 'Deposit USDT', chip('wallet', 'Your wallet') + '<span class="arrow">➜</span>' + chip('coins', 'Your balance', 'g'), ''),
     't3': ('TUTORIAL 3', 'Your first', 'Campaign', chip('layers', 'Buy') + chip('rocket', 'Activate', 'p') + chip('cursor', 'Click', 'g'), ''),
     't4': ('TUTORIAL 4', 'Another', 'Campaign', chip('repeat', 'Same level') + chip('check', 'No activation fee', 'g'), ''),

@@ -10,7 +10,7 @@ answers live here, on their own page, and every button here leads to the capture
 
 How it is built to be found (the skill library's ai-search.md): every section is a question people type, answered in its first
 sentence; facts are dated and sourced (the German company and trade mark registers, PRENET's back office, its official videos and
-presentation); MTG's first-hand experience (registered 22 Nov 2026); PRENET's three longer official videos with key moments;
+presentation); MTG's first-hand experience (registered 22 Nov 2026); PRENET's four longer official videos with key moments;
 structured data for the article, the FAQ, the steps to join, both videos (with their moments) and the breadcrumb. Nothing hidden,
 no keyword lists. PRENET's own rules apply to every line: never income, earnings or money (members who talk income can be excluded).
 The total member count is left out (the capture page keeps MTG's 100,000+), and so is the managing director's name.
@@ -29,7 +29,7 @@ PDF = '/prenet/pdf/prenet-business-presentation.pdf'   # PRENET's own business p
 LOGIN = 'https://prenet.world/login'                   # PRENET's official login page (members who already have an account)
 PREVIEW = os.environ.get('PN_PREVIEW') == '1'
 PUBLISHED = '2026-12-03'
-MODIFIED = '2026-12-06'
+MODIFIED = '2026-12-08'
 CHECKED = '3 December 2026'
 SHORT = '3 Dec 2026'  # the badge: one line on a phone
 
@@ -39,7 +39,8 @@ DESC = ('PRENET explained in plain words: what it is, how one free registration 
 OG_T = 'What Is PRENET? How it works, is it legit, how to join free'
 OG_D = 'PRENET in plain words: one free registration, four structures, the company behind it, and the steps to join with MTG.'
 
-# ------------------------------------------------------------------ the three videos on this page (PRENET's own, all 16:9)
+# ------------------------------------------------------------------ the four videos on this page (PRENET's own, all 16:9)
+# PRENET's 10:10 film "One Community. Infinite Worlds." (MTG, 8 Dec 2026: "put it in the perfect section") sits in #next, after the 4 Sleeping Giants: the roadmap shows the phases, the film shows the worlds.
 # The 6:48 "What is Prenet" explainer (MTG, 6 Dec 2026: "insert it exactly where it will make sense") sits in #what, PRENET's own answer to the page's question.
 # moments: (second, title) in this page's own words, from each video's transcript (Whisper, 3 Dec 2026)
 VIDS = {
@@ -66,6 +67,20 @@ VIDS = {
             (212, 'Opt-in: each person decides'), (239, 'Mirroring: a project builds on your structure'),
             (271, 'Example: NEX Generation Systems'), (317, 'Then another project may come'),
             (374, "Build once. Connect to what's next.")]),
+ 'worlds': dict(file='prenet-one-community-infinite-worlds.mp4', hd=None, cover='prenet-worlds', d='10:10', iso='PT10M10S', sec=610,
+   fig='v-worlds', uploaded='2026-12-08T09:00:00+02:00', t='PRENET: One Community. Infinite Worlds. (Official Film)', bar='PRENET · Infinite Worlds',
+   name='PRENET: One Community, Infinite Worlds. The official film of what is coming (10:10)',
+   desc=("PRENET's official film: one global community and an expanding set of opt-in digital worlds, from NEX Generation's AI creative tools "
+         "to learning, creative competitions, health and fitness, lifestyle, travel and gaming. You choose which worlds to enter, and your community "
+         "stays connected, so you never start from zero."),
+   moments=[(0, 'What if everything was one door away?'), (36, 'A community designed to move with change'),
+            (64, 'Collective dynamics: a community that never sleeps'), (80, 'No compulsory purchases: connect, discover, grow'),
+            (110, 'Independent digital worlds, and you choose'), (130, 'One opt-in, a new door opens'),
+            (152, 'NEX Generation: create with AI from your phone'), (213, 'Where learning meets entertainment'),
+            (294, 'The competition world'), (360, 'Health and fitness with an AI coach'),
+            (398, 'Fashion, beauty and lifestyle'), (429, 'Travel, stadiums, festivals and gaming'),
+            (504, 'New technologies, products and experiences'), (535, 'Together, a world without borders'),
+            (577, 'One community. Infinite worlds.')]),
  'how': dict(file='prenet-how-it-works.mp4', hd=None, cover='prenet-howitworks', d='4:12', iso='PT4M12S', sec=252, fig='v-how',
    uploaded='2026-12-03T11:42:00+02:00', t='How PRENET Works: The Official Explainer', bar='PRENET · How It Works',
    name='How does PRENET work? The official PRENET explainer (4:12)',
@@ -415,7 +430,7 @@ SOURCES = [
  ('German company register entry: PreNet Enterprise Systems UG (haftungsbeschränkt), HRB 284602 B (via North Data)', NORTH),
  ('German trade mark register (DPMA): the PRENET word mark, file 3020262065201', DPMA),
  ("MTG's PRENET back office: Getting Started, Network Plans, Career and Ranks, Partners per Country (seen on 3 December 2026)", None),
- ("PRENET's official videos (the 2:54 intro, the 6:48 What Is PRENET explainer, the 4:12 explainer, the 1:33 teaser) and its business presentation (23 slides)", None),
+ ("PRENET's official videos (the 2:54 intro, the 6:48 What Is PRENET explainer, the 4:12 explainer, the 10:10 film One Community. Infinite Worlds., the 1:33 teaser) and its business presentation (23 slides)", None),
 ]
 
 def page():
@@ -588,6 +603,9 @@ def page():
   {sh('spark', 'next-h', 'What Is Coming To PRENET? The 4 Sleeping Giants')}
   <p class="lead rv"><b>One network. Four growth dimensions.</b> Your one free registration already placed you in four structures. PRENET calls them the <b>4 Sleeping Giants</b>: they grow with every new person, and they wake up one by one, in four phases, as the projects launch: <b>NEX Generation Systems</b>, <b>AURIVA</b>, <b>PAIOS</b>, and a future project.</p>
   {giants()}
+  <h3 class="sub rv">Watch: One Community. Infinite Worlds. (PRENET's Official Film, 10:10)</h3>
+  <div class="vwrap rv">{video_fig('worlds')}</div>
+  {moments('worlds')}
   <h3 class="nxh rv">The Projects, In Detail</h3>
   {card_rail('r-next', 'c4', nex, 'What is coming to PRENET')}
   <p class="note rv">{ic('info')}<span>From PRENET's own roadmap slide, The 4 Sleeping Giants (5 December 2026). Each project opens by opt-in, with its own terms; dates and details follow when PRENET announces them, and I add them here.</span></p>
@@ -741,7 +759,7 @@ def jsonld():
       'datePublished': PUBLISHED + 'T09:00:00+02:00', 'dateModified': MODIFIED + 'T09:00:00+02:00', 'author': mtg, 'publisher': {'@id': SITE + '/#tribe'},
       'about': {'@id': URL + '#prenet'}, 'video': [{'@id': URL + '#video-' + k} for k in VIDS],
       'keywords': 'PRENET, PreNet, what is PRENET, how PRENET works, is PRENET legit, PRENET registration, join PRENET free, PRENET review, PRENET presentation PDF, '
-                  'PRENET 4 Sleeping Giants, PRENET roadmap, PRENET phases, NEX Generation Systems, Next Generation Systems, AURIVA, PAIOS, PRENET Powerline'},
+                  'PRENET 4 Sleeping Giants, PRENET roadmap, PRENET One Community Infinite Worlds, PRENET official film, PRENET digital worlds, PRENET phases, NEX Generation Systems, Next Generation Systems, AURIVA, PAIOS, PRENET Powerline'},
      {'@type': 'WebPage', '@id': URL + '#webpage', 'url': URL, 'name': TITLE, 'description': DESC, 'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#website'},
       'breadcrumb': {'@id': URL + '#breadcrumb'}, 'primaryImageOfPage': img, 'datePublished': PUBLISHED, 'dateModified': MODIFIED,
       'author': mtg, 'about': {'@id': URL + '#prenet'}, 'mainEntity': {'@id': URL + '#article'}, 'hasPart': {'@id': URL + '#presentation'}},

@@ -53,7 +53,7 @@ body.v{width:1080px;height:1920px}body.h{width:1920px;height:1080px}
 .h #cap span.u{font-size:46px}
 .v #cap.sm span{font-size:50px}.v #cap.sm span.u{font-size:48px}
 /* the graphics box: 900 x 560, scaled into each layout */
-#gz{position:absolute;width:900px;height:560px;transform-origin:0 0}
+#gz{position:absolute;width:900px;height:650px;transform-origin:0 0}
 .sc{position:absolute;inset:0;opacity:0}
 .ctr{position:absolute;left:0;width:900px;text-align:center}
 .cx{left:50%}
@@ -79,13 +79,41 @@ body.v{width:1080px;height:1920px}body.h{width:1920px;height:1080px}
 #f3{top:394px;width:460px;background:linear-gradient(90deg,#ffe58a,#ffb020);color:#1b1000}
 #nt{top:500px;font:800 38px 'Pop';color:#ffd0f4}
 /* 3 who: MTG's streams, then the kinds of programs */
-.tile{position:absolute;width:280px;height:120px;border-radius:22px;background:linear-gradient(180deg,#1d0844,#120530);border:2px solid rgba(255,255,255,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden}
-.tile img{max-width:240px;max-height:72px;object-fit:contain;border-radius:10px}
+.tile{position:absolute;width:280px;height:108px;border-radius:22px;background:linear-gradient(180deg,#1d0844,#120530);border:2px solid rgba(255,255,255,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden}
+.tile img{max-width:240px;max-height:60px;object-fit:contain;border-radius:10px}
 .tile small{font:800 24px 'Pop';color:#d9d3ee;white-space:nowrap}
 .tile.on{border-color:#00e5ff;box-shadow:0 0 30px -6px #00e5ff}
-#kcs{position:absolute;left:0;top:270px;width:900px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 16px}
+/* the top row: three cards designed for the video (MTG, 8 Dec 2026: "crystal clear and clean and readable") */
+.tile.bt{background:none;border:none;border-radius:0;overflow:visible;height:218px;justify-content:flex-start;gap:6px}
+.tile.bt small{font:800 26px 'Pop';color:#fff}
+.tile.bt.on{box-shadow:none}.tile.bt.on .cc{box-shadow:0 0 0 3px #00e5ff,0 0 36px -4px #00e5ff}
+.cc{position:relative;flex:none;width:280px;height:176px;border-radius:16px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.cc>*{position:absolute}
+.tile .cc img{max-width:none;max-height:none;border-radius:0}
+#cg{background:linear-gradient(125deg,#fff3c4 0%,#ecc65e 20%,#c99327 44%,#f4d580 62%,#b98326 84%,#e8c262 100%);border:1px solid rgba(255,240,190,.8)}
+#cg:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.38) 46%,transparent 60%)}
+#cg .lg{left:16px;top:16px;width:138px;filter:brightness(0);opacity:.84}
+#cg .gd{right:16px;top:18px;font:900 18px 'Orb';letter-spacing:3px;color:#4a3000}
+#cg .chip2{left:18px;top:58px;width:46px;height:36px;border-radius:8px;background:linear-gradient(135deg,#fbf6e4,#cfc6a6 45%,#f1e8c9);border:1px solid rgba(90,60,0,.45)}
+#cg .chip2:before{content:'';position:absolute;left:15px;top:0;width:15px;height:34px;border-left:1px solid rgba(90,60,0,.5);border-right:1px solid rgba(90,60,0,.5)}
+#cg .chip2:after{content:'';position:absolute;left:0;top:17px;width:44px;border-top:1px solid rgba(90,60,0,.5)}
+#cg svg{left:74px;top:60px}
+#cg .num{left:18px;top:97px;font:800 20px 'Pop';letter-spacing:2px;color:#3a2600}
+#cg .nm{left:18px;bottom:10px;font:800 21px 'Pop';letter-spacing:2px;color:#2a1a00}
+#cg .visa{right:16px;bottom:5px;font:italic 900 29px 'Pop';color:#1a1f71;letter-spacing:-1px}
+#cp{background:radial-gradient(circle at 85% 8%,rgba(255,176,32,.38),transparent 55%),linear-gradient(160deg,#2e1c06,#0d0803 72%);border:2px solid rgba(255,200,90,.75)}
+#cp .wm{left:18px;top:18px;font:900 40px/1 'Orb';letter-spacing:1px;background:linear-gradient(180deg,#fff1b8,#ffc847 45%,#d98a0c);-webkit-background-clip:text;background-clip:text;color:transparent}
+#cp svg{right:12px;top:14px}
+#cp .sl{left:18px;bottom:12px;display:flex;flex-direction:column;gap:0}
+#cp .sl b{font:800 26px/1.1 'Pop';color:#ffd866}#cp .sl span{font:800 21px/1.1 'Pop';color:#fff}
+#cm{background:radial-gradient(circle at 75% 70%,rgba(46,229,157,.28),transparent 55%),linear-gradient(160deg,#10503e,#06241d);border:2px solid rgba(70,242,173,.6)}
+#cm .wm{left:16px;top:16px;font:900 37px/1 'Orb';background:linear-gradient(180deg,#d8ff8a,#7dff6a 40%,#25d98f);-webkit-background-clip:text;background-clip:text;color:transparent}
+#cm .rb{right:2px;bottom:0;height:100px}
+#cm .sl{left:16px;bottom:14px;display:flex;flex-direction:column;gap:1px}
+#cm .sl b{font:800 24px/1.15 'Pop';color:#ffd866}#cm .sl span{font:800 18px/1.15 'Pop';color:#fff}
+#kcs{position:absolute;left:0;top:356px;width:900px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 16px}
 .kc{padding:6px 20px;border-radius:999px;background:rgba(255,0,255,.12);border:2px solid rgba(255,77,216,.7);font:800 27px 'Pop';white-space:nowrap;color:#ffe3fa}
-#need{left:50%;top:482px;padding:10px 26px;border-color:#ffd866;color:#fff2c4;font-size:32px;box-shadow:0 0 30px -6px #ffb020}
+#need{left:50%;top:568px;padding:10px 26px;border-color:#ffd866;color:#fff2c4;font-size:32px;box-shadow:0 0 30px -6px #ffb020}
 /* 4 live ends */
 #lv{left:40px;top:40px;width:360px;height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
 #lvb{display:flex;align-items:center;gap:12px;padding:10px 24px;border-radius:12px;background:#ff2d55;font:900 40px 'Orb';letter-spacing:3px}
@@ -177,12 +205,12 @@ body.v{width:1080px;height:1920px}body.h{width:1920px;height:1080px}
   </div>
   <!-- 3 who: whatever you promote -->
   <div class="sc" id="s3" data-p="who">
-    <div class="tile" id="t1" style="left:0;top:0" data-c="who:bellver"><img src="s/bellver-card.webp" alt=""><small>Bellver Cards</small></div>
-    <div class="tile" id="t2" style="left:310px;top:0" data-c="who:prenet"><img src="s/prenet-tile.webp" alt=""><small>PRENET</small></div>
-    <div class="tile" id="t3" style="left:620px;top:0" data-c="who:move"><img src="s/movemint-tile.webp" alt=""><small>MoveMint</small></div>
-    <div class="tile" id="t4" style="left:0;top:136px" data-c="who:bitcoin"><img src="s/bitcoin-wealth-logo.webp" alt=""><small>Bitcoin Wealth</small></div>
-    <div class="tile" id="t5" style="left:310px;top:136px" data-c="who:jet"><img src="s/jetup-logo.webp" alt=""><small>JetUP</small></div>
-    <div class="tile" id="t6" style="left:620px;top:136px" data-c="who:aureus"><img src="s/aureus-logo.webp" alt=""><small>Aureus Alliance</small></div>
+    <div class="tile bt" id="t1" style="left:0;top:0" data-c="who:bellver"><div class="cc" id="cg"><img class="lg" src="s/bellver-logo-white.webp" alt=""><span class="gd">GOLD</span><i class="chip2"></i><svg width="30" height="34" viewBox="0 0 30 34" fill="none" stroke="#4a3000" stroke-width="3" stroke-linecap="round"><path d="M6 11c3 3.5 3 8.5 0 12"/><path d="M13 7c5 6 5 14 0 20"/><path d="M20 3c7 8.5 7 19.5 0 28"/></svg><span class="num">•••• •••• •••• 2026</span><span class="nm">MTG TRIBE</span><span class="visa">VISA</span></div><small>Bellver Cards</small></div>
+    <div class="tile bt" id="t2" style="left:310px;top:0" data-c="who:prenet"><div class="cc" id="cp"><span class="wm">PRENET</span><svg width="26" height="26" viewBox="0 0 34 34"><path d="M17 1 C18.5 11 23 15.5 33 17 C23 18.5 18.5 23 17 33 C15.5 23 11 18.5 1 17 C11 15.5 15.5 11 17 1Z" fill="#ffd866"/></svg><div class="sl"><b>Build Once.</b><span>Connect To</span><span>What's Next.</span></div></div><small>PRENET</small></div>
+    <div class="tile bt" id="t3" style="left:620px;top:0" data-c="who:move"><div class="cc" id="cm"><span class="wm">MOVEMINT</span><img class="rb" src="s/movemint-robot.webp" alt=""><div class="sl"><b>Hold MINT.</b><span>Earn Tokenized</span><span>Stocks.</span></div></div><small>MoveMint</small></div>
+    <div class="tile" id="t4" style="left:0;top:232px" data-c="who:bitcoin"><img src="s/bitcoin-wealth-logo.webp" alt=""><small>Bitcoin Wealth</small></div>
+    <div class="tile" id="t5" style="left:310px;top:232px" data-c="who:jet"><img src="s/jetup-logo.webp" alt=""><small>JetUP</small></div>
+    <div class="tile" id="t6" style="left:620px;top:232px" data-c="who:aureus"><img src="s/aureus-logo.webp" alt=""><small>Aureus Alliance</small></div>
     <div id="kcs">
       <div class="kc" data-c="who:network">Network marketing</div>
       <div class="kc" data-c="who:mlm">MLM</div>

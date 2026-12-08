@@ -39,7 +39,12 @@ The website keeps the long explainers and the tutorials. These shorts exist to s
 2. Avatar render from the same audio URL; `avatar.mp4` into the build folder; `bash frames.sh avatar.mp4 BUILD/stage/av` (check the
    ceiling rows stay clean: no hair above row 10).
 3. `BUILD/stage/`: `stage.html`, `fonts/` (Orbitron.ttf, Poppins-ExtraBold.ttf, Poppins-Black.ttf), `logo-disc-256.webp`,
-   `mtg-tribe-logo.webp`, `s/` (the stream tiles from `cbp/assets/s/`).
+   `mtg-tribe-logo.webp`, `s/` (the stream tiles from `cbp/assets/s/`, plus `tools/cbp-shorts/assets/`: the Bellver logo without its tiny
+   "Card" word and the MoveMint robot cut out).
+   **The top row of streams is designed in the stage, not pictures** (MTG, 8 Dec 2026: "crystal clear and clean and readable ... the
+   gold Bellver card ... MTG Tribe as the name on the card"): the gold Bellver card (MTG TRIBE, VISA, number masked), PRENET with its
+   own line "Build Once. Connect To What's Next." (from /prenet), MoveMint with the robot and MTG's line "Hold MINT. Earn Tokenized
+   Stocks.". Every word on a card at least 18 px; nothing inside a card touches.
 4. `python3 gen_tl.py BUILD/voice.json BUILD/stage <avatar frames>`. In `stage.html` every element names its word: `data-c="para:word"`.
 5. `python3 mix.py BUILD` (needs `theme.mp3` in BUILD: MTG's song, never in the repo).
 6. `BUILD=... node render.js v|h test t1,t2 OUT`, then `range` for every frame; x264 CRF 18 with `mix.wav`.

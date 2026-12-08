@@ -13,7 +13,7 @@ LEAD = 0.9          # seconds of picture before the first word
 TAIL = 3.6          # the end card holds after the last word (MTG: about 3.4 s)
 GAP = 0.7           # pause between two paragraphs in a V3 take
 HOLD = {'find': 1.0, 'here': .4, 'lvl': .5, 'first': .5, 'count': .5, 'date': .4, 'reset': .4, 'res': .3, 'pay': .3, 'clicks': .3, 'day': .3,
-        'total': .3, 'when': .4, 'net': .3, 'line': .5, 'dyk1': .6, 'levels': .5, 'l1': .4, 'l2': .4, 'l3': .4, 'l4': .4, 'l5': .4, 'l6': .4,
+        'total': .3, 'when': .4, 'net': .3, 'line': .5, 'dyk1': .6, 'levels': .7, 'l1': .8, 'l2': .8, 'l3': .8, 'l4': .8, 'l5': .8, 'l6': .8,
         'l7': .6, 'dyk2': .4, 'honest': .6, 'stag': .5, 's1': .5, 's2': .5, 's3': .5, 'sres': .4, 'sall': .5, 'sbest': .4, 'good': .3, 'tips': .3,
         'all': .3, 'streams': .4, 'copy': .3, 'join': .8, 'recap': .4, 'next': .5, 'save': .2, 'teach': .2, 'pays': .3, 'quote': .4, 'nfa': .2,
         'thanks': .3, 'best': .3, 'welcome': .1, 'what': .2, 'outline': .2, 'pause': .2, 'map': .4}

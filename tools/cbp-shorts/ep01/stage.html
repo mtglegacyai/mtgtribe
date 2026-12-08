@@ -167,7 +167,7 @@ body.v{width:1080px;height:1920px}body.h{width:1920px;height:1080px}
   </div>
   <!-- 2 traffic: real people on your link, clicks, leads, sign-ups -->
   <div class="sc" id="s2" data-p="traffic">
-    <div class="chip cx" id="lnk" data-c="traffic:link"><span class="e">🔗</span>Your link</div>
+    <div class="chip cx" id="lnk" data-c="traffic:traffic"><span class="e">🔗</span>Your link</div>
     <div id="eyes"><i class="e" data-c="traffic:eyeballs" data-o="0">👀</i><i class="e" data-c="traffic:eyeballs" data-o=".08">🧑🏽</i><i class="e" data-c="traffic:eyeballs" data-o=".16">👩🏻</i><i class="e" data-c="traffic:eyeballs" data-o=".24">👨🏿</i><i class="e" data-c="traffic:eyeballs" data-o=".32">👩🏽</i><i class="e" data-c="traffic:eyeballs" data-o=".40">🧑🏻</i><i class="e" data-c="traffic:eyeballs" data-o=".48">👨🏾</i><i class="e" data-c="traffic:eyeballs" data-o=".56">👀</i></div>
     <div class="fn cx" id="f1" data-c="traffic:click"><span>CLICKS</span><small>a real person</small></div>
     <div class="fn cx" id="f2" data-c="traffic:leads"><span>LEADS</span><small>interested</small></div>
@@ -207,7 +207,7 @@ body.v{width:1080px;height:1920px}body.h{width:1920px;height:1080px}
   </div>
   <!-- 6 one account, three wins -->
   <div class="sc" id="s6" data-p="streams">
-    <div class="ctr O" id="sw" data-c="streams:income"><span class="cy">1 Account.</span> <span class="gd">3 Wins.</span></div>
+    <div class="ctr O" id="sw" data-c="streams:miss"><span class="cy">1 Account.</span> <span class="gd">3 Wins.</span></div>
     <div class="card wc" style="top:108px" data-c="streams:view"><span class="e">💵</span><b>Paid in USDT for the<br>ads you view</b><span class="win" data-c="streams:win">WIN</span></div>
     <div class="card wc" style="top:244px" data-c="streams:referrals"><span class="e">🤝</span><b>10% of the campaigns<br>your referrals buy</b><span class="win" data-c="streams:win#2">WIN</span></div>
     <div class="card wc" style="top:380px" data-c="streams:seen"><span class="e">📈</span><b>Your own offer<br>gets seen</b><span class="win" data-c="streams:win#3">WIN</span></div>
@@ -294,7 +294,7 @@ const POPS = [...document.querySelectorAll('[data-c]')].map(el => {
   const rot = el.id === 'stamp' ? 'rotate(12deg) ' : (el.classList.contains('win') ? 'rotate(-6deg) ' : '');
   return { el, t0: cue(el.dataset.c) + (+el.dataset.o || 0) - 0.1, cx, rot, f0: el.dataset.f0 === '1' };
 });
-const SC = [...document.querySelectorAll('.sc')].map(el => ({ el, a: F[el.dataset.p] - 0.15, b: next(el.dataset.p) + 0.3, last: el.dataset.p === PO[PO.length - 1] }));
+const SC = [...document.querySelectorAll('.sc')].map((el, k) => ({ el, a: k === 0 ? -1 : F[el.dataset.p] - 0.15, b: next(el.dataset.p) + 0.05, last: el.dataset.p === PO[PO.length - 1] }));
 // captions
 const cap = $('cap'); let capI = -1; const CU = cue('cta:clickbait');
 function captions(t) {
@@ -334,7 +334,10 @@ window.R = function (t) {
   captions(t);
   const f0 = t < 0.05;
   SC.forEach(s => css(s.el, (f0 && s.el.id === 's1') ? 1 : (s.last ? cl((t - s.a) / 0.35) : win(t, s.a, s.b))));
-  POPS.forEach(p => { const q = (f0 && p.f0) ? { o: 1, s: 1 } : pop(t, p.t0, 0.42); css(p.el, q.o, `${p.cx ? 'translateX(-50%) ' : ''}${p.rot}scale(${q.s})`); });
+  POPS.forEach(p => {
+    // the hook stays whole from the first frame (it is the preview); each part only punches on its word
+    const q = p.f0 ? { o: 1, s: 1 + 0.09 * Math.sin(Math.PI * cl((t - p.t0) / 0.45)) } : pop(t, p.t0, 0.42);
+    css(p.el, q.o, `${p.cx ? 'translateX(-50%) ' : ''}${p.rot}scale(${q.s})`); });
   document.querySelectorAll('.tile').forEach((el, k) => el.classList.toggle('on', t >= cue(el.dataset.c) && t < cue(el.dataset.c) + 1.2));
   liveScene(t);
   // the big address breathes once as it is said

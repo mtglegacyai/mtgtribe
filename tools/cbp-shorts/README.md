@@ -43,6 +43,7 @@ The website keeps the long explainers and the tutorials. These shorts exist to s
 4. `python3 gen_tl.py BUILD/voice.json BUILD/stage <avatar frames>`. In `stage.html` every element names its word: `data-c="para:word"`.
 5. `python3 mix.py BUILD` (needs `theme.mp3` in BUILD: MTG's song, never in the repo).
 6. `BUILD=... node render.js v|h test t1,t2 OUT`, then `range` for every frame; x264 CRF 18 with `mix.wav`.
+   The ranges must reach round(T x 30) frames (T from gen_tl.py): episode 1 v2 runs 102.6 s, so 3,079 frames, not 3,000.
 7. QA: speech to text, frames at full and phone size, no dashes, addresses right, nothing private.
    **Nothing overlaps or touches** (MTG, 8 Dec 2026: "make sure that nothing overlaps. Nothing is touching each other ... Everything
    has a nice space"): `BUILD=... node check_overlap.js` must say NOTHING OVERLAPS (every box of every scene, 10 px apart, in both sizes).

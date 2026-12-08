@@ -60,4 +60,8 @@ The website keeps the long explainers and the tutorials. These shorts exist to s
 
 1. **A Secret, Not A Business** (8 Dec 2026, 1:39): what traffic is (clicks, leads, sign-ups), whatever you promote, a TikTok live
    ends but ClickBaitPays runs 24/7, 1 account 3 wins, the teaser list, your own copy, the quote. v2 (MTG's notes, 8 Dec 2026): no
-   overlapping boxes, "leads" said right, "stokvel programs" and "smart contract platforms" added. Waiting for MTG's verdict.
+   overlapping boxes, "leads" said right, "stokvel programs" and "smart contract platforms" added. v3: the designed top-row cards.
+   **Approved by MTG (8 Dec 2026: "100% happy with version 3 ... we have the most powerful hook ... keep this momentum and just build on
+   it").** Posting pack: `ep01/POSTING-PACK.txt` (hooks to rotate, YouTube, Shorts, TikTok, Reels, Facebook, Pinterest, Telegram,
+   WhatsApp). Thumbnails in every shape: `tools/youtube-thumbnails/cbp-short-01/` (`node shoot.js OUT_DIR`). Every next episode gets
+   the same kit after MTG approves it.

@@ -41,7 +41,7 @@ next. Not before MTG says "go".
 
 ---
 
-**8 Dec 2026: every video in this lineup is live** (20 on the Videos page, plus the calculator tutorial). New videos only when MTG asks.
+**8 Dec 2026: every video in this lineup is live** (20 on the Videos page, the calculator tutorial included). New videos only when MTG asks.
 
 ## 2. The lineup in watch order (APPROVED by MTG, 22 Nov 2026, explainers E5 and E6 included)
 

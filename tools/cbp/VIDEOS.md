@@ -41,6 +41,8 @@ next. Not before MTG says "go".
 
 ---
 
+**8 Dec 2026: every video in this lineup is live** (20 on the Videos page, plus the calculator tutorial). New videos only when MTG asks.
+
 ## 2. The lineup in watch order (APPROVED by MTG, 22 Nov 2026, explainers E5 and E6 included)
 
 A member's journey: join and protect the account, look around, fund, first campaign, grow, cash out, help your team,
@@ -51,8 +53,8 @@ advertise more. The new Tutorial 1 moves the website's 7 tutorials up by one (re
 | T1 | Create your account and protect it | **covered by Explainer E2** "How to join ClickBaitPays" (live 3 Dec 2026, MTG's own registration form field by field) | nothing to record (MTG, 8 Dec 2026: "I've already created the how to register and join ClickBaitPays tutorial video") | join page |
 | T2 | Your back office: a quick tour | **LIVE 8 Dec 2026** (9:30, shown on the site as Tutorial 1; MTG: "Approved") | done, both sites, posting pack in mtg-studio | tutorials/back-office-tour |
 | T3 | How to deposit USDT (9:16) | MTG's phone recording "How Send USDT To CBP" (VALR, NOWPayments) | **LIVE 7 Dec 2026** as the website's Tutorial 2 (7:13, pre-approved by MTG in the recording: "push it live. Don't even wait for my approval"; picture: a parcel and its courier; sources in MTG's studio repo, `projects/clickbaitpays/videos/t2-deposit-usdt/`) | tutorials/deposit |
-| T4 | Your first campaign on a new level (Level 4) | E, plus the Preview clip from C | ready to script | tutorials/first-campaign |
-| T5 | Another campaign on a level you already activated | C | ready to script | tutorials/another-campaign |
+| T4 | Your first campaign on a new level (Level 4) | E, plus the Preview clip from C | **LIVE 29 Nov 2026** as the website's Tutorial 3 | tutorials/first-campaign |
+| T5 | Another campaign on a level you already activated | C | **LIVE 30 Nov 2026** as the website's Tutorial 4 | tutorials/another-campaign |
 | T6 | How to request a withdrawal (9:16) | MTG's phone recording of his withdrawal (BNB to VALR) | **LIVE 7 Dec 2026** as the website's Tutorial 5 (6:43, pre-approved by MTG in the recording: "put it live. Don't wait for my approval"; picture: the parcel from the deposit video, in reverse; VALR said "Valla"; sources in MTG's studio repo, `projects/clickbaitpays/videos/t5-withdraw/`) | tutorials/withdraw |
 | T7 | How to Pay It Forward (9:16) | D | **LIVE 29 Nov 2026** (4:58, approved by MTG; sources in MTG's studio repo) | tutorials/pay-it-forward |
 | T8 | How to create a Login Ad (16:9) | B | **LIVE 29 Nov 2026** as the website's Tutorial 6 (5:14, v2 approved by MTG: "perfect, approved, put it live"; sources in MTG's studio repo) | tutorials/login-ad |
@@ -61,10 +63,10 @@ Explainers (16:9, 60 to 120 seconds, motion graphics and MTG's voice, nothing to
 
 | # | Explainer | Page |
 |---|---|---|
-| E1 | Got a link? Get it seen (the traffic source, the programs, MTG's BellverCards story, three streams) | promote-your-link |
-| E2 | How to join ClickBaitPays (free, a member's link, the house rules) | join |
-| E3 | Levels, activation and earnings (the staircase, $13 to $2,400, once per level) | levels |
-| E4 | The 12 + 7 timeline (12 click days, 7-day hold, Available Balance) | timeline |
+| E1 | Got a link? Get it seen (the traffic source, the programs, MTG's BellverCards story, three streams): **LIVE 30 Nov 2026** | promote-your-link |
+| E2 | How to join ClickBaitPays (free, a member's link, the house rules): **LIVE 3 Dec 2026** | join |
+| E3 | Levels, activation and earnings (the staircase, $13 to $2,400, once per level): **LIVE 6 Dec 2026** | levels |
+| E4 | The 12 + 7 timeline (12 click days, 7-day hold, Available Balance): **LIVE 7 Dec 2026** | timeline |
 | E5 | Get this website (your link on every Join button, pay only if you like it): **LIVE 7 Dec 2026** (5:37, approved by MTG, `e5` in build.py; not on buyers' copies) | cbpcopy |
 | Staggering | Staggering, explained simply (the garden, days 1, 8 and 15, always one running; MTG asked for it first, 7 Dec 2026): **LIVE 7 Dec 2026** (5:48, `e6` in build.py, sources in MTG's studio repo) | compensation-plan |
 | E7 | Is ClickBaitPays legit? Judge it as a traffic source: **LIVE 7 Dec 2026** (5:32, pre-approved by MTG, `e7` in build.py, sources in MTG's studio repo; its next video is E5) | is-clickbaitpays-legit |

@@ -80,7 +80,10 @@ Every button there goes to `/prenet/#claim`, so every reader can still leave the
   project areas), ranks (13, three careers), countries (3 Dec 2026), 12 questions, sources.
 - Videos: the intro (2:54) in the hero; PRENET's 6:48 "What is Prenet" explainer in #what (MTG, 6 Dec 2026: "insert it exactly where it
   will make sense"; `prenet-what-is-prenet.mp4` and `-1080p.mp4` on R2 bitcoinwealth-media/prenet/, cover from its own frame at 6:04,
-  `src/whatisprenet-still.jpg`, drawn by `covers.clean_cover('whatisprenet')`); and PRENET's explainer (4:12, `prenet-how-it-works.mp4` on R2 bitcoinwealth-media/prenet/, uploaded
+  `src/whatisprenet-still.jpg`, drawn by `covers.clean_cover('whatisprenet')`); PRENET's 10:10 film "One Community. Infinite Worlds." in #next after the 4 Sleeping Giants (MTG, 8 Dec 2026, pre-approved;
+  `prenet-one-community-infinite-worlds.mp4`, 720p like the original, on R2; cover `prenet-worlds-cover-*` redrawn 8 Dec 2026 at MTG's request ("boring ... the beautiful brown lady"):
+  the woman holding the PRENET phone (9:38) on the left, the galaxy wall, the film's purple portal where the play button lands, three world
+  windows (AI Studio, Health with PAIOS, Travel); source `tools/prenet/worlds-cover/cover.html`); and PRENET's explainer (4:12, `prenet-how-it-works.mp4` on R2 bitcoinwealth-media/prenet/, uploaded
   3 Dec 2026, 848x480 like the original), each with key moments (time buttons, `?t=63#v-intro` opens it there). The capture page
   keeps only the teaser in its structured data and sitemap entry (with 6 key moments, `?t=` works there too): each video is
   listed once, where it is the main thing.

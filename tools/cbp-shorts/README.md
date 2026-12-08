@@ -1,0 +1,51 @@
+# ClickBaitPays shorts: one short teaser a day for the socials (MTG, 8 Dec 2026)
+
+MTG: "I've been loving the explainer videos we've been making for Prenet, where my avatar is there, at the top of the video ... create
+the similar explainer videos for clickbait pays. I do not want to take my step-by-step tutorial videos and my normal explainer videos
+and post them on the socials. I want them to stay on my website ... 1 to 2 minutes ... more like teasers ... point the traffic to my
+clickbaitpaysus.com website ... churn out these videos on a daily basis ... let's do the first one right now ... if I like it, then
+we'll just build on that."
+
+The website keeps the long explainers and the tutorials. These shorts exist to send people to https://clickbaitpaysus.com.
+
+## The format (episode 1 is the reference until MTG says otherwise)
+
+- **60 to 120 seconds**, one or two topics from the world of traffic, leads and marketing (what traffic is, clicks, leads, conversions,
+  real eyeballs, campaigns that run while you sleep), even when the topic is not on the website. **Tease, never teach it all:** name
+  the deeper things (campaigns, Login Ads, staggering, the 7 levels, the calculators) and send people to the website for them.
+- **Every episode names:** MTG's income streams in his order (Bellver Cards, PRENET, MoveMint, Bitcoin Wealth, JetUP, Aureus Alliance;
+  spoken "Bellver Cards, Prenet, Move Mint, Bitcoin Wealth, Jet Up, Aureus Alliance") and the categories (network marketing, MLM and
+  affiliate programs, digital products, stokvels said "stock-fells", your own business); ClickBaitPays is a traffic source AND an
+  income stream with streams inside it (paid for the ads you view, 10% of the campaigns your referrals buy): win, win, win;
+  sign-ups are never promised (one calm line); the website copy (clickbaitpaysus.com/yourname, your link on every button).
+- **Calls to action, like the website explainers:** clickbaitpaysus.com said at least twice ("clickbait pays us dot com"), big on
+  screen the moment he says it and to the last frame; "Got a link? Get it seen."; the series quote "One ad. The right person. The
+  right time." (tools/cbp/VIDEOS.md, SERIES_QUOTE). No WhatsApp group line (the job is traffic to the website).
+- **MTG on camera:** HeyGen look "MTG Blazer Profile (talking head)" `31b9f6af40d5d3878589f987658bcf64` on Avatar 6 (the default
+  engine), `create_video_from_avatar` with the voice file as `audioUrl`, 1:1, 1080p. One square render makes both sizes.
+- **Voice:** MTG Master Voice V3 only, one request with word timestamps (no model override, no break tags). Credits per episode: one
+  speech request plus one avatar render of the same length.
+- **Look:** ClickBaitPays' own (cbp.css): deep purple night (#080015), neon cyan #00e5ff and magenta #ff00ff, gold for wins,
+  Orbitron for headlines, Poppins for words, the ClickBaitPays disc logo top left, the small clickbaitpaysus.com pill top right,
+  MTG in a circle with a turning cyan, magenta and gold rim, a neon floor grid. Captions: cyan key words, the address as a cyan pill.
+- **Sound:** the PRENET explainers' mix (`mix.py`): his voice at -16 LUFS, "They Call Me MTG" in full under the end (51 s, -29 LUFS,
+  +3 dB after his last word), the four signature sounds on the cues, master -14 LUFS. The slogan is on the end card, never in his voice.
+- **Thumbnails, hooks, descriptions and the posting pack come after MTG approves an episode.** MTG posts on Pinterest too now.
+
+## Build (per episode, `epNN/`)
+
+1. `script.py` (the paragraphs) and `cues.py` (how words show in captions, key words, the sounds). V3 with word timestamps: save
+   `voice.json` (`{"words": [[w, a, b], ...]}`) and `voice.wav` in a build folder outside the repo.
+2. Avatar render from the same audio URL; `avatar.mp4` into the build folder; `bash frames.sh avatar.mp4 BUILD/stage/av` (check the
+   ceiling rows stay clean: no hair above row 10).
+3. `BUILD/stage/`: `stage.html`, `fonts/` (Orbitron.ttf, Poppins-ExtraBold.ttf, Poppins-Black.ttf), `logo-disc-256.webp`,
+   `mtg-tribe-logo.webp`, `s/` (the stream tiles from `cbp/assets/s/`).
+4. `python3 gen_tl.py BUILD/voice.json BUILD/stage <avatar frames>`. In `stage.html` every element names its word: `data-c="para:word"`.
+5. `python3 mix.py BUILD` (needs `theme.mp3` in BUILD: MTG's song, never in the repo).
+6. `BUILD=... node render.js v|h test t1,t2 OUT`, then `range` for every frame; x264 CRF 18 with `mix.wav`.
+7. QA: speech to text, frames at full and phone size, no dashes, addresses right, nothing private.
+
+## Episodes
+
+1. **A Secret, Not A Business** (8 Dec 2026, 1:39): what traffic is (clicks, leads, sign-ups), whatever you promote, a TikTok live
+   ends but ClickBaitPays runs 24/7, 1 account 3 wins, the teaser list, your own copy, the quote. Waiting for MTG's verdict.

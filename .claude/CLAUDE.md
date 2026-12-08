@@ -585,6 +585,12 @@ How to buy Canton Coin, step by step:
   @joinmtgtribe) stays on one line. Links carry no trailing slash.
 - Emoji bullets for the "In this report" list, the risk line, then his signature (Let's Get This Crypto! 💪, Crypto-Regards,
   MTG 👑 | Your Digital Architect), hashtags last.
+- **Pinterest is one of MTG's platforms, and every posting pack follows his order (MTG, 8 Dec 2026):** "Each and every single time I ask
+  you to create a thumbnail, a hook, a description, CTA, hashtags ... for any video, for any project ... give them to me in this order":
+  1 TikTok, 2 Pinterest, 3 Facebook, 4 Telegram status, 5 Instagram, 6 YouTube. First the thumbnails for all six (numbered files: TikTok
+  9:16 cover; Pinterest 2:3 pin, 1000 x 1500; Facebook Reels 9:16 cover; Telegram status 9:16; Instagram Reels 9:16 cover with its 3:4 grid
+  middle safe; YouTube 16:9 thumbnail), then per platform in the same order: hook, description, call to action, hashtags (Pinterest: pin
+  title, description with search keywords, destination link). Reference: tools/prenet-official-posts/three-people/.
 - **Check mark bullets are always ✔️** (MTG, 3 Dec 2026: "My favourite check mark for bulleted list is this ✔️"), never ✅ or
   other ticks: in every post, caption, description, prospect reply and client message.
 

@@ -113,7 +113,7 @@ COPY = {
 
 def visual(key):
     if key == 'landing':
-        return (f'<div class="vis fan"><img src="{cov("welcome", 480)}" alt=""><img src="{cov("strategy", 480)}" alt=""><img src="{cov("backoffice", 480)}" alt="">'
+        return (f'<div class="vis fan"><img src="{cov("welcome", 480)}" alt=""><img src="{cov("strategy", 480)}" alt=""><img src="{cov("t1", 480)}" alt="">'
                 '<span class="n" style="left:-18px;top:-14px">1</span><span class="n" style="left:92px;top:78px">2</span><span class="n" style="left:202px;top:170px">3</span></div>')
     if key == 'streams':
         b = os.path.join(ROOT, 'tools', 'cbp', 'brand', 'streams')
@@ -127,7 +127,7 @@ def visual(key):
                 f'<img src="{b64(os.path.join(b, "movemint-tile.webp"), "image/webp")}" style="position:absolute;left:236px;top:140px;width:178px;transform:rotate(-4deg);{sh}" alt="">'
                 f'<img src="{b64(os.path.join(ROOT, "tools", "cbp", "brand", "mtg-photo-256.webp"), "image/webp")}" style="position:absolute;left:52px;bottom:4px;width:112px;height:112px;border-radius:50%;box-shadow:0 0 0 4px #ffd866,0 0 30px rgba(255,216,102,.5)" alt=""></div>')
     if key == 'videos':
-        return '<div class="vis grid4">' + ''.join(f'<img src="{cov(c, 480)}" alt="">' for c in ['welcome', 'strategy', 'backoffice', 'qa']) + '</div>'
+        return '<div class="vis grid4">' + ''.join(f'<img src="{cov(c, 480)}" alt="">' for c in ['welcome', 'strategy', 't1', 'qa']) + '</div>'
     if key == 'tutorials':
         return '<div class="vis list">' + ''.join(f'<div class="row"><i>{i + 1}</i>{build.NAVD[k][2]}</div>' for i, k in enumerate(['t1', 't2', 't3', 't4', 't5', 't6', 't7'])) + '</div>'
     if key == 'calc':

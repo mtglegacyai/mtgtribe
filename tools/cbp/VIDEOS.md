@@ -48,7 +48,7 @@ advertise more. The new Tutorial 1 moves the website's 7 tutorials up by one (re
 
 | # | Video | Source | Status | Page |
 |---|---|---|---|---|
-| T1 | Create your account and protect it | **to record** (new) | waiting for recording | new tutorial page |
+| T1 | Create your account and protect it | **covered by Explainer E2** "How to join ClickBaitPays" (live 3 Dec 2026, MTG's own registration form field by field) | nothing to record (MTG, 8 Dec 2026: "I've already created the how to register and join ClickBaitPays tutorial video") | join page |
 | T2 | Your back office: a quick tour | **LIVE 8 Dec 2026** (9:30, shown on the site as Tutorial 1; MTG: "Approved") | done, both sites, posting pack in mtg-studio | tutorials/back-office-tour |
 | T3 | How to deposit USDT (9:16) | MTG's phone recording "How Send USDT To CBP" (VALR, NOWPayments) | **LIVE 7 Dec 2026** as the website's Tutorial 2 (7:13, pre-approved by MTG in the recording: "push it live. Don't even wait for my approval"; picture: a parcel and its courier; sources in MTG's studio repo, `projects/clickbaitpays/videos/t2-deposit-usdt/`) | tutorials/deposit |
 | T4 | Your first campaign on a new level (Level 4) | E, plus the Preview clip from C | ready to script | tutorials/first-campaign |

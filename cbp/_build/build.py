@@ -302,7 +302,7 @@ SEO = {
     't7': ('How to Pay It Forward on ClickBaitPays: Send to a Member',
            'Pay It Forward on ClickBaitPays: send funds from your Available Balance to another member. Check the username twice, add a message, confirm with your PIN.'),
     'videos': ('ClickBaitPays Videos: Overview, Strategy, Tutorials and Q&A',
-               'Every ClickBaitPays video in one place: the welcome video, income strategy, back office walkthrough, the full presentation, the live Q&A and the tutorials.'),
+               'Every ClickBaitPays video in one place: the welcome video, income strategy, the full presentation, the live Q&A and the tutorials.'),
     'legit': ('Is ClickBaitPays Legit? A Member\'s Honest Look (2026)',
               'Is ClickBaitPays legit or a scam? What it is, where the pay comes from, what MTG sees in his own account, and how to check it yourself with a small start.'),
     'faq': ('ClickBaitPays FAQ: Straight Answers to the Top Questions',
@@ -555,9 +555,9 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 # The videos each page plays, described to search engines (schema.org VideoObject), so they can show in video results
 # (MTG, 26 Nov 2026: "higher rankings on search engines, AI searches/mentions"). The sitemap lists each video once, on the
 # page where it is the main thing (SITEMAP_VIDEOS). uploadDate: the day the files went up on ClickBaitPays' own Cloudflare.
-PAGE_VIDEOS = {'landing': ['welcome', 'strategy', 'backoffice'], 'what': ['welcome'], 'plan': ['strategy', 'e6'], 'how': ['presentation'],
-               'legit': ['e7', 'qa'], 'faq': ['qa'], 'grow': ['e1'], 'join': ['e2'], 'levels': ['e3'], 'timeline': ['e4'], 'copy': ['e5'], 'home': ['tour'], 'calc': ['calc'], 'videos': ['tour', 'calc', 'welcome', 'e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'strategy', 'backoffice', 'presentation', 'qa', 't1', 't2', 't3', 't4', 't5', 't6', 't7'], 't1': ['t1'], 't2': ['t2'], 't3': ['t3'], 't4': ['t4'], 't5': ['t5'], 't6': ['t6'], 't7': ['t7'], 'tutorials': ['t1', 't2', 't3', 't4', 't5', 't6', 't7']}
-SITEMAP_VIDEOS = {'landing': ['welcome', 'backoffice'], 'home': ['tour'], 'calc': ['calc'], 'grow': ['e1'], 'join': ['e2'], 'levels': ['e3'], 'timeline': ['e4'], 'copy': ['e5'], 'plan': ['strategy', 'e6'], 'how': ['presentation'], 'legit': ['e7', 'qa'], 't1': ['t1'], 't2': ['t2'], 't3': ['t3'], 't4': ['t4'], 't5': ['t5'], 't6': ['t6'], 't7': ['t7']}
+PAGE_VIDEOS = {'landing': ['welcome', 'strategy', 't1'], 'what': ['welcome'], 'plan': ['strategy', 'e6'], 'how': ['presentation'],
+               'legit': ['e7', 'qa'], 'faq': ['qa'], 'grow': ['e1'], 'join': ['e2'], 'levels': ['e3'], 'timeline': ['e4'], 'copy': ['e5'], 'home': ['tour'], 'calc': ['calc'], 'videos': ['tour', 'calc', 'welcome', 'e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'strategy', 'presentation', 'qa', 't1', 't2', 't3', 't4', 't5', 't6', 't7'], 't1': ['t1'], 't2': ['t2'], 't3': ['t3'], 't4': ['t4'], 't5': ['t5'], 't6': ['t6'], 't7': ['t7'], 'tutorials': ['t1', 't2', 't3', 't4', 't5', 't6', 't7']}
+SITEMAP_VIDEOS = {'landing': ['welcome'], 'home': ['tour'], 'calc': ['calc'], 'grow': ['e1'], 'join': ['e2'], 'levels': ['e3'], 'timeline': ['e4'], 'copy': ['e5'], 'plan': ['strategy', 'e6'], 'how': ['presentation'], 'legit': ['e7', 'qa'], 't1': ['t1'], 't2': ['t2'], 't3': ['t3'], 't4': ['t4'], 't5': ['t5'], 't6': ['t6'], 't7': ['t7']}
 VIDEO_UPLOADED = '2026-11-22T12:00:00+02:00'
 VIDEO_ABOUT = {
     'welcome': 'MTG\'s welcome to ClickBaitPays: what the platform is, who it is for, how any link gets seen by real people and how a click turns into USDT.',
@@ -1030,8 +1030,8 @@ def p_landing():
  <p class="flow-more"><a class="btn btn-gold ring" href="{page_link('grow', here)}">{ic('mega')}<span>See How To Promote Your Link</span></a></p>
 </div></section>
 <section class="more rv" aria-labelledby="more-h"><div class="wrap">
- <div class="more-head"><h2 id="more-h">Then these two, and you know it all</h2><p>The compensation plan, then the back office. About 20 minutes together.</p></div>
- <div class="vgrid">{vid('strategy', here, num='2')}{vid('backoffice', here, num='3')}</div>
+ <div class="more-head"><h2 id="more-h">Then these two, and you know it all</h2><p>The compensation plan, then MTG's own back office, page by page. About 17 minutes together.</p></div>
+ <div class="vgrid">{vid('strategy', here, num='2')}{vid('t1', here, num='3')}</div>
 </div></section>
 <section class="proof rv" aria-label="MTG's own story"><div class="wrap">{story(here)}</div></section>
 <section class="streams-land"><div class="wrap">{streams_band(here)}</div></section>
@@ -1346,8 +1346,8 @@ def p_tut(key):
 
 
 def p_videos(here):
-    now = ''.join(vrow(k, here) for k in ['tour', 'calc', 'welcome', 'e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'strategy', 'backoffice', 'presentation', 'qa', 't1', 't2', 't3', 't4', 't5', 't6', 't7'])
-    return (phead('videos', here, 'Every ClickBaitPays video', '21 to watch today, with MTG\'s step-by-step tutorials, and more tutorials and explainers as they arrive.')
+    now = ''.join(vrow(k, here) for k in ['tour', 'calc', 'welcome', 'e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'strategy', 'presentation', 'qa', 't1', 't2', 't3', 't4', 't5', 't6', 't7'])
+    return (phead('videos', here, 'Every ClickBaitPays video', '20 to watch today, with MTG\'s step-by-step tutorials, and more tutorials and explainers as they arrive.')
             + sec('Watch now', f'<div class="vrows">{now}</div>',
                   lead=f'More on the <a href="{CBP_YT}" target="_blank" rel="noopener">ClickBaitPays Us YouTube channel</a>.'))
 
@@ -1499,7 +1499,7 @@ def sitemap():
                 f'<video:content_loc>{esc(media(code))}</video:content_loc><video:duration>{v["secs"]}</video:duration>'
                 f'<video:publication_date>{v.get("up", VIDEO_UPLOADED)}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>')
     vs = lambda k: ''.join(video(c) for c in SITEMAP_VIDEOS.get(k, []))
-    urls = [(SITE + BASE, img('welcome') + img('strategy') + img('backoffice') + vs('landing'))]
+    urls = [(SITE + BASE, img('welcome') + img('strategy') + img('t1') + vs('landing'))]
     urls += [(SITE + prod_url(p), (img(vids[k]) if k in vids else '') + vs(k)) for k, p, *_ in NAV]
     body = ''.join(f'<url><loc>{u}</loc><lastmod>{TODAY}</lastmod>{i}</url>' for u, i in urls)
     return (f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
@@ -1511,14 +1511,14 @@ def llms():
     pages = '\n'.join(f'- [{label}]({SITE}{prod_url(p)}): {SEO[k][1]}' for k, p, label, *_ in NAV)
     where = {c: k for k, cs in SITEMAP_VIDEOS.items() for c in cs}
     vlist = '\n'.join(f'- [{V[c]["title"]}]({SITE}{BASE if where[c] == "landing" else prod_url(NAVD[where[c]][1])}) ({mmss(V[c]["secs"])}): {VIDEO_ABOUT[c]}'
-                      for c in ['tour', 'calc', 'welcome', 'e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'strategy', 'backoffice', 'presentation', 'qa', 't1', 't2', 't3', 't4', 't5', 't6', 't7'] if c in where)
+                      for c in ['tour', 'calc', 'welcome', 'e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'strategy', 'presentation', 'qa', 't1', 't2', 't3', 't4', 't5', 't6', 't7'] if c in where)
     return f'''# ClickBaitPays Guide by MTG ({SITE_LABEL})
 
 > An independent, plain-English guide to ClickBaitPays (clickbaitpays.me), a paid-to-click advertising platform: members buy ad campaigns to advertise their own link and are paid in USDT for viewing other members' ads. By MTG (MusaTheGiant), "Your Digital Architect", an active member. Education only, not official ClickBaitPays material, not financial advice. Figures checked {CHECKED}.
 
 ## Start here
 
-- [ClickBaitPays in 3 videos]({SITE}{BASE}): Welcome to ClickBaitPays, the income strategy and the back office walkthrough, then the dashboard.
+- [ClickBaitPays in 3 videos]({SITE}{BASE}): Welcome to ClickBaitPays, the income strategy and MTG's back office tour, then the dashboard.
 
 ## Videos (free to watch, each on the page named)
 

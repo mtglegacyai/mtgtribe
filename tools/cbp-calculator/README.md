@@ -39,4 +39,4 @@ page changes, re-record the screen with that take: no new credits.
 
 ## Status
 
-Made 8 Dec 2026, sent to MTG for his preview. Not on the website until he approves.
+Made 8 Dec 2026. Approved by MTG the same day ("Approved, put it live on the website") and live since 8 Dec 2026: `calculator-tutorial.mp4` (720 x 1280) and `calculator-tutorial-1080p.mp4` on Cloudflare R2 (media.clickbaitpaysus.com/videos/), video key `calc` in `cbp/_build/build.py`. It sits at the top of the calculator page (clickbaitpaysus.com/calculator, mtgtribe.com/cbp/calculator) as a wide cover in the laptop (`assets/v/calc.webp`, from `covers.py calc`) and plays in the pop-up's phone (`assets/v/calc-v.webp`, the poster from `thumb/`), in the video library, and under Plan before you spend on the tutorials page. Thumbnails: `cd thumb && node shoot.js OUT 1080x1920 1920x1080 1280x720 1200x628 1080x1080 1080x1350 poster`.

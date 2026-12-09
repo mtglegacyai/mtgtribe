@@ -166,8 +166,8 @@ const OV = cue('proof:over'), TH = cue('proof:thousand');
 function extras(t) {
   const a = eo((t - (OV - 0.05)) / (TH + 0.35 - OV)); $('n115').textContent = (Math.round(115000 * a / 100) * 100).toLocaleString('en-US') + (a > 0.999 ? '+' : '');
   const bp = $('bpill'), CL = cue('cta:claim'), hb = 1 + 0.03 * Math.pow(Math.max(0, Math.sin((t % 1.4) / 1.4 * Math.PI * 2)), 6);
-  bp.style.opacity = (1 - cl((t - (F.cta - 0.2)) / 0.3)).toFixed(3); bp.style.transform = `translateX(-50%) scale(${hb.toFixed(4)})`;
-  $('brow').style.opacity = bp.style.opacity;
+  bp.style.opacity = (1 - cl((t - (cue('cta:mtg') - 0.3)) / 0.3)).toFixed(3); bp.style.transform = `translateX(-50%) scale(${hb.toFixed(4)})`;
+  $('brow').style.opacity = (1 - cl((t - (F.cta - 0.2)) / 0.3)).toFixed(3);
 }
 const av = $('av'); let avF = -1; const AVN = TL.avn || 1;
 window.R = function (t) {

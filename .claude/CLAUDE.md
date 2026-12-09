@@ -98,6 +98,13 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
   Oriva, PIOS). MTG will send more material and videos on each project: update GIANTS, NEX (the detail cards) and the FAQ, then rebuild.
 - **The count on /prenet stays 100,000+** (MTG, 3 Dec 2026, when his back office showed about 92,900: "I'm confident that by the end
   of this week, that number will be over 100,000 users. So leave it like that."). Do not raise it again.
+- **PRENET guide copies for his partners (MTG, 9 Dec 2026: "create a copy of ... what-is-prenet with his referral link, but that doesn't
+  link back to my prenet capture page"; "Put it live"):** `prenet/_build/clone.py <slug>` with `prenet/_build/clients/<slug>.json` (name,
+  ref, optional whatsapp and photo) writes mtgtribe.com/prenet/<slug>/ from his built guide: every Join button opens their PRENET link, their
+  name and initial (or photo), MTG's own numbers, rank and quote made neutral, no MTG TRIBE, dashboard, group or privacy links, noindex and
+  no structured data or sitemap (never competes with his guide), one "Get Your Own PRENET Page" link to his WhatsApp. Rebuild every copy
+  after a guide change. First: Niranjan (prenetind, +91 WhatsApp, live 9 Dec 2026). His goal: 1,000 direct partners by 31 Jan 2027
+  (`tools/prenet/GOAL-1000.md`); the offer "join through MTG, get your own PRENET website free" serves it.
 - **PRENET posts (MTG, 3 Dec 2026: "do what is best ... use your intuition"):** short 9:16 videos without voice, one a day, one true
   proof point each, posting pack per platform with `?utm_source=` links. Kit, rules and the post list: `tools/prenet-posts/README.md`.
   What the back office shows (rules, ranks, his numbers): `tools/prenet/BACKOFFICE.md`. **Sound (MTG, 3 Dec 2026):** the soft rain soundtrack (`mix.py`'s default, no beat), at half the volume of the first try (-24 LUFS), and a soft sound effect for every single thing that appears (`sfx.py`, `pN/sfx.json`); he disliked the loud music. PRENET forbids income talk: never money.
@@ -585,6 +592,16 @@ How to buy Canton Coin, step by step:
   @joinmtgtribe) stays on one line. Links carry no trailing slash.
 - Emoji bullets for the "In this report" list, the risk line, then his signature (Let's Get This Crypto! 💪, Crypto-Regards,
   MTG 👑 | Your Digital Architect), hashtags last.
+- **Pinterest is one of MTG's platforms, and every posting pack follows his order (MTG, 8 Dec 2026):** "Each and every single time I ask
+  you to create a thumbnail, a hook, a description, CTA, hashtags ... for any video, for any project ... give them to me in this order":
+  1 TikTok, 2 Pinterest, 3 Facebook, 4 Telegram status, 5 Instagram, 6 YouTube. First the thumbnails for all six (numbered files: TikTok
+  9:16 cover; Pinterest 2:3 pin, 1000 x 1500; Facebook Reels 9:16 cover; Telegram status 9:16; Instagram Reels 9:16 cover with its 3:4 grid
+  middle safe; YouTube 16:9 thumbnail), then per platform in the same order: hook, description, call to action, hashtags (Pinterest: pin
+  title, description with search keywords, destination link). Reference: tools/prenet-official-posts/three-people/.
+- **TikTok must not delete his videos (MTG, 9 Dec 2026, after TikTok removed a ClickBaitPays short):** TikTok cuts and captions carry no
+  earning or income words, no "paid to view ads", no recruiting or pay-plan language (referrals, downline, spillover, Matrix, Binary,
+  Unilevel), no #MLM or #NetworkMarketing, links only as "link in bio". Every video is new (no repeated angle or hook) and teases toward
+  the website. Details: `tools/prenet-shorts/README.md`, "Standing rules".
 - **Check mark bullets are always ✔️** (MTG, 3 Dec 2026: "My favourite check mark for bulleted list is this ✔️"), never ✅ or
   other ticks: in every post, caption, description, prospect reply and client message.
 

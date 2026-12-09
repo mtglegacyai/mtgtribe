@@ -16,6 +16,8 @@ V = {
                 chip=('🌍', '100K+ Already Joined', '229 COUNTRIES · FREE TO JOIN'), vtitle=('When Will You', 'Join?')),
  'intro': dict(pill='OFFICIAL INTRO', l1='Stop Starting', l2='From Zero', s1=160, s2=228, img='intro.jpg', pos='62% 40%',
                chip=('🏗️', 'Build Once', "CONNECT TO WHAT'S NEXT"), vtitle=('Stop Starting', 'From Zero')),
+ 'what': dict(pill='OFFICIAL EXPLAINER', l1='What Is', l2='PRENET?', s1=170, s2=280, img='mirror.jpg', pos='70% 50%',
+              chip=('🔁', 'Never Start From Zero', "BUILD ONCE · CONNECT TO WHAT'S NEXT"), vtitle=('What Is', 'PRENET?')),
  'how': dict(pill='HOW IT WORKS', l1='1 Free Sign-Up', l2='4 Teams', s1=150, s2=300, img='city.jpg', pos='50% 50%', tiles=True,
              chip=('✔️', 'Placed In All 4 At Once', 'MATRIX · GLOBAL LINE · UNILEVEL · BINARY'), vtitle=('1 Free Sign-Up', '4 Teams')),
 }

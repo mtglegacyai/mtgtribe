@@ -49,3 +49,10 @@ highlight the importance of getting started as soon as possible")
    MTG, 9 Dec 2026: "that is powerful ... I really love it ... you killed it." Used up: the launch queue, 100,000+/14 days/229 countries,
    back to zero, mirroring, the 4 structures, the giants and phases, 64,863, opt-in toggles. Not TikTok-safe as is (the 4 structures and
    "people you never invited", spillover in the questions): a TikTok cut drops those paragraphs.
+2. **I Just Got Promoted** (9 Dec 2026, 1:15): MTG reached Leader, level 4 of 13 (his screenshots of 9 Dec). The hook (promoted, no boss,
+   no interview, didn't cost a thing), the gold 04 medal, the climb Fusor to Leader in 17 days, his rank card as proof, a quick reminder
+   (free community, network first, a rank is recognition), 85,440 joined after him (about 5,000 a day), 92,937 to 115,356 members in 6 days,
+   Diamond next and the ranks up to Apex, the loops (what each rank takes, the 3 careers: the guide's ranks section), "Everyone starts at
+   level 1". TikTok-safe as is (script.py checks the banned words). MTG first got a silent text post for this (tools/prenet-posts/p02) and
+   said he wanted a short like this one: "I thought you'd create a shorts video similar to the first one". Used up: the promotion, the climb,
+   85,440 and the 6-day growth.

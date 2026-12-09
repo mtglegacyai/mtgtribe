@@ -585,6 +585,10 @@ How to buy Canton Coin, step by step:
   @joinmtgtribe) stays on one line. Links carry no trailing slash.
 - Emoji bullets for the "In this report" list, the risk line, then his signature (Let's Get This Crypto! 💪, Crypto-Regards,
   MTG 👑 | Your Digital Architect), hashtags last.
+- **Every posting pack goes IN THE CHAT, never only as a file** (MTG, 9 Dec 2026: "I want to be able to copy the text, the heading, the
+  hooks, the descriptions, and everything right from the chat here. Don't put it on the text document ... Keep this in your memory").
+  Paste every title, hook, description, caption, tags line and message straight into the reply, each in its own plain-text code block
+  so he can copy it with one tap, platform by platform. A file copy in the repo is fine as a record, but never instead of the chat.
 - **Check mark bullets are always ✔️** (MTG, 3 Dec 2026: "My favourite check mark for bulleted list is this ✔️"), never ✅ or
   other ticks: in every post, caption, description, prospect reply and client message.
 

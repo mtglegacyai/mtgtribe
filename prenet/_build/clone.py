@@ -5,7 +5,7 @@ https://mtgtribe.com/prenet/what-is-prenet/ with his referral link, but that doe
 python3 prenet/_build/clone.py <slug>     writes prenet/<slug>/index.html and prenet/<slug>/og.jpg (mtgtribe.com/prenet/<slug>/)
 
 Each person is one file, prenet/_build/clients/<slug>.json: {"slug", "name", "ref": "https://prenet.world/ref/<their username>",
-"whatsapp": "" (digits with country code, only if they agree), "photo": false (true: prenet/<slug>/photo-96.webp, from them, never
+"whatsapp": "" (digits with country code, only if they agree: the menu, the sponsor card, the FAQ and the footer open it with a ready message), "photo": false (true: prenet/<slug>/photo-96.webp, from them, never
 taken from their WhatsApp)}. First copy: Niranjan (prenetind), 9 Dec 2026.
 
 The copy is MTG's built guide (prenet/what-is-prenet/index.html, so every change to MTG's guide reaches every copy on its next run), with
@@ -47,6 +47,7 @@ def build(slug):
     own = (f'https://wa.me/{MTG_WA}?text=' + 'Hi%20MTG%2C%20I%20saw%20' + re.sub(r'\W', '', C['name']) +
            '%27s%20PRENET%20page%20and%20I%20would%20like%20my%20own%20PRENET%20page%20like%20it.')
     R = f'href="{ref}" rel="sponsored noopener"'
+    WA = (f'https://wa.me/{wa}?text=' + 'Hi%20' + re.sub(r'\W', '', C['name']) + '%2C%20I%20saw%20your%20PRENET%20page%20and%20I%20have%20a%20question.') if wa else ''
     s = open(GUIDE).read()
 
     # ---- head: never in search, their name, their preview
@@ -72,7 +73,7 @@ def build(slug):
     s = swap(s, '<a class="home" href="/prenet/" aria-label="MTG\'s PRENET page">', f'<a class="home" href="#intro" aria-label="{name}\'s PRENET guide">')
     s = swap(s, r'<span class="inv"><img src="/assets/tribe/mtg-face-200\.webp\?v=\w+" width="28" height="28" alt=""><span class="it">Invited By </span><b>MTG</b></span>',
              f'<span class="inv">{disc(name, 28, photo, slug)}<span class="it">Invited By </span><b>{name}</b></span>', regex=True)
-    s = swap(s, r'<a class="da wa" href="/group/".*?</a>', (f'<a class="da wa" href="https://wa.me/{wa}" target="_blank" rel="noopener" style="--i:14"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg><span>WhatsApp {name}</span></a>' if wa else ''), regex=True)
+    s = swap(s, r'<a class="da wa" href="/group/".*?</a>', (f'<a class="da wa" href="{WA}" target="_blank" rel="noopener" style="--i:14"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg><span>WhatsApp {name}</span></a>' if wa else ''), regex=True)
     s = swap(s, r'<a class="da" href="/dashboard/".*?</a>', f'<a class="da" href="{own}" target="_blank" rel="noopener" style="--i:15"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg><span>Get Your Own PRENET Page</span></a>', regex=True)
     s = swap(s, '<a href="/prenet/" data-k="home">', '<a href="#intro" data-k="home">')
     s = swap(s, '<a href="#intro" data-k="guide"', '<a href="#what" data-k="guide"')
@@ -91,7 +92,7 @@ def build(slug):
     s = swap(s, r'<figure class="me card rv r">.*?</figure>',
              f'<div class="card rv r" style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><h3 class="ph"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-userplus"/></svg>Your Sponsor: {name}</h3>'
              f'<p>Join PRENET free with {name} as your sponsor. It takes about 2 minutes, and there is nothing to buy.</p>'
-             f'<a class="cta" {R}>Join PRENET Free <svg class="ic go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></div>', regex=True)
+             f'<a class="cta" {R}>Join PRENET Free <svg class="ic go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>' + (f'<a class="alt" href="{WA}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>Questions? WhatsApp {name}</a>' if wa else '') + '</div>', regex=True)
     s = swap(s, ' My own rank that day: <b>Builder</b> (rank 3 of 13), reached in the Firstline Career with 10 people I registered myself.', '')
     s = swap(s, 'I will add them here as soon as it does', 'this page adds them as soon as it does')
     s = swap(s, 'I will add them here as soon as PRENET shares them', 'this page adds them as soon as PRENET shares them')
@@ -108,14 +109,14 @@ def build(slug):
     s = swap(s, 'mtgtribe.com/prenet is MTG&#x27;s own page as an independent member.', f'This page is {name}&#x27;s own guide as an independent member.')
     s = swap(s, 'This page is for people who would like MTG as their sponsor.', f'This page is for people who would like {name} as their sponsor.')
     s = swap(s, 'For help with registering through MTG, leave your WhatsApp number on mtgtribe.com/prenet and MTG contacts you there.',
-             f'For help with registering, message {name} on WhatsApp.' if wa else f'For help with registering, ask {name}, who shared this page with you.')
+             f'For help with registering, message {name} on WhatsApp: <a href="{WA}" target="_blank" rel="noopener">tap here</a>.' if wa else f'For help with registering, ask {name}, who shared this page with you.')
     s = swap(s, "Leave your details, and PRENET opens with me as your sponsor. I'll help you find your way around your back office.",
              f'Tap the button, and PRENET opens with {name} as your sponsor.')
     s = swap(s, r'<a class="alt" href="/group/">.*?</a>', '', regex=True)
     s = swap(s, '<li>MTG&#x27;s PRENET back office:', '<li>A member&#x27;s PRENET back office:')
 
     # ---- the footer
-    s = swap(s, r'<p class="fl">.*?</p>', f'<p class="fl"><a href="#intro">Top</a><a href="https://prenet.world/login" target="_blank" rel="noopener">Log In To PRENET</a><a {R} target="_blank">prenet.world</a><a href="{own}" target="_blank" rel="noopener">Get Your Own PRENET Page</a></p>', regex=True)
+    s = swap(s, r'<p class="fl">.*?</p>', f'<p class="fl"><a href="#intro">Top</a><a href="https://prenet.world/login" target="_blank" rel="noopener">Log In To PRENET</a><a {R} target="_blank">prenet.world</a>' + (f'<a href="{WA}" target="_blank" rel="noopener">WhatsApp {name}</a>' if wa else '') + f'<a href="{own}" target="_blank" rel="noopener">Get Your Own PRENET Page</a></p>', regex=True)
     s = swap(s, "MTG's own guide as an independent PRENET member, not PRENET's official website", f"{name}'s guide as an independent PRENET member, not PRENET's official website")
     s = swap(s, r' <a href="https://www\.musathegiant\.com/privacy-policy\.html"[^>]*>Privacy Policy</a>', '', regex=True)
     s = swap(s, '<p class="brand">MTG 👑 | Your Digital Architect</p>', f'<p class="brand">{name} · Independent PRENET Member</p>')

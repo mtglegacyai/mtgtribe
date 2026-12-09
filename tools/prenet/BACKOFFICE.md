@@ -83,7 +83,7 @@ Your **main rank** is the highest rank you reach in any of the three careers:
 | 12 | Mastermind | 1,000,000 | 500 direct + 500,000 team | 5,000 |
 | 13 | Apex of PreNet (shown cut off as "Apex of Pre...") | 2,000,000 | 1,000 direct + 1,000,000 team | 10,000 |
 
-**MTG on 3 Dec 2026:** main rank **Builder (level 3 of 13) via the Firstline Career** (10 direct partners, team of 13). Team Career and
+**MTG on 3 Dec 2026 (history; 9 Dec above):** main rank **Builder (level 3 of 13) via the Firstline Career** (10 direct partners, team of 13). Team Career and
 Network Career: Fusor, next goal Starter (Team 13 of 50; Network 10 of 3 direct done, 13 of 25 team). Firstline next goal: **Leader at
 25 direct** (10 of 25). The quickest next rank for him: Starter through the team (25 in his team for the Network Career, 50 for the Team
 Career) and Leader through 15 more personal sign-ups. A rank is recognition inside PRENET, not a payout: never present ranks as income.
@@ -99,8 +99,9 @@ shorts videos").** Use these in every new short, post and script until MTG sends
 - Structure overview, total team: **36 members**; new today **+2**.
 - Direct partners (people he registered himself): **32**. Unilevel 36 = 32 direct + 4 indirect.
 - Matrix 3x3: **37** in his matrix team, maximum depth 4. Binary: **38**, 19 left and 19 right (perfectly balanced).
-- His rank was not on this screen. With 32 direct partners he has passed the 25 direct that Leader (Firstline Career) asks for; check his
-  Career & Ranks page before saying a rank out loud. Ranks are recognition, never income.
+- **Main rank: LEADER, level 4 of 13, via the Firstline Career** (his Career & Ranks page, 9 Dec 2026; up from Builder on 3 Dec).
+  Team Career: Fusor (level 1), next Starter at 50 (36 of 50). Network Career: Starter (level 2), next Builder (8 direct done, 36 of 100
+  team). Firstline Career: Leader (level 4), next **Diamond at 50 direct** (32 of 50, 18 to go). Ranks are recognition, never income.
 - The ticker and the "Live activity" card show other members' first names: blur them in anything we publish.
 
 - Global members (top bar, a live counter): 92,829 on the morning of 3 Dec 2026, then 92,890 at the start of the tour and 92,937

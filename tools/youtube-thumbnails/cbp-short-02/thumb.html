@@ -1,0 +1,144 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- ClickBaitPays Short 2 "Fresh Eyes, Not The Same 50" (9 Dec 2026): one design, every social shape. ?L=yt (1920x1080, YouTube and the link
+     preview), v (1080x1920: TikTok, Reels, Shorts, Facebook, Telegram and WhatsApp status), pin (1000x1500 Pinterest), ig (1080x1350 Instagram
+     and Facebook feed), sq (1080x1080). ClickBaitPays' own look (night purple, neon cyan and magenta, gold), the thumbnail formula in ../README.md
+     (heavy italic caps with depth, a story you read in one glance: the shop on a quiet street, then on a busy street). -->
+<style>
+@font-face{font-family:'Anton';src:url(../Anton-Regular.ttf)}
+@font-face{font-family:'Orb';font-weight:900;src:url(fonts/Orbitron.ttf)}
+@font-face{font-family:'Pop';font-weight:800;src:url(fonts/Poppins-ExtraBold.ttf)}
+@font-face{font-family:'Pop';font-weight:900;src:url(fonts/Poppins-Black.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow:hidden}
+body{font-family:'Pop','Noto Color Emoji',sans-serif;color:#fff;position:relative;background:
+ radial-gradient(60% 55% at 78% 42%,rgba(255,0,255,.34),transparent 70%),
+ radial-gradient(55% 50% at 8% 100%,rgba(0,229,255,.30),transparent 70%),
+ radial-gradient(45% 40% at 30% 0%,rgba(120,60,255,.35),transparent 70%),
+ linear-gradient(170deg,#1a0640 0%,#0d0226 50%,#060012 100%)}
+.e{font-family:'Noto Color Emoji'}
+canvas{position:absolute;inset:0}
+.floor{position:absolute;left:-20%;right:-20%;bottom:0;height:34%;background:
+ repeating-linear-gradient(90deg,rgba(0,229,255,.22) 0 2px,transparent 2px 90px),repeating-linear-gradient(0deg,rgba(255,0,255,.2) 0 2px,transparent 2px 60px);
+ transform:perspective(500px) rotateX(62deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(0deg,#000,transparent);mask-image:linear-gradient(0deg,#000,transparent)}
+.pill{position:absolute;display:inline-flex;align-items:center;gap:16px;border-radius:999px;background:#ff2d78;color:#fff;font-weight:900;letter-spacing:.06em;white-space:nowrap;box-shadow:0 0 50px rgba(255,45,120,.55)}
+.pill i{border-radius:50%;background:#fff;display:inline-block}
+.logo{position:absolute;border-radius:50%;box-shadow:0 0 0 5px #ffd866,0 0 40px rgba(255,216,102,.65),0 0 80px rgba(0,229,255,.35)}
+.h{position:absolute;font-family:'Anton';text-transform:uppercase;white-space:nowrap;line-height:1;transform:skewX(-9deg)}
+.w{color:#fff;filter:drop-shadow(0 6px 0 #6b4fa8) drop-shadow(0 16px 28px rgba(0,0,0,.75))}
+.m{background:linear-gradient(180deg,#ffe3fa 0%,#ff7ae6 34%,#ff00ff 62%,#b0009a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 9px 0 #5c0057) drop-shadow(0 0 46px rgba(255,0,255,.6)) drop-shadow(0 20px 30px rgba(0,0,0,.7))}
+.c{background:linear-gradient(180deg,#e6feff 0%,#7ff5ff 40%,#00e5ff 62%,#00a8c4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 7px 0 #00505e) drop-shadow(0 0 34px rgba(0,229,255,.5)) drop-shadow(0 16px 26px rgba(0,0,0,.7))}
+.ring{position:absolute;border-radius:50%;background:conic-gradient(from 200deg,#00e5ff,#ff00ff,#ffd866,#00e5ff);box-shadow:0 0 0 12px rgba(8,0,21,.9),0 0 0 15px rgba(0,229,255,.4),0 0 90px rgba(255,0,255,.5),0 40px 90px rgba(0,0,0,.6)}
+.ring .in{position:absolute;border-radius:50%;overflow:hidden}
+.ring img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.18);transform-origin:50% 36%}
+.sw{position:absolute;border-radius:50%;border:6px solid transparent;border-top-color:rgba(0,229,255,.95);filter:drop-shadow(0 0 16px rgba(0,229,255,.9))}
+.sw.b{border-top-color:rgba(255,0,255,.9);filter:drop-shadow(0 0 16px rgba(255,0,255,.9))}
+.card{position:absolute;display:flex;align-items:center;border-radius:28px;background:#fff;color:#14062e;white-space:nowrap}
+.card .ic{border-radius:22px;display:grid;place-items:center;flex:none}
+.card b{display:block;font-weight:900;line-height:1.05}
+.card small{display:block;font-weight:900;letter-spacing:.06em;line-height:1}
+.c1{box-shadow:0 0 0 5px #ff2d78,0 0 50px rgba(255,45,120,.45),0 26px 60px rgba(0,0,0,.6)}.c1 .ic{background:linear-gradient(160deg,#ffe58a,#ffb020)}.c1 small{color:#e0004f}
+.c2{box-shadow:0 0 0 5px #00e5ff,0 0 50px rgba(0,229,255,.5),0 26px 60px rgba(0,0,0,.6)}.c2 .ic{background:linear-gradient(160deg,#7ff5ff,#00b8d4)}.c2 small{color:#008a6a}
+.arw{position:absolute;font-family:'Anton';color:#ffd866;filter:drop-shadow(0 0 18px rgba(255,216,102,.8))}
+.url{position:absolute;display:inline-flex;align-items:center;gap:14px;border-radius:999px;font-weight:900;white-space:nowrap;color:#08001a;background:linear-gradient(180deg,#d9fdff,#00e5ff 50%,#00b8d4);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 0 50px rgba(0,229,255,.55),0 18px 40px rgba(0,0,0,.45)}
+.gl{position:absolute;font-family:'Orb';font-weight:900;letter-spacing:.04em;white-space:nowrap}
+
+/* YouTube 1920x1080: headline left, MTG right, the story at the bottom left, the bottom right corner clear for the time badge */
+body.yt{width:1920px;height:1080px}
+.yt .pill{left:66px;top:56px;height:78px;padding:0 34px;font-size:38px}.yt .pill i{width:18px;height:18px}
+.yt .logo{right:64px;top:48px;width:118px;height:118px}
+.yt .l1{left:60px;top:160px;font-size:132px}
+.yt .l2{left:44px;top:300px;font-size:330px}
+.yt .l3{left:60px;top:640px;font-size:132px}
+.yt .ring{left:1150px;top:190px;width:700px;height:700px}.yt .ring .in{inset:12px}
+.yt .sw{left:1082px;top:122px;width:836px;height:836px;transform:rotate(-38deg)}.yt .sw.b{left:1110px;top:150px;width:780px;height:780px;transform:rotate(150deg)}
+.yt .card{top:834px;height:150px;gap:20px;padding:0 30px 0 22px}.yt .card .ic{width:104px;height:104px;font-size:62px}.yt .card b{font-size:44px}.yt .card small{margin-top:10px;font-size:28px}
+.yt .c1{left:60px;transform:rotate(-2deg)}.yt .c2{left:640px;transform:rotate(1.5deg)}
+.yt .arw{left:560px;top:850px;font-size:110px}
+.yt .url,.yt .gl{display:none}
+
+/* vertical cover 1080x1920: everything that matters inside the profile grid's middle (y 240 to 1680), clear of the app's buttons */
+body.v{width:1080px;height:1920px}
+.v .logo{left:470px;top:150px;width:140px;height:140px}
+.v .pill{left:50%;transform:translateX(-50%);top:318px;height:76px;padding:0 34px;font-size:36px}.v .pill i{width:18px;height:18px}
+.v .h{left:50%;transform:translateX(-50%) skewX(-9deg)}
+.v .l1{top:420px;font-size:116px}
+.v .l2{top:536px;font-size:280px}
+.v .l3{top:822px;font-size:116px}
+.v .ring{left:280px;top:986px;width:520px;height:520px}.v .ring .in{inset:10px}
+.v .sw{left:232px;top:938px;width:616px;height:616px;transform:rotate(-38deg)}.v .sw.b{left:250px;top:956px;width:580px;height:580px;transform:rotate(150deg)}
+.v .card{top:1556px;height:118px;gap:14px;padding:0 22px 0 14px;border-radius:24px}.v .card .ic{width:84px;height:84px;font-size:48px;border-radius:18px}.v .card b{font-size:36px}.v .card small{margin-top:8px;font-size:23px}
+.v .c1{left:44px;transform:rotate(-3deg)}.v .c2{right:44px;transform:rotate(2deg)}
+.v .arw{left:503px;top:1562px;font-size:84px}
+.v .url{left:50%;transform:translateX(-50%);top:1716px;height:92px;padding:0 40px;font-size:44px}
+.v .gl{display:none}
+
+/* Pinterest 1000x1500 (2:3): headline, MTG, the story, the address */
+body.pin{width:1000px;height:1500px}
+.pin .logo{left:56px;top:56px;width:120px;height:120px}
+.pin .pill{right:56px;top:78px;height:74px;padding:0 30px;font-size:33px}.pin .pill i{width:16px;height:16px}
+.pin .h{left:50%;transform:translateX(-50%) skewX(-9deg)}
+.pin .l1{top:220px;font-size:108px}
+.pin .l2{top:330px;font-size:270px}
+.pin .l3{top:610px;font-size:108px}
+.pin .ring{left:285px;top:744px;width:430px;height:430px}.pin .ring .in{inset:9px}
+.pin .sw{left:245px;top:704px;width:510px;height:510px;transform:rotate(-38deg)}.pin .sw.b{left:260px;top:719px;width:480px;height:480px;transform:rotate(150deg)}
+.pin .card{top:1214px;height:108px;gap:12px;padding:0 20px 0 12px;border-radius:22px}.pin .card .ic{width:78px;height:78px;font-size:44px;border-radius:16px}.pin .card b{font-size:33px}.pin .card small{margin-top:7px;font-size:21px}
+.pin .c1{left:36px;transform:rotate(-3deg)}.pin .c2{right:36px;transform:rotate(2deg)}
+.pin .arw{left:470px;top:1218px;font-size:78px}
+.pin .url{left:50%;transform:translateX(-50%);top:1366px;height:96px;padding:0 44px;font-size:48px}
+.pin .gl{display:none}
+
+/* Instagram and Facebook feed 1080x1350 (4:5) */
+body.ig{width:1080px;height:1350px}
+.ig .logo{left:56px;top:52px;width:118px;height:118px}
+.ig .pill{right:56px;top:72px;height:76px;padding:0 32px;font-size:35px}.ig .pill i{width:17px;height:17px}
+.ig .h{left:50%;transform:translateX(-50%) skewX(-9deg)}
+.ig .l1{top:200px;font-size:112px}
+.ig .l2{top:312px;font-size:280px}
+.ig .l3{top:600px;font-size:112px}
+.ig .ring{left:56px;top:770px;width:470px;height:470px}.ig .ring .in{inset:10px}
+.ig .sw{left:14px;top:728px;width:554px;height:554px;transform:rotate(-38deg)}.ig .sw.b{left:30px;top:744px;width:522px;height:522px;transform:rotate(150deg)}
+.ig .card{height:120px;gap:14px;padding:0 24px 0 14px;border-radius:24px}.ig .card .ic{width:88px;height:88px;font-size:50px;border-radius:18px}.ig .card b{font-size:37px}.ig .card small{margin-top:8px;font-size:23px}
+.ig .c1{left:590px;top:790px;transform:rotate(-2deg)}.ig .c2{left:590px;top:1010px;transform:rotate(1.5deg)}
+.ig .arw{left:770px;top:900px;font-size:90px;transform:rotate(90deg)}
+.ig .url{left:50%;transform:translateX(-50%);top:1196px;height:84px;padding:0 36px;font-size:40px;display:none}
+.ig .gl{display:none}
+
+/* square 1080x1080 */
+body.sq{width:1080px;height:1080px}
+.sq .logo{left:48px;top:44px;width:104px;height:104px}
+.sq .pill{right:48px;top:60px;height:70px;padding:0 28px;font-size:32px}.sq .pill i{width:16px;height:16px}
+.sq .h{left:50%;transform:translateX(-50%) skewX(-9deg)}
+.sq .l1{top:170px;font-size:96px}
+.sq .l2{top:262px;font-size:230px}
+.sq .l3{top:494px;font-size:96px}
+.sq .ring{left:56px;top:640px;width:380px;height:380px}.sq .ring .in{inset:9px}
+.sq .sw{left:22px;top:606px;width:448px;height:448px;transform:rotate(-38deg)}.sq .sw.b{left:36px;top:620px;width:420px;height:420px;transform:rotate(150deg)}
+.sq .card{height:110px;gap:12px;padding:0 22px 0 12px;border-radius:22px}.sq .card .ic{width:80px;height:80px;font-size:46px;border-radius:16px}.sq .card b{font-size:34px}.sq .card small{margin-top:7px;font-size:21px}
+.sq .c1{left:500px;top:660px;transform:rotate(-2deg)}.sq .c2{left:500px;top:880px;transform:rotate(1.5deg)}
+.sq .arw{left:660px;top:762px;font-size:80px;transform:rotate(90deg)}
+.sq .url,.sq .gl{display:none}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div class="floor"></div>
+<div class="sw"></div><div class="sw b"></div>
+<div class="pill"><i></i>IT'S A TRAFFIC PROBLEM</div>
+<img class="logo" src="logo-disc-256.webp" alt="">
+<div class="h w l1">Same 50 People?</div>
+<div class="h m l2">Fresh</div>
+<div class="h c l3">Eyes Win</div>
+<div class="ring"><div class="in"><img src="mtg.jpg" alt=""></div></div>
+<div class="card c1"><div class="ic e">🏬</div><div><b>Quiet Street</b><small>👣 SAME FACES</small></div></div>
+<div class="arw">➜</div>
+<div class="card c2"><div class="ic e">🏙️</div><div><b>Busy Street</b><small>✨ NEW FACES</small></div></div>
+<div class="url"><span class="e">👉</span>clickbaitpaysus.com</div>
+<script>
+const L = new URLSearchParams(location.search).get('L') || 'yt'; document.body.className = L;
+const W = { yt: [1920, 1080], v: [1080, 1920], pin: [1000, 1500], ig: [1080, 1350], sq: [1080, 1080] }[L];
+const cv = document.getElementById('cv'); cv.width = W[0]; cv.height = W[1];
+const c = cv.getContext('2d'); let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+const P = []; for (let i = 0; i < 90; i++) P.push([r() * W[0], r() * W[1], 1 + r() * 3, r() < .45]);
+c.lineWidth = 1; for (const a of P) for (const b of P) { const d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (d < 170) { c.strokeStyle = `rgba(0,229,255,${0.13 * (1 - d / 170)})`; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); } }
+for (const [x, y, rr, m] of P) { c.fillStyle = m ? 'rgba(255,77,216,.8)' : 'rgba(0,229,255,.8)'; c.shadowColor = m ? '#ff4dd8' : '#00e5ff'; c.shadowBlur = 12; c.beginPath(); c.arc(x, y, rr, 0, 7); c.fill(); }
+</script>
+</body></html>

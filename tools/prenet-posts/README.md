@@ -31,7 +31,12 @@ Finished files are kept in the private R2 bucket `prenet-media`, folder `posts/`
 1. **p01 "64,863 People Joined After Me" (3 Dec 2026):** hook "11 Days Ago, I Joined Something Free. Since Then...", the counter
    from ME down the Global Line, the queue picture (where it stops: "It Counts People, Not Money"), free / no investment / no
    promises, 92,900+ members in 228 countries with South Africa #2, the live page in a gold phone.
+2. **p02 "17 Days In. Level 4 Unlocked." (9 Dec 2026, MTG: "make it, with the TikTok-safe wording"):** MTG reached Leader, level 4 of 13.
+   A gold 04 medal and the hook, the climb (Fusor, Starter, Builder, Leader, "I'm Here"), the proof cropped from his Career & Ranks
+   screenshot (the "32 Direct Partners / 36 Team" chips covered), the 13 levels with Diamond next ("What Does Each Level Take?", answered
+   by the guide's ranks section), 115,000+ members and "Everyone Starts At Level 1. The Sooner You Start, The Sooner You Climb.", the
+   live page in the gold phone. TikTok-safe as is: no money, team-building or structure words. Covers: `p02/cover/cover.html?v=916|pin|yt`.
+   Renders from the files (`BASE=file://$PWD`, render.js allows file access), no server needed.
 
 Next ideas, in order: the old way vs the PRENET way ("every new company makes you start from zero"); South Africa #2 (country
-pride, then Nigeria, the Philippines); what PRENET is and is NOT; spillover is real (Binary 15 vs 13 referred); the rank journey
-(Builder now, Starter next); inside the back office (32 languages, team broadcast, live counter). Vary the format every time.
+pride, then Nigeria, the Philippines); what PRENET is and is NOT; spillover is real (Binary 15 vs 13 referred); inside the back office (32 languages, team broadcast, live counter). Vary the format every time.

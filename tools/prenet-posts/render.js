@@ -3,7 +3,7 @@
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const [post, mode, arg, wk] = process.argv.slice(2); const BASE = process.env.BASE || 'http://127.0.0.1:8811';
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch({ args: ['--allow-file-access-from-files'] });
   const page = async () => { const p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(`${BASE}/${post}/stage/index.html`, { waitUntil: 'networkidle' }); await p.evaluate(() => window.ready); if (errs.length) console.log('ERR', errs); return p; };
   if (mode === 'test') {

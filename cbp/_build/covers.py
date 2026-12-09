@@ -2,9 +2,9 @@
 every video shows on the page as a 16:9 cover in the laptop frame, the MIDDLE of the cover stays clear for the play button
 (headline above, one clear visual below, no address pill), every line short and compelling, labels a phone can read.
 
-Run: NODE_PATH=$(npm root -g) python3 cbp/_build/covers.py      (needs node and the global Playwright)
+Run: NODE_PATH=$(npm root -g) python3 cbp/_build/covers.py [code ...]     (needs node and the global Playwright)
 Writes cbp/assets/v/<code>.webp (1280x720) and <code>-640.webp (640x360), the files the pages use."""
-import base64, json, os, random, subprocess, tempfile
+import base64, json, os, random, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -165,9 +165,8 @@ COVERS = {
     'e6': ('EXPLAINER · STAGGERING', '3 campaigns', 'A week apart',
            '<div class="stg"><span><b>Day 1</b><i style="width:300px"></i></span><span><b>Day 8</b><i style="width:300px;margin-left:110px"></i></span><span><b>Day 15</b><i style="width:300px;margin-left:220px"></i></span></div>', 'sm'),
     'e7': ('EXPLAINER · CHECK IT YOURSELF', 'Is ClickBaitPays', 'Legit?', chip('eye', 'Link seen?') + chip('coins', 'Views paid?', 'g') + chip('check', 'Small start', 'p'), ''),
-    't1': ('TUTORIAL 1', 'Your back office', 'Quick tour',
-           '<div class="dash"><span class="k"><small>Click Ads</small><b>→</b></span><span class="k"><small>Campaigns</small><b>→</b></span>'
-           '<span class="k"><small>Deposit</small><b>→</b></span><span class="k"><small>Withdraw</small><b>→</b></span></div>', ''),
+    't1': ('TUTORIAL 1 · EVERY PAGE', 'Your back office', 'Quick tour',
+           chip('menu', 'Dashboard') + chip('mega', 'Advertise', 'p') + chip('wallet', 'Money', 'g'), 'sm'),
     't2': ('TUTORIAL 2', 'How to', 'Deposit USDT', chip('wallet', 'Your wallet') + '<span class="arrow">➜</span>' + chip('coins', 'Your balance', 'g'), ''),
     't3': ('TUTORIAL 3', 'Your first', 'Campaign', chip('layers', 'Buy') + chip('rocket', 'Activate', 'p') + chip('cursor', 'Click', 'g'), ''),
     't4': ('TUTORIAL 4', 'Another', 'Campaign', chip('repeat', 'Same level') + chip('check', 'No activation fee', 'g'), ''),
@@ -175,6 +174,7 @@ COVERS = {
     't6': ('TUTORIAL 6', 'Create a', 'Login Ad', chip('clock', '30 seconds') + chip('cal', '30 days', 'p') + chip('eye', 'Every member', 'g'), ''),
     't7': ('TUTORIAL 7', 'How to', 'Pay It Forward',
            f'<span class="av">{svg("user")}</span><span class="arrow">➜</span>{chip("heart", "Help your team", "p")}<span class="arrow">➜</span><span class="av p">{svg("user", "#ff6bff")}</span>', 'sm'),
+    'calc': ('TUTORIAL · LEVEL 1 TO 7', 'How to use the', 'Calculator', '<div class="stack">' + bars(['$14', '$84', '$165', '$330', '$660', '$1.3K', '$2.6K']) + '</div>', ''),
 }
 
 FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900'
@@ -185,7 +185,10 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     tmp = tempfile.mkdtemp()
     jobs = []
+    only = set(sys.argv[1:])   # optional: only these codes (the others stay as they are)
     for n, (code, (k, small, big, vis, cls)) in enumerate(COVERS.items()):
+        if only and code not in only:
+            continue
         page = (f'<!doctype html><html><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body><div class="c">{circuits(n + 7)}'
                 f'<div class="mid"></div><div class="top">{kick(k)}{headline(small, big, cls)}</div><div class="bot">{vis}</div></div></body></html>')
         p = os.path.join(tmp, code + '.html')

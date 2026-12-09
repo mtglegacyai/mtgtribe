@@ -591,6 +591,10 @@ How to buy Canton Coin, step by step:
   9:16 cover; Pinterest 2:3 pin, 1000 x 1500; Facebook Reels 9:16 cover; Telegram status 9:16; Instagram Reels 9:16 cover with its 3:4 grid
   middle safe; YouTube 16:9 thumbnail), then per platform in the same order: hook, description, call to action, hashtags (Pinterest: pin
   title, description with search keywords, destination link). Reference: tools/prenet-official-posts/three-people/.
+- **TikTok must not delete his videos (MTG, 9 Dec 2026, after TikTok removed a ClickBaitPays short):** TikTok cuts and captions carry no
+  earning or income words, no "paid to view ads", no recruiting or pay-plan language (referrals, downline, spillover, Matrix, Binary,
+  Unilevel), no #MLM or #NetworkMarketing, links only as "link in bio". Every video is new (no repeated angle or hook) and teases toward
+  the website. Details: `tools/prenet-shorts/README.md`, "Standing rules".
 - **Check mark bullets are always ✔️** (MTG, 3 Dec 2026: "My favourite check mark for bulleted list is this ✔️"), never ✅ or
   other ticks: in every post, caption, description, prospect reply and client message.
 

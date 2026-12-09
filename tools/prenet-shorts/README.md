@@ -21,6 +21,20 @@ PRENET orange; Anton, Manrope, Montserrat; MTG in a gold circle; the PRENET logo
 - Thumbnails, hooks, descriptions and the posting pack come after MTG approves, in his platform order: TikTok, Pinterest, Facebook,
   Telegram status, Instagram, YouTube (`.claude/CLAUDE.md`).
 
+## Standing rules (MTG, 9 Dec 2026, after TikTok deleted the last ClickBaitPays short: "going forward, please ... avoid my videos
+getting deleted by TikTok ... each and every video ... unique ... more powerful ... doesn't repeat the same thing ... more teasy ... always
+highlight the importance of getting started as soon as possible")
+
+- **Never repeat an episode's angle, hook, picture or proof point.** Before writing, list what earlier episodes used (below) and pick new
+  material from the guide, PRENET's official videos (intro, 6:48 explainer, 4:12, the 10:10 film, Three People Same Day) and his back office.
+- **Tease, don't teach:** every episode opens loops that only mtgtribe.com/prenet closes, and says why starting now matters.
+- **TikTok-safe (its Community Guidelines on frauds and scams and on multi-level marketing):** in the voice, on screen and in the caption:
+  no earning or income words ("get paid", "earn", "income", "make money"), no "paid to view ads", no recruiting or pay-plan language
+  ("referrals", "downline", "spillover", "people you never invited", "join my team"), and no Matrix, Binary or Unilevel pay-plan names
+  in TikTok cuts; no #MLM or #NetworkMarketing on TikTok; links only as "link in bio". Frame PRENET as a free community and its AI and
+  digital projects. When an episode needs those words for its website or YouTube version, make a TikTok cut without them (cut whole
+  paragraphs with the word times: no new credits).
+
 ## Build: as `tools/cbp-shorts/README.md`, with this folder's files (`BUILD=<dir>`; the stage opens straight from the files).
 
 ## Episodes
@@ -28,3 +42,6 @@ PRENET orange; Anton, Manrope, Montserrat; MTG in a gold circle; the PRENET logo
 1. **The Back Of The Line** (9 Dec 2026, 2:05): "Most people join an opportunity after it launches ...", 100,000+ in 14 days and 229
    countries with no project launched, back to zero, mirroring, 1 sign-up = 4 structures (+ people you never invited), the 4 Sleeping
    Giants and the phases (NEX's AI studio, AURIVA under wraps, PAIOS, phase 4 unknown), MTG's 64,863, opt-in, the open loops.
+   MTG, 9 Dec 2026: "that is powerful ... I really love it ... you killed it." Used up: the launch queue, 100,000+/14 days/229 countries,
+   back to zero, mirroring, the 4 structures, the giants and phases, 64,863, opt-in toggles. Not TikTok-safe as is (the 4 structures and
+   "people you never invited", spillover in the questions): a TikTok cut drops those paragraphs.

@@ -635,13 +635,16 @@ When MTG asks for a message to send a prospect (WhatsApp, DM, comment reply), gi
 - **Short, no fluff, with blank lines between parts.** "People are lazy to read": explain at the basic level in a few lines,
   then let the link do the heavy lifting. One clear CTA to the most relevant page, ideally a link that opens right at
   the explainer video (for example mtgtribe.com/jetup/how-it-works/#who). Check the link is live first.
-- **Always end with his signature, exactly:**
+- **Always end with his signature, exactly** (MTG, 9 Dec 2026: the website line "ℹ️ mtgtribe.com" goes under "MTG 👑 | Your Digital
+  Architect" in EVERY message he sends, whatever the project: ClickBaitPays, Bitcoin Wealth, Bellver Cards, PRENET, MoveMint, GitHub,
+  any income stream, any platform; "my signature must be consistent"):
 
 ```text
 Let's Get This Crypto! 💪
 
 Crypto-Regards,
 MTG 👑 | Your Digital Architect
+ℹ️ mtgtribe.com
 ```
 
 Reference message (JetUP / TAG Markets / Sonic AI): "Great question 😊 / It's Sonic AI copy trading. / 1. JetUP: the community

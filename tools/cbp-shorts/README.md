@@ -65,3 +65,8 @@ The website keeps the long explainers and the tutorials. These shorts exist to s
    it").** Posting pack: `ep01/POSTING-PACK.txt` (hooks to rotate, YouTube, Shorts, TikTok, Reels, Facebook, Pinterest, Telegram,
    WhatsApp). Thumbnails in every shape: `tools/youtube-thumbnails/cbp-short-01/` (`node shoot.js OUT_DIR`). Every next episode gets
    the same kit after MTG approves it.
+
+2. **Fresh Eyes, Not The Same 50** (9 Dec 2026, 1:44): posting to the same 50 people is a traffic problem, not a marketing problem;
+   the same circle versus fresh eyes; the best shop on a quiet street moved to a busy street; whatever you promote; ClickBaitPays as
+   the busy street (campaigns, login ads, 24/7); an income stream too; honest line (nobody can promise sign-ups); the teaser questions,
+   your own copy, the quote. Build: `ep02/` (1 V3 request, 1 avatar render). Waiting for MTG's verdict.

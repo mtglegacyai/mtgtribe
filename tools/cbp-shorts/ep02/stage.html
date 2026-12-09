@@ -1,0 +1,367 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- ClickBaitPays short 2 "The Same 50 People" (MTG, 9 Dec 2026), on episode 1's approved stage. The PRENET explainers' layout (MTG on camera in a circle,
+     word captions, one scene per idea under him), in ClickBaitPays' own look: deep purple night, neon cyan and magenta, gold for
+     wins, Orbitron and Poppins (the site's fonts), the ClickBaitPays logo. One stage, two sizes: ?L=v 1080 x 1920 and ?L=h 1920 x 1080.
+     Every element is a function of time: window.R(t). An element's cue is data-c="para:word" (+ data-o offset); a scene's window is
+     data-p (its paragraphs). Fonts, logos (s/) and the avatar frames (av/fNNNNN.jpg) sit next to this file. -->
+<style>
+@font-face{font-family:'Orb';font-weight:400 900;src:url(fonts/Orbitron.ttf)}
+@font-face{font-family:'Pop';font-weight:800;src:url(fonts/Poppins-ExtraBold.ttf)}
+@font-face{font-family:'Pop';font-weight:900;src:url(fonts/Poppins-Black.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow:hidden;background:#080015}
+body{position:relative;color:#fff;font-family:'Pop','Noto Color Emoji',sans-serif;font-weight:800}
+body.v{width:1080px;height:1920px}body.h{width:1920px;height:1080px}
+.e{font-family:'Noto Color Emoji';font-weight:400;-webkit-text-fill-color:initial}
+.O{font-family:'Orb','Noto Color Emoji';font-weight:900;text-transform:uppercase;letter-spacing:1px;line-height:1.05}
+.cy{background:linear-gradient(180deg,#d9fdff,#00e5ff 55%,#00b8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mg{background:linear-gradient(180deg,#ffc6f5,#ff4dd8 50%,#ff00ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gd{background:linear-gradient(180deg,#fff6cf,#ffd866 45%,#ffb020);-webkit-background-clip:text;background-clip:text;color:transparent}
+#bg{position:absolute;inset:0;background:radial-gradient(55% 40% at 90% 6%,rgba(255,0,255,.32),transparent 70%),radial-gradient(60% 45% at 0% 100%,rgba(0,229,255,.25),transparent 70%),radial-gradient(40% 30% at 10% 30%,rgba(120,40,255,.25),transparent 70%),linear-gradient(180deg,#12052e 0%,#0b0220 50%,#05000e 100%)}
+#grid{position:absolute;left:-10%;right:-10%;bottom:0;height:46%;opacity:.35;background-image:linear-gradient(rgba(0,229,255,.5) 2px,transparent 2px),linear-gradient(90deg,rgba(255,0,255,.45) 2px,transparent 2px);background-size:90px 90px;transform:perspective(600px) rotateX(62deg);transform-origin:50% 100%;-webkit-mask:linear-gradient(0deg,#000 10%,transparent 85%);mask:linear-gradient(0deg,#000 10%,transparent 85%)}
+.h #grid{height:42%}
+#net{position:absolute;inset:0}
+/* header */
+#hdr{position:absolute;display:flex;align-items:center;justify-content:space-between}
+.v #hdr{left:52px;right:56px;top:40px;height:112px}.h #hdr{left:70px;right:70px;top:22px;height:76px}
+#brand{display:flex;align-items:center;gap:16px}
+#brand img{width:112px;height:112px;border-radius:50%;box-shadow:0 0 26px rgba(0,229,255,.55)}
+.h #brand img{width:92px;height:92px}
+#brand b{font:900 34px 'Orb';letter-spacing:1px}
+.pill-s{display:flex;align-items:center;gap:12px;padding:10px 22px;border-radius:999px;border:2px solid rgba(0,229,255,.75);background:rgba(8,0,21,.78);font:800 30px 'Pop';color:#bff9ff;box-shadow:0 0 24px -6px #00e5ff}
+.pill-s i{width:12px;height:12px;border-radius:50%;background:#46f2ad;box-shadow:0 0 12px #46f2ad}
+/* MTG in a circle, neon rim */
+#avw{position:absolute}
+.v #avw{left:150px;top:178px;width:780px;height:780px}.h #avw{left:80px;top:140px;width:830px;height:830px}
+#avc{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:7px solid transparent;background:conic-gradient(from var(--a,0deg),#00e5ff,#ff00ff,#ffd866,#00e5ff) border-box;box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 80px rgba(0,229,255,.25),0 0 120px rgba(255,0,255,.15)}
+#av{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+#orb{position:absolute;left:-30px;top:-30px;width:calc(100% + 60px);height:calc(100% + 60px);overflow:visible}
+#tag{position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:12px;padding:12px 24px 12px 14px;border-radius:999px;background:rgba(8,0,21,.82);border:2px solid rgba(0,229,255,.65);font:800 30px 'Pop'}
+#tag img{width:48px;height:48px;border-radius:50%;border:2px solid #ffd866}
+#tag .bar{display:inline-block;width:2px;height:28px;background:rgba(255,255,255,.6);margin:0 4px;vertical-align:-5px}
+#endov{position:absolute;inset:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(8,0,21,.66);opacity:0}
+#endov .l1{font:900 50px 'Orb';white-space:nowrap;text-align:center;line-height:1.25}
+#endov .l2{font:800 34px 'Pop';color:#fff}
+/* captions */
+#cap{position:absolute;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:18px;row-gap:6px;text-align:center}
+.v #cap{left:80px;width:920px;top:972px;height:140px}.h #cap{left:990px;width:880px;top:884px;height:150px}
+#cap span{font:900 58px/1.12 'Pop';color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.55),0 8px 24px rgba(0,0,0,.6);display:inline-block;transform-origin:50% 70%}
+.h #cap span{font-size:52px}
+#cap span.k{color:#00e5ff;text-shadow:0 4px 0 rgba(0,0,0,.55),0 0 22px rgba(0,229,255,.45)}
+#cap span.u{color:#08001a;background:linear-gradient(180deg,#b8fbff,#00e5ff 55%,#00c4d4);padding:4px 22px 8px;border-radius:16px;text-shadow:none;font-size:52px;box-shadow:0 0 26px -4px #00e5ff}
+.h #cap span.u{font-size:46px}
+.v #cap.sm span{font-size:50px}.v #cap.sm span.u{font-size:48px}
+/* the graphics box: 900 x 560, scaled into each layout */
+#gz{position:absolute;width:900px;height:650px;transform-origin:0 0}
+.sc{position:absolute;inset:0;opacity:0}
+.ctr{position:absolute;left:0;width:900px;text-align:center}
+.cx{left:50%}
+.chip{position:absolute;display:flex;align-items:center;gap:14px;padding:14px 28px;border-radius:999px;background:rgba(20,6,48,.94);border:2px solid rgba(0,229,255,.45);font:800 38px 'Pop';white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.card{position:absolute;border-radius:26px;background:linear-gradient(180deg,rgba(32,10,70,.96),rgba(18,5,44,.96));border:2px solid rgba(255,255,255,.14);box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.tk{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#46f2ad;color:#032015;font:900 28px 'Pop';flex:none}
+/* 1 hook: the same 50 people (frame 0 is the preview) */
+#st{left:40px;top:0;width:440px;height:186px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-color:rgba(255,77,216,.6)}
+#st b{font:900 30px 'Orb';letter-spacing:2px;color:#ffd0f4}
+#st .fc{display:flex;gap:6px}#st .fc i{font-style:normal;font-size:52px;line-height:1}
+#views{top:202px;left:50%;border-color:#ff4dd8;color:#ffd0f4;box-shadow:0 0 30px -6px #ff00ff}
+#h1{top:318px;font-size:72px}
+#h2{top:428px;font-size:72px}
+#stamp{position:absolute;left:560px;top:56px;padding:8px 20px;border:6px solid #ff4dd8;border-radius:14px;font:900 44px 'Orb';color:#ff4dd8;letter-spacing:3px;transform:rotate(12deg);background:rgba(8,0,21,.6)}
+/* 2 the same circle, fresh eyes */
+.cc2{position:absolute;top:0;width:420px;height:390px;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:24px}
+.cc2 .O{font-size:32px;letter-spacing:2px}
+.cc2 .fg{display:grid;grid-template-columns:repeat(3,64px);gap:10px 18px;justify-content:center}
+.cc2 .fg i{font-style:normal;font-size:56px;line-height:64px;text-align:center}
+.cc2 .tg{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cc2 .tg span{padding:4px 16px;border-radius:999px;font:800 25px 'Pop';white-space:nowrap}
+#ca{left:0;border-color:rgba(255,77,216,.6)}#ca .tg span{background:rgba(255,0,255,.12);border:2px solid rgba(255,77,216,.6);color:#ffe3fa}
+#cb{left:480px;border-color:rgba(0,229,255,.7);box-shadow:0 0 34px -8px #00e5ff}#cb .tg span{background:rgba(0,229,255,.12);border:2px solid rgba(0,229,255,.6);color:#d9fdff}
+#grow{left:50%;top:420px;border-color:#46f2ad;color:#d8ffef;box-shadow:0 0 30px -6px #46f2ad}
+/* 3 the shop: quiet street, busy street */
+.sh{position:absolute;top:0;width:400px;height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.sh .O{font-size:30px;letter-spacing:2px}
+.sh .big{font-size:110px;line-height:1}
+.sh .pp{display:flex;gap:4px;font-size:44px;line-height:1}
+.sh .crowd{flex-wrap:wrap;justify-content:center;width:280px;font-size:40px;row-gap:2px}
+.sh small{font:800 27px 'Pop';white-space:nowrap}
+#qs{left:0;border-color:rgba(255,255,255,.18)}#qs small{color:#cfc8e6}
+#bs2{left:500px;border-color:#ffd866;box-shadow:0 0 36px -8px #ffb020}#bs2 small{color:#46f2ad}
+#arw{position:absolute;left:414px;top:160px;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ffe58a,#ffb020);color:#1b1000;font:900 40px 'Pop'}
+#ms{top:440px;font-size:58px}
+/* 3 who: MTG's streams, then the kinds of programs */
+.tile{position:absolute;width:280px;height:108px;border-radius:22px;background:linear-gradient(180deg,#1d0844,#120530);border:2px solid rgba(255,255,255,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden}
+.tile img{max-width:240px;max-height:60px;object-fit:contain;border-radius:10px}
+.tile small{font:800 24px 'Pop';color:#d9d3ee;white-space:nowrap}
+.tile.on{border-color:#00e5ff;box-shadow:0 0 30px -6px #00e5ff}
+/* the top row: three cards designed for the video (MTG, 8 Dec 2026: "crystal clear and clean and readable") */
+.tile.bt{background:none;border:none;border-radius:0;overflow:visible;height:218px;justify-content:flex-start;gap:6px}
+.tile.bt small{font:800 26px 'Pop';color:#fff}
+.tile.bt.on{box-shadow:none}.tile.bt.on .cc{box-shadow:0 0 0 3px #00e5ff,0 0 36px -4px #00e5ff}
+.cc{position:relative;flex:none;width:280px;height:176px;border-radius:16px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.cc>*{position:absolute}
+.tile .cc img{max-width:none;max-height:none;border-radius:0}
+#cg{background:linear-gradient(125deg,#fff3c4 0%,#ecc65e 20%,#c99327 44%,#f4d580 62%,#b98326 84%,#e8c262 100%);border:1px solid rgba(255,240,190,.8)}
+#cg:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.38) 46%,transparent 60%)}
+#cg .lg{left:16px;top:16px;width:138px;filter:brightness(0);opacity:.84}
+#cg .gd{right:16px;top:18px;font:900 18px 'Orb';letter-spacing:3px;color:#4a3000}
+#cg .chip2{left:18px;top:58px;width:46px;height:36px;border-radius:8px;background:linear-gradient(135deg,#fbf6e4,#cfc6a6 45%,#f1e8c9);border:1px solid rgba(90,60,0,.45)}
+#cg .chip2:before{content:'';position:absolute;left:15px;top:0;width:15px;height:34px;border-left:1px solid rgba(90,60,0,.5);border-right:1px solid rgba(90,60,0,.5)}
+#cg .chip2:after{content:'';position:absolute;left:0;top:17px;width:44px;border-top:1px solid rgba(90,60,0,.5)}
+#cg svg{left:74px;top:60px}
+#cg .num{left:18px;top:97px;font:800 20px 'Pop';letter-spacing:2px;color:#3a2600}
+#cg .nm{left:18px;bottom:10px;font:800 21px 'Pop';letter-spacing:2px;color:#2a1a00}
+#cg .visa{right:16px;bottom:5px;font:italic 900 29px 'Pop';color:#1a1f71;letter-spacing:-1px}
+#cp{background:radial-gradient(circle at 85% 8%,rgba(255,176,32,.38),transparent 55%),linear-gradient(160deg,#2e1c06,#0d0803 72%);border:2px solid rgba(255,200,90,.75)}
+#cp .wm{left:18px;top:18px;font:900 40px/1 'Orb';letter-spacing:1px;background:linear-gradient(180deg,#fff1b8,#ffc847 45%,#d98a0c);-webkit-background-clip:text;background-clip:text;color:transparent}
+#cp svg{right:12px;top:14px}
+#cp .sl{left:18px;bottom:12px;display:flex;flex-direction:column;gap:0}
+#cp .sl b{font:800 26px/1.1 'Pop';color:#ffd866}#cp .sl span{font:800 21px/1.1 'Pop';color:#fff}
+#cm{background:radial-gradient(circle at 75% 70%,rgba(46,229,157,.28),transparent 55%),linear-gradient(160deg,#10503e,#06241d);border:2px solid rgba(70,242,173,.6)}
+#cm .wm{left:16px;top:16px;font:900 37px/1 'Orb';background:linear-gradient(180deg,#d8ff8a,#7dff6a 40%,#25d98f);-webkit-background-clip:text;background-clip:text;color:transparent}
+#cm .rb{right:2px;bottom:0;height:100px}
+#cm .sl{left:16px;bottom:14px;display:flex;flex-direction:column;gap:1px}
+#cm .sl b{font:800 24px/1.15 'Pop';color:#ffd866}#cm .sl span{font:800 18px/1.15 'Pop';color:#fff}
+#kcs{position:absolute;left:0;top:356px;width:900px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 16px}
+.kc{padding:6px 20px;border-radius:999px;background:rgba(255,0,255,.12);border:2px solid rgba(255,77,216,.7);font:800 27px 'Pop';white-space:nowrap;color:#ffe3fa}
+#need{left:50%;top:568px;padding:10px 26px;border-color:#ffd866;color:#fff2c4;font-size:32px;box-shadow:0 0 30px -6px #ffb020}
+/* 5 ClickBaitPays: the busy street */
+#cbl{top:0;display:flex;align-items:center;gap:18px;padding:10px 30px 10px 12px;border-color:#00e5ff;font:900 44px 'Orb';box-shadow:0 0 34px -6px #00e5ff}
+#cbl img{width:78px;height:78px;border-radius:50%}
+#bst{top:128px;font-size:60px}
+.ec{position:absolute;top:220px;width:430px;height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.ec .e{font-size:62px;line-height:1}
+.ec b{font:900 32px 'Orb';letter-spacing:1px}
+.ec small{font:800 25px/1.25 'Pop';color:#d9fdff}
+#n247{top:440px;font-size:84px}
+#slp{top:560px;font:800 34px 'Pop';color:#d9fdff}
+/* 6 one account, three wins */
+#sw{top:0;font-size:52px}
+.wc{position:absolute;left:30px;width:840px;height:118px;display:flex;align-items:center;gap:22px;padding:0 28px}
+.wc .e{font-size:62px}
+.wc b{font:800 36px/1.15 'Pop'}
+.wc .win{margin-left:auto;padding:8px 18px;border:4px solid #ffd866;border-radius:12px;font:900 34px 'Orb';color:#ffd866;letter-spacing:2px;transform:rotate(-6deg)}
+/* 7 the honest line */
+#hn1{left:50%;top:10px;width:820px;margin-left:-410px;display:flex;align-items:center;gap:20px;padding:24px 30px;font:800 34px/1.3 'Pop';color:#e6e2f2;border-color:rgba(0,229,255,.4)}
+#hn1 .e{font-size:54px}
+#ns1{top:196px;font-size:64px}
+#ns2{top:292px;font-size:64px}
+#moon{position:absolute;left:0;width:900px;top:404px;text-align:center;font-size:76px}
+/* 8 the teaser: the website holds the answers */
+#tq{top:0;font-size:46px}
+.lt{position:absolute;width:280px;height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:22px;background:linear-gradient(180deg,#1d0844,#120530);border:2px solid rgba(0,229,255,.35)}
+.lt .e{font-size:50px;line-height:1}
+.lt b{font:800 30px 'Pop';white-space:nowrap}
+.lt .q{position:absolute;right:12px;top:8px;font:900 30px 'Orb';color:#ff4dd8}
+#inf{position:absolute;left:12px;top:8px;padding:2px 12px;border-radius:999px;background:#ffd866;color:#1b1000;font:900 28px 'Pop'}
+.url{position:absolute;left:50%;display:flex;align-items:center;gap:18px;padding:22px 44px;border-radius:999px;font:900 58px 'Pop';white-space:nowrap;color:#08001a;background:linear-gradient(180deg,#d9fdff,#00e5ff 50%,#00b8d4);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 0 50px rgba(0,229,255,.5),0 18px 40px rgba(0,0,0,.45)}
+.url .e{font-size:56px}
+/* 9 your own copy */
+#web{left:50%;top:0;width:700px;height:420px;margin-left:-350px;overflow:hidden;border-color:rgba(0,229,255,.5)}
+#wbar{display:flex;align-items:center;gap:10px;padding:16px 20px;background:rgba(255,255,255,.07);border-bottom:2px solid rgba(255,255,255,.1)}
+#wbar i{width:16px;height:16px;border-radius:50%;background:#ff4dd8}#wbar i:nth-child(2){background:#ffd866}#wbar i:nth-child(3){background:#46f2ad}
+#wurl{margin-left:12px;flex:1;padding:8px 18px;border-radius:999px;background:rgba(0,0,0,.4);font:800 28px 'Pop';color:#bff9ff;white-space:nowrap}
+#wurl b{color:#ffd866}
+#whd{margin:26px 0 0;text-align:center;font:900 40px 'Orb';letter-spacing:1px}
+#wln{width:520px;height:16px;margin:18px auto 0;border-radius:8px;background:rgba(255,255,255,.12)}
+#wln2{width:420px;height:16px;margin:12px auto 0;border-radius:8px;background:rgba(255,255,255,.08)}
+#wbtn{width:430px;margin:30px auto 0;padding:20px 0;border-radius:999px;text-align:center;font:900 36px 'Pop';color:#08001a;background:linear-gradient(180deg,#ffe58a,#ffb020)}
+#ylk{left:50%;top:446px;border-color:#ffd866;color:#fff2c4}
+/* 10 the series quote */
+.qt{position:absolute;left:0;width:900px;text-align:center}
+#q1{top:40px;font-size:92px}#q2{top:200px;font-size:76px}#q3{top:340px;font-size:84px}
+/* 11 the end: the address to the last frame */
+#c1{top:10px;font-size:76px}
+#c2{top:122px;font-size:76px}
+#cu{top:236px;font-size:62px}
+#cfacts{position:absolute;left:0;width:900px;top:420px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+#cfacts span{padding:10px 20px;border-radius:999px;background:rgba(20,6,48,.94);border:2px solid rgba(255,255,255,.2);font:800 27px 'Pop';white-space:nowrap}
+</style></head>
+<body>
+<div id="bg"></div><div id="grid"></div><canvas id="net"></canvas>
+<div id="hdr"><div id="brand"><img src="logo-disc-256.webp" alt=""></div><div class="pill-s" id="hpill"><i></i>clickbaitpaysus.com</div></div>
+<div id="avw"><svg id="orb" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="none" stroke="rgba(0,229,255,.28)" stroke-width=".22"/><g id="arcs"><circle cx="50" cy="50" r="49" fill="none" stroke="#ff4dd8" stroke-width=".55" stroke-linecap="round" stroke-dasharray="22 132"/><circle cx="50" cy="50" r="49" fill="none" stroke="#00e5ff" stroke-width=".55" stroke-linecap="round" stroke-dasharray="14 140" stroke-dashoffset="-77"/></g></svg>
+  <div id="avc"><img id="av" src="av/f00000.jpg" alt="">
+  <div id="endov"><div class="l1 gd">Let's Get This<br>Crypto! <span class="e">💪</span></div><div class="l2">MTG 👑 <i style="display:inline-block;width:3px;height:34px;background:rgba(255,255,255,.7);margin:0 6px;vertical-align:-6px"></i> Your Digital Architect</div></div>
+  </div>
+  <div id="tag"><img src="mtg-tribe-logo.webp" alt=""><span>MTG 👑 <i class="bar"></i> Your Digital Architect</span></div>
+</div>
+<div id="cap"></div>
+<div id="gz">
+  <!-- 1 hook: the same 50 people, every day (frame 0 shows it all: the preview) -->
+  <div class="sc" id="s1" data-p="hook">
+    <div class="card" id="st" data-c="hook:posting" data-f0="1"><b>My Status</b><div class="fc"><i class="e">🧑🏽</i><i class="e">🧑🏽</i><i class="e">🧑🏽</i><i class="e">🧑🏽</i><i class="e">🧑🏽</i></div></div>
+    <div class="chip cx" id="views" data-c="hook:50" data-f0="1"><span class="e">👁️</span>Seen by the same 50</div>
+    <div id="stamp" data-c="hook:already" data-f0="1">AGAIN</div>
+    <div class="ctr O" id="h1" data-c="hook:marketing" data-f0="1">Not Marketing.</div>
+    <div class="ctr O mg" id="h2" data-c="hook:traffic" data-f0="1">Traffic Problem</div>
+  </div>
+  <!-- 2 the same circle versus fresh eyes -->
+  <div class="sc" id="s2" data-p="circle">
+    <div class="card cc2" id="ca" data-c="circle:circle"><span class="O mg">Same Circle</span><div class="fg"><i class="e">🧑🏽</i><i class="e">🧑🏽</i><i class="e">🧑🏽</i><i class="e">🧑🏽</i><i class="e">🧑🏽</i><i class="e">🧑🏽</i></div>
+      <div class="tg"><span data-c="circle:people">Same people</span><span data-c="circle:views">Same views</span><span data-c="circle:maybe">"Maybe later"</span></div></div>
+    <div class="card cc2" id="cb" data-c="circle:fresh"><span class="O cy">Fresh Eyes</span><div class="fg"><i class="e">👩🏻</i><i class="e">👨🏿</i><i class="e">👩🏽</i><i class="e">🧑🏻</i><i class="e">👨🏾</i><i class="e">👩🏿</i></div>
+      <div class="tg"><span data-c="circle:new">✨ New people</span><span data-c="circle:never">Never seen your offer</span></div></div>
+    <div class="chip cx" id="grow" data-c="circle:grow"><span class="e">🌱</span>To grow, you need new people</div>
+  </div>
+  <!-- 3 the best shop in town: a quiet street versus a busy street -->
+  <div class="sc" id="s3" data-p="shop">
+    <div class="card sh" id="qs" data-c="shop:quiet"><span class="O">Quiet Street</span><span class="big e">🏬</span><span class="pp e" data-c="shop:three">🚶🚶🚶</span><small data-c="shop:three" data-o=".3">The same 3 neighbours</small></div>
+    <div id="arw" data-c="shop:move">➜</div>
+    <div class="card sh" id="bs2" data-c="shop:busy"><span class="O gd">Busy Street</span><span class="big e">🏬</span><span class="pp e crowd">🚶🏽🚶🏻🚶🏿🚶🏾🚶🏼🚶🏾🚶🏻🚶🏿</span><small data-c="shop:new">✨ New people walk in</small></div>
+    <div class="ctr O" id="ms" data-c="shop:walk#2">Same Shop. <span class="cy">More Eyes.</span></div>
+  </div>
+  <!-- 4 who: whatever you promote -->
+  <div class="sc" id="s4" data-p="who">
+    <div class="tile bt" id="t1" style="left:0;top:0" data-c="who:bellver"><div class="cc" id="cg"><img class="lg" src="s/bellver-logo-white.webp" alt=""><span class="gd">GOLD</span><i class="chip2"></i><svg width="30" height="34" viewBox="0 0 30 34" fill="none" stroke="#4a3000" stroke-width="3" stroke-linecap="round"><path d="M6 11c3 3.5 3 8.5 0 12"/><path d="M13 7c5 6 5 14 0 20"/><path d="M20 3c7 8.5 7 19.5 0 28"/></svg><span class="num">•••• •••• •••• 2026</span><span class="nm">MTG TRIBE</span><span class="visa">VISA</span></div><small>Bellver Cards</small></div>
+    <div class="tile bt" id="t2" style="left:310px;top:0" data-c="who:prenet"><div class="cc" id="cp"><span class="wm">PRENET</span><svg width="26" height="26" viewBox="0 0 34 34"><path d="M17 1 C18.5 11 23 15.5 33 17 C23 18.5 18.5 23 17 33 C15.5 23 11 18.5 1 17 C11 15.5 15.5 11 17 1Z" fill="#ffd866"/></svg><div class="sl"><b>Build Once.</b><span>Connect To</span><span>What's Next.</span></div></div><small>PRENET</small></div>
+    <div class="tile bt" id="t3" style="left:620px;top:0" data-c="who:move"><div class="cc" id="cm"><span class="wm">MOVEMINT</span><img class="rb" src="s/movemint-robot.webp" alt=""><div class="sl"><b>Hold MINT.</b><span>Earn Tokenized</span><span>Stocks.</span></div></div><small>MoveMint</small></div>
+    <div class="tile" id="t4" style="left:0;top:232px" data-c="who:bitcoin"><img src="s/bitcoin-wealth-logo.webp" alt=""><small>Bitcoin Wealth</small></div>
+    <div class="tile" id="t5" style="left:310px;top:232px" data-c="who:jet"><img src="s/jetup-logo.webp" alt=""><small>JetUP</small></div>
+    <div class="tile" id="t6" style="left:620px;top:232px" data-c="who:aureus"><img src="s/aureus-logo.webp" alt=""><small>Aureus Alliance</small></div>
+    <div id="kcs">
+      <div class="kc" data-c="who:network">Network marketing</div>
+      <div class="kc" data-c="who:mlm">MLM</div>
+      <div class="kc" data-c="who:mlm" data-o=".35">Affiliate programs</div>
+      <div class="kc" data-c="who:digital">Digital products</div>
+      <div class="kc" data-c="who:stockfell">Stokvel programs</div>
+      <div class="kc" data-c="who:smart">Smart contract platforms</div>
+      <div class="kc" data-c="who:own">Your own business</div>
+    </div>
+    <div class="chip cx" id="need" data-c="who:link"><span class="e">🔗</span>Got a link? It needs fresh eyes.</div>
+  </div>
+  <!-- 5 ClickBaitPays: the busy street, 24/7 -->
+  <div class="sc" id="s5" data-p="engine">
+    <div class="chip cx" id="cbl" data-c="engine:clickbaitpays"><img src="logo-disc-256.webp" alt="">ClickBaitPays</div>
+    <div class="ctr O cy" id="bst" data-c="engine:busy">A Busy Street</div>
+    <div class="card ec" style="left:0" data-c="engine:real"><span class="e">📢</span><b>Campaigns</b><small>Real people open your ad,<br>every single day</small></div>
+    <div class="card ec" style="left:470px" data-c="engine:login"><span class="e">🔑</span><b>Login Ads</b><small>In front of members the<br>moment they log in</small></div>
+    <div class="ctr O cy" id="n247" data-c="engine:twentyfour">24/7</div>
+    <div class="ctr" id="slp" data-c="engine:sleep"><span class="e">🌙</span> Even while you sleep</div>
+  </div>
+  <!-- 6 one account, three wins -->
+  <div class="sc" id="s6" data-p="streams">
+    <div class="ctr O" id="sw" data-c="streams:income"><span class="cy">1 Account.</span> <span class="gd">3 Wins.</span></div>
+    <div class="card wc" style="top:108px" data-c="streams:view"><span class="e">💵</span><b>Paid in USDT for the<br>ads you view</b><span class="win" data-c="streams:win">WIN</span></div>
+    <div class="card wc" style="top:244px" data-c="streams:referrals"><span class="e">🤝</span><b>10% of the campaigns<br>your referrals buy</b><span class="win" data-c="streams:win#2">WIN</span></div>
+    <div class="card wc" style="top:380px" data-c="streams:seen"><span class="e">📈</span><b>Your own offer<br>gets seen</b><span class="win" data-c="streams:win#3">WIN</span></div>
+  </div>
+  <!-- 7 honest: no promises, but it never sleeps -->
+  <div class="sc" id="s7" data-p="honest">
+    <div class="card" id="hn1" data-c="honest:nobody"><span class="e">💡</span><span>Sign-ups are never promised: they depend on your offer and your ad.</span></div>
+    <div class="ctr O" id="ns1" data-c="honest:new">New Eyes,</div>
+    <div class="ctr O cy" id="ns2" data-c="honest:every">Every Day</div>
+    <div id="moon" data-c="honest:chance"><span class="e">👀</span></div>
+  </div>
+  <!-- 8 tease: the answers live on the website -->
+  <div class="sc" id="s8" data-p="tease">
+    <div class="ctr O" id="tq" data-c="tease:how">Got <span class="mg">Questions?</span></div>
+    <div class="lt" style="left:0;top:84px" data-c="tease:clicks"><span class="q">?</span><span class="e">🖱️</span><b>Clicks</b></div>
+    <div class="lt" style="left:310px;top:84px" data-c="tease:level"><span class="q">?</span><span class="e">🏆</span><b>7 Levels</b></div>
+    <div class="lt" style="left:620px;top:84px" data-c="tease:login"><span class="q">?</span><span class="e">🔑</span><b>Login Ads</b></div>
+    <div class="lt" style="left:0;top:232px" data-c="tease:staggering"><span class="q">?</span><span class="e">🪜</span><b>Staggering</b></div>
+    <div class="lt" style="left:310px;top:232px" data-c="tease:step"><span class="q">?</span><span class="e">🎬</span><b>Step-by-step</b></div>
+    <div class="lt" style="left:620px;top:232px" data-c="tease:calculators"><span class="q">?</span><span class="e">🧮</span><b>Calculators</b></div>
+    <div class="url" id="u1" style="top:404px" data-c="tease:clickbait"><span class="e">👉</span>clickbaitpaysus.com</div>
+  </div>
+  <!-- 9 your own copy of the website -->
+  <div class="sc" id="s9" data-p="copy">
+    <div class="card" id="web" data-c="copy:own"><div id="wbar"><i></i><i></i><i></i><div id="wurl">clickbaitpaysus.com/<b>yourname</b></div></div>
+      <div id="whd"><span class="cy">Got a link?</span><br>Get it seen.</div><div id="wln"></div><div id="wln2"></div><div id="wbtn" data-c="copy:button">Join Free 🔗</div></div>
+    <div class="chip cx" id="ylk" data-c="copy:link"><span class="tk">✓</span>Your link on every button</div>
+  </div>
+  <!-- 10 the ClickBaitPays series quote -->
+  <div class="sc" id="s10" data-p="quote">
+    <div class="qt O" id="q1" data-c="quote:one">One <span class="cy">Ad.</span></div>
+    <div class="qt O" id="q2" data-c="quote:right">The Right <span class="mg">Person.</span></div>
+    <div class="qt O" id="q3" data-c="quote:right#2">The Right <span class="gd">Time.</span></div>
+  </div>
+  <!-- 11 the end: the address to the last frame -->
+  <div class="sc" id="s11" data-p="cta">
+    <div class="ctr O" id="c1" data-c="cta:got">Got A Link?</div>
+    <div class="ctr O cy" id="c2" data-c="cta:get">Get It Seen.</div>
+    <div class="url" id="cu" style="top:236px" data-c="cta:clickbait"><span class="e">👉</span>clickbaitpaysus.com</div>
+    <div id="cfacts"><span data-c="cta:clickbait" data-o=".5">🎬 Step-by-step videos</span><span data-c="cta:clickbait" data-o=".7">🧮 Calculators</span><span data-c="cta:clickbait" data-o=".9">🌐 Your own copy</span></div>
+  </div>
+</div>
+<script src="timeline.js"></script>
+<script>
+(function () {
+const L = new URLSearchParams(location.search).get('L') || 'v';
+document.body.className = L;
+const WW = L === 'v' ? 1080 : 1920, HH = L === 'v' ? 1920 : 1080;
+const $ = id => document.getElementById(id);
+const norm = x => x.toLowerCase().replace(/[^a-z0-9]/g, '');
+// a cue is "para:word" or "para:word#n": the start of that word, as spoken
+function cue(spec) {
+  let [p, w] = spec.split(':'); let n = 1;
+  if (w.includes('#')) { [w, n] = w.split('#'); n = +n; }
+  for (const [q, ww, a] of TL.words) if ((p === '*' || q === p) && ww === w && --n === 0) return a;
+  throw new Error('cue ' + spec);
+}
+const F = TL.first, PO = Object.keys(F);
+const next = p => { const i = PO.indexOf(p); return i < PO.length - 1 ? F[PO[i + 1]] : TL.T + 1; };
+// background network: slow drifting dots, a function of time
+const cv = $('net'); cv.width = WW; cv.height = HH; const cx2 = cv.getContext('2d');
+const pts = []; let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 64; i++) pts.push({ x: rnd() * WW, y: rnd() * HH, vx: (rnd() - .5) * 14, vy: (rnd() - .5) * 14, r: 1 + rnd() * 2.4, m: rnd() < .4 });
+function net(t) {
+  cx2.clearRect(0, 0, WW, HH);
+  const P = pts.map(p => ({ x: ((p.x + p.vx * t) % WW + WW) % WW, y: ((p.y + p.vy * t) % HH + HH) % HH, r: p.r, m: p.m }));
+  cx2.lineWidth = 1;
+  for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const d = Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y); if (d < 190) { cx2.strokeStyle = `rgba(0,229,255,${(0.14 * (1 - d / 190)).toFixed(3)})`; cx2.beginPath(); cx2.moveTo(P[i].x, P[i].y); cx2.lineTo(P[j].x, P[j].y); cx2.stroke(); } }
+  P.forEach(p => { cx2.fillStyle = p.m ? 'rgba(255,77,216,.6)' : 'rgba(0,229,255,.6)'; cx2.beginPath(); cx2.arc(p.x, p.y, p.r, 0, 7); cx2.fill(); });
+}
+// layout of the graphics box
+const gz = $('gz');
+if (L === 'v') { const s = Math.min(880 / 900, 540 / 560); gz.style.left = (540 - 450 * s) + 'px'; gz.style.top = '1126px'; gz.style.transform = `scale(${s})`; }
+else { const s = Math.min(860 / 900, 700 / 560); gz.style.left = (990 + (880 - 900 * s) / 2) + 'px'; gz.style.top = (150 + (700 - 560 * s) / 2) + 'px'; gz.style.transform = `scale(${s})`; }
+// motion helpers
+const cl = x => Math.max(0, Math.min(1, x));
+const eo = x => 1 - Math.pow(1 - cl(x), 3);
+const back = x => { x = cl(x); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function pop(t, t0, d = 0.38) { const q = (t - t0) / d; return { o: cl(q * 2), s: q <= 0 ? 0.6 : 0.6 + 0.4 * back(q) }; }
+function win(t, a, b, fi = 0.3, fo = 0.3) { return cl((t - a) / fi) * (1 - cl((t - (b - fo)) / fo)); }
+// every element with a cue pops in on its word; the scenes cross-fade on their paragraphs
+const POPS = [...document.querySelectorAll('[data-c]')].map(el => {
+  const base = getComputedStyle(el).transform; const cx = el.classList.contains('cx') || el.classList.contains('url');
+  const rot = el.id === 'stamp' ? 'rotate(12deg) ' : (el.classList.contains('win') ? 'rotate(-6deg) ' : '');
+  return { el, t0: cue(el.dataset.c) + (+el.dataset.o || 0) - 0.1, cx, rot, f0: el.dataset.f0 === '1' };
+});
+const SC = [...document.querySelectorAll('.sc')].map((el, k) => ({ el, a: k === 0 ? -1 : F[el.dataset.p] - 0.15, b: next(el.dataset.p) + 0.05, last: el.dataset.p === PO[PO.length - 1] }));
+// captions
+const cap = $('cap'); let capI = -1; const CU = cue('cta:clickbait');
+function captions(t) {
+  let i = TL.caps.findIndex(c => t >= c.t0 && t < c.t1);
+  if (t >= CU - 0.05) i = -1;                                       // the end card carries the address
+  if (i !== capI) { capI = i; cap.innerHTML = i < 0 ? '' : TL.caps[i].w.map(w => `<span class="${w.url ? 'u' : (w.k ? 'k' : '')}">${w.w}</span>`).join(''); cap.classList.toggle('sm', i >= 0 && TL.caps[i].w.map(w => w.w).join(' ').length > 24); }
+  if (i < 0) return;
+  [...cap.children].forEach((sp, j) => { const w = TL.caps[i].w[j]; const q = (t - w.a) / 0.18; sp.style.opacity = t < w.a - 0.02 ? 0.28 : 1; sp.style.transform = `scale(${q > 0 && q < 1 ? 1 + 0.07 * Math.sin(q * Math.PI) : 1})`; });
+}
+// the avatar frames
+const av = $('av'); let avF = -1; const AVN = TL.avn || 1; const HU = cue('tease:clickbait');
+window.R = function (t) {
+  net(t);
+  const f = Math.max(0, Math.min(AVN - 1, Math.round((t - TL.lead) * TL.fps)));
+  if (f !== avF) { avF = f; av.src = `av/f${String(f).padStart(5, '0')}.jpg`; }
+  $('hpill').style.opacity = t < HU - 0.2 ? 1 : 0;                 // the small address rests while the big one is on
+  css($('tag'), win(t, 0.4, F.circle + 0.4, 0.35, 0.35));
+  css($('endov'), cl((t - (TL.endVo + 0.25)) / 0.5));
+  $('arcs').setAttribute('transform', `rotate(${(-90 + t * 16).toFixed(2)} 50 50)`);
+  $('avc').style.setProperty('--a', (t * 24 % 360).toFixed(1) + 'deg');
+  captions(t);
+  const f0 = t < 0.05;
+  SC.forEach(s => css(s.el, (f0 && s.el.id === 's1') ? 1 : (s.last ? cl((t - s.a) / 0.35) : win(t, s.a, s.b))));
+  POPS.forEach(p => {
+    // the hook stays whole from the first frame (it is the preview); each part only punches on its word
+    const q = p.f0 ? { o: 1, s: 1 + 0.09 * Math.sin(Math.PI * cl((t - p.t0) / 0.45)) } : pop(t, p.t0, 0.42);
+    css(p.el, q.o, `${p.cx ? 'translateX(-50%) ' : ''}${p.rot}scale(${q.s})`); });
+  document.querySelectorAll('.tile').forEach((el, k) => el.classList.toggle('on', t >= cue(el.dataset.c) && t < cue(el.dataset.c) + 1.2));
+  // the big address breathes once as it is said
+  const cu = $('cu'); const q = pop(t, CU - 0.1, 0.42); cu.style.transform = `translateX(-50%) scale(${q.s * (1 + 0.04 * Math.sin(cl((t - CU - 0.4) / 0.6) * Math.PI))})`;
+};
+function css(el, o, extra) { el.style.opacity = o; if (extra !== undefined) el.style.transform = extra; }
+document.fonts.ready.then(() => { window.R(0); window.READY = true; });
+})();
+</script>
+</body></html>

@@ -245,7 +245,7 @@ body.v{width:1080px;height:1920px}body.h{width:1920px;height:1080px}
   <!-- 14 claim your free place: to the last frame -->
   <div class="sc" id="s14" data-p="cta">
     <div class="ctr A gold" id="cl" data-c="cta:claim">Claim Your Free Place <span class="e">👇</span></div>
-    <div class="url" id="cu" data-c="cta:mtg">mtgtribe.com/prenet</div>
+    <div class="url" id="cu" data-c="cta:claim" data-o=".35">mtgtribe.com/prenet</div>
     <div class="row" style="top:330px"><div class="chip g" data-c="cta:free"><span class="tk">✓</span>Free</div><div class="chip b" data-c="cta:prelaunch"><span class="e">🔓</span>Still pre-launch</div></div>
   </div>
 </div>
@@ -327,7 +327,7 @@ window.R = function (t) {
     css(p.el, q.o, `${p.cx ? 'translateX(-50%) ' : ''}${p.rot}scale(${q.s})`); });
   extras(t);
   // the end card's address beats gently to the last frame
-  const cu = $('cu'), q = pop(t, CU - 0.1, 0.42), hb = t > CU + 0.5 ? 1 + 0.035 * Math.pow(Math.max(0, Math.sin(((t - CU) % 1.4) / 1.4 * Math.PI * 2)), 6) : 1;
+  const cu = $('cu'), q = pop(t, cue('cta:claim') + 0.25, 0.42), hb = t > CU + 0.5 ? 1 + 0.035 * Math.pow(Math.max(0, Math.sin(((t - CU) % 1.4) / 1.4 * Math.PI * 2)), 6) : 1;
   cu.style.transform = `translateX(-50%) scale(${(q.s * hb).toFixed(4)})`;
 };
 document.fonts.ready.then(() => { window.R(0); window.READY = true; });

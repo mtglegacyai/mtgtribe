@@ -90,6 +90,19 @@ Career) and Leader through 15 more personal sign-ups. A rank is recognition insi
 
 ## Dashboard facts worth showing (dated)
 
+**Latest numbers: MTG's dashboard screenshot, 9 Dec 2026, about 10:20 (MTG: "so that we don't keep saying the outdated numbers on my
+shorts videos").** Use these in every new short, post and script until MTG sends a newer screenshot; the 3 Dec numbers below are history.
+
+- Global members: **115,356** (top bar). The public pages keep "100,000+" (MTG's rule): in a video say "over 115,000", dated if useful.
+- OneLine, "Joined After Me": **+85,440** people joined PRENET after him (he registered 22 Nov 2026, 08:59 PM, so 17 days). Say it as
+  "85,440 people have joined PRENET since I did", never as money. TikTok cut: no "Global Line", "Powerline" or structure names.
+- Structure overview, total team: **36 members**; new today **+2**.
+- Direct partners (people he registered himself): **32**. Unilevel 36 = 32 direct + 4 indirect.
+- Matrix 3x3: **37** in his matrix team, maximum depth 4. Binary: **38**, 19 left and 19 right (perfectly balanced).
+- His rank was not on this screen. With 32 direct partners he has passed the 25 direct that Leader (Firstline Career) asks for; check his
+  Career & Ranks page before saying a rank out loud. Ranks are recognition, never income.
+- The ticker and the "Live activity" card show other members' first names: blur them in anything we publish.
+
 - Global members (top bar, a live counter): 92,829 on the morning of 3 Dec 2026, then 92,890 at the start of the tour and 92,937
   fourteen minutes later. PreNet worldwide: 92,867 total partners, **228 countries, 6 continents**.
 - Partners per country (3 Dec 2026): Philippines 11,466, South Africa 8,413 (second in the world), Nigeria 6,194, Germany 6,158,

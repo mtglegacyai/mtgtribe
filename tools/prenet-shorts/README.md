@@ -21,7 +21,11 @@ PRENET orange; Anton, Manrope, Montserrat; MTG in a gold circle; the PRENET logo
 - Thumbnails, hooks, descriptions and the posting pack come after MTG approves, in his platform order: TikTok, Pinterest, Facebook,
   Telegram status, Instagram, YouTube (`.claude/CLAUDE.md`).
 
-## Standing rules (MTG, 9 Dec 2026, after TikTok deleted the last ClickBaitPays short: "going forward, please ... avoid my videos
+## Standing rules
+
+- **Numbers come from the newest dashboard screenshot** (MTG, 9 Dec 2026): read the dated "Latest numbers" in `tools/prenet/BACKOFFICE.md`
+  before writing a script, never a number from an older short. On 9 Dec 2026: 115,356 global members, 85,440 joined after MTG in 17 days.
+ (MTG, 9 Dec 2026, after TikTok deleted the last ClickBaitPays short: "going forward, please ... avoid my videos
 getting deleted by TikTok ... each and every video ... unique ... more powerful ... doesn't repeat the same thing ... more teasy ... always
 highlight the importance of getting started as soon as possible")
 

@@ -73,7 +73,11 @@ def build(slug):
     s = swap(s, '<a class="home" href="/prenet/" aria-label="MTG\'s PRENET page">', f'<a class="home" href="#intro" aria-label="{name}\'s PRENET guide">')
     s = swap(s, r'<span class="inv"><img src="/assets/tribe/mtg-face-200\.webp\?v=\w+" width="28" height="28" alt=""><span class="it">Invited By </span><b>MTG</b></span>',
              f'<span class="inv">{disc(name, 28, photo, slug)}<span class="it">Invited By </span><b>{name}</b></span>', regex=True)
-    s = swap(s, r'<a class="da wa" href="/group/".*?</a>', (f'<a class="da wa" href="{WA}" target="_blank" rel="noopener" style="--i:14"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg><span>WhatsApp {name}</span></a>' if wa else ''), regex=True)
+    s = swap(s, r'<a class="da wa lvm" href="#live".*?</a>', (f'<a class="da wa" href="{WA}" target="_blank" rel="noopener" style="--i:14"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg><span>WhatsApp {name}</span></a>' if wa else ''), regex=True)
+    # MTG's live presentations point to his WhatsApp group: not on a partner's copy (MTG, 10 Dec 2026)
+    s = swap(s, r'(?s)<section class="sec live" id="live".*?</section>\n\n', '', regex=True)
+    s = swap(s, r'<a class="lvlink" href="#live">.*?</a>', '', regex=True)
+    s = swap(s, r'(?s)<details class="rv"><summary><h3>Are There Live PRENET Presentations\?</h3>.*?</details>', '', regex=True)
     s = swap(s, r'<a class="da" href="/dashboard/".*?</a>', f'<a class="da" href="{own}" target="_blank" rel="noopener" style="--i:15"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg><span>Get Your Own PRENET Page</span></a>', regex=True)
     s = swap(s, '<a href="/prenet/" data-k="home">', '<a href="#intro" data-k="home">')
     s = swap(s, '<a href="#intro" data-k="guide"', '<a href="#what" data-k="guide"')

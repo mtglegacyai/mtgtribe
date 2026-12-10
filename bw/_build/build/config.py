@@ -249,10 +249,10 @@ NAV = [
     ('safe', 'dashboard/safety/', 'Safety Centre', 'Protect your wallet', 'shield-check', 'Help'),
     # More From MTG 👑, in MTG's order of his income streams (27 Nov 2026: "BELLVER CARDS (cards is plural because they offer
     # different cards), CLICKBAITPAYS, PRENET, BITCOIN WEALTH, JETUP - TAG MARKETS, AUREUS ALLIANCE"; 28 Nov 2026: MoveMint right below
-    # PRENET; Bitcoin Wealth is this guide itself).
+    # PRENET; Bitcoin Wealth is this guide itself). 10 Dec 2026: PRENET is #1, first, with one animated trophy (TOPMOJI in core.py).
+    ('prenet', PRENET, 'PRENET', 'Join free, get in early', 'sparkles', 'More From MTG 👑'),
     ('card', 'dashboard/crypto-card/', 'Bellver Cards', 'Spend your crypto', 'credit-card', 'More From MTG 👑'),
     ('cbp', CBP_SITE, 'ClickBaitPays', 'Got a link? Get it seen', 'mouse-pointer-click', 'More From MTG 👑'),
-    ('prenet', PRENET, 'PRENET', 'Join free, get in early', 'sparkles', 'More From MTG 👑'),
     ('movemint', MOVEMINT, 'MoveMint', 'Stocks dropped in your wallet', 'trending-up', 'More From MTG 👑'),
     ('jetup', JETUP_GUIDE, 'JetUP', 'Sonic AI copy trading', 'plane-takeoff', 'More From MTG 👑'),
     ('aureus', AUREUS, 'Aureus Alliance', 'Gold mining shares', 'pickaxe', 'More From MTG 👑'),

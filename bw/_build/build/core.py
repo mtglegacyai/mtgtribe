@@ -444,6 +444,9 @@ def logo(here, cls='blogo'):
             f'<span class="bt"><b>Bitcoin Wealth</b><small>Guide by MTG 👑</small></span></span>')
 
 
+TOPMOJI = '<span class="topmoji" aria-hidden="true">🏆</span>'      # PRENET, MTG's #1 stream (10 Dec 2026)
+
+
 def sidebar(key, here):
     out, group = [], None
     for k, p, label, sub, icon, g in NAV:
@@ -455,7 +458,7 @@ def sidebar(key, here):
         cur = ' aria-current="page"' if k == key else ''
         if k in MENU_EXT:
             out.append(f'<a class="snav ext" href="{esc(MENU_EXT[k])}" target="_blank" rel="{"sponsored noopener" if k in MENU_REF else "noopener"}"{cur}><span class="si">{ic(icon)}</span>'
-                       f'<span class="stx"><b>{label}</b><small>{sub}</small></span>{ic("external-link", "ic xl")}'
+                       f'<span class="stx"><b>{label}{TOPMOJI if k == "prenet" else ""}</b><small>{sub}</small></span>{ic("external-link", "ic xl")}'
                        f'<span class="sr">(opens in a new tab)</span></a>')
             continue
         out.append(f'<a class="snav" href="{A(p, here)}"{cur}><span class="si">{ic(icon)}</span>'

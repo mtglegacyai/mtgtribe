@@ -5,6 +5,10 @@ projects, whenever I send messages!!!"): every message, reply, caption, descript
 "Let's Get This Crypto! 💪 / Crypto-Regards, / MTG 👑 | Your Digital Architect / ℹ️ mtgtribe.com" (the address on its own last line,
 with the ℹ️ emoji in front: MTG, 10 Dec 2026, "I said it like this ℹ️ mtgtribe.com"; no https, no slash). On a guide or client page that is not his (white-label copies), no signature at all.
 
+**Every message to his WhatsApp groups greets the tribe first** (MTG, 10 Dec 2026: "it's our culture to first greet people, before saying
+whatever else, make this a standard on all my messages that I'll be sending to my WhatsApp groups"): open with a warm greeting to the MTG
+TRIBE and a line hoping they are all doing well, then the news or reminder, then his signature. Warm and short, like family.
+
 Brand rules live in MTG's "mtg-creative-standard" skill. No em or en dashes anywhere. Never publish or push live
 without MTG's approval, except the weekly Canton report: since 8 November 2026 MTG wants it published automatically,
 then a notification that it is live (see `tools/canton-weekly/README.md`). Slogan, exactly: Let's Get This Crypto! 💪

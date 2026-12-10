@@ -2,8 +2,8 @@
 
 **His signature ends with mtgtribe.com, always** (MTG, 10 Dec 2026, "as I told you multiple times already ... ALL the time, across all
 projects, whenever I send messages!!!"): every message, reply, caption, description, email, letter and post that carries his signature ends
-"Let's Get This Crypto! 💪 / Crypto-Regards, / MTG 👑 | Your Digital Architect / mtgtribe.com" (the address on its own last line, no https,
-no slash). On a guide or client page that is not his (white-label copies), no signature at all.
+"Let's Get This Crypto! 💪 / Crypto-Regards, / MTG 👑 | Your Digital Architect / ℹ️ mtgtribe.com" (the address on its own last line,
+with the ℹ️ emoji in front: MTG, 10 Dec 2026, "I said it like this ℹ️ mtgtribe.com"; no https, no slash). On a guide or client page that is not his (white-label copies), no signature at all.
 
 Brand rules live in MTG's "mtg-creative-standard" skill. No em or en dashes anywhere. Never publish or push live
 without MTG's approval, except the weekly Canton report: since 8 November 2026 MTG wants it published automatically,
@@ -596,7 +596,7 @@ How to buy Canton Coin, step by step:
 - Every link gets this treatment, social links too (WhatsApp group, Telegram, Facebook). A handle that is not a link (TikTok
   @joinmtgtribe) stays on one line. Links carry no trailing slash.
 - Emoji bullets for the "In this report" list, the risk line, then his signature (Let's Get This Crypto! 💪, Crypto-Regards,
-  MTG 👑 | Your Digital Architect, mtgtribe.com), hashtags last.
+  MTG 👑 | Your Digital Architect, ℹ️ mtgtribe.com), hashtags last.
 - **Pinterest is one of MTG's platforms, and every posting pack follows his order (MTG, 8 Dec 2026):** "Each and every single time I ask
   you to create a thumbnail, a hook, a description, CTA, hashtags ... for any video, for any project ... give them to me in this order":
   1 TikTok, 2 Pinterest, 3 Facebook, 4 Telegram status, 5 Instagram, 6 YouTube. First the thumbnails for all six (numbered files: TikTok
@@ -653,7 +653,7 @@ When MTG asks for a message to send a prospect (WhatsApp, DM, comment reply), gi
 - **Short, no fluff, with blank lines between parts.** "People are lazy to read": explain at the basic level in a few lines,
   then let the link do the heavy lifting. One clear CTA to the most relevant page, ideally a link that opens right at
   the explainer video (for example mtgtribe.com/jetup/how-it-works/#who). Check the link is live first.
-- **Always end with his signature, exactly, with mtgtribe.com as its last line** (MTG, 10 Dec 2026: "always include my website address
+- **Always end with his signature, exactly, with ℹ️ mtgtribe.com as its last line** (MTG, 10 Dec 2026: "always include my website address
   mtgtribe.com at end of my signature, ALL the time, across all projects, whenever I send messages!!!"):
 
 ```text
@@ -661,7 +661,7 @@ Let's Get This Crypto! 💪
 
 Crypto-Regards,
 MTG 👑 | Your Digital Architect
-mtgtribe.com
+ℹ️ mtgtribe.com
 ```
 
 Reference message (JetUP / TAG Markets / Sonic AI): "Great question 😊 / It's Sonic AI copy trading. / 1. JetUP: the community

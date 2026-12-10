@@ -30,7 +30,7 @@ then a notification that it is live (see `tools/canton-weekly/README.md`). Sloga
 
 ...come back and **remake the MTG TRIBE invite video** (both the 16:9 and the 9:16 version, see
 `tools/invite-horizontal/`) so it mentions **every income stream MTG has at that point**, not only the ALTRUVA
-guide it mentions today. Follow the dashboard order (MTG, 28 Nov 2026): 1 Bellver Cards, 2 ClickBaitPays, 3 PRENET,
+guide it mentions today. Follow the dashboard order (MTG, 10 Dec 2026): 1 PRENET, 2 Bellver Cards, 3 ClickBaitPays,
 4 MoveMint, 5 Bitcoin Wealth, 6 JetUp · TAG Markets, 7 Aureus Alliance. ALTRUVA is no longer one of his streams: leave it out.
 
 MTG wants this video upgraded every time his income streams change, so it always reflects all of them.
@@ -40,7 +40,17 @@ his approved HeyGen voice "MTG Master Voice V3", which costs HeyGen credits:
 ask MTG first. Without new voice lines they can be shown on screen only. Storyboard first, show a preview, never
 publish without approval.
 
-## MTG's income streams, in his order (MTG, 27 Nov 2026; MoveMint added 28 Nov 2026)
+## MTG's income streams, in his order (MTG, 27 Nov 2026; MoveMint added 28 Nov 2026; PRENET moved to #1 on 10 Dec 2026)
+
+**10 Dec 2026, the order today (it replaces the lists below):** "list PRENET as the first/number one income stream across all my websites ...
+with an eye-catching emoji next to it ... only one scroll-stopping properly animated emoji." So: **1 PRENET 🏆, 2 Bellver Cards, 3 ClickBaitPays,
+4 MoveMint, 5 Bitcoin Wealth, 6 JetUp · TAG Markets, 7 Aureus Alliance.** The trophy is one span, `<span class="topmoji" aria-hidden="true">🏆</span>`,
+right after the name PRENET in every stream list (menus, footers, cards); its CSS `.topmoji` (a wiggle every 2.6 s, still under reduced motion) is in
+tribe.css, dash.css, mint.css, cbp.css, bw.css, musathegiant's pages.css and dashboard.html, and inline on the Canton pages, /cc, /disclaimer and
+/usdt-to-rand. Never a second animated emoji in a list. `streams.json` carries `"emoji": "🏆"` on PRENET (musathegiant's sync reads it), `TOPMOJI`
+in cbp/_build/build.py and bw/_build/build/core.py. The mtgtribe.com dashboard: #1 PRENET as a wide card at the top (`.sg-first`, PRENET logo on
+wide screens), #2 the Bellver panel, #3 ClickBaitPays wide, #4 to #6, #7 Aureus. musathegiant.com/dashboard.html: #1 PRENET and #2 Bellver full
+width, then pairs, #7 Aureus full width. On /cbp the "programs you can promote" lists also start with PRENET now.
 
 **28 Nov 2026:** "List it as one of my income streams across all the websites, menus, sections, etc where other income streams
 are listed, position it below PRENET." So MoveMint is #4 everywhere (guide https://mtgtribe.com/mint/, his buy link
@@ -360,7 +370,7 @@ The 34 addresses of the old site (before 22 Nov 2026, kept in that repo's histor
 **Every /cbp change is published to BOTH repos** (a PR in each) and checked on both domains. Never edit the
 clickbaitpaysus.com files by hand. Links to MTG's other guides and his group use full mtgtribe.com addresses (`HUB`). Every personal copy lives at clickbaitpaysus.com/theirname,
 the only address on the order form (MTG, 24 Nov 2026). The menu's More From MTG 👑 lists his income streams to promote there, in his
-order (Bellver Cards, PRENET, MoveMint, Bitcoin Wealth, JetUP, Aureus Alliance; never ALTRUVA): `MY_STREAMS`.
+order (PRENET 🏆, Bellver Cards, MoveMint, Bitcoin Wealth, JetUP, Aureus Alliance since 10 Dec 2026; never ALTRUVA): `MY_STREAMS`.
 
 ## bitcoinwealthpays.com and clickbaitpaysus.com off GitHub Pages (3 Dec 2026)
 
@@ -625,7 +635,7 @@ How to buy Canton Coin, step by step:
 "If you have a link for it, you can promote it on ClickBaitPays, get traffic, while you make money with ClickBaitPays at the
 same time, increasing your streams of income ... this is my biggest selling point." Every ClickBaitPays page, script and
 video (tutorials, explainers, reels, shorts, ads, promos) follows `tools/cbp/MESSAGE.md`: Got a link? Get it seen. Name the
-programs people really promote (BellverCards, PRENET (always second, MTG 26 Nov 2026), MoveMint, Bitcoin Wealth, JetUP, XFUSION, Solar Group, Aureus Alliance, stokvels,
+programs people really promote (PRENET first since 10 Dec 2026, then BellverCards, MoveMint, Bitcoin Wealth, JetUP, XFUSION, Solar Group, Aureus Alliance, stokvels,
 MLM and affiliate programs, digital products), use MTG's own BellverCards story as proof, and sell the website copy as the
 guide that sells the real reason people join. A traffic source, never an investment; no income promises.
 

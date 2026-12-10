@@ -12,7 +12,7 @@ TRIBE and a line hoping they are all doing well, then the news or reminder, then
 His own model (10 Dec 2026, "Model this style in future ones"): "Greetings, Crypto fam 🫂" / "I hope you're all doing well, and that your
 week is treating you kindly 💗" / "⏰ Just a friendly reminder:" / the times as ✔️ lines (South Africa first, then West Africa and India) /
 one line on what they get / "Tap here to join 👇" then "👉 link" / "Or ... enter this code: 👇" then the code alone / "See you there, and bring a
-friend or two 🤝" / his signature. Presentations he promotes (SA time): PRENET on Google Meet daily 9:00 AM (meet.google.com/yki-fmrd-kxj),
+friend or two 🤝" / his signature. Presentations he promotes (SA time): PRENET on Google Meet daily 9:00 AM and 3:00 PM (meet.google.com/yki-fmrd-kxj),
 PRENET on Zoom daily 11:00 AM and 8:00 PM (Zoom meeting 634 876 7820).
 
 Brand rules live in MTG's "mtg-creative-standard" skill. No em or en dashes anywhere. Never publish or push live

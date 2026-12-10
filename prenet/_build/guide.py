@@ -29,7 +29,7 @@ PDF = '/prenet/pdf/prenet-business-presentation.pdf'   # PRENET's own business p
 LOGIN = 'https://prenet.world/login'                   # PRENET's official login page (members who already have an account)
 PREVIEW = os.environ.get('PN_PREVIEW') == '1'
 PUBLISHED = '2026-12-03'
-MODIFIED = '2026-12-08'
+MODIFIED = '2026-12-10'
 CHECKED = '3 December 2026'
 SHORT = '3 Dec 2026'  # the badge: one line on a phone
 
@@ -129,6 +129,8 @@ MORE = {
  'file': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>',
  'map': '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
  'download': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+ 'video': '<path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+ 'radio': '<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>',
  'ext': '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
 }
 SPRITE = B.SPRITE.replace('</defs>', ''.join(
@@ -305,6 +307,12 @@ MENU = [('play', 'Watch The Intro', 'v-intro', 'intro'), ('book', 'At A Glance',
         ('shield', 'Is It Legit?', 'legit', 'legit'), ('scale', 'Does It Pay?', 'pay', 'pay'), ('spark', "What's Next", 'next', 'next'),
         ('award', 'Ranks', 'ranks', 'ranks'), ('globe', 'Countries', 'countries', 'countries'), ('help', 'FAQ', 'faq', 'faq')]
 
+# the live presentations (MTG, 10 Dec 2026: "a ... compact section for PRENET presentations that take place on Google meets and Zoom.
+# Don't link directly to the meeting rooms, but link the CTA to my WhatsApp group: mtgtribe.com/group"). Times in South Africa time first.
+LIVE = [('video', 'Google Meet', ('9:00 AM', '3:00 PM'), '8 AM &amp; 2 PM West Africa · 12:30 PM &amp; 6:30 PM India'),
+        ('video', 'Zoom', ('11:00 AM', '8:00 PM'), '10 AM &amp; 7 PM West Africa · 2:30 PM &amp; 11:30 PM India')]
+GROUP = '/group/'
+
 STEPS = [
  ('Claim your free place', 'Tap Claim My Free Place on mtgtribe.com/prenet and type your first name, email and WhatsApp number, so I can send you '
   'your links and help you. It takes about 20 seconds.'),
@@ -409,6 +417,8 @@ FAQ = [
   'This page is for people who would like MTG as their sponsor.'),
  ('How do I contact PRENET support?', "PRENET's support email, shown in the back office, is support@prenet.world. For help with registering "
   'through MTG, leave your WhatsApp number on mtgtribe.com/prenet and MTG contacts you there.'),
+ ('Are there live PRENET presentations?', 'Yes, every day and free: on Google Meet at 9:00 AM and 3:00 PM, and on Zoom at 11:00 AM and 8:00 PM, '
+  'South Africa time. The meeting links and the schedule are shared in the free MTG TRIBE WhatsApp group at mtgtribe.com/group.'),
 ]
 
 FAQ = [(tc(q), ans) for q, ans in FAQ]
@@ -444,7 +454,7 @@ def page():
     face = a('/assets/tribe/mtg-face-200.webp')
     drop = M.panel('Jump To', [(i, t, f'href="#{h}" data-s="{s_}"') for i, t, h, s_ in MENU],
                    [('login', 'Log In To PRENET', f'class="li" href="{LOGIN}" target="_blank" rel="noopener"'), ('download', 'Presentation (PDF)', 'href="#presentation"'),
-                    ('chat', 'PRENET News On WhatsApp', 'class="wa" href="/group/"'), ('grid', "MTG's Income Streams", 'href="/dashboard/"')],
+                    ('radio', 'Daily Live Calls', 'class="wa lvm" href="#live"'), ('grid', "MTG's Income Streams", 'href="/dashboard/"')],
                    ('Claim My Free Place', f'href="{CLAIM}"'), wide=True)
     tiles = ''.join(f'<div class="tile rv"><dt>{ic(i)}<span>{t}</span></dt><dd><b class="big"{(" data-n=\"" + str(n) + "\"") if n else ""}>{esc(v)}</b>'
                     f'<span>{esc(note)}</span></dd></div>' for i, t, v, note, n in TILES)
@@ -464,6 +474,8 @@ def page():
     faq = ''.join(f'<details class="rv"{" open" if i == 0 else ""}><summary><h3>{esc(q)}</h3>{ic("chev", "cv")}</summary><p>{esc(ans)}</p></details>' for i, (q, ans) in enumerate(FAQ))
     nex = [f'<article class="card nx lift rv">{badge(i)}<h3>{t}</h3><p>{esc(d)}</p></article>' for i, t, d in NEX]
     src = ''.join(f'<li>{(f"<a href=\"{u}\" target=\"_blank\" rel=\"noopener\">{esc(t)}</a>") if u else esc(t)}</li>' for t, u in SOURCES)
+    lives = ''.join(f'<div class="lv-c"><div class="lv-h">{badge(i)}<h3>{t}</h3></div><p class="lv-t"><b>{a1}</b><span aria-hidden="true">&amp;</span><b>{a2}</b></p>'
+                    f'<p class="lv-z">{ic("clock")}South Africa time, every day</p><p class="lv-o">{o}</p></div>' for i, t, (a1, a2), o in LIVE)
     spill = ''.join('<i></i>' for _ in range(13)) + '<i class="up"></i><i class="up"></i>'
     R = f'href="{REF}" rel="sponsored noopener" target="_blank"'
     body = f'''<a class="skip" href="#main">Skip to the guide</a>
@@ -489,7 +501,7 @@ def page():
    <h1>What Is PRENET? <span class="g">How It Works, Is It Legit, And How To Join Free</span></h1>
   </div>
   <div class="h-vid">{video_fig('intro', True)}<p class="vcap">{ic('pf')}<span><b>Watch first, it is 2:54.</b> PRENET's own intro, in under three minutes.</span></p></div>
-  <div class="h-acts acts">{claim()}<a class="alt" href="#legit">{ic('shield')}Is It Legit? See The Facts</a></div>
+  <div class="h-acts acts">{claim()}<a class="alt" href="#legit">{ic('shield')}Is It Legit? See The Facts</a><a class="lvlink" href="#live"><i aria-hidden="true"></i>Live Presentations Daily</a></div>
   <p class="answer h-ans"><b>PRENET (also written PreNet) is a free community network, run by a registered company in Berlin, Germany.</b> You register once, for free, and PRENET places you in four team structures at the same time: Matrix, Global Line, Unilevel and Binary. New projects connect to the network later, and you decide which ones you join. PRENET is in pre-launch: there is nothing to buy, and no payouts, inside PRENET.</p>
   <p class="by h-by"><img src="{face}" width="40" height="40" alt="MTG"><span>By <b>MTG</b>, Your Digital Architect, an independent PRENET member since 22 November 2026. <time datetime="{MODIFIED}">Updated {CHECKED}</time>.</span></p>
   <div class="h-mom">{moments('intro')}</div>
@@ -501,6 +513,19 @@ def page():
   {sh('book', 'glance-h', 'PRENET At A Glance')}
   <dl class="tiles">{tiles}</dl>
   <div class="who card rv"><p class="wh">{ic('building')}<span>The Company Behind PRENET</span></p><dl>{who}</dl></div>
+ </div>
+</section>
+
+<section class="sec live" id="live" aria-labelledby="live-h">
+ <div class="wrap">
+  <div class="lv rv">
+   <p class="lv-tag"><i aria-hidden="true"></i>Live Every Day · Free</p>
+   <h2 id="live-h">Join A Live PRENET Presentation</h2>
+   <p class="lv-sub">See PRENET explained live, ask your questions and meet the community. Twice a day on Google Meet, twice a day on Zoom.</p>
+   <div class="lv-grid">{lives}</div>
+   <a class="cta lv-go" href="{GROUP}" target="_blank" rel="noopener">{ic('chat')}Get The Links On WhatsApp {ic('arrow', 'go')}</a>
+   <p class="lv-note">{ic('info')}<span>The links and the daily schedule are shared in the free MTG TRIBE WhatsApp group. Same links every day.</span></p>
+  </div>
  </div>
 </section>
 

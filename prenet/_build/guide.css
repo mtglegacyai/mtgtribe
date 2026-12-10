@@ -577,3 +577,47 @@ main{overflow-x:clip}
 .gin,.gline,.gnote,.grow span{min-width:0;overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){.portal,.zz i{animation:none}.gin{transform:none;transition:none}.gsv .d,.gsv .y,.gsv line{transition:none}}
 @media (min-width:700px){.gstage{height:170px}}
+
+/* LIVE PRESENTATIONS (MTG, 10 Dec 2026): a compact, glowing panel right after At A Glance; the CTA opens the WhatsApp group */
+.live{padding-top:calc(var(--gap) * .45);padding-bottom:calc(var(--gap) * .45)}
+.lv{position:relative;isolation:isolate;max-width:920px;margin:0 auto;padding:30px 22px 24px;border-radius:28px;text-align:center;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(255,59,92,.16),transparent 55%),linear-gradient(180deg,rgba(18,30,78,.92),rgba(8,14,44,.94));
+  border:1.5px solid rgba(245,192,42,.55);box-shadow:0 30px 70px -30px rgba(0,0,0,.9),0 0 60px -18px rgba(245,192,42,.55)}
+.lv:before{content:"";position:absolute;inset:-2px;z-index:-1;border-radius:inherit;padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--lva,0deg),transparent 0 70%,rgba(255,217,85,.95) 82%,transparent 94%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:lvspin 6s linear infinite}
+@property --lva{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes lvspin{to{--lva:360deg}}
+.lv-tag{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;padding:7px 16px;border-radius:999px;background:#ff2d4f;color:#fff;
+  font-weight:800;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 0 26px -4px rgba(255,45,79,.75)}
+.lv-tag i,.lvlink i{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:lvping 1.6s ease-out infinite}
+@keyframes lvping{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}80%,100%{box-shadow:0 0 0 9px rgba(255,255,255,0)}}
+.lv h2{margin:0 0 8px;font-size:clamp(1.5rem,5.6vw,2.1rem);line-height:1.15;letter-spacing:-.02em}
+.lv-sub{max-width:620px;margin:0 auto 20px;color:var(--soft);font-size:1rem}
+.lv-grid{display:grid;gap:14px;margin:0 0 22px;text-align:left}
+@media (min-width:640px){.lv-grid{grid-template-columns:1fr 1fr}}
+.lv-c{display:block;min-width:0;padding:16px 18px;border-radius:20px;background:rgba(5,10,32,.55);border:1px solid var(--line2);
+  transition:transform .25s var(--ease),border-color .25s var(--ease)}
+.lv-c:hover{transform:translateY(-3px);border-color:rgba(245,192,42,.7)}
+.lv-h{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.lv-h .badge{width:40px;height:40px;border-radius:12px}
+.lv-c h3{margin:0;font-size:1.15rem}
+.lv-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 6px}
+.lv-t b{font-size:clamp(1.35rem,5vw,1.6rem);font-weight:800;letter-spacing:-.01em;color:var(--gold2);white-space:nowrap}
+.lv-t span{color:var(--muted);font-weight:700}
+.lv-z{display:flex;align-items:center;gap:7px;margin:0 0 4px;color:#fff;font-weight:700;font-size:.9rem}
+.lv-z .ic{width:15px;height:15px;color:var(--gold)}
+.lv-o{margin:0;color:var(--muted);font-size:.84rem;line-height:1.45}
+.lv-go{max-width:100%;white-space:normal;text-align:center}
+.lv-go>.ic:first-child{width:22px;height:22px}
+.lv-note{display:flex;justify-content:center;align-items:flex-start;gap:8px;margin:14px auto 0;max-width:560px;color:var(--muted);font-size:.86rem;line-height:1.45;text-align:left}
+.lv-note .ic{flex:none;width:16px;height:16px;margin-top:2px;color:var(--gold)}
+@media (max-width:560px){.lv{padding:26px 16px 20px}.lv-go{width:100%;padding:14px 18px;font-size:1.02rem}}
+/* the hero shortcut and the menu action */
+.lvlink{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;border:1.5px solid rgba(255,45,79,.75);background:rgba(255,45,79,.12);
+  color:#fff;font-weight:800;font-size:.92rem;text-decoration:none;box-shadow:0 0 22px -8px rgba(255,45,79,.8)}
+.lvlink i{background:#ff2d4f;animation-name:lvpingr}
+@keyframes lvpingr{0%{box-shadow:0 0 0 0 rgba(255,45,79,.8)}80%,100%{box-shadow:0 0 0 9px rgba(255,45,79,0)}}
+.lvlink:hover{background:rgba(255,45,79,.22)}
+@media (prefers-reduced-motion:reduce){.lv:before,.lv-tag i,.lvlink i{animation:none}}
+.lv p.lv-sub,.lv p.lv-note{margin-left:auto;margin-right:auto}.lv p.lv-sub{text-align:center}

@@ -35,7 +35,7 @@ guide it mentions today. Follow the dashboard order (MTG, 28 Nov 2026): 1 Bellve
 
 MTG wants this video upgraded every time his income streams change, so it always reflects all of them.
 
-Planning note: today the only stream MTG names out loud is ALTRUVA. Naming the others in his voice needs new lines in
+Planning note: today the only stream the invite video names out loud is ALTRUVA, which is dropped, so the remake must replace that line. Naming the others in his voice needs new lines in
 his approved HeyGen voice "MTG Master Voice V3", which costs HeyGen credits:
 ask MTG first. Without new voice lines they can be shown on screen only. Storyboard first, show a preview, never
 publish without approval.

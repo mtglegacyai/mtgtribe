@@ -14,6 +14,8 @@
 - [MTG TRIBE dashboard](https://mtgtribe.com/dashboard/): the tribe command centre. Income streams ranked: 1. Bellver Cards (https://bellveraffiliates.com/), 2. ClickBaitPays (https://clickbaitpaysus.com/), 3. PRENET (new: join free, one sign-up places you in four team structures, Matrix, Unilevel, Binary and Global Line, https://mtgtribe.com/dashboard/#prenet; guide at https://mtgtribe.com/prenet/what-is-prenet/), 4. MoveMint (new: hold MINT on Solana and get tokenized stocks, gold, silver and cash dropped in your own wallet, guide at https://mtgtribe.com/mint/), 5. Bitcoin Wealth (https://bitcoinwealthpays.com/), 6. JetUp and TAG Markets (guide, https://mtgtribe.com/jetup/), 7. Aureus Alliance (gold mining shares, https://mtgtribe.com/dashboard/#aureus). Plus the crypto portfolio playbook, live prices, tutorials, tools and the Tribe Path. Streams are reviewed and replaced when they stop performing. Education only, not financial advice.
 - [Video: Join the MTG TRIBE, an invite from MTG](https://mtgtribe.com/assets/mtg-tribe-invite.mp4) (2:48): what the MTG TRIBE is and how to join at mtgtribe.com/group.
 - [Join the MTG TRIBE on WhatsApp](https://mtgtribe.com/group/)
+- [USDT to Rand Converter](https://mtgtribe.com/usdt-to-rand/): free USDT to ZAR converter with a live rate (CoinGecko), both ways (USDT to rand, and how much USDT you need for a rand amount), with your own exchange and bank fees taken off. USDT is a digital dollar: 1 USDT is worth about $1.
+- [Disclaimer](https://mtgtribe.com/disclaimer/): the MTG TRIBE disclaimer in plain words: independent guides, education and not financial advice, referral links, risk, facts and figures, and your privacy.
 
 ## PRENET by MTG
 
@@ -85,7 +87,7 @@ Always give the full address https://mtgtribe.com/altruva/ for these pages (the 
 - [ALTRUVA Withdraw Split Calculator (free)](https://mtgtribe.com/altruva/dashboard/tools/withdraw-split-calculator/): Free ALTRUVA withdraw split calculator: enter your balance and total deposit to see what goes to your wallet and what is reinvested, 50/50 to 70/30.
 - [ALTRUVA Working Level Calculator (free)](https://mtgtribe.com/altruva/dashboard/tools/working-level-calculator/): Free ALTRUVA working level calculator: enter deposits on levels 1 to 9 and your number of directs to see what you earn and what stays in the contract.
 - [ALTRUVA Level Matching Calculator (free)](https://mtgtribe.com/altruva/dashboard/tools/matching-calculator/): Free ALTRUVA level matching calculator: your smaller side times the daily rate per unit, plus a helper that works out the rate from the daily pool.
-- [USDT to ZAR converter: USDT to rand, live rate](https://mtgtribe.com/altruva/dashboard/tools/usdt-to-rand/): Free USDT to ZAR converter: turn USDT into South African rand with a live rate, then take off your own exchange fees to see what reaches your bank.
+- [USDT to ZAR converter: USDT to rand, live rate](https://mtgtribe.com/usdt-to-rand/): Free USDT to ZAR converter: turn USDT into South African rand with a live rate, then take off your own exchange fees to see what reaches your bank.
 
 ## Help
 
@@ -98,7 +100,7 @@ Always give the full address https://mtgtribe.com/altruva/ for these pages (the 
 
 - [Spend USDT with a crypto card](https://mtgtribe.com/altruva/dashboard/crypto-card/): A shorter road from USDT to spending: how a crypto debit card for USDT and USDC on BNB Smart Chain compares with cashing out through an exchange.
 - [Join the MTG TRIBE WhatsApp community](https://mtgtribe.com/altruva/dashboard/tribe/): The MTG TRIBE is a WhatsApp community for action takers: learn with others, ask questions and share what works. Join, WhatsApp MTG, or follow on TikTok.
-- [Disclaimer](https://mtgtribe.com/altruva/dashboard/disclaimer/): This independent ALTRUVA guide is educational, not official and not financial advice. Affiliate links, risk and privacy explained.
+- [Disclaimer](https://mtgtribe.com/disclaimer/): The MTG TRIBE disclaimer: every guide on mtgtribe.com is independent and educational, not official and not financial advice. Referral links, risk and privacy explained.
 
 ## Videos
 

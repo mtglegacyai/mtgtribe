@@ -227,6 +227,24 @@ def hero_group():
 <div class="chip" style="right:0;top:392px"><span class="e">📚</span>Learn together</div>
 <div class="chip" style="left:100px;top:466px"><span class="e">🚀</span>Grow together, free</div>'''
 
+def hero_tribe_disclaimer():
+    return '''<div class="glow" style="left:120px;top:50px;width:260px;height:260px;background:rgba(243,190,90,.2)"></div>
+<div class="ab e" style="left:120px;top:30px;width:260px;text-align:center;font-size:210px;line-height:280px">🛡️</div>
+<div class="chip" style="left:0;top:330px"><span class="e">📚</span>Education only</div>
+<div class="chip" style="right:0;top:330px"><span class="e">🔗</span>Referral links</div>
+<div class="chip" style="left:30px;top:404px"><span class="e">🧭</span>Your own decisions</div>
+<div class="chip" style="left:120px;top:478px"><span class="e">🔒</span>Your privacy</div>'''
+
+def hero_usdt_rand():
+    return '''<div class="card" style="left:20px;top:36px;width:460px;padding:26px">
+ <p style="font:800 16px/1 'Manrope';letter-spacing:.14em;color:#f3d27a">EXAMPLE: AT R18.50</p>
+ <div style="margin-top:16px;border-radius:18px;background:#07050d;box-shadow:inset 0 0 0 2px rgba(243,190,90,.45);padding:18px 22px;text-align:right">
+  <p style="font:800 16px/1 'Manrope';letter-spacing:.14em;color:#9c95b8">YOU SEND</p><p style="margin-top:8px;font:400 64px/1 'Anton';color:#fff">$100 USDT</p></div>
+ <div style="text-align:center;font:900 40px/1.2 'Manrope';color:#f3d27a;margin:6px 0">↓</div>
+ <div style="border-radius:18px;background:#07050d;box-shadow:inset 0 0 0 2px rgba(61,220,132,.55);padding:18px 22px;text-align:right">
+  <p style="font:800 16px/1 'Manrope';letter-spacing:.14em;color:#9c95b8">ABOUT, IN RAND</p><p style="margin-top:8px;font:400 64px/1 'Anton';color:#9ff5c6">R1,850.00</p></div></div>
+<div class="chip" style="left:40px;top:500px"><span class="e">⚡</span>Live rate</div><div class="chip" style="left:220px;top:500px"><span class="e">🔁</span>Both ways</div>'''
+
 def hero_zoom():
     # The weekly Zoom calendar as a real calendar page: gold binder rings, a navy band, the five sessions in SA time.
     rows = [('TUE', '8pm', 'Presentation', '#18275a'), ('THU', '8pm', 'Presentation', '#18275a'), ('SAT', '8pm', 'Presentation', '#18275a'),
@@ -316,6 +334,12 @@ SPECS = [
  dict(slug='canton-weekly', fam='canton', page='/canton-weekly/', eb='EVERY SUNDAY · BY MTG 👑', h='Canton Coin,<br>every <span class="g">Sunday</span>', hs=92,
       sub='Price, levels, 3 scenarios, CNTN news.', url='mtgtribe.com/canton-weekly', hero=hero_canton_hub,
       alt='Canton Coin weekly report by MTG, every Sunday'),
+ dict(slug='tribe-disclaimer', fam='tribe', page='/disclaimer/', eb='MTG TRIBE', h='Disclaimer,<br>in <span class="g">plain words</span>', hs=96,
+      sub='Education, referral links, risk and your privacy.', url='mtgtribe.com/disclaimer', hero=hero_tribe_disclaimer,
+      alt='MTG TRIBE disclaimer in plain words'),
+ dict(slug='tribe-usdt-to-rand', fam='tribe', page='/usdt-to-rand/', eb='FREE CONVERTER', h='USDT to<br><span class="g">Rand</span>', hs=116,
+      sub='Live rate, your fees, both ways.', url='mtgtribe.com/usdt-to-rand', hero=hero_usdt_rand,
+      alt='USDT to Rand converter with the live rate'),
 ]
 
 def page_html(s):

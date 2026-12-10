@@ -3,7 +3,8 @@
 **His signature ends with mtgtribe.com, always** (MTG, 10 Dec 2026, "as I told you multiple times already ... ALL the time, across all
 projects, whenever I send messages!!!"): every message, reply, caption, description, email, letter and post that carries his signature ends
 "Let's Get This Crypto! 💪 / Crypto-Regards, / MTG 👑 | Your Digital Architect / ℹ️ mtgtribe.com" (the address on its own last line,
-with the ℹ️ emoji in front: MTG, 10 Dec 2026, "I said it like this ℹ️ mtgtribe.com"; no https, no slash). On a guide or client page that is not his (white-label copies), no signature at all.
+with the ℹ️ emoji in front: MTG, 10 Dec 2026, "I said it like this ℹ️ mtgtribe.com"; no https, no slash). On a guide or client page that is not his (white-label copies), no signature at all. **Every piece of text he sends or posts gets the FULL signature, short ones too** (MTG, 10 Dec 2026, after a short Status
+version ended with only "ℹ️ mtgtribe.com": "My full signature is not there"): statuses, short captions, ad-like posts, all four lines.
 
 **Every message to his WhatsApp groups greets the tribe first** (MTG, 10 Dec 2026: "it's our culture to first greet people, before saying
 whatever else, make this a standard on all my messages that I'll be sending to my WhatsApp groups"): open with a warm greeting to the MTG

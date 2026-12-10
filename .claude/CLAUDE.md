@@ -13,7 +13,7 @@ His own model (10 Dec 2026, "Model this style in future ones"): "Greetings, Cryp
 week is treating you kindly 💗" / "⏰ Just a friendly reminder:" / the times as ✔️ lines (South Africa first, then West Africa and India) /
 one line on what they get / "Tap here to join 👇" then "👉 link" / "Or ... enter this code: 👇" then the code alone / "See you there, and bring a
 friend or two 🤝" / his signature. Presentations he promotes (SA time): PRENET on Google Meet daily 9:00 AM and 3:00 PM (meet.google.com/yki-fmrd-kxj),
-PRENET on Zoom daily 11:00 AM and 8:00 PM (Zoom meeting 634 876 7820).
+PRENET on Zoom daily 11:00 AM and 8:00 PM (Zoom meeting 634 876 7820). When the times change, also update `LIVE` in `prenet/_build/guide.py` (the guide's #live section, live since 10 Dec 2026; its CTA opens mtgtribe.com/group, never the meeting rooms), its FAQ answer and llms.txt, then rebuild the guide and the partner copies.
 
 Brand rules live in MTG's "mtg-creative-standard" skill. No em or en dashes anywhere. Never publish or push live
 without MTG's approval, except the weekly Canton report: since 8 November 2026 MTG wants it published automatically,

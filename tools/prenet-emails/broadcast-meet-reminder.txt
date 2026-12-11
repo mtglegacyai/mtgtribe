@@ -1,0 +1,36 @@
+PRENET Google Meet reminder, the daily broadcast (MTG, 11 Dec 2026)
+
+How to send it: Broadcasts tab, a new row. Column C the subject, column D the message, column E empty.
+Then PRENET Emails > Test my broadcast draft, then Send my broadcast draft.
+{{FirstName}} becomes each subscriber's first name. The gold "Not registered yet?" box, the 4 links and the
+full signature are added by the script, so the message does not repeat them.
+
+SUBJECT (rotate):
+⏰ {{FirstName}}, PRENET goes live today on Google Meet
+{{FirstName}}, your seat is ready: PRENET live today
+Starting soon, {{FirstName}}: today's PRENET presentation 🎥
+
+MESSAGE:
+Greetings, {{FirstName}} 🫂
+
+I hope you're doing well, and that your week is treating you kindly 💗
+
+⏰ Just a friendly reminder: the PRENET live presentation on Google Meet happens every day, and today is no different.
+
+✔️ 9:00 AM & 3:00 PM South Africa time
+✔️ 8:00 AM & 2:00 PM West Africa time
+✔️ 12:30 PM & 6:30 PM India time
+
+You'll see what PRENET is, how it works, and how to claim your free place. Bring your questions, they get answered live.
+
+Tap here to join 👇
+
+👉 https://meet.google.com/yki-fmrd-kxj
+
+📌 Same Google Meet link for both sessions, every day. Save it once and use it anytime.
+
+Or open Google Meet and enter this code: 👇
+
+yki-fmrd-kxj
+
+See you there, and bring a friend or two 🤝

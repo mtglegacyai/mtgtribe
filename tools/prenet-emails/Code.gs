@@ -8,6 +8,8 @@
  *  - Broadcasts: write the subject and the message in a new row of the "Broadcasts" tab (paragraphs and links as you like), then
  *    PRENET Emails menu > Test my broadcast draft (to you only) > Send my broadcast draft (to every lead, in the same design).
  *    Quick broadcast: a one-paragraph message typed in a pop-up box.
+ *    {{FirstName}} works anywhere in a broadcast (subject and message). A message that uses it greets by itself, so the
+ *    automatic "Hi Name," line is left out (MTG, 11 Dec 2026). A lead without a first name gets "friend".
  *  - Free Gmail sends about 100 emails a day from a script. When the day's allowance runs out, the rest wait and an hourly
  *    check carries on the next day, by itself.
  *  - Unsubscribe: type STOP in a lead's "Unsubscribed" column (when they reply STOP) and they get nothing more.
@@ -45,7 +47,7 @@ function buildEmail_(o) {   // o: {preview, title, firstName, bodyHtml, campaign
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:14px;overflow:hidden">' +
     '<tr><td style="background:#0a1440;padding:22px 26px;text-align:center"><div style="color:#ffd955;font-size:13px;font-weight:bold;letter-spacing:2px">MTG 👑 | YOUR DIGITAL ARCHITECT</div>' +
     '<div style="color:#ffffff;font-size:24px;font-weight:bold;margin-top:8px">' + esc_(o.title) + '</div></td></tr>' +
-    '<tr><td style="padding:24px 26px 6px;color:#1a2033;font-size:16px;line-height:1.55"><p style="margin:0 0 14px">Hi ' + esc_(o.firstName || 'there') + ',</p>' + o.bodyHtml + '</td></tr>' +
+    '<tr><td style="padding:24px 26px 6px;color:#1a2033;font-size:16px;line-height:1.55">' + (o.ownGreeting ? '' : '<p style="margin:0 0 14px">Hi ' + esc_(o.firstName || 'there') + ',</p>') + o.bodyHtml + '</td></tr>' +
     '<tr><td style="padding:4px 26px 10px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff8e1;border:2px solid #f5c02a;border-radius:12px"><tr><td style="padding:16px 18px;color:#1a2033;font-size:16px;line-height:1.5">' +
     '<b>Not registered yet?</b> Your free place only counts once your PRENET account exists, and it is free:' +
     '<a href="' + LINKS.register + '" style="display:block;margin-top:12px;background:#f5b60f;color:#1b1300;text-decoration:none;border-radius:10px;padding:14px 16px;font-size:17px;font-weight:bold;text-align:center">Create My Free PRENET Account 👉</a></td></tr></table></td></tr>' +
@@ -57,16 +59,16 @@ function buildEmail_(o) {   // o: {preview, title, firstName, bodyHtml, campaign
     btn_(LINKS.login, '#2f3a5c', '#ffffff', '🔐 Log In To PRENET (Bookmark It)') +
     '</table><p style="margin:8px 0 0;color:#4d5770;font-size:14px;line-height:1.5">The Telegram channel is where PRENET makes its big announcements: the first project, the marketing materials and every important update.</p></td></tr>' +
     '<tr><td style="padding:20px 26px 24px;color:#1a2033;font-size:16px;line-height:1.55"><p style="margin:0 0 14px">Let\'s Get This Crypto! 💪</p>' +
-    '<p style="margin:0">Crypto-Regards,<br><b>MTG 👑 | Your Digital Architect</b><br><a href="' + LINKS.site + '" style="color:#1a56d6">mtgtribe.com</a></p></td></tr>' +
+    '<p style="margin:0">Crypto-Regards,<br><b>MTG 👑 | Your Digital Architect</b><br>ℹ️ <a href="' + LINKS.site + '" style="color:#1a56d6">mtgtribe.com</a></p></td></tr>' +
     '<tr><td style="padding:14px 26px 20px;border-top:1px solid #e3e7f0;color:#7a8299;font-size:12px;line-height:1.5">PRENET registration is free. Signing up is not a promise of income.<br>' +
     'You are getting this email because you claimed your free place at mtgtribe.com/prenet. Not for you? Reply STOP and I will remove you.</td></tr>' +
     '</table></td></tr></table>';
 }
 function plain_(o) {   // the text version, for email apps that do not show designs
-  return 'Hi ' + (o.firstName || 'there') + ',\n\n' + o.bodyText + '\n\nNot registered yet? Create your free PRENET account: ' + LINKS.register +
+  return (o.ownGreeting ? '' : 'Hi ' + (o.firstName || 'there') + ',\n\n') + o.bodyText + '\n\nNot registered yet? Create your free PRENET account: ' + LINKS.register +
     '\n\nSave this email. Your links:\nWhat is PRENET? ' + LINKS.guide + '\nChat with me on WhatsApp: ' + LINKS.whatsapp +
     '\nOfficial PRENET Telegram: ' + LINKS.telegram + '\nLog in to PRENET: ' + LINKS.login +
-    "\n\nLet's Get This Crypto! 💪\n\nCrypto-Regards,\nMTG 👑 | Your Digital Architect\nmtgtribe.com\n\nPRENET registration is free. Signing up is not a promise of income. Reply STOP to unsubscribe.";
+    "\n\nLet's Get This Crypto! 💪\n\nCrypto-Regards,\nMTG 👑 | Your Digital Architect\nℹ️ mtgtribe.com\n\nPRENET registration is free. Signing up is not a promise of income. Reply STOP to unsubscribe.";
 }
 function textToHtml_(t) {   // a broadcast typed in the Sheet: paragraphs, line breaks and links
   return esc_(t).split(/\n\s*\n/).map(function (p) {
@@ -101,7 +103,10 @@ function leads_() {
 function cap_(n) { return n ? n.charAt(0).toUpperCase() + n.slice(1) : n; }
 function quota_() { return MailApp.getRemainingDailyQuota() - KEEP_FOR_TOMORROW; }
 function send_(to, subject, o) {
-  MailApp.sendEmail({ to: to, subject: subject, name: SENDER_NAME, htmlBody: buildEmail_(o), body: plain_(o) });
+  var name = o.firstName || 'friend', fill = function (t) { return String(t || '').replace(/\{\{\s*first\s*name\s*\}\}/gi, name); };
+  if (/\{\{\s*first\s*name\s*\}\}/i.test(o.bodyText || o.bodyHtml)) o.ownGreeting = true;   // the message greets by name itself (MTG, 11 Dec 2026)
+  o.bodyHtml = fill(o.bodyHtml); o.bodyText = fill(o.bodyText); o.preview = fill(o.preview); o.title = fill(o.title);
+  MailApp.sendEmail({ to: to, subject: fill(subject), name: SENDER_NAME, htmlBody: buildEmail_(o), body: plain_(o) });
 }
 
 // ---------- the welcome ----------

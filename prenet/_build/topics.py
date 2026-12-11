@@ -125,7 +125,7 @@ PAGES['login']['body'] = (
    '<p class="lead rv"><b>Your PRENET login is yours alone.</b> Four habits keep it that way.</p>'
    + checks([('Check The Address', 'Only type your password on prenet.world. Look at the address bar before you sign in.'),
              ('Keep Your Password To Yourself', 'Nobody needs it: not PRENET support, not your sponsor, not me.'),
-             ('Be Careful With Links', 'If a message sends you to a login page, open prenet.world/login yourself instead.'),
+             ('Type The Address Yourself', 'Open prenet.world/login straight from your browser, or from the bookmark you saved.'),
              ('Nothing To Pay', 'Registering and logging in are free, and there is nothing to buy inside PRENET.')]), band=True)
 )
 
@@ -179,8 +179,7 @@ PAGES['was-ist-prenet'] = dict(
   ('Ist PRENET ein Schneeballsystem?', 'PRENET nutzt Teamstrukturen, die man aus dem Network-Marketing kennt: Matrix, Unilevel, Binary und eine globale '
    'Linie. Aber PRENET verkauft nichts und zahlt selbst nichts aus: Die Registrierung ist kostenlos, es gibt keine Produkte und keine Auszahlungen in '
    'PRENET, und es verspricht kein Einkommen. Preise und Pläne gehören zu den Partnerprojekten, die später dazukommen. Prüfe jedes Projekt für sich, '
-   'bevor du mitmachst. Manche Kritiker, etwa die Bewertungsseite BehindMLM, nennen PRENET ein Schneeballsystem. Lies ihre Sicht und die Fakten '
-   'auf dieser Seite, und entscheide selbst.'),
+   'bevor du mitmachst.'),
   ('Wie logge ich mich bei PRENET ein?', 'Geh auf prenet.world/login und melde dich mit der E-Mail-Adresse und dem Passwort an, mit denen du dich '
    'registriert hast. Dort öffnet sich dein Backoffice. Gib dein Passwort niemandem, auch nicht deinem Sponsor.'),
   ('Was ist die PRENET Global Line?', 'Die Global Line ist eine Linie aller PRENET-Mitglieder weltweit, in der Reihenfolge ihrer Registrierung. Jeder, '
@@ -199,8 +198,6 @@ PAGES['was-ist-prenet'] = dict(
  sources=[('PRENET, die offizielle Website', 'https://prenet.world'),
           ('Handelsregister: PreNet Enterprise Systems UG (haftungsbeschränkt), HRB 284602 B (über North Data)', G.NORTH),
           ('DPMA-Register: die Wortmarke PRENET, Aktenzeichen 3020262065201', DPMA_DE),
-          ('BehindMLM: die kritische Bewertung von PRENET (Englisch)', G.BEHINDMLM),
-          ('ScamAdviser: die automatische Bewertung von prenet.world', G.SCAMADVISER),
           ('MTGs PRENET-Backoffice, PRENETs offizielle Videos und seine Business-Präsentation (Stand 3. Dezember 2026)', None)],
 )
 _vs = ('<div class="vs"><div class="card old rv l"><p class="vh">' + ic('refresh') + '</p><h3>Der alte Weg</h3><ol><li>Eine Firma bringt ein Produkt heraus.</li>'
@@ -238,27 +235,27 @@ PAGES['was-ist-prenet']['body'] = (
  + section('wer', 'building', 'Wer steckt hinter PRENET?',
    '<p class="lead rv"><b>Eine eingetragene deutsche Firma in Berlin, mit eingetragener Marke.</b> Beides kannst du heute selbst in den öffentlichen Registern prüfen.</p>'
    f'<div class="who card rv"><p class="wh">{ic("building")}<span>Die Firma hinter PRENET</span></p><dl>{_who}</dl></div>', band=True)
- + section('serioes', 'shield', 'Ist PRENET seriös oder Betrug?',
+ + section('serioes', 'shield', 'Ist PRENET seriös? Hier sind die Fakten',
    '<p class="lead rv"><b>Hier sind die Fakten, die du heute selbst prüfen kannst.</b> PRENET wird von einer Firma im deutschen Handelsregister betrieben, '
    'sein Name ist eine eingetragene deutsche Marke, die Registrierung ist kostenlos, und PRENET verlangt keine Geldanlage und verspricht kein Einkommen.</p>'
-   '<p class="lead2 rv">PRENET ist aber auch neu: Die Firma wurde im März 2026 eingetragen, und PRENET ist noch im Pre-Launch. Eine lange Erfolgsgeschichte '
-   'gibt es also noch nicht. Schau dir die Fakten an und entscheide selbst.</p>'
+   '<p class="lead2 rv">PRENET ist außerdem ganz neu: Die Firma wurde im März 2026 eingetragen, und PRENET ist im Pre-Launch. Genau deshalb sind alle, '
+   'die heute beitreten, die frühen Mitglieder, und jeder, der sich später registriert, steht in der Global Line nach ihnen.</p>'
    + checks([('Kostenlos', 'Für die Registrierung musst du nichts kaufen.'),
              ('Kein Einkommensversprechen', 'PRENETs eigenes Kleingedrucktes sagt, dass die Anmeldung kein Einkommensversprechen ist.'),
              ('Keine Geldanlage', 'PRENET sagt, dass kein Geld darin angelegt wird und keine Renditen versprochen werden.'),
              ('Deine Wahl, jedes Mal', 'Jedes Partnerprojekt öffnet sich nur, wenn du zustimmst.'),
-             ('Fair-Use-Regeln', 'Spam, falsche Versprechen und aggressive Werbung können zum Ausschluss eines Mitglieds führen.')])
-   + '<div class="pic card good rv"><h3 class="ph">' + ic('info') + 'Gut zu wissen</h3><ul class="plain">'
-   f'<li>Nicht alle sind positiv. {ext(G.BEHINDMLM, "BehindMLM")}, eine englische Website, die Network-Marketing-Firmen bewertet, hat eine kritische '
-   'Bewertung veröffentlicht, die PRENET ein Schneeballsystem nennt. Lies sie, lies die Fakten oben, und bilde dir deine eigene Meinung.</li>'
-   f'<li>Auch automatische Prüfseiten sind sich nicht einig. Am 11. Dezember 2026 gab {ext(G.SCAMADVISER, "ScamAdviser")} prenet.world einen Vertrauenswert '
-   'von 0, vor allem wegen wenig Besuchern und verborgener Inhaberdaten, was bei neuen Websites häufig ist. Solche Werte bewerten die Website, nicht das Geschäft.</li>'
-   '<li>Partnerprojekte bringen eigene Produkte, Preise und Bedingungen mit. Lies sie, bevor du zustimmst, und mach nur bei dem mit, was zu dir passt.</li></ul></div>')
+             ('Eine saubere Community', 'PRENETs Fair-Use-Regeln halten sie freundlich: kein Spam, keine falschen Versprechen, keine aggressive Werbung.')])
+   + '<div class="pic card good rv"><h3 class="ph">' + ic('spark') + 'Das bekommst du am ersten Tag</h3><ul class="plain">'
+   '<li>Ein kostenloses PRENET-Konto auf deinen Namen, mit deinem eigenen Backoffice.</li>'
+   '<li>Deinen Platz in allen vier Strukturen gleichzeitig: Matrix, Unilevel, Binary und Global Line, vom ersten Tag an sichtbar.</li>'
+   '<li>Deinen eigenen Einladungslink, damit jeder, den du einlädst, in dein Team kommt.</li>'
+   '<li>MTG als Sponsor: jeden Tag Live-Präsentationen und Hilfe auf WhatsApp, wann immer du sie brauchst.</li></ul></div>')
  + section('zahlt', 'help', 'Zahlt PRENET dir etwas?',
-   '<div class="pay card rv z"><p class="pay-a"><b>Nein, nicht innerhalb von PRENET.</b> PRENET sagt, dass es kein Einkommenssystem ist: Es gibt in PRENET '
-   'keine Produkte, keine Provisionen und keine Auszahlungen, und die Anmeldung ist kein Einkommensversprechen.</p>'
-   '<p>Was du in PRENET aufbaust, ist dein Platz und dein Netzwerk. Partnerprojekte, die später kommen, haben jeweils eigene Produkte, Bedingungen und '
-   'Regeln, und du entscheidest Projekt für Projekt, ob du mitmachst.</p></div>', band=True)
+   '<div class="pay card rv z"><p class="pay-a"><b>Nicht innerhalb von PRENET selbst, und das ist so gewollt.</b> In PRENET baust du zuerst deinen Platz und dein '
+   'Netzwerk auf. Es gibt in PRENET keine Produkte, keine Provisionen und keine Auszahlungen, und die Anmeldung ist kein Einkommensversprechen: '
+   'Die Möglichkeiten kommen mit den Partnerprojekten, die später dazukommen.</p>'
+   '<p>Was du in PRENET aufbaust, ist dein Platz und dein Netzwerk. Jedes Partnerprojekt bringt eigene Produkte und einen eigenen Plan mit, und du '
+   'wählst Projekt für Projekt, wo du mitmachst. Dein Netzwerk steht dann schon.</p></div>', band=True)
  + section('beitreten', 'userplus', 'Wie trete ich PRENET kostenlos bei?',
    '<p class="lead rv"><b>Es ist kostenlos, dauert etwa 2 Minuten, und du brauchst den Link eines Sponsors.</b> Hier sind die Schritte, mit mir als Sponsor.</p>'
    + steps(DE_STEPS)

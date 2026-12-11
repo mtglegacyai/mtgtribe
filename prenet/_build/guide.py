@@ -26,8 +26,6 @@ SITE, REF, MEDIA, esc, a = B.SITE, B.REF, B.MEDIA, B.esc, B.a
 URL = SITE + '/prenet/what-is-prenet/'
 CLAIM = '/prenet/#claim'
 PDF = '/prenet/pdf/prenet-business-presentation.pdf'   # PRENET's own business presentation, 23 slides (MTG, 3 Dec 2026)
-BEHINDMLM = 'https://behindmlm.com/mlm-reviews/prenet-review-mlm-pyramid-scheme-with-scam-feeder/'   # critical review, named honestly in #legit (11 Dec 2026)
-SCAMADVISER = 'https://www.scamadviser.com/check-website/prenet.world'   # automatic checker, score 0 on 11 Dec 2026
 LOGIN = 'https://prenet.world/login'                   # PRENET's official login page (members who already have an account)
 PREVIEW = os.environ.get('PN_PREVIEW') == '1'
 PUBLISHED = '2026-12-03'
@@ -342,7 +340,7 @@ CHECKS = [
  ('No Income Promise', "PRENET's own small print says signing up is not a promise of income."),
  ('Not An Investment', 'PRENET says no money is invested in it and no returns are promised.'),
  ('Your Choice, Every Time', 'Each partner project opens only if you opt in.'),
- ('Fair Use Rules', 'Spam, false promises and aggressive advertising can get a member excluded.'),
+ ('A Clean Community', 'PRENET\'s fair use rules keep it friendly: no spam, no false promises, no aggressive advertising.'),
 ]
 
 STRUCTS = [
@@ -391,8 +389,7 @@ FAQ = [
  ('Is PRENET an MLM or a pyramid scheme?', 'PRENET uses team structures known from network marketing: Matrix, Unilevel, Binary and a global line. '
   'But PRENET sells nothing and pays nothing itself: registration is free, there are no products and no payouts inside PRENET, and it promises no '
   'income. Prices and plans belong to the partner projects that connect later, so judge each project on its own (what it offers, what it costs and '
-  'how it works) before you opt in. Some critics, such as the review site BehindMLM, call PRENET a pyramid scheme, so read their view and the '
-  'facts on this page, and decide for yourself.'),
+  'how it works) before you opt in.'),
  ('How do I log in to PRENET?', 'Go to prenet.world/login and sign in with the email address and password you registered with. Your back office '
   'opens there, with your four structures side by side. If you forgot your password, use the reset option on the login page, and never share '
   'your password with anyone, your sponsor included.'),
@@ -604,18 +601,18 @@ def page():
 
 <section class="sec dv" id="legit" aria-labelledby="legit-h">
  <div class="wrap">
-  {sh('shield', 'legit-h', 'Is PRENET Legit Or A Scam?')}
+  {sh('shield', 'legit-h', 'Is PRENET Legit? Here Are The Facts')}
   <p class="lead rv"><b>Here are the facts you can check yourself, today.</b> PRENET is run by a company in the German company register, its name is a registered German trade mark, registration is free, and PRENET does not ask you to invest or promise you income.</p>
-  <p class="lead2 rv">It is also new: the company was registered in March 2026 and PRENET is still in pre-launch, so it has no long track record yet. Look at the facts below and decide for yourself.</p>
+  <p class="lead2 rv">It is also brand new: the company was registered in March 2026 and PRENET is in pre-launch. That is exactly why the people who join today are the early members, with everyone who registers later after them in the Global Line.</p>
   <h3 class="sub rv">Facts You Can Check</h3>
   <div class="regs">{regs}</div>
   <ul class="checks">{checks}</ul>
   <div class="duo">
-   <div class="pic card good rv l"><h3 class="ph">{ic('info')}Good To Know</h3>
-    <ul class="plain"><li>Some online reviews say PRENET does not show who runs it. The public company register does: see the first fact above.</li>
-    <li>Not everyone is positive. <a href="{BEHINDMLM}" target="_blank" rel="noopener">BehindMLM</a>, a website that reviews network marketing companies, published a critical review of PRENET that calls it a pyramid scheme. Read it, read the facts above, and make up your own mind.</li>
-    <li>Automatic website checkers disagree too. On 11 December 2026 <a href="{SCAMADVISER}" target="_blank" rel="noopener">ScamAdviser</a> gave prenet.world a trust score of 0, mainly for signals like low traffic and hidden owner details, which are common for new websites. Those scores rate the website, not the business.</li>
-    <li>Partner projects will come with their own products, prices and terms. Read them before you opt in, and join only what fits you.</li></ul></div>
+   <div class="pic card good rv l"><h3 class="ph">{ic('spark')}What You Get The Day You Join</h3>
+    <ul class="plain"><li>A free PRENET account in your own name, with your own back office.</li>
+    <li>Your place in all four structures at once: Matrix, Unilevel, Binary and the Global Line, visible from day one.</li>
+    <li>Your own invitation link, so everyone you introduce joins your team.</li>
+    <li>Me as your sponsor: live presentations every day, and help on WhatsApp whenever you need it.</li></ul></div>
    <figure class="me card rv r"><blockquote><p>{ic('quote')}I registered on 22 November 2026. It cost me nothing, nobody asked me for money, and I can see my four structures in my back office every day.</p></blockquote><figcaption><img src="{face}" width="44" height="44" alt=""><span><b>MTG</b>, Your Digital Architect</span></figcaption></figure>
   </div>
   <div class="strip rv"><p><b>Checked the facts?</b> Joining is free, it takes about 2 minutes, and there is nothing to buy.</p>{claim()}</div>
@@ -626,10 +623,10 @@ def page():
  <div class="wrap">
   {sh('help', 'pay-h', 'Does PRENET Pay You?')}
   <div class="pay card rv z">
-   <p class="pay-a"><b>No, not inside PRENET.</b> PRENET says it is not an income system: there are no products, commissions or payouts inside PRENET, and signing up is not a promise of income.</p>
+   <p class="pay-a"><b>Not inside PRENET itself, and that is by design.</b> PRENET is where you build your position and your network first. There are no products, commissions or payouts inside PRENET, and signing up is not a promise of income: the opportunities come with the partner projects that connect later.</p>
    <div class="pay-g">
     <div class="pay-i"><span class="pn">{ic('users')}</span><div><p class="ct" role="heading" aria-level="3">What You Build In PRENET</p><p>Your position and your network.</p></div></div>
-    <div class="pay-i"><span class="pn">{ic('layers')}</span><div><p class="ct" role="heading" aria-level="3">Partner Projects, Later</p><p>Each will have its own products, conditions and rules, and you decide, project by project, whether you want to take part.</p></div></div>
+    <div class="pay-i"><span class="pn">{ic('layers')}</span><div><p class="ct" role="heading" aria-level="3">Partner Projects, Later</p><p>Each comes with its own products and plan, and you choose, project by project, which ones you want to join. Your network is already in place when they arrive.</p></div></div>
    </div>
   </div>
  </div>

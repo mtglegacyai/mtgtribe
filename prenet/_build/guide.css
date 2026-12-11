@@ -627,3 +627,6 @@ main{overflow-x:clip}
 .rel a{display:flex;align-items:center;gap:14px;padding:18px;color:var(--ink);text-decoration:none}
 .rel a span:not(.badge){flex:1;display:grid;gap:3px}.rel small{color:var(--muted);font-size:.9rem}.rel .go{width:20px;height:20px;color:var(--gold);flex:none}
 .mlink{margin:16px 0 0;font-weight:700}
+.langsw{display:inline-flex;align-items:center;gap:6px;margin:0 0 12px;padding:6px 12px;border-radius:999px;border:1px solid rgba(245,192,42,.45);color:#ffd955;font-weight:800;font-size:.82rem;text-decoration:none;background:rgba(245,192,42,.08)}
+.langsw .ic{width:16px;height:16px}
+.langsw:hover{background:rgba(245,192,42,.16)}

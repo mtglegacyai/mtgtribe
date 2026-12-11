@@ -50,9 +50,19 @@ def button():
     return ('<button class="menu-b" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drop">'
             f'{ic("menu", "i-open")}{ic("x", "i-close")}</button>')
 
-def panel(head, tiles, actions, gold, wide=False):
-    """tiles and actions: (icon, label, attributes); gold: (label, attributes). A tile with data-s lights up for the part you read."""
+EN_PAGE, DE_PAGE = '/prenet/what-is-prenet/', '/prenet/was-ist-prenet/'
+
+def lang_switch(cur):
+    """English | Deutsch (MTG, 11 Dec 2026: the German page one tap away). Words, not flag emojis: Windows shows flags as letters."""
+    a = lambda h, code, t: f'<a href="{h}" hreflang="{code}" lang="{code}"' + (' aria-current="true"' if cur == code else '') + f'>{t}</a>'
+    return (f'<p class="dlang" role="group" aria-label="Language, Sprache">{ic("globe")}'
+            + a(EN_PAGE, 'en', 'English') + a(DE_PAGE, 'de', 'Deutsch') + '</p>')
+
+def panel(head, tiles, actions, gold, wide=False, lang=None):
+    """tiles and actions: (icon, label, attributes); gold: (label, attributes). A tile with data-s lights up for the part you read.
+    lang ('en' or 'de'): the English | Deutsch switch at the top."""
     out, i = [], 0
+    if lang: out.append(lang_switch(lang))
     out.append(f'<p class="dhead">{head}</p>')
     for icon, label, attrs in tiles:
         tag = 'button' if attrs.startswith('type=') else 'a'

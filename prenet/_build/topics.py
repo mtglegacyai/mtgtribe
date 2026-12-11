@@ -585,7 +585,7 @@ def page(slug):
             ('login', 'Bei PRENET einloggen' if de else 'Log In To PRENET', f'class="li" href="{LOGIN}" target="_blank" rel="noopener"'),
             ('radio', 'Tägliche Live-Calls' if de else 'Daily Live Calls', f'class="wa" href="{GUIDE}#live"')]
     drop = M.panel('Springe zu' if de else 'Jump To', [(i, t, f'href="#{h}" data-s="{h}"') for i, t, h in P['menu']], acts,
-                   ('Kostenlosen Platz sichern' if de else 'Claim My Free Place', f'href="{CLAIM}"'), wide=True)
+                   ('Kostenlosen Platz sichern' if de else 'Claim My Free Place', f'href="{CLAIM}"'), wide=True, lang=P['lang'])
     faq = ''.join(f'<details class="rv"{" open" if i == 0 else ""}><summary><h3>{esc(q)}</h3>{ic("chev", "cv")}</summary><p>{esc(ans)}</p></details>' for i, (q, ans) in enumerate(P['faq']))
     src = ''.join(f'<li>{(f"<a href=\"{h}\" target=\"_blank\" rel=\"noopener\">{esc(t)}</a>") if h else esc(t)}</li>' for t, h in P['sources'])
     R = f'href="{REF}" rel="sponsored noopener" target="_blank"'
@@ -611,7 +611,7 @@ def page(slug):
 <header class="hero" id="intro">
  <div class="wrap hg">
   <div class="h-head">
-   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">MTG TRIBE</a><span aria-hidden="true">/</span><a href="/prenet/">PRENET</a><span aria-hidden="true">/</span><span aria-current="page">{P["crumb"]}</span></nav>
+   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">MTG TRIBE</a><span aria-hidden="true">/</span><a href="/prenet/">PRENET</a><span aria-hidden="true">/</span><span aria-current="page">{P["crumb"]}</span></nav>{(f'<a class="langsw" href="{GUIDE}" hreflang="en" lang="en">{ic("globe")}Read In English</a>') if de else ''}
    <p class="tag"><i aria-hidden="true"></i>{P["tag"]} · {day}</p>
    <h1>{P["h1"]}</h1>
   </div>

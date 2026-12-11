@@ -459,7 +459,7 @@ def page():
     drop = M.panel('Jump To', [(i, t, f'href="#{h}" data-s="{s_}"') for i, t, h, s_ in MENU],
                    [('login', 'Log In To PRENET', f'class="li" href="{LOGIN}" target="_blank" rel="noopener"'), ('download', 'Presentation (PDF)', 'href="#presentation"'),
                     ('radio', 'Daily Live Calls', 'class="wa lvm" href="#live"'), ('grid', "MTG's Income Streams", 'href="/dashboard/"')],
-                   ('Claim My Free Place', f'href="{CLAIM}"'), wide=True)
+                   ('Claim My Free Place', f'href="{CLAIM}"'), wide=True, lang='en')
     tiles = ''.join(f'<div class="tile rv"><dt>{ic(i)}<span>{t}</span></dt><dd><b class="big"{(" data-n=\"" + str(n) + "\"") if n else ""}>{esc(v)}</b>'
                     f'<span>{esc(note)}</span></dd></div>' for i, t, v, note, n in TILES)
     who = ''.join(f'<div><dt>{t}</dt><dd>{esc(d) if t != "Official Website" else "<a href=\"https://prenet.world\" target=\"_blank\" rel=\"noopener\">prenet.world</a>"}</dd></div>' for t, d in WHO)
@@ -502,7 +502,7 @@ def page():
 <header class="hero" id="intro">
  <div class="wrap hg">
   <div class="h-head">
-   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">MTG TRIBE</a><span aria-hidden="true">/</span><a href="/prenet/">PRENET</a><span aria-hidden="true">/</span><span aria-current="page">What Is PRENET?</span></nav>
+   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">MTG TRIBE</a><span aria-hidden="true">/</span><a href="/prenet/">PRENET</a><span aria-hidden="true">/</span><span aria-current="page">What Is PRENET?</span></nav><a class="langsw" href="/prenet/was-ist-prenet/" hreflang="de" lang="de">{ic('globe')}Auf Deutsch lesen</a>
    <p class="tag"><i aria-hidden="true"></i>Independent Guide · {SHORT}</p>
    <h1>What Is PRENET? <span class="g">How It Works, Is It Legit, And How To Join Free</span></h1>
   </div>

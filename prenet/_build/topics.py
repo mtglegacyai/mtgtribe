@@ -13,7 +13,8 @@ a NEX page), and German searchers ask in German. Each page answers its question 
 
 The guide's rules apply to every line (tools/prenet/README.md): never income, earnings or money; no total member count; no managing
 director's name; only facts already checked for the guide; no em or en dashes. The videos stay listed once, on the guide: these pages
-may show one, but never put a VideoObject in their structured data or a video in their sitemap entry."""
+may show one, but never put a guide video's VideoObject in their structured data. The German explainer (G.VIDS['de']) lives only on
+the German page, so that page lists it once, with its own VideoObject."""
 import html, json, os, re, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -31,6 +32,21 @@ GUIDE = '/prenet/what-is-prenet/'
 CLAIM = G.CLAIM
 LOGIN = G.LOGIN
 OG = '/prenet/img/og-prenet-guide.jpg'
+
+# PRENET's own German explainer "PRENET erklärt" (4:17), the main video of the German page (MTG, 11 Dec 2026: "Put it live on the German page").
+# It is not on the English guide, so this page lists it once: its own VideoObject below (inLanguage de). R2 bitcoinwealth-media/prenet/,
+# cover from its own frame at 1:09 ("Vier Strukturen. Ein Netzwerk."), moments timed from its transcript.
+G.VIDS['de'] = dict(file='prenet-was-ist-prenet-de.mp4', hd=None, cover='prenet-wasistprenet-de', d='4:17', iso='PT4M17S', sec=257, fig='v-de',
+  uploaded='2026-12-11T18:00:00+02:00', t='Was ist PRENET? So funktioniert die Registrierung', bar='PRENET · Was ist PRENET?',
+  name='Was ist PRENET? So funktioniert die Registrierung (PRENET erklärt, Deutsch, 4:17)',
+  desc=('PRENETs Erklärvideo auf Deutsch: kostenlos registrieren ohne Produktkauf, deine Position, eine Anmeldung in vier Strukturen '
+        '(Unilevel, Binär, 3er-Matrix und Global Line), eine internationale Community, zuerst das Netzwerk und dann die Partnerprojekte, '
+        'dein Backoffice und warum du nicht jedes Mal bei null anfängst.'),
+  moments=[(0, 'Ein Netzwerk mit Perspektive'), (9, 'Kostenlos registrieren, ohne Produktkauf'), (18, 'Deine Position im Netzwerk'),
+           (38, 'Eine Anmeldung, vier Strukturen'), (70, 'Eine internationale Community'), (100, 'Zuerst das Netzwerk, dann die Projekte'),
+           (120, 'Partnerfirmen werden vorher geprüft'), (130, 'Bestehende Strukturen als Vorlage'), (145, 'Dein PRENET-Backoffice'),
+           (163, 'Mögliche Themen: KI, Software, Gesundheit, Gaming'), (188, 'Anmeldung und Partnerangebote, der Unterschied'),
+           (223, 'Die Community bleibt bestehen'), (243, 'Nie wieder bei null anfangen')])
 DPMA_DE = G.DPMA.replace('?lang=en', '?lang=de')
 
 def u(slug): return f'{SITE}/prenet/{slug}/'
@@ -162,8 +178,12 @@ PAGES['was-ist-prenet'] = dict(
          'Neue Projekte kommen später dazu, und du entscheidest selbst, bei welchen du mitmachst. PRENET ist im Pre-Launch: Innerhalb von PRENET '
          'gibt es nichts zu kaufen und keine Auszahlungen.'),
  acts=f'{claim("Kostenlosen Platz sichern")}<a class="alt" href="#serioes">{ic("shield")}Ist PRENET seriös? Die Fakten</a>',
- vis=f'<div class="h-v">{G.video_fig("intro", True)}<p class="vcap">{ic("pf")}<span><b>PRENETs offizielles Intro, 2:54.</b> Auf Englisch, mit allen Bildern zu den vier Strukturen.</span></p></div>',
- videos=['intro'],
+ vis=(f'<div class="h-v">{G.video_fig("de", True)}<p class="vcap">{ic("pf")}<span><b>PRENET erklärt, auf Deutsch, 4:17.</b> Von der kostenlosen '
+      'Registrierung über die vier Strukturen bis zu den Partnerprojekten.</span></p>'
+      + G.moments('de').replace('<span>Key Moments</span><small>Tap One To Jump There</small>', '<span>Die wichtigsten Stellen</span><small>Tippe, um dorthin zu springen</small>')
+        .replace('aria-label="Previous moments"', 'aria-label="Vorherige Stellen"').replace('aria-label="Next moments"', 'aria-label="Nächste Stellen"')
+        .replace('aria-label="Key moments of', 'aria-label="Die wichtigsten Stellen in') + '</div>'),
+ videos=['de'],
  by=('Von <b>MTG</b>, Your Digital Architect, unabhängiges PRENET-Mitglied seit dem 22. November 2026. '
      f'<time datetime="{MODIFIED}">Aktualisiert am 11. Dezember 2026</time>. <a href="{GUIDE}" hreflang="en">Der ausführliche Ratgeber auf Englisch</a>.'),
  menu=[('info', 'Was ist PRENET?', 'was'), ('net', 'So funktioniert es', 'funktioniert'), ('layers', '4 Strukturen', 'strukturen'), ('building', 'Wer steckt dahinter?', 'wer'),
@@ -530,6 +550,16 @@ def jsonld(slug, P):
      {'@type': 'Organization', '@id': SITE + '/#tribe', 'name': 'MTG TRIBE', 'url': SITE + '/',
       'logo': {'@type': 'ImageObject', 'url': SITE + '/assets/icon-512.png', 'width': 512, 'height': 512}, 'founder': mtg},
     ]
+    for k in P.get('videos', []):     # a video this page holds alone (the German explainer); the guide's videos stay listed on the guide
+        if k in ('de',):
+            v, ms = G.VIDS[k], G.VIDS[k]['moments']
+            g.append({'@type': 'VideoObject', '@id': url + '#video-' + k, 'name': v['name'], 'description': v['desc'],
+                      'thumbnailUrl': [SITE + f'/prenet/img/{v["cover"]}-cover-1280.webp'], 'uploadDate': v['uploaded'], 'duration': v['iso'],
+                      'contentUrl': B.MEDIA + v['file'], 'embedUrl': url + '#' + v['fig'], 'inLanguage': lang,
+                      'author': {'@id': G.URL + '#prenet'}, 'publisher': {'@id': SITE + '/#tribe'},
+                      'hasPart': [{'@type': 'Clip', 'name': t, 'startOffset': s_, 'endOffset': ms[i + 1][0] if i + 1 < len(ms) else v['sec'],
+                                   'url': f'{url}?t={s_}#{v["fig"]}'} for i, (s_, t) in enumerate(ms)]})
+            g[1]['video'] = {'@id': url + '#video-' + k}
     if P.get('howto'):
         n, d, st = P['howto']
         g.append({'@type': 'HowTo', '@id': url + '#howto', 'name': n, 'description': d, 'inLanguage': lang, 'totalTime': 'PT2M',

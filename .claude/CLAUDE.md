@@ -141,6 +141,12 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
   PRENET Emails menu. MTG tested it (Inbox, every button works). Next: the follow-up series. When the script changes, MTG pastes the
   new Code.gs over the old one in Apps Script and saves (no new setup unless the triggers change). Open Apps Script in a private
   window with only his Sheet's account signed in (several accounts gave "unable to open the file").
+- **Daily presentation reminders by email (MTG, 11 Dec 2026):** when MTG says "Meet reminder", "Zoom reminder" or "both reminders",
+  give him the ready-to-paste subject and message from `tools/prenet-emails/broadcast-meet-reminder.txt` or `broadcast-zoom-reminder.txt`
+  (a fresh subject line each time, the rest as saved; plain text in code blocks). They greet with `{{FirstName}}` (the script fills each
+  subscriber's first name) and carry no signature or register link: the script adds the gold box, the 4 links and the full signature.
+  "Meet reminder for WhatsApp" (or Zoom) means the group version: "Greetings, Crypto fam 🫂" and his full signature. If the times or links
+  change, update both files, `LIVE` in `prenet/_build/guide.py` and this note.
 - Referral links carry `rel="sponsored noopener"` (PRENET, Aureus, the join links).
 
 ## MoveMint (MTG, 28 Nov 2026)

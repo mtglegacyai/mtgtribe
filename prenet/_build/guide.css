@@ -621,3 +621,9 @@ main{overflow-x:clip}
 .lvlink:hover{background:rgba(255,45,79,.22)}
 @media (prefers-reduced-motion:reduce){.lv:before,.lv-tag i,.lvlink i{animation:none}}
 .lv p.lv-sub,.lv p.lv-note{margin-left:auto;margin-right:auto}.lv p.lv-sub{text-align:center}
+
+/* the focused PRENET pages, one tap away (topics.py, 11 Dec 2026): the guide's More PRENET Guides block and its in-text links */
+.rel{display:grid;gap:12px;margin:18px 0 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.rel a{display:flex;align-items:center;gap:14px;padding:18px;color:var(--ink);text-decoration:none}
+.rel a span:not(.badge){flex:1;display:grid;gap:3px}.rel small{color:var(--muted);font-size:.9rem}.rel .go{width:20px;height:20px;color:var(--gold);flex:none}
+.mlink{margin:16px 0 0;font-weight:700}

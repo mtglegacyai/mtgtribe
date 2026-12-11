@@ -485,6 +485,8 @@ def page():
                     f'<p class="lv-z">{ic("clock")}South Africa time, every day</p><p class="lv-o">{o}</p></div>' for i, t, (a1, a2), o in LIVE)
     spill = ''.join('<i></i>' for _ in range(13)) + '<i class="up"></i><i class="up"></i>'
     R = f'href="{REF}" rel="sponsored noopener" target="_blank"'
+    import topics as T   # the focused pages (topics.py, 11 Dec 2026): one tap away, before the last call to action
+    more = T.related_guide()
     body = f'''<a class="skip" href="#main">Skip to the guide</a>
 <div class="sky" aria-hidden="true"><canvas></canvas></div>
 {M.sprite(SPRITE)}
@@ -576,6 +578,7 @@ def page():
   {sh('layers', 'structures-h', 'What Are The Four PRENET Structures?')}
   <p class="lead rv"><b>One free registration places you in all four at once: Matrix, Global Line, Unilevel and Binary.</b> Each one counts your team in a different way, and your back office shows all four side by side. In the drawings, the gold circle is you.</p>
   {card_rail('r-structs', 'c4', structs, 'The four structures')}
+  <p class="mlink rv"><a href="/prenet/global-line-matrix/">The Global Line and the Matrix, explained in detail</a></p>
   <div class="duo">
    <div class="card spill rv l"><h3 class="ph">{ic('users')}What Is Spillover?</h3>
     <p>Spillover is when someone above you places a new member in your team. In my own back office on 3 December 2026, my Binary team had 15 people, but only 13 came through my own invitations. The other 2 were placed there from above.</p>
@@ -594,6 +597,7 @@ def page():
   <p class="lead rv"><b>It is free, it takes about 2 minutes, and you need a sponsor's link.</b> Here are the steps, with me as your sponsor.</p>
   <ol class="steps">{steps}</ol>
   <p class="fair rv">{ic('info')}<span>Invited by someone else? Please use their link. That is fair, and it keeps you with the person who told you about PRENET.</span></p>
+  <p class="mlink rv"><a href="/prenet/login/">Already registered? PRENET login help, step by step</a></p>
   <div class="acts c rv">{claim()}</div>
  </div>
 </section>
@@ -641,6 +645,7 @@ def page():
   {moments('worlds')}
   <h3 class="nxh rv">The Projects, In Detail</h3>
   {card_rail('r-next', 'c4', nex, 'What is coming to PRENET')}
+  <p class="mlink rv"><a href="/prenet/nex-generation-systems/">NEX Generation Systems, PRENET's first project, explained</a></p>
   <p class="note rv">{ic('info')}<span>From PRENET's own roadmap slide, The 4 Sleeping Giants (5 December 2026). Each project opens by opt-in, with its own terms; dates and details follow when PRENET announces them, and I add them here.</span></p>
  </div>
 </section>
@@ -697,7 +702,7 @@ def page():
  </div>
 </section>
 
-<section class="sec" id="start" aria-labelledby="start-h">
+{more}<section class="sec" id="start" aria-labelledby="start-h">
  <div class="wrap">
   <div class="end card rv z">
    <h2 id="start-h">Ready To Take Your Free Place?</h2>
@@ -741,6 +746,7 @@ def page():
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="author" content="MTG">
 <link rel="canonical" href="{URL}">
+<link rel="alternate" hreflang="en" href="{URL}"><link rel="alternate" hreflang="de" href="{SITE}/prenet/was-ist-prenet/"><link rel="alternate" hreflang="x-default" href="{URL}">
 <meta name="theme-color" content="#070c22">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="article"><meta property="og:site_name" content="MTG TRIBE"><meta property="og:locale" content="en_GB">

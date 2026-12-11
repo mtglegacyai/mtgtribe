@@ -139,6 +139,17 @@ Every button there goes to `/prenet/#claim`, so every reader can still leave the
 - Internal links (3 Dec 2026): the footers of the home page, /cc/, /cntn/ (and the Canton reports), /mint/ link PRENET to /prenet/;
   the dashboard card's guide chip links the guide; `streams.json` and llms.txt name it.
 
+## The focused PRENET pages (MTG, 11 Dec 2026: "Build them")
+
+`python3 prenet/_build/topics.py` writes four pages next to the guide, one search question each (`PN_PREVIEW=1 ... <dir>` writes private previews):
+`/prenet/login/` (login help), `/prenet/was-ist-prenet/` (the guide's core in German, hreflang de with the guide as en and x-default),
+`/prenet/global-line-matrix/` and `/prenet/nex-generation-systems/`. They reuse the guide's helpers, CSS, menu and bottom bar, and every
+button leads to `/prenet/#claim`. Each has its own FAQ (FAQPage), breadcrumb and Article; the login and German pages also a HowTo. No
+VideoObject and no video in their sitemap entries: the videos stay listed once, on the guide (the German page shows the 2:54 intro,
+the others link into the guide's videos at the right moment). build.py adds their sitemap entries; llms.txt lists them. The guide links
+to them (the More PRENET Guides block before its last call to action, and one line each in #structures, #join and #next);
+clone.py takes those links and the hreflang line out of the partner copies. Same rules as the guide: only facts already checked there.
+
 ## The bottom bar on both PRENET pages (MTG, 6 Dec 2026)
 
 "Like the Mint page ... 4 primary buttons ... the one at the center ... my registration link ... premium app." `M.dock()` in

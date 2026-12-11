@@ -55,6 +55,9 @@ def build(slug):
     s = swap(s, '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">', '<meta name="robots" content="noindex,nofollow">')
     s = swap(s, '<meta name="author" content="MTG">', f'<meta name="author" content="{name}">')
     s = swap(s, r'<link rel="canonical" href="[^"]+">\n?', '', regex=True)
+    s = swap(s, r'(?:<link rel="alternate" hreflang="[^"]+" href="[^"]+">){3}\n', '', regex=True)   # the guide's language versions are MTG's
+    s = swap(s, r'\n  <p class="mlink rv"><a href="/prenet/[^"]+/">.*?</a></p>', '', regex=True, n=3)   # links to MTG's focused PRENET pages (topics.py)
+    s = swap(s, r'(?s)<section class="sec \w+" id="more".*?</section>\n', '', regex=True)
     s = swap(s, r'<script type="application/ld\+json">.*?</script>\n?', '', regex=True, n=None)
     s = swap(s, '<meta property="og:site_name" content="MTG TRIBE">', '<meta property="og:site_name" content="PRENET">')
     s = swap(s, 'and the steps to join with MTG.', f'and the steps to join with {name}.', n=2)
@@ -128,7 +131,7 @@ def build(slug):
     # ---- nothing of MTG's may be left in what a visitor sees or follows
     body = re.sub(r'<script.*?</script>', '', s[s.find('<body'):], flags=re.S)
     text = html.unescape(re.sub(r'<[^>]+>', ' ', body))
-    for bad in ['ref/mtg', 'href="/prenet/#claim"', 'mtg-face', 'href="/group/"', 'href="/dashboard/"', 'href="/"', 'href="/prenet/"', 'musathegiant']:
+    for bad in ['/prenet/login/', '/prenet/was-ist-prenet/', '/prenet/global-line-matrix/', '/prenet/nex-generation-systems/', 'ref/mtg', 'href="/prenet/#claim"', 'mtg-face', 'href="/group/"', 'href="/dashboard/"', 'href="/"', 'href="/prenet/"', 'musathegiant']:
         assert bad not in s, 'left in the copy: ' + bad + ' :: ' + s[max(0, s.find(bad) - 120):s.find(bad) + 60]
     left = re.findall(r'.{0,40}\bMTG\b.{0,40}', text)
     assert not left, 'MTG still named: ' + ' | '.join(left[:5])

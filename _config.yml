@@ -17,6 +17,8 @@ exclude:
 # The videos of the JetUP, ALTRUVA and MoveMint guides stay in the repository (their builders read them) but are not
 # published here: they play from https://media.mtgtribe.com (Cloudflare R2, 4 Dec 2026; the site had reached 872 MB of
 # GitHub Pages' 1 GB). tools/media/r2media.py uploads them, tools/media/rewrite.py points the pages at them.
+# cntn/media (the CNTN tutorial, 11 Dec 2026) plays from there too.
   - jetup/media
   - altruva/media
   - mint/media
+  - cntn/media

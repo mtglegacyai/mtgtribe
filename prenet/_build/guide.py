@@ -26,15 +26,18 @@ SITE, REF, MEDIA, esc, a = B.SITE, B.REF, B.MEDIA, B.esc, B.a
 URL = SITE + '/prenet/what-is-prenet/'
 CLAIM = '/prenet/#claim'
 PDF = '/prenet/pdf/prenet-business-presentation.pdf'   # PRENET's own business presentation, 23 slides (MTG, 3 Dec 2026)
+BEHINDMLM = 'https://behindmlm.com/mlm-reviews/prenet-review-mlm-pyramid-scheme-with-scam-feeder/'   # critical review, named honestly in #legit (11 Dec 2026)
+SCAMADVISER = 'https://www.scamadviser.com/check-website/prenet.world'   # automatic checker, score 0 on 11 Dec 2026
 LOGIN = 'https://prenet.world/login'                   # PRENET's official login page (members who already have an account)
 PREVIEW = os.environ.get('PN_PREVIEW') == '1'
 PUBLISHED = '2026-12-03'
-MODIFIED = '2026-12-10'
+MODIFIED = '2026-12-11'
 CHECKED = '3 December 2026'
-SHORT = '3 Dec 2026'  # the badge: one line on a phone
+SHORT = '3 Dec 2026'
+UPDATED = '11 December 2026'   # the visible Updated line: keep it in step with MODIFIED (Google compares the two)  # the badge: one line on a phone
 
-TITLE = 'What Is PRENET? How It Works, Is It Legit & How to Join Free'
-DESC = ('PRENET explained in plain words: what it is, how one free registration places you in four structures, '
+TITLE = "What Is PRENET? A Member's Review: How It Works, Is It Legit"   # 'review' in the title (MTG, 11 Dec 2026: outrank PRENET reviews)
+DESC = ("A PRENET member's review in plain words: what it is, how one free registration places you in four structures, "
         'who runs it, is it legit, and how to join free.')
 OG_T = 'What Is PRENET? How it works, is it legit, how to join free'
 OG_D = 'PRENET in plain words: one free registration, four structures, the company behind it, and the steps to join with MTG.'
@@ -388,7 +391,11 @@ FAQ = [
  ('Is PRENET an MLM or a pyramid scheme?', 'PRENET uses team structures known from network marketing: Matrix, Unilevel, Binary and a global line. '
   'But PRENET sells nothing and pays nothing itself: registration is free, there are no products and no payouts inside PRENET, and it promises no '
   'income. Prices and plans belong to the partner projects that connect later, so judge each project on its own (what it offers, what it costs and '
-  'how it works) before you opt in.'),
+  'how it works) before you opt in. Some critics, such as the review site BehindMLM, call PRENET a pyramid scheme, so read their view and the '
+  'facts on this page, and decide for yourself.'),
+ ('How do I log in to PRENET?', 'Go to prenet.world/login and sign in with the email address and password you registered with. Your back office '
+  'opens there, with your four structures side by side. If you forgot your password, use the reset option on the login page, and never share '
+  'your password with anyone, your sponsor included.'),
  ('What is the PRENET Global Line?', 'The Global Line is one line of every PRENET member worldwide, in the order they registered. Everyone who '
   'registers after you is in your Global Line, whoever invited them. The dashboard calls it OneLine and counts these members as Joined After Me. '
   "PRENET's videos and slides also call it the Powerline (Power Line) or the Monoline."),
@@ -503,7 +510,7 @@ def page():
   <div class="h-vid">{video_fig('intro', True)}<p class="vcap">{ic('pf')}<span><b>Watch first, it is 2:54.</b> PRENET's own intro, in under three minutes.</span></p></div>
   <div class="h-acts acts">{claim()}<a class="alt" href="#legit">{ic('shield')}Is It Legit? See The Facts</a><a class="lvlink" href="#live"><i aria-hidden="true"></i>Live Presentations Daily</a></div>
   <p class="answer h-ans"><b>PRENET (also written PreNet) is a free community network, run by a registered company in Berlin, Germany.</b> You register once, for free, and PRENET places you in four team structures at the same time: Matrix, Global Line, Unilevel and Binary. New projects connect to the network later, and you decide which ones you join. PRENET is in pre-launch: there is nothing to buy, and no payouts, inside PRENET.</p>
-  <p class="by h-by"><img src="{face}" width="40" height="40" alt="MTG"><span>By <b>MTG</b>, Your Digital Architect, an independent PRENET member since 22 November 2026. <time datetime="{MODIFIED}">Updated {CHECKED}</time>.</span></p>
+  <p class="by h-by"><img src="{face}" width="40" height="40" alt="MTG"><span>By <b>MTG</b>, Your Digital Architect, an independent PRENET member since 22 November 2026. <time datetime="{MODIFIED}">Updated {UPDATED}</time>.</span></p>
   <div class="h-mom">{moments('intro')}</div>
  </div>
 </header>
@@ -602,7 +609,8 @@ def page():
   <div class="duo">
    <div class="pic card good rv l"><h3 class="ph">{ic('info')}Good To Know</h3>
     <ul class="plain"><li>Some online reviews say PRENET does not show who runs it. The public company register does: see the first fact above.</li>
-    <li>Automatic website checkers often score new websites low, because of signals like a young domain or private owner details. Those scores are not a review of the business.</li>
+    <li>Not everyone is positive. <a href="{BEHINDMLM}" target="_blank" rel="noopener">BehindMLM</a>, a website that reviews network marketing companies, published a critical review of PRENET that calls it a pyramid scheme. Read it, read the facts above, and make up your own mind.</li>
+    <li>Automatic website checkers disagree too. On 11 December 2026 <a href="{SCAMADVISER}" target="_blank" rel="noopener">ScamAdviser</a> gave prenet.world a trust score of 0, mainly for signals like low traffic and hidden owner details, which are common for new websites. Those scores rate the website, not the business.</li>
     <li>Partner projects will come with their own products, prices and terms. Read them before you opt in, and join only what fits you.</li></ul></div>
    <figure class="me card rv r"><blockquote><p>{ic('quote')}I registered on 22 November 2026. It cost me nothing, nobody asked me for money, and I can see my four structures in my back office every day.</p></blockquote><figcaption><img src="{face}" width="44" height="44" alt=""><span><b>MTG</b>, Your Digital Architect</span></figcaption></figure>
   </div>

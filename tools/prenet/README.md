@@ -159,3 +159,10 @@ sponsor, his choice, not the form), Roadmap (the 4 Sleeping Giants, #next) and F
 820 px a floating dock. On the guide the tab of the part you read glows gold. The Up and Down pair sits above it. On short phones
 (720 px tall or less) the capture page drops its Pre-Launch pill and tightens the headline so the Claim button stays clear of the bar.
 
+
+## The German explainer (11 Dec 2026)
+
+MTG: "Put it live on the German page". PRENET's own "PRENET erklärt" video in German (4:17, 848x480), `prenet-was-ist-prenet-de.mp4` on R2
+bitcoinwealth-media/prenet/ (size and MD5 checked), cover `prenet/img/prenet-wasistprenet-de-cover-*` from its own frame at 1:09 ("Vier Strukturen.
+Ein Netzwerk."). It is the main video of mtgtribe.com/prenet/was-ist-prenet/ with 13 German key moments and its own VideoObject (inLanguage de):
+`G.VIDS['de']` in `prenet/_build/topics.py`. The English guide does not list it.

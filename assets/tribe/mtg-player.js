@@ -67,7 +67,7 @@
   var IPHONE = /iP(hone|od)/.test(navigator.userAgent || '');
   function fsElement() { return d.fullscreenElement || d.webkitFullscreenElement || null; }
   function hdrHeight() { var t = $('.md-top') || $('.top'); return t ? t.getBoundingClientRect().height : 64; }
-  function footHeight() { var q = $('.qbar'); return q && getComputedStyle(q).display !== 'none' ? q.getBoundingClientRect().height : 0; }      // the quick bar on phones
+  function footHeight() { var q = $('.qbar') || $('.tbar'); return q && getComputedStyle(q).display !== 'none' ? q.getBoundingClientRect().height : 0; }      // the quick bar on phones (.tbar: the hub pages' bottom bar)
   if (!(w.CSS && CSS.supports && CSS.supports('height', '100svh'))) {
     var vhFix = function () { var h = (w.innerHeight || html.clientHeight) + 'px'; html.style.setProperty('--svh', h); html.style.setProperty('--dvh', h); };
     vhFix(); on(w, 'resize', vhFix);
@@ -125,7 +125,13 @@
     on(d, ev, function () {
       var el = fsElement();
       if (el) wantMax = null;
-      $$('.pl.max').forEach(function (p) { if (p !== el && !p._hold) setMax(p, false); });
+      $$('.pl.max').forEach(function (p) {
+        if (p !== el && !p._hold) {
+          setMax(p, false);
+          // back from full screen: the browser may leave the page anywhere, so the playing laptop comes back into view (11 Dec 2026)
+          if (p.id !== 'pl-pop' && p.classList.contains('on')) { setTimeout(function () { plIntoView(p); }, 60); setTimeout(function () { plIntoView(p); }, 400); }
+        }
+      });
       if (el && el.classList && el.classList.contains('pl')) setMax(el, true);
     });
   });

@@ -163,7 +163,7 @@ def page():
                    [('login', 'Log In To PRENET', 'class="li" href="https://prenet.world/login" target="_blank" rel="noopener"'),
                     ('download', 'Presentation (PDF)', f'href="{G}#presentation"'),
                     ('chat', 'PRENET News On WhatsApp', 'class="wa" href="/group/"'), ('grid', "MTG's Income Streams", 'href="/dashboard/"')],
-                   ('Claim My Free Place', 'type="button" data-claim'))
+                   ('Claim My Free Place', 'type="button" data-claim'), lang='en')
     body = f'''<a class="skip" href="#top">Skip to the page</a>
 <div class="sky" aria-hidden="true"><canvas></canvas></div>
 {M.sprite(SPRITE)}
@@ -188,7 +188,7 @@ def page():
 </section>
 </main>
 
-<footer class="foot"><p class="gl"><a href="/prenet/what-is-prenet/">What Is PRENET? Read The Full Guide</a></p><p>MTG's own page as an independent PRENET member, not PRENET's official website (prenet.world). {COUNT} registrations as of {COUNT_SRC}. Invited by someone else? Please use their link. <a href="{PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p></footer>
+<footer class="foot"><p class="gl"><a href="/prenet/what-is-prenet/">What Is PRENET? Read The Full Guide</a></p><p class="gl"><a href="/prenet/de/" hreflang="de" lang="de">Auf Deutsch lesen: Was ist PRENET?</a></p><p>MTG's own page as an independent PRENET member, not PRENET's official website (prenet.world). {COUNT} registrations as of {COUNT_SRC}. Invited by someone else? Please use their link. <a href="{PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p></footer>
 
 <div class="mod" id="claim" role="dialog" aria-modal="true" aria-labelledby="m-title" hidden>
  <div class="mod-bg" data-close></div>

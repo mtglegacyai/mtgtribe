@@ -166,3 +166,11 @@ MTG: "Put it live on the German page". PRENET's own "PRENET erklärt" video in G
 bitcoinwealth-media/prenet/ (size and MD5 checked), cover `prenet/img/prenet-wasistprenet-de-cover-*` from its own frame at 1:09 ("Vier Strukturen.
 Ein Netzwerk."). It is the main video of mtgtribe.com/prenet/was-ist-prenet/ with 13 German key moments and its own VideoObject (inLanguage de):
 `G.VIDS['de']` in `prenet/_build/topics.py`. The English guide does not list it.
+
+## English | Deutsch (11 Dec 2026)
+
+MTG: "add all three and publish". The PRENET menu opens with an English | Deutsch switch (`lang_switch()` in `prenet/_build/menu.py`, `lang=` on
+every `M.panel()` call; words, not flag emojis, because Windows shows flags as letters). The guide's hero has "Auf Deutsch lesen", the German
+page's hero "Read In English" (`.langsw` in guide.css). The capture page's footer has "Auf Deutsch lesen: Was ist PRENET?". The short address
+mtgtribe.com/prenet/de forwards to the German page (`prenet/de/index.html`, noindex, canonical to the German page, not in any sitemap).
+Partner copies get none of it (clone.py removes `.dlang` and `.langsw`).

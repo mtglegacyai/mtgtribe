@@ -79,6 +79,9 @@ def build(slug):
     s = swap(s, r'<a class="da wa lvm" href="#live".*?</a>', (f'<a class="da wa" href="{WA}" target="_blank" rel="noopener" style="--i:14"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg><span>WhatsApp {name}</span></a>' if wa else ''), regex=True)
     # MTG's live presentations point to his WhatsApp group: not on a partner's copy (MTG, 10 Dec 2026)
     s = swap(s, r'(?s)<section class="sec live" id="live".*?</section>\n\n', '', regex=True)
+    # MTG's English | Deutsch switch and his German page are his: not on a partner's copy (MTG, 11 Dec 2026)
+    s = swap(s, r'<p class="dlang".*?</p>', '', regex=True)
+    s = swap(s, r'<a class="langsw".*?</a>', '', regex=True)
     s = swap(s, '<li>Me as your sponsor: live presentations every day, and help on WhatsApp whenever you need it.</li>',
              f'<li>{name} as your sponsor, ready to help you get started' + (' on WhatsApp' if wa else '') + '.</li>')
     s = swap(s, r'<a class="lvlink" href="#live">.*?</a>', '', regex=True)

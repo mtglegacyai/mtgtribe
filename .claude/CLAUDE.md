@@ -147,6 +147,12 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
   subscriber's first name) and carry no signature or register link: the script adds the gold box, the 4 links and the full signature.
   "Meet reminder for WhatsApp" (or Zoom) means the group version: "Greetings, Crypto fam 🫂" and his full signature. If the times or links
   change, update both files, `LIVE` in `prenet/_build/guide.py` and this note.
+- **No critic links or warning boxes on any PRENET page (MTG, 11 Dec 2026):** "I do not like this section 'Good To Know' ... it will decrease
+  my conversions and scare away my potential business partners ... scaring prospects is not part of my business." Never link or quote critical
+  reviews (BehindMLM), automatic trust scores (ScamAdviser) or "not everyone is positive" lines, and no "decide for yourself" warnings, on his guide,
+  the German page, the topic pages or partner copies. The trust section shows checkable facts (register, trade mark, free, no income promise) and
+  "What You Get The Day You Join". Stay honest: no income promises, no claims that PRENET is approved or guaranteed. FAQ questions people search
+  ("Is PRENET a pyramid scheme?") stay, with calm factual answers.
 - Referral links carry `rel="sponsored noopener"` (PRENET, Aureus, the join links).
 
 ## MoveMint (MTG, 28 Nov 2026)

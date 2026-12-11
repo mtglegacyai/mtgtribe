@@ -18,7 +18,7 @@ ACCOUNT = '8d9ff9dc58dffd8b2e6c4cf78df823f3'   # Mtglegacyai@gmail.com's Account
 BUCKET = 'mtgtribe-media'
 BASE = 'https://media.mtgtribe.com/'
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-FOLDERS = ['jetup/media', 'altruva/media', 'mint/media']
+FOLDERS = ['jetup/media', 'altruva/media', 'mint/media', 'cntn/media']
 TYPES = {'.mp4': 'video/mp4', '.webm': 'video/webm', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4'}
 # the videos offered with a Download button (found 4 Dec 2026): a saving copy at download/<path>
 DOWNLOADS = ['jetup/media/jetup-tag-markets-signup-training-mtg-v4-4.mp4', 'jetup/media/jetup-profit-share-explained.mp4',

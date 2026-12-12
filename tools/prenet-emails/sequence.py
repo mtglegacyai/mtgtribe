@@ -54,11 +54,19 @@ def h(t): return ('<p style="margin:6px 0 12px;font-size:19px;font-weight:bold;c
 def li(items): return ('<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 14px">' + ''.join(
     '<tr><td valign="top" style="padding:0 10px 8px 0;font-size:16px">✔️</td><td style="padding:0 0 8px;font-size:16px;line-height:1.5">' + i + '</td></tr>' for i in items) + '</table>',
     '\n'.join('✔️ ' + re.sub(r'<[^>]+>', '', i) for i in items))
-def btn(href, label, bg='#0a1440', color='#ffffff'):
-    return ('<a href="' + html.escape(href) + '" style="display:block;margin:0 0 16px;background:' + bg + ';color:' + color +
-            ';text-decoration:none;border-radius:10px;padding:15px 16px;font-size:17px;font-weight:bold;text-align:center">' + label + '</a>',
+def btn(href, label, bg='#0a1440', color='#ffffff', mb=16):
+    """A button that keeps its colour in every email app: the colour sits on a table cell (bgcolor) and on the link."""
+    return ('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 ' + str(mb) + 'px"><tr><td align="center" bgcolor="' + bg +
+            '" style="background:' + bg + ';border-radius:10px"><a href="' + html.escape(href) + '" style="display:block;background:' + bg + ';color:' + color +
+            ';text-decoration:none;border-radius:10px;padding:15px 16px;font-size:17px;font-weight:bold;text-align:center">' + label + '</a></td></tr></table>',
             re.sub(r'<[^>]+>', '', label) + ': ' + href)
-def reg(label='Create My Free PRENET Account 👉'): return btn(REG, label, '#f5b60f', '#1b1300')
+def reg(label='Create My Free PRENET Account 👉'):
+    """The gold card (MTG, 12 Dec 2026): after the greeting, never above it. Its words, then the gold button."""
+    b = btn(REG, label, '#f5b60f', '#1b1300', 0)
+    return ('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 18px"><tr><td bgcolor="#fff8e1" '
+            'style="background:#fff8e1;border:2px solid #f5c02a;border-radius:12px;padding:16px 18px;color:#1a2033;font-size:16px;line-height:1.5">'
+            '<p style="margin:0 0 12px"><b>Not registered yet?</b> Your free place only counts once your PRENET account exists, and it is free:</p>' + b[0] + '</td></tr></table>',
+            'Not registered yet? Your free place only counts once your PRENET account exists, and it is free.\n' + b[1])
 def done(): return btn(DONE, "📲 I've Registered: Send MTG My Username", '#1fbf5f')
 def group(): return btn(GROUP, '💬 Join My WhatsApp Group (Live Call Links)', '#1fbf5f')
 def tg(): return btn(TG, '📣 Join The Official PRENET Telegram', '#229ed9')
@@ -330,7 +338,7 @@ email(34, 'Get your own PRENET website, free 🎁', 'For members who joined with
       'A link you can share anywhere, so the website does the explaining for you.']),
   p('Tap the button, send me your PRENET username, and I will set it up for you.'),
   btn(PAGE, '🎁 Yes, I Want My Free PRENET Website', '#1fbf5f'),
-  p('Not registered yet? This is one more reason to do it with me as your sponsor:'),
+  p('One more reason to register with me as your sponsor:'),
   reg())
 
 # 20, day 36

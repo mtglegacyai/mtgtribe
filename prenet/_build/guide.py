@@ -29,10 +29,10 @@ PDF = '/prenet/pdf/prenet-business-presentation.pdf'   # PRENET's own business p
 LOGIN = 'https://prenet.world/login'                   # PRENET's official login page (members who already have an account)
 PREVIEW = os.environ.get('PN_PREVIEW') == '1'
 PUBLISHED = '2026-12-03'
-MODIFIED = '2026-12-11'
-CHECKED = '3 December 2026'
-SHORT = '3 Dec 2026'
-UPDATED = '11 December 2026'   # the visible Updated line: keep it in step with MODIFIED (Google compares the two)  # the badge: one line on a phone
+MODIFIED = '2026-12-12'
+CHECKED = '12 December 2026'
+SHORT = '12 Dec 2026'
+UPDATED = '12 December 2026'   # the visible Updated line: keep it in step with MODIFIED (Google compares the two)  # the badge: one line on a phone
 
 TITLE = "What Is PRENET? A Member's Review: How It Works, Is It Legit"   # 'review' in the title (MTG, 11 Dec 2026: outrank PRENET reviews)
 DESC = ("A PRENET member's review in plain words: what it is, how one free registration places you in four structures, "
@@ -289,7 +289,7 @@ def stadium_svg():
 TILES = [
  ('gift', 'Cost To Join', 'Free', 'No purchase needed', None),
  ('layers', 'Structures', '4', 'At once: Matrix, Global Line, Unilevel, Binary', 4),
- ('globe', 'Countries', '228', 'Members on 6 continents', 228),
+ ('globe', 'Countries', '232', 'Members on 6 continents', 232),
  ('lang', 'Languages', '38', 'The presentation in 32', 38),
  ('flag', 'Stage', 'Pre-Launch', 'Free registration open', None),
  ('userplus', 'Sponsor', 'Needed', "A member's invitation link", None),
@@ -376,8 +376,8 @@ CAREERS = [
 ]
 STEPS = [(tc(t), d) for t, d in STEPS]
 
-COUNTRIES = [('Philippines', 11466), ('South Africa', 8413), ('Nigeria', 6194), ('Germany', 6158), ("Côte d'Ivoire", 6057), ('India', 5398),
-             ('United States', 3266), ('Benin', 2917), ('Togo', 2627)]
+COUNTRIES = [('Philippines', 12503), ('South Africa', 11473), ('India', 10824), ('Nigeria', 9899), ("Côte d'Ivoire", 7214), ('Germany', 7045),
+             ('United States', 4807), ('Benin', 3363), ('Bangladesh', 3173)]   # back office, 12 December 2026
 
 FAQ = [
  ('Is PRENET free?', 'Yes. Registering with PRENET is free and no purchase is needed. Partner projects that open later can have their own prices '
@@ -410,19 +410,24 @@ FAQ = [
  ('What is NEX Generation Systems?', 'NEX Generation Systems (also searched as Next Generation Systems) is the first project PRENET names, and the '
   'project of Phase 1, which activates the Matrix: an AI workspace in preparation, where you describe what you need in everyday words and an AI '
   'Director picks the right AI tools to write, design and make videos. It is separate from PRENET and opens by opt-in only.'),
+ ('When does NEX Generation Systems launch?', "PRENET's back office (The Principle, 12 December 2026) plans NEX Generation Systems for Q4 2026 to "
+  'Q1 2027, after PRENET\'s international launch. It connects to the Matrix as a balanced 3x3 matrix with sponsor-forced placement and fair '
+  'round-robin spillover. Only partners who actively opt in are transferred, and PRENET can change the timing.'),
  ('What is AURIVA in PRENET?', "AURIVA (sometimes searched as Oriva) is the Phase 2 project on PRENET's 4 Sleeping Giants roadmap: the project "
   'that activates the Unilevel. PRENET has not shared its details yet; MTG adds them to this page as soon as it does. It opens by opt-in, with its own terms.'),
  ('What is PAIOS in PRENET?', "PAIOS (sometimes searched as PIOS) is the Phase 3 project on PRENET's 4 Sleeping Giants roadmap: the project that "
   "activates the Powerline, the line of everyone who joins after you. PRENET's official intro names it as one of the next projects, and the "
   'company behind PRENET has registered PAIOS as a trade mark. Its details are not public yet. It opens by opt-in, with its own terms.'),
  ('In which languages is PRENET available?', "PRENET's back office says it is available worldwide in 38 languages, and its business "
-  'presentation can be viewed or downloaded in 32 of them (3 December 2026).'),
+  'presentation can be viewed or downloaded in 32 of them (12 December 2026): in the back office under Tools, PreNet Media, Presentations.'),
  ('Can I join if someone else invited me?', 'Yes, and please use their link: it keeps you with the person who told you about PRENET. '
   'This page is for people who would like MTG as their sponsor.'),
  ('How do I contact PRENET support?', "PRENET's support email, shown in the back office, is support@prenet.world. For help with registering "
   'through MTG, leave your WhatsApp number on mtgtribe.com/prenet and MTG contacts you there.'),
  ('Are there live PRENET presentations?', 'Yes, every day and free: on Google Meet at 9:00 AM and 3:00 PM, and on Zoom at 11:00 AM and 8:00 PM, '
   'South Africa time. The meeting links and the schedule are shared in the free MTG TRIBE WhatsApp group at mtgtribe.com/group.'),
+ ('Does PRENET have official webinars?', 'Yes. Members see them on their dashboard under Webinars, Live with PreNet: official calls in many '
+  'languages (among them English, Hindi, German, French and Spanish), each with its date, its time in your own time zone and a Join button.'),
 ]
 
 FAQ = [(tc(q), ans) for q, ans in FAQ]
@@ -582,8 +587,8 @@ def page():
     <p class="sp" role="img" aria-label="My Binary team of 15: 13 invited by me, 2 placed from above">{spill}</p>
     <ul class="lg" aria-hidden="true"><li><i class="a"></i>Invited By Me: 13</li><li><i class="up"></i>Placed From Above: 2</li></ul></div>
    <div class="card stat rv r"><h3 class="ph">{ic('globe')}And The Global Line</h3>
-    <p class="big2"><b data-n="64863">64,863</b></p><p class="stl">Joined PRENET After Me</p>
-    <p>I registered on 22 November 2026. By 3 December 2026, <b>64,863 people had joined PRENET after me</b>, and every one of them sits after me in the Global Line.</p></div>
+    <p class="big2"><b data-n="93401">93,401</b></p><p class="stl">Joined PRENET After Me</p>
+    <p>I registered on 22 November 2026. By 12 December 2026, 20 days later, <b>93,401 people had joined PRENET after me</b>, and every one of them sits after me in the Global Line.</p></div>
   </div>
  </div>
 </section>
@@ -680,15 +685,15 @@ def page():
   <div class="tw rv"><table class="rt" id="ranks-t"><caption class="sr">The 13 PRENET ranks and what each career asks for</caption>
    <thead><tr><th scope="col">Rank</th><th scope="col">Team Career<small>team</small></th><th scope="col">Network Career<small>direct + team</small></th><th scope="col">Firstline Career<small>direct</small></th></tr></thead>
    <tbody>{ranks}</tbody></table><button type="button" class="more" aria-expanded="false" aria-controls="ranks-t">{ic('chev')}<span>Show All 13 Ranks</span></button></div>
-  <p class="note rv">{ic('info')}<span>From PRENET's back office, 3 December 2026. My own rank that day: <b>Builder</b> (rank 3 of 13), reached in the Firstline Career with 10 people I registered myself.</span></p>
+  <p class="note rv">{ic('info')}<span>From PRENET's back office, 12 December 2026. My own rank that day: <b>Leader</b> (rank 4 of 13), reached in the Firstline Career with 35 people I registered myself.</span></p>
  </div>
 </section>
 
 <section class="sec band" id="countries" aria-labelledby="countries-h">
  <div class="wrap">
   {sh('map', 'countries-h', 'Where Is PRENET Growing?')}
-  <p class="lead rv"><b>Almost everywhere: on 3 December 2026, PRENET's back office showed members in 228 countries on 6 continents.</b> These were the biggest countries that day, with South Africa second in the world:</p>
-  <ol class="bars rv" aria-label="PRENET members per country, 3 December 2026">{bars}</ol>
+  <p class="lead rv"><b>Almost everywhere: on 12 December 2026, PRENET's back office showed over 124,000 partners in 232 countries on 6 continents.</b> These were the biggest countries that day, with South Africa second in the world:</p>
+  <ol class="bars rv" aria-label="PRENET members per country, 12 December 2026">{bars}</ol>
  </div>
 </section>
 

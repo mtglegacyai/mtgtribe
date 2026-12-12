@@ -99,13 +99,13 @@ def build(slug):
     s = swap(s, 'My Binary team of 15: 13 invited by me, 2 placed from above', 'A Binary team of 15: 13 invited personally, 2 placed from above')
     s = swap(s, 'Invited By Me: 13', 'Invited Personally: 13')
     s = swap(s, 'Joined PRENET After Me', 'Joined After One Member')
-    s = swap(s, 'I registered on 22 November 2026. By 3 December 2026, <b>64,863 people had joined PRENET after me</b>, and every one of them sits after me in the Global Line.',
-             'One member registered on 22 November 2026. By 3 December 2026, <b>64,863 people had joined PRENET after that member</b>, and every one of them sits after that member in the Global Line.')
+    s = swap(s, 'I registered on 22 November 2026. By 12 December 2026, 20 days later, <b>93,401 people had joined PRENET after me</b>, and every one of them sits after me in the Global Line.',
+             'One member registered on 22 November 2026. By 12 December 2026, 20 days later, <b>93,401 people had joined PRENET after that member</b>, and every one of them sits after that member in the Global Line.')
     s = swap(s, r'<figure class="me card rv r">.*?</figure>',
              f'<div class="card rv r" style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><h3 class="ph"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-userplus"/></svg>Your Sponsor: {name}</h3>'
              f'<p>Join PRENET free with {name} as your sponsor. It takes about 2 minutes, and there is nothing to buy.</p>'
              f'<a class="cta" {R}>Join PRENET Free <svg class="ic go" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>' + (f'<a class="alt" href="{WA}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>Questions? WhatsApp {name}</a>' if wa else '') + '</div>', regex=True)
-    s = swap(s, ' My own rank that day: <b>Builder</b> (rank 3 of 13), reached in the Firstline Career with 10 people I registered myself.', '')
+    s = swap(s, ' My own rank that day: <b>Leader</b> (rank 4 of 13), reached in the Firstline Career with 35 people I registered myself.', '')
     s = swap(s, 'I will add them here as soon as it does', 'this page adds them as soon as it does')
     s = swap(s, 'I will add them here as soon as PRENET shares them', 'this page adds them as soon as PRENET shares them')
     s = swap(s, 'and I add them here.', 'and this page adds them.')

@@ -272,7 +272,7 @@ BitcoinWealthPays.com "Stream #5 guide".
 MTG asked for deep research on small, newer crypto stocks, then: "I don't want this one to be private anymore ... a proper URL ... a beautiful,
 intuitive, professional dashboard ... make sure that it updates in real time ... I want to start collaborating into the initial stuff over time."
 Live since 12 Dec 2026 (he said "publish it on the URL ... give me a link"): the dashboard at mtgtribe.com/cryptostocks (about 40 companies, live
-prices every 60 seconds from the Worker at quotes.mtgtribe.com, $ or rand) and the full research at /cryptostocks/report/. Not in any site menu yet.
+prices every 60 seconds from the Worker at quotes.mtgtribe.com, $ or rand) and the full research at /cryptostocks/report/. In the mtgtribe.com dashboard menu (Tools) since 12 Dec 2026.
 How it works and how to change it: `tools/quotes/README.md`. MTG will send feedback on gaps and improvements: change `cryptostocks/data.json`
 for facts, the page files for design. Education only, never a recommendation, no price predictions.
 **CNTN is in focus (MTG, 12 Dec 2026: "that's my number one priority"):** a gold "In focus" card tops the Overview (live CNTN and

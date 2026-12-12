@@ -27,7 +27,7 @@ SITE, REF, esc, a = B.SITE, B.REF, B.esc, B.a
 ic, tick, badge, sh = G.ic, G.tick, G.badge, G.sh
 PREVIEW = os.environ.get('PN_PREVIEW') == '1'
 PUBLISHED = '2026-12-11'
-MODIFIED = '2026-12-11'
+MODIFIED = '2026-12-12'
 GUIDE = '/prenet/what-is-prenet/'
 CLAIM = G.CLAIM
 LOGIN = G.LOGIN
@@ -37,7 +37,7 @@ OG = '/prenet/img/og-prenet-guide.jpg'
 # It is not on the English guide, so this page lists it once: its own VideoObject below (inLanguage de). R2 bitcoinwealth-media/prenet/,
 # cover from its own frame at 1:09 ("Vier Strukturen. Ein Netzwerk."), moments timed from its transcript.
 G.VIDS['de'] = dict(file='prenet-was-ist-prenet-de.mp4', hd=None, cover='prenet-wasistprenet-de', d='4:17', iso='PT4M17S', sec=257, fig='v-de',
-  uploaded='2026-12-11T18:00:00+02:00', t='Was ist PRENET? So funktioniert die Registrierung', bar='PRENET · Was ist PRENET?',
+  uploaded='2026-12-11T18:00:00+02:00', page='was-ist-prenet', t='Was ist PRENET? So funktioniert die Registrierung', bar='PRENET · Was ist PRENET?',
   name='Was ist PRENET? So funktioniert die Registrierung (PRENET erklärt, Deutsch, 4:17)',
   desc=('PRENETs Erklärvideo auf Deutsch: kostenlos registrieren ohne Produktkauf, deine Position, eine Anmeldung in vier Strukturen '
         '(Unilevel, Binär, 3er-Matrix und Global Line), eine internationale Community, zuerst das Netzwerk und dann die Partnerprojekte, '
@@ -47,6 +47,21 @@ G.VIDS['de'] = dict(file='prenet-was-ist-prenet-de.mp4', hd=None, cover='prenet-
            (120, 'Partnerfirmen werden vorher geprüft'), (130, 'Bestehende Strukturen als Vorlage'), (145, 'Dein PRENET-Backoffice'),
            (163, 'Mögliche Themen: KI, Software, Gesundheit, Gaming'), (188, 'Anmeldung und Partnerangebote, der Unterschied'),
            (223, 'Die Community bleibt bestehen'), (243, 'Nie wieder bei null anfangen')])
+# MTG's own PRENET dashboard walkthrough (MTG, 12 Dec 2026: "approved, put it live"): built from his screen recording of 12 Dec 2026, his V3
+# voice, names hidden (tools/prenet-walkthrough). It lives only on the login page, so that page lists it once, with its own VideoObject.
+G.VIDS['dash'] = dict(file='prenet-dashboard-walkthrough.mp4', hd='prenet-dashboard-walkthrough-1080p.mp4', cover='prenet-dashboard', d='3:18',
+  iso='PT3M18S', sec=198, fig='v-dash', uploaded='2026-12-12T18:00:00+02:00', page='login',
+  t='Your PRENET Dashboard, Click By Click', bar='MTG · PRENET Dashboard',
+  name='PRENET dashboard walkthrough: your back office, click by click (3:18)',
+  desc=("MTG walks you through the PRENET back office after you log in at prenet.world/login: the member count, your four structures "
+        "(OneLine, Matrix, Unilevel, Binary), Joined After Me, where to copy your referral link and choose left, right or automatic placement, "
+        "the official Live with PreNet webinars in many languages, partners per country, career and ranks, Getting Started, The Principle, "
+        "Profile with share buttons and QR code, network trees, the leaderboard by country, the presentations in your language and Future Businesses."),
+  moments=[(0, 'Welcome And What You Will See'), (22, 'Log In At prenet.world/login'), (30, 'Members Worldwide, Live'), (41, 'The Menu'),
+           (46, 'Your Four Structures'), (54, 'OneLine: Who Joined After You'), (69, 'Copy Your Referral Link'), (74, 'Left, Right Or Automatic'),
+           (82, 'Live With PreNet Webinars'), (92, '232 Countries, Partners Per Country'), (105, 'Career And Ranks'), (109, 'Getting Started'),
+           (116, 'The Principle And NEX'), (123, 'Profile: Share Buttons And QR Code'), (128, 'Network Trees'), (131, 'Leaderboard By Country'),
+           (135, 'Presentations In Your Language'), (142, 'Future Businesses'), (147, 'Recap')])
 DPMA_DE = G.DPMA.replace('?lang=en', '?lang=de')
 
 def u(slug): return f'{SITE}/prenet/{slug}/'
@@ -87,17 +102,18 @@ LOGIN_STEPS = [
 ]
 PAGES['login'] = dict(
  lang='en', name='PRENET Login', crumb='PRENET Login',
- title='PRENET Login: How To Log In At prenet.world, Step By Step',
- desc=("How to log in to PRENET at prenet.world/login, what you see in your back office, and what to do if you forgot your password "
-       "or never got the confirmation email."),
+ title='PRENET Login: How To Log In And Use Your Dashboard (Video)',
+ desc=("How to log in to PRENET at prenet.world/login, a 3 minute click-by-click video of the PRENET dashboard, where to find your referral "
+       "link, and what to do if you forgot your password or never got the confirmation email."),
  h1='PRENET Login <span class="g">How To Log In To Your Back Office</span>', tag='Login Help',
  answer=("<b>To log in to PRENET, open prenet.world/login and sign in with the email address and password you registered with.</b> "
          "Your back office opens straight away, with your four structures side by side. This is MTG's help page as an independent member: "
          "the login itself is only on PRENET's official website."),
  acts=f'<a class="cta" href="{LOGIN}" target="_blank" rel="noopener">Open The PRENET Login Page {ic("ext", "go")}</a><a class="alt" href="{CLAIM}">{ic("userplus")}No Account Yet? Join Free</a>',
- vis=('<div class="tvis card lw" aria-hidden="true"><div class="lw-bar"><i></i><i></i><i></i><span>' + ic('lock') + 'prenet.world/login</span></div>'
-      '<div class="lw-body"><img src="' + a('/prenet/img/prenet-logo-176.webp') + '" width="176" height="44" alt=""><span class="lw-f">Email address</span>'
-      '<span class="lw-f">Password</span><span class="lw-b">Log In</span></div><p class="lw-t">' + ic('shield') + 'Check the address: prenet.world</p></div>'),
+ vis=(f'<div class="h-v">{G.video_fig("dash", True)}<p class="vcap">{ic("pf")}<span><b>Your PRENET dashboard, click by click, 3:18.</b> '
+      'Your four structures, your referral link, the live webinars, the presentations and what is coming next.</span></p>'
+      + G.moments('dash') + '</div>'),
+ videos=['dash'],
  menu=[('userplus', 'How To Log In', 'steps'), ('layers', 'Your Back Office', 'office'), ('help', "Can't Log In?", 'help'), ('shield', 'Log In Safely', 'safe'), ('help', 'FAQ', 'faq')],
  howto=('How to log in to PRENET', 'Log in to your PRENET back office at prenet.world/login.', LOGIN_STEPS),
  faq=[
@@ -109,6 +125,8 @@ PAGES['login'] = dict(
    'email PRENET support at support@prenet.world.'),
   ("I never got PRENET's confirmation email. What now?", "Look in your spam folder first. PRENET's welcome email asks you to confirm your "
    'email address, and the confirmation link is valid for 7 days. If you still cannot find it, email support@prenet.world.'),
+  ('Where do I find my PRENET referral link?', 'Log in at prenet.world/login. On your dashboard, scroll to Your Referral Link and tap Copy. '
+   'Under Profile you also find share buttons and your own QR code. The video on this page shows it at 1:09.'),
   ('Can I log in to PRENET on my phone?', "Yes. Open prenet.world/login in your phone's browser and sign in the same way."),
   ('Do I need a sponsor to log in?', "No. You need a sponsor's invitation link only once, to register. After that you log in with your own "
    'email address and password.'),
@@ -130,8 +148,12 @@ PAGES['login']['body'] = (
             ('users', 'Joined After Me', f'Everyone who registered after you, worldwide: your Global Line, which the back office calls OneLine. <a href="/prenet/global-line-matrix/">The Global Line, explained</a>.'),
             ('award', 'Career And Ranks', f'Your rank, from Fusor up to Apex of PreNet, in three careers. <a href="{GUIDE}#ranks">All 13 ranks</a>.'),
             ('globe', 'Partners Per Country', 'Where PRENET is growing, country by country.'),
-            ('userplus', 'Your Invitation Link', 'Your own link for inviting people, if you choose to.')])
-   + note("From my own back office, 3 December 2026. PRENET can rename or move these parts as it grows."), band=True)
+            ('userplus', 'Your Referral Link', 'On the dashboard under Your Referral Link: tap Copy. You also choose where new partners land in your Binary: left, right or automatic (the smaller side).'),
+            ('video', 'Live With PreNet', "PRENET's official webinars in many languages, each with its date, its time in your own time zone and a Join button."),
+            ('book', 'Presentations', 'Under Tools, PreNet Media, Presentations: view or download the PRENET presentation in 32 languages.'),
+            ('spark', 'Future Businesses', 'Where the partner projects will appear. Each one opens only if you choose to opt in.')])
+   + note("From my own back office, 12 December 2026. PRENET can rename or move these parts as it grows. "
+          '<a href="?t=0#v-dash">Watch the whole dashboard, click by click (3:18)</a>.'), band=True)
  + section('help', 'help', "Can't Log In? Here Is What To Do",
    cards([('refresh', 'Forgot Your Password?', 'Use the password reset option on the login page, then follow the email PRENET sends you. Look in your spam folder if it does not arrive.'),
           ('chat', 'Email Not Confirmed Yet?', "PRENET's welcome email asks you to confirm your email address, and the confirmation link is valid for 7 days. Look in your spam folder too."),
@@ -449,6 +471,7 @@ def related_guide():
     return section('more', 'book', 'More PRENET Guides', '<p class="lead rv"><b>One question each, answered in full.</b></p>' + related('guide'))
 
 CSS = """
+@media (max-width:400px){.cta{white-space:normal;text-align:center}}
 .tp3{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .tp3 .ct,.checks .ct{margin:10px 0 6px;font-size:1.06rem;line-height:1.3}.checks .ct{margin-top:0}
 .tvis{display:grid;gap:14px;place-items:center;text-align:center;padding:26px 22px}
@@ -551,7 +574,7 @@ def jsonld(slug, P):
       'logo': {'@type': 'ImageObject', 'url': SITE + '/assets/icon-512.png', 'width': 512, 'height': 512}, 'founder': mtg},
     ]
     for k in P.get('videos', []):     # a video this page holds alone (the German explainer); the guide's videos stay listed on the guide
-        if k in ('de',):
+        if k in ('de', 'dash'):
             v, ms = G.VIDS[k], G.VIDS[k]['moments']
             g.append({'@type': 'VideoObject', '@id': url + '#video-' + k, 'name': v['name'], 'description': v['desc'],
                       'thumbnailUrl': [SITE + f'/prenet/img/{v["cover"]}-cover-1280.webp'], 'uploadDate': v['uploaded'], 'duration': v['iso'],
@@ -679,8 +702,14 @@ def page(slug):
     return head(slug, P, css) + body + '\n</body>\n</html>\n'
 
 def sitemap_urls():
+    x = lambda t: html.escape(t, quote=False)
+    def vids(s):    # the videos this page holds alone (the guide's own videos stay listed on the guide)
+        return ''.join(f'<video:video><video:thumbnail_loc>{SITE}/prenet/img/{v["cover"]}-cover-1280.webp</video:thumbnail_loc><video:title>{x(v["name"])}</video:title>'
+                       f'<video:description>{x(v["desc"])}</video:description><video:content_loc>{B.MEDIA}{v["file"]}</video:content_loc><video:duration>{v["sec"]}</video:duration>'
+                       f'<video:publication_date>{v["uploaded"]}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>'
+                       for k, v in G.VIDS.items() if k in PAGES[s].get('videos', []))
     return '\n'.join(f'<url><loc>{u(s)}</loc><lastmod>{MODIFIED}</lastmod><image:image><image:loc>{SITE}{OG}</image:loc>'
-                     f'<image:title>{html.escape(PAGES[s]["name"], quote=False)}</image:title></image:image></url>' for s in ORDER)
+                     f'<image:title>{x(PAGES[s]["name"])}</image:title></image:image>{vids(s)}</url>' for s in ORDER)
 
 def preview_copy(out, title):
     """The private preview: the guide's own preview rules (relative assets, absolute links, no page wrapper)."""

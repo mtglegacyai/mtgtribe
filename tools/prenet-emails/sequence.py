@@ -43,6 +43,7 @@ V = {   # key: (video link, label)
  'ad1': (M + 'prenet-ads/PRENET-Ad-1-9x16.mp4', "You're Still Early. But Not For Long (0:29)"),
  'worlds': ('https://mtgtribe.com/prenet/what-is-prenet?t=152&utm_source=email&utm_campaign=sequence#v-worlds', 'One Community. Infinite Worlds: The NEX Part (from 2:32)'),
  'short1': (M + 'prenet-shorts/PRENET-Short-1-9x16.mp4', 'Most People Join Late. Don\'t Be At The Back (2:05)'),
+ 'dash': ('https://mtgtribe.com/prenet/login?utm_source=email&utm_campaign=sequence#v-dash', 'Your PRENET Dashboard, Click By Click (3:18)'),
  'level4': (M + 'prenet-posts/PRENET-Level-4-Unlocked-9x16.mp4', '17 Days In: Level 4 Unlocked (0:30)'),
 }
 IMG = lambda k: M + 'prenet-email/prenet-email-' + k + '.jpg'
@@ -112,8 +113,8 @@ email(1, 'Did your PRENET account go through, {{FirstName}}? 🔐', 'A 2 second 
       'Your own personal invitation link, with share buttons and your own QR code.',
       'PRENET\'s official live webinars, in many languages, right inside your dashboard.',
       'Everyone who registers after you lines up behind you, from any country.']),
-  p('This 52 second video explains why we build the network <b>before</b> the projects arrive:'),
-  vid('ex1'),
+  p('Logged in? Here is your dashboard, <b>click by click</b>: your numbers, your 4 structures, where to copy your link, the live webinars and the presentation in your language.'),
+  vid('dash'),
   done())
 
 # 3, day 2
@@ -194,6 +195,7 @@ email(12, 'Your PRENET link is your seat number 🎟️', 'Where to find it, and
   p('Your PRENET account comes with your own <b>personal invitation link</b>. Everyone who registers through it joins your structures with you as their sponsor.'),
   h('Where to find it'),
   p('Tap <b>Log In To PRENET</b> below. On your dashboard, scroll to <b>Your Referral Link</b> and tap <b>Copy</b>. Under <b>Profile</b> you also get share buttons for WhatsApp and Telegram, and your own <b>QR code</b>.'),
+  p('<a href="https://mtgtribe.com/prenet/login?t=69&utm_source=email&utm_campaign=sequence#v-dash" style="color:#1a56d6;font-weight:bold">▶ See it on screen: my dashboard video, from 1:09</a>'),
   h('How to share it, the right way'),
   li(['Send it to people you know who are tired of starting from zero.',
       'Let them understand first: send them PRENET\'s official intro below, then your link.',
@@ -356,12 +358,14 @@ email(38, 'Everything about PRENET in one email (save this) 📌', 'Every video 
       '<a href="' + V['how'][0] + '">' + V['how'][1] + '</a>',
       '<a href="' + V['whatis'][0] + '">' + V['whatis'][1] + '</a>',
       '<a href="' + V['three'][0] + '">' + V['three'][1] + '</a>',
-      '<a href="' + V['ex3'][0] + '">' + V['ex3'][1] + '</a>']),
+      '<a href="' + V['ex3'][0] + '">' + V['ex3'][1] + '</a>',
+      '<a href="' + V['ex1'][0] + '">' + V['ex1'][1] + '</a>',
+      '<a href="' + V['dash'][0] + '">' + V['dash'][1] + '</a>']),
   h('The pages'),
   li(['<a href="' + G + '">What Is PRENET? My full guide</a>',
       '<a href="' + GLM + '">The Global Line and the Matrix</a>',
       '<a href="' + NEXP + '">NEX Generation Systems</a>',
-      '<a href="' + LOGINHELP + '">PRENET login help</a>']),
+      '<a href="' + LOGINHELP + '">PRENET login help and the dashboard video</a>']),
   vid('whatis'),
   p('My emails don\'t stop here: I will keep sending you launch news, live call reminders and big announcements as they happen.'),
   reg(),

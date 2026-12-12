@@ -836,7 +836,7 @@ def sitemap_url():
     def x(s): return html.escape(s, quote=False)
     vs = ''.join(f'<video:video><video:thumbnail_loc>{SITE}/prenet/img/{v["cover"]}-cover-1280.webp</video:thumbnail_loc><video:title>{x(v["name"])}</video:title>'
                  f'<video:description>{x(v["desc"])}</video:description><video:content_loc>{MEDIA}{v["file"]}</video:content_loc><video:duration>{v["sec"]}</video:duration>'
-                 f'<video:publication_date>{v["uploaded"]}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>' for v in VIDS.values())
+                 f'<video:publication_date>{v["uploaded"]}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>' for v in VIDS.values() if not v.get('page'))
     return (f'<url><loc>{URL}</loc><lastmod>{MODIFIED}</lastmod><image:image><image:loc>{SITE}/prenet/img/og-prenet-guide.jpg</image:loc>'
             f'<image:title>What is PRENET? One registration, four structures</image:title></image:image>'
             f'<image:image><image:loc>{SITE}/prenet/img/prenet-presentation-slide-01-1280.webp</image:loc><image:title>PRENET Business Presentation (PDF)</image:title></image:image>{vs}</url>'

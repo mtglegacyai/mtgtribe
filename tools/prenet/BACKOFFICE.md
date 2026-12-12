@@ -90,6 +90,11 @@ Career) and Leader through 15 more personal sign-ups. A rank is recognition insi
 
 ## Dashboard facts worth showing (dated)
 
+**Newest numbers: MTG's dashboard screenshot, 12 Dec 2026, 06:14:** global members **122,929** (MTG: "call it over 123,000 because it will go
+past 123,000 today"); total team (downline) 40; New Today +0 at 06:14. Growth since 9 Dec: 115,356 to 122,929, about 7,600 in 3 days, so about
+**2,500 a day** now (no longer 5,000 a day: say "thousands every day" or "nearly 8,000 in 3 days"). The rest of the 9 Dec block below still holds
+until a newer screenshot.
+
 **Latest numbers: MTG's dashboard screenshot, 9 Dec 2026, about 10:20 (MTG: "so that we don't keep saying the outdated numbers on my
 shorts videos").** Use these in every new short, post and script until MTG sends a newer screenshot; the 3 Dec numbers below are history.
 

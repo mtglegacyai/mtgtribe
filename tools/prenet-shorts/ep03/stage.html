@@ -1,0 +1,291 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- PRENET short 3 v2 "Late Again?" (MTG, 12 Dec 2026): the Short 2 stage with new scenes: the pain of arriving late, the bus lesson, where it stops, true FOMO and scarcity. -->
+<style>
+@font-face{font-family:'Anton';src:url(fonts/Anton-Regular.ttf)}
+@font-face{font-family:'Man';font-weight:200 800;src:url(fonts/Manrope.ttf)}
+@font-face{font-family:'Mont';font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow:hidden;background:#050a1e}
+body{position:relative;color:#fff;font-family:'Man','Noto Color Emoji',sans-serif;font-weight:800}
+body.v{width:1080px;height:1920px}body.h{width:1920px;height:1080px}
+.e{font-family:'Noto Color Emoji';font-weight:400;-webkit-text-fill-color:initial}
+.A{font-family:'Anton','Noto Color Emoji';text-transform:uppercase;letter-spacing:.5px;line-height:1.02}
+.gold{background:linear-gradient(180deg,#fff6cf,#ffd955 42%,#f5b60f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.org{background:linear-gradient(180deg,#ffd38a,#ff9a2e 50%,#ff7a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.blu{background:linear-gradient(180deg,#e6f6ff,#8fd3ff 50%,#4fc3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#bg{position:absolute;inset:0;background:radial-gradient(60% 45% at 85% 10%,rgba(47,107,255,.45),transparent 70%),radial-gradient(55% 40% at 0% 100%,rgba(255,122,0,.22),transparent 70%),linear-gradient(180deg,#081236 0%,#0a1440 45%,#050a1e 100%)}
+#net{position:absolute;inset:0}
+#hdr{position:absolute;display:flex;align-items:center;justify-content:space-between}
+.v #hdr{left:60px;right:60px;top:58px;height:70px}.h #hdr{left:70px;right:70px;top:26px;height:64px}
+#hdr img{height:54px}.h #hdr img{height:48px}
+.pill-s{display:flex;align-items:center;gap:12px;padding:10px 22px;border-radius:999px;border:2px solid rgba(245,192,42,.7);background:rgba(8,14,40,.75);font:800 30px 'Man';color:#ffe29a}
+.pill-s i{width:12px;height:12px;border-radius:50%;background:#f5c02a;box-shadow:0 0 12px #f5c02a}
+#avw{position:absolute}
+.v #avw{left:150px;top:172px;width:780px;height:780px}.h #avw{left:80px;top:130px;width:840px;height:840px}
+#avc{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:6px solid transparent;background:linear-gradient(160deg,#fff1b8,#f5c02a 35%,#b97c00 70%,#ffd955) border-box;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 70px rgba(245,192,42,.18)}
+#av{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+#orb{position:absolute;left:-30px;top:-30px;width:calc(100% + 60px);height:calc(100% + 60px);overflow:visible}
+#tag{position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:12px;padding:12px 24px 12px 14px;border-radius:999px;background:rgba(5,10,30,.78);border:2px solid rgba(245,192,42,.6);font:800 30px 'Man'}
+#tag img{width:48px;height:48px;border-radius:50%;border:2px solid #f5c02a}
+#tag .bar{display:inline-block;width:2px;height:28px;background:rgba(255,255,255,.6);margin:0 4px;vertical-align:-5px}
+#endov{position:absolute;inset:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(5,10,30,.62);opacity:0}
+#endov .l1{font-size:68px;white-space:nowrap}
+#endov .l2{font:800 34px 'Man';color:#fff}
+#cap{position:absolute;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:20px;row-gap:6px;text-align:center}
+.v #cap{left:90px;width:900px;top:968px;height:140px}.h #cap{left:1000px;width:860px;top:880px;height:150px}
+#cap span{font:900 60px/1.1 'Mont';color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.55),0 8px 24px rgba(0,0,0,.6);display:inline-block;transform-origin:50% 70%}
+.h #cap span{font-size:54px}
+#cap span.k{color:#ffd955}
+#cap span.u{color:#1b1300;background:linear-gradient(180deg,#ffe58a,#f5b60f);padding:6px 22px 10px;border-radius:16px;text-shadow:none;text-transform:lowercase;font-size:56px}
+.h #cap span.u{font-size:48px}
+.v #cap.sm span{font-size:52px}.v #cap.sm span.u{font-size:50px}
+/* the graphics box: 900 x 650, scaled into each layout */
+#gz{position:absolute;width:900px;height:650px;transform-origin:0 0}
+.sc{position:absolute;inset:0;opacity:0}
+.ctr{position:absolute;left:0;width:900px;text-align:center}
+.cx{left:50%}
+.chip{position:absolute;display:flex;align-items:center;gap:14px;padding:14px 28px;border-radius:999px;background:rgba(10,18,52,.94);border:2px solid rgba(160,205,255,.35);font:800 38px 'Man';white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.chip.g{border-color:#f5c02a;color:#ffe9a6;box-shadow:0 0 30px -6px rgba(245,192,42,.8)}
+.chip.o{border-color:#ff9a2e;color:#ffd9b0;box-shadow:0 0 30px -6px rgba(255,154,46,.8)}
+.chip.b{border-color:#4fc3ff;color:#d6f1ff;box-shadow:0 0 30px -6px rgba(79,195,255,.8)}
+.card{position:absolute;border-radius:24px;background:linear-gradient(180deg,rgba(22,34,92,.96),rgba(8,14,44,.96));border:2px solid rgba(160,205,255,.3);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.row{position:absolute;left:0;width:900px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px 18px}
+.row .chip{position:relative}
+.tk{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#1fd17a;color:#04210f;font:900 28px 'Mont';flex:none}
+.txt{position:absolute;left:0;width:900px;text-align:center}
+.url{position:absolute;left:50%;display:flex;align-items:center;gap:20px;padding:24px 46px;border-radius:999px;font:800 64px 'Man';white-space:nowrap;background:linear-gradient(180deg,#ffe58a,#ffd955 40%,#f5b60f);color:#1b1300;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 18px 50px rgba(245,192,42,.45)}
+.qq{position:absolute;left:50%;width:800px;height:92px;display:flex;align-items:center;gap:18px;padding:0 28px;border-radius:22px;background:rgba(10,18,52,.94);border:2px solid rgba(245,192,42,.55);font:800 40px 'Man';white-space:nowrap}
+.qq .e{font-size:42px}
+/* 1 hook */
+#late{top:0;font-size:210px;line-height:1}
+#again{top:240px;font-size:170px;line-height:1}
+/* cards with a mark */
+.pc{position:absolute;left:60px;width:780px;height:120px;display:flex;align-items:center;gap:22px;padding:0 30px;border-radius:24px;background:rgba(10,18,52,.94);border:2px solid rgba(160,205,255,.3);box-shadow:0 14px 34px rgba(0,0,0,.45);font:800 42px 'Man'}
+.pc .e{font-size:50px}
+.pc .x{margin-left:auto;flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:900 34px 'Mont';color:#fff;background:#e0383e}
+.pc .v{margin-left:auto;flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:900 34px 'Mont';color:#04210f;background:#1fd17a}
+.pc.gd{border-color:#f5c02a;box-shadow:0 0 40px -6px rgba(245,192,42,.8)}
+.pc.gy{opacity:.95;filter:saturate(.4)}
+/* 3 promise */
+#be{top:20px;font-size:190px;line-height:1}
+#once{top:236px;font-size:110px}
+/* 4 what */
+#busbig{position:absolute;left:50%;top:250px;font-size:300px;line-height:1;transform:translateX(-50%)}
+/* 5 bus: two stops */
+.sp2{position:absolute;top:0;width:420px;height:600px;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;background:linear-gradient(180deg,rgba(22,34,92,.96),rgba(8,14,44,.96));border:3px solid rgba(160,205,255,.3)}
+.sp2 .lb{font:800 34px 'Man';color:#a9bfe6;letter-spacing:.08em;text-transform:uppercase}
+.sp2 .big{font-size:140px;line-height:1}
+.sp2 b{font:400 58px/1.05 'Anton';text-transform:uppercase}
+.sp2.gd{border-color:#f5c02a;box-shadow:0 0 60px -8px rgba(245,192,42,.8)}
+/* 6 line: YOU, then the world lines up behind */
+#ln1{top:0;font-size:92px}
+#lnq{position:absolute;left:0;top:300px;width:900px;height:150px}
+#lnq b{position:absolute;left:10px;top:10px;width:130px;height:130px;border-radius:50%;display:grid;place-items:center;font:900 38px 'Mont';color:#1b1300;background:radial-gradient(circle at 40% 35%,#fff1b8,#f5c02a 70%);box-shadow:0 0 50px rgba(245,192,42,.9)}
+#lnq i{position:absolute;top:30px;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:58px;font-style:normal;background:rgba(10,18,52,.94);border:2px solid rgba(160,205,255,.4);opacity:0}
+#lnl{top:500px;font:800 44px 'Man';color:#cfe0ff}
+/* 8 proof */
+.gb{position:absolute;left:0;width:900px;height:130px}
+.gb .lb{position:absolute;left:0;top:0;font:800 36px 'Man';color:#cfe0ff}
+.gb .tr{position:absolute;left:0;top:50px;width:900px;height:76px;border-radius:38px;background:rgba(10,18,52,.9);border:2px solid rgba(160,205,255,.3);overflow:hidden}
+.gb .fl{position:absolute;left:0;top:0;bottom:0;border-radius:38px}
+.gb .vl{position:absolute;right:24px;top:50%;transform:translateY(-50%);font:400 48px 'Anton';letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+/* 9 fomo: people step in front of YOU */
+#q{position:absolute;left:0;top:450px;width:900px;height:150px}
+#q i{position:absolute;top:34px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#9fd6ff,#2a62d8 70%);border:3px solid rgba(255,255,255,.5);opacity:0}
+#q b{position:absolute;top:20px;width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font:900 32px 'Mont';color:#1b1300;background:radial-gradient(circle at 40% 35%,#fff1b8,#f5c02a 70%);box-shadow:0 0 40px rgba(245,192,42,.8)}
+/* 10 now: the timeline */
+#tl{position:absolute;left:60px;width:780px;height:8px;border-radius:4px;background:linear-gradient(90deg,#f5c02a,rgba(160,205,255,.35))}
+.tp{position:absolute;width:56px;height:56px;margin-left:-28px;border-radius:50%;border:6px solid #f5c02a;background:#0a1440}
+.tl2{position:absolute;width:340px;margin-left:-170px;text-align:center;font:800 38px/1.15 'Man'}
+#here{position:absolute;left:90px;top:40px;width:300px;margin-left:0}
+#onc{top:470px;font-size:96px}
+/* 13 cta */
+#fb{top:0;font-size:96px}
+.fc{position:absolute;top:130px;width:420px;height:130px;border-radius:26px;display:flex;align-items:center;justify-content:center;gap:16px;font:400 64px 'Anton';text-transform:uppercase}
+#ffr{left:0;color:#1b1300;background:linear-gradient(180deg,#ffe58a,#f5b60f);box-shadow:0 0 50px rgba(245,192,42,.8)}
+#fbk{left:480px;color:#8c97b3;background:rgba(10,18,52,.94);border:2px solid rgba(160,205,255,.25)}
+#cl{top:300px;font-size:58px}
+#cu{top:390px;font-size:70px;padding:28px 54px}
+</style></head>
+<body>
+<div id="bg"></div><canvas id="net"></canvas>
+<div id="hdr"><img src="prenet-logo.webp" alt=""><div class="pill-s" id="hpill"><i></i>mtgtribe.com/prenet</div></div>
+<div id="avw"><svg id="orb" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="none" stroke="rgba(143,193,255,.30)" stroke-width=".22"/><g id="arcs"><circle cx="50" cy="50" r="49" fill="none" stroke="#ffd955" stroke-width=".55" stroke-linecap="round" stroke-dasharray="26 128"/></g></svg>
+  <div id="avc"><img id="av" src="av/f00000.jpg" alt="">
+  <div id="endov"><div class="l1 A gold">Let's Get This Crypto! <span class="e">💪</span></div><div class="l2">MTG 👑 <i style="display:inline-block;width:3px;height:34px;background:rgba(255,255,255,.7);margin:0 6px;vertical-align:-6px"></i> Your Digital Architect</div></div>
+  </div>
+  <div id="tag"><img src="mtg-tribe-logo.webp" alt=""><span>MTG 👑 <i class="bar"></i> Your Digital Architect</span></div>
+</div>
+<div id="cap"></div>
+<div id="gz">
+  <!-- 1 hook: frame 0 shows it all (the preview) -->
+  <div class="sc" id="s1" data-p="hook">
+    <div class="ctr A" id="late" data-c="hook:found" data-f0="1">Late</div>
+    <div class="ctr A" id="again" data-c="hook:first" data-f0="1"><span class="org">Again?</span> <span class="e">😩</span></div>
+  </div>
+  <!-- 2 the pain -->
+  <div class="sc" id="s2" data-p="pain">
+    <div class="pc" style="top:20px" data-c="pain:gone"><span class="e">💺</span>Best seats: gone<span class="x">✕</span></div>
+    <div class="pc" style="top:180px" data-c="pain:full"><span class="e">🚶</span>Front of the line: full<span class="x">✕</span></div>
+    <div class="pc" style="top:340px;font-size:38px" data-c="pain:earlier"><span class="e">🗣️</span>"You should've been earlier"<span class="x">✕</span></div>
+  </div>
+  <!-- 3 the promise -->
+  <div class="sc" id="s3" data-p="promise">
+    <div class="ctr A gold" id="be" data-c="promise:early">Be Early.</div>
+    <div class="ctr A" id="once" data-c="promise:once">For Once.</div>
+    <div class="chip b cx" style="top:400px;font-size:44px;padding:18px 34px" data-c="promise:sixty"><span class="e">⏱️</span>60 seconds</div>
+  </div>
+  <!-- 4 what PRENET is -->
+  <div class="sc" id="s4" data-p="what">
+    <div class="chip g cx" style="top:0;font-size:44px;padding:18px 34px" data-c="what:free"><span class="e">🌍</span>A free global community</div>
+    <div class="chip o cx" style="top:120px;font-size:40px;padding:16px 30px" data-c="what:launch"><span class="e">🏗️</span>Built before its projects launch</div>
+    <div class="e" id="busbig" data-c="what:bus">🚌</div>
+  </div>
+  <!-- 5 the bus: first stop, last stop -->
+  <div class="sc" id="s5" data-p="bus">
+    <div class="sp2 gd" style="left:0" data-c="bus:first"><span class="lb">First stop</span><span class="e big">💺</span><b class="gold">You pick<br>your seat</b></div>
+    <div class="sp2" style="left:480px" data-c="bus:last"><span class="lb">Last stop</span><span class="e big">🧍</span><b>You stand<br>at the back</b></div>
+  </div>
+  <!-- 6 the lesson: your place is saved, the world lines up behind you -->
+  <div class="sc" id="s6" data-p="line">
+    <div class="ctr A" id="ln1" data-c="line:same">Your Place Is <span class="gold">Saved</span></div>
+    <div class="chip b cx" style="top:140px;font-size:42px;padding:16px 32px" data-c="line:order"><span class="e">📋</span>In the order you joined</div>
+    <div id="lnq" data-c="line:register"><b>YOU</b></div>
+    <div class="ctr" id="lnl" data-c="line:behind">everyone after you lines up behind you</div>
+  </div>
+  <!-- 7 where the picture stops -->
+  <div class="sc" id="s7" data-p="stop">
+    <div class="ctr A" style="top:0;font-size:80px" data-c="stop:picture">Where The Picture <span class="org">Stops</span></div>
+    <div class="pc gy" style="top:170px" data-c="stop:out"><span class="e">🚌</span>Bus: the seats run out<span class="x">✕</span></div>
+    <div class="pc gd" style="top:340px" data-c="stop:growing"><img src="prenet-logo.webp" alt="" style="height:44px"><span class="gold">line keeps growing</span><span class="v">✓</span></div>
+  </div>
+  <!-- 8 proof: 9 Dec to today -->
+  <div class="sc" id="s8" data-p="proof">
+    <div class="gb" style="top:0" data-c="proof:ago"><span class="lb">3 days ago (9 Dec)</span><div class="tr"><i class="fl" id="g1" style="background:linear-gradient(90deg,#2a62d8,#4fc3ff)"></i><span class="vl">115,356</span></div></div>
+    <div class="gb" style="top:170px" data-c="proof:today"><span class="lb">Today (12 Dec)</span><div class="tr"><i class="fl" id="g2" style="background:linear-gradient(90deg,#f5b60f,#ff9a2e)"></i><span class="vl">123,000+</span></div></div>
+    <div class="chip o cx" style="top:380px;font-size:50px;padding:20px 38px" data-c="proof:nearly"><span class="e">⚡</span>Nearly 8,000 in 3 days</div>
+  </div>
+  <!-- 9 FOMO -->
+  <div class="sc" id="s9" data-p="fomo">
+    <div class="ctr A" style="top:0;font-size:64px" data-c="fomo:part">The Part <span class="org">Nobody</span> Tells You <span class="e">🤫</span></div>
+    <div class="pc" style="top:110px;height:104px" data-c="fomo:reserved"><span class="e">🔒</span>Your place can't be reserved</div>
+    <div class="pc" style="top:236px;height:104px" data-c="fomo:later"><span class="e">⛔</span>You can't move up later</div>
+    <div class="ctr" style="top:366px;font:800 44px 'Man';color:#ffd9b0" data-c="fomo:hour"><span class="e">⏰</span> Every hour you wait...</div>
+    <div id="q" data-c="fomo:hour"><b id="you">YOU</b></div>
+  </div>
+  <!-- 10 why now: pre-launch, once -->
+  <div class="sc" id="s10" data-p="now">
+    <div class="chip g" id="here" style="left:60px;top:60px" data-c="now:right"><span class="e">📍</span>You are here</div>
+    <div id="tlw" style="position:absolute;left:0;top:220px;width:900px;height:70px" data-c="now:right"><i id="tl" style="top:30px"></i><i class="tp" style="left:120px;top:0"></i><i class="tp" style="left:780px;top:0;border-color:#8fc1ff"></i></div>
+    <div class="tl2" style="left:200px;top:310px" data-c="now:prelaunch">Pre-launch<br><span style="color:#ffd955">now</span></div>
+    <div class="tl2" style="left:700px;top:310px" data-c="now:first">First project<br><span style="color:#8fc1ff">launches</span></div>
+    <div class="ctr A gold" id="onc" data-c="now:once">Only Happens Once</div>
+  </div>
+  <!-- 11 no excuses -->
+  <div class="sc" id="s11" data-p="easy">
+    <div class="row" style="top:60px"><div class="chip g" data-c="easy:free"><span class="tk">✓</span>Free</div><div class="chip g" data-c="easy:card"><span class="tk">✓</span>No card</div><div class="chip g" data-c="easy:nothing"><span class="tk">✓</span>Nothing to buy</div></div>
+    <div class="ctr A gold" style="top:260px;font-size:140px" data-c="easy:twenty">20 Seconds</div>
+  </div>
+  <!-- 12 the open loops -->
+  <div class="sc" id="s12" data-p="loop">
+    <div class="qq" style="top:0" data-c="loop:first"><span class="e">🚀</span>What's launching first?</div>
+    <div class="qq" style="top:116px" data-c="loop:already"><span class="e">📏</span>How long is the line already?</div>
+    <div class="url" id="tu" style="top:300px" data-c="loop:mtg">mtgtribe.com/prenet</div>
+  </div>
+  <!-- 13 front or back: to the last frame -->
+  <div class="sc" id="s13" data-p="cta">
+    <div class="ctr A" id="fb" data-c="cta:front">Front Or <span class="org">Back?</span></div>
+    <div class="fc" id="ffr" data-c="cta:front">Front <span class="e">👑</span></div>
+    <div class="fc" id="fbk" data-c="cta:back">Back <span class="e">😩</span></div>
+    <div class="ctr A gold" id="cl" data-c="cta:claim">Claim Your Free Place <span class="e">👇</span></div>
+    <div class="url" id="cu" data-c="cta:claim" data-o=".35">mtgtribe.com/prenet</div>
+  </div>
+</div>
+<script src="timeline.js"></script>
+<script>
+(function () {
+const L = new URLSearchParams(location.search).get('L') || 'v';
+document.body.className = L;
+const WW = L === 'v' ? 1080 : 1920, HH = L === 'v' ? 1920 : 1080;
+const $ = id => document.getElementById(id);
+function cue(spec) {
+  let [p, w] = spec.split(':'); let n = 1;
+  if (w.includes('#')) { [w, n] = w.split('#'); n = +n; }
+  for (const [q, ww, a] of TL.words) if ((p === '*' || q === p) && ww === w && --n === 0) return a;
+  throw new Error('cue ' + spec);
+}
+const F = TL.first, PO = Object.keys(F);
+const next = p => { const i = PO.indexOf(p); return i < PO.length - 1 ? F[PO[i + 1]] : TL.T + 1; };
+// background network: slow drifting dots
+const cv = $('net'); cv.width = WW; cv.height = HH; const cx2 = cv.getContext('2d');
+const pts = []; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 70; i++) pts.push({ x: rnd() * WW, y: rnd() * HH, vx: (rnd() - .5) * 14, vy: (rnd() - .5) * 14, r: 1 + rnd() * 2.4 });
+function net(t) {
+  cx2.clearRect(0, 0, WW, HH);
+  const P = pts.map(p => ({ x: ((p.x + p.vx * t) % WW + WW) % WW, y: ((p.y + p.vy * t) % HH + HH) % HH, r: p.r }));
+  cx2.lineWidth = 1;
+  for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const d = Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y); if (d < 190) { cx2.strokeStyle = `rgba(143,193,255,${(0.16 * (1 - d / 190)).toFixed(3)})`; cx2.beginPath(); cx2.moveTo(P[i].x, P[i].y); cx2.lineTo(P[j].x, P[j].y); cx2.stroke(); } }
+  P.forEach(p => { cx2.fillStyle = 'rgba(255,217,85,.55)'; cx2.beginPath(); cx2.arc(p.x, p.y, p.r, 0, 7); cx2.fill(); });
+}
+const gz = $('gz');
+if (L === 'v') { const s = Math.min(880 / 900, 540 / 560); gz.style.left = (540 - 450 * s) + 'px'; gz.style.top = '1126px'; gz.style.transform = `scale(${s})`; }
+else { const s = Math.min(860 / 900, 700 / 560); gz.style.left = (1000 + (860 - 900 * s) / 2) + 'px'; gz.style.top = (150 + (700 - 560 * s) / 2) + 'px'; gz.style.transform = `scale(${s})`; }
+const cl = x => Math.max(0, Math.min(1, x));
+const eo = x => 1 - Math.pow(1 - cl(x), 3);
+const back = x => { x = cl(x); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function pop(t, t0, d = 0.38) { const q = (t - t0) / d; return { o: cl(q * 2), s: q <= 0 ? 0.6 : 0.6 + 0.4 * back(q) }; }
+function win(t, a, b, fi = 0.3, fo = 0.3) { return cl((t - a) / fi) * (1 - cl((t - (b - fo)) / fo)); }
+function css(el, o, extra) { el.style.opacity = o; if (extra !== undefined) el.style.transform = extra; }
+// every element with a cue pops in on its word; the scenes cross-fade on their paragraphs
+const POPS = [...document.querySelectorAll('[data-c]')].map(el => {
+  const cx = el.classList.contains('cx') || el.classList.contains('url') || el.classList.contains('qq') || ['busbig'].includes(el.id);
+  const rot = '';
+  return { el, t0: cue(el.dataset.c) + (+el.dataset.o || 0) - 0.1, cx, rot, f0: el.dataset.f0 === '1' };
+});
+const SC = [...document.querySelectorAll('.sc')].map((el, k) => ({ el, a: k === 0 ? -1 : F[el.dataset.p] - 0.15, b: next(el.dataset.p) + 0.05, last: el.dataset.p === PO[PO.length - 1] }));
+// captions: they stop when the end card's address is said
+const cap = $('cap'); let capI = -1; const CU = cue('cta:mtg');
+function captions(t) {
+  let i = TL.caps.findIndex(c => t >= c.t0 && t < c.t1);
+  if (t >= CU - 0.05) i = -1;
+  if (i !== capI) { capI = i; cap.innerHTML = i < 0 ? '' : TL.caps[i].w.map(w => `<span class="${w.url ? 'u' : (w.k ? 'k' : '')}">${w.w}</span>`).join(''); cap.classList.toggle('sm', i >= 0 && TL.caps[i].w.map(w => w.w).join(' ').length > 23); }
+  if (i < 0) return;
+  [...cap.children].forEach((sp, j) => { const w = TL.caps[i].w[j]; const q = (t - w.a) / 0.18; sp.style.opacity = t < w.a - 0.02 ? 0.28 : 1; sp.style.transform = `scale(${q > 0 && q < 1 ? 1 + 0.07 * Math.sin(q * Math.PI) : 1})`; });
+}
+// the line filling behind YOU, the growth bars, people stepping in front of YOU
+const FL = ['🇿🇦', '🇳🇬', '🇮🇳', '🇰🇪', '🇧🇷', '🇩🇪', '🇺🇸'], LB = cue('line:everyone'), G1 = cue('proof:ago'), G2 = cue('proof:today'), QT = cue('fomo:hour');
+const lf = FL.map((f, k) => { const d = document.createElement('i'); d.textContent = f; d.style.left = (170 + k * 104) + 'px'; $('lnq').appendChild(d); return d; });
+const qd = []; for (let k = 0; k < 7; k++) { const d = document.createElement('i'); d.style.left = (40 + k * 100) + 'px'; $('q').appendChild(d); qd.push(d); }
+function extras(t) {
+  lf.forEach((d, k) => { const q = pop(t, LB + k * 0.32, 0.36); d.style.opacity = q.o; d.style.transform = `scale(${q.s})`; });
+  $('g1').style.width = (93.8 * eo((t - G1) / 0.9)).toFixed(1) + '%';
+  $('g2').style.width = (100 * eo((t - G2) / 0.9)).toFixed(1) + '%';
+  const n = t < QT ? 0 : Math.min(7, Math.floor((t - QT) / 0.3) + 1);
+  qd.forEach((d, k) => { const on = k < n; d.style.opacity = on ? 1 : 0; d.style.transform = `scale(${on ? 1 : 0.5})`; });
+  $('you').style.left = (40 + n * 100 - 15) + 'px';
+}
+const av = $('av'); let avF = -1; const AVN = TL.avn || 1; const TU = cue('loop:mtg'), QS = F.cta;
+window.R = function (t) {
+  net(t);
+  const f = Math.max(0, Math.min(AVN - 1, Math.round((t - TL.lead) * TL.fps)));
+  if (f !== avF) { avF = f; av.src = `av/f${String(f).padStart(5, '0')}.jpg`; }
+  $('hpill').style.opacity = ((t >= TU - 0.2 && t < QS) || t >= CU - 0.2) ? 0 : 1;   // the small address rests while a big one is on
+  css($('tag'), win(t, F.pain, F.what, 0.35, 0.35));
+  css($('endov'), cl((t - (TL.endVo + 0.25)) / 0.5));
+  $('arcs').setAttribute('transform', `rotate(${(-90 + t * 14).toFixed(2)} 50 50)`);
+  captions(t);
+  const f0 = t < 0.05;
+  SC.forEach(s => css(s.el, (f0 && s.el.id === 's1') ? 1 : (s.last ? cl((t - s.a) / 0.35) : win(t, s.a, s.b))));
+  POPS.forEach(p => {
+    const q = p.f0 ? { o: 1, s: 1 + 0.09 * Math.sin(Math.PI * cl((t - p.t0) / 0.45)) } : pop(t, p.t0, 0.42);
+    css(p.el, q.o, `${p.cx ? 'translateX(-50%) ' : ''}${p.rot}scale(${q.s})`); });
+  extras(t);
+  // the end card's address beats gently to the last frame
+  const cu = $('cu'), q = pop(t, cue('cta:claim') + 0.25, 0.42), hb = t > CU + 0.5 ? 1 + 0.035 * Math.pow(Math.max(0, Math.sin(((t - CU) % 1.4) / 1.4 * Math.PI * 2)), 6) : 1;
+  cu.style.transform = `translateX(-50%) scale(${(q.s * hb).toFixed(4)})`;
+};
+document.fonts.ready.then(() => { window.R(0); window.READY = true; });
+})();
+</script>
+</body></html>

@@ -10,9 +10,14 @@ about 20% every 2 or 3 days. Every ad links to mtgtribe.com/prenet with utm_sour
   Feed's 4:5 crop (y 285 to 1635). The address under the safe zone from the first frame, in the 4:5 crop.
 - Meta-safe: no income or money words, no pay-plan names, nothing about the viewer's personal situation (finances, job, health), no fake
   urgency (only true facts: thousands join every day). script.py stops on the banned words.
-- 60 seconds or less: only the last line of "They Call Me MTG", right after his last word (mix.py). Two files: 9:16 and the 4:5 crop.
+- **No 60-second limit (MTG, 12 Dec 2026: "don't cut anything. The video is perfect as it. Remove the 60 seconds limit, my videos can be as
+  long as 3 minutes if need be.")** An approved video runs as an ad in full, never shortened. Up to 3 minutes. Over 60 seconds the full
+  51-second theme plays under the ending (the shorts' mix.py); 60 seconds or less only its last line (ad01's mix.py). Two files: 9:16 and a 4:5
+  version that keeps the whole 9:16 picture (scaled into 1350 px, blurred sides), never a crop that hides the header or the graphics.
 
 ## Ads
 1. **ad01 "You're Still Early"** (9 Dec 2026, 29 s): hook "You're still early. But not for long.", 115,000+ claimed a free place, thousands
    more every day, community first and projects later (like AI tools), everyone who joins after you lines up behind you, free and 20 seconds,
    claim your free place at mtgtribe.com/prenet. One V3 request and one avatar render.
+2. **Ad 2 = PRENET Short 3 "Late Again?" in full** (12 Dec 2026, 1:34, approved by MTG): `PRENET-Short-3-Late-Again-4x5.mp4` and the 9:16,
+   utm_content=late_again. Run it next to Ad 1 at the same small budget; the Leads Sheet shows which brings leads for less.

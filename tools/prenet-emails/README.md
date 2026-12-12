@@ -23,3 +23,17 @@ a broadcast ... a Zoom call announcement or training." Short emails, the stronge
 Setup (once, on a computer): open the Sheet > Extensions > Apps Script > replace Code.gs with this file > Save > choose `setup` > Run >
 allow access (Advanced > Go to ... if Google warns, it is his own script) > reload the Sheet: the PRENET Emails menu appears.
 Test with "Send me a test first", then "Send welcome to everyone waiting".
+
+## The 21-email sequence (MTG, 12 Dec 2026)
+
+"The first three ones must go out 3 days in a row ... make sure that they actually register and create their pre-net account ... Then ...
+every other day ... each and every single one compelling ... include a video ... In total, I want to have 21 emails."
+- Written by `sequence.py` (the words, the videos, the buttons): edit it there and run `python3 tools/prenet-emails/sequence.py`. It rewrites
+  the SEQUENCE block in `Code.gs` and `sequence-preview.html` (all 21 as a lead sees them). Never edit the block in Code.gs by hand.
+- Days after opt-in: 0 (welcome), 1, 2, then 4, 6 ... 38. The hourly check sends each when its day has come, never closer than 20 hours
+  (emails 2 and 3) or 44 hours (from email 4). Leads already in the Sheet carry on from their "Series step" with the new emails.
+- Emails 1 to 3 are about one thing, the PRENET account (opting in is not registering), with a green "I've Registered: Send MTG My Username"
+  button (WhatsApp with the text ready). Every email after that: one lesson, one video (thumbnails `downloads/prenet-email/` in R2
+  bitcoinwealth-media, made from each video's own thumbnail with a gold "WATCH · m:ss" pill), one clear action.
+- Free Gmail sends about 100 script emails a day. Every lead gets about one email every other day, plus broadcasts: beyond roughly 150 active
+  leads the daily allowance runs out and emails wait for the next day. A Google Workspace address sends about 1,500 a day.

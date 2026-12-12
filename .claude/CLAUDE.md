@@ -278,6 +278,11 @@ for facts, the page files for design. Education only, never a recommendation, no
 **CNTN is in focus (MTG, 12 Dec 2026: "that's my number one priority"):** a gold "In focus" card tops the Overview (live CNTN and
 Canton Coin prices, market value on 218.4m shares, its CC, mNAV), it leads the Treasuries group, and the report has a CNTN section.
 CC comes from Kraken through the same Worker. Keep CNTN first whenever companies are added.
+**musathegiant.com carries the same radar (MTG, 12 Dec 2026: "Update musathegiant.com accordingly as well"):** its hourly sync
+(step 3b in musathegiant's `.github/sync/sync.py`) copies /cryptostocks/ and its report to musathegiant.com/cryptostocks with musathegiant.com
+links, canonical kept on mtgtribe.com, no sitemap entry; it is in its dashboard menu (Tools), /tools/ (#5), the home page Free Tools and
+llms.txt. So change the radar here only. Private preview of any musathegiant.com change: `python3 tools/cf-site/musathegiant_preview.py`
+(https://preview.musathegiant.com, changed files over the live site, never indexed).
 
 ## The favicon is the MTG TRIBE logo (MTG, 28 Nov 2026)
 

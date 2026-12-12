@@ -63,3 +63,12 @@ highlight the importance of getting started as soon as possible")
    capture), the turn (every day you wait, thousands claim their place before you: the queue with YOU sliding back), 115,000+ and +5,000 a
    day (9 Dec numbers), the loops, "No catch. Just a choice." TikTok-safe as is. One V3 request, one avatar render. Used up: the catch, the
    three questions, the 20-second flow, the queue.
+   **Version 2, "Late Again?" (12 Dec 2026, 1:34), replaces it** (MTG on v1: "no educational topic ... no pain points, no FOMO, no
+   scarcity ... Do 100x better"): the pain of arriving late, the lesson (a bus at its first stop: your place is saved in the order you
+   joined, everyone after you lines up behind you; where the picture stops: the line keeps growing), 115,356 (9 Dec) to 123,000+ (12 Dec,
+   MTG's number), nearly 8,000 in 3 days, can't be reserved or moved up, pre-launch only happens once, free, "Front or back?".
+   **The V3 voice put a stray "Pie" sound in the pause after "lines up behind you" (voice 35.70 to 36.24 s).** MTG, 12 Dec 2026: "fix it
+   once and for all ... I don't want you cutting even a single character". Fixed by cutting 35.60 to 36.44 s from the voice AND the avatar
+   video together (both silent ends, mouth closed before, "And" right after), shifting the later word times, and blending 4 avatar frames at
+   the join (`run3.sh` in the build folder). Muting alone is not enough: it clipped the end of "you" and the lips still mouthed the sound.
+   **Always listen to the gaps between paragraphs of every new V3 take** (speech to text on each pause) before the avatar render.

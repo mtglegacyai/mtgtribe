@@ -9,7 +9,7 @@
   {"k": "SOL", "buy": [["Buy on VALR", "https://www.valr.com/invite/VAKM6VZY", true], ["Buy on Luno", "https://www.luno.com/assets/solana"]], "px": 58, "n": "Solana", "y": "SOL-USD"},
   {"k": "HYPE", "buy": [["Buy on Kraken", "https://www.kraken.com/prices/hyperliquid"]], "px": 59, "n": "Hyperliquid", "y": "HYPE32196-USD"},
   {"k": "BNB", "buy": [["Buy on Binance", "https://accounts.binance.com/register?ref=11139868", true], ["Buy on Kraken", "https://www.kraken.com/prices/bnb"]], "px": 444, "n": "BNB", "y": "BNB-USD"},
-  {"k": "GRAM", "buy": [["Buy on Kraken (listed as TON)", "https://www.kraken.com/prices/toncoin"]], "n": "GRAM (formerly Toncoin)", "y": "TON11419-USD", "noLive": true},
+  {"k": "GRAM", "n": "GRAM (formerly Toncoin)", "y": "TON11419-USD", "noLive": true},
   {"k": "CC", "buy": [["Buy Canton Coin, step by step", "/cc/"], ["Buy on Kraken", "https://www.kraken.com/prices/canton"]], "px": 0.0694, "n": "Canton Coin", "y": "CC-USD", "peak": 0.1942, "peakDate": "3 Feb 2026", "src": "Kraken"}
 ],
 "groups": {

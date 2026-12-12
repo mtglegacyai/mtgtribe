@@ -67,10 +67,11 @@ function buildEmail_(o) {   // o: {preview, title, firstName, bodyHtml, campaign
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:14px;overflow:hidden">' +
     '<tr><td style="background:#0a1440;padding:22px 26px;text-align:center"><div style="color:#ffd955;font-size:13px;font-weight:bold;letter-spacing:2px">MTG 👑 | YOUR DIGITAL ARCHITECT</div>' +
     '<div style="color:#ffffff;font-size:24px;font-weight:bold;margin-top:8px">' + esc_(o.title) + '</div></td></tr>' +
-    '<tr><td style="padding:24px 26px 6px;color:#1a2033;font-size:16px;line-height:1.55">' + (o.ownGreeting ? '' : '<p style="margin:0 0 14px">Hi ' + esc_(o.firstName || 'there') + ',</p>') + o.bodyHtml + '</td></tr>' +
-    '<tr><td style="padding:4px 26px 10px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff8e1;border:2px solid #f5c02a;border-radius:12px"><tr><td style="padding:16px 18px;color:#1a2033;font-size:16px;line-height:1.5">' +
+    // the gold box sits at the top of every email (MTG, 12 Dec 2026: "move the gold box to the top")
+    '<tr><td style="padding:20px 26px 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff8e1;border:2px solid #f5c02a;border-radius:12px"><tr><td style="padding:16px 18px;color:#1a2033;font-size:16px;line-height:1.5">' +
     '<b>Not registered yet?</b> Your free place only counts once your PRENET account exists, and it is free:' +
     '<a href="' + LINKS.register + '" style="display:block;margin-top:12px;background:#f5b60f;color:#1b1300;text-decoration:none;border-radius:10px;padding:14px 16px;font-size:17px;font-weight:bold;text-align:center">Create My Free PRENET Account 👉</a></td></tr></table></td></tr>' +
+    '<tr><td style="padding:20px 26px 6px;color:#1a2033;font-size:16px;line-height:1.55">' + (o.ownGreeting ? '' : '<p style="margin:0 0 14px">Hi ' + esc_(o.firstName || 'there') + ',</p>') + o.bodyHtml + '</td></tr>' +
     '<tr><td style="padding:10px 26px 0;color:#1a2033;font-size:16px;line-height:1.55"><p style="margin:0 0 6px"><b>Save this email.</b> Here are the 4 links you will need:</p></td></tr>' +
     '<tr><td style="padding:6px 26px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">' +
     btn_(LINKS.guide + c, '#0a1440', '#ffffff', '📘 What Is PRENET? My Simple Guide') +
@@ -85,7 +86,8 @@ function buildEmail_(o) {   // o: {preview, title, firstName, bodyHtml, campaign
     '</table></td></tr></table>';
 }
 function plain_(o) {   // the text version, for email apps that do not show designs
-  return (o.ownGreeting ? '' : 'Hi ' + (o.firstName || 'there') + ',\n\n') + o.bodyText + '\n\nNot registered yet? Create your free PRENET account: ' + LINKS.register +
+  return 'Not registered yet? Create your free PRENET account: ' + LINKS.register + '\n\n' +
+    (o.ownGreeting ? '' : 'Hi ' + (o.firstName || 'there') + ',\n\n') + o.bodyText +
     '\n\nSave this email. Your links:\nWhat is PRENET? ' + LINKS.guide + '\nChat with me on WhatsApp: ' + LINKS.whatsapp +
     '\nOfficial PRENET Telegram: ' + LINKS.telegram + '\nLog in to PRENET: ' + LINKS.login +
     "\n\nLet's Get This Crypto! 💪\n\nCrypto-Regards,\nMTG 👑 | Your Digital Architect\nℹ️ mtgtribe.com\n\nPRENET registration is free. Signing up is not a promise of income. Reply STOP to unsubscribe.";

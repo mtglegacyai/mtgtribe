@@ -4,7 +4,11 @@ MTG: "a series of emails that they're going to get automatically over the next c
 a broadcast ... a Zoom call announcement or training." Short emails, the strongest call to action, his signature and mtgtribe.com.
 
 - Runs inside his Google Sheet "PRENET Leads (Responses)" as Google Apps Script (`Code.gs`), sending from his own Gmail.
-- Every email has the same shell: the gold "Not registered yet?" box at the top (his referral link, MTG asked for it at the top), then
+- Every email has the same shell: the greeting first, then ONE gold "Not registered yet?" card with the gold Create My Free PRENET Account
+  button (MTG, 12 Dec 2026: never above the greeting, "a bit more intrusive"; `reg()` in sequence.py draws it where the message places it, and
+  `buildEmail_` adds it after the message only when the message has none). Every button keeps its colour in every app (the colour sits on a
+  table cell with `bgcolor`, and on the link). Tests: the Sheet menu "Send me emails 1 to 3 (test)". Note: tests sent through the Gmail
+  connector lose all background colours (it strips them), so they are not a true picture. Then
   the four links in his order: the guide, his WhatsApp (+27 72 171 4626, a ready "I just joined PRENET" message), the official PRENET
   Telegram https://t.me/Prenetofficial_Global (announcements, the first project, marketing materials), the PRENET login (bookmark).
   Then his signature with mtgtribe.com, the free / not a promise of income line and "Reply STOP" (type STOP in the Unsubscribed column).

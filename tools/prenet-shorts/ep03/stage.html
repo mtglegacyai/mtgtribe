@@ -91,7 +91,7 @@ body.v{width:1080px;height:1920px}body.h{width:1920px;height:1080px}
 .gb .fl{position:absolute;left:0;top:0;bottom:0;border-radius:38px}
 .gb .vl{position:absolute;right:24px;top:50%;transform:translateY(-50%);font:400 48px 'Anton';letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
 /* 9 fomo: people step in front of YOU */
-#q{position:absolute;left:0;top:420px;width:900px;height:150px}
+#q{position:absolute;left:0;top:450px;width:900px;height:150px}
 #q i{position:absolute;top:34px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#9fd6ff,#2a62d8 70%);border:3px solid rgba(255,255,255,.5);opacity:0}
 #q b{position:absolute;top:20px;width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font:900 32px 'Mont';color:#1b1300;background:radial-gradient(circle at 40% 35%,#fff1b8,#f5c02a 70%);box-shadow:0 0 40px rgba(245,192,42,.8)}
 /* 10 now: the timeline */
@@ -149,7 +149,7 @@ body.v{width:1080px;height:1920px}body.h{width:1920px;height:1080px}
   </div>
   <!-- 6 the lesson: your place is saved, the world lines up behind you -->
   <div class="sc" id="s6" data-p="line">
-    <div class="ctr A" id="ln1" data-c="line:saved">Your Place Is <span class="gold">Saved</span></div>
+    <div class="ctr A" id="ln1" data-c="line:same">Your Place Is <span class="gold">Saved</span></div>
     <div class="chip b cx" style="top:140px;font-size:42px;padding:16px 32px" data-c="line:order"><span class="e">📋</span>In the order you joined</div>
     <div id="lnq" data-c="line:register"><b>YOU</b></div>
     <div class="ctr" id="lnl" data-c="line:behind">everyone after you lines up behind you</div>
@@ -168,15 +168,16 @@ body.v{width:1080px;height:1920px}body.h{width:1920px;height:1080px}
   </div>
   <!-- 9 FOMO -->
   <div class="sc" id="s9" data-p="fomo">
-    <div class="pc" style="top:0" data-c="fomo:reserved"><span class="e">🔒</span>Your place can't be reserved</div>
-    <div class="pc" style="top:150px" data-c="fomo:later"><span class="e">⛔</span>You can't move up later</div>
-    <div class="ctr" style="top:310px;font:800 46px 'Man';color:#ffd9b0" data-c="fomo:hour"><span class="e">⏰</span> Every hour you wait...</div>
+    <div class="ctr A" style="top:0;font-size:64px" data-c="fomo:part">The Part <span class="org">Nobody</span> Tells You <span class="e">🤫</span></div>
+    <div class="pc" style="top:110px;height:104px" data-c="fomo:reserved"><span class="e">🔒</span>Your place can't be reserved</div>
+    <div class="pc" style="top:236px;height:104px" data-c="fomo:later"><span class="e">⛔</span>You can't move up later</div>
+    <div class="ctr" style="top:366px;font:800 44px 'Man';color:#ffd9b0" data-c="fomo:hour"><span class="e">⏰</span> Every hour you wait...</div>
     <div id="q" data-c="fomo:hour"><b id="you">YOU</b></div>
   </div>
   <!-- 10 why now: pre-launch, once -->
   <div class="sc" id="s10" data-p="now">
-    <div class="chip g" id="here" style="left:60px;top:60px" data-c="now:prelaunch"><span class="e">📍</span>You are here</div>
-    <div id="tlw" style="position:absolute;left:0;top:220px;width:900px;height:70px" data-c="now:prelaunch"><i id="tl" style="top:30px"></i><i class="tp" style="left:120px;top:0"></i><i class="tp" style="left:780px;top:0;border-color:#8fc1ff"></i></div>
+    <div class="chip g" id="here" style="left:60px;top:60px" data-c="now:right"><span class="e">📍</span>You are here</div>
+    <div id="tlw" style="position:absolute;left:0;top:220px;width:900px;height:70px" data-c="now:right"><i id="tl" style="top:30px"></i><i class="tp" style="left:120px;top:0"></i><i class="tp" style="left:780px;top:0;border-color:#8fc1ff"></i></div>
     <div class="tl2" style="left:200px;top:310px" data-c="now:prelaunch">Pre-launch<br><span style="color:#ffd955">now</span></div>
     <div class="tl2" style="left:700px;top:310px" data-c="now:first">First project<br><span style="color:#8fc1ff">launches</span></div>
     <div class="ctr A gold" id="onc" data-c="now:once">Only Happens Once</div>

@@ -101,6 +101,19 @@ function px(s, p = price(s)) {
 const tags = (s) => s.flags.map((f) => FLAGS[f] ? `<span class="tag ${FLAGS[f][1]}">${FLAGS[f][0]}</span>` : '').join('');
 const list = () => D.stocks;
 const core = () => D.stocks.filter((s) => !s.ref);
+/* outside links: official websites, platforms, exchanges (MTG, 12 Dec 2026: "make it easy to go to the buy page") */
+const PLAT = {
+  ee: ['EasyEquities', 'https://www.easyequities.co.za/'],
+  ib: ['Interactive Brokers', 'https://www.interactivebrokers.com/'],
+  absa: ['Absa Smart Account', 'https://www.absa.co.za/personal/save-invest/stockbroker-and-portfolio-management/smart-account/'],
+};
+const out = (u, n, cls = 'btn gh', spons = false) => `<a class="${cls}" href="${esc(u)}" target="_blank" rel="${spons ? 'sponsored noopener' : 'noopener'}">${esc(n)}<span class="ar" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>`;
+const linkBtn = ([n, u, sp], cls) => /^https?:/.test(u) ? out(u, n, cls, sp) : `<a class="${cls}" href="${esc(u)}">${esc(n)}</a>`;
+function plats(s) {
+  if (s.g === 'jse') return [PLAT.ee, PLAT.absa];
+  if (/Hong Kong|TSX Venture|Tokyo|London/.test(s.x)) return [PLAT.ib];
+  return [PLAT.ee, PLAT.ib];
+}
 
 /* ---------- navigation ---------- */
 function nav() {
@@ -113,15 +126,16 @@ function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith('s-')) { const t = h.slice(2).toUpperCase(); if (D && D.stocks.find((s) => s.t === t)) { openStock(t, false); return; } }
   if (S.open) closeStock(false);
-  const v = VIEWS.some(([k]) => k === h) ? h : 'overview';
+  const alias = { coins: 'buy' }, v = VIEWS.some(([k]) => k === h) ? h : alias[h] || 'overview';
   S.view = v;
   document.querySelectorAll('.view').forEach((el) => { el.hidden = el.id !== 'v-' + v; });
   const el = $('#v-' + v);
   const lab = VIEWS.find(([k]) => k === v)[1];
-  $('#vt').innerHTML = `<span class="tl">${el.dataset.t}</span><span class="ts">${lab}</span>`; $('#vs').textContent = el.dataset.s;
+  $('#vt').innerHTML = `<span class="tl">${el.dataset.t}</span><span class="ts">${lab}</span>`; $('#vs').textContent = el.dataset.sub;
   document.querySelectorAll('[data-v]').forEach((a) => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   const tab = $('#tabs [aria-current=page]'); if (tab) tab.scrollIntoView({ block: 'nearest', inline: 'center' });
   if (h && h === v) window.scrollTo({ top: 0 });
+  if (h === 'coins') { const c = $('#coinbuy'); if (c) setTimeout(() => c.scrollIntoView({ block: 'start' }), 50); }
 }
 
 /* ---------- renderers ---------- */
@@ -156,7 +170,7 @@ function focus() {
   <div class="fsp" data-sp="${s.t}">${sparkSvg(S.spark[s.t])}</div>
  </div>
  <div class="fg">${st.map(([a, b, c2]) => `<div><span>${a}</span>${b}<small>${c2}</small></div>`).join('')}</div>
- <div class="fb"><button type="button" class="btn" data-s="${s.t}">Full profile and chart</button>${(s.guide || []).map(([n, u]) => `<a class="btn gh" href="${esc(u)}">${esc(n)}</a>`).join('')}<a class="btn gh" href="/canton-weekly/">Canton Coin weekly</a></div>
+ <div class="fb">${(s.guide || []).map((g, i) => linkBtn(g, i ? 'btn gh' : 'btn')).join('')}${s.web ? out(s.web, 'Official website') : ''}<button type="button" class="btn gh" data-s="${s.t}">Full profile and chart</button><a class="btn gh" href="/canton-weekly/">Canton Coin weekly</a></div>
 </section>`;
   }).join('');
   D.stocks.filter((s) => s.feature && !S.spark[s.t]).forEach(async (s) => {
@@ -279,18 +293,18 @@ function treasury() {
 }
 
 function etfs() {
-  $('#g-etfs').innerHTML = D.etfs.map((e) => { const l = live(e.t); return `<div class="pc" style="cursor:default"><div class="t"><span><b>${esc(e.t)}</b><small>${esc(e.n)}</small></span><span class="pr"><b>${l ? '$' + l.p.toFixed(2) : 'n/a'}</b><br>${pctPill(l ? l.ch : null)}</span></div><p>${esc(e.holds)}</p><div class="st"><div><span>Yearly fee</span><b>${esc(e.fee)}</b></div><div style="grid-column:span 2"><span>2026 data point</span><b style="font-size:13.5px">${esc(e.pt)}</b></div></div><a class="more" href="https://finance.yahoo.com/quote/${encodeURIComponent(e.t)}/" rel="noopener">Live quote on Yahoo Finance</a></div>`; }).join('');
+  $('#g-etfs').innerHTML = D.etfs.map((e) => { const l = live(e.t); return `<div class="pc etf" style="cursor:default"><div class="t"><span><b>${esc(e.t)}</b><small>${esc(e.n)}</small></span><span class="pr"><b>${l ? '$' + l.p.toFixed(2) : 'n/a'}</b><br>${pctPill(l ? l.ch : null)}</span></div><p>${esc(e.holds)}</p><div class="st"><div><span>Yearly fee</span><b>${esc(e.fee)}</b></div><div style="grid-column:span 2"><span>2026 data point</span><b style="font-size:13.5px">${esc(e.pt)}</b></div></div><div class="eb2">${e.web ? out(e.web, 'Fund website') : ''}${out(PLAT.ee[1], 'Buy on EasyEquities')}${out(PLAT.ib[1], 'Interactive Brokers')}</div><a class="more" href="https://finance.yahoo.com/quote/${encodeURIComponent(e.t)}/" target="_blank" rel="noopener">Live quote on Yahoo Finance</a></div>`; }).join('');
 }
 
 const ROUTES = [
-  ['EasyEquities USD account', 'R1,000 to R10,000 in Nasdaq and NYSE shares', 'No minimum first deposit', 'About 3.8% for a full round trip (our arithmetic); R25 a month below Thrive Level 3', 'South African platform', true],
-  ['Interactive Brokers', 'TSX Venture, Tokyo, US OTC and UK Aquis shares', '$0 for a cash account', 'US shares $0.0035 a share, minimum $0.35, plus your bank\'s fee to send money abroad', 'Foreign regulators, not the FSCA'],
-  ['FNB Global Trader', 'Larger amounts: US, Toronto, London, Tokyo', 'About $10,000', '4 cents a share, minimum $20 per US trade', 'South African bank'],
-  ['Absa World Trader', 'Larger amounts', '$1,000 per market', 'Varies by market', 'South African bank'],
-  ['Investec offshore', 'Wealthy investors', '$300,000', 'Not checked', 'South African bank'],
-  ['eToro', 'Shares and crypto in one app', '$50 to $2,000, by country (conflicting figures)', 'About 0.5% currency conversion', 'UK FCA, not the FSCA'],
-  ['VALR or Luno tokenized stocks', 'Large US shares as tokens, in rand', 'Small, fractional', 'Luno charged 1% a trade in 2025', 'FSCA-licensed'],
-  ['Any JSE broker', 'Africa Bitcoin Corporation in rand', 'Depends on broker', 'Example: Absa Smart Account R75 a month and 0.40% brokerage, minimum R120 a trade', 'FSCA'],
+  ['EasyEquities USD account', 'R1,000 to R10,000 in Nasdaq and NYSE shares', 'No minimum first deposit', 'About 3.8% for a full round trip (our arithmetic); R25 a month below Thrive Level 3', 'South African platform', true, [['Open EasyEquities', 'https://www.easyequities.co.za/']]],
+  ['Interactive Brokers', 'TSX Venture, Tokyo, US OTC and UK Aquis shares', '$0 for a cash account', 'US shares $0.0035 a share, minimum $0.35, plus your bank\'s fee to send money abroad', 'Foreign regulators, not the FSCA', false, [['Open Interactive Brokers', 'https://www.interactivebrokers.com/']]],
+  ['FNB Global Trader', 'Larger amounts: US, Toronto, London, Tokyo', 'About $10,000', '4 cents a share, minimum $20 per US trade', 'South African bank', false, [['Open FNB Global Trader', 'https://www.fnb.co.za/share-investing/globalTrader.html']]],
+  ['Absa World Trader', 'Larger amounts', '$1,000 per market', 'Varies by market', 'South African bank', false, [['Open Absa World Trader', 'https://www.absa.co.za/personal/save-invest/stockbroker-and-portfolio-management/world-trader-account/']]],
+  ['Investec offshore', 'Wealthy investors', '$300,000', 'Not checked', 'South African bank', false, [['Open Investec', 'https://www.investec.com/en_za/investment/investment-management/invest-offshore/offshore-stockbroking.html']]],
+  ['eToro', 'Shares and crypto in one app', '$50 to $2,000, by country (conflicting figures)', 'About 0.5% currency conversion', 'UK FCA, not the FSCA', false, [['Open eToro', 'https://www.etoro.com/']]],
+  ['VALR or Luno tokenized stocks', 'Large US shares as tokens, in rand', 'Small, fractional', 'Luno charged 1% a trade in 2025', 'FSCA-licensed', false, [['Open VALR', 'https://www.valr.com/invite/VAKM6VZY', true], ['Open Luno', 'https://www.luno.com/']]],
+  ['Any JSE broker', 'Africa Bitcoin Corporation in rand', 'Depends on broker', 'Example: Absa Smart Account R75 a month and 0.40% brokerage, minimum R120 a trade', 'FSCA', false, [['Open EasyEquities (ZAR)', 'https://www.easyequities.co.za/'], ['Open Absa Smart Account', 'https://www.absa.co.za/personal/save-invest/stockbroker-and-portfolio-management/smart-account/']]],
 ];
 function buy() {
   const a = Math.max(0, Number($('#amt').value) || 0), lim = $('#lim').checked, thr = $('#thr').checked, z = fx('ZAR');
@@ -299,7 +313,14 @@ function buy() {
   $('#presets').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.a) === a)));
   const s = D.stocks.find((x) => x.g === 'jse'), p = price(s), mcR = mcLocal(s), btcR = coinPx('BTC') * s.held * z;
   $('#jse').innerHTML = `<h2>The JSE option: ${esc(s.n)}</h2><p class="cap">${esc(s.x)} · ${esc(s.since)}</p><div class="big">${px(s)} ${pctPill(day(s))}</div><div class="grid3"><div><span>Market value</span><b>R${(mcR / 1e6).toFixed(1)}m</b></div><div><span>Its ~${s.held} BTC, live</span><b>R${(btcR / 1e6).toFixed(2)}m</b></div><div><span>Value vs its bitcoin</span><b>${(mcR / btcR).toFixed(0)}x</b></div><div><span>Since 11 Dec</span>${pctTxt(since(s))}</div></div><p style="font-size:14.5px">The share price is not backed by its coins in any meaningful way. The FSCA fined its co-founder R5m and debarred him for 20 years (he denies wrongdoing and is appealing), and four of six directors resigned in October 2026. There is no JSE-listed bitcoin ETF yet.</p><button type="button" class="btn" data-s="${s.t}" style="border:0">Full profile</button>`;
-  $('#routes').innerHTML = ROUTES.map(([n, g, m, c, r, best]) => `<div class="rt${best ? ' best' : ''}">${best ? '<span class="k">Simplest for small amounts</span>' : ''}<h3>${esc(n)}</h3><div><b>Good for:</b> ${esc(g)}</div><div><b>Minimum:</b> ${esc(m)}</div><div><b>Cost:</b> ${esc(c)}</div><div class="mu">${esc(r)}</div></div>`).join('');
+  $('#routes').innerHTML = ROUTES.map(([n, g, m, c, r, best, links]) => `<div class="rt${best ? ' best' : ''}">${best ? '<span class="k">Simplest for small amounts</span>' : ''}<h3>${esc(n)}</h3><div><b>Good for:</b> ${esc(g)}</div><div><b>Minimum:</b> ${esc(m)}</div><div><b>Cost:</b> ${esc(c)}</div><div class="mu">${esc(r)}</div>${links ? `<div class="rl">${links.map((l, i) => linkBtn(l, i || !best ? 'btn gh' : 'btn')).join('')}</div>` : ''}</div>`).join('');
+  coins();
+}
+
+function coins() {
+  const el = $('#coins'); if (!el) return;
+  el.innerHTML = D.coins.filter((c) => c.buy).sort((a, b) => (b.k === 'CC') - (a.k === 'CC')).map((c) => { const l = !c.noLive && live(c.y), p = coinPx(c.k);
+    return `<div class="cn${c.k === 'CC' ? ' feat' : ''}"><div class="t"><span><b>${esc(c.n)}</b><small>${esc(c.k)}</small></span><span class="pr"><b>${p == null ? 'n/a' : money(p, S.ccy, p < 1 ? 4 : 2)}</b><br>${pctPill(l ? l.ch : null)}</span></div><div class="gl">${c.buy.map((b, i) => linkBtn(b, i ? 'btn gh' : 'btn')).join('')}</div></div>`; }).join('');
 }
 
 function risk() {
@@ -353,14 +374,15 @@ function fillStock(t, keepChart) {
   if (s.target) kv.push(['Analyst average target', '$' + s.target + ' (Yahoo, stale after the sell-off)']);
   const chart = keepChart && $('#chartbox') ? $('#chartbox').outerHTML : `<div class="ch" id="chartbox"><div class="rg">${['1mo', '6mo', '1y', '5y'].map((r) => `<button type="button" data-r="${r}" aria-pressed="${S.range === r}">${r.replace('mo', 'M').replace('y', 'Y')}</button>`).join('')}</div><div class="msg">Loading the chart...</div></div>`;
   $('#db').innerHTML = `<div class="dp"><span class="p">${px(s)}</span>${pctPill(day(s))}<span class="mu" style="font-size:13.5px">Since 11 Dec ${pctTxt(since(s))}</span><small>${l ? 'Live, ' + new Date(l.t * 1000).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }) : 'Research price, 11 Dec 2026 (live price unavailable)'}</small></div>
+<div class="dact"><button type="button" class="btn" data-jump="dbuy">Buy ${esc(s.t)}</button>${s.web ? out(s.web, 'Official website') : ''}${s.ir ? out(s.ir, 'Investor relations') : ''}</div>
 ${chart}
 <div class="kv">${kv.map(([a, b]) => `<div${String(b).length > 34 ? ' class="w"' : ''}><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
 <div>${tags(s)}</div>
 <div class="ds"><h3>What it does</h3><p>${esc(s.what)}</p></div>
 <div class="ds up2"><h3>What could lift it</h3><ul>${s.up.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
 <div class="ds dn2"><h3>What could sink it</h3><ul>${s.down.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-<div class="ds"><h3>How to buy it from South Africa</h3><p>${esc(buyHow(s))}</p>${s.guide ? `<div class="gl">${s.guide.map(([n, u]) => `<a class="btn" href="${esc(u)}">${esc(n)}</a>`).join('')}</div>` : ''}</div>
-<div class="ds"><h3>Sources</h3><div class="srcs">${s.src.map(([n, u]) => `<a href="${esc(u)}" rel="noopener">${esc(n)}</a>`).join('')}<a href="https://finance.yahoo.com/quote/${encodeURIComponent(s.y)}/" rel="noopener">Live quote</a></div></div>
+<div class="ds" id="dbuy"><h3>Buy ${esc(s.t)} from South Africa</h3><p>${esc(buyHow(s))}</p><div class="gl">${(s.guide || []).map((g, i) => linkBtn(g, i ? 'btn gh' : 'btn')).join('')}${plats(s).map(([n, u], i) => out(u, 'Open ' + n, i || s.guide ? 'btn gh' : 'btn')).join('')}<button type="button" class="btn gh" data-copy="${esc(s.t)}">Copy ticker ${esc(s.t)}</button><a class="btn gh" href="#buy">Costs, tax and every step</a></div></div>
+<div class="ds"><h3>Sources</h3><div class="srcs">${s.web ? `<a href="${esc(s.web)}" target="_blank" rel="noopener">Official website</a>` : ''}${s.src.map(([n, u]) => `<a href="${esc(u)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${esc(n)}</a>`).join('')}<a href="https://finance.yahoo.com/quote/${encodeURIComponent(s.y)}/" target="_blank" rel="noopener">Live quote</a></div></div>
 <p class="cap">General information, not a recommendation. Market value uses the 11 Dec 2026 share count.</p>`;
 }
 async function loadChart(s) {
@@ -411,6 +433,9 @@ function schedule() { clearInterval(S.timer); S.timer = setInterval(() => { if (
 
 /* ---------- events ---------- */
 document.addEventListener('click', (e) => {
+  if (e.target.closest('a[href]')) return;      /* links always go where they point */
+  const j = e.target.closest('[data-jump]'); if (j) { const t = document.getElementById(j.dataset.jump); if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
+  const cp = e.target.closest('[data-copy]'); if (cp) { const t = cp.dataset.copy, done = () => { cp.textContent = 'Copied ' + t; setTimeout(() => { cp.textContent = 'Copy ticker ' + t; }, 2000); }; if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, done); else done(); return; }
   const st = e.target.closest('[data-s]'); if (st) { e.preventDefault(); openStock(st.dataset.s); return; }
   const g = e.target.closest('[data-g]'); if (g) { S.grp = g.dataset.g; chipsInit(); screener(); return; }
   const f = e.target.closest('[data-f]'); if (f) { S.flt = S.flt === f.dataset.f ? '' : f.dataset.f; chipsInit(); screener(); return; }

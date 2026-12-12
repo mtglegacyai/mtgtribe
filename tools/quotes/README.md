@@ -37,4 +37,12 @@ python3 tools/quotes/deploy.py test
 - `"feature": true` puts a company in the "In focus" card at the top of the Overview and first in its group (CNTN since 12 Dec 2026,
   MTG: "my number one priority"). CNTN counts 218.4m shares (81.6m common plus about 137.6m pre-funded warrants), as its own
   per-share figures do; update `mc`, `held` and `shares` after each quarterly report.
+- **Links (MTG, 12 Dec 2026: "include and link the official websites ... make it easy to go to the buy page"):** each company has `web`
+  (official website) and, where it has one, `ir` (investor relations); each ETF `web` (fund page); each coin `buy`, a list of
+  [label, url, sponsored] (CC first to MTG's /cc guide; VALR and Binance use his invite links, so `true` adds `rel="sponsored"`).
+  The drawer shows Buy, Official website and Investor relations at the top and a "Buy TICKER from South Africa" block (the platforms
+  come from `plats()` in radar.js, by exchange); the Buy view has the coins (`#coins` opens it there) and a button per platform
+  (`ROUTES`). The report's "Official websites, and where to buy each one" section is written from the same data by report.py.
+  Every link and button is checked with a click audit: the views' subtitle attribute is `data-sub` (never `data-s`, which opens a
+  company), and the page's click handler lets every real link through.
 - GRAM (Toncoin) has no reliable Yahoo feed: `noLive` in data.json, TONX shows its research mNAV.

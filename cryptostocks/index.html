@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://quotes.mtgtribe.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/cryptostocks/radar.css?v=2">
+<link rel="stylesheet" href="/cryptostocks/radar.css?v=3">
 <script>if(location.protocol==='http:'&&location.hostname==='mtgtribe.com')location.replace('https:'+location.href.slice(5));</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mtgtribe.com/cryptostocks/#webpage","url":"https://mtgtribe.com/cryptostocks/","name":"Crypto Stocks Radar","description":"Live dashboard of small listed crypto companies: AI miners, exchanges, crypto treasury companies and the JSE option, with live prices, market values, warning signs and how to buy from South Africa.","inLanguage":"en-ZA","isPartOf":{"@type":"WebSite","name":"MTG TRIBE","url":"https://mtgtribe.com/"},"author":{"@type":"Person","name":"MTG","url":"https://mtgtribe.com/"},"dateModified":"2026-12-12","hasPart":{"@type":"Article","headline":"Bear Market Shrinks Crypto Stocks, Not Their Risks","url":"https://mtgtribe.com/cryptostocks/report/"}}]}</script>
 </head>
@@ -56,10 +56,11 @@
 <main id="main">
 
 <!-- OVERVIEW -->
-<section class="view" id="v-overview" data-t="Overview" data-s="Small crypto stocks, live">
+<section class="view" id="v-overview" data-t="Overview" data-sub="Small crypto stocks, live">
  <div class="lead">
   <p class="find" id="find">Loading live prices...</p>
   <p class="sub">About 40 small listed crypto companies from our December 2026 research, with live prices. General information, not a recommendation to buy any company.</p>
+  <div class="qb"><a class="btn" href="#buy">How to buy these stocks</a><a class="btn gh" href="#coins">Buy the coins</a><a class="btn gh" href="#screener">See every company</a></div>
  </div>
  <div id="focus"></div>
  <div class="kpis" id="kpis"></div>
@@ -84,7 +85,7 @@
 </section>
 
 <!-- SCREENER -->
-<section class="view" id="v-screener" data-t="Screener" data-s="Every company, sorted your way" hidden>
+<section class="view" id="v-screener" data-t="Screener" data-sub="Every company, sorted your way" hidden>
  <div class="tools">
   <label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search a name or ticker" autocomplete="off" aria-label="Search a name or ticker"></label>
   <label class="sel">Sort <select id="sort" aria-label="Sort by"><option value="mc">Market value</option><option value="ch">Latest session</option><option value="si">Since 11 Dec</option><option value="m">Key number</option><option value="n">Name</option></select></label>
@@ -100,7 +101,7 @@
 </section>
 
 <!-- MINERS -->
-<section class="view" id="v-miners" data-t="AI miners" data-s="Miners turning into AI landlords" hidden>
+<section class="view" id="v-miners" data-t="AI miners" data-sub="Miners turning into AI landlords" hidden>
  <p class="intro">Plain bitcoin mining loses money at today's prices, so miners are renting their power connections and buildings to AI companies on 5 to 12 year contracts. Four small miners have signed deals with named tenants.</p>
  <div class="card"><h2>Signed AI contracts versus live market value</h2><p class="cap">Grey: market value now. Gold: signed contract value (striped: Digi Power X's phase 2, if it starts). Contract value is income spread over up to ten years, not profit.</p><div id="conchart"></div></div>
  <div class="card"><h2>Cost to mine one bitcoin versus the live price</h2><p class="cap" id="costcap"></p><div id="costchart"></div></div>
@@ -113,7 +114,7 @@
 </section>
 
 <!-- EXCHANGES -->
-<section class="view" id="v-exchanges" data-t="Exchanges and fintech" data-s="Exchanges, brokers and crypto fintech" hidden>
+<section class="view" id="v-exchanges" data-t="Exchanges and fintech" data-sub="Exchanges, brokers and crypto fintech" hidden>
  <p class="intro">This group holds most of the genuinely new listings, and most priced their IPOs near the 2025 top. Their revenue still follows crypto trading volume.</p>
  <div class="card"><h2>Crypto IPOs of 2025 and 2026: live price versus issue price</h2><p class="cap">Circle, Figure and Bullish are larger references (over $3bn).</p><div id="ipochart"></div></div>
  <div class="card"><h2>Who actually makes money (Q3 2026)</h2>
@@ -133,7 +134,7 @@
 </section>
 
 <!-- TREASURY -->
-<section class="view" id="v-treasury" data-t="Treasury companies" data-s="Companies that hold coins" hidden>
+<section class="view" id="v-treasury" data-t="Treasury companies" data-sub="Companies that hold coins" hidden>
  <div class="card explain">
   <div><h2>mNAV in one picture</h2>
    <p>A treasury company is like a <b>box of coins</b> you can buy on the stock market. mNAV compares the price of the box with the value of the coins inside it.</p>
@@ -152,14 +153,15 @@
 </section>
 
 <!-- ETFS -->
-<section class="view" id="v-etfs" data-t="ETFs" data-s="One share, many crypto companies" hidden>
+<section class="view" id="v-etfs" data-t="ETFs" data-sub="One share, many crypto companies" hidden>
  <p class="intro">An ETF holds 20 to 50 crypto companies in one share, so a single delisting, fraud or bankruptcy hurts far less. It does not protect against a crypto bear market: these funds move roughly 58% to 63% a year in either direction.</p>
  <div class="pcards" id="g-etfs"></div>
  <p class="cap">Fees and returns are from mid-2026 snapshots, taken before bitcoin fell from about $70,000 to about $47,000. Check the issuer's page before comparing. Whether a US ETF is on your platform has to be checked in the app.</p>
 </section>
 
 <!-- BUY FROM SA -->
-<section class="view" id="v-buy" data-t="Buy from South Africa" data-s="Platforms, costs, allowances and tax" hidden>
+<section class="view" id="v-buy" data-t="Buy from South Africa" data-sub="Platforms, costs, allowances and tax" hidden>
+ <div class="qb jump"><button type="button" class="btn" data-jump="steps">Buy shares, step by step</button><button type="button" class="btn gh" data-jump="coinbuy">Buy the coins</button><button type="button" class="btn gh" data-jump="routesh">Which platform</button><a class="btn gh" href="/cntn/">Buy CNTN, step by step</a></div>
  <div class="two">
   <div class="card calc"><h2>What will it cost me?</h2>
    <p class="cap">EasyEquities USD account, the simplest route for R1,000 to R10,000.</p>
@@ -173,7 +175,7 @@
   </div>
   <div class="card jse" id="jse"></div>
  </div>
- <h2 class="h">Step by step with EasyEquities</h2>
+ <h2 class="h" id="steps">Step by step with EasyEquities</h2>
  <ol class="steps">
   <li><b>Check the licence, open the account.</b> Look up the platform on the FSCA register, then sign up with your ID and proof of address.</li>
   <li><b>Deposit rand.</b> EFT into your ZAR wallet. EFT deposits are free.</li>
@@ -183,8 +185,11 @@
   <li><b>Buy with a limit order,</b> by rand or dollar amount (fractions allowed). It caps your price on thinly traded shares.</li>
   <li><b>Keep every statement</b> and currency transfer. You declare gains and foreign dividends on your ITR12.</li>
  </ol>
- <h2 class="h">Which route fits which amount and market</h2>
+ <h2 class="h" id="routesh">Which route fits which amount and market</h2>
  <div class="routes" id="routes"></div>
+ <h2 class="h" id="coinbuy">Buy the coins</h2>
+ <p class="cap">Live prices. Canton Coin first: MTG's step-by-step guide shows every tap. VALR and Luno are FSCA-licensed and take rand; Binance, Kraken and the other exchanges are regulated abroad. Buttons marked VALR and Binance use MTG's invite links.</p>
+ <div class="coins" id="coins"></div>
  <div class="two">
   <div class="card"><h2>Allowances and tax in 2026</h2>
    <dl class="facts">
@@ -213,7 +218,7 @@
 </section>
 
 <!-- RISK -->
-<section class="view" id="v-risk" data-t="Risk check" data-s="Warning signs and history" hidden>
+<section class="view" id="v-risk" data-t="Risk check" data-sub="Warning signs and history" hidden>
  <div class="card big"><p class="kick">In every past bear market, the typical small crypto stock lost <b>80% or more</b>. The survivors owned something real and carried little debt.</p></div>
  <div class="hist">
   <div><span>2017 to 2018</span><h3>The "blockchain" rename wave</h3><p>Companies that added "blockchain" to their names gained for about two months, then turned negative about five months later. Long Blockchain was delisted in 2018; its blockchain business never became operational.</p></div>
@@ -226,7 +231,7 @@
 </section>
 
 <!-- RESEARCH -->
-<section class="view" id="v-research" data-t="Research" data-s="The backdrop, forecasts and method" hidden>
+<section class="view" id="v-research" data-t="Research" data-sub="The backdrop, forecasts and method" hidden>
  <div class="two">
   <div class="card"><h2>Forecasts keep moving</h2><p class="cap">Quoted as forecasts, with who and when. Not predictions of ours.</p>
    <div class="fc" id="fc"></div>
@@ -268,7 +273,7 @@
  <div class="db" id="db"></div>
 </aside>
 
-<script src="/cryptostocks/radar.js?v=2" defer></script>
+<script src="/cryptostocks/radar.js?v=3" defer></script>
 <script src="/assets/tribe/bottom-nav.js?v=1" defer></script>
 </body>
 </html>

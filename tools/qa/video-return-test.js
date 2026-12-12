@@ -67,6 +67,12 @@ const CASES = [
 ].filter(c => !process.env.ONLY || c[0].includes(process.env.ONLY))      // ONLY=BW node tools/qa/video-return-test.js runs just those cases
  .filter(c => !process.env.SKIP || !c[0].includes(process.env.SKIP));      // SKIP="Explainer 6" leaves out a video held back from a build
 (async () => {
+  // a server that cannot seek (python's http.server) never lets a video reach its end, so every case would read LOST
+  // with "ended: false" although the pages are fine (11 Dec 2026): stop at once instead of reporting false problems
+  try {
+    const r = await fetch(B + '/cc/media/cc-kraken-tutorial.mp4', { headers: { Range: 'bytes=0-99' } });
+    if (r.status !== 206) { console.log(`This server answers ${r.status} to a range request, so videos cannot seek. Use: npx http-server . -p 8766 -c-1`); process.exit(2); }
+  } catch (e) { console.log('Cannot reach ' + B + ': ' + e.message); process.exit(2); }
   const b = await chromium.launch(); const rows = []; let bad = 0;
   for (const [devName, ctxOpt] of [['phone', { ...devices['Pixel 7'] }], ['laptop', { viewport: { width: 1280, height: 800 } }]]) {
     for (const withFix of [false, true]) {

@@ -20,6 +20,41 @@ assert lines[0].startswith("# ")
 h1 = lines[0][2:].strip()
 body_md = "\n".join(lines[1:]).strip()
 
+# official websites and where to buy, written from the radar's own data (MTG, 12 Dec 2026: "include and link the official websites ...
+# make it easy to go to the buy page"), so the report and the dashboard always show the same links
+D = json.load(open(os.path.join(HERE, "..", "data.json"), encoding="utf-8"))
+EE, IB = "[EasyEquities](https://www.easyequities.co.za/)", "[Interactive Brokers](https://www.interactivebrokers.com/)"
+def where(x):
+    if x["g"] == "jse":
+        return "EasyEquities (ZAR) or any JSE broker"
+    if re.search(r"Hong Kong|TSX Venture|Tokyo|London", x["x"]):
+        return IB
+    return EE + " (USD account) or " + IB
+GN = {k: v["n"] for k, v in D["groups"].items()}
+W = ["", "## Official websites, and where to buy each one", "",
+     "Every company's own website, its investor relations page where it has one, and the simplest route from South Africa. "
+     "Check the ticker and exchange on the company's own site before you buy.", ""]
+for g in GN:
+    xs = [x for x in D["stocks"] if x["g"] == g]
+    if not xs:
+        continue
+    W += ["### " + GN[g], "", "| Company | Ticker and exchange | Official website | Where to buy from South Africa |", "|---|---|---|---|"]
+    for x in xs:
+        dom = re.sub(r"^https?://(www\.)?", "", x.get("web") or "").split("/")[0]
+        web = f"[{dom}]({x['web']})" if x.get("web") else "Not confirmed"
+        if x.get("ir"):
+            web += f" · [investors]({x['ir']})"
+        guide = "".join(f" · [{n}]({'https://mtgtribe.com' + u if u.startswith('/') else u})" for n, u in x.get("guide", []))
+        W.append(f"| {x['n']} | {x['t']} · {x['x']} | {web} | {where(x)}{guide} |")
+    W.append("")
+W += ["### The coins", "", "| Coin | Where to buy |", "|---|---|"]
+for c in sorted(D["coins"], key=lambda c: c["k"] != "CC"):
+    if c.get("buy"):
+        W.append(f"| {c['n']} ({c['k']}) | " + " · ".join(f"[{n}]({'https://mtgtribe.com' + u if u.startswith('/') else u})" for n, u, *_ in c["buy"]) + " |")
+W += ["", "VALR and Binance links are MTG's invite links."]
+cut = body_md.index("\n## Conclusion")
+body_md = body_md[:cut] + "\n".join(W) + "\n" + body_md[cut:]
+
 # the summary and the note on figures come before the first ## heading
 first = body_md.index("\n## ")
 intro_md, rest_md = body_md[:first].strip(), body_md[first:].strip()
@@ -28,8 +63,8 @@ conv = lambda s: markdown.markdown(s, extensions=["tables"])
 intro_html, rest_html = conv(intro_md), conv(rest_md)
 
 # short labels for the section links, in report order
-NAV = ["Market", "History", "Miners", "Exchanges", "Treasury firms", "JSE", "ETFs", "How to buy", "Conclusion"]
-IDS = ["market", "history", "miners", "exchanges", "treasury", "jse", "etfs", "buy", "conclusion"]
+NAV = ["Market", "History", "Miners", "Exchanges", "Treasury firms", "JSE", "ETFs", "How to buy", "Websites", "Conclusion"]
+IDS = ["market", "history", "miners", "exchanges", "treasury", "jse", "etfs", "buy", "websites", "conclusion"]
 h2s = re.findall(r"<h2>(.*?)</h2>", rest_html)
 assert len(h2s) == len(IDS), h2s
 for i, t in zip(IDS, h2s):
@@ -39,6 +74,7 @@ rest_html = rest_html.replace("</section>", "", 1) + "</section>"
 # links open outside; tables get a scroll wrapper, wide ones stack on phones
 rest_html = rest_html.replace('<a href="http', '<a rel="noopener" href="http')
 intro_html = intro_html.replace('<a href="http', '<a rel="noopener" href="http')
+rest_html = re.sub(r'<a rel="noopener" href="(https://(?:www\.valr\.com/invite|accounts\.binance\.com/register)[^"]*)"', r'<a rel="sponsored noopener" href="\1"', rest_html)
 def wrap(m):
     t = m.group(0)
     cols = t.split("</thead>")[0].count("<th")

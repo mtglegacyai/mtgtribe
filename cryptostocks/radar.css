@@ -395,3 +395,28 @@ table.grid{border-collapse:collapse;width:100%;font-size:14.5px}
 .ds .gl .btn{margin:0}
 @media(prefers-reduced-motion:reduce){.focus .dot{animation:none}}
 @media(max-width:600px){.focus .fb .btn{flex:1 1 100%;justify-content:center}}
+/* buy and website links (12 Dec 2026) */
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.btn .ar{margin-left:6px;font-size:.9em;opacity:.8}
+.btn{gap:0;justify-content:center;text-align:center;cursor:pointer;font-size:14.5px;border:0}
+.qb{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.qb .btn{margin:0}
+.qb.jump{margin:0 0 4px}
+#steps,#coinbuy,#routesh{scroll-margin-top:130px}
+#dbuy{scroll-margin-top:12px}
+.dact{display:flex;flex-wrap:wrap;gap:8px}
+.dact .btn{margin:0}
+.rl{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.rl .btn,.eb2 .btn,.cn .btn{margin:0;min-height:40px;padding:8px 14px;font-size:13.5px}
+.eb2{display:flex;flex-wrap:wrap;gap:8px}
+.coins{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.coins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1280px){.coins{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cn{display:grid;gap:12px;align-content:start;border-radius:16px;padding:14px;background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line)}
+.cn.feat{border-color:rgba(242,173,60,.6);box-shadow:0 0 0 1px rgba(242,173,60,.18),0 18px 40px -26px rgba(242,173,60,.5)}
+.cn .t{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.cn .t b{display:block;font-weight:800;color:var(--ink)}
+.cn .t small{color:var(--muted);font-size:12.5px}
+.cn .pr{text-align:right}
+.cn .gl{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:600px){.qb .btn,.dact .btn,.ds .gl .btn{flex:1 1 100%}}

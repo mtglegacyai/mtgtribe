@@ -56,3 +56,10 @@ highlight the importance of getting started as soon as possible")
    level 1". TikTok-safe as is (script.py checks the banned words). MTG first got a silent text post for this (tools/prenet-posts/p02) and
    said he wanted a short like this one: "I thought you'd create a shorts video similar to the first one". Used up: the promotion, the climb,
    85,440 and the 6-day growth.
+3. **What's The Catch?** (12 Dec 2026, 1:12): MTG: "make it convert ... I need to get signups ... Strong call to actions". The objection every
+   curious visitor still has ("free? what's the catch?"), answered in 3 questions (pay? no card, no starter pack, nothing to buy; give? first
+   name, email, WhatsApp, 20 seconds; what happens? watch this), the real 20-second flow on mtgtribe.com/prenet in a phone (his page, the form
+   filled with a demo name "Thandi", "You're In", then a drawn PRENET registration with "Sponsor: MTG": prenet.world refuses automated
+   capture), the turn (every day you wait, thousands claim their place before you: the queue with YOU sliding back), 115,000+ and +5,000 a
+   day (9 Dec numbers), the loops, "No catch. Just a choice." TikTok-safe as is. One V3 request, one avatar render. Used up: the catch, the
+   three questions, the 20-second flow, the queue.

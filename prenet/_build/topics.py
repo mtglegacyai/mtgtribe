@@ -337,8 +337,8 @@ PAGES['global-line-matrix']['body'] = (
    + cards([('layers', 'One Line, Many Names', "PRENET's videos and slides also call it the Powerline (Power Line) or the Monoline. The back office calls it OneLine, and counts your part of it as Joined After Me."),
             ('clock', 'Your Place Is Set By Time', 'Your place is the moment you register. Nobody can move ahead of you later.'),
             ('globe', 'It Grows Worldwide', 'Every new member in any country joins the same line, after everyone who registered before them.')])
-   + '<div class="duo"><div class="card stat rv l"><h3 class="ph">' + ic('globe') + 'My Own Global Line</h3><p class="big2"><b data-n="64863">64,863</b></p>'
-   '<p class="stl">Joined PRENET After Me</p><p>I registered on 22 November 2026. By 3 December 2026, <b>64,863 people had joined PRENET after me</b>, '
+   + '<div class="duo"><div class="card stat rv l"><h3 class="ph">' + ic('globe') + 'My Own Global Line</h3><p class="big2"><b data-n="93401">93,401</b></p>'
+   '<p class="stl">Joined PRENET After Me</p><p>I registered on 22 November 2026. By 12 December 2026, 20 days later, <b>93,401 people had joined PRENET after me</b>, '
    'and every one of them sits after me in the Global Line.</p></div>'
    '<div class="card rv r"><h3 class="ph">' + ic('spark') + 'When Does It Wake Up?</h3><p>On PRENET\'s roadmap, the 4 Sleeping Giants, Phase 3 activates the '
    'Powerline with <b>PAIOS</b>, a project named in PRENET\'s official intro. Its details are not public yet.</p><p><a href="' + GUIDE + '#next">See the whole roadmap</a></p></div></div>')

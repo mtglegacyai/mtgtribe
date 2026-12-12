@@ -272,9 +272,17 @@ BitcoinWealthPays.com "Stream #5 guide".
 MTG asked for deep research on small, newer crypto stocks, then: "I don't want this one to be private anymore ... a proper URL ... a beautiful,
 intuitive, professional dashboard ... make sure that it updates in real time ... I want to start collaborating into the initial stuff over time."
 Live since 12 Dec 2026 (he said "publish it on the URL ... give me a link"): the dashboard at mtgtribe.com/cryptostocks (about 40 companies, live
-prices every 60 seconds from the Worker at quotes.mtgtribe.com, $ or rand) and the full research at /cryptostocks/report/. Not in any site menu yet.
+prices every 60 seconds from the Worker at quotes.mtgtribe.com, $ or rand) and the full research at /cryptostocks/report/. In the mtgtribe.com dashboard menu (Tools) since 12 Dec 2026.
 How it works and how to change it: `tools/quotes/README.md`. MTG will send feedback on gaps and improvements: change `cryptostocks/data.json`
 for facts, the page files for design. Education only, never a recommendation, no price predictions.
+**CNTN is in focus (MTG, 12 Dec 2026: "that's my number one priority"):** a gold "In focus" card tops the Overview (live CNTN and
+Canton Coin prices, market value on 218.4m shares, its CC, mNAV), it leads the Treasuries group, and the report has a CNTN section.
+CC comes from Kraken through the same Worker. Keep CNTN first whenever companies are added.
+**musathegiant.com carries the same radar (MTG, 12 Dec 2026: "Update musathegiant.com accordingly as well"):** its hourly sync
+(step 3b in musathegiant's `.github/sync/sync.py`) copies /cryptostocks/ and its report to musathegiant.com/cryptostocks with musathegiant.com
+links, canonical kept on mtgtribe.com, no sitemap entry; it is in its dashboard menu (Tools), /tools/ (#5), the home page Free Tools and
+llms.txt. So change the radar here only. Private preview of any musathegiant.com change: `python3 tools/cf-site/musathegiant_preview.py`
+(https://preview.musathegiant.com, changed files over the live site, never indexed).
 
 ## The favicon is the MTG TRIBE logo (MTG, 28 Nov 2026)
 

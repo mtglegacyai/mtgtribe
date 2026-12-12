@@ -40,7 +40,7 @@ const WARN = [
 ];
 
 let D = null;
-const S = { q: {}, asOf: null, ok: null, ccy: store.get('ccy', 'USD'), view: 'overview', search: '', grp: 'all', flt: '', sort: 'mc', dir: -1, last: null, range: '1y', open: null, timer: null, busy: false };
+const S = { q: {}, asOf: null, ok: null, ccy: store.get('ccy', 'USD'), view: 'overview', search: '', grp: 'all', flt: '', sort: 'mc', dir: -1, last: null, range: '1y', open: null, timer: null, busy: false, spark: {} };
 
 /* ---------- live numbers ---------- */
 const live = (y) => (S.q[y] && typeof S.q[y].p === 'number' ? S.q[y] : null);
@@ -127,9 +127,53 @@ function route() {
 /* ---------- renderers ---------- */
 function renderAll() {
   if (!D) return;
-  overview(); screener(); miners(); exchanges(); treasury(); etfs(); buy(); risk(); research();
+  focus(); overview(); screener(); miners(); exchanges(); treasury(); etfs(); buy(); risk(); research();
   if (S.open) fillStock(S.open, true);
   ['USD', 'ZAR'].forEach((c) => $('#c-' + c.toLowerCase()).setAttribute('aria-pressed', S.ccy === c));
+}
+
+/* ---------- in focus (MTG, 12 Dec 2026: CNTN is his number one priority) ---------- */
+function focus() {
+  const el = $('#focus'); if (!el) return;
+  el.innerHTML = D.stocks.filter((s) => s.feature).map((s) => {
+    const m = metric(s), c = coin(s.coin), cp = coinPx(s.coin), cl = c && live(c.y), l = live(s.y);
+    const cpx = cp == null ? 'n/a' : money(cp, S.ccy, S.ccy === 'ZAR' ? 3 : 4);
+    const st = [
+      [`${c ? c.n : s.coin} (${s.coin}), live`, `<b>${cpx}</b> ${cl ? pctPill(cl.ch) : ''}`, c && c.peak && cp ? `${((1 - cp / c.peak) * 100).toFixed(0)}% below its $${c.peak} high` : ''],
+      ['Market value, live', `<b>${big(mcUSD(s))}</b>`, `${esc(s.shares ? s.shares.split(' (')[0] : '')} shares counted`],
+      [`Its ${s.coin}, live`, `<b>${big(coinUSD(s))}</b>`, `${(s.held / 1e9).toFixed(2)}bn ${esc(s.coin)} (${esc(s.heldDate)})`],
+      ['mNAV', `<b>${esc(m.h)}</b>`, 'Share value per $1 of coins'],
+      ['Cash and debt', `<b>${esc(s.cashShort || s.cash)}</b>`, esc(s.debt)],
+      ['Since 11 Dec', pctTxt(since(s)), `${esc(s.coin)} ${cp && c && c.px ? sign((cp / c.px - 1) * 100) + '%' : 'n/a'}`],
+    ];
+    return `<section class="focus" aria-labelledby="fh-${s.t}">
+ <div class="fl">
+  <p class="eb"><span class="dot" aria-hidden="true"></span>In focus</p>
+  <h2 id="fh-${s.t}">${esc(s.t)} <small>${esc(s.n)}</small></h2>
+  <p class="fw">${esc(s.focus || s.what)}</p>
+  <div class="fp"><span class="p">${px(s)}</span>${pctPill(day(s))}</div>
+  <p class="ft">${l ? 'Live, ' + new Date(l.t * 1000).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }) : 'Research price, 11 Dec 2026'} · ${esc(s.x)}</p>
+  <div class="fsp" data-sp="${s.t}">${sparkSvg(S.spark[s.t])}</div>
+ </div>
+ <div class="fg">${st.map(([a, b, c2]) => `<div><span>${a}</span>${b}<small>${c2}</small></div>`).join('')}</div>
+ <div class="fb"><button type="button" class="btn" data-s="${s.t}">Full profile and chart</button>${(s.guide || []).map(([n, u]) => `<a class="btn gh" href="${esc(u)}">${esc(n)}</a>`).join('')}<a class="btn gh" href="/canton-weekly/">Canton Coin weekly</a></div>
+</section>`;
+  }).join('');
+  D.stocks.filter((s) => s.feature && !S.spark[s.t]).forEach(async (s) => {
+    S.spark[s.t] = 'wait';
+    try {
+      const r = await fetch(`${API}/chart?s=${encodeURIComponent(s.y)}&r=1mo`); if (!r.ok) throw new Error('chart');
+      const j = await r.json(); S.spark[s.t] = j;
+      const b = document.querySelector(`[data-sp="${s.t}"]`); if (b) b.innerHTML = sparkSvg(j);
+    } catch (e) { S.spark[s.t] = 'fail'; }
+  });
+}
+function sparkSvg(j) {
+  if (!j || !j.c || j.c.length < 2) return '';
+  const c = j.c, w = 320, h = 64, mn = Math.min(...c), mx = Math.max(...c), r = mx - mn || 1;
+  const pts = c.map((v, i) => `${(i / (c.length - 1) * w).toFixed(1)},${(h - 4 - (v - mn) / r * (h - 8)).toFixed(1)}`).join(' ');
+  const up = c[c.length - 1] >= c[0], col = up ? '#46e08f' : '#ff7a6b', chg = (c[c.length - 1] / c[0] - 1) * 100;
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fsg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".3"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><polygon points="0,${h} ${pts} ${w},${h}" fill="url(#fsg)" stroke="none"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span>Last month ${pctTxt(chg)}</span>`;
 }
 
 function overview() {
@@ -197,7 +241,7 @@ function chipsInit() {
 
 function pcard(s, extra = '') {
   const m = metric(s);
-  return `<button type="button" class="pc" data-s="${s.t}"><div class="t"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)}${s.since ? ' · ' + esc(s.since) : ''}</small></span><span class="pr"><b>${px(s)}</b><br>${pctPill(day(s))}</span></div><p>${esc(s.what)}</p>${extra}<div>${tags(s)}</div><div class="st"><div><span>Market value</span><b>${big(mcUSD(s))}</b></div><div><span>Since 11 Dec</span>${pctTxt(since(s))}</div><div><span>${esc(m.l)}</span><b>${esc(m.h)}</b></div></div><span class="more">Full profile</span></button>`;
+  return `<button type="button" class="pc${s.feature ? ' feat' : ''}" data-s="${s.t}">${s.feature ? '<span class="fx">In focus</span>' : ''}<div class="t"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)}${s.since ? ' · ' + esc(s.since) : ''}</small></span><span class="pr"><b>${px(s)}</b><br>${pctPill(day(s))}</span></div><p>${esc(s.what)}</p>${extra}<div>${tags(s)}</div><div class="st"><div><span>Market value</span><b>${big(mcUSD(s))}</b></div><div><span>Since 11 Dec</span>${pctTxt(since(s))}</div><div><span>${esc(m.l)}</span><b>${esc(m.h)}</b></div></div><span class="more">Full profile</span></button>`;
 }
 
 function miners() {
@@ -227,11 +271,11 @@ function treasury() {
   $('#mnavchart').innerHTML = `<div class="cb mn">${r.map(([s, v]) => {
     const cv = coinUSD(s), net = s.debtUsd && cv ? (cv - s.debtUsd) : null;
     const note = s.mnavResearch ? 'research figure' : `${s.held.toLocaleString('en-US')} ${s.coin} worth ${big(cv)}${s.debtUsd ? ', debt ' + big(s.debtUsd) : ''}${net != null && net <= 0 ? ': debt exceeds the coins' : ''}`;
-    return `<button type="button" data-s="${s.t}" style="background:none;border:0;padding:0;text-align:left;width:100%;color:inherit"><div class="lb"><span><b>${esc(s.n)}</b> <small>${s.t}</small></span><span class="mult">${v.toFixed(2)}</span></div><div class="hb"><span class="one" style="left:${1 / mx * 100}%"></span><i class="${net != null && net <= 0 ? 'c' : v < 1 ? 'a' : 'b'}" style="width:${Math.min(100, v / mx * 100)}%"></i></div><small>${note}</small></button>`;
+    return `<button type="button" data-s="${s.t}" style="background:none;border:0;padding:0;text-align:left;width:100%;color:inherit"><div class="lb"><span><b>${esc(s.n)}</b> <small>${s.t}</small>${s.feature ? ' <span class="fx">In focus</span>' : ''}</span><span class="mult">${v.toFixed(2)}</span></div><div class="hb"><span class="one" style="left:${1 / mx * 100}%"></span><i class="${net != null && net <= 0 ? 'c' : v < 1 ? 'a' : 'b'}" style="width:${Math.min(100, v / mx * 100)}%"></i></div><small>${note}</small></button>`;
   }).join('')}</div>`;
   const below = r.filter((x) => x[1] < 1).length;
   $('#mnavcap').innerHTML = `Market value divided by coins held times the live coin price. The light line marks 1.0. <b>${below} of ${r.length}</b> trade below the value of their coins right now. Red: debt is larger than the coins.`;
-  $('#g-treasury').innerHTML = ts.sort((a, b) => mcUSD(b) - mcUSD(a)).map((s) => pcard(s, `<p class="mu" style="font-size:13px">${s.held.toLocaleString('en-US')} ${esc(s.coin)} (${esc(s.heldDate)}). ${esc(s.debt)}</p>`)).join('');
+  $('#g-treasury').innerHTML = ts.sort((a, b) => (b.feature ? 1 : 0) - (a.feature ? 1 : 0) || mcUSD(b) - mcUSD(a)).map((s) => pcard(s, `<p class="mu" style="font-size:13px">${s.held.toLocaleString('en-US')} ${esc(s.coin)} (${esc(s.heldDate)}). ${esc(s.debt)}</p>`)).join('');
 }
 
 function etfs() {
@@ -304,17 +348,18 @@ function fillStock(t, keepChart) {
   const kv = [['Market value, live', big(mcUSD(s))], ['On 11 Dec 2026', big(toUSD(s.mc, s.cur), S.ccy)], [m.l, m.h]];
   if (s.coin && s.held) kv.push([`${s.coin} held (${s.heldDate || 'latest'})`, s.held.toLocaleString('en-US') + ' ' + s.coin], ['Coins worth, live', big(coinUSD(s))]);
   if (s.cash) kv.push(['Cash', s.cash]); if (s.debt) kv.push(['Debt', s.debt]);
+  if (s.shares) kv.push(['Shares counted', s.shares]);
   if (s.res) kv.push(['Latest results', s.res]);
   if (s.target) kv.push(['Analyst average target', '$' + s.target + ' (Yahoo, stale after the sell-off)']);
   const chart = keepChart && $('#chartbox') ? $('#chartbox').outerHTML : `<div class="ch" id="chartbox"><div class="rg">${['1mo', '6mo', '1y', '5y'].map((r) => `<button type="button" data-r="${r}" aria-pressed="${S.range === r}">${r.replace('mo', 'M').replace('y', 'Y')}</button>`).join('')}</div><div class="msg">Loading the chart...</div></div>`;
   $('#db').innerHTML = `<div class="dp"><span class="p">${px(s)}</span>${pctPill(day(s))}<span class="mu" style="font-size:13.5px">Since 11 Dec ${pctTxt(since(s))}</span><small>${l ? 'Live, ' + new Date(l.t * 1000).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }) : 'Research price, 11 Dec 2026 (live price unavailable)'}</small></div>
 ${chart}
-<div class="kv">${kv.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
+<div class="kv">${kv.map(([a, b]) => `<div${String(b).length > 34 ? ' class="w"' : ''}><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
 <div>${tags(s)}</div>
 <div class="ds"><h3>What it does</h3><p>${esc(s.what)}</p></div>
 <div class="ds up2"><h3>What could lift it</h3><ul>${s.up.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
 <div class="ds dn2"><h3>What could sink it</h3><ul>${s.down.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-<div class="ds"><h3>How to buy it from South Africa</h3><p>${esc(buyHow(s))}</p></div>
+<div class="ds"><h3>How to buy it from South Africa</h3><p>${esc(buyHow(s))}</p>${s.guide ? `<div class="gl">${s.guide.map(([n, u]) => `<a class="btn" href="${esc(u)}">${esc(n)}</a>`).join('')}</div>` : ''}</div>
 <div class="ds"><h3>Sources</h3><div class="srcs">${s.src.map(([n, u]) => `<a href="${esc(u)}" rel="noopener">${esc(n)}</a>`).join('')}<a href="https://finance.yahoo.com/quote/${encodeURIComponent(s.y)}/" rel="noopener">Live quote</a></div></div>
 <p class="cap">General information, not a recommendation. Market value uses the 11 Dec 2026 share count.</p>`;
 }

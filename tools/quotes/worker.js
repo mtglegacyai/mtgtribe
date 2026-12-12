@@ -1,6 +1,7 @@
 // MTG live quotes (12 Dec 2026): the live prices behind mtgtribe.com/cryptostocks (Crypto Stocks Radar).
 // GET /quotes?s=WYFI,BTC-USD,ZAR=X   latest price, previous close and day change for up to 100 symbols (Yahoo Finance spark, 20 a call)
 // GET /chart?s=WYFI&r=1y              daily closes for one symbol (r: 1mo, 6mo, 1y, 5y), plus its name, currency and 52 week range
+// Coins Yahoo does not carry come from Kraken's public ticker (KRAKEN below: CC-USD is Canton Coin, added for CNTN on 12 Dec 2026).
 // Answers are cached at the edge (quotes 60 s, charts 15 min) so a busy page never floods the source. No keys, no secrets.
 const OK = /^https:\/\/([a-z0-9-]+\.)?(mtgtribe\.com|musathegiant\.com)$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 const SYM = /^[A-Z0-9.=^\-]{1,20}$/;
@@ -19,21 +20,39 @@ async function yahoo(path) {
   throw new Error('source unavailable (' + last + ')');
 }
 
+const KRAKEN = { 'CC-USD': 'CCUSD' };
+async function kraken(list) {
+  const out = {};
+  if (!list.length) return out;
+  try {
+    const r = await fetch('https://api.kraken.com/0/public/Ticker?pair=' + list.map((s) => KRAKEN[s]).join(','), { headers: UA, cf: { cacheTtl: 30 } });
+    const j = r.ok ? await r.json() : null, res = (j && j.result) || {};
+    for (const s of list) {
+      const v = res[KRAKEN[s]]; if (!v) continue;
+      const p = parseFloat(v.c && v.c[0]), o = parseFloat(v.o);   // last trade, and today's open at 00:00 UTC (the day change reference, as Yahoo uses for coins)
+      if (isFinite(p)) out[s] = { p: round(p), pc: isFinite(o) ? round(o) : null, ch: isFinite(o) && o ? round((p / o - 1) * 100) : null, t: Math.floor(Date.now() / 1000) };
+    }
+  } catch (e) {}
+  return out;
+}
+
 const round = (x) => (typeof x === 'number' && isFinite(x) ? +x.toPrecision(7) : null);
 
-async function quotes(list) {
+async function quotes(all) {
   const out = {}, miss = [];
+  const kr = all.filter((s) => KRAKEN[s]), list = all.filter((s) => !KRAKEN[s]);
   const parts = [];
   for (let i = 0; i < list.length; i += 20) parts.push(list.slice(i, i + 20));
-  const got = await Promise.all(parts.map((p) => yahoo('/v8/finance/spark?range=1d&interval=1d&symbols=' + encodeURIComponent(p.join(','))).catch(() => ({}))));
+  const [got, kq] = await Promise.all([Promise.all(parts.map((p) => yahoo('/v8/finance/spark?range=1d&interval=1d&symbols=' + encodeURIComponent(p.join(','))).catch(() => ({})))), kraken(kr)]);
+  Object.assign(out, kq);
   for (const g of got) for (const [k, v] of Object.entries(g || {})) {
     if (!v || typeof v.fulldayPrice !== 'number') continue;
     const pc = v.chartPreviousClose ?? v.previousClose;
     out[k] = { p: round(v.fulldayPrice), pc: round(pc), ch: round(typeof v.fulldayChangePercent === 'number' ? v.fulldayChangePercent : (pc ? (v.fulldayPrice / pc - 1) * 100 : null)), t: (v.timestamp || []).slice(-1)[0] || null };
   }
-  for (const s of list) if (!out[s]) miss.push(s);
+  for (const s of all) if (!out[s]) miss.push(s);
   if (!Object.keys(out).length) throw new Error('no prices returned');
-  return { asOf: new Date().toISOString(), src: 'Yahoo Finance', q: out, miss };
+  return { asOf: new Date().toISOString(), src: kr.length ? 'Yahoo Finance, Kraken' : 'Yahoo Finance', q: out, miss };
 }
 
 async function chart(s, r) {

@@ -46,3 +46,11 @@ python3 tools/quotes/deploy.py test
   Every link and button is checked with a click audit: the views' subtitle attribute is `data-sub` (never `data-s`, which opens a
   company), and the page's click handler lets every real link through.
 - GRAM (Toncoin) has no reliable Yahoo feed: `noLive` in data.json, TONX shows its research mNAV.
+
+## Peaks never go stale (MTG, 12 Dec 2026)
+
+Every "below its peak" line (the overview headline, the Bitcoin box, the CNTN card) comes from `peakOf()` and `peakTxt()` in
+`cryptostocks/radar.js`. The peak is the highest of: `peak` in data.json, the highest weekly close in the last 5 years from the
+Worker's `/chart?r=5y` (coins with a Yahoo chart, so Bitcoin), and the live price. Above the peak the page says "at a new high";
+within 1% it says "within 1% of". Canton Coin has no Yahoo history (its price is from Kraken): after a new CC high, set its
+`peak` and `peakDate` in data.json by hand.

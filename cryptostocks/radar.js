@@ -40,7 +40,7 @@ const WARN = [
 ];
 
 let D = null;
-const S = { q: {}, asOf: null, ok: null, ccy: store.get('ccy', 'USD'), view: 'overview', search: '', grp: 'all', flt: '', sort: 'mc', dir: -1, last: null, range: '1y', open: null, timer: null, busy: false, spark: {} };
+const S = { q: {}, asOf: null, ok: null, ccy: store.get('ccy', 'USD'), view: 'overview', search: '', grp: 'all', flt: '', sort: 'mc', dir: -1, last: null, range: '1y', open: null, timer: null, busy: false, spark: {}, hist: {} };
 
 /* ---------- live numbers ---------- */
 const live = (y) => (S.q[y] && typeof S.q[y].p === 'number' ? S.q[y] : null);
@@ -56,6 +56,26 @@ const since = (s) => (price(s) / s.px - 1) * 100;
 const mcLocal = (s) => (s.mc / (s.px / unit(s))) * (price(s) / unit(s));
 const mcUSD = (s) => toUSD(mcLocal(s), s.cur);
 const coinUSD = (s) => { const p = coinPx(s.coin); return p && s.held ? p * s.held : null; };
+/* Peaks never go stale (MTG, 12 Dec 2026): the peak is the highest of the researched peak, the highest weekly close in
+   the last 5 years (S.hist, read once from the price service) and the live price, so a new high shows as a new high. */
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const monthOf = (d) => { const x = d instanceof Date ? d : new Date(d); return isNaN(x) ? '' : MON[x.getUTCMonth()] + ' ' + x.getUTCFullYear(); };
+function peakOf(k) {
+  const c = coin(k); if (!c || !c.peak) return null;
+  let v = c.peak, when = monthOf(c.peakDate);
+  const h = S.hist[k]; if (h && h.v > v) { v = h.v; when = monthOf(new Date(h.t * 1000)); }
+  const p = coinPx(k), isNew = p != null && p >= v;
+  return { v: isNew ? p : v, when, prev: v, p, isNew, down: p == null ? null : Math.max(0, (1 - p / v) * 100) };
+}
+const usd0 = (v) => '$' + (v >= 100 ? Math.round(v).toLocaleString('en-US') : String(+v.toPrecision(4)));
+/* how far a coin is from its peak, in words: 'long' for sentences, 'short' for small labels */
+function peakTxt(k, mode) {
+  const q = peakOf(k); if (!q || q.p == null) return '';
+  const n = coin(k).n;
+  if (q.isNew) return mode === 'long' ? `${esc(n)} is <em>at a new high</em>, above its ${q.when} peak of ${usd0(q.prev)}.` : `New high, above the ${usd0(q.prev)} ${q.when} peak`;
+  const d = q.down < 1 ? 'within 1% of' : `${q.down.toFixed(0)}% below`;
+  return mode === 'long' ? `${esc(n)} is <em>${d}</em> its ${q.when} peak.` : `${d[0].toUpperCase() + d.slice(1)} its ${usd0(q.prev)} ${q.when} peak`;
+}
 
 function metric(s) {
   const mc = mcUSD(s);
@@ -153,7 +173,7 @@ function focus() {
     const m = metric(s), c = coin(s.coin), cp = coinPx(s.coin), cl = c && live(c.y), l = live(s.y);
     const cpx = cp == null ? 'n/a' : money(cp, S.ccy, S.ccy === 'ZAR' ? 3 : 4);
     const st = [
-      [`${c ? c.n : s.coin} (${s.coin}), live`, `<b>${cpx}</b> ${cl ? pctPill(cl.ch) : ''}`, c && c.peak && cp ? `${((1 - cp / c.peak) * 100).toFixed(0)}% below its $${c.peak} high` : ''],
+      [`${c ? c.n : s.coin} (${s.coin}), live`, `<b>${cpx}</b> ${cl ? pctPill(cl.ch) : ''}`, c && c.peak && cp ? peakTxt(s.coin, 'short') : ''],
       ['Market value, live', `<b>${big(mcUSD(s))}</b>`, `${esc(s.shares ? s.shares.split(' (')[0] : '')} shares counted`],
       [`Its ${s.coin}, live`, `<b>${big(coinUSD(s))}</b>`, `${(s.held / 1e9).toFixed(2)}bn ${esc(s.coin)} (${esc(s.heldDate)})`],
       ['mNAV', `<b>${esc(m.h)}</b>`, 'Share value per $1 of coins'],
@@ -191,12 +211,12 @@ function sparkSvg(j) {
 }
 
 function overview() {
-  const b = coinPx('BTC'), bl = live('BTC-USD'), peak = coin('BTC').peak, down = (1 - b / peak) * 100;
+  const b = coinPx('BTC'), bl = live('BTC-USD');
   const cs = core(), ups = cs.filter((s) => day(s) > 0).length, dns = cs.filter((s) => day(s) < 0).length;
   const avgSince = cs.reduce((a, s) => a + since(s), 0) / cs.length;
-  $('#find').innerHTML = `Bitcoin is <em>${down.toFixed(0)}% below</em> its October 2025 peak. ${S.ok ? `In the latest session, ${ups} of ${cs.length} small crypto stocks rose and ${dns} fell.` : 'Showing research prices until the live feed connects.'}`;
+  $('#find').innerHTML = `${peakTxt('BTC', 'long')} ${S.ok ? `In the latest session, ${ups} of ${cs.length} small crypto stocks rose and ${dns} fell.` : 'Showing research prices until the live feed connects.'}`;
   const k = [];
-  k.push(kpi('Bitcoin', money(b), bl ? pctPill(bl.ch) : '', `${down.toFixed(0)}% below the $${peak.toLocaleString('en-US')} peak`, true));
+  k.push(kpi('Bitcoin', money(b), bl ? pctPill(bl.ch) : '', peakTxt('BTC', 'short'), true));
   [['ETH', 'Ether'], ['SOL', 'Solana']].forEach(([c, n]) => { const l = live(coin(c).y); k.push(kpi(n, money(coinPx(c)), l ? pctPill(l.ch) : '', `Since 11 Dec: ${sign((coinPx(c) / coin(c).px - 1) * 100)}%`)); });
   const z = live('ZAR=X');
   k.push(kpi('Rand per dollar', 'R' + fx('ZAR').toFixed(2), z ? pctPill(z.ch) : '', 'A rising number means a weaker rand'));
@@ -462,5 +482,10 @@ ro.observe(document.body);
 nav(); route();
 fetch('/cryptostocks/data.json?v=' + Date.now().toString().slice(0, 7), { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
   D = d; nav(); chipsInit(); route(); renderAll(); refresh(); schedule();
+  /* the highest weekly close in 5 years, so a new peak is remembered for every visitor (coins with a Yahoo chart) */
+  D.coins.filter((c) => c.peak && !c.noLive && c.y && c.src !== 'Kraken').forEach((c) => fetch(`${API}/chart?s=${encodeURIComponent(c.y)}&r=5y`).then((r) => r.ok ? r.json() : null).then((j) => {
+    if (!j || !j.c || !j.c.length) return; let i = 0; j.c.forEach((v, n) => { if (v > j.c[i]) i = n; });
+    S.hist[c.k] = { v: j.c[i], t: j.t[i] }; renderAll();
+  }).catch(() => {}));
 }).catch(() => { $('#find').textContent = 'The research data could not load. Please refresh the page.'; setLive('off', 'Offline'); });
 })();

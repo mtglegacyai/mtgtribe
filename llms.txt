@@ -47,6 +47,12 @@
 - CNTN is Canton Strategic Holdings, a Nasdaq-listed company that holds Canton Coin (CC) and runs a Super Validator. It is not Digital Asset, the private company that built Canton Network.
 - Educational only, not financial advice. Independent, not official material from Interactive Brokers or Canton Strategic Holdings.
 
+## Crypto Stocks Radar by MTG
+
+- [Crypto Stocks Radar](https://mtgtribe.com/cryptostocks/): live dashboard of about 40 small listed crypto companies (AI miners, exchanges and fintech, crypto treasury companies, the JSE option) with live prices and market values (refreshed every 60 seconds), signed AI contracts against market value, live mNAV for treasury companies, warning signs, crypto ETFs, and how to buy from South Africa with a cost calculator. Values in $ or rand.
+- [Small crypto stocks 2026: the full research](https://mtgtribe.com/cryptostocks/report/): the research behind the dashboard (December 2026): what each company does, value, cash and debt, what could lift it, what could sink it, history of past bear markets, and buying from South Africa (EasyEquities, Interactive Brokers, allowances and tax).
+- General information for education, not financial advice and not a recommendation to buy any company.
+
 ## ALTRUVA Guide by MTG
 
 Archive: since 24 November 2026 ALTRUVA is no longer one of MTG's income streams. The independent guide below stays online for reference.

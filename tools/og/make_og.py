@@ -279,6 +279,28 @@ def hero_canton_hub():
 <div class="chip" style="left:0;top:484px"><span class="e">📊</span>3 scenarios</div><div class="chip" style="left:206px;top:484px"><span class="e">📰</span>CNTN stock news</div>'''
 
 # ---------------------------------------------------------------- the pages
+def hero_crypto_radar():
+    # the Crypto Stocks Radar (12 Dec 2026): a radar sweep with real tickers from the dashboard, no prices (they change)
+    blips = [('WYFI', 300, 120), ('ETOR', 120, 150), ('3350', 330, 250), ('BAC', 150, 290), ('HIVE', 240, 80), ('PURR', 90, 230)]
+    b = ''.join(f'<div class="ab" style="left:{x}px;top:{y}px"><i style="display:block;width:14px;height:14px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 0 5px rgba(243,210,122,.25),0 0 22px #f3d27a"></i>'
+                f'<span style="position:absolute;left:20px;top:-6px;font:800 19px/1 \'Manrope\';color:#fffaf0;letter-spacing:.04em">{t}</span></div>' for t, x, y in blips)
+    rings = ''.join(f'<div class="ab" style="left:{210 - r}px;top:{190 - r}px;width:{2 * r}px;height:{2 * r}px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(243,210,122,{a})"></div>' for r, a in ((60, .5), (120, .38), (180, .3)))
+    return f'''<div class="ab" style="left:40px;top:10px;width:420px;height:380px">
+ <div class="ab" style="left:30px;top:10px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(243,190,90,.10),rgba(10,8,5,.9) 70%);box-shadow:0 0 80px rgba(243,190,90,.25),inset 0 0 0 2px rgba(243,210,122,.55)"></div>
+ <div class="ab" style="left:30px;top:10px;width:360px;height:360px;border-radius:50%;background:conic-gradient(from 20deg,rgba(243,210,122,.55),rgba(243,210,122,0) 70deg,transparent 360deg)"></div>
+ {rings}<div class="ab" style="left:30px;top:189px;width:360px;height:1.5px;background:rgba(243,210,122,.3)"></div><div class="ab" style="left:209px;top:10px;width:1.5px;height:360px;background:rgba(243,210,122,.3)"></div>
+ {b}</div>
+<div class="chip" style="left:0;top:412px"><span class="e">🟢</span>Live prices, every 60 s</div>
+<div class="chip" style="left:64px;top:482px"><span class="e">🇿🇦</span>How to buy from SA</div>'''
+
+def hero_crypto_report():
+    rows = [('What each company does', 'Miners, exchanges, treasuries, JSE'), ('Value, cash and debt', 'Every figure with its source'),
+            ('What could lift it', 'Signed contracts, catalysts'), ('What could sink it', 'Debt, dilution, warning signs'), ('How to buy from SA', 'Costs, allowances and tax')]
+    r = ''.join(f'<div class="row" style="height:64px"><span class="tick">✓</span><div>{t}<small>{s}</small></div></div>' for t, s in rows)
+    return f'''<div class="card" style="left:10px;top:20px;width:480px;padding:22px;display:flex;flex-direction:column;gap:10px">
+ <p style="font:800 15px/1 'Manrope';letter-spacing:.16em;color:#f3d27a;margin:0 0 4px 6px">CHECKED FOR EVERY COMPANY</p>{r}</div>
+<div class="chip" style="left:60px;top:486px"><span class="e">📡</span>Plus a live dashboard</div>'''
+
 SPECS = [
  dict(slug='jetup-home', fam='jetup', page='/jetup/', eb='JETUP + TAG MARKETS', h='Check first.<br><em>Then start.</em>', hs=112,
       sub='How it works, the risks and every step, in plain English.', url='mtgtribe.com/jetup', hero=hero_jetup_home,
@@ -340,6 +362,12 @@ SPECS = [
  dict(slug='tribe-usdt-to-rand', fam='tribe', page='/usdt-to-rand/', eb='FREE CONVERTER', h='USDT to<br><span class="g">Rand</span>', hs=116,
       sub='Live rate, your fees, both ways.', url='mtgtribe.com/usdt-to-rand', hero=hero_usdt_rand,
       alt='USDT to Rand converter with the live rate'),
+ dict(slug='crypto-stocks-radar', fam='tribe', page='/cryptostocks/', eb='CRYPTO STOCKS RADAR', h='Small crypto<br>stocks.<br><span class="g">Live.</span>', hs=108,
+      sub='About 40 companies: prices, AI contracts, warning signs, how to buy from SA.', url='mtgtribe.com/cryptostocks', hero=hero_crypto_radar,
+      alt='Crypto Stocks Radar by MTG: small crypto stocks with live prices'),
+ dict(slug='crypto-stocks-report', fam='tribe', page='/cryptostocks/report/', eb='THE FULL RESEARCH · DEC 2026', h='Small crypto<br>stocks,<br><span class="g">checked.</span>', hs=108,
+      sub='What could lift them, what could sink them, how to buy from SA.', url='mtgtribe.com/cryptostocks/report', hero=hero_crypto_report,
+      alt='Small crypto stocks 2026, the full research by MTG'),
 ]
 
 def page_html(s):

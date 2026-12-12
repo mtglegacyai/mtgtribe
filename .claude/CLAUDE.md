@@ -130,6 +130,8 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
   no structured data or sitemap (never competes with his guide), one "Get Your Own PRENET Page" link to his WhatsApp. Rebuild every copy
   after a guide change. First: Niranjan (prenetind, +91 WhatsApp, live 9 Dec 2026). His goal: 1,000 direct partners by 31 Jan 2027
   (`tools/prenet/GOAL-1000.md`); the offer "join through MTG, get your own PRENET website free" serves it.
+- **Video length (MTG, 12 Dec 2026): never cut an approved video to fit a time limit, for ads or posts: "my videos can be as long as 3
+  minutes if need be."** Shorts and ads up to 3 minutes; the 4:5 ad version keeps the whole picture.
 - **PRENET posts (MTG, 3 Dec 2026: "do what is best ... use your intuition"):** short 9:16 videos without voice, one a day, one true
   proof point each, posting pack per platform with `?utm_source=` links. Kit, rules and the post list: `tools/prenet-posts/README.md`.
   What the back office shows (rules, ranks, his numbers): `tools/prenet/BACKOFFICE.md`. **Sound (MTG, 3 Dec 2026):** the soft rain soundtrack (`mix.py`'s default, no beat), at half the volume of the first try (-24 LUFS), and a soft sound effect for every single thing that appears (`sfx.py`, `pN/sfx.json`); he disliked the loud music. PRENET forbids income talk: never money.

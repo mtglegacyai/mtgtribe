@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><title>PRENET short 3 covers</title>
+<style>
+@font-face{font-family:'Anton';src:url(fonts/Anton-Regular.ttf)}
+@font-face{font-family:'Man';font-weight:200 800;src:url(fonts/Manrope.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#070c22;overflow:hidden}
+body{position:relative;color:#fff;font-family:'Man','Noto Color Emoji',sans-serif;font-weight:800;
+ background:radial-gradient(60% 45% at 85% 10%,rgba(47,107,255,.5),transparent 70%),radial-gradient(55% 40% at 0% 100%,rgba(255,122,0,.28),transparent 70%),linear-gradient(180deg,#081236,#0a1440 45%,#050a1e)}
+canvas{position:absolute;inset:0}
+.w{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.A{font-family:'Anton';text-transform:uppercase;letter-spacing:.5px;line-height:1;filter:drop-shadow(0 8px 24px rgba(0,0,0,.55))}
+.gold{background:linear-gradient(180deg,#fff6cf,#ffd955 42%,#f5b60f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.org{background:linear-gradient(180deg,#ffe0a8,#ffa63d 50%,#ff8a1a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.e{font-family:'Noto Color Emoji';font-weight:400}
+.mtg{border-radius:50%;padding:8px;background:linear-gradient(160deg,#fff1b8,#f5c02a 35%,#b97c00 70%,#ffd955);box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 90px rgba(245,192,42,.35)}
+.mtg img{display:block;border-radius:50%;object-fit:cover}
+.chip{display:inline-flex;align-items:center;gap:14px;padding:14px 30px;border-radius:999px;background:rgba(10,18,52,.92);border:2px solid #4fc3ff;color:#d6f1ff;box-shadow:0 0 30px -6px rgba(79,195,255,.8);white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:16px;padding:18px 44px;border-radius:999px;white-space:nowrap;background:linear-gradient(180deg,#ffe58a,#ffd955 40%,#f5b60f);color:#1b1300;box-shadow:0 18px 50px rgba(245,192,42,.45)}
+.q{display:flex;align-items:center;gap:14px}
+.q i{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#9fd6ff,#2a62d8 70%);border:3px solid rgba(255,255,255,.5)}
+.q b{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:900 28px 'Man';color:#1b1300;background:radial-gradient(circle at 40% 35%,#fff1b8,#f5c02a 70%);box-shadow:0 0 40px rgba(245,192,42,.9)}
+.q .t{font:800 30px 'Man';color:#cfe0ff;margin-left:6px}
+</style></head><body><canvas id="c"></canvas><div class="w" id="w"></div>
+<script>
+const v=new URLSearchParams(location.search).get('v'), W=innerWidth, H=innerHeight, w=document.getElementById('w');
+const logo=s=>`<img src="prenet-logo.webp" style="width:${s}px">`, mtg=s=>`<div class="mtg"><img src="mtg.jpg" style="width:${s}px;height:${s}px"></div>`;
+const q=n=>`<div class="q"><b>YOU</b>${'<i></i>'.repeat(n)}<span class="t">→ 123,000+ in line</span></div>`;
+const end = v=='tt' ? `<div class="pill" style="font-size:58px;margin-top:48px"><span class="e">🔗</span>Link in bio</div>` : `<div class="pill" style="font-size:60px;margin-top:48px"><span class="e">👉</span>mtgtribe.com/prenet</div>`;
+if(['tt','fb','tg','ig'].includes(v)){ w.style.justifyContent='center'; w.innerHTML=`${logo(290)}<div style="height:40px"></div>${mtg(v=='ig'?420:470)}
+ <div class="A" style="font-size:210px;margin-top:44px">Late</div><div class="A" style="font-size:190px;margin-top:6px"><span class="org">Again?</span> <span class="e">😩</span></div>
+ <div class="A gold" style="font-size:84px;margin-top:28px">How To Be Early, For Once</div>
+ <div style="margin-top:40px;transform:scale(1.15)">${q(4)}</div>${end}`; }
+if(v=='pin') w.innerHTML=`<div style="height:70px"></div>${logo(270)}<div style="height:34px"></div>${mtg(380)}
+ <div class="A" style="font-size:170px;margin-top:34px">Late</div><div class="A" style="font-size:150px;margin-top:4px"><span class="org">Again?</span> <span class="e">😩</span></div>
+ <div class="A gold" style="font-size:66px;margin-top:22px">How To Be Early, For Once</div>
+ <div style="margin-top:30px">${q(3)}</div>
+ <div style="font-size:40px;margin-top:26px;color:#d6e1fb">Free · Pre-launch · 20 seconds</div>
+ <div class="pill" style="font-size:50px;margin-top:30px"><span class="e">👉</span>mtgtribe.com/prenet</div>`;
+if(v=='yt'){ w.style.flexDirection='row'; w.style.justifyContent='center'; w.style.alignItems='center'; w.style.gap='44px'; w.innerHTML=`${mtg(420)}
+ <div style="text-align:left">${logo(220)}<div class="A" style="font-size:112px;margin-top:14px;white-space:nowrap">Late <span class="org">Again?</span> <span class="e">😩</span></div>
+ <div class="A gold" style="font-size:60px;margin-top:12px;white-space:nowrap">How To Be Early, For Once</div>
+ <div style="margin-top:24px">${q(3)}</div></div>`; }
+const c=document.getElementById('c'); c.width=W; c.height=H; const x=c.getContext('2d'); let s=7; const r=()=>(s=(s*16807)%2147483647)/2147483647;
+const P=[];for(let i=0;i<60;i++)P.push([r()*W,r()*H]);x.lineWidth=1;
+for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1]);if(d<W/5){x.strokeStyle=`rgba(143,193,255,${.18*(1-d/(W/5))})`;x.beginPath();x.moveTo(...P[i]);x.lineTo(...P[j]);x.stroke()}}
+P.forEach(p=>{x.fillStyle='rgba(255,217,85,.55)';x.beginPath();x.arc(p[0],p[1],1.5+r()*2,0,7);x.fill()});
+</script></body></html>

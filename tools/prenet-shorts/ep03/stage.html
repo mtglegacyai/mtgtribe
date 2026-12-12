@@ -1,6 +1,6 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<!-- PRENET short 3 "What's The Catch?" (MTG, 12 Dec 2026): the Short 2 stage with new scenes: the three questions and the real 20-second flow on mtgtribe.com/prenet. -->
+<!-- PRENET short 3 v2 "Late Again?" (MTG, 12 Dec 2026): the Short 2 stage with new scenes: the pain of arriving late, the bus lesson, where it stops, true FOMO and scarcity. -->
 <style>
 @font-face{font-family:'Anton';src:url(fonts/Anton-Regular.ttf)}
 @font-face{font-family:'Man';font-weight:200 800;src:url(fonts/Manrope.ttf)}
@@ -58,51 +58,55 @@ body.v{width:1080px;height:1920px}body.h{width:1920px;height:1080px}
 .qq{position:absolute;left:50%;width:800px;height:92px;display:flex;align-items:center;gap:18px;padding:0 28px;border-radius:22px;background:rgba(10,18,52,.94);border:2px solid rgba(245,192,42,.55);font:800 40px 'Man';white-space:nowrap}
 .qq .e{font-size:42px}
 /* 1 hook */
-#free{top:0;font-size:230px;line-height:1}
-#catch{top:250px;font-size:110px}
-/* 2 trust: three numbered questions */
-.qn{position:absolute;top:240px;width:220px;height:220px;border-radius:50%;display:grid;place-items:center;font:900 120px 'Mont';color:#2a1800;background:radial-gradient(circle at 35% 30%,#ffe9a0,#f5c02a 50%,#c98508);box-shadow:0 0 0 10px rgba(245,192,42,.14),0 20px 50px rgba(0,0,0,.5)}
-/* 3 q1 */
-#no{top:110px;font-size:170px;line-height:1}
-/* 4 q2: three boxes */
-.fb{position:absolute;left:150px;width:600px;height:96px;display:flex;align-items:center;gap:18px;padding:0 28px;border-radius:20px;background:rgba(10,18,52,.94);border:2px solid rgba(160,205,255,.4);font:800 40px 'Man';color:#dbe8ff;box-shadow:0 14px 34px rgba(0,0,0,.45)}
-.fb .e{font-size:42px}
-/* 5 q3 */
-#watch{top:200px;font-size:150px}
-/* 6 flow: the real page in a phone, the four steps beside it */
-#ph{position:absolute;left:50px;top:0;width:304px;height:650px;border-radius:52px;padding:12px;background:linear-gradient(160deg,#fff1b8,#c9a24a 30%,#6b5520 60%,#e9cf86);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px -10px rgba(245,192,42,.55)}
-#ph .scr{position:relative;width:280px;height:626px;border-radius:40px;overflow:hidden;background:#000}
-#ph .scr>img,#ph .scr .pn{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0}
-#ph .isl{position:absolute;left:50%;top:22px;width:90px;height:26px;border-radius:14px;background:#000;transform:translateX(-50%);z-index:3}
-#tapr{position:absolute;left:140px;top:444px;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:5px solid #fff;opacity:0;z-index:4}
-.pn{background:linear-gradient(180deg,#0b2a66,#06183f);display:flex;flex-direction:column;align-items:center;padding:64px 18px 0;gap:20px}
-.pn .bar{width:100%;height:46px;border-radius:23px;background:#fff;color:#1a2033;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;font:800 17px 'Man';white-space:nowrap}
-.pn .in{width:100%;height:52px;border-radius:14px;background:rgba(255,255,255,.08);border:2px solid rgba(160,205,255,.35);display:flex;align-items:center;padding:0 14px;font:700 19px 'Man';color:#a9bfe6}
-.pn img.lg{position:static;opacity:1;width:210px;height:auto}
-.pn .h{font:800 30px/1.15 'Man';text-align:center;color:#fff}
-.pn .sp{width:100%;padding:16px;border-radius:18px;background:rgba(255,255,255,.1);border:2px solid #f5c02a;font:800 24px 'Man';color:#ffe29a;text-align:center}
-.pn .bt{width:100%;height:62px;border-radius:31px;background:linear-gradient(180deg,#ffe58a,#f5b60f);color:#1b1300;display:grid;place-items:center;font:800 24px 'Man'}
-.st{position:absolute;left:400px;width:490px;height:100px;display:flex;align-items:center;gap:18px;padding:0 20px;border-radius:22px;background:rgba(10,18,52,.94);border:2px solid rgba(160,205,255,.35);box-shadow:0 14px 34px rgba(0,0,0,.45)}
-.st .n{flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font:900 34px 'Mont';color:#2a1800;background:radial-gradient(circle at 35% 30%,#ffe9a0,#f5c02a 50%,#c98508)}
-.st b{font:800 34px/1.1 'Man'}
-.st.on{border-color:#f5c02a;box-shadow:0 0 40px -6px rgba(245,192,42,.8)}
-/* 7 turn: the queue */
-#t1{top:0;font-size:70px}
-#t2{top:96px;font-size:96px}
-#q{position:absolute;left:0;top:300px;width:900px;height:180px}
-#q i{position:absolute;top:40px;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#9fd6ff,#2a62d8 70%);border:3px solid rgba(255,255,255,.5);opacity:0}
-#q b{position:absolute;top:26px;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;font:900 30px 'Mont';color:#1b1300;background:radial-gradient(circle at 40% 35%,#fff1b8,#f5c02a 70%);box-shadow:0 0 40px rgba(245,192,42,.8)}
-#t3{top:500px;font-size:56px}
+#late{top:0;font-size:210px;line-height:1}
+#again{top:240px;font-size:170px;line-height:1}
+/* cards with a mark */
+.pc{position:absolute;left:60px;width:780px;height:120px;display:flex;align-items:center;gap:22px;padding:0 30px;border-radius:24px;background:rgba(10,18,52,.94);border:2px solid rgba(160,205,255,.3);box-shadow:0 14px 34px rgba(0,0,0,.45);font:800 42px 'Man'}
+.pc .e{font-size:50px}
+.pc .x{margin-left:auto;flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:900 34px 'Mont';color:#fff;background:#e0383e}
+.pc .v{margin-left:auto;flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:900 34px 'Mont';color:#04210f;background:#1fd17a}
+.pc.gd{border-color:#f5c02a;box-shadow:0 0 40px -6px rgba(245,192,42,.8)}
+.pc.gy{opacity:.95;filter:saturate(.4)}
+/* 3 promise */
+#be{top:20px;font-size:190px;line-height:1}
+#once{top:236px;font-size:110px}
+/* 4 what */
+#busbig{position:absolute;left:50%;top:250px;font-size:300px;line-height:1;transform:translateX(-50%)}
+/* 5 bus: two stops */
+.sp2{position:absolute;top:0;width:420px;height:600px;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;background:linear-gradient(180deg,rgba(22,34,92,.96),rgba(8,14,44,.96));border:3px solid rgba(160,205,255,.3)}
+.sp2 .lb{font:800 34px 'Man';color:#a9bfe6;letter-spacing:.08em;text-transform:uppercase}
+.sp2 .big{font-size:140px;line-height:1}
+.sp2 b{font:400 58px/1.05 'Anton';text-transform:uppercase}
+.sp2.gd{border-color:#f5c02a;box-shadow:0 0 60px -8px rgba(245,192,42,.8)}
+/* 6 line: YOU, then the world lines up behind */
+#ln1{top:0;font-size:92px}
+#lnq{position:absolute;left:0;top:300px;width:900px;height:150px}
+#lnq b{position:absolute;left:10px;top:10px;width:130px;height:130px;border-radius:50%;display:grid;place-items:center;font:900 38px 'Mont';color:#1b1300;background:radial-gradient(circle at 40% 35%,#fff1b8,#f5c02a 70%);box-shadow:0 0 50px rgba(245,192,42,.9)}
+#lnq i{position:absolute;top:30px;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:58px;font-style:normal;background:rgba(10,18,52,.94);border:2px solid rgba(160,205,255,.4);opacity:0}
+#lnl{top:500px;font:800 44px 'Man';color:#cfe0ff}
 /* 8 proof */
-#n115{top:0;font-size:200px}
-/* 10 quote */
-#qb{top:100px;font-size:150px}
-#qc{top:290px;font-size:84px}
-#qlogo{position:absolute;left:50%;top:450px;height:80px;transform:translateX(-50%)}
-/* 11 cta */
-#c0{top:0;font-size:84px}
-#cl{top:120px;font-size:62px}
-#cu{top:220px;font-size:72px;padding:30px 56px}
+.gb{position:absolute;left:0;width:900px;height:130px}
+.gb .lb{position:absolute;left:0;top:0;font:800 36px 'Man';color:#cfe0ff}
+.gb .tr{position:absolute;left:0;top:50px;width:900px;height:76px;border-radius:38px;background:rgba(10,18,52,.9);border:2px solid rgba(160,205,255,.3);overflow:hidden}
+.gb .fl{position:absolute;left:0;top:0;bottom:0;border-radius:38px}
+.gb .vl{position:absolute;right:24px;top:50%;transform:translateY(-50%);font:400 48px 'Anton';letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+/* 9 fomo: people step in front of YOU */
+#q{position:absolute;left:0;top:420px;width:900px;height:150px}
+#q i{position:absolute;top:34px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#9fd6ff,#2a62d8 70%);border:3px solid rgba(255,255,255,.5);opacity:0}
+#q b{position:absolute;top:20px;width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font:900 32px 'Mont';color:#1b1300;background:radial-gradient(circle at 40% 35%,#fff1b8,#f5c02a 70%);box-shadow:0 0 40px rgba(245,192,42,.8)}
+/* 10 now: the timeline */
+#tl{position:absolute;left:60px;width:780px;height:8px;border-radius:4px;background:linear-gradient(90deg,#f5c02a,rgba(160,205,255,.35))}
+.tp{position:absolute;width:56px;height:56px;margin-left:-28px;border-radius:50%;border:6px solid #f5c02a;background:#0a1440}
+.tl2{position:absolute;width:340px;margin-left:-170px;text-align:center;font:800 38px/1.15 'Man'}
+#here{position:absolute;left:90px;top:40px;width:300px;margin-left:0}
+#onc{top:470px;font-size:96px}
+/* 13 cta */
+#fb{top:0;font-size:96px}
+.fc{position:absolute;top:130px;width:420px;height:130px;border-radius:26px;display:flex;align-items:center;justify-content:center;gap:16px;font:400 64px 'Anton';text-transform:uppercase}
+#ffr{left:0;color:#1b1300;background:linear-gradient(180deg,#ffe58a,#f5b60f);box-shadow:0 0 50px rgba(245,192,42,.8)}
+#fbk{left:480px;color:#8c97b3;background:rgba(10,18,52,.94);border:2px solid rgba(160,205,255,.25)}
+#cl{top:300px;font-size:58px}
+#cu{top:390px;font-size:70px;padding:28px 54px}
 </style></head>
 <body>
 <div id="bg"></div><canvas id="net"></canvas>
@@ -117,79 +121,84 @@ body.v{width:1080px;height:1920px}body.h{width:1920px;height:1080px}
 <div id="gz">
   <!-- 1 hook: frame 0 shows it all (the preview) -->
   <div class="sc" id="s1" data-p="hook">
-    <div class="ctr A gold" id="free" data-c="hook:free" data-f0="1">Free?</div>
-    <div class="ctr A" id="catch" data-c="hook:catch" data-f0="1">What's The <span class="org">Catch?</span> <span class="e">🤔</span></div>
+    <div class="ctr A" id="late" data-c="hook:found" data-f0="1">Late</div>
+    <div class="ctr A" id="again" data-c="hook:first" data-f0="1"><span class="org">Again?</span> <span class="e">😩</span></div>
   </div>
-  <!-- 2 trust: the three questions -->
-  <div class="sc" id="s2" data-p="trust">
-    <div class="ctr A" style="top:0;font-size:84px" data-c="trust:three">3 Questions</div>
-    <div class="ctr" style="top:112px;font:800 46px 'Man';color:#cfe0ff" data-c="trust:everyone">everyone asks me</div>
-    <div class="qn" style="left:60px" data-c="trust:three">1</div><div class="qn" style="left:340px" data-c="trust:questions">2</div><div class="qn" style="left:620px" data-c="trust:everyone">3</div>
+  <!-- 2 the pain -->
+  <div class="sc" id="s2" data-p="pain">
+    <div class="pc" style="top:20px" data-c="pain:gone"><span class="e">💺</span>Best seats: gone<span class="x">✕</span></div>
+    <div class="pc" style="top:180px" data-c="pain:full"><span class="e">🚶</span>Front of the line: full<span class="x">✕</span></div>
+    <div class="pc" style="top:340px;font-size:38px" data-c="pain:earlier"><span class="e">🗣️</span>"You should've been earlier"<span class="x">✕</span></div>
   </div>
-  <!-- 3 question 1: pay? -->
-  <div class="sc" id="s3" data-p="q1">
-    <div class="qq" style="top:0" data-c="q1:pay"><span class="e">💳</span>Do I have to pay anything?</div>
-    <div class="ctr A gold" id="no" data-c="q1:no">No.</div>
-    <div class="row" style="top:310px"><div class="chip o" data-c="q1:card"><span class="e">🚫</span>No card</div><div class="chip o" data-c="q1:starter"><span class="e">🚫</span>No starter pack</div><div class="chip o" data-c="q1:nothing"><span class="e">🚫</span>Nothing to buy</div></div>
-    <div class="chip g cx" style="top:520px;font-size:44px;padding:18px 34px" data-c="q1:free"><span class="tk">✓</span>Registration is free</div>
+  <!-- 3 the promise -->
+  <div class="sc" id="s3" data-p="promise">
+    <div class="ctr A gold" id="be" data-c="promise:early">Be Early.</div>
+    <div class="ctr A" id="once" data-c="promise:once">For Once.</div>
+    <div class="chip b cx" style="top:400px;font-size:44px;padding:18px 34px" data-c="promise:sixty"><span class="e">⏱️</span>60 seconds</div>
   </div>
-  <!-- 4 question 2: what do I give? -->
-  <div class="sc" id="s4" data-p="q2">
-    <div class="qq" style="top:0" data-c="q2:give"><span class="e">✍️</span>What do I have to give?</div>
-    <div class="fb" style="top:130px" data-c="q2:name"><span class="e">👤</span>First name</div>
-    <div class="fb" style="top:246px" data-c="q2:email"><span class="e">✉️</span>Email</div>
-    <div class="fb" style="top:362px" data-c="q2:whatsapp"><span class="e">💬</span>WhatsApp number</div>
-    <div class="chip g cx" style="top:500px;font-size:46px;padding:18px 34px" data-c="q2:twenty"><span class="e">⏱️</span>That's it. 20 seconds</div>
+  <!-- 4 what PRENET is -->
+  <div class="sc" id="s4" data-p="what">
+    <div class="chip g cx" style="top:0;font-size:44px;padding:18px 34px" data-c="what:free"><span class="e">🌍</span>A free global community</div>
+    <div class="chip o cx" style="top:120px;font-size:40px;padding:16px 30px" data-c="what:launch"><span class="e">🏗️</span>Built before its projects launch</div>
+    <div class="e" id="busbig" data-c="what:bus">🚌</div>
   </div>
-  <!-- 5 question 3: what happens after I tap? -->
-  <div class="sc" id="s5" data-p="q3">
-    <div class="qq" style="top:0" data-c="q3:happens"><span class="e">👆</span>What happens after I tap?</div>
-    <div class="ctr A gold" id="watch" data-c="q3:watch">Watch This <span class="e">👇</span></div>
+  <!-- 5 the bus: first stop, last stop -->
+  <div class="sc" id="s5" data-p="bus">
+    <div class="sp2 gd" style="left:0" data-c="bus:first"><span class="lb">First stop</span><span class="e big">💺</span><b class="gold">You pick<br>your seat</b></div>
+    <div class="sp2" style="left:480px" data-c="bus:last"><span class="lb">Last stop</span><span class="e big">🧍</span><b>You stand<br>at the back</b></div>
   </div>
-  <!-- 6 the real flow on mtgtribe.com/prenet (demo details, nothing sent) -->
-  <div class="sc" id="s6" data-p="flow">
-    <div id="ph" data-c="flow:you" data-o="-0.2"><div class="scr"><i class="isl"></i>
-      <img id="c1" src="c1.png" alt=""><img id="c3" src="c3.png" alt=""><img id="c4" src="c4.png" alt="">
-      <div class="pn" id="c5"><div class="bar"><span class="e" style="font-size:15px">🔒</span>prenet.world/ref/mtg</div><img class="lg" src="prenet-logo.webp" alt=""><div class="h">Create your free<br>PRENET account</div><div class="sp">✓ Sponsor: MTG</div><div class="in">Email</div><div class="in">Password</div><div class="bt">Register free</div></div>
-      <i id="tapr"></i></div></div>
-    <div class="st" id="st1" style="top:0" data-c="flow:tap"><span class="n">1</span><b>Tap Claim<br>My Free Place</b></div>
-    <div class="st" id="st2" style="top:118px" data-c="flow:fill"><span class="n">2</span><b>Fill in<br>3 boxes</b></div>
-    <div class="st" id="st3" style="top:236px" data-c="flow:in#2"><span class="n">3</span><b class="gold">You're in! <span class="e">🎉</span></b></div>
-    <div class="st" id="st4" style="top:354px" data-c="flow:registration"><span class="n">4</span><b>PRENET opens</b></div>
-    <div class="chip g" style="left:400px;top:486px;font-size:34px;padding:14px 24px" data-c="flow:sponsor"><span class="tk">✓</span>MTG is your sponsor</div>
+  <!-- 6 the lesson: your place is saved, the world lines up behind you -->
+  <div class="sc" id="s6" data-p="line">
+    <div class="ctr A" id="ln1" data-c="line:saved">Your Place Is <span class="gold">Saved</span></div>
+    <div class="chip b cx" style="top:140px;font-size:42px;padding:16px 32px" data-c="line:order"><span class="e">📋</span>In the order you joined</div>
+    <div id="lnq" data-c="line:register"><b>YOU</b></div>
+    <div class="ctr" id="lnl" data-c="line:behind">everyone after you lines up behind you</div>
   </div>
-  <!-- 7 the turn: every day you wait -->
-  <div class="sc" id="s7" data-p="turn">
-    <div class="ctr A" id="t1" data-c="turn:real">The Real Question:</div>
-    <div class="ctr A org" id="t2" data-c="turn:every">Every Day You Wait</div>
-    <div id="q" data-c="turn:thousands"><b id="you">YOU</b></div>
-    <div class="ctr" id="t3" style="font:800 52px 'Man'" data-c="turn:place">thousands claim their place before you</div>
+  <!-- 7 where the picture stops -->
+  <div class="sc" id="s7" data-p="stop">
+    <div class="ctr A" style="top:0;font-size:80px" data-c="stop:picture">Where The Picture <span class="org">Stops</span></div>
+    <div class="pc gy" style="top:170px" data-c="stop:out"><span class="e">🚌</span>Bus: the seats run out<span class="x">✕</span></div>
+    <div class="pc gd" style="top:340px" data-c="stop:growing"><img src="prenet-logo.webp" alt="" style="height:44px"><span class="gold">line keeps growing</span><span class="v">✓</span></div>
   </div>
-  <!-- 8 proof -->
+  <!-- 8 proof: 9 Dec to today -->
   <div class="sc" id="s8" data-p="proof">
-    <div class="ctr A gold" id="n115" data-c="proof:one">115,000+</div>
-    <div class="ctr" style="top:230px;font:800 50px 'Man'" data-c="proof:already">already claimed their place</div>
-    <div class="chip o cx" style="top:340px;font-size:50px;padding:20px 38px" data-c="proof:five"><span class="e">⚡</span>+5,000 every day</div>
-    <div class="chip b cx" style="top:480px;font-size:32px" data-c="proof:single"><span class="e">📊</span>PRENET members, 9 Dec 2026</div>
+    <div class="gb" style="top:0" data-c="proof:ago"><span class="lb">3 days ago (9 Dec)</span><div class="tr"><i class="fl" id="g1" style="background:linear-gradient(90deg,#2a62d8,#4fc3ff)"></i><span class="vl">115,356</span></div></div>
+    <div class="gb" style="top:170px" data-c="proof:today"><span class="lb">Today (12 Dec)</span><div class="tr"><i class="fl" id="g2" style="background:linear-gradient(90deg,#f5b60f,#ff9a2e)"></i><span class="vl">123,000+</span></div></div>
+    <div class="chip o cx" style="top:380px;font-size:50px;padding:20px 38px" data-c="proof:nearly"><span class="e">⚡</span>Nearly 8,000 in 3 days</div>
   </div>
-  <!-- 9 the open loops -->
-  <div class="sc" id="s9" data-p="loop">
-    <div class="qq" style="top:0" data-c="loop:building"><span class="e">🏗️</span>What is PRENET building?</div>
-    <div class="qq" style="top:116px" data-c="loop:first"><span class="e">🚀</span>What's coming first?</div>
+  <!-- 9 FOMO -->
+  <div class="sc" id="s9" data-p="fomo">
+    <div class="pc" style="top:0" data-c="fomo:reserved"><span class="e">🔒</span>Your place can't be reserved</div>
+    <div class="pc" style="top:150px" data-c="fomo:later"><span class="e">⛔</span>You can't move up later</div>
+    <div class="ctr" style="top:310px;font:800 46px 'Man';color:#ffd9b0" data-c="fomo:hour"><span class="e">⏰</span> Every hour you wait...</div>
+    <div id="q" data-c="fomo:hour"><b id="you">YOU</b></div>
+  </div>
+  <!-- 10 why now: pre-launch, once -->
+  <div class="sc" id="s10" data-p="now">
+    <div class="chip g" id="here" style="left:60px;top:60px" data-c="now:prelaunch"><span class="e">📍</span>You are here</div>
+    <div id="tlw" style="position:absolute;left:0;top:220px;width:900px;height:70px" data-c="now:prelaunch"><i id="tl" style="top:30px"></i><i class="tp" style="left:120px;top:0"></i><i class="tp" style="left:780px;top:0;border-color:#8fc1ff"></i></div>
+    <div class="tl2" style="left:200px;top:310px" data-c="now:prelaunch">Pre-launch<br><span style="color:#ffd955">now</span></div>
+    <div class="tl2" style="left:700px;top:310px" data-c="now:first">First project<br><span style="color:#8fc1ff">launches</span></div>
+    <div class="ctr A gold" id="onc" data-c="now:once">Only Happens Once</div>
+  </div>
+  <!-- 11 no excuses -->
+  <div class="sc" id="s11" data-p="easy">
+    <div class="row" style="top:60px"><div class="chip g" data-c="easy:free"><span class="tk">✓</span>Free</div><div class="chip g" data-c="easy:card"><span class="tk">✓</span>No card</div><div class="chip g" data-c="easy:nothing"><span class="tk">✓</span>Nothing to buy</div></div>
+    <div class="ctr A gold" style="top:260px;font-size:140px" data-c="easy:twenty">20 Seconds</div>
+  </div>
+  <!-- 12 the open loops -->
+  <div class="sc" id="s12" data-p="loop">
+    <div class="qq" style="top:0" data-c="loop:first"><span class="e">🚀</span>What's launching first?</div>
+    <div class="qq" style="top:116px" data-c="loop:already"><span class="e">📏</span>How long is the line already?</div>
     <div class="url" id="tu" style="top:300px" data-c="loop:mtg">mtgtribe.com/prenet</div>
   </div>
-  <!-- 10 PRENET's line -->
-  <div class="sc" id="s10" data-p="quote">
-    <div class="ctr A" id="qb" data-c="quote:build">Build Once.</div>
-    <div class="ctr A gold" id="qc" data-c="quote:connect">Connect To What's Next.</div>
-    <img id="qlogo" src="prenet-logo.webp" alt="" data-c="quote:next">
-  </div>
-  <!-- 11 no catch, just a choice: to the last frame -->
-  <div class="sc" id="s11" data-p="cta">
-    <div class="ctr A" id="c0" data-c="cta:catch">No Catch. <span class="gold">Just A Choice.</span></div>
+  <!-- 13 front or back: to the last frame -->
+  <div class="sc" id="s13" data-p="cta">
+    <div class="ctr A" id="fb" data-c="cta:front">Front Or <span class="org">Back?</span></div>
+    <div class="fc" id="ffr" data-c="cta:front">Front <span class="e">👑</span></div>
+    <div class="fc" id="fbk" data-c="cta:back">Back <span class="e">😩</span></div>
     <div class="ctr A gold" id="cl" data-c="cta:claim">Claim Your Free Place <span class="e">👇</span></div>
     <div class="url" id="cu" data-c="cta:claim" data-o=".35">mtgtribe.com/prenet</div>
-    <div class="row" style="top:420px"><div class="chip g" data-c="cta:free"><span class="tk">✓</span>Free</div><div class="chip b" data-c="cta:twenty"><span class="e">⏱️</span>20 seconds</div></div>
   </div>
 </div>
 <script src="timeline.js"></script>
@@ -229,7 +238,7 @@ function win(t, a, b, fi = 0.3, fo = 0.3) { return cl((t - a) / fi) * (1 - cl((t
 function css(el, o, extra) { el.style.opacity = o; if (extra !== undefined) el.style.transform = extra; }
 // every element with a cue pops in on its word; the scenes cross-fade on their paragraphs
 const POPS = [...document.querySelectorAll('[data-c]')].map(el => {
-  const cx = el.classList.contains('cx') || el.classList.contains('url') || el.classList.contains('qq') || ['qlogo'].includes(el.id);
+  const cx = el.classList.contains('cx') || el.classList.contains('url') || el.classList.contains('qq') || ['busbig'].includes(el.id);
   const rot = '';
   return { el, t0: cue(el.dataset.c) + (+el.dataset.o || 0) - 0.1, cx, rot, f0: el.dataset.f0 === '1' };
 });
@@ -243,29 +252,25 @@ function captions(t) {
   if (i < 0) return;
   [...cap.children].forEach((sp, j) => { const w = TL.caps[i].w[j]; const q = (t - w.a) / 0.18; sp.style.opacity = t < w.a - 0.02 ? 0.28 : 1; sp.style.transform = `scale(${q > 0 && q < 1 ? 1 + 0.07 * Math.sin(q * Math.PI) : 1})`; });
 }
-// the counter, the phone screens, the steps, the queue
-const N115 = cue('proof:one'), FL = { tap: cue('flow:tap'), fill: cue('flow:fill'), inn: cue('flow:in#2'), reg: cue('flow:registration'), end: F.turn };
-const QT = cue('turn:wait');
-const qd = []; for (let k = 0; k < 7; k++) { const d = document.createElement('i'); d.style.left = (60 + k * 96) + 'px'; $('q').appendChild(d); qd.push(d); }
+// the line filling behind YOU, the growth bars, people stepping in front of YOU
+const FL = ['🇿🇦', '🇳🇬', '🇮🇳', '🇰🇪', '🇧🇷', '🇩🇪', '🇺🇸'], LB = cue('line:everyone'), G1 = cue('proof:ago'), G2 = cue('proof:today'), QT = cue('fomo:hour');
+const lf = FL.map((f, k) => { const d = document.createElement('i'); d.textContent = f; d.style.left = (170 + k * 104) + 'px'; $('lnq').appendChild(d); return d; });
+const qd = []; for (let k = 0; k < 7; k++) { const d = document.createElement('i'); d.style.left = (40 + k * 100) + 'px'; $('q').appendChild(d); qd.push(d); }
 function extras(t) {
-  $('n115').textContent = Math.round(115000 * eo((t - (N115 - 0.1)) / 1.4)).toLocaleString('en-US') + '+';
-  const scr = [['c1', -9, FL.fill], ['c3', FL.fill, FL.inn], ['c4', FL.inn, FL.reg], ['c5', FL.reg, 99]];
-  scr.forEach(([id, a, b]) => { $(id).style.opacity = (t >= a - 0.12 && t < b - 0.12) ? cl((t - (a - 0.12)) / 0.2) : 0; });
-  const tq = (t - FL.tap - 0.1) / 0.6; const tr = $('tapr');
-  tr.style.opacity = tq > 0 && tq < 1 ? (1 - tq).toFixed(3) : 0; tr.style.transform = `scale(${(0.6 + 1.4 * cl(tq)).toFixed(3)})`;
-  ['st1', 'st2', 'st3', 'st4'].forEach((id, k) => { const a = [FL.tap, FL.fill, FL.inn, FL.reg][k], b = [FL.fill, FL.inn, FL.reg, 99][k]; $(id).classList.toggle('on', t >= a && t < b); });
-  // the queue: people keep arriving in front of YOU, YOU slides back
-  const n = t < QT ? 0 : Math.min(7, Math.floor((t - QT) / 0.22) + 1);
+  lf.forEach((d, k) => { const q = pop(t, LB + k * 0.32, 0.36); d.style.opacity = q.o; d.style.transform = `scale(${q.s})`; });
+  $('g1').style.width = (93.8 * eo((t - G1) / 0.9)).toFixed(1) + '%';
+  $('g2').style.width = (100 * eo((t - G2) / 0.9)).toFixed(1) + '%';
+  const n = t < QT ? 0 : Math.min(7, Math.floor((t - QT) / 0.3) + 1);
   qd.forEach((d, k) => { const on = k < n; d.style.opacity = on ? 1 : 0; d.style.transform = `scale(${on ? 1 : 0.5})`; });
-  $('you').style.left = (60 + n * 96 - 14) + 'px';
+  $('you').style.left = (40 + n * 100 - 15) + 'px';
 }
-const av = $('av'); let avF = -1; const AVN = TL.avn || 1; const TU = cue('loop:mtg'), QS = F.quote;
+const av = $('av'); let avF = -1; const AVN = TL.avn || 1; const TU = cue('loop:mtg'), QS = F.cta;
 window.R = function (t) {
   net(t);
   const f = Math.max(0, Math.min(AVN - 1, Math.round((t - TL.lead) * TL.fps)));
   if (f !== avF) { avF = f; av.src = `av/f${String(f).padStart(5, '0')}.jpg`; }
   $('hpill').style.opacity = ((t >= TU - 0.2 && t < QS) || t >= CU - 0.2) ? 0 : 1;   // the small address rests while a big one is on
-  css($('tag'), win(t, F.trust, F.q2, 0.35, 0.35));
+  css($('tag'), win(t, F.pain, F.what, 0.35, 0.35));
   css($('endov'), cl((t - (TL.endVo + 0.25)) / 0.5));
   $('arcs').setAttribute('transform', `rotate(${(-90 + t * 14).toFixed(2)} 50 50)`);
   captions(t);

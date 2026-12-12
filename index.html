@@ -63,6 +63,9 @@
 .navlinks a{position:relative;padding:10px 14px;border-radius:12px;color:var(--body);font:700 13px/1 var(--f-b);letter-spacing:.12em;text-transform:uppercase;transition:color .2s,background-color .2s}
 .navlinks a:hover{color:var(--text);background:rgba(255,255,255,.05)}
 .navlinks a.on{color:var(--gold-hi)}
+.navlinks .nl-radar{display:inline-flex;align-items:center;gap:7px;color:var(--text)}
+.navlinks .nl-radar em{font:800 9.5px/1 var(--f-b);font-style:normal;letter-spacing:.1em;padding:4px 6px;border-radius:99px;color:#1a1002;background:linear-gradient(180deg,#ffd98e,#f2ad3c)}
+.radar-sm{display:none}
 .navlinks a.on:after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:var(--gold);box-shadow:0 0 10px var(--gold)}
 .nav .btn{margin-left:8px}
 .emo{font-size:1.1rem;line-height:1;letter-spacing:0}
@@ -294,6 +297,10 @@ html.vm-lock{overflow:hidden}
 /* ---------- responsive ---------- */
 @media (max-width:980px){
   .navlinks{display:none}
+  .radar-sm{display:inline-flex;align-items:center;gap:6px;margin-left:auto;min-height:40px;padding:0 13px;border-radius:12px;color:var(--text);font:800 12.5px/1 var(--f-b);letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(var(--gold-rgb),.45)}
+  .radar-sm:hover{background:rgba(var(--gold-rgb),.12)}
+  .radar-sm:focus-visible{outline:3px solid #ffd98e;outline-offset:3px}
+  .nav .radar-sm+.btn{margin-left:8px}
   .nav .btn{margin-left:auto}
   .mtg .grid{grid-template-columns:minmax(0,1fr)}
   .mtg .copy{text-align:center}
@@ -458,7 +465,8 @@ html.vm-lock{overflow:hidden}
 
 <header class="top" id="top-bar"><nav class="nav glass" aria-label="Main">
  <a class="brand" href="/" aria-label="MTG TRIBE home"><img src="/assets/tribe/mtg-face-200.webp?v=2" alt="" width="40" height="40">MTG TRIBE<svg class="cr" aria-hidden="true"><use href="#i-crown"/></svg></a>
- <div class="navlinks" id="navlinks"><a href="#code">The code</a><a href="#engine">The engine</a><a href="#mtg">Meet MTG</a><a href="/assets/mtg-tribe-invite.mp4?v=14370ebf" data-invite>The invite</a></div>
+ <div class="navlinks" id="navlinks"><a href="#code">The code</a><a href="#engine">The engine</a><a href="#mtg">Meet MTG</a><a href="/assets/mtg-tribe-invite.mp4?v=14370ebf" data-invite>The invite</a><a class="nl-radar" href="/cryptostocks/">Crypto stocks<em>New</em></a></div>
+ <a class="radar-sm" href="/cryptostocks/" aria-label="Crypto Stocks Radar: small crypto stocks, live"><span class="emo" aria-hidden="true">📡</span>Radar</a>
  <a class="btn btn-gold btn-sm ring" href="/dashboard/"><span class="emo" aria-hidden="true">📊</span><span class="lbl">Dashboard</span></a>
 </nav></header>
 

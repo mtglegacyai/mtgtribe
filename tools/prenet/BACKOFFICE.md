@@ -90,7 +90,29 @@ Career) and Leader through 15 more personal sign-ups. A rank is recognition insi
 
 ## Dashboard facts worth showing (dated)
 
-**Newest numbers: MTG's dashboard screenshot, 12 Dec 2026, 06:14:** global members **122,929** (MTG: "call it over 123,000 because it will go
+**Newest numbers and layout: MTG's dashboard walkthrough recording, 12 Dec 2026 (7:48, kept privately; read from the screen, not his voice):**
+global members **124,126 to 124,143** during the recording; PreNet worldwide 124,116 partners, **232 countries, 6 continents**; partners per
+country: Philippines 12,503, **South Africa 11,473 (#2)**, India 10,824, Nigeria 9,899, Cote d'Ivoire 7,214, Germany 7,045, United States 4,807,
+Benin 3,363, Bangladesh 3,173. His structures: total team (downline) 40, new today +0, **direct partners 35**; **OneLine "Joined After Me"
++93,401** (registered 22 Nov 2026, 08:59:32 PM, so 20 days); Matrix 3x3 41 (maximum depth 4); Unilevel 40 = 35 direct + 5 indirect; Binary 42,
+21 left and 21 right. His team worldwide: 41 partners in 8 countries (South Africa 20, Austria 8, Malaysia 6, Lesotho 2, Nigeria 2, India 1).
+Rank: **Leader, level 4 of 13, via the Firstline Career**; next Diamond at 50 direct (35 of 50).
+Dashboard layout (menu): Dashboard, Getting Started, The Principle, Profile, Settings, Network (OneLevel, Matrix 3x3, Unilevel, Binary trees),
+Leaderboard (Top Leaders Worldwide, by career, worldwide or by country), Career & Ranks, Tools (PreNet Collection: coming soon; PreNet Media:
+Presentations, 32 of 38 languages, View Details or Download PDF), Future Businesses (OneLevel, Matrix, Unilevel, Binary: coming soon).
+The dashboard page: the live ticker of new members (first names: blur), Live Activity, Structure Overview, the four structure cards with View
+Structure, **Your Referral Link** (Copy; "New partners are placed in the binary: Left, Right or Automatic", automatic = the smaller team),
+**Webinars "Live with PreNet"** (official live calls in Hindi, Deutsch, Francais, Espanol and more, each with Join, share and calendar, in
+your own time zone), My team worldwide (map), PreNet worldwide, Career & Ranks. Profile: avatar, display name, **share buttons and a QR code**
+for the referral link, sponsor information (private), personal information (private). Getting Started: Register, Share your link, Build
+structure; What PreNet is and is NOT; 38 languages; support@prenet.world. **The Principle:** time-limited phases ("a pre-launch phase for an
+upcoming project"); after each phase the structure is transferred into a new project; **NEXGeneration Systems: "Integration with a balanced
+3x3 Sponsor-Forced Matrix with fair Round-Robin Spillover distribution", Q4 2026 to Q1 2027 (after international launch)**; Future Businesses
+lets members watch how their structure would carry into the partner project; partners who actively consent are transferred.
+Private in every frame: other members' names (ticker, leaderboard, network trees, team worldwide), his sponsor, personal information, and
+notifications from other apps (a Telegram and a MoveMint pop-up appear in the recording).
+
+**Earlier: MTG's dashboard screenshot, 12 Dec 2026, 06:14:** global members **122,929** (MTG: "call it over 123,000 because it will go
 past 123,000 today"); total team (downline) 40; New Today +0 at 06:14. Growth since 9 Dec: 115,356 to 122,929, about 7,600 in 3 days, so about
 **2,500 a day** now (no longer 5,000 a day: say "thousands every day" or "nearly 8,000 in 3 days"). The rest of the 9 Dec block below still holds
 until a newer screenshot.

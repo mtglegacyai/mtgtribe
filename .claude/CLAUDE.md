@@ -267,6 +267,15 @@ rest (1 Dec 2026):** "Once I have HeyGen credits, finish and publish the video, 
 when the site changes a lot, re-record the screen and render again with it, no new credits (`tools/site-tour/README.md`). The same job fixed the dashboard's "Active income streams" (7) and
 BitcoinWealthPays.com "Stream #5 guide".
 
+## The Crypto Stocks Radar, mtgtribe.com/cryptostocks (MTG, 12 Dec 2026)
+
+MTG asked for deep research on small, newer crypto stocks, then: "I don't want this one to be private anymore ... a proper URL ... a beautiful,
+intuitive, professional dashboard ... make sure that it updates in real time ... I want to start collaborating into the initial stuff over time."
+Live since 12 Dec 2026 (he said "publish it on the URL ... give me a link"): the dashboard at mtgtribe.com/cryptostocks (about 40 companies, live
+prices every 60 seconds from the Worker at quotes.mtgtribe.com, $ or rand) and the full research at /cryptostocks/report/. Not in any site menu yet.
+How it works and how to change it: `tools/quotes/README.md`. MTG will send feedback on gaps and improvements: change `cryptostocks/data.json`
+for facts, the page files for design. Education only, never a recommendation, no price predictions.
+
 ## The favicon is the MTG TRIBE logo (MTG, 28 Nov 2026)
 
 "Change the favicon of mtgtribe.com and musathegiant.com from the king emoji to my MTG tribe logo." mtgtribe.com:

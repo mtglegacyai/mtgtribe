@@ -8,6 +8,7 @@ mtgtribe.com/cryptostocks/. It caches at Cloudflare's edge, so many visitors cos
 - `GET /quotes?s=WYFI,BTC-USD,ZAR=X` : `{asOf, src, q:{SYM:{p, pc, ch, t}}, miss:[]}` (price, previous close, change %, time). 1 to 100 symbols, cached 60 s.
 - `GET /chart?s=WYFI&r=1y` : the price history for the stock drawer (`1mo`, `6mo`, `1y`, `5y`), cached 15 minutes.
 - Answers only pages on mtgtribe.com and musathegiant.com (CORS), noindex, robots Disallow.
+- Coins Yahoo does not carry come from Kraken's public ticker (`KRAKEN` in worker.js): `CC-USD` is Canton Coin (for CNTN, 12 Dec 2026).
 
 Deploy (the session's Cloudflare connection; no keys in files):
 
@@ -33,4 +34,7 @@ python3 tools/quotes/deploy.py test
   (`mc` / `px`), so after a big share issue or split, update `px` and `mc` together.
 - `cryptostocks/_build/report.py` builds `/cryptostocks/report/` from `_build/report.md` (`pip install markdown`).
 - Social previews: `crypto-stocks-radar` and `crypto-stocks-report` in `tools/og/make_og.py`.
+- `"feature": true` puts a company in the "In focus" card at the top of the Overview and first in its group (CNTN since 12 Dec 2026,
+  MTG: "my number one priority"). CNTN counts 218.4m shares (81.6m common plus about 137.6m pre-funded warrants), as its own
+  per-share figures do; update `mc`, `held` and `shares` after each quarterly report.
 - GRAM (Toncoin) has no reliable Yahoo feed: `noLive` in data.json, TONX shows its research mNAV.

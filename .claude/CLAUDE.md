@@ -275,6 +275,9 @@ Live since 12 Dec 2026 (he said "publish it on the URL ... give me a link"): the
 prices every 60 seconds from the Worker at quotes.mtgtribe.com, $ or rand) and the full research at /cryptostocks/report/. Not in any site menu yet.
 How it works and how to change it: `tools/quotes/README.md`. MTG will send feedback on gaps and improvements: change `cryptostocks/data.json`
 for facts, the page files for design. Education only, never a recommendation, no price predictions.
+**CNTN is in focus (MTG, 12 Dec 2026: "that's my number one priority"):** a gold "In focus" card tops the Overview (live CNTN and
+Canton Coin prices, market value on 218.4m shares, its CC, mNAV), it leads the Treasuries group, and the report has a CNTN section.
+CC comes from Kraken through the same Worker. Keep CNTN first whenever companies are added.
 
 ## The favicon is the MTG TRIBE logo (MTG, 28 Nov 2026)
 

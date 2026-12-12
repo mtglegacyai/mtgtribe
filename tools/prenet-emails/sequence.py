@@ -109,7 +109,8 @@ email(1, 'Did your PRENET account go through, {{FirstName}}? 🔐', 'A 2 second 
   reg(),
   h('What you get the second your account exists'),
   li(['Your own back office, with your place in <b>all 4 structures at once</b>.',
-      'Your own personal invitation link.',
+      'Your own personal invitation link, with share buttons and your own QR code.',
+      'PRENET\'s official live webinars, in many languages, right inside your dashboard.',
       'Everyone who registers after you lines up behind you, from any country.']),
   p('This 52 second video explains why we build the network <b>before</b> the projects arrive:'),
   vid('ex1'),
@@ -119,6 +120,7 @@ email(1, 'Did your PRENET account go through, {{FirstName}}? 🔐', 'A 2 second 
 email(2, "{{FirstName}}, the line moved again overnight 🚌", "Thousands registered since yesterday. Here's why that matters to you.",
   'The Line Keeps Moving 🚌',
   p('Since you opted in two days ago, <b>thousands of people</b> registered in PRENET. Every single day.'),
+  p('PRENET is now in <b>232 countries</b>. South Africa alone has over 11,000 members, the second most in the world after the Philippines.'),
   p('Here is why that matters. In PRENET your place is saved <b>in the order you register</b>. Everyone who registers after you lines up behind you. '
     'It works like a bus at its first stop: get on early and you pick your seat, get on at the last stop and you stand at the back.'),
   p('<b>And here is the part nobody tells you:</b> a place cannot be reserved, and you cannot move up the line later. The only moment that counts '
@@ -167,18 +169,19 @@ email(8, '1 free sign-up, 4 structures (in plain words) 🧩', 'Matrix, Global L
   li(['<b>Global Line:</b> everyone who joins PRENET after you, anywhere in the world, lines up behind you.',
       '<b>Matrix (3 x 3):</b> up to 3 people sit directly under each person, and the levels fill up one by one.',
       '<b>Unilevel:</b> the people you invite yourself, and the people they invite.',
-      '<b>Binary:</b> two sides, left and right. People placed from above can land in your structure too.']),
+      '<b>Binary:</b> two sides, left and right. In your dashboard you choose where new partners land: left, right or automatic (the smaller side).']),
   p('Why four? Because different projects can be built on different structures, and you are already sitting in all of them.'),
   vid('how'),
   btn(GLM, '🧩 The Global Line And The Matrix, Drawn Out'),
   ps('P.S. Next time: real numbers from my own back office, with dates.'))
 
 # 7, day 10
-email(10, '85,440 people joined PRENET after me 🤯', 'Proof from my own back office, with dates.',
+email(10, '93,401 people joined PRENET after me 🤯', 'Proof from my own back office, with dates.',
   'Real Numbers, Real Dates 📊',
   p('I registered in PRENET on <b>22 November 2026</b>. Here is what my back office showed after that:'),
   li(['<b>3 December 2026:</b> 64,863 people had joined PRENET after me. In 11 days.',
-      '<b>9 December 2026:</b> 85,440 people had joined after me. In 17 days.']),
+      '<b>9 December 2026:</b> 85,440 people had joined after me. In 17 days.',
+      '<b>12 December 2026:</b> 93,401 people had joined after me. In 20 days.']),
   p('Not money. <b>People.</b> Every one of them registered after me, so every one of them stands behind me in the Global Line.'),
   p('That is what timing looks like. The same is true for you: everyone who registers after the day you register lines up behind you.'),
   vid('ex4'),
@@ -190,7 +193,7 @@ email(12, 'Your PRENET link is your seat number 🎟️', 'Where to find it, and
   'Your Link Is Your Seat Number 🎟️',
   p('Your PRENET account comes with your own <b>personal invitation link</b>. Everyone who registers through it joins your structures with you as their sponsor.'),
   h('Where to find it'),
-  p('Tap <b>Log In To PRENET</b> below and look for your personal invitation link in your back office. Copy it.'),
+  p('Tap <b>Log In To PRENET</b> below. On your dashboard, scroll to <b>Your Referral Link</b> and tap <b>Copy</b>. Under <b>Profile</b> you also get share buttons for WhatsApp and Telegram, and your own <b>QR code</b>.'),
   h('How to share it, the right way'),
   li(['Send it to people you know who are tired of starting from zero.',
       'Let them understand first: send them PRENET\'s official intro below, then your link.',
@@ -249,6 +252,7 @@ email(22, 'Meet NEX: the AI studio coming first 🤖', "PRENET's Phase 1 project
   p('NEX Generation Systems is the project PRENET names first, the project of Phase 1, which switches on the Matrix.'),
   p('It is an <b>AI workspace in preparation</b>. You describe what you need in everyday words, and an AI Director picks the right AI tools for the job. '
     'PRENET\'s official film shows it as a way to create with AI, right from your phone.'),
+  p('When? PRENET\'s own back office plans NEX for <b>Q4 2026 to Q1 2027, after the international launch</b>.'),
   p('Like every PRENET project, it is separate from PRENET and opens <b>only if you opt in</b>.'),
   vid('worlds'),
   btn(NEXP, '🤖 Everything Known About NEX So Far'),
@@ -275,7 +279,7 @@ email(26, 'How to explain PRENET in 20 seconds (copy my message) 💬', 'A short
   p('Send it together with PRENET\'s teaser (link below), so they understand first:'),
   vid('teaser'),
   btn(G + '#presentation', '📄 PRENET\'s Business Presentation (32 Languages)'),
-  ps('P.S. Your link is in your back office. Log in below, copy it, paste it under the message. Done.'))
+  ps('P.S. Your link is on your dashboard under Your Referral Link: copy it and paste it under the message. The presentation is in your back office too: Tools, PreNet Media, Presentations.'))
 
 # 16, day 28
 email(28, 'Live today: PRENET explained, questions answered 🎥', 'Every day on Google Meet and Zoom. Free.',
@@ -287,6 +291,7 @@ email(28, 'Live today: PRENET explained, questions answered 🎥', 'Every day on
   img(M + 'prenet-live/PRENET-Daily-9AM-3PM-Square.jpg', GROUP, 'Daily PRENET live presentations'),
   p('The links are shared in my WhatsApp group, so you always have the right one:'),
   group(),
+  p('Registered already? PRENET also runs its own official webinars in many languages. Log in and look for <b>Webinars: Live with PreNet</b> on your dashboard, then tap Join.'),
   ps('P.S. Bring a friend who keeps asking you "what is this PRENET thing?". Let the presentation do the explaining.'))
 
 # 17, day 30

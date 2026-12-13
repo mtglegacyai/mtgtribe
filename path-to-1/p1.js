@@ -21,8 +21,32 @@ const PICKS = [
    lift: ['Money in its vaults reached $159.7M, 2.4 times more than in October 2025', 'Partners such as a Figure credit vault and a Jupiter link bring in new users', 'Tokenised real world assets are one of the fastest growing parts of crypto'],
    hold: ['It needs the biggest jump of the three, about 120 times', 'Its own dollar coin, pUSD, briefly fell to 89.5 cents'],
    cg: 'https://www.coingecko.com/en/coins/plume' }
+,
+ { id: 'starknet', sym: 'STRK', name: 'Starknet', tag: 'Ethereum scaling network (token launched 2024)', cap: 'none',
+   snap: { p: 0.03771, circ: 7.906e9, sup: 10.199e9, ath: 4.41, rank: 116 },
+   lift: ['Makes Ethereum faster and cheaper using STARK proofs, a widely respected technology', 'Its transactions hit a 90 day high in December 2026', 'It traded at $4.41 at its peak, so $1 has happened before'],
+   hold: ['No top limit on coins, and about 2.3 billion STRK are still to come out', '127 million STRK unlock on 15 Dec 2026'],
+   cg: 'https://www.coingecko.com/en/coins/starknet' },
+ { id: 'sei', sym: 'SEI', name: 'Sei', tag: 'Fast trading chain (launched 2023, the oldest here)', cap: 'max',
+   snap: { p: 0.03011, circ: 6.722e9, sup: 10e9, ath: 1.14, rank: 142 },
+   lift: ['Now on Revolut, an app with more than 80 million customers', 'About $292 million of tokenised assets live on Sei, mostly Ondo USDY', 'It traded at $1.14 at its peak, so $1 has happened before'],
+   hold: ['Launched in 2023, so it is older than the other six', 'About 3.3 billion SEI are still to come out, with 55.56 million unlocking on 15 Dec 2026'],
+   cg: 'https://www.coingecko.com/en/coins/sei' },
+ { id: 'sonic', sym: 'S', name: 'Sonic', tag: 'Fast chain from the team behind Fantom (launched Dec 2024)', cap: 'none',
+   snap: { p: 0.02461, circ: 4.381e9, sup: 4.706e9, ath: 1.03, rank: 219 },
+   lift: ['Apps on Sonic keep up to 90% of the fees they earn, which pulls in builders', 'A post quantum security plan and an AI agent funding platform are on the way', 'It traded at $1.03 at its peak, so $1 has happened before'],
+   hold: ['No top limit on coins: new S keep being created', 'Small today, about $108 million, so it has a long way to grow'],
+   cg: 'https://www.coingecko.com/en/coins/sonic' },
+ { id: 'walrus-2', sym: 'WAL', name: 'Walrus', tag: 'Data storage for AI, built by the makers of Sui (launched 2025)', cap: 'max',
+   snap: { p: 0.0195, circ: 2.724e9, sup: 5e9, ath: 0.7592, rank: 357 },
+   lift: ['Built by Mysten Labs, the team that made the Sui blockchain', 'Stores big files and AI data on chain; Lighthouse expanded its Walrus link in November 2026', 'Only 5 billion coins, the smallest size of all seven at $1'],
+   hold: ['About 2.3 billion of its 5 billion WAL are still to come out', 'It is 97% below its peak of $0.76'],
+   cg: 'https://www.coingecko.com/en/coins/walrus-2' }
 ];
 const OUT = [
+ { id: 'babylon', sym: 'BABY', name: 'Babylon', why: 'No top limit, and deposits fell 92% in December 2026 after Kraken left', snap: { p: 0.005146, sup: 11.114e9 } },
+ { id: 'sahara-ai', sym: 'SAHARA', name: 'Sahara AI', why: '10 billion coins at under half a cent: about 270 times needed', snap: { p: 0.003728, sup: 10e9 } },
+ { id: 'movement', sym: 'MOVE', name: 'Movement', why: '10 billion coins at under half a cent: about 275 times needed', snap: { p: 0.00363, sup: 10e9 } },
  { id: 'stable-2', sym: 'STABLE', name: 'Stable', why: '100 billion coins', snap: { p: 0.01433, sup: 100e9 } },
  { id: 'monad', sym: 'MON', name: 'Monad', why: 'About 100 billion coins, and a big app on its chain is shutting down', snap: { p: 0.00626, sup: 102e9 } },
  { id: 'huma-finance', sym: 'HUMA', name: 'Huma Finance', why: 'Only about 1.7 billion of 10 billion coins circulate, so many are still to come', snap: { p: 0.005, sup: 10e9 } },
@@ -36,6 +60,8 @@ const REF = [
  { id: 'bitcoin', sym: 'BTC', name: 'Bitcoin', snap: { p: 48547.29 } }
 ];
 const DATES = [
+ { d: '2026-12-15', sym: 'STRK', t: 'Starknet unlock: 127 million STRK', s: 'About 1.2% of all STRK, for early contributors and investors. Unlocks often bring selling.' },
+ { d: '2026-12-15', sym: 'SEI', t: 'Sei team unlock: 55.56 million SEI', s: 'About 0.6% of all SEI goes to the team.' },
  { d: '2026-12-25', sym: 'XPL', t: 'Plasma unlock: 227.78 million XPL', s: 'About 4.6% more XPL can reach the market on Christmas Day. Unlocks often bring selling.' },
  { d: '2027-03-01', sym: 'NIGHT', approx: true, t: 'Midnight airdrop claims close (early March)', s: 'About 2.5 billion NIGHT were still unclaimed in mid September. What happens to coins nobody claims matters for supply.' }
 ];
@@ -81,7 +107,7 @@ function spark(arr) {
 function daysTo(iso) { const t = new Date(iso + 'T00:00:00+02:00').getTime(); return Math.ceil((t - Date.now()) / 864e5); }
 
 function render() {
- const picks = PICKS.map(coin), outs = OUT.map(coin), refs = REF.map(coin);
+ const picks = PICKS.map(coin).sort((a, b) => b.p - a.p), outs = OUT.map(coin).sort((a, b) => b.p - a.p), refs = REF.map(coin);
  const btc = refs[2], xrp = refs[0], sol = refs[1];
  const g = S.glob;
  // KPIs
@@ -124,7 +150,7 @@ function render() {
  const rows = picks.map((c) => ({ nm: c.name, sub: 'at $1', v: c.sup, ref: false })).concat([xrp, sol].map((c) => ({ nm: c.name, sub: 'value today', v: c.live ? c.mc : c.snap.mc, ref: true })));
  const mx = Math.max(...rows.map((r) => r.v || 0));
  $('#sizes').innerHTML = rows.map((r) => `<div class="srow"><div class="nm">${esc(r.nm)}<small>${r.sub}</small></div><div class="sb${r.ref ? ' ref' : ''}"><i style="width:${((r.v / mx) * 100).toFixed(1)}%"></i><span>${money(r.v)}</span></div></div>`).join('');
- const night = picks[0];
+ const night = picks.find((c) => c.sym === 'NIGHT');
  const solMc = sol.live ? sol.mc : sol.snap.mc;
  $('#sizenote').textContent = `Reading it: at $1, ${night.name} would be worth about ${Math.round((night.sup / solMc) * 100)}% of what Solana is worth today. A coin does not have to be the biggest to reach $1, but it has to grow into a size like these.`;
  // dates

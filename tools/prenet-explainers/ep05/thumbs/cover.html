@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8"><title>PRENET explainer 5 covers</title>
+<style>
+@font-face{font-family:'Anton';src:url(fonts/Anton-Regular.ttf)}
+@font-face{font-family:'Man';font-weight:200 800;src:url(fonts/Manrope.ttf)}
+@font-face{font-family:'Mont';font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#070c22;overflow:hidden}
+body{position:relative;color:#fff;font-family:'Man','Noto Color Emoji',sans-serif;font-weight:800;
+ background:radial-gradient(60% 45% at 85% 10%,rgba(47,107,255,.5),transparent 70%),radial-gradient(55% 40% at 0% 100%,rgba(255,122,0,.28),transparent 70%),linear-gradient(180deg,#081236,#0a1440 45%,#050a1e)}
+canvas{position:absolute;inset:0}
+.w{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.A{font-family:'Anton';text-transform:uppercase;letter-spacing:.5px;line-height:1;filter:drop-shadow(0 8px 24px rgba(0,0,0,.55))}
+.gold{background:linear-gradient(180deg,#fff6cf,#ffd955 42%,#f5b60f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.e{font-family:'Noto Color Emoji';font-weight:400}
+.mtg{border-radius:50%;padding:8px;background:linear-gradient(160deg,#fff1b8,#f5c02a 35%,#b97c00 70%,#ffd955);box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 90px rgba(245,192,42,.35)}
+.mtg img{display:block;border-radius:50%;object-fit:cover}
+.pill{display:inline-flex;align-items:center;gap:16px;padding:18px 44px;border-radius:999px;white-space:nowrap;background:linear-gradient(180deg,#ffe58a,#ffd955 40%,#f5b60f);color:#1b1300;box-shadow:0 18px 50px rgba(245,192,42,.45)}
+/* the before/after: a crossed-out payment card, then the green free tick */
+.duo{display:flex;align-items:center;gap:22px}
+.pay{position:relative;width:330px;border-radius:20px;background:#f4f6fb;color:#1a2033;box-shadow:0 18px 40px rgba(0,0,0,.5);overflow:hidden;transform:rotate(-4deg);text-align:left}
+.pay .ph{padding:10px 18px;background:#e3e8f3;font:800 24px 'Man';color:#4d5770}
+.pay .pl{display:flex;justify-content:space-between;padding:12px 20px 4px;font:800 26px 'Man'}
+.pay .pb{margin:8px 18px 16px;padding:10px;border-radius:12px;text-align:center;background:linear-gradient(180deg,#ff6b5a,#e0392b);color:#fff;font:900 26px 'Mont'}
+.pay:after{content:"";position:absolute;left:-10px;right:-10px;top:50%;height:12px;margin-top:-6px;background:#ff3b30;transform:rotate(-24deg);border-radius:6px;box-shadow:0 0 0 4px rgba(255,255,255,.85)}
+.arr{font:400 70px 'Anton';color:#ffd955}
+.ok{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 26px;border-radius:24px;background:rgba(10,30,24,.92);border:3px solid #1fd17a;box-shadow:0 0 40px -6px #1fd17a}
+.ok .tk{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#1fd17a;color:#04210f;font:900 44px 'Mont'}
+.ok b{font:400 40px/1 'Anton';text-transform:uppercase}
+.ok small{font:800 22px 'Man';color:#9ff0c4}
+</style></head><body><canvas id="c"></canvas><div class="w" id="w"></div>
+<script>
+const v=new URLSearchParams(location.search).get('v'), W=innerWidth, H=innerHeight, w=document.getElementById('w');
+const logo=s=>`<img src="prenet-logo.webp" style="width:${s}px">`, mtg=s=>`<div class="mtg"><img src="mtg.jpg" style="width:${s}px;height:${s}px"></div>`;
+const duo=(sc=1)=>`<div class="duo" style="transform:scale(${sc})"><div class="pay"><div class="ph"><span class="e">💳</span> Checkout</div><div class="pl"><span>Starter pack</span><span>$$$</span></div><div class="pb">Pay Now</div></div><span class="arr">➜</span><div class="ok"><span class="tk">✓</span><b>Registration</b><b class="gold">Free</b><small>No purchase</small></div></div>`;
+const end = v=='tt' ? `<div class="pill" style="font-size:58px;margin-top:46px"><span class="e">🔗</span>Link in bio</div>` : `<div class="pill" style="font-size:60px;margin-top:46px"><span class="e">👉</span>mtgtribe.com/prenet</div>`;
+if(['tt','fb','tg','ig'].includes(v)){ w.style.justifyContent='center'; w.innerHTML=`${logo(290)}<div style="height:36px"></div>${mtg(v=='ig'?340:440)}
+ <div class="A" style="font-size:250px;margin-top:36px"><span class="gold">Free?</span> <span class="e">🤨</span></div>
+ <div class="A" style="font-size:86px;margin-top:20px">Is PRENET Really Free?</div>
+ <div class="A gold" style="font-size:64px;margin-top:14px">The Honest Answer</div>
+ <div style="margin-top:40px">${duo(1.15)}</div>${end}`; }
+if(v=='pin') w.innerHTML=`<div style="height:64px"></div>${logo(270)}<div style="height:30px"></div>${mtg(360)}
+ <div class="A" style="font-size:210px;margin-top:28px"><span class="gold">Free?</span> <span class="e">🤨</span></div>
+ <div class="A" style="font-size:74px;margin-top:16px">Is PRENET Really Free?</div>
+ <div class="A gold" style="font-size:54px;margin-top:12px">The Honest Answer</div>
+ <div style="margin-top:34px">${duo(1)}</div>
+ <div style="font-size:38px;margin-top:30px;color:#d6e1fb">Free · No purchase · Opt-in projects</div>
+ <div class="pill" style="font-size:48px;margin-top:28px"><span class="e">👉</span>mtgtribe.com/prenet</div>`;
+if(v=='yt'){ w.style.flexDirection='row'; w.style.justifyContent='center'; w.style.alignItems='center'; w.style.gap='40px'; w.innerHTML=`${mtg(380)}
+ <div style="text-align:left">${logo(200)}<div class="A" style="font-size:150px;margin-top:10px;white-space:nowrap"><span class="gold">Free?</span> <span class="e">🤨</span></div>
+ <div class="A" style="font-size:62px;margin-top:10px;white-space:nowrap">Is PRENET Really Free?</div>
+ <div style="margin-top:24px">${duo(0.82)}</div></div>`; }
+const c=document.getElementById('c'); c.width=W; c.height=H; const x=c.getContext('2d'); let s=7; const r=()=>(s=(s*16807)%2147483647)/2147483647;
+const P=[];for(let i=0;i<60;i++)P.push([r()*W,r()*H]);x.lineWidth=1;
+for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1]);if(d<W/5){x.strokeStyle=`rgba(143,193,255,${.18*(1-d/(W/5))})`;x.beginPath();x.moveTo(...P[i]);x.lineTo(...P[j]);x.stroke()}}
+P.forEach(p=>{x.fillStyle='rgba(255,217,85,.55)';x.beginPath();x.arc(p[0],p[1],1.5+r()*2,0,7);x.fill()});
+</script></body></html>

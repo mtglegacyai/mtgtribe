@@ -11,7 +11,7 @@ Writes (default OUT_DIR /tmp/canton-social/DATE, never committed, the site does 
                                                         (everything inside the middle 3:4, y 240 to 1680, so the Instagram grid keeps it)
   canton-weekly-DATE-pinterest-1000x1500.jpg 1000x1500  Pinterest pin (2:3)
 Same look as thumb.py (price, weekly move, hook, MTG's photo, the week's chart, the report address). Run after thumb.py,
-then send MTG these five with poster.jpg (YouTube) and og.jpg (link preview) in the posting pack.
+then send MTG the numbered files in OUT_DIR/pack/ (one thumbnail per platform, in his order) and og.jpg in the posting pack.
 """
 import sys, json, os, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -133,4 +133,19 @@ res = {"square": T.shoot(h, S, S, base + "-square.jpg"),
        "x_portrait": T.shoot(x45, 1080, 1350, base + "-x-portrait-1080x1350.jpg"),
        "vertical": T.shoot(v916, 1080, 1920, base + "-vertical-1080x1920.jpg"),
        "pinterest": T.shoot(pin, 1000, 1500, base + "-pinterest-1000x1500.jpg")}
+# One numbered thumbnail per platform, in MTG's order (MTG, 13 Dec 2026: "thumbnails for each social platform, all the time").
+import shutil
+yt = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "canton-weekly", d["date"], "poster.jpg")
+PACK = [("1-tiktok-cover-1080x1920.jpg", res["vertical"]), ("2-pinterest-pin-1000x1500.jpg", res["pinterest"]),
+        ("3-facebook-reels-cover-1080x1920.jpg", res["vertical"]), ("3-facebook-feed-1080x1080.jpg", res["square"]),
+        ("4-telegram-status-1080x1920.jpg", res["vertical"]), ("5-instagram-reels-cover-1080x1920.jpg", res["vertical"]),
+        ("6-youtube-thumbnail-1920x1080.jpg", yt if os.path.exists(yt) else None),
+        ("7-whatsapp-1080x1080.jpg", res["square"]), ("8-x-1600x900.jpg", res["x_wide"])]
+pack = os.path.join(OUT, "pack"); os.makedirs(pack, exist_ok=True)
+res["pack"] = []
+for name, src in PACK:
+    if src:
+        shutil.copyfile(src, os.path.join(pack, name)); res["pack"].append(os.path.join(pack, name))
+    else:
+        res.setdefault("warnings", []).append(f"{name}: poster.jpg missing, run thumb.py first")
 print(json.dumps(res))

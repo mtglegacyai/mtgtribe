@@ -78,7 +78,9 @@ and YouTube all the time." So every weekly report ends with a posting pack, in h
 
 1. **TikTok**, 2. **Pinterest**, 3. **Facebook**, 4. **Instagram**, 5. **YouTube**, then WhatsApp group, WhatsApp Status and X.
 
-**Images first**, each sent as a file (run `python3.12 tools/canton-weekly/social.py tools/canton-weekly/data/DATE.json` after thumb.py):
+**Thumbnails first, one for each platform, every week** (MTG, 13 Dec 2026: "And thumbnails for each social platform, all the
+time"): social.py also writes them numbered in his order to `/tmp/canton-social/DATE/pack/` (1 TikTok, 2 Pinterest, 3 Facebook
+Reels and feed, 4 Telegram Status, 5 Instagram, 6 YouTube, 7 WhatsApp, 8 X): send all of them as files. (Run `python3.12 tools/canton-weekly/social.py tools/canton-weekly/data/DATE.json` after thumb.py):
 TikTok, Facebook Reels and Instagram Reels cover `-vertical-1080x1920.jpg` (content inside the middle 3:4 for the Instagram grid);
 Pinterest pin `-pinterest-1000x1500.jpg`; Facebook feed and WhatsApp `-square.jpg`; YouTube thumbnail `poster.jpg`; link preview
 `og.jpg`; X `-x-1600x900.jpg` and `-x-portrait-1080x1350.jpg`; plus the full-quality video.mp4.

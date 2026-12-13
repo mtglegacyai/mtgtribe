@@ -7,7 +7,9 @@ Every page gets the first mention of each name in each section linked to its off
 Sources used to verify each address (checked 2 November 2026; Nomura, Progmat, CapConnect+ and OpenZeppelin added 15 November 2026 from each company's own site;
 Talos, Marex, Broadridge, Fairmint and Circle added 22 November 2026 from each company's own site, Circle also listed on cantonecosystem.com;
 Deloitte and IBM added 29 November 2026, both listed on cantonecosystem.com and checked on their own sites;
-Sharegain, NRI, LayerZero and Goldman Sachs added 6 December 2026 from each company's own site, named in Digital Asset's and CantonNews' items that week):
+Sharegain, NRI, LayerZero and Goldman Sachs added 6 December 2026 from each company's own site, named in Digital Asset's and CantonNews' items that week;
+LSEG and HQLAx added 13 December 2026 from each company's own site (HQLAx also linked from the Canton Foundation's 9 December members post);
+CCIL (Clearing Corporation of India) is named unlinked: its site refused automated checks on 13 December 2026):
 - Canton Network's official ecosystem directory (cantonecosystem.com, linked from canton.network)
 - Canton Wiki project pages, and each project's own homepage
 - The company's own site for exchanges, brokers and tax offices
@@ -67,7 +69,9 @@ OFFICIAL = {
     "Sharegain": ("https://sharegain.com/", "sharegain.com", "Securities lending platform, partnered with Digital Asset (2 Dec 2026)", "noopener"),
     "NRI": ("https://www.nri.com/en", "nri.com", "Nomura Research Institute, signed an MOU with Digital Asset (2 Dec 2026)", "noopener"),
     "LayerZero": ("https://layerzero.network/", "layerzero.network", "Cross-chain messaging protocol, carries bridged CC to Solana and BNB Chain", "noopener"),
-    "Goldman Sachs": ("https://www.goldmansachs.com/", "goldmansachs.com", "Global investment bank, proposed Super Validator", "noopener"),
+    "Goldman Sachs": ("https://www.goldmansachs.com/", "goldmansachs.com", "Global investment bank, approved to earn Super Validator weight (CIP-0134)", "noopener"),
+    "LSEG": ("https://www.lseg.com/", "lseg.com", "London Stock Exchange Group, markets infrastructure and data", "noopener"),
+    "HQLAx": ("https://www.hqla-x.com/", "hqla-x.com", "Digital collateral and securities lending platform, Canton Foundation member", "noopener"),
     "CoinMarketCap": ("https://coinmarketcap.com/currencies/canton-network/", "coinmarketcap.com", "Canton Coin price data", "noopener"),
     # Brokers and markets
     "Interactive Brokers": ("https://www.interactivebrokers.com/", "interactivebrokers.com", "Broker for US shares (most countries)", "noopener"),
@@ -101,7 +105,7 @@ PATTERNS = [
 ] + [(k, r"\b" + re.escape(k) + r"\b") for k in (
     "Nightly", "Bron", "Ledger", "Cypherock", "VALR", "Kraken", "Bybit", "KuCoin", "MEXC", "OneSwap", "Cantex",
     "CaviarNine", "CBTC", "Rocky", "Ligero", "DTCC", "CoinGecko", "CoinMarketCap", "Robinhood", "SoFi",
-    "EasyEquities", "SEC", "SARS", "HMRC", "IRS", "Nomura", "Progmat", "OpenZeppelin", "Talos", "Marex", "Broadridge", "Fairmint", "Sharegain", "NRI", "LayerZero")]
+    "EasyEquities", "SEC", "SARS", "HMRC", "IRS", "Nomura", "Progmat", "OpenZeppelin", "Talos", "Marex", "Broadridge", "Fairmint", "Sharegain", "NRI", "LayerZero", "LSEG", "HQLAx")]
 _RX = [(k, re.compile(p)) for k, p in PATTERNS]
 
 # Never link inside these elements (links, headings, FAQ questions, buttons, code, scripts).

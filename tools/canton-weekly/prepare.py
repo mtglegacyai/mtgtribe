@@ -103,7 +103,8 @@ def income_streams():
     i = h.index('id="mtg-menu"')
     j = h.index('Income streams</p>', i)
     k = h.index('<p class="md-label">', j)
-    names = [re.sub(r"<[^>]+>", "", n).replace("&amp;", "&").strip() for n in re.findall(r'class="md-nav[^"]*"[^>]*>.*?<b>(.*?)</b>', h[j:k])]
+    # the 🏆 span after PRENET (MTG, 10 Dec 2026) is decoration, never part of the name or the spoken words
+    names = [re.sub(r"<[^>]+>", "", re.sub(r'<span class="topmoji"[^>]*>.*?</span>', "", n)).replace("&amp;", "&").strip() for n in re.findall(r'class="md-nav[^"]*"[^>]*>.*?<b>(.*?)</b>', h[j:k])]
     names = [n for n in names if n not in EXCLUDE_STREAMS]
     if not 3 <= len(names) <= 10:
         raise SystemExit(f"Found {len(names)} income streams in the dashboard menu: check dashboard/index.html")

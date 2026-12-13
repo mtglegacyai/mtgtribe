@@ -51,6 +51,8 @@ Finished videos go to the private R2 bucket `prenet-media`, folder `explainers/`
 ## The series, basics first (proposed 4 Dec 2026; MTG picks and reorders)
 
 1. **Build Your Team Before The Opportunity Launches** (what PRENET is: community first, projects later). Made 4 Dec 2026, 52 s.
+5. **Is PRENET Really Free?** (made 13 Dec 2026, about 67 s, MTG: "Let's cook another explainer video"): the doubt people raise most, answered honestly (registration free, no purchase, PRENET sells nothing itself, community first, projects later and opt-in); the picture: a shopping mall, free to walk in, each shop with its own prices; over 124,000 members in 232 countries (back office, 12 Dec 2026). `ep05/`.
+   **Since 13 Dec 2026 "cook a video" means make it at once (MTG: "Don't ask me questions"): pick the topic, spend the usual credits, deliver.**
 2. Why does everyone start from zero every time? (the old way, program after program; PRENET keeps what you build)
 3. What is a pre-launch, and why does early matter?
 4. The Global Line: everyone who joins after you

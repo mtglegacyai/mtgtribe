@@ -98,6 +98,11 @@ line: the "post descriptions" rule in `.claude/CLAUDE.md`, no trailing slash), M
   report, /cc, /cntn, WhatsApp group, Telegram, Facebook; chapters if known; risk line; signature), tags as one comma list.
 - WhatsApp group (greet the tribe first, CLAUDE.md), WhatsApp Status, X (under 280 characters).
 Check marks are always ✔️. No em or en dashes. Not financial advice, no income promises.
+**Copy and paste ready (MTG, 13 Dec 2026: "No need to say things like hook, title, just make it easy for me to copy and paste each one,
+without having to delete things"):** no labels such as "Hook:", "Title:", "Description:" or "Tags:" inside any code block. Each
+thing he pastes into its own box gets its own code block (YouTube: title, description, tags; Pinterest: title, description, link),
+with the platform and field named only as a heading outside the block. A TikTok, Facebook or Instagram caption is one block,
+starting straight with the hook line.
 
 ## Prices on the guides
 

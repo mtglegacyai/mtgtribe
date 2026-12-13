@@ -25,14 +25,15 @@ import menu as M    # the menu button and its glass panel, shared with the captu
 SITE, REF, MEDIA, esc, a = B.SITE, B.REF, B.MEDIA, B.esc, B.a
 URL = SITE + '/prenet/what-is-prenet/'
 CLAIM = '/prenet/#claim'
-PDF = '/prenet/pdf/prenet-business-presentation.pdf'   # PRENET's own business presentation, 23 slides (MTG, 3 Dec 2026)
+PDF = '/prenet/pdf/prenet-nex-presentation.pdf'   # PRENET's newest presentation, Infinite Worlds and NEX Generation Systems, 30 slides (MTG, 13 Dec 2026), made light for phones
+PDF_OLD = '/prenet/pdf/prenet-business-presentation.pdf'   # the earlier business presentation, 23 slides (MTG, 3 Dec 2026)
 LOGIN = 'https://prenet.world/login'                   # PRENET's official login page (members who already have an account)
 PREVIEW = os.environ.get('PN_PREVIEW') == '1'
 PUBLISHED = '2026-12-03'
-MODIFIED = '2026-12-12'
+MODIFIED = '2026-12-13'
 CHECKED = '12 December 2026'
 SHORT = '12 Dec 2026'
-UPDATED = '12 December 2026'   # the visible Updated line: keep it in step with MODIFIED (Google compares the two)  # the badge: one line on a phone
+UPDATED = '13 December 2026'   # the visible Updated line: keep it in step with MODIFIED (Google compares the two)  # the badge: one line on a phone
 
 TITLE = "What Is PRENET? A Member's Review: How It Works, Is It Legit"   # 'review' in the title (MTG, 11 Dec 2026: outrank PRENET reviews)
 DESC = ("A PRENET member's review in plain words: what it is, how one free registration places you in four structures, "
@@ -345,7 +346,7 @@ CHECKS = [
 
 STRUCTS = [
  ('matrix', 'Matrix', 'Three places under each member, filled level by level. The people you invite and the people placed from above fill it. '
-  'The back office shows it as a 3x3 matrix.'),
+  "The back office shows it as a 3x3 matrix, and PRENET's newest presentation draws it 3 wide and 10 levels deep."),
  ('line', 'Global Line', 'One line of every member in the world, in the order they registered. Everyone who registers after you is in your line, '
   'wherever they live. The back office counts them as Joined After Me.'),
  ('uni', 'Unilevel', 'Your direct partners, the people you invite yourself, and the people they invite. It shows your own effort.'),
@@ -409,7 +410,8 @@ FAQ = [
   'and Phase 4 the Binary with a future project (5 December 2026). Each project opens by opt-in, with its own terms.'),
  ('What is NEX Generation Systems?', 'NEX Generation Systems (also searched as Next Generation Systems) is the first project PRENET names, and the '
   'project of Phase 1, which activates the Matrix: an AI workspace in preparation, where you describe what you need in everyday words and an AI '
-  'Director picks the right AI tools to write, design and make videos. It is separate from PRENET and opens by opt-in only.'),
+  'Director picks the right AI tools to write, design and make videos. PRENET\'s newest presentation (13 December 2026) adds templates, a NEX Generation '
+  'Systems University for learning AI and digital skills by doing, and a Global Gallery with creative challenges. It is separate from PRENET and opens by opt-in only.'),
  ('When does NEX Generation Systems launch?', "PRENET's back office (The Principle, 12 December 2026) plans NEX Generation Systems for Q4 2026 to "
   'Q1 2027, after PRENET\'s international launch. It connects to the Matrix as a balanced 3x3 matrix with sponsor-forced placement and fair '
   'round-robin spillover. Only partners who actively opt in are transferred, and PRENET can change the timing.'),
@@ -434,8 +436,9 @@ FAQ = [(tc(q), ans) for q, ans in FAQ]
 
 NEX = [
  ('spark', 'NEX Generation Systems', 'An AI workspace in preparation. Describe what you need in everyday words, and its AI Director picks the right AI '
-  "tools and agents to write emails, flyers and social posts, and to make presentations, websites, images and videos. PRENET's presentation also "
-  'shows NEX University (learning by doing) and a NEX competition platform for creators. Phase 1: it activates your Matrix.'),
+  "tools and agents to write emails, flyers and social posts, and to make presentations, websites, images and videos. PRENET's newest presentation "
+  'adds templates, the NEX Generation Systems University (learn AI by doing, with practice that uses virtual funds) and a Global Gallery with creative '
+  'challenges. Phase 1: it activates your Matrix.'),
  ('award', 'AURIVA', "Phase 2 on PRENET's 4 Sleeping Giants roadmap: the project that activates your Unilevel. PRENET has not shared its details "
   'yet: I will add them here as soon as it does.'),
  ('shield', 'PAIOS', "Phase 3 on the roadmap: the project that activates your Powerline. Named in PRENET's official intro as one of the next projects, "
@@ -449,7 +452,7 @@ SOURCES = [
  ('German company register entry: PreNet Enterprise Systems UG (haftungsbeschränkt), HRB 284602 B (via North Data)', NORTH),
  ('German trade mark register (DPMA): the PRENET word mark, file 3020262065201', DPMA),
  ("MTG's PRENET back office: Getting Started, Network Plans, Career and Ranks, Partners per Country (seen on 3 December 2026)", None),
- ("PRENET's official videos (the 2:54 intro, the 6:48 What Is PRENET explainer, the 4:12 explainer, the 10:10 film One Community. Infinite Worlds., the 1:33 teaser) and its business presentation (23 slides)", None),
+ ("PRENET's official videos (the 2:54 intro, the 6:48 What Is PRENET explainer, the 4:12 explainer, the 10:10 film One Community. Infinite Worlds., the 1:33 teaser) its business presentation (23 slides) and its newest presentation, Infinite Worlds and NEX Generation Systems (30 slides, 13 December 2026)", None),
 ]
 
 def page():
@@ -654,23 +657,24 @@ def page():
 
 <section class="sec dv" id="presentation" aria-labelledby="presentation-h">
  <div class="wrap">
-  {sh('file', 'presentation-h', 'PRENET Business Presentation (PDF)')}
+  {sh('file', 'presentation-h', 'PRENET Presentation: Infinite Worlds And NEX (PDF)')}
   <div class="pres card rv">
-   <a class="deck" href="{PDF}" download="PRENET-Business-Presentation.pdf" aria-label="Download PRENET's business presentation: PDF, 23 slides, 5.4 MB">
-    <img class="s3" src="{a('/prenet/img/prenet-presentation-slide-17-640.webp')}" width="640" height="360" loading="lazy" decoding="async" alt="">
-    <img class="s2" src="{a('/prenet/img/prenet-presentation-slide-11-640.webp')}" width="640" height="360" loading="lazy" decoding="async" alt="">
-    <img class="s1" src="{a('/prenet/img/prenet-presentation-slide-01-640.webp')}" srcset="{a('/prenet/img/prenet-presentation-slide-01-640.webp')} 640w, {a('/prenet/img/prenet-presentation-slide-01-1280.webp')} 1280w" sizes="(max-width:860px) 80vw, 480px" width="640" height="360" loading="lazy" decoding="async" alt="The cover of PRENET's business presentation: Build once. Connect to what's next.">
-    <span class="pdfb" aria-hidden="true">PDF</span><span class="dlb" aria-hidden="true">{ic('download')}</span><span class="cnt" aria-hidden="true">23 Slides</span>
+   <a class="deck" href="{PDF}" download="PRENET-NEX-Presentation.pdf" aria-label="Download PRENET's newest presentation: PDF, 30 slides, 6.4 MB">
+    <img class="s3" src="{a('/prenet/img/prenet-nex-slide-09-640.webp')}" width="640" height="360" loading="lazy" decoding="async" alt="">
+    <img class="s2" src="{a('/prenet/img/prenet-nex-slide-17-640.webp')}" width="640" height="360" loading="lazy" decoding="async" alt="">
+    <img class="s1" src="{a('/prenet/img/prenet-nex-slide-01-640.webp')}" srcset="{a('/prenet/img/prenet-nex-slide-01-640.webp')} 640w, {a('/prenet/img/prenet-nex-slide-01-1280.webp')} 1280w" sizes="(max-width:860px) 80vw, 480px" width="640" height="360" loading="lazy" decoding="async" alt="The cover of PRENET's newest presentation: Infinite Worlds. Build once. Connect to what's next.">
+    <span class="pdfb" aria-hidden="true">PDF</span><span class="dlb" aria-hidden="true">{ic('download')}</span><span class="cnt" aria-hidden="true">30 Slides</span>
    </a>
    <div class="pres-t">
-    <p class="pres-l"><b>Prefer to read it, or want to share it?</b> This is PRENET's own business presentation: the whole idea in 23 clear slides, ready to save on your phone or send to a friend.</p>
+    <p class="pres-l"><b>Prefer to read it, or want to share it?</b> This is PRENET's newest presentation (13 December 2026): the whole idea and its first project, NEX Generation Systems, in 30 slides, ready to save on your phone or send to a friend.</p>
     <ul class="pres-k">
-     <li>{tick()}<span>Why PRENET builds the community first, and the projects after</span></li>
-     <li>{tick()}<span>The four structures, drawn out</span></li>
-     <li>{tick()}<span>What is coming: NEX Generation Systems and the project areas</span></li>
+     <li>{tick()}<span>Reverse the model: the community first, then the opportunities</span></li>
+     <li>{tick()}<span>The 4 Sleeping Giants: your four structures and their four phases</span></li>
+     <li>{tick()}<span>NEX Generation Systems: the AI workspace, the University and the Global Gallery</span></li>
     </ul>
-    <p class="pres-m"><span>{ic('file')}PDF</span><span>23 Slides</span><span>5.4 MB</span><span>English</span></p>
-    <div class="pres-a"><a class="dl" href="{PDF}" download="PRENET-Business-Presentation.pdf">{ic('download')}Download The Presentation</a><a class="op" href="{PDF}" target="_blank" rel="noopener">Open It In A New Tab {ic('ext')}</a></div>
+    <p class="pres-m"><span>{ic('file')}PDF</span><span>30 Slides</span><span>6.4 MB</span><span>English</span></p>
+    <div class="pres-a"><a class="dl" href="{PDF}" download="PRENET-NEX-Presentation.pdf">{ic('download')}Download The Presentation</a><a class="op" href="{PDF}" target="_blank" rel="noopener">Open It In A New Tab {ic('ext')}</a></div>
+    <p class="pres-o">Looking for the earlier business presentation (23 slides)? <a href="{PDF_OLD}" download="PRENET-Business-Presentation.pdf">Download it here</a>.</p>
     <p class="note">{ic('info')}<span>PRENET's own slides, shared as they are. Some show how partner projects may reward a team later: each project has its own terms. Inside PRENET there are no payouts, and signing up is not a promise of income.</span></p>
    </div>
   </div>
@@ -817,11 +821,12 @@ def jsonld():
       'totalTime': 'PT2M', 'estimatedCost': {'@type': 'MonetaryAmount', 'currency': 'USD', 'value': '0'},
       'step': [{'@type': 'HowToStep', 'position': i + 1, 'name': t, 'text': d, 'url': f'{URL}#step-{i + 1}'} for i, (t, d) in enumerate(STEPS)]},
      prenet,
-     {'@type': 'DigitalDocument', '@id': URL + '#presentation', 'name': 'PRENET Business Presentation (PDF)',
-      'description': "PRENET's own business presentation in 23 slides: why PRENET builds the community first, the four structures "
-                     "(Matrix, Global Line, Unilevel and Binary), and what is coming, such as NEX Generation Systems.",
+     {'@type': 'DigitalDocument', '@id': URL + '#presentation', 'name': 'PRENET Presentation: Infinite Worlds and NEX Generation Systems (PDF)',
+      'description': "PRENET's newest presentation in 30 slides (13 December 2026): why PRENET builds the community first, the 4 Sleeping Giants "
+                     "(Matrix, Unilevel, Powerline and Binary), and its first project, NEX Generation Systems: the AI workspace, templates, "
+                     "the NEX Generation Systems University and the Global Gallery.", 'datePublished': '2026-12-13',
       'url': SITE + PDF, 'encodingFormat': 'application/pdf', 'inLanguage': 'en', 'creator': {'@id': URL + '#prenet'},
-      'thumbnailUrl': SITE + '/prenet/img/prenet-presentation-slide-01-1280.webp', 'isPartOf': {'@id': URL + '#webpage'}},
+      'thumbnailUrl': SITE + '/prenet/img/prenet-nex-slide-01-1280.webp', 'isPartOf': {'@id': URL + '#webpage'}},
      {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'MTG TRIBE', 'publisher': {'@id': SITE + '/#tribe'}},
      {'@type': 'Person', '@id': SITE + '/altruva/#mtg', 'name': 'MTG', 'alternateName': ['MusaTheGiant', 'Musa the Giant'],
       'jobTitle': 'Your Digital Architect', 'url': 'https://www.musathegiant.com', 'image': SITE + '/assets/tribe/mtg-photo-720.jpg?v=2',
@@ -839,8 +844,9 @@ def sitemap_url():
                  f'<video:publication_date>{v["uploaded"]}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>' for v in VIDS.values() if not v.get('page'))
     return (f'<url><loc>{URL}</loc><lastmod>{MODIFIED}</lastmod><image:image><image:loc>{SITE}/prenet/img/og-prenet-guide.jpg</image:loc>'
             f'<image:title>What is PRENET? One registration, four structures</image:title></image:image>'
-            f'<image:image><image:loc>{SITE}/prenet/img/prenet-presentation-slide-01-1280.webp</image:loc><image:title>PRENET Business Presentation (PDF)</image:title></image:image>{vs}</url>'
-            f'\n<url><loc>{SITE}{PDF}</loc><lastmod>{MODIFIED}</lastmod></url>')
+            f'<image:image><image:loc>{SITE}/prenet/img/prenet-nex-slide-01-1280.webp</image:loc><image:title>PRENET Presentation: Infinite Worlds and NEX Generation Systems (PDF)</image:title></image:image>{vs}</url>'
+            f'\n<url><loc>{SITE}{PDF}</loc><lastmod>{MODIFIED}</lastmod></url>'
+            f'\n<url><loc>{SITE}{PDF_OLD}</loc><lastmod>{MODIFIED}</lastmod></url>')
 
 if __name__ == '__main__':
     out = page()

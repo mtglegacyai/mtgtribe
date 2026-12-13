@@ -501,6 +501,7 @@ main{overflow-x:clip}
   border:1px solid rgba(245,192,42,.55);color:#ffe29a;font-weight:800;font-size:.78rem;white-space:nowrap}
 .pres-t{min-width:0}
 .pres-l{margin:0 0 14px;color:var(--soft)}
+.pres-o{margin:14px 0 0;font-size:.92rem;color:var(--soft)}.pres-o a{color:var(--gold,#ffd955);font-weight:700}
 .pres-k{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
 .pres-k li{display:flex;gap:10px;align-items:flex-start;color:var(--soft);font-size:.97rem;line-height:1.5}
 .pres-k li span:last-child{min-width:0;padding-top:3px}

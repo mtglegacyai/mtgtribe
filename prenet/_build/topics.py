@@ -27,7 +27,7 @@ SITE, REF, esc, a = B.SITE, B.REF, B.esc, B.a
 ic, tick, badge, sh = G.ic, G.tick, G.badge, G.sh
 PREVIEW = os.environ.get('PN_PREVIEW') == '1'
 PUBLISHED = '2026-12-11'
-MODIFIED = '2026-12-12'
+MODIFIED = '2026-12-13'
 GUIDE = '/prenet/what-is-prenet/'
 CLAIM = G.CLAIM
 LOGIN = G.LOGIN
@@ -336,7 +336,7 @@ PAGES['global-line-matrix'] = dict(
   ('What is the PRENET Matrix?', 'The Matrix is one of the four PRENET structures: three places under each member, filled level by level by the people '
    'you invite and by people placed from above. PRENET\'s back office shows it as a 3x3 matrix.'),
   ('What does 3x3 mean in the PRENET Matrix?', "Three places under each member. PRENET's back office labels the Matrix 3x3, and PRENET's roadmap "
-   'counts its levels as 3, 9, 27 and 81.'),
+   "counts its levels as 3, 9, 27 and 81. PRENET's newest presentation (13 December 2026) draws it 3 wide and 10 levels deep."),
   ('What is spillover in PRENET?', G.FAQ[6][1]),
   ('Do I get paid from the Global Line or the Matrix?', 'No. Inside PRENET there are no payouts, and signing up is not a promise of income. The '
    'structures count your team. Partner projects that connect later have their own terms, and you decide whether you opt in.'),
@@ -392,47 +392,84 @@ PAGES['global-line-matrix']['body'] = (
 # ---- 4. NEX Generation Systems
 PAGES['nex-generation-systems'] = dict(
  lang='en', name='NEX Generation Systems', crumb='NEX Generation Systems',
- title="NEX Generation Systems: PRENET's First Project, The AI Workspace",
- desc=("What NEX Generation Systems is (also searched as Next Generation Systems): PRENET's Phase 1 project, an AI workspace in preparation, "
-       'what it is meant to do, how it connects to PRENET, and what is not public yet.'),
+ title="NEX Generation Systems: The AI Workspace, University And Global Gallery",
+ desc=("What NEX Generation Systems is (also searched as Next Generation Systems): PRENET's Phase 1 project, an AI workspace with templates, "
+       'the NEX Generation Systems University and the Global Gallery, from PRENET\'s newest presentation (13 December 2026).'),
  h1="What Is NEX Generation Systems? <span class=\"g\">PRENET's First Project, Explained</span>", tag='Project Explained',
  answer=('<b>NEX Generation Systems is the first project PRENET names: an AI workspace in preparation, where you describe what you need in everyday '
-         'words and an AI Director picks the right AI tools to write, design and make videos.</b> It is Phase 1 on PRENET\'s roadmap, it activates '
-         'the Matrix, and it opens only for members who opt in. Its prices, terms and launch date are not public yet.'),
+         'words and an AI Director picks the right AI tools to write, design and make videos.</b> PRENET\'s newest presentation (13 December 2026) '
+         'adds templates, the NEX Generation Systems University for learning AI and digital skills by doing, and a Global Gallery with creative '
+         'challenges. It is Phase 1 on PRENET\'s roadmap, it activates the Matrix, and it opens only for members who opt in. Its prices and terms '
+         'are not public yet.'),
  acts=f'{claim()}<a class="alt" href="#known">{ic("info")}What Is Known, And What Is Not</a>',
  vis=('<div class="tvis card nexv" aria-hidden="true"><p class="vt"><span class="gnum">1</span>Phase 1 · Matrix Activated</p>' + G.struct_svg('matrix')
       + '<p class="nx-n">NEX Generation Systems</p><p class="vk">An AI workspace in preparation</p></div>'),
- menu=[('spark', 'What It Will Do', 'what'), ('net', 'How It Connects', 'phase'), ('info', 'Known And Not Yet', 'known'), ('help', 'FAQ', 'faq')],
+ menu=[('spark', 'What It Will Do', 'what'), ('book', 'NEX University', 'university'), ('award', 'Global Gallery', 'gallery'), ('globe', 'More Worlds', 'universe'),
+       ('net', 'How It Connects', 'phase'), ('info', 'Known And Not Yet', 'known'), ('help', 'FAQ', 'faq')],
  faq=[
   ('What is NEX Generation Systems?', G.FAQ[10][1]),
   ('Is it NEX Generation Systems or Next Generation Systems?', 'PRENET writes it NEX Generation Systems, often shortened to NEX Generation. Many '
    'people search for it as Next Generation Systems: it is the same project.'),
-  ('When does NEX Generation Systems launch?', "PRENET has not announced a date yet (11 December 2026). It is the project of Phase 1, the first of the "
-   "four phases on PRENET's roadmap."),
+  ('When does NEX Generation Systems launch?', G.FAQ[[q for q, _ in G.FAQ].index('When Does NEX Generation Systems Launch?')][1]),
+  ('What is the NEX Generation Systems University?', "A way to learn AI and new digital tools by using them, shown in PRENET's presentation of 13 December "
+   '2026: interactive guidance, hands-on practice and learning journeys such as artificial intelligence, social media, influencer marketing, blockchain '
+   'and trading education. Its motto: learn the future by using it.'),
+  ('Does the NEX University use real money for trading practice?', "No. PRENET's presentation says its trading simulations use virtual funds: real "
+   'learning, no real money involved.'),
+  ('What is the NEX Global Gallery?', "A place in NEX Generation Systems to share your creations with the international PRENET community, discover what "
+   'others make and vote for your favourites, with creative challenges for recognition and prizes. Prizes and eligibility follow each competition\'s rules.'),
   ('Does NEX Generation Systems cost money?', 'PRENET has not published its prices or conditions yet. Registering with PRENET is free, and each partner '
    'project comes with its own terms, which you can read before you decide to opt in.'),
   ('Do I have to join NEX Generation Systems?', 'No. Each project opens by opt-in only: nothing opens for you without your yes.'),
   ('What comes after NEX Generation Systems?', 'AURIVA in Phase 2, which activates the Unilevel, PAIOS in Phase 3, which activates the Powerline, '
    "and a future project in Phase 4, which activates the Binary (PRENET's roadmap, 5 December 2026)."),
  ],
- sources=[("PRENET's business presentation (23 slides): NEX Generation Systems, NEX University and the NEX competition platform", G.PDF),
+ sources=[("PRENET's newest presentation, Infinite Worlds and NEX Generation Systems (30 slides, 13 December 2026)", G.PDF),
+          ("PRENET's business presentation (23 slides): NEX Generation Systems, NEX University and the NEX competition platform", G.PDF_OLD),
           ("PRENET's official videos: the 6:48 What Is PRENET explainer (its NEX example) and the 10:10 film One Community. Infinite Worlds.", None),
           ("PRENET's roadmap slide, The 4 Sleeping Giants (5 December 2026)", None)],
 )
 _known = ''.join(f'<li>{tick()}<span>{t}</span></li>' for t in (
  'It is the first project PRENET names, and the project of Phase 1.', 'It activates the Matrix, one of your four structures.',
- 'It is an AI workspace in preparation, with an AI Director.', 'It is separate from PRENET, and it opens by opt-in only.'))
+ 'It is an AI workspace in preparation, with an AI Director and templates.', 'It includes a University and a Global Gallery with creative challenges.',
+ 'It is planned for Q4 2026 to Q1 2027, after PRENET\'s international launch.', 'It is separate from PRENET, and it opens by opt-in only.'))
 _open = ''.join(f'<li><span class="q" aria-hidden="true">?</span><span>{t}</span></li>' for t in (
- 'Its prices and conditions.', 'Its launch date.', 'Its full list of tools and features.'))
+ 'Its prices and conditions.', 'Its exact launch date.', 'The full details of each tool, course and challenge.'))
+def slide(n, alt):
+    src = lambda w: a(f'/prenet/img/prenet-nex-slide-{n}-{w}.webp')
+    return (f'<figure class="slide rv"><img src="{src(960)}" srcset="{src(640)} 640w, {src(960)} 960w, {src(1280)} 1280w" sizes="(max-width:860px) 92vw, 820px" '
+            f'width="1280" height="720" loading="lazy" decoding="async" alt="{esc(alt)}"><figcaption>{ic("file")}From PRENET\'s presentation, 13 December 2026</figcaption></figure>')
+PAGES['nex-generation-systems']['slides'] = [('19', 'NEX Generation Systems: your AI team in one workspace'), ('22', 'NEX Generation Systems University'),
+                                            ('25', 'The NEX Global Gallery'), ('28', 'PRENET: the expanding universe of opt-in projects')]
 PAGES['nex-generation-systems']['body'] = (
  section('what', 'spark', 'What Will NEX Generation Systems Do?',
-   '<p class="lead rv"><b>One place to create with AI, in everyday words.</b> This is how PRENET\'s presentation and its official film describe it.</p>'
-   + cards([('spark', 'An AI Director', 'You describe what you need, in your own words. The AI Director picks the right AI tools and agents for the job.'),
-            ('file', 'Write And Design', 'Emails, flyers, social media posts and presentations.'),
-            ('video', 'Build And Film', 'Websites, images and videos.'),
-            ('play', 'From Your Phone', "PRENET's official film shows NEX Generation as a way to create with AI from your phone."),
-            ('book', 'NEX University', "Learning by doing, shown in PRENET's business presentation."),
-            ('award', 'A Competition Platform', "A NEX competition platform for creators, also in PRENET's presentation.")]))
+   '<p class="lead rv"><b>Turn an idea into something you can use.</b> Describe what you need in everyday language, and NEX Generation Systems is '
+   'being built to help you. This is how PRENET\'s newest presentation (13 December 2026) describes it.</p>'
+   + cards([('file', 'Create', 'Write emails, flyers and social posts, develop presentations, and make images or videos.'),
+            ('layers', 'Get Organized', 'Bring your documents, projects and daily tasks into one workspace.'),
+            ('book', 'Learn By Doing', 'Get guidance as you use new technology and work on real projects.'),
+            ('spark', 'Your AI Team', 'Tell NEX what you want to achieve. Its AI Director picks the right tools and agents, then coordinates the work for you.'),
+            ('grid', 'Templates And Ideas', 'Choose an idea, personalize it, and let AI help you bring it to life. You do not need to be an expert to start.'),
+            ('play', 'From Your Phone', "PRENET's official film shows NEX Generation as a way to create with AI from your phone.")])
+   + slide('19', 'Meet your NEX Generation Systems team: one workspace, all your AI tools working together, with workspaces for presentations, websites, images, projects and video'))
+ + section('university', 'book', 'What Is The NEX Generation Systems University?',
+   '<p class="lead rv"><b>Learn the future by using it.</b> New technology moves quickly, and for many people the hardest part is knowing where to begin. '
+   'The University is PRENET\'s answer: interactive guidance, hands-on practice and learning that adapts to each person.</p>'
+   + cards([('spark', 'Five Pillars', 'Artificial intelligence, digital creativity, technology exploration, practical challenges and your personal learning journey.'),
+            ('users', 'Choose Your Journey', 'Learning paths such as artificial intelligence, social media, influencer marketing, blockchain and trading education. Your interests, your pace.'),
+            ('award', 'Learn. Play. Compete.', 'Interactive challenges, rankings and achievements. The trading simulations use virtual funds: no real money involved.')])
+   + slide('22', 'NEX Generation Systems University: learn the future by using it, with artificial intelligence, digital creativity, technology exploration, practical challenges and a personal learning journey'), band=True)
+ + section('gallery', 'award', 'What Is The NEX Global Gallery?',
+   '<p class="lead rv"><b>Your creativity, a global audience.</b> Create with NEX, share your work with the international PRENET community, '
+   'discover what others make and vote for your favourites.</p>'
+   + cards([('file', 'Create', 'Use NEX to create videos, images, music and solutions.'),
+            ('users', 'Share And Vote', 'Show your work in the gallery, discover other creators and vote for your favourites.'),
+            ('award', 'Compete', 'Take part in creative challenges for recognition and prizes. Prizes and eligibility follow each competition\'s rules.')])
+   + slide('25', 'The Global Gallery in NEX Generation Systems: discover, share, vote, win. A world of creativity, connected.'))
+ + section('universe', 'globe', 'What Comes After NEX? The Expanding Universe',
+   '<p class="lead rv"><b>One community, more worlds.</b> PRENET\'s presentation shows more areas opening through your PRENET dashboard, each by opt-in: '
+   'NEX Generation Systems, gaming and entertainment, and health and lifestyle. You choose the ones that match your interests and goals.</p>'
+   + slide('28', 'The Expanding Universe: NEX Generation Systems, gaming and entertainment, and health and lifestyle, each opened by opt-in from the PRENET dashboard'), band=True)
  + section('phase', 'net', 'How Does NEX Connect To PRENET?',
    '<p class="lead rv"><b>You opt in, and NEX builds on the structure you already have in PRENET.</b> PRENET calls this mirroring, and its official explainer '
    'uses NEX Generation Systems as the example. On the roadmap, the 4 Sleeping Giants, NEX is Phase 1: it wakes up your Matrix.</p>'
@@ -443,7 +480,7 @@ PAGES['nex-generation-systems']['body'] = (
  + section('known', 'info', 'What Is Known, And What Is Not Public Yet?',
    '<div class="duo"><div class="card rv l"><h3 class="ph">' + ic('check') + 'Known Today</h3><ul class="kn">' + _known + '</ul></div>'
    '<div class="card rv r"><h3 class="ph">' + ic('clock') + 'Not Public Yet</h3><ul class="kn">' + _open + '</ul></div></div>'
-   + note('Checked on 11 December 2026. I add the details here as soon as PRENET shares them.'))
+   + note('Checked on 13 December 2026, with PRENET\'s newest presentation. I add the details here as soon as PRENET shares them.'))
 )
 
 # ------------------------------------------------------------------ what every page shares
@@ -471,6 +508,7 @@ def related_guide():
     return section('more', 'book', 'More PRENET Guides', '<p class="lead rv"><b>One question each, answered in full.</b></p>' + related('guide'))
 
 CSS = """
+.slide{margin:22px auto 0;max-width:860px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#050a1e}.slide img{display:block;width:100%;height:auto}.slide figcaption{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:.85rem;color:var(--soft)}.slide figcaption .ic{width:16px;height:16px}
 @media (max-width:400px){.cta{white-space:normal;text-align:center}}
 .tp3{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .tp3 .ct,.checks .ct{margin:10px 0 6px;font-size:1.06rem;line-height:1.3}.checks .ct{margin-top:0}
@@ -703,13 +741,16 @@ def page(slug):
 
 def sitemap_urls():
     x = lambda t: html.escape(t, quote=False)
+    def imgs(s):    # the slides a page shows (NEX Generation Systems, PRENET's presentation of 13 Dec 2026), so image search finds them
+        return ''.join(f'<image:image><image:loc>{SITE}/prenet/img/prenet-nex-slide-{n}-1280.webp</image:loc><image:title>{x(t)}</image:title></image:image>'
+                       for n, t in PAGES[s].get('slides', []))
     def vids(s):    # the videos this page holds alone (the guide's own videos stay listed on the guide)
         return ''.join(f'<video:video><video:thumbnail_loc>{SITE}/prenet/img/{v["cover"]}-cover-1280.webp</video:thumbnail_loc><video:title>{x(v["name"])}</video:title>'
                        f'<video:description>{x(v["desc"])}</video:description><video:content_loc>{B.MEDIA}{v["file"]}</video:content_loc><video:duration>{v["sec"]}</video:duration>'
                        f'<video:publication_date>{v["uploaded"]}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>'
                        for k, v in G.VIDS.items() if k in PAGES[s].get('videos', []))
     return '\n'.join(f'<url><loc>{u(s)}</loc><lastmod>{MODIFIED}</lastmod><image:image><image:loc>{SITE}{OG}</image:loc>'
-                     f'<image:title>{x(PAGES[s]["name"])}</image:title></image:image>{vids(s)}</url>' for s in ORDER)
+                     f'<image:title>{x(PAGES[s]["name"])}</image:title></image:image>{imgs(s)}{vids(s)}</url>' for s in ORDER)
 
 def preview_copy(out, title):
     """The private preview: the guide's own preview rules (relative assets, absolute links, no page wrapper)."""

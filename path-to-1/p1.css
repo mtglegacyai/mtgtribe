@@ -103,6 +103,7 @@ main{max-width:1180px;margin:0 auto;padding:22px var(--gut) 10px;display:grid;ga
 .stat .v{font-weight:800;color:var(--ink);font-size:16px}
 .supbar{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:6px}
 .supbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--hi))}
+.stat .out{display:block;margin-top:4px;font-size:12px}
 .blk h4{margin:0 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
 .blk.r h4{color:var(--dn)}
 .blk ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}

@@ -1,4 +1,4 @@
-/* Path to $1 Radar (mtgtribe.com/path-to-1). Research facts: 13 Dec 2026. Live prices: CoinGecko public API, read in the visitor's browser every 60 seconds.
+/* Path to $1 Radar (mtgtribe.com/path-to-1). Research facts: 13 Dec 2026 (fixed supply coins only). Live prices: CoinGecko public API, read in the visitor's browser every 60 seconds.
    If CoinGecko cannot be reached, the page shows the dated research snapshot below and says so. */
 'use strict';
 const CG = 'https://api.coingecko.com/api/v3';
@@ -11,39 +11,41 @@ const PICKS = [
    lift: ['Apps launching on its privacy tech, where data stays private but can still be proven', 'Most of the airdrop selling is behind it: the thaw ended on 4 Dec 2026', 'Wider exchange listings and the Cardano community behind it'],
    hold: ['7.4 billion NIGHT are still not circulating, so more coins can reach the market', 'About 2.5 billion airdrop coins were still unclaimed in mid September'],
    cg: 'https://www.coingecko.com/en/coins/midnight-3' },
- { id: 'plasma', sym: 'XPL', name: 'Plasma', tag: 'Stablecoin payments chain backed by Bitfinex and Tether (launched Sep 2025)', cap: 'none',
-   snap: { p: 0.02554, circ: 4.989e9, sup: 10e9, ath: 1.68 },
-   lift: ['Built for sending dollar stablecoins cheaply, a market Tether leads', 'Fees from its Plasma One card and app are meant to fund buybacks', 'It traded at $1.68 at its peak, so $1 has happened before'],
-   hold: ['No top limit on coins: new XPL keep being created', '227.78 million XPL unlock on 25 Dec 2026'],
-   cg: 'https://www.coingecko.com/en/coins/plasma' },
  { id: 'plume', sym: 'PLUME', name: 'Plume', tag: 'Real world assets chain for loans, credit and funds (launched Jan 2025)', cap: 'max',
    snap: { p: 0.00817, circ: 7.03e9, sup: 10e9 },
    lift: ['Money in its vaults reached $159.7M, 2.4 times more than in October 2025', 'Partners such as a Figure credit vault and a Jupiter link bring in new users', 'Tokenised real world assets are one of the fastest growing parts of crypto'],
    hold: ['It needs the biggest jump of the seven, about 120 times', 'Its own dollar coin, pUSD, briefly fell to 89.5 cents'],
-   cg: 'https://www.coingecko.com/en/coins/plume' }
-,
+   cg: 'https://www.coingecko.com/en/coins/plume' },
  { id: 'hyperlane', sym: 'HYPER', name: 'Hyperlane', tag: 'Links 170+ blockchains together (launched Apr 2025)', cap: 'max',
    snap: { p: 0.0327, circ: 338.17e6, sup: 1e9, ath: 0.6641, rank: 984 },
    lift: ['Connects more than 170 blockchains so apps can move tokens and messages between them', 'Anyone can plug in a new chain without asking, so it grows as new chains launch', 'Only 1 billion coins, so $1 means a $1 billion network, tiny next to XRP'],
    hold: ['Very small today, about $11 million, so prices can swing hard', 'About 660 million HYPER are still to come out'],
    cg: 'https://www.coingecko.com/en/coins/hyperlane' },
- { id: 'nillion', sym: 'NIL', name: 'Nillion', tag: 'Private computing and hidden trade orders (launched Mar 2025)', cap: 'none',
-   snap: { p: 0.03626, circ: 562.196e6, sup: 1.012e9, ath: 0.8971, rank: 694 },
-   lift: ['Lets data and trade orders stay hidden on chain until a set condition is met', 'Privacy is a growing theme in crypto, the same space as Midnight', 'About 1 billion coins, so $1 means a network of about $1 billion'],
-   hold: ['No top limit on coins: new NIL can be created', 'In November 2026 Nillion warned about fake accounts asking for wallet access, so use only its official links'],
-   cg: 'https://www.coingecko.com/en/coins/nillion' },
- { id: 'lagrange', sym: 'LA', name: 'Lagrange', tag: 'Proof network that checks AI and blockchain work (launched mid 2025)', cap: 'none',
-   snap: { p: 0.0285, circ: 374.086e6, sup: 1e9, ath: 1.72, rank: 1001 },
-   lift: ['Makes zero knowledge proofs, so AI and blockchain results can be checked without trusting anyone', 'Network fees may fund buybacks of LA', 'It traded at $1.72 at its peak, so $1 has happened before'],
-   hold: ['About 4% new LA are created every year', 'Very small today, about $11 million, and about 626 million LA are still to come out'],
-   cg: 'https://www.coingecko.com/en/coins/lagrange' },
  { id: 'walrus-2', sym: 'WAL', name: 'Walrus', tag: 'Data storage for AI, built by the makers of Sui (launched Mar 2025)', cap: 'max',
    snap: { p: 0.0195, circ: 2.724e9, sup: 5e9, ath: 0.7592, rank: 357 },
    lift: ['Built by Mysten Labs, the team that made the Sui blockchain', 'Stores big files and AI data on chain; Lighthouse expanded its Walrus link in November 2026', 'A hard limit of 5 billion coins, so no new WAL beyond that'],
    hold: ['About 2.3 billion of its 5 billion WAL are still to come out', 'It is 97% below its peak of $0.76'],
-   cg: 'https://www.coingecko.com/en/coins/walrus-2' }
+   cg: 'https://www.coingecko.com/en/coins/walrus-2' },
+ { id: 'falcon-finance-ff', sym: 'FF', name: 'Falcon Finance', tag: 'Synthetic dollar USDf, backed by crypto and tokenised assets (launched Sep 2025)', cap: 'max',
+   snap: { p: 0.0430, circ: 3.749e9, sup: 10e9, ath: 0.7708, rank: 162 },
+   lift: ['Runs USDf, a dollar coin people mint against crypto and tokenised real world assets', 'Already a top 200 coin, worth about $161 million today', 'A fixed top limit of 10 billion FF, so no new coins beyond that'],
+   hold: ['A trader reported about 203 million FF unlocking on 29 Dec 2026 (not confirmed)', 'It fell about 54% in the week to 11 Dec 2026, and Upbit put it on a short term caution list on 9 Dec'],
+   cg: 'https://www.coingecko.com/en/coins/falcon-finance-ff' },
+ { id: 'zerobase', sym: 'ZBT', name: 'ZEROBASE', tag: 'Network that makes zero knowledge proofs (launched Oct 2025)', cap: 'max',
+   snap: { p: 0.04761, circ: 331.237e6, sup: 1e9, ath: 1.03, rank: 814 },
+   lift: ['Its provers make zero knowledge proofs, so results can be checked without showing private data', 'Only 1 billion ZBT, so $1 means a $1 billion network', 'It traded at $1.03 at its peak, so $1 has happened before'],
+   hold: ['Very small today, about $16 million, and about two thirds of ZBT are still to come out', 'Top wallets were reported to hold about 44%, and the Ourbit exchange removed ZBT in late October 2026'],
+   cg: 'https://www.coingecko.com/en/coins/zerobase' },
+ { id: 'solayer', sym: 'LAYER', name: 'Solayer', tag: 'Fast chain plus the Solayer Pay app and Visa card (launched Feb 2025)', cap: 'max',
+   snap: { p: 0.03497, circ: 210e6, sup: 1e9, ath: 3.39, rank: 1230 },
+   lift: ['Solayer Pay and its Visa card let people spend dollar stablecoins in shops and online', 'Since October 2026 the app takes stablecoin deposits from five chains into one balance', 'Only 1 billion LAYER, and it traded at $3.39 at its peak'],
+   hold: ['Very small today, about $7 million, and about 790 million LAYER are still to come out', 'It is about 99% below its peak price'],
+   cg: 'https://www.coingecko.com/en/coins/solayer' }
 ];
 const OUT = [
+ { id: 'plasma', sym: 'XPL', name: 'Plasma', why: 'No top limit on coins: new XPL keep being created', snap: { p: 0.02554, sup: 10e9 } },
+ { id: 'nillion', sym: 'NIL', name: 'Nillion', why: 'No top limit on coins: new NIL can be created', snap: { p: 0.03626, sup: 1.012e9 } },
+ { id: 'lagrange', sym: 'LA', name: 'Lagrange', why: 'No top limit on coins: about 4% new LA are created every year', snap: { p: 0.0285, sup: 1e9 } },
  { id: 'starknet', sym: 'STRK', name: 'Starknet', why: 'Launched Feb 2024, before the April 2024 halving', snap: { p: 0.03771, sup: 10.199e9 } },
  { id: 'sei', sym: 'SEI', name: 'Sei', why: 'Launched 2023, before the April 2024 halving', snap: { p: 0.03011, sup: 10e9 } },
  { id: 'sonic', sym: 'S', name: 'Sonic', why: 'The old Fantom coin (2018) under a new name', snap: { p: 0.02461, sup: 4.706e9 } },
@@ -66,7 +68,7 @@ const REF = [
  { id: 'bitcoin', sym: 'BTC', name: 'Bitcoin', snap: { p: 48547.29 } }
 ];
 const DATES = [
- { d: '2026-12-25', sym: 'XPL', t: 'Plasma unlock: 227.78 million XPL', s: 'About 4.6% more XPL can reach the market on Christmas Day. Unlocks often bring selling.' },
+ { d: '2026-12-29', sym: 'FF', t: 'Falcon Finance unlock: about 203 million FF', s: 'Reported by a trader, not confirmed by Falcon. About 5.4% more FF could reach the market. Unlocks often bring selling.' },
  { d: '2027-03-01', sym: 'NIGHT', approx: true, t: 'Midnight airdrop claims close (early March)', s: 'About 2.5 billion NIGHT were still unclaimed in mid September. What happens to coins nobody claims matters for supply.' }
 ];
 
@@ -141,7 +143,7 @@ function render() {
    <div class="stats">
     <div class="stat"><div class="l">Value today</div><div class="v">${money(c.mc)}</div></div>
     <div class="stat"><div class="l">Value at $1</div><div class="v">${money(atOne)}</div></div>
-    <div class="stat"><div class="l">Coins out now</div><div class="v">${count(c.circ)} of ${count(c.sup)}${c.cap === 'none' ? '<small class="mu"> (no top limit)</small>' : ''}</div>${inPct != null ? `<div class="supbar" aria-hidden="true"><i style="width:${inPct.toFixed(0)}%"></i></div>` : ''}</div>
+    <div class="stat"><div class="l">Max supply (fixed)</div><div class="v">${count(c.sup)}</div>${inPct != null ? `<div class="supbar" aria-hidden="true"><i style="width:${inPct.toFixed(0)}%"></i></div><small class="mu out">${count(c.circ)} out now</small>` : ''}</div>
     <div class="stat"><div class="l">Highest price ever</div><div class="v">${athLine}</div></div>
    </div>
    ${vsXrp ? `<p style="margin:0;font-size:14px">At $1, ${esc(c.name)} would be worth about <b>${vsXrp >= 0.95 ? (vsXrp).toFixed(1) + ' times' : Math.round(vsXrp * 100) + '%'}</b> of XRP's size today.</p>` : ''}

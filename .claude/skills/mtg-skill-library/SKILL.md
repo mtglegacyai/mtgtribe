@@ -31,7 +31,8 @@ Read the files for the job before starting, and check the work against them befo
 | Job | Read |
 |---|---|
 | Any words: scripts (V3 lines), page copy, captions, post descriptions, prospect messages, PDF guides, emails | `references/voice-pass.md` |
-| A website page or section, a dashboard, a calculator, a flyer, a cover, a thumbnail, a social preview | `references/design-review.md` |
+| A website page or section, a dashboard, a calculator, a flyer, a cover, a thumbnail, a social preview | `references/design-review.md` (pages and apps: also `motion-feel.md`) |
+| Animation, buttons, menus, tabs, drawers, course and web apps, anything that must feel good on a phone | `references/motion-feel.md` + `design-review.md` |
 | Landing page, sales page, sales letter, order form, offer, pricing, any page whose job is a sign-up or a sale | `references/conversion-copy.md` + `design-review.md` (Persuade mode) + `voice-pass.md` |
 | Adverts and video ads (Meta, TikTok, YouTube, Google), ad hooks and angles | `references/conversion-copy.md` (Ads) + `references/video-story.md` (first three seconds) |
 | Video sales letter (VSL), sales video | `references/video-story.md` + `references/conversion-copy.md`; the floor stays mtg-promo-video's sales edition (Explainer 6) |
@@ -74,13 +75,16 @@ Do all of it, in this order, and do not make him repeat any of it.
    and anything that needs his OK (running outside code, HeyGen credits, a change to a live site).
 10. **Commit on the working branch** and push it (never live without his approval), so the next session has it.
     After a few new entries, give him a fresh package of this skill to install in his account
-    (`scripts/package.sh`), so it works in his other projects too.
+    (`scripts/package.sh`), so it works in his other projects too. It makes two zips: the skill on its own (for
+    Customize > Skills > + > Create skill > Upload a skill) and the skill wrapped as a plugin (for the newer Plugins page:
+    Add > Upload plugin, the route MTG's account shows since 27 Nov 2026). Send both; he uses the one his screen offers.
 
 ## Library index
 
 | # | Source video (date sent) | What we kept, and where |
 |---|---|---|
 | 001 | "5 Claude skills to get ahead of 99%" reel, 59 s (25 Nov 2026) | Impeccable: `design-review.md`. Stop Slop: `voice-pass.md`. Marketing Skills: `conversion-copy.md`, `ai-search.md`. Herk Edit Kit and HyperFrames: `video-story.md`. Details and verdicts: `sources.md` #001 |
+| 002 | "Top 3 Claude Code Skills for Non-Designers" reel, 61 s (13 Dec 2026) | Emil Kowalski's skills: `motion-feel.md`. Taste Skill: `design-review.md` (Show the real thing) and `motion-feel.md` (motion budget). Impeccable: already in #001. Details: `sources.md` #002 |
 
 ## Tools tested with MTG's OK (26 Nov 2026)
 

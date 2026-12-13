@@ -29,6 +29,13 @@ When a library file is not enough, clone the upstream repo read-only (SKILL.md, 
 | Long explainer visuals | `nateherkai/herk-edit-kit` .claude/skills/video-storytelling |
 | Reels and shorts editing | herk-edit-kit .claude/skills/short-form-edit, docs/EDITING-PLAYBOOK.md |
 | HTML-to-video, motion blocks | `heygen-com/hyperframes` skills/hyperframes, registry/ |
+| Motion review, easing, durations, springs | `emilkowalski/skills` skills/emil-design-eng, skills/review-animations (STANDARDS.md) |
+| Phone feel (stuck hover, zoom on inputs, notch, tap delay) | emilkowalski/skills skills/mobile-native |
+| Cutting motion a page does not need | emilkowalski/skills skills/remove-animations |
+| Worst-case data, layout shift, interrupted animations | emilkowalski/skills skills/break-ui, skills/fix-layout-shift, skills/interrupt-ui |
+| Several elements moving together | emilkowalski/skills skills/choreograph |
+| Words that look AI-written on a web page | `Leonxlnx/taste-skill` skills/taste-skill/references/copy-tells.md |
+| Real photographs, real icons, real product screens | taste-skill references/photos.md, icons.md, cards.md |
 
 ## #001: "5 Claude skills to get ahead of 99%" (sent 25 Nov 2026)
 
@@ -81,3 +88,44 @@ screen.
 - HyperFrames 0.9.92: a silent 13.5 s vertical ClickBaitPays hook with two registry blocks (`headline-slam`,
   `cta-lockup`) edited for vertical; its checker passed after fixes; rendered in 41 s. Project kept in
   `tools/hyperframes/cbp-hook-test/`. Telemetry off, nothing published.
+
+## #002: "Top 3 Claude Code Skills for Non-Designers" (sent 13 Dec 2026)
+
+**The video:** vertical reel by InsiderForce (insiderforce.io), 61 s, 1080 x 1920. Animated captions over a white grid,
+each skill with a title card and a demo (a ChatGPT welcome screen, Emil Kowalski's X profile, a dental landing page, a
+Deadpool movie site, a finance app). Ends with "Comment HUMAN" for an ebook on making AI copy sound human, and "follow".
+
+**Transcript:** speech-to-text (faster-whisper) was blocked in this session on 13 Dec 2026 because it installs a package,
+so this is read from the captions burned into the frames (one frame a second). The captions appear to follow the
+voiceover word for word, but the audio itself was not checked.
+
+> 3 Claude Code skills that make you look like a designer. First, Taste Skill. AI interfaces all have the same tell:
+> same fonts, same gradients, same "a machine made this" energy. Taste Skill fixes the root cause. It gives Claude an
+> actual aesthetic opinion, so what comes out looks like a human designer. Second, Emil Kowalski's motion skill. Static
+> UIs feel flat because nothing moves, nothing responds. One command and Claude starts adding real motion: intentional
+> easing, animations that actually make sense, interfaces that feel alive. Third, Impeccable. Twenty commands covering
+> typography, colour, spacing, layout: "a complete design system handed to Claude at once". Run /polish before you ship
+> and Claude sweeps your entire UI, tightening every loose detail automatically. Comment "HUMAN" and I'll send you my
+> ebook, They Will Never Know AI Wrote It, a simple step-by-step guide to make AI copy sound 100% human. Make sure you
+> follow InsiderForce; the system only sends it to followers.
+
+**The projects** (read from source on 13 Dec 2026; none installed or run):
+
+| Project | Repo, licence, version read | What it really is | Verdict for MTG | Lives in |
+|---|---|---|---|---|
+| Taste Skill (Leon) | `Leonxlnx/taste-skill`, MIT, 952435f (27 Nov 2026), tasteskill 2.5.1. Logo matches the video's card | One large skill (about 1,600 files) that builds company websites from a brief: house rules, page plans by kind of business, copy rules, licensed photo search, a hero and moment "dealer", a motion layer, and a checker plus finish gate run in a real browser | **Medium, ideas only** | `design-review.md` (Show the real thing), `motion-feel.md` (motion budget) |
+| Emil Kowalski's skills | `emilkowalski/skills`, MIT, 8191efe (10 Dec 2026) | 22 text-only skills from a design engineer (Vercel, Linear): animation decisions, easing and speed numbers, motion review, phone-feel fixes, worst-case data and layout-shift checks. No scripts, no hooks | **High** | `motion-feel.md` |
+| Impeccable (Paul Bakaus) | `pbakaus/impeccable` | Already in the library since #001; its checker ran and its fixes went live on 26 Nov 2026 | **High, already in use** | `design-review.md` |
+
+**Caveats found (not in the video):**
+
+- Taste Skill's SKILL.md carries a Stop hook: wherever it is installed, it runs its own Node script at the end of every
+  reply. Its photo search calls Wikimedia Commons; its README carries paid sponsor slots. It needs Node 22 and Chrome.
+  Not installed; ask MTG before ever running any of it.
+- Taste Skill is built for company websites (cafes, shops, software firms) at desktop width; its "one section per screen"
+  and dealt layouts do not suit MTG's long phone guides. Its copy rules agree with ours (no em dashes, plain words) but ban
+  emoji bullets, which MTG's brand keeps.
+- Emil's skills are mostly written for React and Framer Motion; we kept the principles and numbers, which work in plain
+  CSS. His README links a newsletter; nothing to install.
+- The video calls Emil's skill one command; it is a set of 22 skills. It says Impeccable has twenty commands; version
+  4.10.0 has 24. "Makes you look like a designer" is the video's claim, not a tested result.

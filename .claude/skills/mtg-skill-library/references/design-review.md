@@ -31,12 +31,41 @@ An agent left to itself reaches for these again and again. Any one of them makes
 - Hard block shadows (`4px 4px 0`) or zero-offset glow halos. Real shadows have an offset and a soft blur.
 - A big-number hero (huge stat, small label, three supporting stats) as the default opening.
 - One identical fade-in on every section. Motion should be one considered moment, smooth, and respect reduced motion.
+  The page's motion budget, easing, speeds and phone fixes: `motion-feel.md`.
 - Section numbers (01, 02, 03) that carry no meaning. Real step numbers in a tutorial carry meaning and stay.
 - Monospace text as a "techy" costume. Keep it for code, addresses and data.
 - Browser defaults nobody styled: text selection colour, focus rings, scrollbars, link underline offset. Theming
   them from the palette is the cheapest sign that a page was built with care.
 - A small label above every heading (an "eyebrow"). Keep one only when it tells the visitor something they need.
 - A default system font as the headline voice. Our display font is chosen and loaded on purpose.
+
+## Show the real thing (from Taste Skill)
+
+Source: Taste Skill by Leon (MIT, `Leonxlnx/taste-skill` at 952435f, 27 Nov 2026, tasteskill 2.5.1), its house rules,
+copy, layout, photos and icons references. Its root idea, in our words: a page looks AI-made when nothing on it could
+only belong to this one offer. Fix the cause, not the styling.
+
+- **Real material on every screen.** MTG's own redacted back-office screens, his real dashboards, real coin logos and
+  exchange icons (the brand's own icon, never a drawn stand-in), real photographs. A generic dashboard mock, stock
+  "crypto" art (glowing coins, blue circuit boards) and drawn brand icons read as template. When a real screen exists,
+  show it at a size people can read, in the phone or laptop frame MTG already uses.
+- **Photographs, licensed and credited.** When MTG has none, use licensed photographs (Wikimedia Commons, Unsplash) of
+  the real thing (a Durban street, a phone with a wallet app open, people at a meetup), credited in one footer line, never
+  a caption under each picture. Never a photo of a person presented as a member or a customer: that would be a fake
+  testimonial.
+- **The first screen says what it is and for whom.** The main heading names the thing and the person it is for ("Bitcoin
+  Wealth explained for beginners", not "Your journey starts here"), with one hard fact on that screen (a number, a date,
+  a real requirement) and one main button.
+- **Every heading carries a noun**, so it means something on its own; every button is a verb and its object ("Open the
+  calculator", "Watch the 2-minute tour").
+- **Equal left and right edges.** Every section lines up on the same left and right content edges at every width.
+  Uneven edges are the quickest way a page looks assembled.
+- **One main action a screen**, and on a phone a slim bottom action bar is fine; no newsletter pop-ups, chat bubbles,
+  badge strips or back-to-top squares fighting it.
+- **Each section has one idea and its own picture.** Two sections in a row never share a picture or a layout, and no
+  fact is said twice on one page.
+- **Heroes carry the real subject** (the product's screen, MTG on camera, the actual card), not an abstract background
+  with text on it.
 
 ## Checks on the built page (look at it at 360 px and at desktop width)
 
@@ -127,3 +156,10 @@ in `--muted`. Lessons for the next fix:
   in menus and feature lists, drawn SVG icons in one consistent style still look more premium than emoji.
 - Its "kicker above a heading is always banned": softened to "only when it carries information", so existing pages
   are judged case by case, not rebuilt.
+- Taste Skill's "one section per screen" (every section exactly one or two screen heights, fixed by CSS): built for
+  company sites at 1440 px; it would break MTG's long step-by-step guides and FAQs on a phone. Taken only as "one idea a
+  section".
+- Taste Skill's scripts, dealers and finish gate (Node 22, Chrome, about 1,600 files, and a hook that runs its checker
+  after every reply): too heavy for our static sites, and its choices by dice clash with MTG's set style. Not installed.
+- Taste Skill's ban on emoji bullets and its "no caption under any image": MTG's brand emoji stay, and his tutorial
+  screenshots keep their step labels, because they teach.

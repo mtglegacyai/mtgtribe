@@ -301,7 +301,7 @@ window.renderAt=function(t){let seg=TL.find(s=>t>=s.start&&t<s.end)||TL[TL.lengt
  if(seg.scene=='streams')streams(p);
  if(seg.scene=='outro')outro(t,seg);else document.getElementById('rx').innerHTML='';
  document.querySelectorAll('.card').forEach((c,i)=>{const a=ease(p*4-i*.6);c.style.opacity=a;c.style.transform=`translateX(${(1-a)*80}px)`});
- const pc=seg.spoken?Math.min(1,(t-seg.start)/(seg.spoken-seg.start)):p;const words=seg.text.split(/(?<=[.!?:])\s+/);let acc=0,tot=seg.text.length,cur=words[0];for(const w of words){if(pc<=(acc+w.length)/tot){cur=w;break}acc+=w.length}const cp=document.getElementById('cap');cp.textContent=cur;cp.style.opacity=(seg.spoken&&t>seg.spoken+.4)?Math.max(0,1-(t-seg.spoken-.4)/.4):1;cp.style.left=seg.scene=='streams'?'1199px':'50%';cp.style.maxWidth=seg.scene=='streams'?'1180px':'1560px';
+ const pc=seg.spoken?Math.min(1,(t-seg.start)/(seg.spoken-seg.start)):p;const words=seg.text.split(/(?<=[.!?:])\s+/);let acc=0,tot=seg.text.length,cur=words[words.length-1];for(const w of words){if(pc<=(acc+w.length)/tot){cur=w;break}acc+=w.length}const cp=document.getElementById('cap');cp.textContent=cur;cp.style.opacity=(seg.spoken&&t>seg.spoken+.4)?Math.max(0,1-(t-seg.spoken-.4)/.4):1;cp.style.left=seg.scene=='streams'?'1199px':'50%';cp.style.maxWidth=seg.scene=='streams'?'1180px':'1560px';
  document.getElementById('prog').style.width=(t/TOTAL*100)+'%'};
 </script></body></html>"""
 

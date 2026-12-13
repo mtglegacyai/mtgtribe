@@ -36,7 +36,7 @@ const PICKS = [
    lift: ['Widely used to expose insider wallets in crypto investigations', 'About 79% of its coins are already out, so unlocks are small', 'Only 1 billion BMT, so $1 means a $1 billion network'],
    hold: ['Very small today, about $11 million, so prices can swing hard', 'No big product update since May 2025'],
    cg: 'https://www.coingecko.com/en/coins/bubblemaps' },
- { id: 'spark', sym: 'SPK', name: 'Spark', tag: 'Big lending and savings platform in the Sky family, the makers of the DAI dollar coin (launched Jun 2025)', cap: 'max',
+ { id: 'spark', sym: 'SPK', name: 'Spark', pin: 3, tag: 'Big lending and savings platform in the Sky family, the makers of the DAI dollar coin (launched Jun 2025)', cap: 'max',
    warn: 'Real business with buybacks, but only about a third of its coins are out so far.',
    snap: { p: 0.0130, circ: 3.586e9, sup: 10e9, ath: 0.1845, rank: 394 },
    lift: ['Billions of dollars are deposited with it, earning about $172 million a year in fees', 'Part of its revenue buys back SPK, and a vote has proposed burning about 204 million coins', 'Listed on Binance, Coinbase, OKX and Bybit'],

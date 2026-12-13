@@ -71,16 +71,38 @@ Every Sunday the "Canton CC Weekly Report" scheduled task:
    `git push origin main`. Then confirm the four URLs load and send MTG the "it is live" notification.
    If the push is still refused, do not work around it: notify MTG that the report is ready on its branch.
 
-## Posting pack (MTG, 22 Nov 2026)
+## Posting pack (MTG, 22 Nov 2026; platforms set 13 Dec 2026)
 
-With every report, give MTG the YouTube thumbnail (canton-weekly/DATE/poster.jpg), the WhatsApp link image (og.jpg), and the three
-images from `python3.12 tools/canton-weekly/social.py tools/canton-weekly/data/DATE.json` (MTG, 29 Nov 2026: square 1080x1080 for
-WhatsApp groups, Facebook and Status; X wide 1600x900 with nothing near the edges; X portrait 1080x1350), each sent as a file, plus the
-downloadable video.mp4 (full quality), and one copy-ready text block per platform: YouTube (title, description, tags), WhatsApp group,
-WhatsApp Status, X (under 280 characters) and Facebook. Also a YouTube
-title (under 70 characters), description and tags, a WhatsApp message and a WhatsApp Status caption. Lay every description
-out with pointing fingers and spaces as the "post descriptions" rule in `.claude/CLAUDE.md` shows: label, blank line,
-👉 link on its own line, blank line.
+MTG, 13 Dec 2026: "Please include compelling hooks/titles, descriptions, CTA, and links for TikTok, Instagram, Facebook, Pinterest,
+and YouTube all the time." So every weekly report ends with a posting pack, in his platform order (CLAUDE.md, 8 Dec 2026):
+
+1. **TikTok**, 2. **Pinterest**, 3. **Facebook**, 4. **Instagram**, 5. **YouTube**, then WhatsApp group, WhatsApp Status and X.
+
+**Thumbnails first, one for each platform, every week** (MTG, 13 Dec 2026: "And thumbnails for each social platform, all the
+time"): social.py also writes them numbered in his order to `/tmp/canton-social/DATE/pack/` (1 TikTok, 2 Pinterest, 3 Facebook
+Reels and feed, 4 Telegram Status, 5 Instagram, 6 YouTube, 7 WhatsApp, 8 X): send all of them as files. (Run `python3.12 tools/canton-weekly/social.py tools/canton-weekly/data/DATE.json` after thumb.py):
+TikTok, Facebook Reels and Instagram Reels cover `-vertical-1080x1920.jpg` (content inside the middle 3:4 for the Instagram grid);
+Pinterest pin `-pinterest-1000x1500.jpg`; Facebook feed and WhatsApp `-square.jpg`; YouTube thumbnail `poster.jpg`; link preview
+`og.jpg`; X `-x-1600x900.jpg` and `-x-portrait-1080x1350.jpg`; plus the full-quality video.mp4.
+
+**Then, per platform, in that order, each in its own plain-text code block:** a compelling hook or title (factual, this week's
+real news, no hype), the description, one clear CTA, the links laid out with pointing fingers (label, blank line, 👉 link, blank
+line: the "post descriptions" rule in `.claude/CLAUDE.md`, no trailing slash), MTG's full four-line signature, hashtags last.
+- **TikTok:** hook line for the first second of the video, a short caption, CTA "Full report: link in bio" (no clickable links in
+  TikTok captions, no earning or income words, no #MLM). Hashtags 4 to 6.
+- **Pinterest:** pin title (under 100 characters, search words first: "Canton Coin price analysis ..."), description of 2 to 3
+  sentences rich in search words, and the destination link (the report address).
+- **Facebook:** hook, short description with the 3 or 4 key points as ✔️ lines, CTA, report link and /cc link, signature, hashtags.
+- **Instagram:** hook, short caption with ✔️ lines, CTA "Tap the link in bio" (Instagram captions do not click), signature, hashtags (up to 10).
+- **YouTube:** title under 70 characters, description (summary, "In this report" emoji list, links with pointing fingers:
+  report, /cc, /cntn, WhatsApp group, Telegram, Facebook; chapters if known; risk line; signature), tags as one comma list.
+- WhatsApp group (greet the tribe first, CLAUDE.md), WhatsApp Status, X (under 280 characters).
+Check marks are always ✔️. No em or en dashes. Not financial advice, no income promises.
+**Copy and paste ready (MTG, 13 Dec 2026: "No need to say things like hook, title, just make it easy for me to copy and paste each one,
+without having to delete things"):** no labels such as "Hook:", "Title:", "Description:" or "Tags:" inside any code block. Each
+thing he pastes into its own box gets its own code block (YouTube: title, description, tags; Pinterest: title, description, link),
+with the platform and field named only as a heading outside the block. A TikTok, Facebook or Instagram caption is one block,
+starting straight with the hook line.
 
 ## Prices on the guides
 

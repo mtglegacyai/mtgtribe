@@ -7,8 +7,11 @@ Writes (default OUT_DIR /tmp/canton-social/DATE, never committed, the site does 
   canton-weekly-DATE-square.jpg              1080x1080  WhatsApp groups, Facebook post, WhatsApp Status
   canton-weekly-DATE-x-1600x900.jpg          1600x900   X (Twitter), wide, nothing near the edges so X never crops it
   canton-weekly-DATE-x-portrait-1080x1350.jpg 1080x1350 X on phones, shown big and uncropped
+  canton-weekly-DATE-vertical-1080x1920.jpg  1080x1920  TikTok cover, Facebook and Instagram Reels covers, Telegram and WhatsApp Status
+                                                        (everything inside the middle 3:4, y 240 to 1680, so the Instagram grid keeps it)
+  canton-weekly-DATE-pinterest-1000x1500.jpg 1000x1500  Pinterest pin (2:3)
 Same look as thumb.py (price, weekly move, hook, MTG's photo, the week's chart, the report address). Run after thumb.py,
-then send MTG these three with poster.jpg (YouTube) and og.jpg (link preview) in the posting pack.
+then send MTG the numbered files in OUT_DIR/pack/ (one thumbnail per platform, in his order) and og.jpg in the posting pack.
 """
 import sys, json, os, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -66,6 +69,27 @@ f'''<div class="frame"></div>{c["logo"]}<div class="pill"><i></i>WEEKLY REPORT �
 <p class="hook">{HOOK}</p><div class="mtg">{c["ring"]}<div class="who">MTG 👑 <span>| Your Digital Architect</span></div></div>
 <div class="url"><i>▶</i>{URL}</div>''',(40,1040,960,1180))
 
+# 9:16, 1080x1920 (MTG, 13 Dec 2026: TikTok, Instagram, Facebook, Pinterest and YouTube every week). Content stays in y 260 to 1660.
+v916=page(1080,1920,""".vig{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,5,6,.95) 0%,rgba(4,5,6,.55) 45%,rgba(4,5,6,.2) 70%,rgba(4,5,6,.85) 100%)}
+.frame{inset:24px}.logo{position:absolute;left:80px;top:270px;height:60px}.pill{position:absolute;right:80px;top:272px;font-size:20px}
+.k{position:absolute;left:80px;top:400px;font-size:32px}.row{position:absolute;left:72px;top:448px;display:flex;align-items:flex-end;gap:24px}.price{font-size:200px}.move{margin-bottom:22px}
+.hook{position:absolute;left:80px;top:690px;width:920px;font-size:84px}.mtg{position:absolute;left:0;right:0;top:1090px}.ring{width:330px;height:330px}
+.url{position:absolute;left:50%;transform:translateX(-50%);top:1560px;font-size:30px}""",
+f'''<div class="frame"></div>{c["logo"]}<div class="pill"><i></i>WEEKLY REPORT · {DATE_SHORT}</div><p class="k">CANTON COIN (CC)</p>
+<div class="row"><p class="price">{PRICE}</p>{MOVE}</div>
+<p class="hook">{HOOK}</p><div class="mtg">{c["ring"]}<div class="who">MTG 👑 <span>| Your Digital Architect</span></div></div>
+<div class="url"><i>▶</i>{URL}</div>''',(40,1040,1180,1520))
+# 2:3, 1000x1500, Pinterest pin
+pin=page(1000,1500,""".vig{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,5,6,.93) 0%,rgba(4,5,6,.5) 50%,rgba(4,5,6,.2) 75%,rgba(4,5,6,.8) 100%)}
+.frame{inset:20px}.logo{position:absolute;left:70px;top:80px;height:54px}.pill{position:absolute;right:70px;top:80px;font-size:18px}
+.k{position:absolute;left:70px;top:200px}.row{position:absolute;left:64px;top:244px;display:flex;align-items:flex-end;gap:22px}.price{font-size:176px}.move{margin-bottom:20px}
+.hook{position:absolute;left:70px;top:470px;width:860px;font-size:74px}.mtg{position:absolute;left:0;right:0;top:820px}.ring{width:320px;height:320px}
+.url{position:absolute;left:50%;transform:translateX(-50%);bottom:84px;font-size:25px}""",
+f'''<div class="frame"></div>{c["logo"]}<div class="pill"><i></i>WEEKLY REPORT · {DATE_SHORT}</div><p class="k">CANTON COIN (CC)</p>
+<div class="row"><p class="price">{PRICE}</p>{MOVE}</div>
+<p class="hook">{HOOK}</p><div class="mtg">{c["ring"]}<div class="who">MTG 👑 <span>| Your Digital Architect</span></div></div>
+<div class="url"><i>▶</i>{URL}</div>''',(40,960,1060,1320))
+
 S = 1080
 h = f'''<!doctype html><html><head><meta charset="utf-8"><style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Outfit:wght@700;800;900&display=block');
@@ -106,5 +130,22 @@ h = f'''<!doctype html><html><head><meta charset="utf-8"><style>
 base = os.path.join(OUT, "canton-weekly-" + d["date"])
 res = {"square": T.shoot(h, S, S, base + "-square.jpg"),
        "x_wide": T.shoot(x169, 1600, 900, base + "-x-1600x900.jpg"),
-       "x_portrait": T.shoot(x45, 1080, 1350, base + "-x-portrait-1080x1350.jpg")}
+       "x_portrait": T.shoot(x45, 1080, 1350, base + "-x-portrait-1080x1350.jpg"),
+       "vertical": T.shoot(v916, 1080, 1920, base + "-vertical-1080x1920.jpg"),
+       "pinterest": T.shoot(pin, 1000, 1500, base + "-pinterest-1000x1500.jpg")}
+# One numbered thumbnail per platform, in MTG's order (MTG, 13 Dec 2026: "thumbnails for each social platform, all the time").
+import shutil
+yt = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "canton-weekly", d["date"], "poster.jpg")
+PACK = [("1-tiktok-cover-1080x1920.jpg", res["vertical"]), ("2-pinterest-pin-1000x1500.jpg", res["pinterest"]),
+        ("3-facebook-reels-cover-1080x1920.jpg", res["vertical"]), ("3-facebook-feed-1080x1080.jpg", res["square"]),
+        ("4-telegram-status-1080x1920.jpg", res["vertical"]), ("5-instagram-reels-cover-1080x1920.jpg", res["vertical"]),
+        ("6-youtube-thumbnail-1920x1080.jpg", yt if os.path.exists(yt) else None),
+        ("7-whatsapp-1080x1080.jpg", res["square"]), ("8-x-1600x900.jpg", res["x_wide"])]
+pack = os.path.join(OUT, "pack"); os.makedirs(pack, exist_ok=True)
+res["pack"] = []
+for name, src in PACK:
+    if src:
+        shutil.copyfile(src, os.path.join(pack, name)); res["pack"].append(os.path.join(pack, name))
+    else:
+        res.setdefault("warnings", []).append(f"{name}: poster.jpg missing, run thumb.py first")
 print(json.dumps(res))

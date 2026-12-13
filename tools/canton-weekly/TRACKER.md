@@ -4,6 +4,7 @@
 
 | Date | CC price | 7d | CNTN | Key event | Web page |
 |---|---|---|---|---|---|
+| 2026-12-13 | $0.0696 | -0.3% | $1.16 (11 Dec) | Flat week in a $0.066 to $0.074 box while BTC bounced 9%; Goldman Sachs SV weight approved (CIP-0134, 8 Dec); Fairmint NFT standard approved (CIP-0133) with 4.5M CC dev fund; CCIL picks Canton; LSEG and Broadridge deposit cash plan; post-quantum ML-DSA on MainNet 19 Dec; REX-Osprey ETF amendment moved to 8 Jan 2027; CNTN new 52w low $1.055 (8 Dec) | Published automatically |
 | 2026-12-06 | $0.0700 | -3.5% | $1.20 (4 Dec) | Crypto crash (BTC -25%, ETH -15%, Fear and Greed 6) after a quantum-safe encryption warning; CC broke $0.071, wick to $0.0612 on 5 Dec (lowest since Dec 2025), bought back to $0.070 in a day; 15M CC universal burn build grant to a vote (2 Dec); CC live on Solana via LayerZero; DA signs Sharegain and NRI; Broadridge repo record $397B a day | Published automatically |
 | 2026-11-29 | $0.0726 | -2% | $1.29 (27 Nov) | Quiet sideways week, $0.071 held, bounces capped near $0.078; CIP-0132 universal burn Phase 1 approved (24 Nov); ABN AMRO Clearing, Deloitte, IBM among 10 validator applicants; DTC-tokenized assets move on Saturdays; CNTN president bought 50,000 shares | Published automatically |
 | 2026-11-22 | $0.0736 | -8% | $1.21 (20 Nov) | $0.075 support broke 20 Nov, low $0.071 (lowest since Dec 2025); CapConnect+ approved as Super Validator (CIP-0131, 18 Nov); CIP-0132 universal burn Phase 1 proposed; Talos, Marex, Broadridge tokenized Treasury plan; CNTN Q3 first positive adj. EBITDA | Published after MTG said put it live |
@@ -11,27 +12,31 @@
 | 2026-11-08 | $0.0927 | -5% | $2.06 (6 Nov) | SEC staff no-action letter on CC (3 Nov), DTCC live on Canton, first tokenized CNTN trades on TSV (4 Nov) | Live |
 | 2026-11-01 | $0.0962 | -5% | $1.98 (30 Oct) | CIP-0129 universal burn approved, tokenized CNTN announced | Live (first report) |
 
-## Current levels (6 Dec 2026)
+## Current levels (13 Dec 2026)
 
-- Resistance: $0.075 (20 day average, 1 to 3 Dec closes, old floor), $0.079 (1 Dec high, top of last week's range), then $0.087 (50 day area)
-- Support: $0.065 (4 Dec close, rebound base), $0.061 (5 Dec wick low), $0.059 (all-time low, 6 Dec 2025)
-- Indicators (Kraken daily): RSI(14) about 37, MACD below zero, flat on its signal, 20d $0.075, 50d $0.087, 200d $0.117. Volume up ($12 to 18M a day on CoinGecko)
-- Futures: about $18M open interest across 5 venues (Binance $9.6M, Bybit $4.4M, OKX $2.0M, Hyperliquid $1.9M, Bitget $0.3M), down from $20M; funding slightly negative.
+- Resistance: $0.074 (7 Dec high, top of the box; 20 day average $0.0725 just below), $0.079 (1 Dec high), then $0.083 (50 day area)
+- Support: $0.066 (8 Dec low, floor of the box), $0.061 (5 Dec wick low), $0.059 (all-time low, 6 Dec 2025)
+- Indicators (Kraken daily): RSI(14) about 41 (up from 37), MACD below zero but crossed above its signal, histogram widening; 20d $0.0725, 50d $0.083, 200d $0.114. Volume cooler ($8 to 11M a day on CoinGecko)
+- Futures: about $18.9M open interest across 5 venues (Binance $9.8M, Bybit $4.7M, OKX $2.6M, Hyperliquid $1.6M, Bitget $0.3M); funding slightly negative on all.
   Use CoinGecko /derivatives/exchanges/<id>?include_tickers=unexpired (binance_futures, bybit, okex_swap, hyperliquid, bitget_futures)
-- Burn vs mint: supply 40.13B to 40.17B CC in a week; cumulative burn about 6.41B CC to 1 Dec (CantonNews), no fresh burn to mint ratio
-- Market: Fear and Greed 6 to 19 all week (8 on 6 Dec); BTC $44.2K (-25% 7d), ETH $1,397 (-15% 7d)
+- Burn vs mint: supply 40.17B to 40.21B CC in a week; cumulative burn 6.49B CC (13 Dec, cantonnews.org/network) vs 6.41B on 1 Dec; rewards minted about 15.4M CC a day
+- Market: Fear and Greed 5 to 7 all week (7 on 13 Dec); BTC $48.1K (+9% 7d, above $50K briefly 9 Dec), ETH $1,474 (+9% 7d)
 
 ## Open questions
 
-- Can CC win back $0.075? Below $0.065 opens $0.061 and the $0.059 all-time low. Does CC keep outperforming BTC?
-- Universal burn build grant (DA and Outer Sunset, 15M CC, dev fund PR 1107): 21 day vote from 2 Dec, ends about 23 Dec. Then a MainNet date for CIP-0129 Phase 1.
-- Outcomes not yet confirmed: the ten validator applicants (objections ended 2 Dec), CapConnect+ weight vote (1 Dec), Canton Strategic Holdings 1.96M CC reward vote (30 Nov).
-- Goldman Sachs Super Validator weight proposal (Foundation sponsored); Zenith reward swap (up to 201.23M CC, end of Dec); CIP-0133 NFT profile (proposed).
-- Security audit quotes due 10 Dec. CIP PR 304 and 303 drafts still open.
-- Fairmint TSV venue: retail or South African access? CNTN 52 week low $1.11 (25 Nov).
-- Any CC spot listing on Binance or VALR? (None found 6 Dec: Binance CCUSDT spot invalid symbol, VALR none.) Digital Asset IPO: nothing found.
+- Does CC break out of the $0.066 to $0.074 box? It lagged the BTC bounce this week.
+- Universal burn build grant (DA and Outer Sunset, 15M CC, dev fund PR 1107): vote from 2 Dec, ends about 23 Dec (tally not verified). Then a MainNet date for CIP-0129 Phase 1.
+- Post-quantum ML-DSA activation on MainNet 19 Dec (Splice 0.10.6): did it go smoothly? DA's 30.35M CC post-quantum grant request (PR 1357).
+- Staking draft (Saraniecki, 7 Dec): stakers 50% of SV reward budget, 100% at next halving. Watch for a CIP number.
+- REX-Osprey Canton Coin ETF: amendment effective date now 8 Jan 2027 (not an approval). Grayscale S-1 from June.
+- Nine validator applicants (Fujitsu, Cyfrin, BLOSAFE named), concerns due 16 Dec. Earlier list (ABN AMRO Clearing, Deloitte, IBM) and Zenith swap: no update found.
+- CCIL integration timeline; LSEG DiSH link to Broadridge DLR; DTCC proxy voting H1 2027.
+- CNTN: shares outstanding 81.64M (10-Q cover, 13 Nov). The Crypto Stocks Radar uses 218.4M shares for CNTN: check which is right. 52 week low $1.055 (8 Dec).
+- Any CC spot listing on Binance or VALR? (None 13 Dec.) Digital Asset IPO: nothing found.
 
 ## Notes for the next run
+
+- 13 Dec: prepare.py now drops the PRENET 🏆 span from the stream names (it was being read into the spoken script). CCIL is named unlinked (its site refused automated checks); LSEG and HQLAx added to official_links.py.
 
 - build.py needs Python 3.12 or newer (f-string syntax): run it with python3.12. check_og.py also needs python3.12 (PIL).
 - Pages to update: none this week (no new listing).

@@ -6,7 +6,7 @@ const RESEARCH = '13 Dec 2026';
 
 // Research snapshot (CoinGecko, 12 to 13 Dec 2026). p = price in USD, circ = coins circulating, sup = coins counted for the $1 size.
 const PICKS = [
- { id: 'midnight-3', sym: 'NIGHT', name: 'Midnight', tag: 'Privacy chain from the founder of Cardano (launched Dec 2025)', cap: 'max',
+ { id: 'midnight-3', sym: 'NIGHT', name: 'Midnight', pin: 1, tag: 'Privacy chain from the founder of Cardano (launched Dec 2025)', cap: 'max',
    warn: 'Keep with care: insiders control most of the coins, and a big reserve starts paying out in 2027.',
    snap: { p: 0.03846, circ: 16.607e9, sup: 24e9, ath: 0.1185, rank: 84 },
    lift: ['Main network live since March 2026, with Google and Vodafone among the computers running it', 'Built by the Cardano team, and listed on Binance, OKX and Kraken', 'All 24 billion NIGHT were made at the start, and no new ones can be created'],
@@ -30,19 +30,19 @@ const PICKS = [
    lift: ['About $963 million sits in its app, earning about $59 million a year in fees', 'Listed on Binance, Coinbase and OKX', 'Team rewards are tied to the coin reaching a total value of $1 billion to $10 billion'],
    hold: ['At $1 it would be a $10 billion network, so it needs about 54 times', 'About 229 million KMNO (3.7% more) unlock on 30 Dec 2026, and unlocks come every month', 'Coin holders get none of the fees today'],
    cg: 'https://www.coingecko.com/en/coins/kamino' },
- { id: 'magic-eden', sym: 'ME', name: 'Magic Eden', tag: 'NFT marketplace and trading app (launched Dec 2024)', cap: 'max',
-   warn: 'Real revenue, but it has shrunk to focus on Solana and has had security warnings.',
-   snap: { p: 0.02755, circ: 636.867e6, sup: 1e9, rank: 757 },
-   lift: ['Uses part of its revenue to buy back ME coins', 'Only 1 billion ME, so $1 means a $1 billion company', 'Listed on Binance, Coinbase, Kraken and OKX'],
-   hold: ['It has pulled back from other chains to focus on Solana', 'In October 2026 it warned that old Ethereum NFT listings were open to an exploit', 'About 1.7% more ME unlock every month'],
-   cg: 'https://www.coingecko.com/en/coins/magic-eden' },
  { id: 'bubblemaps', sym: 'BMT', name: 'Bubblemaps', tag: 'Tool that maps who holds a coin and spots insider wallets (launched Mar 2025)', cap: 'max',
    warn: 'The most speculative pick: a well used tool, but a very small coin.',
    snap: { p: 0.01368, circ: 785.63e6, sup: 1e9, ath: 0.3173, rank: 1005 },
    lift: ['Widely used to expose insider wallets in crypto investigations', 'About 79% of its coins are already out, so unlocks are small', 'Only 1 billion BMT, so $1 means a $1 billion network'],
    hold: ['Very small today, about $11 million, so prices can swing hard', 'No big product update since May 2025'],
    cg: 'https://www.coingecko.com/en/coins/bubblemaps' },
- { id: 'space-and-time', sym: 'SXT', name: 'Space and Time', tag: 'Proven data and database answers, backed by Microsoft (launched May 2025)', cap: 'max',
+ { id: 'spark', sym: 'SPK', name: 'Spark', tag: 'Big lending and savings platform in the Sky family, the makers of the DAI dollar coin (launched Jun 2025)', cap: 'max',
+   warn: 'Real business with buybacks, but only about a third of its coins are out so far.',
+   snap: { p: 0.0130, circ: 3.586e9, sup: 10e9, ath: 0.1845, rank: 394 },
+   lift: ['Billions of dollars are deposited with it, earning about $172 million a year in fees', 'Part of its revenue buys back SPK, and a vote has proposed burning about 204 million coins', 'Listed on Binance, Coinbase, OKX and Bybit'],
+   hold: ['Only about 36% of SPK are out, and farming rewards and team unlocks keep adding more', 'At $1 it would be a $10 billion network, so it needs about 77 times', 'Deposits fell about 42% in the month to mid December 2026'],
+   cg: 'https://www.coingecko.com/en/coins/spark' },
+ { id: 'space-and-time', sym: 'SXT', name: 'Space and Time', pin: 2, tag: 'Proven data and database answers, backed by Microsoft (launched May 2025)', cap: 'max',
    warn: 'Little selling waiting, but it needs the biggest jump of the seven.',
    snap: { p: 0.007022, circ: 4.647e9, sup: 5e9, ath: 0.1621, rank: 493 },
    lift: ['About 93% of its coins are already out, so little selling is waiting', 'Launched a product for big companies in November 2026, with Maple Finance among the first users', 'Listed on Binance, Coinbase, Kraken and Upbit'],
@@ -50,6 +50,7 @@ const PICKS = [
    cg: 'https://www.coingecko.com/en/coins/space-and-time' }
 ];
 const OUT = [
+ { id: 'magic-eden', sym: 'ME', name: 'Magic Eden', why: 'Removed at the owner\'s request, replaced by Spark', snap: { p: 0.02755, sup: 1e9 } },
  { id: 'plume', sym: 'PLUME', name: 'Plume', why: 'About 20% more coins every year, and its chain is barely used', snap: { p: 0.00817, sup: 10e9 } },
  { id: 'hyperlane', sym: 'HYPER', name: 'Hyperlane', why: 'Big monthly unlocks on a tiny coin, and holders get none of the fees', snap: { p: 0.0327, sup: 1e9 } },
  { id: 'zerobase', sym: 'ZBT', name: 'ZEROBASE', why: 'Money in its product fell 89%, and its website was hacked in Dec 2025', snap: { p: 0.04761, sup: 1e9 } },
@@ -84,7 +85,6 @@ const DATES = [
  { d: '2026-12-29', sym: 'FF', t: 'Falcon Finance unlock: about 209 million FF', s: 'About 5.6% more FF can reach the market. Unlocks often bring selling, and FF unlocks every month.' },
  { d: '2026-12-30', sym: 'KMNO', t: 'Kamino unlock: about 229 million KMNO', s: 'About 3.7% more KMNO can reach the market. Kamino unlocks every month.' },
  { d: '2027-01-08', sym: 'SXT', t: 'Space and Time unlock: about 82 million SXT', s: 'About 1.8% more SXT. Small, because most SXT are already out.' },
- { d: '2027-01-10', sym: 'ME', t: 'Magic Eden unlock: about 11 million ME', s: 'About 1.7% more ME can reach the market. Magic Eden unlocks every month.' },
  { d: '2027-01-31', sym: 'NIGHT', approx: true, t: 'Midnight reserve may start paying out (around January)', s: 'Expected when anyone can start running the network. The reserve is a large share of all NIGHT, so watch how fast it pays out.' },
  { d: '2027-03-01', sym: 'NIGHT', approx: true, t: 'Midnight airdrop claims close (early March)', s: 'About 2.5 billion NIGHT were still unclaimed in mid September. What happens to coins nobody claims matters for supply.' }
 ];
@@ -130,7 +130,7 @@ function spark(arr) {
 function daysTo(iso) { const t = new Date(iso + 'T00:00:00+02:00').getTime(); return Math.ceil((t - Date.now()) / 864e5); }
 
 function render() {
- const picks = PICKS.map(coin).sort((a, b) => b.p - a.p), outs = OUT.map(coin).sort((a, b) => b.p - a.p), refs = REF.map(coin);
+ const picks = PICKS.map(coin).sort((a, b) => ((a.pin || 9) - (b.pin || 9)) || (b.p - a.p)), outs = OUT.map(coin).sort((a, b) => b.p - a.p), refs = REF.map(coin);
  const btc = refs[2], xrp = refs[0], sol = refs[1];
  const g = S.glob;
  // KPIs

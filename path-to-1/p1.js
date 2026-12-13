@@ -6,23 +6,53 @@ const RESEARCH = '13 Dec 2026';
 
 // Research snapshot (CoinGecko, 12 to 13 Dec 2026). p = price in USD, circ = coins circulating, sup = coins counted for the $1 size.
 const PICKS = [
- { id: 'midnight-3', sym: 'NIGHT', name: 'Midnight', tag: 'Privacy chain from the founder of Cardano', cap: 'max',
+ { id: 'midnight-3', sym: 'NIGHT', name: 'Midnight', tag: 'Privacy chain from the founder of Cardano (launched Dec 2025)', cap: 'max',
    snap: { p: 0.03846, circ: 16.607e9, sup: 24e9, rank: 84 },
    lift: ['Apps launching on its privacy tech, where data stays private but can still be proven', 'Most of the airdrop selling is behind it: the thaw ended on 4 Dec 2026', 'Wider exchange listings and the Cardano community behind it'],
    hold: ['7.4 billion NIGHT are still not circulating, so more coins can reach the market', 'About 2.5 billion airdrop coins were still unclaimed in mid September'],
    cg: 'https://www.coingecko.com/en/coins/midnight-3' },
- { id: 'plasma', sym: 'XPL', name: 'Plasma', tag: 'Stablecoin payments chain backed by Bitfinex and Tether', cap: 'none',
+ { id: 'plasma', sym: 'XPL', name: 'Plasma', tag: 'Stablecoin payments chain backed by Bitfinex and Tether (launched Sep 2025)', cap: 'none',
    snap: { p: 0.02554, circ: 4.989e9, sup: 10e9, ath: 1.68 },
    lift: ['Built for sending dollar stablecoins cheaply, a market Tether leads', 'Fees from its Plasma One card and app are meant to fund buybacks', 'It traded at $1.68 at its peak, so $1 has happened before'],
    hold: ['No top limit on coins: new XPL keep being created', '227.78 million XPL unlock on 25 Dec 2026'],
    cg: 'https://www.coingecko.com/en/coins/plasma' },
- { id: 'plume', sym: 'PLUME', name: 'Plume', tag: 'Real world assets chain (loans, credit, funds on chain)', cap: 'max',
+ { id: 'plume', sym: 'PLUME', name: 'Plume', tag: 'Real world assets chain for loans, credit and funds (launched Jan 2025)', cap: 'max',
    snap: { p: 0.00817, circ: 7.03e9, sup: 10e9 },
    lift: ['Money in its vaults reached $159.7M, 2.4 times more than in October 2025', 'Partners such as a Figure credit vault and a Jupiter link bring in new users', 'Tokenised real world assets are one of the fastest growing parts of crypto'],
-   hold: ['It needs the biggest jump of the three, about 120 times', 'Its own dollar coin, pUSD, briefly fell to 89.5 cents'],
+   hold: ['It needs the biggest jump of the seven, about 120 times', 'Its own dollar coin, pUSD, briefly fell to 89.5 cents'],
    cg: 'https://www.coingecko.com/en/coins/plume' }
+,
+ { id: 'hyperlane', sym: 'HYPER', name: 'Hyperlane', tag: 'Links 170+ blockchains together (launched Apr 2025)', cap: 'max',
+   snap: { p: 0.0327, circ: 338.17e6, sup: 1e9, ath: 0.6641, rank: 984 },
+   lift: ['Connects more than 170 blockchains so apps can move tokens and messages between them', 'Anyone can plug in a new chain without asking, so it grows as new chains launch', 'Only 1 billion coins, so $1 means a $1 billion network, tiny next to XRP'],
+   hold: ['Very small today, about $11 million, so prices can swing hard', 'About 660 million HYPER are still to come out'],
+   cg: 'https://www.coingecko.com/en/coins/hyperlane' },
+ { id: 'nillion', sym: 'NIL', name: 'Nillion', tag: 'Private computing and hidden trade orders (launched Mar 2025)', cap: 'none',
+   snap: { p: 0.03626, circ: 562.196e6, sup: 1.012e9, ath: 0.8971, rank: 694 },
+   lift: ['Lets data and trade orders stay hidden on chain until a set condition is met', 'Privacy is a growing theme in crypto, the same space as Midnight', 'About 1 billion coins, so $1 means a network of about $1 billion'],
+   hold: ['No top limit on coins: new NIL can be created', 'In November 2026 Nillion warned about fake accounts asking for wallet access, so use only its official links'],
+   cg: 'https://www.coingecko.com/en/coins/nillion' },
+ { id: 'lagrange', sym: 'LA', name: 'Lagrange', tag: 'Proof network that checks AI and blockchain work (launched mid 2025)', cap: 'none',
+   snap: { p: 0.0285, circ: 374.086e6, sup: 1e9, ath: 1.72, rank: 1001 },
+   lift: ['Makes zero knowledge proofs, so AI and blockchain results can be checked without trusting anyone', 'Network fees may fund buybacks of LA', 'It traded at $1.72 at its peak, so $1 has happened before'],
+   hold: ['About 4% new LA are created every year', 'Very small today, about $11 million, and about 626 million LA are still to come out'],
+   cg: 'https://www.coingecko.com/en/coins/lagrange' },
+ { id: 'walrus-2', sym: 'WAL', name: 'Walrus', tag: 'Data storage for AI, built by the makers of Sui (launched Mar 2025)', cap: 'max',
+   snap: { p: 0.0195, circ: 2.724e9, sup: 5e9, ath: 0.7592, rank: 357 },
+   lift: ['Built by Mysten Labs, the team that made the Sui blockchain', 'Stores big files and AI data on chain; Lighthouse expanded its Walrus link in November 2026', 'A hard limit of 5 billion coins, so no new WAL beyond that'],
+   hold: ['About 2.3 billion of its 5 billion WAL are still to come out', 'It is 97% below its peak of $0.76'],
+   cg: 'https://www.coingecko.com/en/coins/walrus-2' }
 ];
 const OUT = [
+ { id: 'starknet', sym: 'STRK', name: 'Starknet', why: 'Launched Feb 2024, before the April 2024 halving', snap: { p: 0.03771, sup: 10.199e9 } },
+ { id: 'sei', sym: 'SEI', name: 'Sei', why: 'Launched 2023, before the April 2024 halving', snap: { p: 0.03011, sup: 10e9 } },
+ { id: 'sonic', sym: 'S', name: 'Sonic', why: 'The old Fantom coin (2018) under a new name', snap: { p: 0.02461, sup: 4.706e9 } },
+ { id: 'zksync', sym: 'ZK', name: 'ZKsync', why: '21 billion coins: about 175 times needed', snap: { p: 0.005723, sup: 21e9 } },
+ { id: 'drift-protocol', sym: 'DRIFT', name: 'Drift', why: 'Stopped deposits and withdrawals during a security attack', snap: { p: 0.007138, sup: 1e9 } },
+ { id: 'taiko', sym: 'TAIKO', name: 'Taiko', why: 'Hit by a $1.7 million exploit, and its chain checks were compromised', snap: { p: 0.04395, sup: 1e9 } },
+ { id: 'babylon', sym: 'BABY', name: 'Babylon', why: 'No top limit, and deposits fell 92% in December 2026 after Kraken left', snap: { p: 0.005146, sup: 11.114e9 } },
+ { id: 'sahara-ai', sym: 'SAHARA', name: 'Sahara AI', why: '10 billion coins at under half a cent: about 270 times needed', snap: { p: 0.003728, sup: 10e9 } },
+ { id: 'movement', sym: 'MOVE', name: 'Movement', why: '10 billion coins at under half a cent: about 275 times needed', snap: { p: 0.00363, sup: 10e9 } },
  { id: 'stable-2', sym: 'STABLE', name: 'Stable', why: '100 billion coins', snap: { p: 0.01433, sup: 100e9 } },
  { id: 'monad', sym: 'MON', name: 'Monad', why: 'About 100 billion coins, and a big app on its chain is shutting down', snap: { p: 0.00626, sup: 102e9 } },
  { id: 'huma-finance', sym: 'HUMA', name: 'Huma Finance', why: 'Only about 1.7 billion of 10 billion coins circulate, so many are still to come', snap: { p: 0.005, sup: 10e9 } },
@@ -81,7 +111,7 @@ function spark(arr) {
 function daysTo(iso) { const t = new Date(iso + 'T00:00:00+02:00').getTime(); return Math.ceil((t - Date.now()) / 864e5); }
 
 function render() {
- const picks = PICKS.map(coin), outs = OUT.map(coin), refs = REF.map(coin);
+ const picks = PICKS.map(coin).sort((a, b) => b.p - a.p), outs = OUT.map(coin).sort((a, b) => b.p - a.p), refs = REF.map(coin);
  const btc = refs[2], xrp = refs[0], sol = refs[1];
  const g = S.glob;
  // KPIs
@@ -124,7 +154,7 @@ function render() {
  const rows = picks.map((c) => ({ nm: c.name, sub: 'at $1', v: c.sup, ref: false })).concat([xrp, sol].map((c) => ({ nm: c.name, sub: 'value today', v: c.live ? c.mc : c.snap.mc, ref: true })));
  const mx = Math.max(...rows.map((r) => r.v || 0));
  $('#sizes').innerHTML = rows.map((r) => `<div class="srow"><div class="nm">${esc(r.nm)}<small>${r.sub}</small></div><div class="sb${r.ref ? ' ref' : ''}"><i style="width:${((r.v / mx) * 100).toFixed(1)}%"></i><span>${money(r.v)}</span></div></div>`).join('');
- const night = picks[0];
+ const night = picks.find((c) => c.sym === 'NIGHT');
  const solMc = sol.live ? sol.mc : sol.snap.mc;
  $('#sizenote').textContent = `Reading it: at $1, ${night.name} would be worth about ${Math.round((night.sup / solMc) * 100)}% of what Solana is worth today. A coin does not have to be the biggest to reach $1, but it has to grow into a size like these.`;
  // dates

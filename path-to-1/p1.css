@@ -104,9 +104,10 @@ main{max-width:1180px;margin:0 auto;padding:22px var(--gut) 10px;display:grid;ga
 .blk h4{margin:0 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
 .blk.r h4{color:var(--dn)}
 .blk ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
-.blk li{font-size:14px;padding-left:24px;position:relative}
-.blk li::before{content:"🚀";position:absolute;left:0;font-size:13px}
-.blk.r li::before{content:"⚠️"}
+.blk li{font-size:14px;padding-left:34px;position:relative;min-height:24px}
+.blk li::before{content:"⚠️";position:absolute;left:0;top:0;font-size:13px}
+.blk:not(.r) li::before{content:"\2714\FE0F";top:-1px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:12px;line-height:1;
+ background:radial-gradient(circle at 35% 30%,rgba(255,217,142,.38),rgba(242,173,60,.10) 70%);box-shadow:inset 0 0 0 1.5px rgba(242,173,60,.75),0 0 14px rgba(242,173,60,.25)}
 .card .more{font-size:13px;font-weight:700;margin-top:auto}
 
 /* size check */

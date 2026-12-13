@@ -132,6 +132,10 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
   (`tools/prenet/GOAL-1000.md`); the offer "join through MTG, get your own PRENET website free" serves it.
 - **Video length (MTG, 12 Dec 2026): never cut an approved video to fit a time limit, for ads or posts: "my videos can be as long as 3
   minutes if need be."** Shorts and ads up to 3 minutes; the 4:5 ad version keeps the whole picture.
+- **"Cook a video" means make it, no questions (MTG, 13 Dec 2026: "When I give you an instruction and say cook today's video, it means go
+  ahead and do it. Don't ask me questions"):** when he asks for today's video, an explainer, a short or a post, pick the topic, write it,
+  spend the usual credits (one V3 voice request, one avatar render) and deliver the finished video. No proposal or approval step first;
+  he reviews the finished video. Publishing it live still waits for his OK.
 - **PRENET posts (MTG, 3 Dec 2026: "do what is best ... use your intuition"):** short 9:16 videos without voice, one a day, one true
   proof point each, posting pack per platform with `?utm_source=` links. Kit, rules and the post list: `tools/prenet-posts/README.md`.
   What the back office shows (rules, ranks, his numbers): `tools/prenet/BACKOFFICE.md`. **Sound (MTG, 3 Dec 2026):** the soft rain soundtrack (`mix.py`'s default, no beat), at half the volume of the first try (-24 LUFS), and a soft sound effect for every single thing that appears (`sfx.py`, `pN/sfx.json`); he disliked the loud music. PRENET forbids income talk: never money.

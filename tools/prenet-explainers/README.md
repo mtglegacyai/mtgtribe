@@ -62,3 +62,7 @@ Finished videos go to the private R2 bucket `prenet-media`, folder `explainers/`
 10. What are projects, and why opt-in matters (one login for everything)
 11. Is PRENET really free? (registration is free; projects may have their own terms)
 12. How to claim your free place, step by step
+
+Made after the list:
+5. **Is PRENET Really Free?** (made 13 Dec 2026, about 67 s, MTG: "Let's cook another explainer video"): the doubt people raise most, answered honestly (registration free, no purchase, PRENET sells nothing itself, community first, projects later and opt-in); the picture: a shopping mall, free to walk in, each shop with its own prices; over 124,000 members in 232 countries (back office, 12 Dec 2026). `ep05/`.
+   **Since 13 Dec 2026 "cook a video" means make it at once (MTG: "Don't ask me questions"): pick the topic, spend the usual credits, deliver.**

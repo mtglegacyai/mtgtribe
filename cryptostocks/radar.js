@@ -139,7 +139,7 @@ function plats(s) {
 function nav() {
   const a = (cls) => VIEWS.map(([k, n, i]) => `<a href="#${k}" data-v="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg>${n}${cls && D ? `<span class="n">${count(k)}</span>` : ''}</a>`).join('');
   $('#snav').innerHTML = a(true);
-  $('#tabs').innerHTML = a(false);
+  $('#tabs').innerHTML = a(false) + '<a href="/path-to-1/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/></svg>Coins: Path to $1</a>';
 }
 function count(k) { if (!D) return ''; if (k === 'screener') return D.stocks.length; if (D.groups[k]) return D.stocks.filter((s) => s.g === k).length; if (k === 'etfs') return D.etfs.length; return ''; }
 function route() {

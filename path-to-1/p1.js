@@ -1,4 +1,4 @@
-/* Path to $1 Radar (mtgtribe.com/path-to-1). Research facts: 13 Dec 2026 (fixed supply coins only). Live prices: CoinGecko public API, read in the visitor's browser every 60 seconds.
+/* Path to $1 Radar (mtgtribe.com/path-to-1). Research facts: 13 Dec 2026 (fixed supply coins only, full check 13 Dec 2026). Live prices: CoinGecko public API, read in the visitor's browser every 60 seconds.
    If CoinGecko cannot be reached, the page shows the dated research snapshot below and says so. */
 'use strict';
 const CG = 'https://api.coingecko.com/api/v3';
@@ -7,42 +7,53 @@ const RESEARCH = '13 Dec 2026';
 // Research snapshot (CoinGecko, 12 to 13 Dec 2026). p = price in USD, circ = coins circulating, sup = coins counted for the $1 size.
 const PICKS = [
  { id: 'midnight-3', sym: 'NIGHT', name: 'Midnight', tag: 'Privacy chain from the founder of Cardano (launched Dec 2025)', cap: 'max',
-   snap: { p: 0.03846, circ: 16.607e9, sup: 24e9, rank: 84 },
-   lift: ['Apps launching on its privacy tech, where data stays private but can still be proven', 'Most of the airdrop selling is behind it: the thaw ended on 4 Dec 2026', 'Wider exchange listings and the Cardano community behind it'],
-   hold: ['7.4 billion NIGHT are still not circulating, so more coins can reach the market', 'About 2.5 billion airdrop coins were still unclaimed in mid September'],
+   warn: 'Keep with care: insiders control most of the coins, and a big reserve starts paying out in 2027.',
+   snap: { p: 0.03846, circ: 16.607e9, sup: 24e9, ath: 0.1185, rank: 84 },
+   lift: ['Main network live since March 2026, with Google and Vodafone among the computers running it', 'Built by the Cardano team, and listed on Binance, OKX and Kraken', 'All 24 billion NIGHT were made at the start, and no new ones can be created'],
+   hold: ['The Midnight Foundation and insiders control about 80% of all NIGHT', 'A large reserve is expected to start paying out around January 2027', 'An outside bridge was hacked in July 2026 and 515 million NIGHT were taken (Midnight itself was not hit)'],
    cg: 'https://www.coingecko.com/en/coins/midnight-3' },
- { id: 'plume', sym: 'PLUME', name: 'Plume', tag: 'Real world assets chain for loans, credit and funds (launched Jan 2025)', cap: 'max',
-   snap: { p: 0.00817, circ: 7.03e9, sup: 10e9 },
-   lift: ['Money in its vaults reached $159.7M, 2.4 times more than in October 2025', 'Partners such as a Figure credit vault and a Jupiter link bring in new users', 'Tokenised real world assets are one of the fastest growing parts of crypto'],
-   hold: ['It needs the biggest jump of the seven, about 120 times', 'Its own dollar coin, pUSD, briefly fell to 89.5 cents'],
-   cg: 'https://www.coingecko.com/en/coins/plume' },
- { id: 'hyperlane', sym: 'HYPER', name: 'Hyperlane', tag: 'Links 170+ blockchains together (launched Apr 2025)', cap: 'max',
-   snap: { p: 0.0327, circ: 338.17e6, sup: 1e9, ath: 0.6641, rank: 984 },
-   lift: ['Connects more than 170 blockchains so apps can move tokens and messages between them', 'Anyone can plug in a new chain without asking, so it grows as new chains launch', 'Only 1 billion coins, so $1 means a $1 billion network, tiny next to XRP'],
-   hold: ['Very small today, about $11 million, so prices can swing hard', 'About 660 million HYPER are still to come out'],
-   cg: 'https://www.coingecko.com/en/coins/hyperlane' },
  { id: 'walrus-2', sym: 'WAL', name: 'Walrus', tag: 'Data storage for AI, built by the makers of Sui (launched Mar 2025)', cap: 'max',
+   warn: 'Keep with care: new coins come out every month until 2033, and it earns very little in fees so far.',
    snap: { p: 0.0195, circ: 2.724e9, sup: 5e9, ath: 0.7592, rank: 357 },
-   lift: ['Built by Mysten Labs, the team that made the Sui blockchain', 'Stores big files and AI data on chain; Lighthouse expanded its Walrus link in November 2026', 'A hard limit of 5 billion coins, so no new WAL beyond that'],
-   hold: ['About 2.3 billion of its 5 billion WAL are still to come out', 'It is 97% below its peak of $0.76'],
+   lift: ['Built by Mysten Labs, the team that made the Sui blockchain', 'Raised $140 million from a16z, Standard Crypto, Franklin Templeton and others', 'Listed on Binance, Coinbase, Upbit and Kraken, with a hard limit of 5 billion WAL'],
+   hold: ['About 60 million WAL (2.2% more) come out every month until 2033', 'Fees were only about $112 thousand over the last year', 'It is 97% below its peak of $0.76'],
    cg: 'https://www.coingecko.com/en/coins/walrus-2' },
  { id: 'falcon-finance-ff', sym: 'FF', name: 'Falcon Finance', tag: 'Synthetic dollar USDf, backed by crypto and tokenised assets (launched Sep 2025)', cap: 'max',
+   warn: 'Watch only for now: it hit an all time low this week, and 209 million FF unlock on 29 Dec.',
    snap: { p: 0.0430, circ: 3.749e9, sup: 10e9, ath: 0.7708, rank: 162 },
-   lift: ['Runs USDf, a dollar coin people mint against crypto and tokenised real world assets', 'Already a top 200 coin, worth about $161 million today', 'A fixed top limit of 10 billion FF, so no new coins beyond that'],
-   hold: ['A trader reported about 203 million FF unlocking on 29 Dec 2026 (not confirmed)', 'It fell about 54% in the week to 11 Dec 2026, and Upbit put it on a short term caution list on 9 Dec'],
+   lift: ['Runs USDf, a dollar coin with about $1.5 billion in circulation', 'Already a top 200 coin, listed on Binance, Upbit, Bybit and Kraken', 'A fixed top limit of 10 billion FF, so no new coins beyond that'],
+   hold: ['About 209 million FF (5.6% more) unlock on 29 Dec 2026, and unlocks come every month', 'Fell about 54% in the week to 11 Dec 2026', 'Run by people from DWF Labs, and USDf briefly lost its dollar link in July 2025'],
    cg: 'https://www.coingecko.com/en/coins/falcon-finance-ff' },
- { id: 'zerobase', sym: 'ZBT', name: 'ZEROBASE', tag: 'Network that makes zero knowledge proofs (launched Oct 2025)', cap: 'max',
-   snap: { p: 0.04761, circ: 331.237e6, sup: 1e9, ath: 1.03, rank: 814 },
-   lift: ['Its provers make zero knowledge proofs, so results can be checked without showing private data', 'Only 1 billion ZBT, so $1 means a $1 billion network', 'It traded at $1.03 at its peak, so $1 has happened before'],
-   hold: ['Very small today, about $16 million, and about two thirds of ZBT are still to come out', 'Top wallets were reported to hold about 44%, and the Ourbit exchange removed ZBT in late October 2026'],
-   cg: 'https://www.coingecko.com/en/coins/zerobase' },
- { id: 'solayer', sym: 'LAYER', name: 'Solayer', tag: 'Fast chain plus the Solayer Pay app and Visa card (launched Feb 2025)', cap: 'max',
-   snap: { p: 0.03497, circ: 210e6, sup: 1e9, ath: 3.39, rank: 1230 },
-   lift: ['Solayer Pay and its Visa card let people spend dollar stablecoins in shops and online', 'Since October 2026 the app takes stablecoin deposits from five chains into one balance', 'Only 1 billion LAYER, and it traded at $3.39 at its peak'],
-   hold: ['Very small today, about $7 million, and about 790 million LAYER are still to come out', 'It is about 99% below its peak price'],
-   cg: 'https://www.coingecko.com/en/coins/solayer' }
+ { id: 'kamino', sym: 'KMNO', name: 'Kamino', tag: 'Lending and trading app on Solana (launched 30 Apr 2024, ten days after the halving)', cap: 'max',
+   warn: 'Strongest business here, but 10 billion coins make $1 a big ask.',
+   snap: { p: 0.01844, circ: 6.203e9, sup: 10e9, ath: 0.2478, rank: 209 },
+   lift: ['About $963 million sits in its app, earning about $59 million a year in fees', 'Listed on Binance, Coinbase and OKX', 'Team rewards are tied to the coin reaching a total value of $1 billion to $10 billion'],
+   hold: ['At $1 it would be a $10 billion network, so it needs about 54 times', 'About 229 million KMNO (3.7% more) unlock on 30 Dec 2026, and unlocks come every month', 'Coin holders get none of the fees today'],
+   cg: 'https://www.coingecko.com/en/coins/kamino' },
+ { id: 'magic-eden', sym: 'ME', name: 'Magic Eden', tag: 'NFT marketplace and trading app (launched Dec 2024)', cap: 'max',
+   warn: 'Real revenue, but it has shrunk to focus on Solana and has had security warnings.',
+   snap: { p: 0.02755, circ: 636.867e6, sup: 1e9, rank: 757 },
+   lift: ['Uses part of its revenue to buy back ME coins', 'Only 1 billion ME, so $1 means a $1 billion company', 'Listed on Binance, Coinbase, Kraken and OKX'],
+   hold: ['It has pulled back from other chains to focus on Solana', 'In October 2026 it warned that old Ethereum NFT listings were open to an exploit', 'About 1.7% more ME unlock every month'],
+   cg: 'https://www.coingecko.com/en/coins/magic-eden' },
+ { id: 'bubblemaps', sym: 'BMT', name: 'Bubblemaps', tag: 'Tool that maps who holds a coin and spots insider wallets (launched Mar 2025)', cap: 'max',
+   warn: 'The most speculative pick: a well used tool, but a very small coin.',
+   snap: { p: 0.01368, circ: 785.63e6, sup: 1e9, ath: 0.3173, rank: 1005 },
+   lift: ['Widely used to expose insider wallets in crypto investigations', 'About 79% of its coins are already out, so unlocks are small', 'Only 1 billion BMT, so $1 means a $1 billion network'],
+   hold: ['Very small today, about $11 million, so prices can swing hard', 'No big product update since May 2025'],
+   cg: 'https://www.coingecko.com/en/coins/bubblemaps' },
+ { id: 'space-and-time', sym: 'SXT', name: 'Space and Time', tag: 'Proven data and database answers, backed by Microsoft (launched May 2025)', cap: 'max',
+   warn: 'Little selling waiting, but it needs the biggest jump of the seven.',
+   snap: { p: 0.007022, circ: 4.647e9, sup: 5e9, ath: 0.1621, rank: 493 },
+   lift: ['About 93% of its coins are already out, so little selling is waiting', 'Launched a product for big companies in November 2026, with Maple Finance among the first users', 'Listed on Binance, Coinbase, Kraken and Upbit'],
+   hold: ['It needs the biggest jump of the seven, about 140 times', 'Companies can use its product without buying SXT'],
+   cg: 'https://www.coingecko.com/en/coins/space-and-time' }
 ];
 const OUT = [
+ { id: 'plume', sym: 'PLUME', name: 'Plume', why: 'About 20% more coins every year, and its chain is barely used', snap: { p: 0.00817, sup: 10e9 } },
+ { id: 'hyperlane', sym: 'HYPER', name: 'Hyperlane', why: 'Big monthly unlocks on a tiny coin, and holders get none of the fees', snap: { p: 0.0327, sup: 1e9 } },
+ { id: 'zerobase', sym: 'ZBT', name: 'ZEROBASE', why: 'Money in its product fell 89%, and its website was hacked in Dec 2025', snap: { p: 0.04761, sup: 1e9 } },
+ { id: 'solayer', sym: 'LAYER', name: 'Solayer', why: 'Money in it fell 98%, and insiders unlock coins every week until 2029', snap: { p: 0.03497, sup: 1e9 } },
  { id: 'plasma', sym: 'XPL', name: 'Plasma', why: 'No top limit on coins: new XPL keep being created', snap: { p: 0.02554, sup: 10e9 } },
  { id: 'nillion', sym: 'NIL', name: 'Nillion', why: 'No top limit on coins: new NIL can be created', snap: { p: 0.03626, sup: 1.012e9 } },
  { id: 'lagrange', sym: 'LA', name: 'Lagrange', why: 'No top limit on coins: about 4% new LA are created every year', snap: { p: 0.0285, sup: 1e9 } },
@@ -68,7 +79,13 @@ const REF = [
  { id: 'bitcoin', sym: 'BTC', name: 'Bitcoin', snap: { p: 48547.29 } }
 ];
 const DATES = [
- { d: '2026-12-29', sym: 'FF', t: 'Falcon Finance unlock: about 203 million FF', s: 'Reported by a trader, not confirmed by Falcon. About 5.4% more FF could reach the market. Unlocks often bring selling.' },
+ { d: '2026-12-18', sym: 'BMT', t: 'Bubblemaps unlock: about 10 million BMT', s: 'About 1.2% more BMT for early investors. Small, because most BMT are already out.' },
+ { d: '2026-12-27', sym: 'WAL', t: 'Walrus unlock: about 60 million WAL', s: 'About 2.2% more WAL reach the market. This repeats on the 27th of every month until 2033.' },
+ { d: '2026-12-29', sym: 'FF', t: 'Falcon Finance unlock: about 209 million FF', s: 'About 5.6% more FF can reach the market. Unlocks often bring selling, and FF unlocks every month.' },
+ { d: '2026-12-30', sym: 'KMNO', t: 'Kamino unlock: about 229 million KMNO', s: 'About 3.7% more KMNO can reach the market. Kamino unlocks every month.' },
+ { d: '2027-01-08', sym: 'SXT', t: 'Space and Time unlock: about 82 million SXT', s: 'About 1.8% more SXT. Small, because most SXT are already out.' },
+ { d: '2027-01-10', sym: 'ME', t: 'Magic Eden unlock: about 11 million ME', s: 'About 1.7% more ME can reach the market. Magic Eden unlocks every month.' },
+ { d: '2027-01-31', sym: 'NIGHT', approx: true, t: 'Midnight reserve may start paying out (around January)', s: 'Expected when anyone can start running the network. The reserve is a large share of all NIGHT, so watch how fast it pays out.' },
  { d: '2027-03-01', sym: 'NIGHT', approx: true, t: 'Midnight airdrop claims close (early March)', s: 'About 2.5 billion NIGHT were still unclaimed in mid September. What happens to coins nobody claims matters for supply.' }
 ];
 
@@ -139,6 +156,7 @@ function render() {
    <div class="ct">${logo(c)}<div><h3 id="h-${c.sym}">${esc(c.name)} <span class="mu" style="font-family:var(--b);font-size:15px;font-weight:800">${esc(c.sym)}</span></h3><div class="tag">${esc(c.tag)}</div></div>${c.rank ? `<span class="rank">#${c.rank}</span>` : ''}</div>
    <div class="pricerow"><div class="price">${money(c.p)}</div><div class="chips">${c.d24 != null ? `<span class="chip">${pct(c.d24)} 24h</span>` : ''}${c.d7 != null ? `<span class="chip">${pct(c.d7)} 7d</span>` : ''}</div></div>
    ${spark(c.spark)}
+   ${c.warn ? `<p class="warn">${esc(c.warn)}</p>` : ''}
    <div class="need"><div class="n">${times(c.p)}x</div><p>The price would need to grow about <b>${times(c.p)} times</b> to reach $1.</p></div>
    <div class="stats">
     <div class="stat"><div class="l">Value today</div><div class="v">${money(c.mc)}</div></div>

@@ -104,6 +104,7 @@ main{max-width:1180px;margin:0 auto;padding:22px var(--gut) 10px;display:grid;ga
 .supbar{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:6px}
 .supbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--hi))}
 .stat .out{display:block;margin-top:4px;font-size:12px}
+.warn{margin:0;padding:9px 12px;border-radius:12px;font-size:14px;font-weight:700;color:var(--ink);background:rgba(242,173,60,.1);border-left:3px solid var(--gold)}
 .blk h4{margin:0 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
 .blk.r h4{color:var(--dn)}
 .blk ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}

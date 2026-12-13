@@ -207,7 +207,20 @@ $('#rf').addEventListener('click', load);
 // highlight the section in view
 const tabs = [...document.querySelectorAll('.tabs a')];
 if ('IntersectionObserver' in window) {
- const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) tabs.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+ const nav = document.querySelector('.tabs');
+ const io = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  tabs.forEach((a) => {
+   const on = a.getAttribute('href') === '#' + e.target.id;
+   a.classList.toggle('on', on);
+   if (on) {
+    a.setAttribute('aria-current', 'true');
+    // keep the lit tab in view inside the bar on a phone, without moving the page
+    const left = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+    nav.scrollTo({ left: Math.max(0, left), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+   } else a.removeAttribute('aria-current');
+  });
+ }), { rootMargin: '-45% 0px -50% 0px' });
  document.querySelectorAll('main > section').forEach((s) => io.observe(s));
 }
 

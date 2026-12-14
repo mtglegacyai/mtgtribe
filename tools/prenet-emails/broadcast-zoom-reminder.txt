@@ -2,8 +2,9 @@ PRENET Zoom reminder, the daily broadcast (MTG, 11 Dec 2026)
 
 How to send it: Broadcasts tab, a new row. Column C the subject, column D the message, column E empty.
 Then PRENET Emails > Test my broadcast draft, then Send my broadcast draft.
-{{FirstName}} becomes each subscriber's first name. The gold "Not registered yet?" box, the 4 links and the
-full signature are added by the script, so the message does not repeat them.
+{{FirstName}} becomes each subscriber's first name. The 4 links and the full signature are added by the script.
+Every broadcast carries MTG's referral link with a strong call to register now (MTG, 14 Dec 2026: "always include my referral
+link in all of them"). Because the message has it, the script does not add the gold box as well (no double).
 
 SUBJECT (rotate):
 ⏰ {{FirstName}}, PRENET goes live today on Zoom
@@ -32,5 +33,9 @@ Tap here to join 👇
 Or open the Zoom app, tap Join, and enter this meeting ID: 👇
 
 634 876 7820
+
+🔒 Not registered your PRENET account yet? Do it now, before the presentation, to lock in your place right away. It's free and takes about 2 minutes, and every hour you wait, more people join ahead of you:
+
+👉 https://prenet.world/ref/mtg
 
 See you there, and bring a friend or two 🤝

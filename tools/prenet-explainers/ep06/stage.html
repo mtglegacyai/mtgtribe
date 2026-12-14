@@ -263,7 +263,7 @@ window.R = function (t) {
   [['r0', C.notfa], ['r1', C.invest], ['r2', C.free]].forEach(([id, t0]) => { const p = pop(t, t0 - 0.15, 0.42); css($(id), p.o, `translateX(-50%) scale(${p.s})`); });
   // 5 NEX University: the real slide, then the subjects, then virtual funds
   css($('s5'), win(t, C.nex0 - 0.15, C.nexOut + 0.3));
-  const nx = pop(t, C.uni - 0.4, 0.5); css($('nxs'), nx.o, `translateX(-50%) scale(${0.92 + 0.08 * eo((t - C.uni + 0.4) / 0.5)})`);
+  const nx = pop(t, C.nex0 + 0.05, 0.5); css($('nxs'), nx.o, `translateX(-50%) scale(${0.92 + 0.08 * eo((t - C.nex0 - 0.05) / 0.5)})`);
   [['c0', C.ai], ['c1', C.chain], ['c2', C.trading]].forEach(([id, t0]) => { const p = pop(t, t0 - 0.12, 0.38); css($(id), p.o, `scale(${p.s})`); });
   const vf = pop(t, C.virtual - 0.15, 0.42); css($('vf'), vf.o, `translateX(-50%) scale(${vf.s})`);
   // 7 proof: the count climbs to over 124,000, then the countries

@@ -1,12 +1,12 @@
-/* Path to $1 Radar (mtgtribe.com/path-to-1). Research facts: 13 Dec 2026 (fixed supply coins only, full check 13 Dec 2026). Live prices: CoinGecko public API, read in the visitor's browser every 60 seconds.
+/* Path to $1 Radar (mtgtribe.com/path-to-1). Research facts: 13 to 14 Dec 2026 (fixed supply coins only, full check 13 to 14 Dec 2026). Live prices: CoinGecko public API, read in the visitor's browser every 60 seconds.
    If CoinGecko cannot be reached, the page shows the dated research snapshot below and says so. */
 'use strict';
 const CG = 'https://api.coingecko.com/api/v3';
-const RESEARCH = '13 Dec 2026';
+const RESEARCH = '14 Dec 2026';
 
 // Research snapshot (CoinGecko, 12 to 13 Dec 2026). p = price in USD, circ = coins circulating, sup = coins counted for the $1 size.
 const PICKS = [
- { id: 'midnight-3', sym: 'NIGHT', name: 'Midnight', tag: 'Privacy chain from the founder of Cardano (launched Dec 2025)', cap: 'max',
+ { id: 'midnight-3', sym: 'NIGHT', name: 'Midnight', pin: 1, tag: 'Privacy chain from the founder of Cardano (launched Dec 2025)', cap: 'max',
    warn: 'Keep with care: insiders control most of the coins, and a big reserve starts paying out in 2027.',
    snap: { p: 0.03846, circ: 16.607e9, sup: 24e9, ath: 0.1185, rank: 84 },
    lift: ['Main network live since March 2026, with Google and Vodafone among the computers running it', 'Built by the Cardano team, and listed on Binance, OKX and Kraken', 'All 24 billion NIGHT were made at the start, and no new ones can be created'],
@@ -30,26 +30,48 @@ const PICKS = [
    lift: ['About $963 million sits in its app, earning about $59 million a year in fees', 'Listed on Binance, Coinbase and OKX', 'Team rewards are tied to the coin reaching a total value of $1 billion to $10 billion'],
    hold: ['At $1 it would be a $10 billion network, so it needs about 54 times', 'About 229 million KMNO (3.7% more) unlock on 30 Dec 2026, and unlocks come every month', 'Coin holders get none of the fees today'],
    cg: 'https://www.coingecko.com/en/coins/kamino' },
- { id: 'magic-eden', sym: 'ME', name: 'Magic Eden', tag: 'NFT marketplace and trading app (launched Dec 2024)', cap: 'max',
-   warn: 'Real revenue, but it has shrunk to focus on Solana and has had security warnings.',
-   snap: { p: 0.02755, circ: 636.867e6, sup: 1e9, rank: 757 },
-   lift: ['Uses part of its revenue to buy back ME coins', 'Only 1 billion ME, so $1 means a $1 billion company', 'Listed on Binance, Coinbase, Kraken and OKX'],
-   hold: ['It has pulled back from other chains to focus on Solana', 'In October 2026 it warned that old Ethereum NFT listings were open to an exploit', 'About 1.7% more ME unlock every month'],
-   cg: 'https://www.coingecko.com/en/coins/magic-eden' },
  { id: 'bubblemaps', sym: 'BMT', name: 'Bubblemaps', tag: 'Tool that maps who holds a coin and spots insider wallets (launched Mar 2025)', cap: 'max',
    warn: 'The most speculative pick: a well used tool, but a very small coin.',
    snap: { p: 0.01368, circ: 785.63e6, sup: 1e9, ath: 0.3173, rank: 1005 },
    lift: ['Widely used to expose insider wallets in crypto investigations', 'About 79% of its coins are already out, so unlocks are small', 'Only 1 billion BMT, so $1 means a $1 billion network'],
    hold: ['Very small today, about $11 million, so prices can swing hard', 'No big product update since May 2025'],
    cg: 'https://www.coingecko.com/en/coins/bubblemaps' },
- { id: 'space-and-time', sym: 'SXT', name: 'Space and Time', tag: 'Proven data and database answers, backed by Microsoft (launched May 2025)', cap: 'max',
-   warn: 'Little selling waiting, but it needs the biggest jump of the seven.',
+ { id: 'spark-2', sym: 'SPK', name: 'Spark', pin: 3, tag: 'Big lending and savings platform in the Sky family, the makers of the DAI dollar coin (launched Jun 2025)', cap: 'max',
+   warn: 'Real business with buybacks, but only about a third of its coins are out so far.',
+   snap: { p: 0.0130, circ: 3.586e9, sup: 10e9, ath: 0.1845, rank: 394 },
+   lift: ['Billions of dollars are deposited with it, earning about $172 million a year in fees', 'Part of its revenue buys back SPK, and a vote has proposed burning about 204 million coins', 'Listed on Binance, Coinbase, OKX and Bybit'],
+   hold: ['Only about 36% of SPK are out, and farming rewards and team unlocks keep adding more', 'At $1 it would be a $10 billion network, so it needs about 77 times', 'Deposits fell about 42% in the month to mid December 2026'],
+   cg: 'https://www.coingecko.com/en/coins/spark' },
+ { id: 'sign-global', sym: 'SIGN', name: 'Sign', pin: 10, tag: 'Digital ID and signing tools used by governments, backed by Sequoia and YZi Labs (launched Apr 2025)', cap: 'max',
+   warn: 'Strong backers and real customers, but a big unlock of backer and team coins lands on 15 Jan 2027.',
+   snap: { p: 0.00882, circ: 2.843e9, sup: 10e9, ath: 0.1311, rank: 604 },
+   lift: ['The company says it earned about $15 million in 2024, and it spent $12 million buying back SIGN in Aug 2025', 'Building a national digital ID with Sierra Leone and Bhutan, and works with Thailand and Abu Dhabi', 'Backed by Sequoia and YZi Labs (formerly Binance Labs), and listed on Binance, Coinbase and Bybit'],
+   hold: ['About 667 million SIGN for backers and the team unlock on 15 Jan 2027, about 23% more coins on the market', 'Its revenue is reported by the company only, and no buyback has been confirmed in 2026', 'At $1 it would be a $10 billion network, so it needs about 113 times'],
+   cg: 'https://www.coingecko.com/en/coins/sign' },
+ { id: 'kgen', sym: 'KGEN', name: 'KGeN', pin: 11, tag: 'Verified human network that supplies people made data to AI labs, backed by Accel and Jump (launched Oct 2025)', cap: 'max',
+   warn: 'High risk: strong backers, but its big revenue claim does not show up on outside trackers.',
+   snap: { p: 0.06152, circ: 265.659e6, sup: 978e6, ath: 0.6499, rank: 795 },
+   lift: ['About $50 million raised from Accel, Jump Crypto, Aptos and Polygon, with Prosus Ventures also named', 'The company says its yearly revenue reached $85.8 million in March 2026, and part of its AI lab income buys back KGEN', 'Only 978 million KGEN can ever exist, after 22 million were burned in June 2026'],
+   hold: ['Outside trackers show almost no revenue since March 2026, and the revenue has not been checked by an independent auditor', 'Team and investor coins started unlocking in October 2026 and keep coming for 4 years', 'The price is close to its lowest ever, about 90% below its peak'],
+   cg: 'https://www.coingecko.com/en/coins/kgen' },
+ { id: 'lista', sym: 'LISTA', name: 'Lista DAO', pin: 12, tag: 'BNB staking and lisUSD lending on BNB Chain, backed by Binance Labs (launched Jun 2024)', cap: 'max',
+   warn: 'High risk: real fees, but money held in it is down 67% from its peak and it has only one backer.',
+   snap: { p: 0.08132, circ: 430.044e6, sup: 1e9, ath: 0.8428, rank: 465 },
+   lift: ['Earns real fees of about $13.7 million a year, shown on DefiLlama, and part of its BNB staking income buys back LISTA', 'No more than 1 billion LISTA can exist, and about 20% were burned in Aug 2025', 'Very little selling waiting: the next unlock, on 20 Dec 2026, is under 1% of the coins out'],
+   hold: ['Money held in it fell from $2.5 billion in Oct 2025 to about $840 million in Dec 2026', 'Only one known backer, Binance Labs ($10 million), and holders get only a small share of the fees', 'Hit by problems with outside coins it accepts as security in Oct 2025, Nov 2025 and Mar 2026 (most of the Mar 2026 loans were repaid)'],
+   cg: 'https://www.coingecko.com/en/coins/lista-dao' },
+ { id: 'space-and-time', sym: 'SXT', name: 'Space and Time', pin: 2, tag: 'Proven data and database answers, backed by Microsoft (launched May 2025)', cap: 'max',
+   warn: 'Little selling waiting, but it needs the biggest jump of the ten.',
    snap: { p: 0.007022, circ: 4.647e9, sup: 5e9, ath: 0.1621, rank: 493 },
    lift: ['About 93% of its coins are already out, so little selling is waiting', 'Launched a product for big companies in November 2026, with Maple Finance among the first users', 'Listed on Binance, Coinbase, Kraken and Upbit'],
-   hold: ['It needs the biggest jump of the seven, about 140 times', 'Companies can use its product without buying SXT'],
+   hold: ['It needs the biggest jump of the ten, about 140 times', 'Companies can use its product without buying SXT'],
    cg: 'https://www.coingecko.com/en/coins/space-and-time' }
 ];
 const OUT = [
+ { id: 'solv-protocol', sym: 'SOLV', name: 'Solv Protocol', why: 'Two security problems in 2026, money in it down about 90%, and holders get none of the fees', snap: { p: 0.0034, sup: 9.66e9 } },
+ { id: 'renzo', sym: 'REZ', name: 'Renzo', why: 'Business shrank about 98% from its peak, and buybacks stopped in March 2026', snap: { p: 0.0025, sup: 10e9 } },
+ { id: 'treehouse', sym: 'TREE', name: 'Treehouse', why: 'Money in it fell 94% and its buyback was suspended in May 2026', snap: { p: 0.0215, sup: 1e9 } },
+ { id: 'magic-eden', sym: 'ME', name: 'Magic Eden', why: 'Removed at the owner\'s request, replaced by Spark', snap: { p: 0.02755, sup: 1e9 } },
  { id: 'plume', sym: 'PLUME', name: 'Plume', why: 'About 20% more coins every year, and its chain is barely used', snap: { p: 0.00817, sup: 10e9 } },
  { id: 'hyperlane', sym: 'HYPER', name: 'Hyperlane', why: 'Big monthly unlocks on a tiny coin, and holders get none of the fees', snap: { p: 0.0327, sup: 1e9 } },
  { id: 'zerobase', sym: 'ZBT', name: 'ZEROBASE', why: 'Money in its product fell 89%, and its website was hacked in Dec 2025', snap: { p: 0.04761, sup: 1e9 } },
@@ -80,11 +102,14 @@ const REF = [
 ];
 const DATES = [
  { d: '2026-12-18', sym: 'BMT', t: 'Bubblemaps unlock: about 10 million BMT', s: 'About 1.2% more BMT for early investors. Small, because most BMT are already out.' },
+ { d: '2026-12-20', sym: 'LISTA', t: 'Lista DAO unlock: about 3 million LISTA', s: 'Under 1% more LISTA. Small.' },
  { d: '2026-12-27', sym: 'WAL', t: 'Walrus unlock: about 60 million WAL', s: 'About 2.2% more WAL reach the market. This repeats on the 27th of every month until 2033.' },
+ { d: '2026-12-28', sym: 'SIGN', t: 'Sign unlock: about 50 million SIGN', s: 'About 1.8% more SIGN for community rewards. Small.' },
  { d: '2026-12-29', sym: 'FF', t: 'Falcon Finance unlock: about 209 million FF', s: 'About 5.6% more FF can reach the market. Unlocks often bring selling, and FF unlocks every month.' },
  { d: '2026-12-30', sym: 'KMNO', t: 'Kamino unlock: about 229 million KMNO', s: 'About 3.7% more KMNO can reach the market. Kamino unlocks every month.' },
+ { d: '2027-01-07', sym: 'KGEN', t: 'KGeN unlock: about 4.6 million KGEN', s: 'About 1.7% more KGEN. Small, but team and investor coins now unlock every month.' },
  { d: '2027-01-08', sym: 'SXT', t: 'Space and Time unlock: about 82 million SXT', s: 'About 1.8% more SXT. Small, because most SXT are already out.' },
- { d: '2027-01-10', sym: 'ME', t: 'Magic Eden unlock: about 11 million ME', s: 'About 1.7% more ME can reach the market. Magic Eden unlocks every month.' },
+ { d: '2027-01-15', sym: 'SIGN', t: 'Sign unlock: about 667 million SIGN', s: 'About 23% more SIGN for backers and the team. A big unlock, so watch for selling around this date.' },
  { d: '2027-01-31', sym: 'NIGHT', approx: true, t: 'Midnight reserve may start paying out (around January)', s: 'Expected when anyone can start running the network. The reserve is a large share of all NIGHT, so watch how fast it pays out.' },
  { d: '2027-03-01', sym: 'NIGHT', approx: true, t: 'Midnight airdrop claims close (early March)', s: 'About 2.5 billion NIGHT were still unclaimed in mid September. What happens to coins nobody claims matters for supply.' }
 ];
@@ -130,7 +155,7 @@ function spark(arr) {
 function daysTo(iso) { const t = new Date(iso + 'T00:00:00+02:00').getTime(); return Math.ceil((t - Date.now()) / 864e5); }
 
 function render() {
- const picks = PICKS.map(coin).sort((a, b) => b.p - a.p), outs = OUT.map(coin).sort((a, b) => b.p - a.p), refs = REF.map(coin);
+ const picks = PICKS.map(coin).sort((a, b) => ((a.pin || 9) - (b.pin || 9)) || (b.p - a.p)), outs = OUT.map(coin).sort((a, b) => b.p - a.p), refs = REF.map(coin);
  const btc = refs[2], xrp = refs[0], sol = refs[1];
  const g = S.glob;
  // KPIs

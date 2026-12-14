@@ -42,14 +42,23 @@ const PICKS = [
    lift: ['Billions of dollars are deposited with it, earning about $172 million a year in fees', 'Part of its revenue buys back SPK, and a vote has proposed burning about 204 million coins', 'Listed on Binance, Coinbase, OKX and Bybit'],
    hold: ['Only about 36% of SPK are out, and farming rewards and team unlocks keep adding more', 'At $1 it would be a $10 billion network, so it needs about 77 times', 'Deposits fell about 42% in the month to mid December 2026'],
    cg: 'https://www.coingecko.com/en/coins/spark' },
+ { id: 'sign-global', sym: 'SIGN', name: 'Sign', pin: 10, tag: 'Digital ID and signing tools used by governments, backed by Sequoia and YZi Labs (launched Apr 2025)', cap: 'max',
+   warn: 'Strong backers and real customers, but a big unlock of backer and team coins lands on 15 Jan 2027.',
+   snap: { p: 0.00882, circ: 2.843e9, sup: 10e9, ath: 0.1311, rank: 604 },
+   lift: ['The company says it earned about $15 million in 2024, and it spent $12 million buying back SIGN in Aug 2025', 'Building a national digital ID with Sierra Leone and Bhutan, and works with Thailand and Abu Dhabi', 'Backed by Sequoia and YZi Labs (formerly Binance Labs), and listed on Binance, Coinbase and Bybit'],
+   hold: ['About 667 million SIGN for backers and the team unlock on 15 Jan 2027, about 23% more coins on the market', 'Its revenue is reported by the company only, and no buyback has been confirmed in 2026', 'At $1 it would be a $10 billion network, so it needs about 113 times'],
+   cg: 'https://www.coingecko.com/en/coins/sign' },
  { id: 'space-and-time', sym: 'SXT', name: 'Space and Time', pin: 2, tag: 'Proven data and database answers, backed by Microsoft (launched May 2025)', cap: 'max',
-   warn: 'Little selling waiting, but it needs the biggest jump of the seven.',
+   warn: 'Little selling waiting, but it needs the biggest jump of the eight.',
    snap: { p: 0.007022, circ: 4.647e9, sup: 5e9, ath: 0.1621, rank: 493 },
    lift: ['About 93% of its coins are already out, so little selling is waiting', 'Launched a product for big companies in November 2026, with Maple Finance among the first users', 'Listed on Binance, Coinbase, Kraken and Upbit'],
-   hold: ['It needs the biggest jump of the seven, about 140 times', 'Companies can use its product without buying SXT'],
+   hold: ['It needs the biggest jump of the eight, about 140 times', 'Companies can use its product without buying SXT'],
    cg: 'https://www.coingecko.com/en/coins/space-and-time' }
 ];
 const OUT = [
+ { id: 'solv-protocol', sym: 'SOLV', name: 'Solv Protocol', why: 'Two security problems in 2026, money in it down about 90%, and holders get none of the fees', snap: { p: 0.0034, sup: 9.66e9 } },
+ { id: 'renzo', sym: 'REZ', name: 'Renzo', why: 'Business shrank about 98% from its peak, and buybacks stopped in March 2026', snap: { p: 0.0025, sup: 10e9 } },
+ { id: 'treehouse', sym: 'TREE', name: 'Treehouse', why: 'Money in it fell 94% and its buyback was suspended in May 2026', snap: { p: 0.0215, sup: 1e9 } },
  { id: 'magic-eden', sym: 'ME', name: 'Magic Eden', why: 'Removed at the owner\'s request, replaced by Spark', snap: { p: 0.02755, sup: 1e9 } },
  { id: 'plume', sym: 'PLUME', name: 'Plume', why: 'About 20% more coins every year, and its chain is barely used', snap: { p: 0.00817, sup: 10e9 } },
  { id: 'hyperlane', sym: 'HYPER', name: 'Hyperlane', why: 'Big monthly unlocks on a tiny coin, and holders get none of the fees', snap: { p: 0.0327, sup: 1e9 } },
@@ -82,9 +91,11 @@ const REF = [
 const DATES = [
  { d: '2026-12-18', sym: 'BMT', t: 'Bubblemaps unlock: about 10 million BMT', s: 'About 1.2% more BMT for early investors. Small, because most BMT are already out.' },
  { d: '2026-12-27', sym: 'WAL', t: 'Walrus unlock: about 60 million WAL', s: 'About 2.2% more WAL reach the market. This repeats on the 27th of every month until 2033.' },
+ { d: '2026-12-28', sym: 'SIGN', t: 'Sign unlock: about 50 million SIGN', s: 'About 1.8% more SIGN for community rewards. Small.' },
  { d: '2026-12-29', sym: 'FF', t: 'Falcon Finance unlock: about 209 million FF', s: 'About 5.6% more FF can reach the market. Unlocks often bring selling, and FF unlocks every month.' },
  { d: '2026-12-30', sym: 'KMNO', t: 'Kamino unlock: about 229 million KMNO', s: 'About 3.7% more KMNO can reach the market. Kamino unlocks every month.' },
  { d: '2027-01-08', sym: 'SXT', t: 'Space and Time unlock: about 82 million SXT', s: 'About 1.8% more SXT. Small, because most SXT are already out.' },
+ { d: '2027-01-15', sym: 'SIGN', t: 'Sign unlock: about 667 million SIGN', s: 'About 23% more SIGN for backers and the team. A big unlock, so watch for selling around this date.' },
  { d: '2027-01-31', sym: 'NIGHT', approx: true, t: 'Midnight reserve may start paying out (around January)', s: 'Expected when anyone can start running the network. The reserve is a large share of all NIGHT, so watch how fast it pays out.' },
  { d: '2027-03-01', sym: 'NIGHT', approx: true, t: 'Midnight airdrop claims close (early March)', s: 'About 2.5 billion NIGHT were still unclaimed in mid September. What happens to coins nobody claims matters for supply.' }
 ];

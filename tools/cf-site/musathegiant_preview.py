@@ -1,6 +1,7 @@
 """Private preview of a musathegiant.com change at https://preview.musathegiant.com (12 Dec 2026).
 
   python3 tools/cf-site/musathegiant_preview.py
+  PREVIEW_BASE=origin/main python3 tools/cf-site/musathegiant_preview.py   (also the branch's committed work)
 
 Takes every changed or new file in /home/user/musathegiant (git status: the work not yet on the live site), puts them inside a
 small Worker (musathegiant-preview) and serves them at preview.musathegiant.com; every other address comes from the live
@@ -9,11 +10,13 @@ after each change. The Cloudflare key is the one the session proxy adds (Mtglega
 import hashlib, json, os, subprocess, sys, urllib.request
 # Builds a private overlay preview worker for musathegiant.com: changed files are embedded, everything else comes from the live site.
 repo = '/home/user/musathegiant'
+# PREVIEW_BASE=origin/main also includes the work already committed on the branch (14 Dec 2026), not only uncommitted files
 paths = subprocess.run(['git', '-C', repo, 'status', '--porcelain', '-uall'], capture_output=True, text=True).stdout.split('\n')
+paths = [l[3:] for l in paths if l.strip()]
+if os.environ.get('PREVIEW_BASE'):
+    paths += subprocess.run(['git', '-C', repo, 'diff', '--name-only', os.environ['PREVIEW_BASE'] + '...HEAD'], capture_output=True, text=True).stdout.split()
 files = {}
-for l in paths:
-    if not l.strip(): continue
-    p = l[3:]
+for p in dict.fromkeys(paths):
     if p.startswith('.github') or not os.path.isfile(os.path.join(repo, p)): continue
     files['/' + p] = open(os.path.join(repo, p), encoding='utf-8').read()
 print(sorted(files))

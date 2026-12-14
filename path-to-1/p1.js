@@ -1,8 +1,8 @@
-/* Path to $1 Radar (mtgtribe.com/path-to-1). Research facts: 13 Dec 2026 (fixed supply coins only, full check 13 Dec 2026). Live prices: CoinGecko public API, read in the visitor's browser every 60 seconds.
+/* Path to $1 Radar (mtgtribe.com/path-to-1). Research facts: 13 to 14 Dec 2026 (fixed supply coins only, full check 13 to 14 Dec 2026). Live prices: CoinGecko public API, read in the visitor's browser every 60 seconds.
    If CoinGecko cannot be reached, the page shows the dated research snapshot below and says so. */
 'use strict';
 const CG = 'https://api.coingecko.com/api/v3';
-const RESEARCH = '13 Dec 2026';
+const RESEARCH = '14 Dec 2026';
 
 // Research snapshot (CoinGecko, 12 to 13 Dec 2026). p = price in USD, circ = coins circulating, sup = coins counted for the $1 size.
 const PICKS = [
@@ -48,11 +48,23 @@ const PICKS = [
    lift: ['The company says it earned about $15 million in 2024, and it spent $12 million buying back SIGN in Aug 2025', 'Building a national digital ID with Sierra Leone and Bhutan, and works with Thailand and Abu Dhabi', 'Backed by Sequoia and YZi Labs (formerly Binance Labs), and listed on Binance, Coinbase and Bybit'],
    hold: ['About 667 million SIGN for backers and the team unlock on 15 Jan 2027, about 23% more coins on the market', 'Its revenue is reported by the company only, and no buyback has been confirmed in 2026', 'At $1 it would be a $10 billion network, so it needs about 113 times'],
    cg: 'https://www.coingecko.com/en/coins/sign' },
+ { id: 'kgen', sym: 'KGEN', name: 'KGeN', pin: 11, tag: 'Verified human network that supplies people made data to AI labs, backed by Accel and Jump (launched Oct 2025)', cap: 'max',
+   warn: 'High risk: strong backers, but its big revenue claim does not show up on outside trackers.',
+   snap: { p: 0.06152, circ: 265.659e6, sup: 978e6, ath: 0.6499, rank: 795 },
+   lift: ['About $50 million raised from Accel, Jump Crypto, Aptos and Polygon, with Prosus Ventures also named', 'The company says its yearly revenue reached $85.8 million in March 2026, and part of its AI lab income buys back KGEN', 'Only 978 million KGEN can ever exist, after 22 million were burned in June 2026'],
+   hold: ['Outside trackers show almost no revenue since March 2026, and the revenue has not been checked by an independent auditor', 'Team and investor coins started unlocking in October 2026 and keep coming for 4 years', 'The price is close to its lowest ever, about 90% below its peak'],
+   cg: 'https://www.coingecko.com/en/coins/kgen' },
+ { id: 'lista', sym: 'LISTA', name: 'Lista DAO', pin: 12, tag: 'BNB staking and lisUSD lending on BNB Chain, backed by Binance Labs (launched Jun 2024)', cap: 'max',
+   warn: 'High risk: real fees, but money held in it is down 67% from its peak and it has only one backer.',
+   snap: { p: 0.08132, circ: 430.044e6, sup: 1e9, ath: 0.8428, rank: 465 },
+   lift: ['Earns real fees of about $13.7 million a year, shown on DefiLlama, and part of its BNB staking income buys back LISTA', 'No more than 1 billion LISTA can exist, and about 20% were burned in Aug 2025', 'Very little selling waiting: the next unlock, on 20 Dec 2026, is under 1% of the coins out'],
+   hold: ['Money held in it fell from $2.5 billion in Oct 2025 to about $840 million in Dec 2026', 'Only one known backer, Binance Labs ($10 million), and holders get only a small share of the fees', 'Hit by problems with outside coins it accepts as security in Oct 2025, Nov 2025 and Mar 2026 (most of the Mar 2026 loans were repaid)'],
+   cg: 'https://www.coingecko.com/en/coins/lista-dao' },
  { id: 'space-and-time', sym: 'SXT', name: 'Space and Time', pin: 2, tag: 'Proven data and database answers, backed by Microsoft (launched May 2025)', cap: 'max',
-   warn: 'Little selling waiting, but it needs the biggest jump of the eight.',
+   warn: 'Little selling waiting, but it needs the biggest jump of the ten.',
    snap: { p: 0.007022, circ: 4.647e9, sup: 5e9, ath: 0.1621, rank: 493 },
    lift: ['About 93% of its coins are already out, so little selling is waiting', 'Launched a product for big companies in November 2026, with Maple Finance among the first users', 'Listed on Binance, Coinbase, Kraken and Upbit'],
-   hold: ['It needs the biggest jump of the eight, about 140 times', 'Companies can use its product without buying SXT'],
+   hold: ['It needs the biggest jump of the ten, about 140 times', 'Companies can use its product without buying SXT'],
    cg: 'https://www.coingecko.com/en/coins/space-and-time' }
 ];
 const OUT = [
@@ -90,10 +102,12 @@ const REF = [
 ];
 const DATES = [
  { d: '2026-12-18', sym: 'BMT', t: 'Bubblemaps unlock: about 10 million BMT', s: 'About 1.2% more BMT for early investors. Small, because most BMT are already out.' },
+ { d: '2026-12-20', sym: 'LISTA', t: 'Lista DAO unlock: about 3 million LISTA', s: 'Under 1% more LISTA. Small.' },
  { d: '2026-12-27', sym: 'WAL', t: 'Walrus unlock: about 60 million WAL', s: 'About 2.2% more WAL reach the market. This repeats on the 27th of every month until 2033.' },
  { d: '2026-12-28', sym: 'SIGN', t: 'Sign unlock: about 50 million SIGN', s: 'About 1.8% more SIGN for community rewards. Small.' },
  { d: '2026-12-29', sym: 'FF', t: 'Falcon Finance unlock: about 209 million FF', s: 'About 5.6% more FF can reach the market. Unlocks often bring selling, and FF unlocks every month.' },
  { d: '2026-12-30', sym: 'KMNO', t: 'Kamino unlock: about 229 million KMNO', s: 'About 3.7% more KMNO can reach the market. Kamino unlocks every month.' },
+ { d: '2027-01-07', sym: 'KGEN', t: 'KGeN unlock: about 4.6 million KGEN', s: 'About 1.7% more KGEN. Small, but team and investor coins now unlock every month.' },
  { d: '2027-01-08', sym: 'SXT', t: 'Space and Time unlock: about 82 million SXT', s: 'About 1.8% more SXT. Small, because most SXT are already out.' },
  { d: '2027-01-15', sym: 'SIGN', t: 'Sign unlock: about 667 million SIGN', s: 'About 23% more SIGN for backers and the team. A big unlock, so watch for selling around this date.' },
  { d: '2027-01-31', sym: 'NIGHT', approx: true, t: 'Midnight reserve may start paying out (around January)', s: 'Expected when anyone can start running the network. The reserve is a large share of all NIGHT, so watch how fast it pays out.' },

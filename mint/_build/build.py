@@ -487,8 +487,8 @@ def page():
 
 STREAMS = ('<a href="/">MTG TRIBE home</a><a href="/prenet/what-is-prenet/">PRENET<span class="topmoji" aria-hidden="true">🏆</span></a>'
            '<a href="https://bellveraffiliates.com/" target="_blank" rel="noopener">Bellver Cards</a><a href="/cbp/">ClickBaitPays</a>'
-           '<a href="https://bitcoinwealthpays.com/" target="_blank" rel="noopener">Bitcoin Wealth</a>'
-           '<a href="/jetup/">JetUp · TAG Markets</a><a href="https://www.aureus.africa/mtglegacy" target="_blank" rel="sponsored noopener">Aureus Alliance</a>')
+           '<a href="/jetup/">JetUp · TAG Markets</a><a href="https://www.aureus.africa/mtglegacy" target="_blank" rel="sponsored noopener">Aureus Alliance</a>'
+           '<a href="https://bitcoinwealthpays.com/" target="_blank" rel="noopener">Bitcoin Wealth</a>')
 
 def jsonld():
     mtg = {'@id': SITE + '/altruva/#mtg'}

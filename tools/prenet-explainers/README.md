@@ -65,4 +65,5 @@ Finished videos go to the private R2 bucket `prenet-media`, folder `explainers/`
 
 Made after the list:
 5. **Is PRENET Really Free?** (made 13 Dec 2026, about 67 s, MTG: "Let's cook another explainer video"): the doubt people raise most, answered honestly (registration free, no purchase, PRENET sells nothing itself, community first, projects later and opt-in); the picture: a shopping mall, free to walk in, each shop with its own prices; over 124,000 members in 232 countries (back office, 12 Dec 2026). `ep05/`.
+6. **Financial Advice? Here's What It Actually Is** (made 14 Dec 2026, 1:18, approved by MTG the same day; it rides the trending "financial advice" search): advice is a personal prescription from a licensed adviser, education a recipe book anyone can read; learn first, then decide; PRENET is not financial advice and not an investment, and NEX University teaches by doing (virtual funds). `ep06/`, thumbnails and posting pack (five financial-advice hashtags) in `ep06/thumbs/` and `ep06/POSTING-PACK.txt`.
    **Since 13 Dec 2026 "cook a video" means make it at once (MTG: "Don't ask me questions"): pick the topic, spend the usual credits, deliver.**

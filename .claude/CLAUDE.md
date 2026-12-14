@@ -30,8 +30,8 @@ then a notification that it is live (see `tools/canton-weekly/README.md`). Sloga
 
 ...come back and **remake the MTG TRIBE invite video** (both the 16:9 and the 9:16 version, see
 `tools/invite-horizontal/`) so it mentions **every income stream MTG has at that point**, not only the ALTRUVA
-guide it mentions today. Follow the dashboard order (MTG, 10 Dec 2026): 1 PRENET, 2 Bellver Cards, 3 ClickBaitPays,
-4 MoveMint, 5 Bitcoin Wealth, 6 JetUp · TAG Markets, 7 Aureus Alliance. ALTRUVA is no longer one of his streams: leave it out.
+guide it mentions today. Follow the dashboard order (MTG, 14 Dec 2026): 1 PRENET, 2 Bellver Cards, 3 ClickBaitPays,
+4 MoveMint, 5 JetUp · TAG Markets, 6 Aureus Alliance, 7 Bitcoin Wealth. ALTRUVA is no longer one of his streams: leave it out.
 
 MTG wants this video upgraded every time his income streams change, so it always reflects all of them.
 
@@ -42,7 +42,13 @@ publish without approval.
 
 ## MTG's income streams, in his order (MTG, 27 Nov 2026; MoveMint added 28 Nov 2026; PRENET moved to #1 on 10 Dec 2026)
 
-**10 Dec 2026, the order today (it replaces the lists below):** "list PRENET as the first/number one income stream across all my websites ...
+**14 Dec 2026: Bitcoin Wealth moved to the bottom (MTG: "Move Bitcoin Wealth to the bottom of the lists"; he now tells new prospects it has become
+crowded and points them to PRENET).** The order today: **1 PRENET 🏆, 2 Bellver Cards, 3 ClickBaitPays, 4 MoveMint, 5 JetUp · TAG Markets,
+6 Aureus Alliance, 7 Bitcoin Wealth.** mtgtribe.com dashboard: #4 and #5 a pair, #6 Aureus and #7 Bitcoin Wealth a pair (its video libraries and
+tools follow the same order); musathegiant.com/dashboard.html: #1 and #2 full width, two pairs, #7 Bitcoin Wealth full width. The "programs
+people promote" examples on /cbp are not his ranking and were left as they were. The 10 Dec note below is otherwise still true.
+
+**10 Dec 2026, the order then (it replaces the lists below):** "list PRENET as the first/number one income stream across all my websites ...
 with an eye-catching emoji next to it ... only one scroll-stopping properly animated emoji." So: **1 PRENET 🏆, 2 Bellver Cards, 3 ClickBaitPays,
 4 MoveMint, 5 Bitcoin Wealth, 6 JetUp · TAG Markets, 7 Aureus Alliance.** The trophy is one span, `<span class="topmoji" aria-hidden="true">🏆</span>`,
 right after the name PRENET in every stream list (menus, footers, cards); its CSS `.topmoji` (a wiggle every 2.6 s, still under reduced motion) is in
@@ -158,6 +164,10 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
   subscriber's first name) and carry no signature or register link: the script adds the gold box, the 4 links and the full signature.
   "Meet reminder for WhatsApp" (or Zoom) means the group version: "Greetings, Crypto fam 🫂" and his full signature. If the times or links
   change, update both files, `LIVE` in `prenet/_build/guide.py` and this note.
+- **Every broadcast and group message carries MTG's PRENET referral link (MTG, 14 Dec 2026: "always do add my referral link with a strong CTA
+  for those who might have not registered ... to do so ASAP to lock-in their place right away ... always include my referral link in all of them"):**
+  every broadcast email, reminder and WhatsApp or Telegram group message about PRENET ends (before the signature) with a short, strong
+  "not registered yet? register now and lock in your place" line and 👉 https://prenet.world/ref/mtg. The saved reminders have it.
 - **No critic links or warning boxes on any PRENET page (MTG, 11 Dec 2026):** "I do not like this section 'Good To Know' ... it will decrease
   my conversions and scare away my potential business partners ... scaring prospects is not part of my business." Never link or quote critical
   reviews (BehindMLM), automatic trust scores (ScamAdviser) or "not everyone is positive" lines, and no "decide for yourself" warnings, on his guide,
@@ -410,7 +420,7 @@ The 34 addresses of the old site (before 22 Nov 2026, kept in that repo's histor
 **Every /cbp change is published to BOTH repos** (a PR in each) and checked on both domains. Never edit the
 clickbaitpaysus.com files by hand. Links to MTG's other guides and his group use full mtgtribe.com addresses (`HUB`). Every personal copy lives at clickbaitpaysus.com/theirname,
 the only address on the order form (MTG, 24 Nov 2026). The menu's More From MTG 👑 lists his income streams to promote there, in his
-order (PRENET 🏆, Bellver Cards, MoveMint, Bitcoin Wealth, JetUP, Aureus Alliance since 10 Dec 2026; never ALTRUVA): `MY_STREAMS`.
+order (PRENET 🏆, Bellver Cards, MoveMint, JetUP, Aureus Alliance, Bitcoin Wealth since 14 Dec 2026; never ALTRUVA): `MY_STREAMS`.
 
 ## bitcoinwealthpays.com and clickbaitpaysus.com off GitHub Pages (3 Dec 2026)
 

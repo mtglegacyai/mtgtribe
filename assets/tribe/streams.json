@@ -1,6 +1,6 @@
 {
- "_about": "MTG's income streams, in his order (MTG, 10 Dec 2026: PRENET first, with an animated 🏆, then Bellver Cards, ClickBaitPays, MoveMint, Bitcoin Wealth, JetUp · TAG Markets, Aureus Alliance). The single source of truth for every stream list on mtgtribe.com and musathegiant.com. musathegiant.com reads this file automatically (its sync job, .github/sync/sync.py in mtglegacyai/musathegiant, runs every hour). When a stream is added, removed, renamed or moved, change it here in the same pull request as the mtgtribe.com pages.",
- "updated": "2026-12-10",
+ "_about": "MTG's income streams, in his order (MTG, 10 Dec 2026: PRENET first, with an animated 🏆; 14 Dec 2026: Bitcoin Wealth moved to the bottom. So: PRENET, Bellver Cards, ClickBaitPays, MoveMint, JetUp · TAG Markets, Aureus Alliance, Bitcoin Wealth). The single source of truth for every stream list on mtgtribe.com and musathegiant.com. musathegiant.com reads this file automatically (its sync job, .github/sync/sync.py in mtglegacyai/musathegiant, runs every hour). When a stream is added, removed, renamed or moved, change it here in the same pull request as the mtgtribe.com pages.",
+ "updated": "2026-12-14",
  "streams": [
   {
    "id": "prenet",
@@ -68,22 +68,6 @@
    "sponsored": false
   },
   {
-   "id": "bitcoinwealth",
-   "name": "Bitcoin Wealth",
-   "short": "Accumulate Bitcoin",
-   "tag": "A different way to accumulate Bitcoin.",
-   "blurb": "A community-driven system that has people rethinking how they stack Bitcoin. The free guide walks through how it works, where the money moves and how to check every payment yourself.",
-   "facts": [
-    "Entry point 0.001 BTC",
-    "Free course, learn first",
-    "Step-by-step videos"
-   ],
-   "url": "https://bitcoinwealthpays.com/",
-   "cta": "Read the guide",
-   "badge": "Active",
-   "sponsored": false
-  },
-  {
    "id": "jetup",
    "name": "JetUp · TAG Markets",
    "short": "Copy trading guide by MTG",
@@ -114,6 +98,22 @@
    "cta": "Visit Aureus Alliance",
    "badge": "Active",
    "sponsored": true
+  },
+  {
+   "id": "bitcoinwealth",
+   "name": "Bitcoin Wealth",
+   "short": "Accumulate Bitcoin",
+   "tag": "A different way to accumulate Bitcoin.",
+   "blurb": "A community-driven system that has people rethinking how they stack Bitcoin. The free guide walks through how it works, where the money moves and how to check every payment yourself.",
+   "facts": [
+    "Entry point 0.001 BTC",
+    "Free course, learn first",
+    "Step-by-step videos"
+   ],
+   "url": "https://bitcoinwealthpays.com/",
+   "cta": "Read the guide",
+   "badge": "Active",
+   "sponsored": false
   }
  ]
 }

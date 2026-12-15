@@ -308,7 +308,7 @@ SEO = {
               'Is ClickBaitPays legit or a scam? What it is, where the pay comes from, what MTG sees in his own account, and how to check it yourself with a small start.'),
     'faq': ('ClickBaitPays FAQ: Straight Answers to the Top Questions',
             'ClickBaitPays questions answered: is it free, how members get paid, the activation fee, withdrawals, logging in, Login Ads and referrals. Plus a live Q&A.'),
-    'streams': ('MTG\'s Income Streams: PRENET, Bellver Cards and More',
+    'streams': ('MTG\'s Income Streams: PRENET, Parity Arbitrage and More',
                 'Need something to promote on ClickBaitPays? Pick one of MTG\'s income streams: PRENET, Parity Arbitrage, BellverCards, MoveMint, JetUP or Aureus Alliance gold mining shares.'),
     'copy': ('Get This ClickBaitPays Website: Your Link, R1,000 Once-Off',
              f'Own this ClickBaitPays guide with your referral link on every Join button, every video and tutorial, at {COPY_AT}yourname. Pay only if you like it.'),

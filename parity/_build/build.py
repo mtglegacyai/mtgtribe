@@ -201,6 +201,20 @@ VS_YES = ["You don't predict the outcome: you target the <b>price gap</b> betwee
 # in trading volume. Parity's own arithmetic example ($100 of daily income at 9% = $9) is labelled as an example, never a promise.
 LEVELS = [(1, '9%', 9, 'People you invite directly'), (2, '4%', 4, 'People your Level 1 invites'), (3, '2%', 2, 'People your Level 2 invites')]
 
+# Proof of payment (MTG, 15 Dec 2026: "the members know that they must submit their proof of payment like that"), Parity's exact labels in **.
+# Step 3, its FAQ answer and the HowTo all read these, so they always say the same thing.
+PROOF_LEAD = 'Parity credits your deposit once it has checked your payment.'
+PROOF_STEPS = ['Accept the deposit conditions with the wallet access button, then send your USDT or USDC.',
+               'Fill in **Amount sent / to send**, and paste your **Transaction hash**.',
+               'Tap **Submit payment for verification**. Done.']
+PROOF_HASH = ("**Transaction hash:** your payment's receipt number. Copy it from your wallet or exchange after you send: "
+              'on ERC20 and BEP20 it starts with 0x (Binance calls it TxID).')
+PROOF_KEEP = 'Keep your payment receipt, and do not send a second payment while verification is pending.'
+def plain(t): return t.replace('**', '')
+def rich(t): return re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', html.escape(t, quote=False))
+PROOF_TEXT = (f'{PROOF_LEAD} Under Funds in your dashboard: ' + ' '.join(f'{i}. {plain(t)}' for i, t in enumerate(PROOF_STEPS, 1))
+              + f' {plain(PROOF_HASH)} {PROOF_KEEP}')
+
 FAQ = [
  ('What is Parity Arbitrage?',
   "An AI-powered platform built to find and act on price gaps between prediction markets, where the same event can be priced differently "
@@ -213,9 +227,10 @@ FAQ = [
   f"Creating your account is free (no joining fee, no monthly fee). Then turn on 2FA, tap Funds in your dashboard and deposit ({MIN} to start), then submit your proof of payment."),
  ('How do deposits and withdrawals work?',
   "Deposit USDT or USDC on ERC20 or BEP20, with no deposit fee, under Funds in your dashboard. Then submit your proof of payment on the same page: "
-  "fill in Amount sent / to send and your Transaction hash (it starts with 0x), and tap Submit payment for verification. Withdrawals are processed in up to 48 hours, with a 1% fee. Each deposit has a "
+  "fill in Amount sent / to send and your Transaction hash, and tap Submit payment for verification. Withdrawals are processed in up to 48 hours, with a 1% fee. Each deposit has a "
   "90-day hold: taking trading funds out in that window costs an extra 5% (6% in total), and after 90 days there is no early charge. "
   "Commissions can be withdrawn any time, with no minimum."),
+ ('How do I submit my proof of payment?', PROOF_TEXT),
  ('I already have an account. Where do I log in?',
   "Tap Log In at the top of this page: it opens your Parity account at parity.club/account in a new tab."),
  ('Is Parity crypto trading?',
@@ -260,13 +275,21 @@ def page():
             f'<a href="#how" data-k="how">{ic("scale")}<span>How</span></a>'
             f'<a class="go" {R} aria-label="Join Parity: opens Parity\'s sign-up page in a new tab"><span class="disc">{ic("userplus")}</span><span>Join</span></a>'
             f'<a href="#start" data-k="start">{ic("steps")}<span>Steps</span></a><a href="#faq" data-k="faq">{ic("help")}<span>FAQ</span></a></nav>')
+    proof_list = ('<ol class="psteps">' + ''.join(f'<li><span class="pn" aria-hidden="true">{l}</span><p>{rich(t)}</p></li>'
+                                                for l, t in zip('abc', PROOF_STEPS)) + '</ol>')
     vs_no = ''.join(f'<li>{ic("x")}<span>{t}</span></li>' for t in VS_NO)
     vs_yes = ''.join(f'<li>{ic("check")}<span>{t}</span></li>' for t in VS_YES)
     terms = ''.join(f'<li>{ic(i)}<span><b>{esc(t)}</b>{esc(x)}</span></li>' for i, t, x in TERMS)
     levels = ''.join(f'<li class="l{n}"><span class="lnum">{n}</span><span class="lt"><b>Level {n}</b><span>{esc(who)}</span></span>'
                      f'<b class="lpc" data-to="{v}" data-suf="%">{pc}</b><span class="lb" aria-hidden="true"><i style="--w:{v / 9 * 100:.1f}%"></i></span></li>'
                      for n, pc, v, who in LEVELS)
-    faq = ''.join(f'<details class="qa rv"><summary><span>{esc(q)}</span>{ic("chev")}</summary><p>{esc(ans)}'
+    def answer(q, ans):
+        if ans == PROOF_TEXT:
+            return (f'<p>{esc(PROOF_LEAD)} Under <b>Funds</b> in your dashboard:</p>{proof_list}'
+                    f'<p class="pnote">{ic("hash")}<span>{rich(PROOF_HASH)}</span></p><p class="pnote">{ic("shield")}<span>{esc(PROOF_KEEP)}</span></p>'
+                    f'<p><a class="inl" href="#proof">{ic("arrow")}See It On Step 3</a>')
+        return f'<p>{esc(ans)}'
+    faq = ''.join(f'<details class="qa rv"><summary><span>{esc(q)}</span>{ic("chev")}</summary>{answer(q, ans)}'
                   + (f' <button type="button" class="inl" data-play="twofa">{ic("pf")}Watch The 2FA Video (0:53)</button>' if 'every tap' in ans else '')
                   + (f' <a class="inl wa" {W}>{ic("wa")}WhatsApp MTG</a>' if q.startswith('Can I talk') else '')
                   + (f' <a class="inl" {L}>{ic("login")}Log In To Parity{NT}</a>' if q.startswith('I already') else '')
@@ -356,13 +379,9 @@ def page():
   <li class="rv big"><span class="n">3</span><div><p class="t">Add Funds: <span class="g">{MIN} To Start</span></p><p>In your dashboard, tap <b>Funds</b>: USDT or USDC on ERC20 or BEP20, no deposit fee. {MIN} is today's minimum and the level for team commissions. It is expected to rise to <b>{RISE}</b>, so now is the time to start.</p></div>
    <div class="proof" id="proof">
     <p class="pt">{ic('receipt')}<span>Then Submit Your Proof Of Payment <span class="must">Must Do</span></span></p>
-    <p class="pin">Parity credits your deposit once it has checked your payment. Right after you send, on the same <b>Funds</b> page:</p>
+    <p class="pin">{esc(PROOF_LEAD)} On the same <b>Funds</b> page:</p>
     <div class="pgrid">
-     <ol class="psteps">
-      <li><span class="pn" aria-hidden="true">a</span><p>Accept the deposit conditions with the wallet access button, then send your USDT or USDC.</p></li>
-      <li><span class="pn" aria-hidden="true">b</span><p>Fill in <b>Amount sent / to send</b>, and paste your <b>Transaction hash</b>.</p></li>
-      <li><span class="pn" aria-hidden="true">c</span><p>Tap <b>Submit payment for verification</b>. Done.</p></li>
-     </ol>
+     {proof_list}
      <div class="pform" aria-hidden="true">
       <p class="pf-tab">{ic('plus')}Funds</p>
       <p class="pf-l">Amount sent / to send</p><p class="pf-f">The amount you sent</p>
@@ -370,8 +389,8 @@ def page():
       <p class="pf-b"><span>Submit payment for verification</span></p>
      </div>
     </div>
-    <p class="pnote">{ic('hash')}<span><b>Transaction hash:</b> your payment's receipt number. Copy it from your wallet or exchange after you send: on ERC20 and BEP20 it starts with 0x (Binance calls it TxID).</span></p>
-    <p class="pnote">{ic('shield')}<span>Keep your payment receipt, and do not send a second payment while verification is pending.</span></p>
+    <p class="pnote">{ic('hash')}<span>{rich(PROOF_HASH)}</span></p>
+    <p class="pnote">{ic('shield')}<span>{esc(PROOF_KEEP)}</span></p>
    </div></li>
  </ol>
  <p class="help rv">Stuck on a step? <a {W}>{ic('wa', 'wai')}MTG is one message away</a></p>
@@ -480,7 +499,7 @@ def jsonld():
     wiki = lambda t: 'https://en.wikipedia.org/wiki/' + t
     steps = [('Tap Join Parity Now', "Parity joins by personal invitation. MTG's link is your invitation: create your Parity account in a few minutes."),
              ('Turn On 2FA', 'Two-factor authentication protects your withdrawals. It takes a minute with Google Authenticator; Parity\'s 53 second video shows every tap.'),
-             (f'Add Funds: {MIN} To Start', f'In your Parity dashboard, tap Funds and deposit USDT or USDC (ERC20 or BEP20, no deposit fee). Then submit your proof of payment on the same page: fill in Amount sent / to send, paste the Transaction hash (the payment\'s receipt number from your wallet or exchange, starting with 0x; Binance calls it TxID) and tap Submit payment for verification. Parity credits the deposit once it has checked the payment. Keep your payment receipt, and do not send a second payment while verification is pending. {MIN} is the minimum to get started today, and the level Parity asks for before team commissions apply. The minimum is expected to rise to {RISE}.')]
+             (f'Add Funds: {MIN} To Start', f'In your Parity dashboard, tap Funds and deposit USDT or USDC (ERC20 or BEP20, no deposit fee). Then submit your proof of payment. {PROOF_TEXT} {MIN} is the minimum to get started today, and the level Parity asks for before team commissions apply. The minimum is expected to rise to {RISE}.')]
     g = [
      {'@type': 'WebPage', '@id': URL + '#webpage', 'url': URL, 'name': TITLE, 'headline': 'Same Event. Two Prices. Parity Finds The Gap.',
       'description': DESC, 'keywords': ', '.join(KEYWORDS), 'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#website'},

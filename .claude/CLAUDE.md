@@ -228,6 +228,8 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   Parity's Funds form drawn in code with its exact labels (never his screenshot), what a transaction hash is (starts with 0x; Binance calls it TxID), and Parity's
   line "keep your payment receipt, do not send a second payment while verification is pending". The dashboard tab is **Funds** (not "Add funds"). The HowTo,
   the deposits FAQ and llms.txt say the same.
+  **The FAQ has the same steps (MTG, 15 Dec 2026: "Add the same proof of payment steps to the FAQ"):** "How do I submit my proof of payment?" after the
+  deposits question, the same a, b, c, notes and a "See It On Step 3" link. Step 3, that answer and the HowTo all read `PROOF_*` in build.py: change the words there.
 - **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,

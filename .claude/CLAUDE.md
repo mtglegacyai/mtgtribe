@@ -196,6 +196,11 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   (`R` and `L` in build.py); **no income stream links or buttons** on this page (menu and footer; the MTG line in the footer is plain text);
   the minimum: "$1,000 today, **expected to rise to $5,000**" (`RISE`: MTG heard it will rise, date unknown, so always "expected", never a date or
   "last chance"), under the hero button, in Why Now, step 3, the FAQ and the last card, and on the social preview.
+- **The compensation plan, #plan (MTG, 15 Dec 2026: "a small, compelling Compensation Plan section for those who are interested in building, which is
+  optional"; live the same day):** "04 For Builders" between the 3 steps and the quick answers, from Parity's own plan page (his screenshots):
+  optional, 3 levels on the referrals' daily income (not deposits), paid daily, Level 1 9%, Level 2 4%, Level 3 2% (`LEVELS`), Parity's example
+  $100 x 9% = $9 labelled "Example only" with Parity's "varies, not guaranteed" line, team commissions from $1,000 in trading volume. Drawn in code
+  (You, the levels with bars sized 9/4/2, the sum), no images. The menu's Comp Plan tile replaced Quick Answers (the bottom bar keeps FAQ).
 - Not (yet) one of his listed income streams: add it to `streams.json` and the stream lists only when MTG says so (and this page keeps no stream links).
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,

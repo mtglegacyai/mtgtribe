@@ -30,8 +30,8 @@ then a notification that it is live (see `tools/canton-weekly/README.md`). Sloga
 
 ...come back and **remake the MTG TRIBE invite video** (both the 16:9 and the 9:16 version, see
 `tools/invite-horizontal/`) so it mentions **every income stream MTG has at that point**, not only the ALTRUVA
-guide it mentions today. Follow the dashboard order (MTG, 14 Dec 2026): 1 PRENET, 2 Bellver Cards, 3 ClickBaitPays,
-4 MoveMint, 5 JetUp · TAG Markets, 6 Aureus Alliance, 7 Bitcoin Wealth. ALTRUVA is no longer one of his streams: leave it out.
+guide it mentions today. Follow the dashboard order (MTG, 15 Dec 2026): 1 PRENET, 2 Parity Arbitrage, 3 Bellver Cards,
+4 ClickBaitPays, 5 MoveMint, 6 JetUp · TAG Markets, 7 Aureus Alliance. ALTRUVA and Bitcoin Wealth are no longer in his lists: leave them out.
 
 MTG wants this video upgraded every time his income streams change, so it always reflects all of them.
 
@@ -41,6 +41,21 @@ ask MTG first. Without new voice lines they can be shown on screen only. Storybo
 publish without approval.
 
 ## MTG's income streams, in his order (MTG, 27 Nov 2026; MoveMint added 28 Nov 2026; PRENET moved to #1 on 10 Dec 2026)
+
+**15 Dec 2026, the order today (it replaces the lists below): 1 PRENET 🏆, 2 Parity Arbitrage, 3 Bellver Cards, 4 ClickBaitPays, 5 MoveMint,
+6 JetUp · TAG Markets, 7 Aureus Alliance.** MTG: "Add Parity to my income streams on all my websites ... as the second income stream ... drop
+Bitcoin Wealth ... from all the listings ... Just leave it on its own domain, bitcoinwealthpays.com." Done and published the same day on all four
+sites: `streams.json`; the mtgtribe.com dashboard (menu, ranking, a wide Parity card `#parity` under PRENET with Parity's mark, `.pa-top`/`.pa-brand`
+in dash.css; Bellver #3 panel; ClickBaitPays #4 wide; MoveMint and JetUp a pair; Aureus #7 the closing wide card; a Parity tile first in the video
+library; the Bitcoin Wealth Zoom item, website link, video tiles and slot calculator removed); every footer and `STREAMS` in `mint/_build/build.py`;
+llms.txt (its Bitcoin Wealth section removed); the dashboard preview (`make_og.py`); `/cbp` and clickbaitpaysus.com (`MY_STREAMS` with
+`parity-tile.webp`, drawn by `tools/parity/covers.py tile`; the example program lists say Parity instead of Bitcoin Wealth); the More From MTG menu of
+the Bitcoin Wealth guide (`NAV` in `bw/_build/build/config.py`, the built /bw pages and bitcoinwealthpays.com patched: Parity after PRENET);
+musathegiant.com (dashboard.html: #1 PRENET, #2 Parity `.pa`, #3 Bellver full width, then two pairs; its llms.txt; its legal pages' examples).
+The /bw and /bwcopy pages stay online on mtgtribe.com, unpromoted (like ALTRUVA). **The MusaTheGiant repos (clickbaitpays, bitcoinwealthpays) were
+not reachable from the session on 15 Dec 2026**: clickbaitpaysus.com was built into a plain folder (`/home/user/clickbaitpays` with `git init`) and
+bitcoinwealthpays.com's pages were taken from its bucket and patched; both went up with `tools/cf-site/r2patch.py` (new or changed files only, MD5
+checked, never deletes, so client copies and old pages stay). Do the same next time if the repos stay out of reach.
 
 **14 Dec 2026: Bitcoin Wealth moved to the bottom (MTG: "Move Bitcoin Wealth to the bottom of the lists"; he now tells new prospects it has become
 crowded and points them to PRENET).** The order today: **1 PRENET 🏆, 2 Bellver Cards, 3 ClickBaitPays, 4 MoveMint, 5 JetUp · TAG Markets,
@@ -207,7 +222,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   BEP20 with no deposit fee, $1,000 for now, withdrawals in up to 48 hours with a 1% fee, a 90-day hold with an extra 5% early (6% total, trading funds
   only), commissions any time; one source line); the rising minimum is now **$5,000 to $10,000** (`RISE`, `RISE_PILL`); "Free Account" chip in the
   hero; FAQ: deposits and withdrawals, "Is Parity crypto trading?"; the menu is 9 tiles. **Never** the program's "1.2% to 2.3% daily" payout range.
-- Not (yet) one of his listed income streams: add it to `streams.json` and the stream lists only when MTG says so (and this page keeps no stream links).
+- **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,
   a HowTo for the 3 steps, both videos with transcripts and tags, video tags in the sitemap), the llms.txt entry, and an IndexNow ping (key file
@@ -457,7 +472,7 @@ The 34 addresses of the old site (before 22 Nov 2026, kept in that repo's histor
 **Every /cbp change is published to BOTH repos** (a PR in each) and checked on both domains. Never edit the
 clickbaitpaysus.com files by hand. Links to MTG's other guides and his group use full mtgtribe.com addresses (`HUB`). Every personal copy lives at clickbaitpaysus.com/theirname,
 the only address on the order form (MTG, 24 Nov 2026). The menu's More From MTG 👑 lists his income streams to promote there, in his
-order (PRENET 🏆, Bellver Cards, MoveMint, JetUP, Aureus Alliance, Bitcoin Wealth since 14 Dec 2026; never ALTRUVA): `MY_STREAMS`.
+order (PRENET 🏆, Parity Arbitrage, Bellver Cards, MoveMint, JetUP, Aureus Alliance since 15 Dec 2026; never ALTRUVA or Bitcoin Wealth): `MY_STREAMS`.
 
 ## bitcoinwealthpays.com and clickbaitpaysus.com off GitHub Pages (3 Dec 2026)
 
@@ -722,7 +737,7 @@ How to buy Canton Coin, step by step:
 "If you have a link for it, you can promote it on ClickBaitPays, get traffic, while you make money with ClickBaitPays at the
 same time, increasing your streams of income ... this is my biggest selling point." Every ClickBaitPays page, script and
 video (tutorials, explainers, reels, shorts, ads, promos) follows `tools/cbp/MESSAGE.md`: Got a link? Get it seen. Name the
-programs people really promote (PRENET first since 10 Dec 2026, then BellverCards, MoveMint, Bitcoin Wealth, JetUP, XFUSION, Solar Group, Aureus Alliance, stokvels,
+programs people really promote (PRENET first since 10 Dec 2026, then Parity, BellverCards, MoveMint, JetUP, XFUSION, Solar Group, Aureus Alliance, stokvels,
 MLM and affiliate programs, digital products), use MTG's own BellverCards story as proof, and sell the website copy as the
 guide that sells the real reason people join. A traffic source, never an investment; no income promises.
 

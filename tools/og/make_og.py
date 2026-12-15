@@ -213,8 +213,8 @@ def hero_split():
 <div class="chip" style="left:70px;top:470px"><span class="e">🙌</span>No fee on a losing trade</div>'''
 
 def hero_dashboard():
-    # MTG's order (10 Dec 2026, Bitcoin Wealth last since 14 Dec 2026): PRENET, Bellver Cards, ClickBaitPays, MoveMint, JetUP, Aureus Alliance, Bitcoin Wealth
-    rows = [('PRENET 🏆', 'Join free, get in early'), ('Bellver Cards', 'Spend your crypto like cash'), ('ClickBaitPays', 'Get any link seen'), ('MoveMint', 'Stocks dropped in your wallet'), ('JetUP + TAG Markets', 'Copy trading, explained'), ('Aureus Alliance', 'Shares in gold mining'), ('Bitcoin Wealth', 'A way to stack Bitcoin')]
+    # MTG's order (15 Dec 2026: Parity Arbitrage #2, Bitcoin Wealth off every list): PRENET, Parity Arbitrage, Bellver Cards, ClickBaitPays, MoveMint, JetUP, Aureus Alliance
+    rows = [('PRENET 🏆', 'Join free, get in early'), ('Parity Arbitrage', 'AI arbitrage, by invitation'), ('Bellver Cards', 'Spend your crypto like cash'), ('ClickBaitPays', 'Get any link seen'), ('MoveMint', 'Stocks dropped in your wallet'), ('JetUP + TAG Markets', 'Copy trading, explained'), ('Aureus Alliance', 'Shares in gold mining')]
     r = ''.join(f'<div class="row" style="height:51px"><span style="flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(180deg,#ffe9a8,#e8b84a);color:#1a1205;font:400 26px/1 \'Anton\'">{i + 1}</span><div>{t}<small>{s}</small></div></div>' for i, (t, s) in enumerate(rows))
     return f'''<div class="card" style="left:10px;top:14px;width:480px;padding:20px 22px;display:flex;flex-direction:column;gap:9px">
  <p style="font:800 15px/1 'Manrope';letter-spacing:.16em;color:#f3d27a;margin:0 0 2px 6px">OUR INCOME STREAMS, RANKED</p>{r}</div>

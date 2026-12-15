@@ -176,6 +176,23 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
   ("Is PRENET a pyramid scheme?") stay, with calm factual answers.
 - Referral links carry `rel="sponsored noopener"` (PRENET, Aureus, the join links).
 
+## Parity Arbitrage, mtgtribe.com/parity (MTG, 15 Dec 2026)
+
+MTG joined Parity (Parity Arbitrage, parity.club, prediction market arbitrage, pre-launch) and asked for "a one page similar to
+mtgtribe.com/prenet ... very, very compelling because I'll be promoting it on ClickBaitPays ... put it live already". **Live since 15 Dec 2026.**
+His invitation link (every Join button, `rel="sponsored noopener"`): https://parity.club/join?ref=64A37BC04B7F. Parity joins by personal invitation.
+- Built by `parity/_build/build.py` (words, FAQ, structured data, sitemap entry; its opening comment has the rules), `parity.css`, `parity.js`,
+  `sky.js` (the PRENET sky in Parity's navy, gold and teal: MTG asked for "that orbiting thing ... and then that web thing ... in the colors of Parity").
+  `PARITY_LOCAL=1` builds a copy that plays the videos from the repo, for local checks only; build without it before publishing.
+- MTG's rules for this page: hero above the fold (headline, Parity's 2:18 explainer in the laptop, the gold Join button, **"Minimum To Start: $1,000"**
+  right under it: "upfront and crystal clear"), WhatsApp MTG, **no pictures on the page** (his flyers were only for content, logo and colours; the
+  cover is the video's own thumbnail, `tools/parity/covers.py`), not too long. The 2FA tutorial (0:53, vertical) plays in the pop-up phone.
+- Never on the page: Parity's ROI, daily rates or yields (68.1% November ROI, 1.4% daily: Parity labels them internally reported and unverified),
+  income promises. Parity's industry figures are named as Parity's. The $1,000 minimum is MTG's statement; Parity's announcement ties $1,000 to
+  team commissions.
+- Videos: `parity/media/` (excluded from Pages) on R2 at media.mtgtribe.com/parity/media/ (`python3 tools/media/r2media.py sync`).
+- Not (yet) one of his listed income streams: add it to `streams.json` and the stream lists only when MTG says so.
+
 ## MoveMint (MTG, 28 Nov 2026)
 
 **MoveMint moved from movemint.vip to movemint.world on 2 Dec 2026** (the old domain stopped answering; same /buy/ and /join/ paths and

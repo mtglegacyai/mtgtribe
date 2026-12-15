@@ -191,7 +191,12 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   income promises. Parity's industry figures are named as Parity's. The $1,000 minimum is MTG's statement; Parity's announcement ties $1,000 to
   team commissions.
 - Videos: `parity/media/` (excluded from Pages) on R2 at media.mtgtribe.com/parity/media/ (`python3 tools/media/r2media.py sync`).
-- Not (yet) one of his listed income streams: add it to `streams.json` and the stream lists only when MTG says so.
+- **15 Dec 2026, MTG's second round (live the same day):** the Join buttons never name MTG ("Join Parity Now"; the last one "Join While It's $1,000");
+  a **Log In** button (top bar, menu, FAQ, last card) opens https://parity.club/account; **every Join and Log In link opens in a new tab**
+  (`R` and `L` in build.py); **no income stream links or buttons** on this page (menu and footer; the MTG line in the footer is plain text);
+  the minimum: "$1,000 today, **expected to rise to $5,000**" (`RISE`: MTG heard it will rise, date unknown, so always "expected", never a date or
+  "last chance"), under the hero button, in Why Now, step 3, the FAQ and the last card, and on the social preview.
+- Not (yet) one of his listed income streams: add it to `streams.json` and the stream lists only when MTG says so (and this page keeps no stream links).
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,
   a HowTo for the 3 steps, both videos with transcripts and tags, video tags in the sitemap), the llms.txt entry, and an IndexNow ping (key file

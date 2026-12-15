@@ -35,6 +35,8 @@ MODIFIED = '2026-12-15'
 UPLOADED = '2026-12-15T09:00:00+02:00'
 PRIVACY = 'https://www.musathegiant.com/privacy-policy.html'
 MIN = '$1,000'                                             # MTG: "the minimum to get started with Parity is $1,000"
+RISE = '$5,000'   # MTG, 15 Dec 2026: "the minimum of $1000 will be increased to be $5000, I am not sure when": always "expected", never a date
+LOGIN = 'https://parity.club/account'                      # MTG, 15 Dec 2026: "so that those who already have accounts can login directly"
 
 def ver(rel):
     p = os.path.join(REPO, rel.lstrip('/'))
@@ -55,7 +57,8 @@ ICONS = {
  'steps': '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
  'shield': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
  'help': '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
- 'grid': '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+ 'login': '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/>',
+ 'trend': '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
  'userplus': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/>',
  'wallet': '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
  'coins': '<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>',
@@ -152,15 +155,15 @@ def hero_video():
 # ------------------------------------------------------------------ words
 TITLE = 'Parity Arbitrage: Join Parity Club With MTG ($1,000 To Start)'
 DESC = ('What is Parity Arbitrage (Parity Club)? AI built to spot price gaps between prediction markets like Polymarket and Kalshi. '
-        '$1,000 to start. Join with MTG.')
+        '$1,000 to start, expected to rise to $5,000.')
 # Search and AI search (MTG, 15 Dec 2026: "make sure it's optimised for search engines discovery plus AI search results ... Don't change
 # anything on the front end"): the phrases people type about Parity. Head tags and structured data only; the page itself stays as approved.
 KEYWORDS = ['Parity Arbitrage', 'Parity Club', 'parity.club', 'what is Parity Arbitrage', 'how does Parity Arbitrage work', 'how to join Parity Arbitrage',
             'Parity Arbitrage sign up', 'Parity Arbitrage invitation link', 'Parity Arbitrage minimum deposit', 'Parity Arbitrage $1,000',
-            'Parity Arbitrage 2FA', 'Parity Panama Leaders Summit', 'prediction market arbitrage', 'Polymarket Kalshi arbitrage',
+            'Parity Arbitrage 2FA', 'Parity Arbitrage login', 'parity.club account', 'Parity Arbitrage $5,000', 'Parity Panama Leaders Summit', 'prediction market arbitrage', 'Polymarket Kalshi arbitrage',
             'AI arbitrage platform', 'cross-platform arbitrage', 'JD Osorio', 'Eduardo Castillo', 'MTG']
 OG_T = 'Same event. Two prices. Parity finds the gap.'
-OG_D = 'Watch the 2 minute video, then join Parity with MTG. $1,000 to start.'
+OG_D = 'Start with $1,000 today: the minimum is expected to rise to $5,000. Watch the 2 minute video.'
 
 # The sample prices on the tape come from the ticker in Parity's own video (labelled as samples on the page)
 TAPE = [('S&amp;P 500 &gt; 7,400', '47&cent;', 'up', '0.8'), ('NBA FINALS · GAME 7', '71&cent;', 'up', '3.1'), ('CPI &ge; 3.0% · JAN', '38&cent;', 'dn', '1.4'),
@@ -172,10 +175,13 @@ FAQ = [
   "An AI-powered platform built to find and act on price gaps between prediction markets, where the same event can be priced differently "
   "from one platform to the next. Parity was founded by JD Osorio (CEO) and Eduardo Castillo (CTO). Its official website is parity.club."),
  ('How much do I need to start?',
-  f"{MIN}. That is the minimum to get started with Parity, and it is also the level Parity asks for before team commissions apply."),
+  f"{MIN} today. That is the minimum to get started with Parity, and it is also the level Parity asks for before team commissions apply. "
+  f"The minimum is expected to rise to {RISE} (no date has been announced yet), so starting now means starting at {MIN}."),
  ('How do I join Parity?',
-  "Parity joins by personal invitation. Tap Join Parity With MTG: the link opens Parity's sign-up page with MTG as your inviter. Create "
-  f"your account, turn on 2FA, then tap Add funds in your dashboard ({MIN} to start)."),
+  "Parity joins by personal invitation. Tap Join Parity Now: the link opens Parity's sign-up page in a new tab, with MTG as your inviter. "
+  f"Create your account, turn on 2FA, then tap Add funds in your dashboard ({MIN} to start)."),
+ ('I already have an account. Where do I log in?',
+  "Tap Log In at the top of this page: it opens your Parity account at parity.club/account in a new tab."),
  ('Does Parity try to predict who wins?',
   "No. Parity's approach does not depend on which outcome happens. It looks for moments when two platforms price the same outcome "
   "differently, then checks trading costs, liquidity and settlement rules before it acts."),
@@ -197,7 +203,9 @@ def page():
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S); css = re.sub(r'\s*\n\s*', '', css)
     js = open(os.path.join(HERE, 'parity.js')).read()
     sky = open(os.path.join(HERE, 'sky.js')).read()
-    R = f'href="{REF}" rel="sponsored noopener"'
+    R = f'href="{REF}" target="_blank" rel="sponsored noopener"'                   # MTG, 15 Dec 2026: Join and Log In always open in a new tab
+    L = f'href="{LOGIN}" target="_blank" rel="noopener"'
+    NT = '<span class="sr"> (opens in a new tab)</span>'
     W = f'href="{esc(WA)}" target="_blank" rel="noopener"'
     tv = VIDEOS['twofa']
     mtgv = {'twofa': {'t': tv['t'], 'bar': tv['bar'], 'd': tv['d'], 'o': 'v', 's': MEDIA + tv['file'], 'h': MEDIA + tv['hd'], 'p': a(POSTER)}}
@@ -209,22 +217,23 @@ def page():
         return f'<{tag} class="dt" {attrs} style="--i:{i}">{ic(icon)}<span>{label}</span></{tag}>'
     drop = ('<nav class="drop" id="drop" aria-label="Menu"><p class="dhead">Parity In 2 Minutes</p>' + ''.join(tile(i, *t) for i, t in enumerate(tiles)) +
             f'<p class="dhead">Take Action</p><a class="da wa" {W} style="--i:6">{ic("wa")}<span>WhatsApp MTG</span></a>'
-            f'<a class="da" href="/dashboard/" style="--i:7">{ic("grid")}<span>MTG\'s Income Streams</span></a>'
-            f'<a class="dgo" {R} style="--i:8"><span>Join Parity With MTG</span>{ic("arrow")}</a></nav>')
+            f'<a class="da li" {L} style="--i:7">{ic("login")}<span>Log In To Parity{NT}</span></a>'
+            f'<a class="dgo" {R} style="--i:8"><span>Join Parity Now{NT}</span>{ic("arrow")}</a></nav>')
     dock = (f'<nav class="dock" aria-label="Quick links"><a href="#top" data-k="top" class="on" aria-current="location">{ic("home")}<span>Home</span></a>'
             f'<a href="#how" data-k="how">{ic("scale")}<span>How</span></a>'
-            f'<a class="go" {R} aria-label="Join Parity with MTG: opens Parity\'s sign-up page"><span class="disc">{ic("userplus")}</span><span>Join</span></a>'
+            f'<a class="go" {R} aria-label="Join Parity: opens Parity\'s sign-up page in a new tab"><span class="disc">{ic("userplus")}</span><span>Join</span></a>'
             f'<a href="#start" data-k="start">{ic("steps")}<span>Steps</span></a><a href="#faq" data-k="faq">{ic("help")}<span>FAQ</span></a></nav>')
     faq = ''.join(f'<details class="qa rv"><summary><span>{esc(q)}</span>{ic("chev")}</summary><p>{esc(ans)}'
                   + (f' <button type="button" class="inl" data-play="twofa">{ic("pf")}Watch The 2FA Video (0:53)</button>' if 'every tap' in ans else '')
                   + (f' <a class="inl wa" {W}>{ic("wa")}WhatsApp MTG</a>' if q.startswith('Can I talk') else '')
+                  + (f' <a class="inl" {L}>{ic("login")}Log In To Parity{NT}</a>' if q.startswith('I already') else '')
                   + '</p></details>' for q, ans in FAQ)
     body = f'''<a class="skip" href="#top">Skip to the page</a>
 <div class="sky" aria-hidden="true"><canvas></canvas></div>
 {SPRITE}
 <header class="top">
  <a class="brand" href="#top" aria-label="Parity Arbitrage, back to the top">{mark()}<span class="bn">Parity</span><span class="bt">Arbitrage</span></a>
- <div class="tr"><span class="inv"><img src="{a('/assets/tribe/mtg-face-200.webp')}" width="28" height="28" alt=""><span class="it">Invited By </span><b>MTG</b></span><button class="menu-b" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drop">{ic("menu", "i-open")}{ic("x", "i-close")}</button></div>
+ <div class="tr"><span class="inv"><img src="{a('/assets/tribe/mtg-face-200.webp')}" width="28" height="28" alt=""><span class="it">Invited By </span><b>MTG</b></span><a class="login" {L}>{ic("login")}<span>Log In</span>{NT}</a><button class="menu-b" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drop">{ic("menu", "i-open")}{ic("x", "i-close")}</button></div>
 </header>
 {drop}
 {dock}
@@ -236,8 +245,8 @@ def page():
  <p class="lead">Prediction markets can price the same event differently. Parity's AI is built to spot that gap before it closes. <b>See how in 2&nbsp;minutes.</b></p>
  <div class="vidbox">{hero_video()}</div>
  <div class="act">
-  <a class="cta" {R}>Join Parity With MTG {ic('arrow', 'go')}</a>
-  <p class="meta"><span class="min">{ic('wallet')}Minimum To Start: <b>{MIN}</b></span><span>{ic('check')}By Invitation</span><span>{ic('check')}MTG Helps You</span></p>
+  <a class="cta" {R}>Join Parity Now{NT} {ic('arrow', 'go')}</a>
+  <p class="meta"><span class="min">{ic('wallet')}Minimum To Start: <b>{MIN}</b></span><span class="rise">{ic('trend')}Expected To Rise To <b>{RISE}</b></span><span>{ic('check')}By Invitation</span><span>{ic('check')}MTG Helps You</span></p>
   <a class="alt" {W}>{ic('wa', 'wai')}Questions? Chat With MTG</a>
  </div>
 </section>
@@ -277,7 +286,7 @@ def page():
  </div>
  <p class="src rv">Industry figures from Parity's video.</p>
  <ol class="tl rv">
-  <li class="on"><span class="dot" aria-hidden="true"></span><p class="when">Now</p><p class="what">Pre-Launch, By Invitation</p><p class="how">The platform is live while Parity refines the back office, onboarding and reporting. Early members watch it grow from the front row.</p></li>
+  <li class="on"><span class="dot" aria-hidden="true"></span><p class="when">Now</p><p class="what">Pre-Launch, {MIN} To Start</p><p class="how">The platform is live while Parity refines the back office, onboarding and reporting. The minimum is expected to rise to {RISE}, so early members start at {MIN}.</p></li>
   <li><span class="dot" aria-hidden="true"></span><p class="when">22 To 24 Jan 2027</p><p class="what">Parity Panama Leaders Summit</p><p class="how">Parity's first leadership gathering, in Panama City, for qualifying members.</p></li>
   <li><span class="dot" aria-hidden="true"></span><p class="when">About 15 Feb 2027</p><p class="what">Official Launch (Expected)</p><p class="how">The end of pre-launch, as Parity has announced it.</p></li>
  </ol>
@@ -288,11 +297,11 @@ def page():
  <p class="eb rv"><span>03</span>Get Started</p>
  <h2 id="h-start" class="rv">Start In 3 Simple Steps</h2>
  <ol class="steps">
-  <li class="rv"><span class="n">1</span><div><p class="t">Tap Join Parity With MTG</p><p>Parity joins by personal invitation. MTG's link is your invitation: create your account in a few minutes.</p>
-   <a class="mini" {R}>Join Parity With MTG {ic('arrow')}</a></div></li>
+  <li class="rv"><span class="n">1</span><div><p class="t">Tap Join Parity Now</p><p>Parity joins by personal invitation. MTG's link is your invitation: create your account in a few minutes.</p>
+   <a class="mini" {R}>Join Parity Now{NT} {ic('arrow')}</a></div></li>
   <li class="rv"><span class="n">2</span><div><p class="t">Turn On 2FA</p><p>Two-factor authentication protects your withdrawals. It takes a minute with Google Authenticator.</p>
    <button type="button" class="mini ghost" data-play="twofa">{ic('pf')}Watch How (0:53)</button></div></li>
-  <li class="rv big"><span class="n">3</span><div><p class="t">Add Funds: <span class="g">{MIN} To Start</span></p><p>In your dashboard, tap <b>Add funds</b>. {MIN} is the minimum to get started, and the level Parity asks for before team commissions apply.</p></div></li>
+  <li class="rv big"><span class="n">3</span><div><p class="t">Add Funds: <span class="g">{MIN} To Start</span></p><p>In your dashboard, tap <b>Add funds</b>. {MIN} is the minimum to get started today, and the level Parity asks for before team commissions apply. The minimum is expected to rise to <b>{RISE}</b>, so now is the time to start at {MIN}.</p></div></li>
  </ol>
  <p class="help rv">Stuck on a step? <a {W}>{ic('wa', 'wai')}MTG is one message away</a></p>
 </section>
@@ -307,15 +316,16 @@ def page():
  <div class="end rv">
   <span class="endmk">{mark('mk')}</span>
   <h2 id="h-join">Your Invitation Is Ready.</h2>
-  <p>Watch the video, tap the button, and MTG is with you every step of the way.</p>
-  <a class="cta" {R}>Join Parity With MTG {ic('arrow', 'go')}</a>
-  <p class="meta"><span class="min">{ic('wallet')}Minimum To Start: <b>{MIN}</b></span><span>{ic('lock')}2FA Protected</span></p>
+  <p>The minimum to start is {MIN} today and is expected to rise to {RISE}. Tap the button, and MTG is with you every step of the way.</p>
+  <a class="cta" {R}>Join While It's {MIN}{NT} {ic('arrow', 'go')}</a>
+  <p class="meta"><span class="min">{ic('wallet')}Minimum To Start: <b>{MIN}</b></span><span class="rise">{ic('trend')}Expected To Rise To <b>{RISE}</b></span><span>{ic('lock')}2FA Protected</span></p>
   <a class="alt" {W}>{ic('wa', 'wai')}Questions? Chat With MTG</a>
+  <p class="mem">Already a member? <a {L}>{ic('login')}Log In To Parity{NT}</a></p>
  </div>
 </section>
 </main>
 
-<footer class="foot"><p>MTG's own page as an independent Parity member, not Parity's official website (parity.club). Invited by someone else? Please use their link. Trading and arbitrage involve risk, including loss of capital, and returns are not guaranteed. <a href="{PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p><p class="mtg"><a href="/">MTG 👑 | Your Digital Architect</a> · <a href="/dashboard/">MTG's Income Streams</a></p></footer>
+<footer class="foot"><p>MTG's own page as an independent Parity member, not Parity's official website (parity.club). Invited by someone else? Please use their link. Trading and arbitrage involve risk, including loss of capital, and returns are not guaranteed. <a href="{PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p><p class="mtg">MTG 👑 | Your Digital Architect</p></footer>
 
 <div class="sheet player" id="player" role="dialog" aria-modal="true" aria-label="Video player" hidden><div class="sheet-in"><div class="pl pl-h" id="pl-pop"><div class="pl-dev">{bar('', '')}<div class="pl-scr"></div></div><i class="pl-deck" aria-hidden="true"><i></i></i></div></div></div>
 <script>window.MTGV={json.dumps(mtgv, separators=(',', ':'))};</script>
@@ -378,9 +388,9 @@ def jsonld():
              'keywords': ', '.join(v['tags']), 'transcript': v['transcript'], 'author': parity, 'publisher': tribe,
              **({'hasPart': clips(k, v)} if k == 'explainer' else {})} for k, v in VIDEOS.items()]
     wiki = lambda t: 'https://en.wikipedia.org/wiki/' + t
-    steps = [('Tap Join Parity With MTG', "Parity joins by personal invitation. MTG's link is your invitation: create your Parity account in a few minutes."),
+    steps = [('Tap Join Parity Now', "Parity joins by personal invitation. MTG's link is your invitation: create your Parity account in a few minutes."),
              ('Turn On 2FA', 'Two-factor authentication protects your withdrawals. It takes a minute with Google Authenticator; Parity\'s 53 second video shows every tap.'),
-             (f'Add Funds: {MIN} To Start', f'In your Parity dashboard, tap Add funds. {MIN} is the minimum to get started, and the level Parity asks for before team commissions apply.')]
+             (f'Add Funds: {MIN} To Start', f'In your Parity dashboard, tap Add funds. {MIN} is the minimum to get started today, and the level Parity asks for before team commissions apply. The minimum is expected to rise to {RISE}.')]
     g = [
      {'@type': 'WebPage', '@id': URL + '#webpage', 'url': URL, 'name': TITLE, 'headline': 'Same Event. Two Prices. Parity Finds The Gap.',
       'description': DESC, 'keywords': ', '.join(KEYWORDS), 'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#website'},
@@ -389,7 +399,7 @@ def jsonld():
       'abstract': ("Parity Arbitrage (Parity Club, parity.club) is an AI-powered platform built to find and act on price gaps between prediction markets "
                    "such as Polymarket and Kalshi, where the same event can be priced differently on different platforms. Parity's example: YES at 41 cents "
                    "on one platform and NO at 55 cents on another cost 96 cents together for a contract that pays $1.00, a 4 cent gap before costs. Every "
-                   f"opportunity is checked for trading costs, liquidity, settlement rules and execution risk. The minimum to start is {MIN}. Parity joins "
+                   f"opportunity is checked for trading costs, liquidity, settlement rules and execution risk. The minimum to start is {MIN}, expected to rise to {RISE}. Parity joins "
                    "by personal invitation and is in pre-launch until about 15 February 2027. Trading and arbitrage involve risk; returns are not guaranteed."),
       'about': [parity, {'@type': 'Thing', 'name': 'Prediction market', 'sameAs': wiki('Prediction_market')},
                 {'@type': 'Thing', 'name': 'Arbitrage', 'sameAs': wiki('Arbitrage')}],
@@ -399,7 +409,7 @@ def jsonld():
                    {'@type': 'Place', 'name': 'Panama City', 'sameAs': wiki('Panama_City')}],
       'speakable': {'@type': 'SpeakableSpecification', 'cssSelector': ['h1', '.lead', '#faq .qa']},
       'video': [{'@id': URL + '#video-' + k} for k in VIDEOS], 'hasPart': [{'@id': URL + '#faq'}, {'@id': URL + '#join-parity'}],
-      'potentialAction': {'@type': 'JoinAction', 'target': REF, 'name': 'Join Parity Arbitrage with MTG'}},
+      'potentialAction': {'@type': 'JoinAction', 'target': REF, 'name': 'Join Parity Arbitrage'}, 'significantLink': [LOGIN]},
      {'@type': 'Organization', '@id': URL + '#parity', 'name': 'Parity Arbitrage', 'alternateName': ['Parity', 'Parity Club', 'parity.club'],
       'url': 'https://parity.club', 'sameAs': ['https://parityarbitrage.org'], 'slogan': 'Intelligence meets inefficiency.',
       'description': 'An AI-powered financial technology platform built to identify, analyse and execute cross-platform arbitrage opportunities in prediction markets. In pre-launch until about 15 February 2027; joining is by personal invitation.',

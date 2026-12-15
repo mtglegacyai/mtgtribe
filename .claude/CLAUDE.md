@@ -192,6 +192,10 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   team commissions.
 - Videos: `parity/media/` (excluded from Pages) on R2 at media.mtgtribe.com/parity/media/ (`python3 tools/media/r2media.py sync`).
 - Not (yet) one of his listed income streams: add it to `streams.json` and the stream lists only when MTG says so.
+- **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
+  end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,
+  a HowTo for the 3 steps, both videos with transcripts and tags, video tags in the sitemap), the llms.txt entry, and an IndexNow ping (key file
+  `f823902c04cfbce2c98af25999c7a9ae.txt` at the site root) after each publish. The FAQPage stays exactly the visible questions.
 
 ## MoveMint (MTG, 28 Nov 2026)
 

@@ -59,6 +59,8 @@ ICONS = {
  'help': '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
  'login': '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/>',
  'trend': '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+ 'net': '<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>',
+ 'user': '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
  'userplus': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/>',
  'wallet': '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
  'coins': '<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>',
@@ -160,7 +162,7 @@ DESC = ('What is Parity Arbitrage (Parity Club)? AI built to spot price gaps bet
 # anything on the front end"): the phrases people type about Parity. Head tags and structured data only; the page itself stays as approved.
 KEYWORDS = ['Parity Arbitrage', 'Parity Club', 'parity.club', 'what is Parity Arbitrage', 'how does Parity Arbitrage work', 'how to join Parity Arbitrage',
             'Parity Arbitrage sign up', 'Parity Arbitrage invitation link', 'Parity Arbitrage minimum deposit', 'Parity Arbitrage $1,000',
-            'Parity Arbitrage 2FA', 'Parity Arbitrage login', 'parity.club account', 'Parity Arbitrage $5,000', 'Parity Panama Leaders Summit', 'prediction market arbitrage', 'Polymarket Kalshi arbitrage',
+            'Parity Arbitrage compensation plan', 'Parity comp plan', 'Parity referral bonus', 'Parity Arbitrage 2FA', 'Parity Arbitrage login', 'parity.club account', 'Parity Arbitrage $5,000', 'Parity Panama Leaders Summit', 'prediction market arbitrage', 'Polymarket Kalshi arbitrage',
             'AI arbitrage platform', 'cross-platform arbitrage', 'JD Osorio', 'Eduardo Castillo', 'MTG']
 OG_T = 'Same event. Two prices. Parity finds the gap.'
 OG_D = 'Start with $1,000 today: the minimum is expected to rise to $5,000. Watch the 2 minute video.'
@@ -169,6 +171,11 @@ OG_D = 'Start with $1,000 today: the minimum is expected to rise to $5,000. Watc
 TAPE = [('S&amp;P 500 &gt; 7,400', '47&cent;', 'up', '0.8'), ('NBA FINALS · GAME 7', '71&cent;', 'up', '3.1'), ('CPI &ge; 3.0% · JAN', '38&cent;', 'dn', '1.4'),
         ('UK ELECTION TURNOUT', '55&cent;', 'up', '0.1'), ('OIL &gt; $80 · Q1', '29&cent;', 'dn', '2.3'), ('EPL WINNER', '34&cent;', 'up', '2.0'),
         ('GOLD &gt; $3K', '66&cent;', 'up', '1.2'), ('RATE HIKE · DEC', '5&cent;', 'dn', '0.1')]
+
+# The compensation plan (MTG, 15 Dec 2026: "a small, compelling Compensation Plan section for those who are interested in building, which is
+# optional"), from Parity's own plan: 3 levels on the referrals' daily income, paid daily; recruiting optional; team commissions from $1,000
+# in trading volume. Parity's own arithmetic example ($100 of daily income at 9% = $9) is labelled as an example, never a promise.
+LEVELS = [(1, '9%', 9, 'People you invite directly'), (2, '4%', 4, 'People your Level 1 invites'), (3, '2%', 2, 'People your Level 2 invites')]
 
 FAQ = [
  ('What is Parity Arbitrage?',
@@ -211,7 +218,7 @@ def page():
     mtgv = {'twofa': {'t': tv['t'], 'bar': tv['bar'], 'd': tv['d'], 'o': 'v', 's': MEDIA + tv['file'], 'h': MEDIA + tv['hd'], 'p': a(POSTER)}}
     tape = ''.join(f'<span class="tk"><b>{n}</b><em>{p}</em><i class="{d}">{"&#9650;" if d == "up" else "&#9660;"}{c}</i></span>' for n, p, d, c in TAPE)
     tiles = [('play', 'Watch The Video', 'type="button" data-watch'), ('scale', 'How It Works', 'href="#how"'), ('clock', 'Why Now', 'href="#now"'),
-             ('steps', '3 Simple Steps', 'href="#start"'), ('shield', 'Secure With 2FA', 'type="button" data-play="twofa"'), ('help', 'Quick Answers', 'href="#faq"')]
+             ('steps', '3 Simple Steps', 'href="#start"'), ('shield', 'Secure With 2FA', 'type="button" data-play="twofa"'), ('net', 'Comp Plan', 'href="#plan"')]
     def tile(i, icon, label, attrs):
         tag = 'button' if attrs.startswith('type=') else 'a'
         return f'<{tag} class="dt" {attrs} style="--i:{i}">{ic(icon)}<span>{label}</span></{tag}>'
@@ -223,6 +230,9 @@ def page():
             f'<a href="#how" data-k="how">{ic("scale")}<span>How</span></a>'
             f'<a class="go" {R} aria-label="Join Parity: opens Parity\'s sign-up page in a new tab"><span class="disc">{ic("userplus")}</span><span>Join</span></a>'
             f'<a href="#start" data-k="start">{ic("steps")}<span>Steps</span></a><a href="#faq" data-k="faq">{ic("help")}<span>FAQ</span></a></nav>')
+    levels = ''.join(f'<li class="l{n}"><span class="lnum">{n}</span><span class="lt"><b>Level {n}</b><span>{esc(who)}</span></span>'
+                     f'<b class="lpc" data-to="{v}" data-suf="%">{pc}</b><span class="lb" aria-hidden="true"><i style="--w:{v / 9 * 100:.1f}%"></i></span></li>'
+                     for n, pc, v, who in LEVELS)
     faq = ''.join(f'<details class="qa rv"><summary><span>{esc(q)}</span>{ic("chev")}</summary><p>{esc(ans)}'
                   + (f' <button type="button" class="inl" data-play="twofa">{ic("pf")}Watch The 2FA Video (0:53)</button>' if 'every tap' in ans else '')
                   + (f' <a class="inl wa" {W}>{ic("wa")}WhatsApp MTG</a>' if q.startswith('Can I talk') else '')
@@ -306,8 +316,25 @@ def page():
  <p class="help rv">Stuck on a step? <a {W}>{ic('wa', 'wai')}MTG is one message away</a></p>
 </section>
 
+<section class="sec" id="plan" aria-labelledby="h-plan">
+ <p class="eb rv"><span>04</span>For Builders</p>
+ <h2 id="h-plan" class="rv">The Compensation Plan, Plain And Simple</h2>
+ <p class="sub rv">Building a team is optional: you can take part without inviting anyone. If you do share Parity, a simple 3&#8209;level plan pays referral bonuses <b>daily</b>, calculated on your team's daily income.</p>
+ <div class="comp rv" id="compviz">
+  <p class="you">{ic('user')}<span>You</span></p>
+  <ol class="lv">{levels}</ol>
+  <div class="ex">
+   <p class="exh">How To Read It</p>
+   <p class="ext">The percentages apply to daily income, not to deposits.</p>
+   <div class="eq" role="img" aria-label="Example only: if a direct referral had $100 of daily income on a given day, a 9% Level 1 bonus would be $9 for that day."><span><b>$100</b><small>A direct referral's daily income</small></span><i aria-hidden="true">&times;</i><span><b>9%</b><small>Level 1</small></span><i aria-hidden="true">=</i><span class="res"><b>$9</b><small>Your bonus that day</small></span></div>
+   <p class="exn">Example only. Daily income varies, can be lower and is not guaranteed, so bonuses vary too.</p>
+  </div>
+  <ul class="cq"><li>{ic('check')}Optional</li><li>{ic('check')}Paid Daily</li><li>{ic('wallet')}Team Commissions From {MIN} In Trading Volume</li></ul>
+ </div>
+</section>
+
 <section class="sec" id="faq" aria-labelledby="h-faq">
- <p class="eb rv"><span>04</span>Questions</p>
+ <p class="eb rv"><span>05</span>Questions</p>
  <h2 id="h-faq" class="rv">Quick Answers</h2>
  <div class="faq">{faq}</div>
 </section>
@@ -399,7 +426,9 @@ def jsonld():
       'abstract': ("Parity Arbitrage (Parity Club, parity.club) is an AI-powered platform built to find and act on price gaps between prediction markets "
                    "such as Polymarket and Kalshi, where the same event can be priced differently on different platforms. Parity's example: YES at 41 cents "
                    "on one platform and NO at 55 cents on another cost 96 cents together for a contract that pays $1.00, a 4 cent gap before costs. Every "
-                   f"opportunity is checked for trading costs, liquidity, settlement rules and execution risk. The minimum to start is {MIN}, expected to rise to {RISE}. Parity joins "
+                   f"opportunity is checked for trading costs, liquidity, settlement rules and execution risk. The minimum to start is {MIN}, expected to rise to {RISE}. "
+                   "Building a team is optional; the compensation plan pays referral bonuses daily on 3 levels (9%, 4% and 2% of the referrals' daily income), "
+                   f"with team commissions from {MIN} in trading volume. Parity joins "
                    "by personal invitation and is in pre-launch until about 15 February 2027. Trading and arbitrage involve risk; returns are not guaranteed."),
       'about': [parity, {'@type': 'Thing', 'name': 'Prediction market', 'sameAs': wiki('Prediction_market')},
                 {'@type': 'Thing', 'name': 'Arbitrage', 'sameAs': wiki('Arbitrage')}],

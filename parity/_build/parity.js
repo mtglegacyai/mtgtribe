@@ -55,7 +55,7 @@
   var bar = $('.dock');
   if (bar) {
     var tabs = {}; $$('a[data-k]', bar).forEach(function (a) { tabs[a.getAttribute('data-k')] = a; });
-    var parts = [['how', d.getElementById('how')], ['how', d.getElementById('now')], ['start', d.getElementById('start')], ['start', d.getElementById('plan')], ['faq', d.getElementById('faq')]];
+    var parts = [['how', d.getElementById('how')], ['how', d.getElementById('diff')], ['how', d.getElementById('now')], ['start', d.getElementById('start')], ['start', d.getElementById('plan')], ['faq', d.getElementById('faq')]];
     var tick = false;
     var paint = function () {
       tick = false; var mid = w.innerHeight * 0.45, k = 'top';

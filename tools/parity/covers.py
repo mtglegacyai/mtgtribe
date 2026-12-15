@@ -85,7 +85,7 @@ OG = """<div class="c">
 <div style="position:absolute;left:56px;top:122px;width:640px;font-weight:800;font-size:70px;line-height:1.02;letter-spacing:-.03em">
  Same Event.<br>Two Prices.<br><span class="g">Parity Finds<br>The Gap.</span></div>
 <div style="position:absolute;left:56px;top:438px;width:600px;font-weight:600;font-size:25px;line-height:1.35;color:#c7d6e2">
- <b style="color:#fff">$1,000 to start today.</b> Expected to rise to <b style="color:#ffe08a">$5,000</b>.</div>
+ <b style="color:#fff">Not crypto trading. $1,000 to start today.</b> Expected to rise to <b style="color:#ffe08a">$5,000 to $10,000</b>.</div>
 <div style="position:absolute;left:56px;bottom:44px;display:inline-flex;align-items:center;gap:12px;padding:14px 28px;border-radius:999px;
  background:linear-gradient(180deg,#ffe08a,#e9b04a);color:#1d1400;font-weight:800;font-size:30px;box-shadow:0 14px 30px rgba(233,176,74,.35)">
  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d1400" stroke-width="2.6" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>

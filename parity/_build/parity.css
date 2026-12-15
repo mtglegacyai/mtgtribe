@@ -83,6 +83,8 @@ h1 .g{display:block}
 .meta .rise b{color:#fff;font-weight:800}
 .meta .rise .ic{width:17px;height:17px;color:var(--gold);stroke-width:2.4}
 .hero .meta .rise{margin-top:-2px}
+.meta .rise .rs{display:none}
+@media (max-width:359px){.meta .rise .rl{display:none}.meta .rise .rs{display:inline}}
 .alt{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border-radius:999px;color:#fff;font-weight:700;font-size:.95rem;text-decoration:underline;
   text-decoration-color:rgba(37,211,102,.6);text-underline-offset:5px;-webkit-tap-highlight-color:transparent}
 .alt:hover{text-decoration-color:#25d366}
@@ -177,19 +179,41 @@ h2{margin:0 auto;max-width:20em;font-weight:800;font-size:clamp(1.75rem,6vw,2.6r
 .sum b{color:#fff;font-weight:800}.sum .tq{color:var(--teal)}
 .sum .gp{background:linear-gradient(180deg,#ffe08a,#e9b04a);box-shadow:none;color:#1d1400}.sum .gp b{color:#1d1400}
 .note{margin:14px 4px 0;font-size:.8rem;line-height:1.5;color:var(--muted);text-align:center;text-wrap:pretty}
-.ckh{margin:30px 0 12px;text-align:center;font-weight:800;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:#a7bccb}
-.cks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:760px;margin:0 auto;padding:0;list-style:none}
-.cks li{display:flex;align-items:center;gap:10px;min-height:54px;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line);
-  font-weight:700;font-size:.94rem;line-height:1.25}
-.cks .ic{width:22px;height:22px;padding:7px;box-sizing:content-box;border-radius:50%;color:var(--gold);background:rgba(233,189,102,.12)}
 @media (max-width:420px){.gap{padding:18px 12px 14px}.mk2{gap:6px}.plus{width:30px;height:30px}.plus .ic{width:16px;height:16px}.pc{padding:11px 10px 10px}
   .pp{font-size:.62rem;letter-spacing:.08em}.pr{flex-wrap:wrap;row-gap:6px}.ch{font-size:.64rem;padding:2px 6px}}
-@media (min-width:760px){.cks{grid-template-columns:repeat(4,minmax(0,1fr))}.gap{padding:30px 30px 22px}.mk2{gap:22px}.pc{padding:18px 18px 16px}}
+@media (min-width:760px){.gap{padding:30px 30px 22px}.mk2{gap:22px}.pc{padding:18px 18px 16px}}
 .qt{margin:30px auto 0;max-width:680px;padding:0 8px;text-align:center}
 .qt p{margin:0;font-weight:700;font-size:clamp(1.1rem,4.2vw,1.4rem);line-height:1.4;font-style:italic;color:#fff;text-wrap:balance}
 .qt cite{display:block;margin-top:10px;font-style:normal;font-weight:800;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 
-/* 02 why now: three figures and the road to launch */
+/* 02 the difference: this is not crypto trading (MTG, 15 Dec 2026). A muted card for crypto trading, Parity's way in a gold frame */
+.vs{position:relative;display:grid;gap:14px;max-width:880px;margin:28px auto 0}
+.vc{position:relative;padding:20px 18px 16px;border-radius:22px}
+.vc ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.vc li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;align-items:start;font-size:.96rem;line-height:1.45}
+.vc li .ic{width:16px;height:16px;padding:5px;box-sizing:content-box;border-radius:50%;stroke-width:3;margin-top:1px}
+.vh{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-weight:800;font-size:1.2rem;line-height:1.2}
+.vh .ic{width:18px;height:18px;padding:6px;box-sizing:content-box;border-radius:50%;stroke-width:3}
+.vno{background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line)}
+.vno .vh{color:#c9d5de}.vno li{color:#a9bac7}
+.vno .ic{color:var(--no);background:rgba(255,123,123,.12)}
+.vyes{margin-top:8px;background:radial-gradient(90% 70% at 100% 0,rgba(233,189,102,.14),transparent 60%),linear-gradient(180deg,rgba(20,38,62,.75),rgba(6,16,30,.82));
+  box-shadow:inset 0 0 0 1.5px rgba(233,189,102,.75),0 30px 60px -30px rgba(0,0,0,.8),0 0 50px -20px rgba(233,189,102,.45)}
+.vyes li{color:var(--soft)}.vyes li b{color:#fff}
+.vyes .ic{color:#04101e;background:var(--yes)}
+.vyes .vh .ic{background:linear-gradient(180deg,#ffe08a,#e9b04a);color:#1d1400}
+.vbadge{position:absolute;right:16px;top:-13px;padding:5px 12px;border-radius:999px;background:linear-gradient(180deg,#ffe08a,#e9b04a);color:#1d1400;
+  font-weight:800;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 8px 20px rgba(233,176,74,.35)}
+.vsd{display:none}
+@media (min-width:760px){
+  .vs{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:14px}
+  .vyes{margin-top:0}
+  .vc{padding:26px 24px 22px}
+  .vsd{display:grid;place-items:center;align-self:center;width:44px;height:44px;border-radius:50%;background:#071a2c;box-shadow:inset 0 0 0 1.5px var(--line2);
+    font-weight:800;font-size:.78rem;letter-spacing:.06em;color:#a7bccb}
+}
+
+/* 03 why now: three figures and the road to launch */
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:820px;margin:26px auto 0}
 .st{display:grid;align-content:start;gap:6px;padding:16px 10px;border-radius:18px;text-align:center;background:linear-gradient(180deg,rgba(20,38,62,.55),rgba(6,16,30,.6));box-shadow:inset 0 0 0 1px var(--line2)}
 .st b{font-weight:800;font-size:clamp(1.45rem,7vw,2.5rem);line-height:1;letter-spacing:-.03em;color:var(--gold2);font-variant-numeric:tabular-nums}
@@ -218,7 +242,7 @@ h2{margin:0 auto;max-width:20em;font-weight:800;font-size:clamp(1.75rem,6vw,2.6r
 .by .ic{margin-top:2px;color:var(--teal)}
 .by b{color:#fff}
 
-/* 03 the steps */
+/* 04 the steps */
 .steps{display:grid;gap:12px;max-width:760px;margin:26px auto 0;padding:0;list-style:none}
 .steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:18px 16px;border-radius:20px;background:linear-gradient(180deg,rgba(20,38,62,.55),rgba(6,16,30,.65));
   box-shadow:inset 0 0 0 1px var(--line2)}
@@ -239,7 +263,7 @@ h2{margin:0 auto;max-width:20em;font-weight:800;font-size:clamp(1.75rem,6vw,2.6r
 .help{margin:16px 0 0;text-align:center;color:var(--muted);font-weight:600}
 .help a{display:inline-flex;align-items:center;gap:7px;color:#fff;font-weight:800;text-decoration-color:rgba(37,211,102,.6)}
 
-/* 04 for builders: the compensation plan (MTG, 15 Dec 2026), optional. You, then the 3 levels in Parity's gold, teal and sage, each bar as
+/* 05 for builders: the compensation plan (MTG, 15 Dec 2026), optional. You, then the 3 levels in Parity's gold, teal and sage, each bar as
    long as its share (9, 4, 2), then Parity's own $100 example as a sum */
 .comp{--c:var(--gold);max-width:760px;margin:26px auto 0}
 .you{display:flex;align-items:center;gap:9px;width:max-content;margin:0 0 0 2px;padding:6px 14px 6px 6px;border-radius:999px;
@@ -282,7 +306,22 @@ h2{margin:0 auto;max-width:20em;font-weight:800;font-size:clamp(1.75rem,6vw,2.6r
 .cq li:last-child .ic{color:var(--gold);stroke-width:2.2}
 @media (min-width:760px){.lv li{padding:16px 20px}.ex{padding:18px 22px}}
 
-/* 05 quick answers */
+/* the terms, up front (in the Get Started part): a calm list, icons left; 3 columns on computers */
+.terms{max-width:880px;margin:34px auto 0;scroll-margin-top:84px}
+.tth{margin:0 0 14px;text-align:center;font-weight:800;font-size:clamp(1.3rem,4.6vw,1.6rem);letter-spacing:-.015em}
+.tg{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.tg li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:14px 16px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(20,38,62,.5),rgba(6,16,30,.62));box-shadow:inset 0 0 0 1px var(--line2)}
+.tg .ic{width:20px;height:20px;padding:8px;box-sizing:content-box;border-radius:12px;color:var(--teal);background:rgba(124,197,212,.12)}
+.tg li span{display:grid;gap:3px;font-size:.9rem;line-height:1.45;color:var(--soft)}
+.tg li b{font-weight:800;font-size:1rem;color:#fff}
+.tg li:nth-child(3){box-shadow:inset 0 0 0 1.5px rgba(233,189,102,.6)}
+.tg li:nth-child(3) .ic{color:var(--gold);background:rgba(233,189,102,.14)}
+.tsrc{margin:10px 0 0;text-align:center;font-size:.76rem;color:var(--muted)}
+@media (min-width:640px){.tg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:960px){.tg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 06 quick answers */
 .faq{display:grid;gap:10px;max-width:760px;margin:26px auto 0}
 .qa{border-radius:18px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line);transition:background-color .2s}
 .qa[open]{background:rgba(124,197,212,.06);box-shadow:inset 0 0 0 1px var(--line2)}

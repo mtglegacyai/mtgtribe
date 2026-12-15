@@ -201,6 +201,12 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   optional, 3 levels on the referrals' daily income (not deposits), paid daily, Level 1 9%, Level 2 4%, Level 3 2% (`LEVELS`), Parity's example
   $100 x 9% = $9 labelled "Example only" with Parity's "varies, not guaranteed" line, team commissions from $1,000 in trading volume. Drawn in code
   (You, the levels with bars sized 9/4/2, the sum), no images. The menu's Comp Plan tile replaced Quick Answers (the bottom bar keeps FAQ).
+- **Round 4 (MTG, 15 Dec 2026: "extract some more useful information ... more compelling, more clearer, more optimised for conversions and rankings";
+  live the same day), from Parity's program materials in his screenshots, in our own words:** "02 The Difference: Let's Be Clear: This Is Not Crypto
+  Trading" (`VS_NO`, `VS_YES`, Parity's quote as its close); "The Terms, Up Front" under the 3 steps (`TERMS`: free account, USDT or USDC on ERC20 or
+  BEP20 with no deposit fee, $1,000 for now, withdrawals in up to 48 hours with a 1% fee, a 90-day hold with an extra 5% early (6% total, trading funds
+  only), commissions any time; one source line); the rising minimum is now **$5,000 to $10,000** (`RISE`, `RISE_PILL`); "Free Account" chip in the
+  hero; FAQ: deposits and withdrawals, "Is Parity crypto trading?"; the menu is 9 tiles. **Never** the program's "1.2% to 2.3% daily" payout range.
 - Not (yet) one of his listed income streams: add it to `streams.json` and the stream lists only when MTG says so (and this page keeps no stream links).
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,

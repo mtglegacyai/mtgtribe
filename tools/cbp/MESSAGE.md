@@ -15,7 +15,7 @@ It is a **traffic source**, not an investment. Say it that way, every time.
 
 ## Who it is for (name them; this is what people really promote)
 
-BellverCards, PRENET, MoveMint, Bitcoin Wealth, JetUP, XFUSION, Solar Group, Aureus Alliance, stokvel and smart contract platforms, MLM
+BellverCards, PRENET, Parity, MoveMint, JetUP, XFUSION, Solar Group, Aureus Alliance, stokvel and smart contract platforms, MLM
 programs, affiliate programs, digital products, their own business. "If it has a link, it belongs on ClickBaitPays."
 
 Not "your shop, a YouTube video, your WhatsApp group": MTG called that weak (22 Nov 2026). Lead with the programs people are
@@ -45,7 +45,7 @@ building today.
 
 ## Three streams of income, one account
 
-1. **Your program grows**: the ad brings real people to BellverCards, PRENET, MoveMint, Bitcoin Wealth, JetUP or whatever you promote.
+1. **Your program grows**: the ad brings real people to BellverCards, PRENET, Parity, MoveMint, JetUP or whatever you promote.
 2. **Your clicks pay**: USDT per view, from $0.48 (Level 1) to $13.50 (Level 7), for 3 to 20 ads a day.
 3. **Your referrals pay**: 10% of the campaigns your referrals buy.
 
@@ -70,9 +70,9 @@ only if you like it. Offer it at the end of every page, in the menu and on the m
 ## Something to promote (MTG, 24 Nov 2026)
 
 "You cannot promote ClickBaitPays in ClickBaitPays ... everyone who's watching adverts on ClickBaitPays is already a member." So
-the menu, the My Income Streams page and the bands offer MTG's other income streams to promote there, in his order: 1 Bellver,
-2 Aureus Alliance (gold mining shares, aureus.africa/mtglegacy), 3 JetUP, 4 Bitcoin Wealth. Never ALTRUVA. One list:
-`MY_STREAMS` in `cbp/_build/build.py`.
+the menu, the My Income Streams page and the bands offer MTG's other income streams to promote there, in his order (15 Dec 2026):
+PRENET, Parity Arbitrage, Bellver Cards, MoveMint, JetUP, Aureus Alliance. Never ALTRUVA, and Bitcoin Wealth is off every list since
+15 Dec 2026 (its guide stays on bitcoinwealthpays.com). One list: `MY_STREAMS` in `cbp/_build/build.py`.
 
 ## Rules that still apply
 

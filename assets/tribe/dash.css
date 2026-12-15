@@ -386,3 +386,8 @@ body.dash{background:#050403}
 .pn-top{box-shadow:0 0 40px -10px rgba(var(--gold-rgb),.55)}
 @media (min-width:1700px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pn-logo{display:block;width:min(100%,300px);height:auto;margin:0 auto 18px;filter:drop-shadow(0 6px 22px rgba(255,150,40,.35))}@media (max-width:900px){.pn-logo{display:none}}
+/* Parity Arbitrage is #2 (MTG, 15 Dec 2026): a wide card under PRENET, Parity's mark on wide screens, a teal glow */
+.pa-top{box-shadow:inset 0 0 0 1px rgba(124,197,212,.45),0 30px 80px rgba(0,0,0,.45),0 0 40px -10px rgba(94,155,169,.55)}
+.pa-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 18px;font-weight:800;font-size:2.1rem;letter-spacing:-.02em;color:#fff}
+.pa-brand svg{width:58px;height:58px;filter:drop-shadow(0 6px 22px rgba(94,155,169,.45))}
+@media (max-width:900px){.pa-brand{display:none}}

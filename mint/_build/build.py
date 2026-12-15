@@ -485,10 +485,10 @@ def page():
 '''
     return head + body + '\n</body>\n</html>\n'
 
+# MTG's streams in his order (15 Dec 2026: Parity Arbitrage #2, Bitcoin Wealth out of every list); this page is MoveMint, so it is left out here
 STREAMS = ('<a href="/">MTG TRIBE home</a><a href="/prenet/what-is-prenet/">PRENET<span class="topmoji" aria-hidden="true">🏆</span></a>'
-           '<a href="https://bellveraffiliates.com/" target="_blank" rel="noopener">Bellver Cards</a><a href="/cbp/">ClickBaitPays</a>'
-           '<a href="/jetup/">JetUp · TAG Markets</a><a href="https://www.aureus.africa/mtglegacy" target="_blank" rel="sponsored noopener">Aureus Alliance</a>'
-           '<a href="https://bitcoinwealthpays.com/" target="_blank" rel="noopener">Bitcoin Wealth</a>')
+           '<a href="/parity/">Parity Arbitrage</a><a href="https://bellveraffiliates.com/" target="_blank" rel="noopener">Bellver Cards</a><a href="/cbp/">ClickBaitPays</a>'
+           '<a href="/jetup/">JetUp · TAG Markets</a><a href="https://www.aureus.africa/mtglegacy" target="_blank" rel="sponsored noopener">Aureus Alliance</a>')
 
 def jsonld():
     mtg = {'@id': SITE + '/altruva/#mtg'}

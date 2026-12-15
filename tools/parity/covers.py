@@ -152,6 +152,23 @@ def og():
         if os.path.getsize(p) < 200 * 1024: break
     print(p, os.path.getsize(p) // 1024, 'KB')
 
+# The tile for MTG's income streams on the ClickBaitPays guide (MTG, 15 Dec 2026: Parity Arbitrage is his #2 stream): the gold style of the
+# PRENET tile there (Anton, a gold frame), Parity's mark where PRENET has its sparkle. Written to cbp/assets/s/ and tools/cbp/brand/streams/.
+ANTON = 'file://' + os.path.join(REPO, 'tools', 'youtube-thumbnails', 'Anton-Regular.ttf')
+TILE = """<div style="position:absolute;inset:0;border-radius:40px;padding:4px;background:linear-gradient(140deg,#c98f2c,#ffe08a 30%,#7a531c 60%,#e9bd66)">
+<div style="position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:radial-gradient(70% 90% at 85% 10%,rgba(94,155,169,.22),transparent 60%),linear-gradient(160deg,#141008,#050403 70%)">
+ <span style="position:absolute;right:70px;top:64px;width:150px;height:150px;display:block;filter:drop-shadow(0 0 22px rgba(233,189,102,.45))">MARK</span>
+ <div style="position:absolute;left:96px;top:150px;font:400 300px/1 'Anton';letter-spacing:.01em;background:linear-gradient(180deg,#ffe9a8 0%,#f2b23a 55%,#b9781c 100%);-webkit-background-clip:text;background-clip:text;color:transparent">PARITY</div>
+ <div style="position:absolute;left:104px;bottom:96px;font:700 60px/1 Manrope;color:#f3d9a0">AI arbitrage, by invitation</div>
+</div></div>"""
+
+def tile():
+    css = '@font-face{font-family:Anton;src:url(ANTON)}'.replace('ANTON', ANTON)
+    im = shoot('<style>' + css + '</style>' + TILE, 1280, 764, 1)
+    im = im.resize((640, 382), Image.LANCZOS)
+    for d in (os.path.join(REPO, 'cbp', 'assets', 's'), os.path.join(REPO, 'tools', 'cbp', 'brand', 'streams')):
+        p = os.path.join(d, 'parity-tile.webp'); im.save(p, 'WEBP', quality=88, method=6); print(p, os.path.getsize(p) // 1024, 'KB')
+
 if __name__ == '__main__':
     os.makedirs(IMG, exist_ok=True)
     want = sys.argv[1:] or ['cover', 'poster', 'og']

@@ -77,6 +77,8 @@ ICONS = {
  'radio': '<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>',
  'lock': '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
  'plus': '<path d="M5 12h14"/><path d="M12 5v14"/>',
+ 'receipt': '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
+ 'hash': '<path d="M4 9h16"/><path d="M4 15h16"/><path d="M10 3 8 21"/><path d="M16 3l-2 18"/>',
  'chev': '<path d="m6 9 6 6 6-6"/>',
 }
 SPRITE = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
@@ -167,7 +169,7 @@ DESC = ('What is Parity Arbitrage (Parity Club)? AI built to spot price gaps bet
 # anything on the front end"): the phrases people type about Parity. Head tags and structured data only; the page itself stays as approved.
 KEYWORDS = ['Parity Arbitrage', 'Parity Club', 'parity.club', 'what is Parity Arbitrage', 'how does Parity Arbitrage work', 'how to join Parity Arbitrage',
             'Parity Arbitrage sign up', 'Parity Arbitrage invitation link', 'Parity Arbitrage minimum deposit', 'Parity Arbitrage $1,000',
-            'Parity Arbitrage withdrawal', 'Parity Arbitrage fees', 'Parity Arbitrage USDT deposit', 'Parity Arbitrage 90 day hold',
+            'Parity Arbitrage withdrawal', 'Parity Arbitrage fees', 'Parity Arbitrage USDT deposit', 'Parity deposit verification', 'Parity transaction hash', 'Parity proof of payment', 'Parity Arbitrage 90 day hold',
             'prediction market arbitrage vs crypto trading', 'Parity Arbitrage $10,000', 'Parity Arbitrage compensation plan', 'Parity comp plan', 'Parity referral bonus', 'Parity Arbitrage 2FA', 'Parity Arbitrage login', 'parity.club account', 'Parity Arbitrage $5,000', 'Parity Panama Leaders Summit', 'prediction market arbitrage', 'Polymarket Kalshi arbitrage',
             'AI arbitrage platform', 'cross-platform arbitrage', 'JD Osorio', 'Eduardo Castillo', 'MTG']
 OG_T = 'Same event. Two prices. Parity finds the gap.'
@@ -208,9 +210,10 @@ FAQ = [
   f"apply. Parity's materials say the minimum is expected to rise to {RISE} (no date yet), so starting now means starting at {MIN}."),
  ('How do I join Parity?',
   "Parity joins by personal invitation. Tap Join Parity Now: the link opens Parity's sign-up page in a new tab, with MTG as your inviter. "
-  f"Creating your account is free (no joining fee, no monthly fee). Then turn on 2FA and tap Add funds in your dashboard ({MIN} to start)."),
+  f"Creating your account is free (no joining fee, no monthly fee). Then turn on 2FA, tap Funds in your dashboard and deposit ({MIN} to start), then submit your proof of payment."),
  ('How do deposits and withdrawals work?',
-  "Deposit USDT or USDC on ERC20 or BEP20, with no deposit fee. Withdrawals are processed in up to 48 hours, with a 1% fee. Each deposit has a "
+  "Deposit USDT or USDC on ERC20 or BEP20, with no deposit fee, under Funds in your dashboard. Then submit your proof of payment on the same page: "
+  "fill in Amount sent / to send and your Transaction hash (it starts with 0x), and tap Submit payment for verification. Withdrawals are processed in up to 48 hours, with a 1% fee. Each deposit has a "
   "90-day hold: taking trading funds out in that window costs an extra 5% (6% in total), and after 90 days there is no early charge. "
   "Commissions can be withdrawn any time, with no minimum."),
  ('I already have an account. Where do I log in?',
@@ -350,7 +353,26 @@ def page():
    <a class="mini" {R}>Join Parity Now{NT} {ic('arrow')}</a></div></li>
   <li class="rv"><span class="n">2</span><div><p class="t">Turn On 2FA</p><p>Two-factor authentication protects your withdrawals. It takes a minute with Google Authenticator.</p>
    <button type="button" class="mini ghost" data-play="twofa">{ic('pf')}Watch How (0:53)</button></div></li>
-  <li class="rv big"><span class="n">3</span><div><p class="t">Add Funds: <span class="g">{MIN} To Start</span></p><p>In your dashboard, tap <b>Add funds</b>: USDT or USDC on ERC20 or BEP20, no deposit fee. {MIN} is today's minimum and the level for team commissions. It is expected to rise to <b>{RISE}</b>, so now is the time to start.</p></div></li>
+  <li class="rv big"><span class="n">3</span><div><p class="t">Add Funds: <span class="g">{MIN} To Start</span></p><p>In your dashboard, tap <b>Funds</b>: USDT or USDC on ERC20 or BEP20, no deposit fee. {MIN} is today's minimum and the level for team commissions. It is expected to rise to <b>{RISE}</b>, so now is the time to start.</p></div>
+   <div class="proof" id="proof">
+    <p class="pt">{ic('receipt')}<span>Then Submit Your Proof Of Payment <span class="must">Must Do</span></span></p>
+    <p class="pin">Parity credits your deposit once it has checked your payment. Right after you send, on the same <b>Funds</b> page:</p>
+    <div class="pgrid">
+     <ol class="psteps">
+      <li><span class="pn" aria-hidden="true">a</span><p>Accept the deposit conditions with the wallet access button, then send your USDT or USDC.</p></li>
+      <li><span class="pn" aria-hidden="true">b</span><p>Fill in <b>Amount sent / to send</b>, and paste your <b>Transaction hash</b>.</p></li>
+      <li><span class="pn" aria-hidden="true">c</span><p>Tap <b>Submit payment for verification</b>. Done.</p></li>
+     </ol>
+     <div class="pform" aria-hidden="true">
+      <p class="pf-tab">{ic('plus')}Funds</p>
+      <p class="pf-l">Amount sent / to send</p><p class="pf-f">The amount you sent</p>
+      <p class="pf-l">Transaction hash</p><p class="pf-f pf-h">0x...<i class="caret"></i></p>
+      <p class="pf-b"><span>Submit payment for verification</span></p>
+     </div>
+    </div>
+    <p class="pnote">{ic('hash')}<span><b>Transaction hash:</b> your payment's receipt number. Copy it from your wallet or exchange after you send: on ERC20 and BEP20 it starts with 0x (Binance calls it TxID).</span></p>
+    <p class="pnote">{ic('shield')}<span>Keep your payment receipt, and do not send a second payment while verification is pending.</span></p>
+   </div></li>
  </ol>
  <p class="help rv">Stuck on a step? <a {W}>{ic('wa', 'wai')}MTG is one message away</a></p>
  <div class="terms rv" id="terms"><h3 class="tth">The Terms, Up Front</h3><ul class="tg">{terms}</ul>
@@ -458,7 +480,7 @@ def jsonld():
     wiki = lambda t: 'https://en.wikipedia.org/wiki/' + t
     steps = [('Tap Join Parity Now', "Parity joins by personal invitation. MTG's link is your invitation: create your Parity account in a few minutes."),
              ('Turn On 2FA', 'Two-factor authentication protects your withdrawals. It takes a minute with Google Authenticator; Parity\'s 53 second video shows every tap.'),
-             (f'Add Funds: {MIN} To Start', f'In your Parity dashboard, tap Add funds and deposit USDT or USDC (ERC20 or BEP20, no deposit fee). {MIN} is the minimum to get started today, and the level Parity asks for before team commissions apply. The minimum is expected to rise to {RISE}.')]
+             (f'Add Funds: {MIN} To Start', f'In your Parity dashboard, tap Funds and deposit USDT or USDC (ERC20 or BEP20, no deposit fee). Then submit your proof of payment on the same page: fill in Amount sent / to send, paste the Transaction hash (the payment\'s receipt number from your wallet or exchange, starting with 0x; Binance calls it TxID) and tap Submit payment for verification. Parity credits the deposit once it has checked the payment. Keep your payment receipt, and do not send a second payment while verification is pending. {MIN} is the minimum to get started today, and the level Parity asks for before team commissions apply. The minimum is expected to rise to {RISE}.')]
     g = [
      {'@type': 'WebPage', '@id': URL + '#webpage', 'url': URL, 'name': TITLE, 'headline': 'Same Event. Two Prices. Parity Finds The Gap.',
       'description': DESC, 'keywords': ', '.join(KEYWORDS), 'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#website'},
@@ -489,7 +511,7 @@ def jsonld():
       'areaServed': 'Worldwide', 'foundingLocation': {'@type': 'Place', 'name': 'Latin America'},
       'founder': [{'@type': 'Person', 'name': 'JD Osorio', 'jobTitle': 'Founder and CEO'}, {'@type': 'Person', 'name': 'Eduardo Castillo', 'jobTitle': 'Co-founder and CTO'}]},
      {'@type': 'HowTo', '@id': URL + '#join-parity', 'name': 'How to join Parity Arbitrage with MTG in 3 steps', 'inLanguage': 'en',
-      'description': f'Join Parity Arbitrage (Parity Club) by invitation: create your account with MTG\'s link, turn on 2FA, then add funds ({MIN} to start).',
+      'description': f'Join Parity Arbitrage (Parity Club) by invitation: create your account with MTG\'s link, turn on 2FA, then add funds ({MIN} to start) and submit your proof of payment.',
       'estimatedCost': {'@type': 'MonetaryAmount', 'currency': 'USD', 'value': 1000},
       'tool': [{'@type': 'HowToTool', 'name': 'Google Authenticator'}, {'@type': 'HowToTool', 'name': 'A smartphone'}],
       'step': [{'@type': 'HowToStep', 'position': i + 1, 'name': n, 'text': t, 'url': URL + '#start',

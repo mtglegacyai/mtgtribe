@@ -222,6 +222,12 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   BEP20 with no deposit fee, $1,000 for now, withdrawals in up to 48 hours with a 1% fee, a 90-day hold with an extra 5% early (6% total, trading funds
   only), commissions any time; one source line); the rising minimum is now **$5,000 to $10,000** (`RISE`, `RISE_PILL`); "Free Account" chip in the
   hero; FAQ: deposits and withdrawals, "Is Parity crypto trading?"; the menu is 9 tiles. **Never** the program's "1.2% to 2.3% daily" payout range.
+- **Step 3 shows the proof of payment (MTG, 15 Dec 2026: "Add the Amount sent / to send, and transaction hash on step 3 ... the members know that they
+  must submit their proof of payment like that"; live the same day):** "Then Submit Your Proof Of Payment" (`#proof`) inside step 3: a, b, c (accept the deposit
+  conditions with the wallet access button and send; fill in **Amount sent / to send** and paste the **Transaction hash**; tap **Submit payment for verification**),
+  Parity's Funds form drawn in code with its exact labels (never his screenshot), what a transaction hash is (starts with 0x; Binance calls it TxID), and Parity's
+  line "keep your payment receipt, do not send a second payment while verification is pending". The dashboard tab is **Funds** (not "Add funds"). The HowTo,
+  the deposits FAQ and llms.txt say the same.
 - **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,

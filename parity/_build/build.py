@@ -95,6 +95,22 @@ VIDEOS = {
          "its own prices, and the same event can be priced differently. A simple example (YES at 41 cents on one platform, NO at 55 cents on "
          "another, 96 cents together for a contract that pays $1), and how Parity's technology checks costs, liquidity, settlement and execution "
          "risk before acting."),
+   transcript=("In just two years, prediction markets have grown from a niche corner of finance into one of the fastest growing markets in the world. "
+     "In 2025, trading volume passed 50 billion dollars. In 2026, it has already passed 640 billion. Platforms like Polymarket and Kalshi now let "
+     "people trade real-world events, from the economy and politics to sports and digital assets, around the clock. And as the number of platforms "
+     "grows, something interesting appears. Each one sets its own prices. So the same event can be priced differently from one platform to the next. "
+     "That's the idea behind Parity Arbitrage. It doesn't try to predict what will happen. It looks for the gap between the prices. Here's a simple "
+     "example. On one platform, a YES contract is priced at 41 cents. On another, the matching NO contract is priced at 55 cents. The combined cost "
+     "is 96 cents. If both positions are executed and settle consistently, one contract pays a dollar, creating a potential 4 cent spread before "
+     "trading costs. Simple in theory, exceptionally complex in execution. These pricing discrepancies can disappear in milliseconds. Market depth "
+     "fluctuates, liquidity shifts, and even minor execution delays can transform a profitable opportunity into an exposed position. Parity "
+     "Arbitrage architecture addresses these challenges through real-time data aggregation, cross-platform contract matching, quantitative "
+     "filtering, and coordinated order execution. Every opportunity must be evaluated against transaction costs, available liquidity, settlement "
+     "conditions, and execution risk before capital is deployed. At scale, this becomes an engineering challenge involving probability mathematics, "
+     "market microstructure, algorithmic decision making, and disciplined capital management. The objective is not to predict the future, but to "
+     "mathematically identify and systematically pursue market inefficiencies. Discover the technology, the methodology, and the strategy behind "
+     "Parity Arbitrage. Ask your referrer for their link."),
+   tags=['Parity Arbitrage', 'Parity Club', 'prediction markets', 'prediction market arbitrage', 'Polymarket', 'Kalshi', 'arbitrage explained', 'AI trading'],
    moments=[(0, 'Prediction markets: from niche to $640 billion'), (17, 'Trading real-world events, around the clock'), (28, 'Same event, different prices'),
             (39, 'The idea behind Parity Arbitrage'), (47, 'A simple example: 41 cents plus 55 cents'), (70, 'Simple in theory, complex in execution'),
             (87, "How Parity's technology works"), (108, 'Probability maths and capital management'), (119, 'Not predicting the future')]),
@@ -103,6 +119,13 @@ VIDEOS = {
    name='How to turn on 2FA on Parity with Google Authenticator (0:53)',
    desc=("Parity's official 53 second tutorial: download Google Authenticator, log in to Parity, tap Set up 2FA, confirm the email, scan the QR "
          "code or copy the setup key, enter the six-digit code, save your eight backup codes, and turn 2FA on for withdrawals and, if you like, logins."),
+   transcript=("Let's secure your Parity account with two-factor authentication. It only takes a minute. First, download Google Authenticator from "
+     "the App Store or Google Play. Log in to Parity. When the 2FA pop-up appears, tap Set up 2FA. We'll send a confirmation link to your email. "
+     "Open it and tap Confirm. Back on Parity, you'll see a QR code. Open Google Authenticator, tap the plus button, and scan the code. On the same "
+     "phone? Tap Copy setup key instead. Then choose Enter a setup key in the app and paste it. Enter the six-digit code from the app to finish "
+     "setup. Next, save your eight backup codes somewhere safe. You'll need them if you ever get a new phone. 2FA is now on for your withdrawals. "
+     "For extra security, you can also turn it on for logins. It's optional. Questions? Message Parity Support anytime."),
+   tags=['Parity Arbitrage 2FA', 'Parity two-factor authentication', 'Google Authenticator', 'Parity account security', 'Parity Club'],
    moments=[(0, 'Download Google Authenticator'), (9, 'Log in and tap Set up 2FA'), (15, 'Confirm the email'), (19, 'Scan the QR code or copy the setup key'),
             (33, 'Enter the six-digit code'), (36, 'Save your eight backup codes'), (42, '2FA on for withdrawals, optional for logins')]),
 }
@@ -120,7 +143,7 @@ def hero_video():
     v = VIDEOS['explainer']
     s640, s960, s1280 = (COVER.format(w) for w in (640, 960, 1280))
     img = (f'<img src="{a(s640)}" srcset="{a(s640)} 640w, {a(s960)} 960w, {a(s1280)} 1280w" sizes="(max-width:980px) 92vw, 600px" width="1280" height="720" '
-           'loading="eager" fetchpriority="high" decoding="async" alt="Same event, two prices: Platform A YES 41 cents, Platform B NO 55 cents, together 96 cents, pays $1.00, the gap is 4 cents">')
+           'loading="eager" fetchpriority="high" decoding="async" alt="Parity Arbitrage explained: same event, two prices. Platform A YES 41 cents, Platform B NO 55 cents, together 96 cents, pays $1.00, the gap is 4 cents">')
     btn = (f'<button type="button" class="vplay pulse" data-code="explainer" data-src="{MEDIA}{v["file"]}" data-src-hd="{MEDIA}{v["hd"]}" '
            f'aria-label="{esc("Play: " + v["t"] + " (" + v["d"] + ")")}"><span class="pbtn">{ic("pf")}</span></button>')
     return (f'<figure class="vid mtgp" id="v-explainer"><div class="pl pl-h"><div class="pl-dev">{bar(v["bar"], v["d"])}<div class="pl-scr">{img}{btn}</div></div>'
@@ -128,8 +151,14 @@ def hero_video():
 
 # ------------------------------------------------------------------ words
 TITLE = 'Parity Arbitrage: Join Parity Club With MTG ($1,000 To Start)'
-DESC = ('Parity Arbitrage in 2 minutes: AI built to spot price gaps between prediction markets like Polymarket and Kalshi. '
-        'Join Parity by invitation with MTG. $1,000 to start.')
+DESC = ('What is Parity Arbitrage (Parity Club)? AI built to spot price gaps between prediction markets like Polymarket and Kalshi. '
+        '$1,000 to start. Join with MTG.')
+# Search and AI search (MTG, 15 Dec 2026: "make sure it's optimised for search engines discovery plus AI search results ... Don't change
+# anything on the front end"): the phrases people type about Parity. Head tags and structured data only; the page itself stays as approved.
+KEYWORDS = ['Parity Arbitrage', 'Parity Club', 'parity.club', 'what is Parity Arbitrage', 'how does Parity Arbitrage work', 'how to join Parity Arbitrage',
+            'Parity Arbitrage sign up', 'Parity Arbitrage invitation link', 'Parity Arbitrage minimum deposit', 'Parity Arbitrage $1,000',
+            'Parity Arbitrage 2FA', 'Parity Panama Leaders Summit', 'prediction market arbitrage', 'Polymarket Kalshi arbitrage',
+            'AI arbitrage platform', 'cross-platform arbitrage', 'JD Osorio', 'Eduardo Castillo', 'MTG']
 OG_T = 'Same event. Two prices. Parity finds the gap.'
 OG_D = 'Watch the 2 minute video, then join Parity with MTG. $1,000 to start.'
 
@@ -303,8 +332,10 @@ def page():
 <title>{esc(TITLE)}</title>
 <meta name="description" content="{esc(DESC)}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="keywords" content="{esc(', '.join(KEYWORDS))}">
 <meta name="author" content="MTG">
 <link rel="canonical" href="{URL}">
+<link rel="alternate" hreflang="en" href="{URL}"><link rel="alternate" hreflang="x-default" href="{URL}">
 <meta name="theme-color" content="#040e1d">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website"><meta property="og:site_name" content="MTG TRIBE"><meta property="og:locale" content="en_GB">
@@ -341,17 +372,46 @@ def jsonld():
         return [{'@type': 'Clip', 'name': t, 'startOffset': s, 'endOffset': ms[i + 1][0] if i + 1 < len(ms) else v['sec'],
                  'url': f'{URL}?t={s}#v-explainer'} for i, (s, t) in enumerate(ms)]
     vids = [{'@type': 'VideoObject', '@id': URL + '#video-' + k, 'name': v['name'], 'description': v['desc'],
-             'thumbnailUrl': [SITE + (COVER.format(1280) if k == 'explainer' else POSTER)], 'uploadDate': UPLOADED, 'duration': v['iso'],
-             'contentUrl': 'https://media.mtgtribe.com/parity/media/' + v['file'], 'embedUrl': URL + ('#v-explainer' if k == 'explainer' else '#start'),
-             'inLanguage': 'en', 'author': parity, 'publisher': tribe, **({'hasPart': clips(k, v)} if k == 'explainer' else {})} for k, v in VIDEOS.items()]
+             'thumbnailUrl': ([SITE + COVER.format(w) for w in (1280, 960, 640)] if k == 'explainer' else [SITE + POSTER]),
+             'uploadDate': UPLOADED, 'duration': v['iso'], 'contentUrl': 'https://media.mtgtribe.com/parity/media/' + v['file'],
+             'embedUrl': URL + ('#v-explainer' if k == 'explainer' else '#start'), 'inLanguage': 'en', 'isFamilyFriendly': True,
+             'keywords': ', '.join(v['tags']), 'transcript': v['transcript'], 'author': parity, 'publisher': tribe,
+             **({'hasPart': clips(k, v)} if k == 'explainer' else {})} for k, v in VIDEOS.items()]
+    wiki = lambda t: 'https://en.wikipedia.org/wiki/' + t
+    steps = [('Tap Join Parity With MTG', "Parity joins by personal invitation. MTG's link is your invitation: create your Parity account in a few minutes."),
+             ('Turn On 2FA', 'Two-factor authentication protects your withdrawals. It takes a minute with Google Authenticator; Parity\'s 53 second video shows every tap.'),
+             (f'Add Funds: {MIN} To Start', f'In your Parity dashboard, tap Add funds. {MIN} is the minimum to get started, and the level Parity asks for before team commissions apply.')]
     g = [
-     {'@type': 'WebPage', '@id': URL + '#webpage', 'url': URL, 'name': TITLE, 'description': DESC, 'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#website'},
-      'breadcrumb': {'@id': URL + '#breadcrumb'}, 'primaryImageOfPage': img, 'datePublished': PUBLISHED, 'dateModified': MODIFIED, 'author': mtg,
-      'about': parity, 'video': [{'@id': URL + '#video-' + k} for k in VIDEOS],
+     {'@type': 'WebPage', '@id': URL + '#webpage', 'url': URL, 'name': TITLE, 'headline': 'Same Event. Two Prices. Parity Finds The Gap.',
+      'description': DESC, 'keywords': ', '.join(KEYWORDS), 'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#website'},
+      'breadcrumb': {'@id': URL + '#breadcrumb'}, 'primaryImageOfPage': img, 'datePublished': PUBLISHED, 'dateModified': MODIFIED, 'lastReviewed': MODIFIED,
+      'author': mtg, 'publisher': tribe,
+      'abstract': ("Parity Arbitrage (Parity Club, parity.club) is an AI-powered platform built to find and act on price gaps between prediction markets "
+                   "such as Polymarket and Kalshi, where the same event can be priced differently on different platforms. Parity's example: YES at 41 cents "
+                   "on one platform and NO at 55 cents on another cost 96 cents together for a contract that pays $1.00, a 4 cent gap before costs. Every "
+                   f"opportunity is checked for trading costs, liquidity, settlement rules and execution risk. The minimum to start is {MIN}. Parity joins "
+                   "by personal invitation and is in pre-launch until about 15 February 2027. Trading and arbitrage involve risk; returns are not guaranteed."),
+      'about': [parity, {'@type': 'Thing', 'name': 'Prediction market', 'sameAs': wiki('Prediction_market')},
+                {'@type': 'Thing', 'name': 'Arbitrage', 'sameAs': wiki('Arbitrage')}],
+      'mentions': [{'@type': 'Organization', 'name': 'Polymarket', 'url': 'https://polymarket.com', 'sameAs': wiki('Polymarket')},
+                   {'@type': 'Organization', 'name': 'Kalshi', 'url': 'https://kalshi.com', 'sameAs': wiki('Kalshi')},
+                   {'@type': 'SoftwareApplication', 'name': 'Google Authenticator', 'applicationCategory': 'SecurityApplication', 'sameAs': wiki('Google_Authenticator')},
+                   {'@type': 'Place', 'name': 'Panama City', 'sameAs': wiki('Panama_City')}],
+      'speakable': {'@type': 'SpeakableSpecification', 'cssSelector': ['h1', '.lead', '#faq .qa']},
+      'video': [{'@id': URL + '#video-' + k} for k in VIDEOS], 'hasPart': [{'@id': URL + '#faq'}, {'@id': URL + '#join-parity'}],
       'potentialAction': {'@type': 'JoinAction', 'target': REF, 'name': 'Join Parity Arbitrage with MTG'}},
-     {'@type': 'Organization', '@id': URL + '#parity', 'name': 'Parity Arbitrage', 'alternateName': ['Parity', 'Parity Club'], 'url': 'https://parity.club',
+     {'@type': 'Organization', '@id': URL + '#parity', 'name': 'Parity Arbitrage', 'alternateName': ['Parity', 'Parity Club', 'parity.club'],
+      'url': 'https://parity.club', 'sameAs': ['https://parityarbitrage.org'], 'slogan': 'Intelligence meets inefficiency.',
       'description': 'An AI-powered financial technology platform built to identify, analyse and execute cross-platform arbitrage opportunities in prediction markets. In pre-launch until about 15 February 2027; joining is by personal invitation.',
-      'founder': [{'@type': 'Person', 'name': 'JD Osorio', 'jobTitle': 'Founder and CEO'}, {'@type': 'Person', 'name': 'Eduardo Castillo', 'jobTitle': 'CTO'}]},
+      'knowsAbout': ['Prediction markets', 'Arbitrage', 'Cross-platform arbitrage', 'Artificial intelligence', 'Automated trade execution'],
+      'areaServed': 'Worldwide', 'foundingLocation': {'@type': 'Place', 'name': 'Latin America'},
+      'founder': [{'@type': 'Person', 'name': 'JD Osorio', 'jobTitle': 'Founder and CEO'}, {'@type': 'Person', 'name': 'Eduardo Castillo', 'jobTitle': 'Co-founder and CTO'}]},
+     {'@type': 'HowTo', '@id': URL + '#join-parity', 'name': 'How to join Parity Arbitrage with MTG in 3 steps', 'inLanguage': 'en',
+      'description': f'Join Parity Arbitrage (Parity Club) by invitation: create your account with MTG\'s link, turn on 2FA, then add funds ({MIN} to start).',
+      'estimatedCost': {'@type': 'MonetaryAmount', 'currency': 'USD', 'value': 1000},
+      'tool': [{'@type': 'HowToTool', 'name': 'Google Authenticator'}, {'@type': 'HowToTool', 'name': 'A smartphone'}],
+      'step': [{'@type': 'HowToStep', 'position': i + 1, 'name': n, 'text': t, 'url': URL + '#start',
+                **({'video': {'@id': URL + '#video-twofa'}} if i == 1 else {})} for i, (n, t) in enumerate(steps)]},
      {'@type': 'FAQPage', '@id': URL + '#faq', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': ans}} for q, ans in FAQ]},
      {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'MTG TRIBE', 'publisher': tribe},
      {'@type': 'BreadcrumbList', '@id': URL + '#breadcrumb', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'MTG TRIBE', 'item': SITE + '/'},
@@ -368,7 +428,8 @@ def sitemap_url():
     def x(s): return html.escape(s, quote=False)
     vs = ''.join(f'<video:video><video:thumbnail_loc>{SITE}{COVER.format(1280) if k == "explainer" else POSTER}</video:thumbnail_loc><video:title>{x(v["name"])}</video:title>'
                  f'<video:description>{x(v["desc"])}</video:description><video:content_loc>https://media.mtgtribe.com/parity/media/{v["file"]}</video:content_loc>'
-                 f'<video:duration>{v["sec"]}</video:duration><video:publication_date>{UPLOADED}</video:publication_date><video:family_friendly>yes</video:family_friendly></video:video>'
+                 f'<video:duration>{v["sec"]}</video:duration><video:publication_date>{UPLOADED}</video:publication_date><video:family_friendly>yes</video:family_friendly>'
+                 + ''.join(f'<video:tag>{x(t)}</video:tag>' for t in v['tags']) + '</video:video>'
                  for k, v in VIDEOS.items())
     return (f'<url><loc>{URL}</loc><lastmod>{MODIFIED}</lastmod><image:image><image:loc>{SITE}/parity/img/og-parity.jpg</image:loc>'
             f'<image:title>Same event, two prices: Parity finds the gap</image:title></image:image>{vs}</url>')

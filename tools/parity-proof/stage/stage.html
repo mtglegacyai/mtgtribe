@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Parity proof of payment tutorial (stage)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&family=Great+Vibes&family=Inter:wght@400;500;600;700;800&display=block">
+<!-- The MTG tutorial look (tools/site-tour/stage) in Parity's navy, gold and teal. The phone shows Parity's Funds page drawn from MTG's
+     screenshot of 15 Dec 2026 with its exact labels; nothing on it is invented as Parity's own words (unknown parts are grey bars). -->
+<style>
+:root{--gold:#f2ad3c;--gold-hi:#ffd98e;--text:#f4f7fa;--muted:#9fb3c4;--lime:#c9ff4d;--teal:#7cc5d4;--wa:#25d366;
+  --f-d:'Anton',Impact,sans-serif;--f-b:'Manrope',system-ui,sans-serif;--f-m:'JetBrains Mono',monospace;--f-s:'Great Vibes',cursive;--f-a:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#030b16}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:var(--f-b);color:var(--text)}
+.abs{position:absolute}
+.mono{font-family:var(--f-m);font-weight:700;letter-spacing:.26em;text-transform:uppercase}
+.gt{background:linear-gradient(180deg,#fff4d8 0%,#ffd98e 30%,#f2ad3c 64%,#c17a1e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(242,173,60,.3))}
+.st{background:linear-gradient(180deg,#ffffff 0%,#e9f1f7 55%,#a9bccb 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ic{display:inline-block;width:1em;height:1em;vertical-align:-.14em;flex:none}
+.chip{display:inline-flex;align-items:center;gap:14px;padding:16px 26px;border-radius:999px;font:800 30px/1.1 var(--f-b);color:var(--text);white-space:nowrap;
+  background:linear-gradient(160deg,rgba(22,44,70,.95),rgba(6,16,30,.96));box-shadow:inset 0 0 0 1.5px rgba(255,217,142,.5),0 18px 40px rgba(0,0,0,.55)}
+.chip .ic{color:var(--gold-hi);width:32px;height:32px}
+.chip.lime{box-shadow:inset 0 0 0 2px rgba(201,255,77,.8),0 18px 40px rgba(0,0,0,.55),0 0 30px rgba(201,255,77,.25)}
+.chip.lime .ic{color:var(--lime)}
+.disc{border-radius:50%;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#13304f,#06111f 70%);
+  box-shadow:0 0 0 5px #0a1626,0 0 0 9px #e2a843,0 0 0 11px rgba(255,236,190,.55),0 0 70px rgba(242,173,60,.45)}
+.disc svg{width:58%;height:58%}
+/* background */
+#bg{position:absolute;inset:0;background:radial-gradient(1200px 900px at 50% -10%,rgba(242,173,60,.14),transparent 60%),radial-gradient(1000px 800px at 50% 120%,rgba(124,197,212,.16),transparent 60%),#030b16}
+#bg i{position:absolute;inset:0;background:linear-gradient(rgba(150,200,225,.05) 1px,transparent 1px) 0 0/72px 72px,linear-gradient(90deg,rgba(150,200,225,.05) 1px,transparent 1px) 0 0/72px 72px;
+  -webkit-mask:radial-gradient(900px 1100px at 50% 45%,#000 30%,transparent 80%);mask:radial-gradient(900px 1100px at 50% 45%,#000 30%,transparent 80%)}
+#sweep{position:absolute;left:-400px;top:0;width:500px;height:1920px;background:linear-gradient(90deg,transparent,rgba(255,226,160,.05),transparent);transform:skewX(-18deg)}
+/* hud */
+#hud{position:absolute;left:0;top:0;width:1080px;height:150px}
+#prog{position:absolute;left:0;top:0;height:6px;background:linear-gradient(90deg,#c17a1e,#ffd98e);box-shadow:0 0 14px rgba(242,173,60,.7)}
+#hlogo{position:absolute;left:52px;top:44px;width:80px;height:80px}
+#hname{position:absolute;left:156px;top:50px}
+#hname b{display:block;font:400 44px/1 var(--f-d);letter-spacing:.06em}
+#hname small{display:block;margin-top:9px;font:700 15px/1 var(--f-m);letter-spacing:.3em;color:var(--gold-hi)}
+#hchip{position:absolute;right:52px;top:56px;font-size:26px;padding:14px 22px}
+/* step band */
+#step{position:absolute;left:52px;right:52px;top:150px;height:96px;display:flex;align-items:center;gap:22px}
+#stepn{flex:none;width:84px;height:84px;border-radius:24px;display:grid;place-items:center;font:400 50px/1 var(--f-d);color:#1a1002;background:linear-gradient(180deg,#ffe3a3,#f2ad3c 60%,#c98a2a);box-shadow:0 10px 30px rgba(242,173,60,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+#stepx{min-width:0;flex:1}
+#stepk{font:700 17px/1 var(--f-m);letter-spacing:.3em;color:var(--gold-hi);margin-bottom:10px;text-transform:uppercase}
+#stept{font:400 50px/1 var(--f-d);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
+#dots{position:absolute;right:0;top:12px;display:flex;gap:8px}
+#dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,217,142,.18);box-shadow:inset 0 0 0 1.5px rgba(255,217,142,.35)}
+#dots i.on{background:var(--gold);box-shadow:0 0 12px rgba(242,173,60,.8)}
+#dots i.now{background:var(--lime);box-shadow:0 0 14px rgba(201,255,77,.9)}
+/* the phone */
+#phone{position:absolute;left:144px;top:258px;width:792px;height:1372px;border-radius:70px;padding:16px;
+  background:linear-gradient(145deg,#f6dca0,#b98a3c 28%,#e9c47a 50%,#8a6224 74%,#d9b46b);box-shadow:0 50px 120px rgba(0,0,0,.75),0 0 0 1px rgba(255,236,190,.5),0 0 80px rgba(242,173,60,.18)}
+#phone:before{content:"";position:absolute;inset:4px;border-radius:66px;background:#050505}
+#pscreen{position:relative;width:760px;height:1340px;border-radius:56px;overflow:hidden;background:#eef2f6}
+#pstatus{position:absolute;left:0;top:0;width:760px;height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 54px;font:700 17px/1 var(--f-b);color:#e9eef3;background:#151a21;z-index:3}
+#pcam{position:absolute;left:330px;top:6px;width:100px;height:20px;border-radius:12px;background:#000;z-index:4}
+#paddr{position:absolute;left:0;top:30px;width:760px;height:56px;padding:8px 22px;background:#151a21;z-index:3}
+#pbar{height:40px;border-radius:20px;background:#2a3039;display:flex;align-items:center;gap:12px;padding:0 18px;font:600 23px/1 var(--f-a);color:#eef2f6}
+#pbar .ic{width:20px;height:20px;color:#a9d58c}
+#purl b{font-weight:600;color:#fff}#purl span{color:#a8b3bf}
+#addring{position:absolute;left:14px;top:5px;width:732px;height:46px;border-radius:24px;box-shadow:0 0 0 4px var(--lime),0 0 26px rgba(201,255,77,.7);opacity:0}
+#pview{position:absolute;left:0;top:86px;width:760px;height:1254px;overflow:hidden;background:#eef2f6}
+#ov{position:absolute;left:0;top:0;width:760px;height:1254px;overflow:visible;z-index:6}
+/* Parity's app (light), drawn at phone scale: what MTG's screenshot shows */
+.scr{position:absolute;left:0;top:0;width:760px;height:1254px;overflow:hidden;font-family:var(--f-a);color:#1c2b3a}
+.scroll{position:absolute;left:0;top:0;width:760px}
+.card{margin:30px 30px 0;padding:44px 40px 46px;border-radius:40px;background:#fff;box-shadow:0 2px 0 rgba(20,40,60,.04),0 10px 30px rgba(20,40,60,.06);border:1.5px solid #e3e9ef}
+.sk{height:22px;border-radius:11px;background:linear-gradient(90deg,#e3e9ef,#edf1f5,#e3e9ef);margin:14px 0}
+.ptxt{font:500 27px/1.55 var(--f-a);color:#4d5d6d;margin:18px 0 0}
+.lockl{display:flex;gap:16px;align-items:flex-start;margin:30px 0 8px;font:500 28px/1.45 var(--f-a);color:#8796a5}
+.lockl .ic{width:34px;height:34px;color:#7d8c9b;margin-top:2px}
+.lab{font:700 30px/1.2 var(--f-a);color:#243444;margin:40px 0 16px}
+.fld{position:relative;height:100px;border-radius:16px;background:#eef1f5;border:2px solid #d3dce5;display:flex;align-items:center;padding:0 28px;font:500 32px/1 var(--f-a);color:#6f7f8f}
+.fld.on{background:#fff;border-color:#b9c6d3}
+.fld.focus{border-color:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.16)}
+.fld .lk{position:absolute;right:26px;top:31px;width:36px;height:36px;color:#7d8c9b}
+.fld .val{color:#1c2b3a;font-weight:600}
+.fld .val.mono2{font-family:var(--f-m);font-weight:600;font-size:28px;letter-spacing:.01em}
+.fld .caret{display:inline-block;width:3px;height:38px;background:#2563eb;margin-left:3px;vertical-align:-8px}
+.help{font:500 27px/1.5 var(--f-a);color:#5c6b7a;margin:16px 0 0}
+.pbtn{margin-top:40px;width:82%;height:104px;border-radius:18px;border:2px solid #d3dce5;background:#fff;display:grid;place-items:center;font:700 31px/1 var(--f-a);color:#7d8c9b}
+.pbtn.on{color:#243444}
+.wbtn{display:inline-flex;align-items:center;gap:18px;height:92px;padding:0 34px;border-radius:999px;background:#0f2a47;color:#fff}
+.wbtn .ic{width:40px;height:40px;color:#ffd98e}
+.wbtn i{display:block;width:200px;height:20px;border-radius:10px;background:rgba(255,255,255,.28)}
+.eyb{font:600 26px/1 var(--f-a);letter-spacing:.24em;color:#2f6f86}
+.h2{font:800 62px/1.05 var(--f-a);color:#0f1d2b;margin:24px 0 10px;letter-spacing:-.01em}
+/* bottom nav, Parity's seven tabs */
+.nav{position:absolute;left:0;bottom:0;width:760px;height:150px;background:#fff;border-top:1.5px solid #e1e7ed;display:flex;align-items:center;justify-content:space-around;padding:0 6px}
+.nav span{width:104px;height:118px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:600 19px/1 var(--f-a);color:#4a5866;white-space:nowrap;overflow:hidden}
+.nav span .ic{width:40px;height:40px;stroke-width:1.8}
+.nav span.on{background:#e6f0fd;color:#2563eb}
+/* the dashboard before Funds: grey bars only (we have not seen it) */
+.dash .tile{margin:30px 30px 0;border-radius:40px;background:#fff;border:1.5px solid #e3e9ef;padding:40px}
+/* a wallet or exchange (example), dark */
+.wal{background:#0e1218;color:#e9eef3}
+.wal .wh{padding:44px 40px 10px;font:800 40px/1.1 var(--f-a)}
+.wal .ex{position:absolute;right:36px;top:44px;padding:10px 18px;border-radius:999px;background:rgba(242,173,60,.16);box-shadow:inset 0 0 0 1.5px rgba(242,173,60,.6);color:var(--gold-hi);font:800 22px/1 var(--f-b);letter-spacing:.06em}
+.wal .amt{padding:24px 40px 30px;font:800 72px/1 var(--f-a)}
+.wal .amt small{font-size:40px;color:#9fb0c0;margin-left:10px}
+.wal .rows{margin:0 30px;border-radius:30px;background:#161c24;padding:8px 30px}
+.wal .r{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:30px 0;border-bottom:1.5px solid #222b36;font:500 28px/1.2 var(--f-a)}
+.wal .r:last-child{border-bottom:0}
+.wal .r b{font-weight:600;color:#9fb0c0}
+.wal .r em{font-style:normal;font-weight:700;color:#f4f7fa;display:flex;align-items:center;gap:14px}
+.wal .ok{color:#46e0a8!important}
+.wal .tx{font-family:var(--f-m);font-size:27px}
+.wal .cp{width:58px;height:58px;border-radius:16px;background:#232c38;display:grid;place-items:center}
+.wal .cp .ic{width:32px;height:32px;color:#ffd98e}
+.toast{position:absolute;left:50%;top:860px;transform:translateX(-50%);padding:18px 30px;border-radius:999px;background:#f4f7fa;color:#0e1218;font:800 28px/1 var(--f-a);display:flex;gap:12px;align-items:center}
+.toast .ic{width:30px;height:30px;color:#16a34a}
+/* full-screen scenes */
+.sc{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
+.big{font:400 128px/.9 var(--f-d);text-transform:uppercase;letter-spacing:.005em}
+.mid{font:400 86px/.95 var(--f-d);text-transform:uppercase}
+.list{position:absolute;left:120px;right:120px;display:flex;flex-direction:column;gap:22px}
+.row{display:flex;align-items:center;gap:26px;padding:30px 32px;border-radius:28px;font:800 46px/1.1 var(--f-b);
+  background:linear-gradient(160deg,rgba(22,44,70,.92),rgba(6,16,30,.94));box-shadow:inset 0 0 0 1.5px rgba(255,217,142,.3),0 20px 50px rgba(0,0,0,.5)}
+.row .n{flex:none;width:70px;height:70px;border-radius:20px;display:grid;place-items:center;font:400 40px/1 var(--f-d);color:#1a1002;background:linear-gradient(180deg,#ffe3a3,#f2ad3c)}
+.row .em{font-size:52px;flex:none}
+.row .tk{margin-left:auto;flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:#0d1400;opacity:0}
+.row .tk .ic{width:34px;height:34px;stroke-width:3}
+/* annotation cards over the phone */
+.note{border-radius:30px;padding:28px 34px;background:linear-gradient(160deg,rgba(22,44,70,.97),rgba(6,16,30,.98));box-shadow:inset 0 0 0 2px rgba(255,217,142,.55),0 30px 70px rgba(0,0,0,.7)}
+.note .nk{font:700 20px/1 var(--f-m);letter-spacing:.26em;color:var(--gold-hi);text-transform:uppercase;margin-bottom:18px}
+.pills{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font:800 34px/1 var(--f-b);background:rgba(124,197,212,.14);box-shadow:inset 0 0 0 2px var(--teal);color:#fff}
+.pill.g{background:rgba(242,173,60,.16);box-shadow:inset 0 0 0 2px var(--gold)}
+.pill small{font:700 24px/1 var(--f-b);color:var(--muted)}
+.or{font:800 28px/1 var(--f-b);color:var(--muted)}
+/* emoji, captions */
+#emo{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+.e{position:absolute;font-size:104px;line-height:1;filter:drop-shadow(0 10px 22px rgba(0,0,0,.6))}
+#cap{position:absolute;left:44px;right:44px;top:1644px;height:236px;display:flex;align-items:center;justify-content:center}
+#capbox{padding:20px 30px;border-radius:30px;background:rgba(3,11,22,.78);box-shadow:inset 0 0 0 1.5px rgba(255,217,142,.18);max-width:992px}
+#capln{display:flex;flex-wrap:wrap;justify-content:center;gap:6px .27em;font:800 54px/1.14 var(--f-b);text-align:center;text-shadow:0 3px 0 rgba(0,0,0,.6),0 8px 24px rgba(0,0,0,.85)}
+#capln .w{white-space:nowrap;display:inline-block}
+#capln .w.on{color:var(--gold-hi)}
+#capln .w.k{color:var(--lime)}
+#capln .w.k.on{color:var(--gold-hi)}
+.ej{color:#fff;-webkit-text-fill-color:#fff;filter:none}
+</style></head>
+<body><div id="root">
+ <div id="bg"><i></i><div id="sweep"></div></div>
+ <div id="scenes"></div>
+ <div id="phone"><div id="pscreen">
+   <div id="pstatus"><span>9:41</span><span>5G ▮▮▮ 89%</span></div><div id="pcam"></div>
+   <div id="paddr"><div id="pbar"><svg class="ic" data-i="lock" id="plock"></svg><span id="purl"></span></div><div id="addring"></div></div>
+   <div id="pview">
+    <!-- 1 Parity's dashboard before Funds (not seen: grey bars) -->
+    <div class="scr dash" id="sDash"><div class="scroll">
+      <div class="tile"><div class="sk" style="width:40%;height:30px"></div><div class="sk" style="width:70%;height:58px;margin-top:24px"></div><div class="sk" style="width:55%"></div></div>
+      <div class="tile"><div class="sk" style="width:35%"></div><div class="sk" style="width:90%"></div><div class="sk" style="width:80%"></div><div class="sk" style="width:60%"></div></div>
+      <div class="tile"><div class="sk" style="width:45%"></div><div class="sk" style="width:85%"></div><div class="sk" style="width:70%"></div></div>
+    </div></div>
+    <!-- 2 Funds: the deposit form, as in MTG's screenshot -->
+    <div class="scr" id="sDep"><div class="scroll" id="depScroll">
+      <div class="card" id="cardA">
+        <div class="wbtn" id="wbtn"><svg class="ic" data-i="wallet"></svg><i></i></div>
+        <div class="sk" style="width:92%;margin-top:34px"></div><div class="sk" style="width:84%"></div>
+        <p class="ptxt">Network gas is paid in that chain's native coin.</p>
+        <div class="lockl" id="lockl"><svg class="ic" data-i="lock"></svg><span>Click the wallet access button above to accept the deposit conditions.</span></div>
+        <div class="lab" id="labA">Amount sent / to send</div>
+        <div class="fld" id="fA"><span class="val" id="vA"></span><svg class="ic lk" data-i="lock"></svg></div>
+        <div class="lab" id="labH">Transaction hash</div>
+        <div class="fld" id="fH"><span id="phH">0x...</span><span class="val mono2" id="vH"></span><svg class="ic lk" data-i="lock"></svg></div>
+        <p class="help" id="help">Keep your payment receipt. Do not send a second payment while verification is pending.</p>
+        <div class="pbtn" id="pbtn">Submit payment for verification</div>
+      </div>
+      <div class="card" id="cardB"><div class="eyb">BEFORE YOU SEND</div><div class="h2" id="rtok">The right token</div>
+        <div class="sk" style="width:94%"></div><div class="sk" style="width:88%"></div><div class="sk" style="width:62%"></div></div>
+      <div style="height:200px"></div>
+    </div></div>
+    <!-- 3 a wallet or exchange (example) -->
+    <div class="scr wal" id="sWal">
+      <div class="wh">Withdrawal details</div><div class="ex">EXAMPLE</div>
+      <div class="amt">$1,000<small>USDT</small></div>
+      <div class="rows">
+        <div class="r"><b>Status</b><em class="ok">Completed</em></div>
+        <div class="r"><b>Network</b><em>BEP20</em></div>
+        <div class="r"><b>Address</b><em class="tx">0x3f9a...8b21</em></div>
+        <div class="r" id="txrow"><b>TxID</b><em><span class="tx" id="txv"><span id="tx0">0x</span>7a3f9c...e2c91e</span><span class="cp" id="cpy"><svg class="ic" data-i="copy"></svg></span></em></div>
+      </div>
+      <div class="toast" id="toast"><svg class="ic" data-i="circle-check"></svg>Copied</div>
+    </div>
+    <div class="nav" id="nav">
+      <span><svg class="ic" data-i="house"></svg>Home</span><span><svg class="ic" data-i="chart-column"></svg>Results</span><span><svg class="ic" data-i="list"></svg>Activity</span>
+      <span id="navF"><svg class="ic" data-i="plus"></svg>Funds</span><span><svg class="ic" data-i="arrow-up-from-line"></svg>Withdraw</span>
+      <span><svg class="ic" data-i="share-2"></svg>Network</span><span><svg class="ic" data-i="diamond"></svg>Commiss...</span>
+    </div>
+    <svg id="ov" viewBox="0 0 760 1254"></svg>
+   </div>
+ </div></div>
+ <div id="ann"></div>
+ <div id="step"><div id="stepn">1</div><div id="stepx"><div id="stepk">Step 1 of 6</div><div id="stept"></div></div><div id="dots"></div></div>
+ <div id="hud"><div id="prog"></div>
+  <div id="hlogo" class="disc pdisc" style="box-shadow:0 0 0 3px #0a1626,0 0 0 6px #e2a843,0 0 30px rgba(242,173,60,.45)"></div>
+  <div id="hname"><b class="gt">MTG</b><small>Your Digital Architect</small></div>
+  <div id="hchip" class="chip"><svg class="ic" data-i="receipt"></svg>Proof Of Payment</div>
+ </div>
+ <div id="emo"></div>
+ <div id="cap"><div id="capbox"><div id="capln"></div></div></div>
+</div>
+<script src="icons.js"></script>
+<script src="icons-extra.js"></script>
+<script src="data.js"></script>
+<script src="proof.js"></script>
+</body></html>

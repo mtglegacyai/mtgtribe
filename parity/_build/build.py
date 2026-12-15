@@ -140,9 +140,23 @@ VIDEOS = {
    tags=['Parity Arbitrage 2FA', 'Parity two-factor authentication', 'Google Authenticator', 'Parity account security', 'Parity Club'],
    moments=[(0, 'Download Google Authenticator'), (9, 'Log in and tap Set up 2FA'), (15, 'Confirm the email'), (19, 'Scan the QR code or copy the setup key'),
             (33, 'Enter the six-digit code'), (36, 'Save your eight backup codes'), (42, '2FA on for withdrawals, optional for logins')]),
+ # MTG's own tutorial (15 Dec 2026: "a short tutorial video to demonstrate how to send proof of payment ... a similar play button like the one for
+ # the 2FA video ... the same button in the FAQ as well"): tools/parity-proof/ (script, stage, voice, mix). It plays in the pop-up phone.
+ 'proof': dict(file='parity-proof-of-payment.mp4', hd='parity-proof-of-payment-1080p.mp4', d='2:11', iso='PT2M11S', sec=131, o='v', by='mtg',
+   poster='/parity/img/parity-proof-poster.webp', up='2026-12-15T18:00:00+02:00',
+   t='How To Submit Your Proof Of Payment', bar='Parity · Proof Of Payment',
+   name='How to submit your proof of payment on Parity: Amount sent and Transaction hash (2:11)',
+   desc=("MTG's 2:11 step-by-step tutorial: tap Funds, accept the deposit conditions with the wallet access button, send USDT or USDC on ERC20 "
+         "or BEP20, copy your transaction hash (it starts with 0x; Binance calls it TxID), fill in Amount sent / to send and Transaction hash, "
+         "and tap Submit payment for verification. Keep your payment receipt, and do not send a second payment while verification is pending."),
+   transcript="Hi, my name is MTG, Your Digital Architect. Thank you for taking the time to watch this video. Well done on funding your Parity account. Now, one more step makes it count: your proof of payment. In this video, I'll show you how to send your deposit, copy your transaction hash, and submit your proof of payment. Take your time. You can pause any step and follow along with me. Step 1. In your Parity dashboard, tap Funds, at the bottom of your screen. Step 2. Tap the wallet access button, and accept the deposit conditions. That unlocks the form. Step 3. Send USDT or USDC, on ERC20 or BEP20, to the deposit address Parity gives you. Sending from your own wallet? Keep a little ETH on ERC20, or BNB on BEP20, for the network fee. Step 4. Copy your transaction hash. Think of it as the tracking number on a parcel: it proves your payment was sent, and anyone can look it up. It starts with 0x, and on Binance, it's called TxID. And it's not a password, so it's safe to share. Step 5. Back on Funds, type the exact amount you sent under Amount sent, then paste your hash under Transaction hash. Step 6. Tap Submit payment for verification. Done! Parity checks your payment, and credits it once it's verified. Two smart habits: keep your payment receipt, and while verification is pending, don't send a second payment. Let's recap. In this video, you learned how to send your deposit, copy your transaction hash, and submit your proof of payment. Questions? Message me on WhatsApp, from mtgtribe.com/parity. This video is for every team, so feel free to share it. We learn best when we teach others. It pays to pay attention, and take action. This is education, not financial advice, so always do your own research. Thank you for watching to the end. You are the best. I'm MTG, Your Digital Architect, and I'll see you in the next one.",
+   tags=['Parity proof of payment', 'Parity deposit verification', 'Parity transaction hash', 'Submit payment for verification', 'TxID',
+         'Parity Arbitrage deposit', 'Parity Club', 'USDT BEP20 deposit'],
+   moments=[]),
 }
 COVER = '/parity/img/parity-explainer-cover-{}.webp'
 POSTER = '/parity/img/parity-2fa-poster.webp'
+poster = lambda v: v.get('poster', POSTER)
 
 def bar(left, dur):
     return ('<div class="pl-bar"><span class="pl-l"><span class="pl-tx">' + esc(left) + '</span><button type="button" class="pl-b pl-max" data-pl-max aria-label="Full Screen">'
@@ -201,6 +215,20 @@ VS_YES = ["You don't predict the outcome: you target the <b>price gap</b> betwee
 # in trading volume. Parity's own arithmetic example ($100 of daily income at 9% = $9) is labelled as an example, never a promise.
 LEVELS = [(1, '9%', 9, 'People you invite directly'), (2, '4%', 4, 'People your Level 1 invites'), (3, '2%', 2, 'People your Level 2 invites')]
 
+# Proof of payment (MTG, 15 Dec 2026: "the members know that they must submit their proof of payment like that"), Parity's exact labels in **.
+# Step 3, its FAQ answer and the HowTo all read these, so they always say the same thing.
+PROOF_LEAD = 'Parity credits your deposit once it has checked your payment.'
+PROOF_STEPS = ['Accept the deposit conditions with the wallet access button, then send your USDT or USDC.',
+               'Fill in **Amount sent / to send**, and paste your **Transaction hash**.',
+               'Tap **Submit payment for verification**. Done.']
+PROOF_HASH = ("**Transaction hash:** your payment's receipt number. Copy it from your wallet or exchange after you send: "
+              'on ERC20 and BEP20 it starts with 0x (Binance calls it TxID).')
+PROOF_KEEP = 'Keep your payment receipt, and do not send a second payment while verification is pending.'
+def plain(t): return t.replace('**', '')
+def rich(t): return re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', html.escape(t, quote=False))
+PROOF_TEXT = (f'{PROOF_LEAD} Under Funds in your dashboard: ' + ' '.join(f'{i}. {plain(t)}' for i, t in enumerate(PROOF_STEPS, 1))
+              + f' {plain(PROOF_HASH)} {PROOF_KEEP}')
+
 FAQ = [
  ('What is Parity Arbitrage?',
   "An AI-powered platform built to find and act on price gaps between prediction markets, where the same event can be priced differently "
@@ -213,9 +241,10 @@ FAQ = [
   f"Creating your account is free (no joining fee, no monthly fee). Then turn on 2FA, tap Funds in your dashboard and deposit ({MIN} to start), then submit your proof of payment."),
  ('How do deposits and withdrawals work?',
   "Deposit USDT or USDC on ERC20 or BEP20, with no deposit fee, under Funds in your dashboard. Then submit your proof of payment on the same page: "
-  "fill in Amount sent / to send and your Transaction hash (it starts with 0x), and tap Submit payment for verification. Withdrawals are processed in up to 48 hours, with a 1% fee. Each deposit has a "
+  "fill in Amount sent / to send and your Transaction hash, and tap Submit payment for verification. Withdrawals are processed in up to 48 hours, with a 1% fee. Each deposit has a "
   "90-day hold: taking trading funds out in that window costs an extra 5% (6% in total), and after 90 days there is no early charge. "
   "Commissions can be withdrawn any time, with no minimum."),
+ ('How do I submit my proof of payment?', PROOF_TEXT),
  ('I already have an account. Where do I log in?',
   "Tap Log In at the top of this page: it opens your Parity account at parity.club/account in a new tab."),
  ('Is Parity crypto trading?',
@@ -243,8 +272,8 @@ def page():
     L = f'href="{LOGIN}" target="_blank" rel="noopener"'
     NT = '<span class="sr"> (opens in a new tab)</span>'
     W = f'href="{esc(WA)}" target="_blank" rel="noopener"'
-    tv = VIDEOS['twofa']
-    mtgv = {'twofa': {'t': tv['t'], 'bar': tv['bar'], 'd': tv['d'], 'o': 'v', 's': MEDIA + tv['file'], 'h': MEDIA + tv['hd'], 'p': a(POSTER)}}
+    mtgv = {k: {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': 'v', 's': MEDIA + v['file'], 'h': MEDIA + v['hd'], 'p': a(poster(v))}
+            for k, v in VIDEOS.items() if v['o'] == 'v'}
     tape = ''.join(f'<span class="tk"><b>{n}</b><em>{p}</em><i class="{d}">{"&#9650;" if d == "up" else "&#9660;"}{c}</i></span>' for n, p, d, c in TAPE)
     tiles = [('play', 'Watch The Video', 'type="button" data-watch'), ('scale', 'How It Works', 'href="#how"'), ('zap', 'Not Crypto Trading', 'href="#diff"'),
              ('clock', 'Why Now', 'href="#now"'), ('steps', '3 Simple Steps', 'href="#start"'), ('file', 'The Terms', 'href="#terms"'),
@@ -260,13 +289,21 @@ def page():
             f'<a href="#how" data-k="how">{ic("scale")}<span>How</span></a>'
             f'<a class="go" {R} aria-label="Join Parity: opens Parity\'s sign-up page in a new tab"><span class="disc">{ic("userplus")}</span><span>Join</span></a>'
             f'<a href="#start" data-k="start">{ic("steps")}<span>Steps</span></a><a href="#faq" data-k="faq">{ic("help")}<span>FAQ</span></a></nav>')
+    proof_list = ('<ol class="psteps">' + ''.join(f'<li><span class="pn" aria-hidden="true">{l}</span><p>{rich(t)}</p></li>'
+                                                for l, t in zip('abc', PROOF_STEPS)) + '</ol>')
     vs_no = ''.join(f'<li>{ic("x")}<span>{t}</span></li>' for t in VS_NO)
     vs_yes = ''.join(f'<li>{ic("check")}<span>{t}</span></li>' for t in VS_YES)
     terms = ''.join(f'<li>{ic(i)}<span><b>{esc(t)}</b>{esc(x)}</span></li>' for i, t, x in TERMS)
     levels = ''.join(f'<li class="l{n}"><span class="lnum">{n}</span><span class="lt"><b>Level {n}</b><span>{esc(who)}</span></span>'
                      f'<b class="lpc" data-to="{v}" data-suf="%">{pc}</b><span class="lb" aria-hidden="true"><i style="--w:{v / 9 * 100:.1f}%"></i></span></li>'
                      for n, pc, v, who in LEVELS)
-    faq = ''.join(f'<details class="qa rv"><summary><span>{esc(q)}</span>{ic("chev")}</summary><p>{esc(ans)}'
+    def answer(q, ans):
+        if ans == PROOF_TEXT:
+            return (f'<p>{esc(PROOF_LEAD)} Under <b>Funds</b> in your dashboard:</p>{proof_list}'
+                    f'<p class="pnote">{ic("hash")}<span>{rich(PROOF_HASH)}</span></p><p class="pnote">{ic("shield")}<span>{esc(PROOF_KEEP)}</span></p>'
+                    f'<p><button type="button" class="inl" data-play="proof">{ic("pf")}Watch How ({VIDEOS["proof"]["d"]})</button>')
+        return f'<p>{esc(ans)}'
+    faq = ''.join(f'<details class="qa rv"><summary><span>{esc(q)}</span>{ic("chev")}</summary>{answer(q, ans)}'
                   + (f' <button type="button" class="inl" data-play="twofa">{ic("pf")}Watch The 2FA Video (0:53)</button>' if 'every tap' in ans else '')
                   + (f' <a class="inl wa" {W}>{ic("wa")}WhatsApp MTG</a>' if q.startswith('Can I talk') else '')
                   + (f' <a class="inl" {L}>{ic("login")}Log In To Parity{NT}</a>' if q.startswith('I already') else '')
@@ -356,22 +393,8 @@ def page():
   <li class="rv big"><span class="n">3</span><div><p class="t">Add Funds: <span class="g">{MIN} To Start</span></p><p>In your dashboard, tap <b>Funds</b>: USDT or USDC on ERC20 or BEP20, no deposit fee. {MIN} is today's minimum and the level for team commissions. It is expected to rise to <b>{RISE}</b>, so now is the time to start.</p></div>
    <div class="proof" id="proof">
     <p class="pt">{ic('receipt')}<span>Then Submit Your Proof Of Payment <span class="must">Must Do</span></span></p>
-    <p class="pin">Parity credits your deposit once it has checked your payment. Right after you send, on the same <b>Funds</b> page:</p>
-    <div class="pgrid">
-     <ol class="psteps">
-      <li><span class="pn" aria-hidden="true">a</span><p>Accept the deposit conditions with the wallet access button, then send your USDT or USDC.</p></li>
-      <li><span class="pn" aria-hidden="true">b</span><p>Fill in <b>Amount sent / to send</b>, and paste your <b>Transaction hash</b>.</p></li>
-      <li><span class="pn" aria-hidden="true">c</span><p>Tap <b>Submit payment for verification</b>. Done.</p></li>
-     </ol>
-     <div class="pform" aria-hidden="true">
-      <p class="pf-tab">{ic('plus')}Funds</p>
-      <p class="pf-l">Amount sent / to send</p><p class="pf-f">The amount you sent</p>
-      <p class="pf-l">Transaction hash</p><p class="pf-f pf-h">0x...<i class="caret"></i></p>
-      <p class="pf-b"><span>Submit payment for verification</span></p>
-     </div>
-    </div>
-    <p class="pnote">{ic('hash')}<span><b>Transaction hash:</b> your payment's receipt number. Copy it from your wallet or exchange after you send: on ERC20 and BEP20 it starts with 0x (Binance calls it TxID).</span></p>
-    <p class="pnote">{ic('shield')}<span>Keep your payment receipt, and do not send a second payment while verification is pending.</span></p>
+    <p>{esc(PROOF_LEAD)} Under <b>Funds</b>, fill in <b>Amount sent / to send</b> and your <b>Transaction hash</b>, then tap <b>Submit payment for verification</b>.</p>
+    <button type="button" class="mini ghost" data-play="proof">{ic('pf')}Watch How ({VIDEOS['proof']['d']})</button>
    </div></li>
  </ol>
  <p class="help rv">Stuck on a step? <a {W}>{ic('wa', 'wai')}MTG is one message away</a></p>
@@ -472,15 +495,15 @@ def jsonld():
         return [{'@type': 'Clip', 'name': t, 'startOffset': s, 'endOffset': ms[i + 1][0] if i + 1 < len(ms) else v['sec'],
                  'url': f'{URL}?t={s}#v-explainer'} for i, (s, t) in enumerate(ms)]
     vids = [{'@type': 'VideoObject', '@id': URL + '#video-' + k, 'name': v['name'], 'description': v['desc'],
-             'thumbnailUrl': ([SITE + COVER.format(w) for w in (1280, 960, 640)] if k == 'explainer' else [SITE + POSTER]),
-             'uploadDate': UPLOADED, 'duration': v['iso'], 'contentUrl': 'https://media.mtgtribe.com/parity/media/' + v['file'],
-             'embedUrl': URL + ('#v-explainer' if k == 'explainer' else '#start'), 'inLanguage': 'en', 'isFamilyFriendly': True,
-             'keywords': ', '.join(v['tags']), 'transcript': v['transcript'], 'author': parity, 'publisher': tribe,
+             'thumbnailUrl': ([SITE + COVER.format(w) for w in (1280, 960, 640)] if k == 'explainer' else [SITE + poster(v)]),
+             'uploadDate': v.get('up', UPLOADED), 'duration': v['iso'], 'contentUrl': 'https://media.mtgtribe.com/parity/media/' + v['file'],
+             'embedUrl': URL + ('#v-explainer' if k == 'explainer' else '#proof' if k == 'proof' else '#start'), 'inLanguage': 'en', 'isFamilyFriendly': True,
+             'keywords': ', '.join(v['tags']), 'transcript': v['transcript'], 'author': mtg if v.get('by') == 'mtg' else parity, 'publisher': tribe,
              **({'hasPart': clips(k, v)} if k == 'explainer' else {})} for k, v in VIDEOS.items()]
     wiki = lambda t: 'https://en.wikipedia.org/wiki/' + t
     steps = [('Tap Join Parity Now', "Parity joins by personal invitation. MTG's link is your invitation: create your Parity account in a few minutes."),
              ('Turn On 2FA', 'Two-factor authentication protects your withdrawals. It takes a minute with Google Authenticator; Parity\'s 53 second video shows every tap.'),
-             (f'Add Funds: {MIN} To Start', f'In your Parity dashboard, tap Funds and deposit USDT or USDC (ERC20 or BEP20, no deposit fee). Then submit your proof of payment on the same page: fill in Amount sent / to send, paste the Transaction hash (the payment\'s receipt number from your wallet or exchange, starting with 0x; Binance calls it TxID) and tap Submit payment for verification. Parity credits the deposit once it has checked the payment. Keep your payment receipt, and do not send a second payment while verification is pending. {MIN} is the minimum to get started today, and the level Parity asks for before team commissions apply. The minimum is expected to rise to {RISE}.')]
+             (f'Add Funds: {MIN} To Start', f'In your Parity dashboard, tap Funds and deposit USDT or USDC (ERC20 or BEP20, no deposit fee). Then submit your proof of payment. {PROOF_TEXT} {MIN} is the minimum to get started today, and the level Parity asks for before team commissions apply. The minimum is expected to rise to {RISE}.')]
     g = [
      {'@type': 'WebPage', '@id': URL + '#webpage', 'url': URL, 'name': TITLE, 'headline': 'Same Event. Two Prices. Parity Finds The Gap.',
       'description': DESC, 'keywords': ', '.join(KEYWORDS), 'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#website'},
@@ -515,7 +538,7 @@ def jsonld():
       'estimatedCost': {'@type': 'MonetaryAmount', 'currency': 'USD', 'value': 1000},
       'tool': [{'@type': 'HowToTool', 'name': 'Google Authenticator'}, {'@type': 'HowToTool', 'name': 'A smartphone'}],
       'step': [{'@type': 'HowToStep', 'position': i + 1, 'name': n, 'text': t, 'url': URL + '#start',
-                **({'video': {'@id': URL + '#video-twofa'}} if i == 1 else {})} for i, (n, t) in enumerate(steps)]},
+                **({'video': {'@id': URL + '#video-twofa'}} if i == 1 else {'video': {'@id': URL + '#video-proof'}} if i == 2 else {})} for i, (n, t) in enumerate(steps)]},
      {'@type': 'FAQPage', '@id': URL + '#faq', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': ans}} for q, ans in FAQ]},
      {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'MTG TRIBE', 'publisher': tribe},
      {'@type': 'BreadcrumbList', '@id': URL + '#breadcrumb', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'MTG TRIBE', 'item': SITE + '/'},
@@ -530,9 +553,9 @@ def jsonld():
 
 def sitemap_url():
     def x(s): return html.escape(s, quote=False)
-    vs = ''.join(f'<video:video><video:thumbnail_loc>{SITE}{COVER.format(1280) if k == "explainer" else POSTER}</video:thumbnail_loc><video:title>{x(v["name"])}</video:title>'
+    vs = ''.join(f'<video:video><video:thumbnail_loc>{SITE}{COVER.format(1280) if k == "explainer" else poster(v)}</video:thumbnail_loc><video:title>{x(v["name"])}</video:title>'
                  f'<video:description>{x(v["desc"])}</video:description><video:content_loc>https://media.mtgtribe.com/parity/media/{v["file"]}</video:content_loc>'
-                 f'<video:duration>{v["sec"]}</video:duration><video:publication_date>{UPLOADED}</video:publication_date><video:family_friendly>yes</video:family_friendly>'
+                 f'<video:duration>{v["sec"]}</video:duration><video:publication_date>{v.get("up", UPLOADED)}</video:publication_date><video:family_friendly>yes</video:family_friendly>'
                  + ''.join(f'<video:tag>{x(t)}</video:tag>' for t in v['tags']) + '</video:video>'
                  for k, v in VIDEOS.items())
     return (f'<url><loc>{URL}</loc><lastmod>{MODIFIED}</lastmod><image:image><image:loc>{SITE}/parity/img/og-parity.jpg</image:loc>'

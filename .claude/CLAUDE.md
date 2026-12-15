@@ -228,6 +228,13 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   Parity's Funds form drawn in code with its exact labels (never his screenshot), what a transaction hash is (starts with 0x; Binance calls it TxID), and Parity's
   line "keep your payment receipt, do not send a second payment while verification is pending". The dashboard tab is **Funds** (not "Add funds"). The HowTo,
   the deposits FAQ and llms.txt say the same.
+  **The FAQ has the same steps (MTG, 15 Dec 2026: "Add the same proof of payment steps to the FAQ"):** "How do I submit my proof of payment?" after the
+  deposits question, the same a, b, c and notes. Step 3, that answer and the HowTo all read `PROOF_*` in build.py: change the words there.
+  **The proof of payment tutorial video (MTG, 15 Dec 2026: "create a short tutorial video to demonstrate how to send proof of payment ... make that
+  section smaller because you'll just put a similar play button like the one for the 2FA video ... the same button in the FAQ as well"):** 2:11, 9:16,
+  his V3 voice (one request), the tutorial formula and signature ending, Parity's Funds page drawn from his screenshot (no recording exists; unseen
+  parts are grey bars). Step 3 is now one line and "Watch How (2:11)" (`data-play="proof"`, the pop-up phone); the FAQ answer has the same button.
+  `VIDEOS['proof']` in build.py, kit `tools/parity-proof/` (README). If MTG records his Funds page, swap in the real screen with the same voice.
 - **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,

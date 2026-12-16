@@ -286,7 +286,7 @@ function tokNow(s) {
   const l = live(s.tok.y), p = l ? l.p : null, sp = price(s);
   return { p, ch: l ? l.ch : null, gap: p != null && sp ? (p / sp - 1) * 100 : null };
 }
-const gapTxt = (g) => (g == null ? 'n/a' : (g >= 0 ? '+' : '−') + Math.abs(g).toFixed(1) + '%');
+const gapTxt = (g) => (g == null ? 'n/a' : Math.abs(g) < 0.05 ? '0.0%' : (g > 0 ? '+' : '−') + Math.abs(g).toFixed(1) + '%');
 const caBox = (s) => s.tok.ca ? `<div class="ca"><span>Official ${esc(s.tok.t)} contract (BNB Chain)</span><code>${esc(s.tok.ca)}</code><div class="gl"><button type="button" class="btn gh" data-copy="${esc(s.tok.ca)}" data-label="Copy contract" data-done="Copied">Copy contract</button>${out('https://bscscan.com/token/' + s.tok.ca, 'Check on BscScan')}</div><p>Tokens with the same name made by others exist. Buy on Binance, or check this address before you buy anywhere else.</p></div>` : '';
 const tokBtns = (s) => out(s.tok.trade, `Trade ${s.tok.t} on ${s.tok.on}`, 'btn') + out(s.tok.join, `Open a ${s.tok.on} account`, 'btn gh', true);
 function tokenized() {
@@ -296,7 +296,7 @@ function tokenized() {
 <div class="tw"><div><small>The real share, ${esc(s.t)} (${esc(s.x)})</small><div class="pz">${money(price(s), S.ccy, 2)}</div>${pctPill(day(s))} <small style="display:inline">${sl ? 'last trade ' + new Date(sl.t * 1000).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }) : 'research price'}</small></div>
 <div class="gap"><span>Token vs share<b>${gapTxt(k.gap)}</b>1 token = 1 share</span></div>
 <div class="tk"><small>The token, ${esc(s.tok.t)} (${esc(s.tok.on)}, 24/7)</small><div class="pz">${k.p == null ? 'n/a' : money(k.p, S.ccy, 2)}</div>${pctPill(k.ch)} <small style="display:inline">on ${esc(s.tok.on)} since ${esc(s.tok.since)}</small></div></div>
-<div class="kv"><div><span>Market value, live</span><b>${big(mcUSD(s))}</b></div>${s.ipo ? `<div><span>Vs $${s.ipo} IPO price</span><b>${sign((price(s) / s.ipo - 1) * 100)}%</b></div>` : `<div><span>Vs $${s.hi52.toLocaleString('en-US')} 52-week high</span><b>${sign((price(s) / s.hi52 - 1) * 100)}%</b></div>`}<div><span>Cash and debt</span><b>${esc(s.cashShort || s.cash)} cash, ${s.debtUsd ? big(s.debtUsd) + ' debt' : 'no borrowing reported'}</b></div><div><span>Since 11 Dec</span>${pctTxt(since(s))}</div><div class="w"><span>Latest results</span><b>${esc(s.res)}</b></div></div>
+<div class="kv"><div><span>Market value, live</span><b>${big(mcUSD(s))}</b></div>${s.ipo ? `<div><span>Vs $${s.ipo} IPO price</span><b>${sign((price(s) / s.ipo - 1) * 100)}%</b></div>` : `<div><span>Vs $${s.hi52.toLocaleString('en-US', { minimumFractionDigits: s.hi52 % 1 ? 2 : 0, maximumFractionDigits: 2 })} 52-week high</span><b>${sign((price(s) / s.hi52 - 1) * 100)}%</b></div>`}<div><span>Cash and debt</span><b>${esc(s.cashShort || s.cash)} cash, ${s.debtUsd ? big(s.debtUsd) + ' debt' : 'no borrowing reported'}</b></div><div><span>Since 11 Dec</span>${pctTxt(since(s))}</div><div class="w"><span>Latest results</span><b>${esc(s.res)}</b></div></div>
 <div class="gl">${tokBtns(s)}<button type="button" class="btn gh" data-s="${s.t}">Full profile and chart</button>${s.web ? out(s.web, 'Official website') : ''}</div>${caBox(s)}</div>`; }).join('');
 }
 

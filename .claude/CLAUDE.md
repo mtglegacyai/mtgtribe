@@ -677,6 +677,12 @@ How to buy Canton Coin, step by step:
   earning or income words, no "paid to view ads", no recruiting or pay-plan language (referrals, downline, spillover, Matrix, Binary,
   Unilevel), no #MLM or #NetworkMarketing, links only as "link in bio". Every video is new (no repeated angle or hook) and teases toward
   the website. Details: `tools/prenet-shorts/README.md`, "Standing rules".
+- **Hashtags are search terms real people type, never made-up mood tags (MTG, 16 Dec 2026: "the hashtags that you give me are actually stupid
+  ... pre-launch, get in early, online community, Zoom live, future tech, MTG tribe ... Do you think that there are people who are searching for
+  that? ... don't give me these stupid hashtags ever again"):** every hashtag must be something a person would actually search for the video's
+  topic. PRENET: #prenet, #whatisprenet, #prenetreview, #prenetregistration, #howtojoinprenet, #prenetlogin, #prenetpresentation,
+  #nexgenerationsystems. A topic video adds the topic's own searched tags (financial advice: #financialadvice, #moneytips, #financialliteracy).
+  Never #mtgtribe, #getinearly, #onlinecommunity, #zoomlive, #futuretech, #prelaunch, #ai or other filler; fewer, sharper tags beat many.
 - **Check mark bullets are always ✔️** (MTG, 3 Dec 2026: "My favourite check mark for bulleted list is this ✔️"), never ✅ or
   other ticks: in every post, caption, description, prospect reply and client message.
 

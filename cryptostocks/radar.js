@@ -123,7 +123,7 @@ function px(s, p = price(s)) {
 const tags = (s) => s.flags.map((f) => FLAGS[f] ? `<span class="tag ${FLAGS[f][1]}">${FLAGS[f][0]}</span>` : '').join('');
 const list = () => D.stocks;
 const core = () => D.stocks.filter((s) => !s.ref && s.g !== 'tokenized');   /* tokenized stocks are not crypto companies */
-const inGroup = (g) => (g === 'tokenized' ? D.stocks : core()).filter((s) => s.g === g);
+const inGroup = (g) => (g === 'tokenized' ? D.stocks.filter((s) => s.tok) : core().filter((s) => s.g === g));
 /* outside links: official websites, platforms, exchanges (MTG, 12 Dec 2026: "make it easy to go to the buy page") */
 const PLAT = {
   ee: ['EasyEquities', 'https://www.easyequities.co.za/'],
@@ -144,7 +144,7 @@ function nav() {
   $('#snav').innerHTML = a(true);
   $('#tabs').innerHTML = a(false) + '<a href="/path-to-1/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/></svg>Coins: Path to $1</a>';
 }
-function count(k) { if (!D) return ''; if (k === 'screener') return D.stocks.length; if (D.groups[k]) return D.stocks.filter((s) => s.g === k).length; if (k === 'etfs') return D.etfs.length; return ''; }
+function count(k) { if (!D) return ''; if (k === 'screener') return D.stocks.length; if (k === 'tokenized') return D.stocks.filter((s) => s.tok).length; if (D.groups[k]) return D.stocks.filter((s) => s.g === k).length; if (k === 'etfs') return D.etfs.length; return ''; }
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith('s-')) { const t = h.slice(2).toUpperCase(), hit = D && D.stocks.find((s) => s.t === t || (s.tok && s.tok.t === t)); if (hit) { openStock(hit.t, false); return; } }
@@ -261,7 +261,7 @@ function divBar(n, v, mx, btc) {
 
 function screener() {
   const q = S.search.trim().toLowerCase();
-  let rows = list().filter((s) => (S.grp === 'all' || s.g === S.grp) && (!S.flt || s.flags.includes(S.flt)) && (!q || (s.n + ' ' + s.t + ' ' + s.y + ' ' + s.x + (s.tok ? ' ' + s.tok.t + ' ' + s.tok.n : '')).toLowerCase().includes(q)));
+  let rows = list().filter((s) => (S.grp === 'all' || (S.grp === 'tokenized' ? !!s.tok : s.g === S.grp)) && (!S.flt || s.flags.includes(S.flt)) && (!q || (s.n + ' ' + s.t + ' ' + s.y + ' ' + s.x + (s.tok ? ' ' + s.tok.t + ' ' + s.tok.n : '')).toLowerCase().includes(q)));
   const key = { n: (s) => s.n.toLowerCase(), p: (s) => toUSD(price(s) / unit(s), s.cur), ch: (s) => day(s) ?? -1e9, si: since, mc: mcUSD, m: (s) => metric(s).v ?? -1e9 }[S.sort];
   rows.sort((a, b) => { const x = key(a), y = key(b); return (x > y ? 1 : x < y ? -1 : 0) * (S.sort === 'n' ? -S.dir : S.dir); });
   $('#count').textContent = `${rows.length} of ${list().length} companies` + (S.ok ? '' : ' (research prices)');
@@ -287,16 +287,21 @@ function tokNow(s) {
   return { p, ch: l ? l.ch : null, gap: p != null && sp ? (p / sp - 1) * 100 : null };
 }
 const gapTxt = (g) => (g == null ? 'n/a' : Math.abs(g) < 0.05 ? '0.0%' : (g > 0 ? '+' : '−') + Math.abs(g).toFixed(1) + '%');
-const caBox = (s) => s.tok.ca ? `<div class="ca"><span>Official ${esc(s.tok.t)} contract (BNB Chain)</span><code>${esc(s.tok.ca)}</code><div class="gl"><button type="button" class="btn gh" data-copy="${esc(s.tok.ca)}" data-label="Copy contract" data-done="Copied">Copy contract</button>${out('https://bscscan.com/token/' + s.tok.ca, 'Check on BscScan')}</div><p>Tokens with the same name made by others exist. Buy on Binance, or check this address before you buy anywhere else.</p></div>` : '';
+const caBtn = (ca) => `<button type="button" class="cacode" data-copy="${esc(ca)}" data-label="${esc(ca)}" data-done="Copied ✔️" aria-label="Copy contract ${esc(ca)}">${esc(ca)}</button>`;
+const caBox = (s) => s.tok.ca ? `<div class="ca"><span>Official ${esc(s.tok.t)} contract (BNB Chain)</span>${caBtn(s.tok.ca)}<div class="gl"><button type="button" class="btn gh" data-copy="${esc(s.tok.ca)}" data-label="Copy contract" data-done="Copied">Copy contract</button>${out('https://bscscan.com/token/' + s.tok.ca, 'Check on BscScan')}</div><p>Tokens with the same name made by others exist. Buy on Binance, or check this address before you buy anywhere else.</p></div>` : '';
 const tokBtns = (s) => out(s.tok.trade, `Trade ${s.tok.t} on ${s.tok.on}`, 'btn') + out(s.tok.join, `Open a ${s.tok.on} account`, 'btn gh', true);
+/* coin holders first, then crypto businesses, then the rest */
+const tokOrder = () => D.stocks.filter((s) => s.tok).map((s, i) => [s.coin ? 0 : s.cryptoBiz ? 1 : 2, i, s]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
 function tokenized() {
   const el = $('#tokcards'); if (!el) return;
-  el.innerHTML = D.stocks.filter((s) => s.tok).sort((a, b) => (b.coin ? 1 : 0) - (a.coin ? 1 : 0)).map((s) => { const k = tokNow(s), sl = live(s.y);
+  const ts = tokOrder().filter((s) => s.tok.ca);
+  $('#catable').innerHTML = `<h2>All official contracts (BNB Chain)</h2><p class="cap">Tap an address to copy it. Each one was checked on the blockchain: it belongs to Binance's official bStocks family. Tokens with the same name made by others exist, so paste the address in your wallet rather than searching by name.</p><div class="calist">${ts.map((s) => `<div><b>${esc(s.tok.t)}<small>${esc(s.n)}</small></b>${caBtn(s.tok.ca)}<div class="gl">${out('https://bscscan.com/token/' + s.tok.ca, 'BscScan')}</div></div>`).join('')}</div>`;
+  el.innerHTML = tokOrder().map((s) => { const k = tokNow(s), sl = live(s.y);
     return `<div class="card"><h2>${esc(s.n)}: ${esc(s.tok.t)} on ${esc(s.tok.on)}</h2><p class="cap">${esc(s.focus || s.what)}</p>
 <div class="tw"><div><small>The real share, ${esc(s.t)} (${esc(s.x)})</small><div class="pz">${money(price(s), S.ccy, 2)}</div>${pctPill(day(s))} <small style="display:inline">${sl ? 'last trade ' + new Date(sl.t * 1000).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }) : 'research price'}</small></div>
 <div class="gap"><span>Token vs share<b>${gapTxt(k.gap)}</b>1 token = 1 share</span></div>
 <div class="tk"><small>The token, ${esc(s.tok.t)} (${esc(s.tok.on)}, 24/7)</small><div class="pz">${k.p == null ? 'n/a' : money(k.p, S.ccy, 2)}</div>${pctPill(k.ch)} <small style="display:inline">on ${esc(s.tok.on)} since ${esc(s.tok.since)}</small></div></div>
-<div class="kv"><div><span>Market value, live</span><b>${big(mcUSD(s))}</b></div>${s.ipo ? `<div><span>Vs $${s.ipo} IPO price</span><b>${sign((price(s) / s.ipo - 1) * 100)}%</b></div>` : `<div><span>Vs $${s.hi52.toLocaleString('en-US', { minimumFractionDigits: s.hi52 % 1 ? 2 : 0, maximumFractionDigits: 2 })} 52-week high</span><b>${sign((price(s) / s.hi52 - 1) * 100)}%</b></div>`}<div><span>Cash and debt</span><b>${esc(s.cashShort || s.cash)} cash, ${s.debtUsd ? big(s.debtUsd) + ' debt' : 'no borrowing reported'}</b></div><div><span>Since 11 Dec</span>${pctTxt(since(s))}</div>${s.coin ? `<div><span>Its ${s.held >= 1e6 ? (s.held / 1e6).toFixed(2) + 'm' : (s.held / 1e3).toFixed(1) + 'k'} ${esc(s.coin)}, live</span><b>${big(coinUSD(s))}</b></div><div><span>mNAV (value ÷ coins)</span><b>${esc(metric(s).h)}</b></div>` : ''}<div class="w"><span>${s.coin ? 'Latest holdings' : 'Latest results'}</span><b>${esc(s.res)}</b></div></div>
+<div class="kv"><div><span>Market value, live</span><b>${big(mcUSD(s))}</b></div>${s.ipo ? `<div><span>Vs $${s.ipo} IPO price</span><b>${sign((price(s) / s.ipo - 1) * 100)}%</b></div>` : `<div><span>Vs $${s.hi52.toLocaleString('en-US', { minimumFractionDigits: s.hi52 % 1 ? 2 : 0, maximumFractionDigits: 2 })} 52-week high</span><b>${sign((price(s) / s.hi52 - 1) * 100)}%</b></div>`}${s.cash ? `<div><span>${s.debtUsd === undefined ? 'Cash' : 'Cash and debt'}</span><b>${esc(s.cashShort || s.cash)} cash${s.debtUsd > 0 ? ', ' + big(s.debtUsd) + ' debt' : s.debtUsd === 0 ? ', no borrowing' : ''}</b></div>` : ''}<div><span>Since 11 Dec</span>${pctTxt(since(s))}</div>${s.coin ? `<div><span>Its ${s.held >= 1e6 ? (s.held / 1e6).toFixed(2) + 'm' : (s.held / 1e3).toFixed(1) + 'k'} ${esc(s.coin)}, live</span><b>${big(coinUSD(s))}</b></div><div><span>mNAV (value ÷ coins)</span><b>${esc(metric(s).h)}</b></div>` : ''}<div class="w"><span>${s.coin ? 'Latest holdings' : 'Latest results'}</span><b>${esc(s.res)}</b></div></div>
 <div class="gl">${tokBtns(s)}<button type="button" class="btn gh" data-s="${s.t}">Full profile and chart</button>${s.web ? out(s.web, 'Official website') : ''}</div>${caBox(s)}</div>`; }).join('');
 }
 
@@ -475,11 +480,29 @@ async function refresh(manual) {
 }
 function schedule() { clearInterval(S.timer); S.timer = setInterval(() => { if (!document.hidden) refresh(); }, 60000); }
 
+/* ---------- copying (MTG, 16 Dec 2026: contracts "can be copied easily") ---------- */
+function oldCopy(t) {
+  const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length); let ok = false;
+  try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+  ta.remove(); return ok;
+}
+function copyText(cp) {
+  const t = cp.dataset.copy, label = cp.dataset.label || 'Copy ticker ' + t;
+  const show = (ok) => {
+    if (ok) { cp.textContent = cp.dataset.done || 'Copied ' + t; }
+    else { cp.textContent = t; const r = document.createRange(); r.selectNodeContents(cp); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+    clearTimeout(cp._t); cp._t = setTimeout(() => { cp.textContent = label; }, ok ? 2000 : 6000);
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(() => show(true), () => show(oldCopy(t)));
+  else show(oldCopy(t));
+}
+
 /* ---------- events ---------- */
 document.addEventListener('click', (e) => {
   if (e.target.closest('a[href]')) return;      /* links always go where they point */
   const j = e.target.closest('[data-jump]'); if (j) { const t = document.getElementById(j.dataset.jump); if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
-  const cp = e.target.closest('[data-copy]'); if (cp) { const t = cp.dataset.copy, done = () => { cp.textContent = cp.dataset.done || 'Copied ' + t; setTimeout(() => { cp.textContent = cp.dataset.label || 'Copy ticker ' + t; }, 2000); }; if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, done); else done(); return; }
+  const cp = e.target.closest('[data-copy]'); if (cp) { copyText(cp); return; }
   const st = e.target.closest('[data-s]'); if (st) { e.preventDefault(); openStock(st.dataset.s); return; }
   const g = e.target.closest('[data-g]'); if (g) { S.grp = g.dataset.g; chipsInit(); screener(); return; }
   const f = e.target.closest('[data-f]'); if (f) { S.flt = S.flt === f.dataset.f ? '' : f.dataset.f; chipsInit(); screener(); return; }

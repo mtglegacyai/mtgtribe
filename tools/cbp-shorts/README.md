@@ -71,3 +71,9 @@ The website keeps the long explainers and the tutorials. These shorts exist to s
    the busy street (campaigns, login ads, 24/7); an income stream too; honest line (nobody can promise sign-ups); the teaser questions,
    your own copy, the quote. Build: `ep02/` (1 V3 request, 1 avatar render). **Approved by MTG (9 Dec 2026: "Approved").**
    Posting pack: `ep02/POSTING-PACK.txt`. Thumbnails: `tools/youtube-thumbnails/cbp-short-02/` (`node shoot.js OUT_DIR`).
+3. **More Lines In The Water** (16 Dec 2026, 1:45): why some people get sign-ups and others don't (how many people see the link), fishing:
+   one line in a small pond versus many lines in a big lake (a big lake doesn't guarantee a bite), the funnel (see, click, join: that's
+   normal), MTG's streams in his order of 15 Dec 2026 (PRENET, Parity, Bellver Cards, MoveMint, JetUP, Aureus Alliance; a designed Parity
+   card), ClickBaitPays as the big lake, the series parts. **Approved by MTG (16 Dec 2026: "Approved").** Posting pack pasted in the chat,
+   record `ep03/POSTING-PACK.txt`. Thumbnails: `tools/youtube-thumbnails/cbp-short-03/`.
+   **From episode 3 on, the spoken stream list is MTG's order of the day** (`streams.json`), never the list in this README's format notes.

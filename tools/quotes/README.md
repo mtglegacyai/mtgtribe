@@ -54,3 +54,11 @@ Every "below its peak" line (the overview headline, the Bitcoin box, the CNTN ca
 Worker's `/chart?r=5y` (coins with a Yahoo chart, so Bitcoin), and the live price. Above the peak the page says "at a new high";
 within 1% it says "within 1% of". Canton Coin has no Yahoo history (its price is from Kraken): after a new CC high, set its
 `peak` and `peakDate` in data.json by hand.
+
+## Tokenized stocks (MTG, 16 Dec 2026: "Add QNTB to the Crypto Stocks Radar")
+
+Group `tokenized` in data.json, its own view (#tokenized). A stock with a `tok` object ({t, y, n, on, since, trade, join, issuer})
+shows the real share and the token side by side, live (the token's Yahoo symbol goes into the 60 second refresh), and
+#s-QNTB opens Quantinuum. Tokenized stocks are not crypto companies: `core()` leaves them out of the "small crypto stocks"
+counts. The Binance account button uses MTG's invite link (sponsored). To add another bStock, add a stock with `g: "tokenized"`
+and a `tok` object.

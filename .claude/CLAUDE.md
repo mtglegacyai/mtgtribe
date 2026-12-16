@@ -30,8 +30,8 @@ then a notification that it is live (see `tools/canton-weekly/README.md`). Sloga
 
 ...come back and **remake the MTG TRIBE invite video** (both the 16:9 and the 9:16 version, see
 `tools/invite-horizontal/`) so it mentions **every income stream MTG has at that point**, not only the ALTRUVA
-guide it mentions today. Follow the dashboard order (MTG, 14 Dec 2026): 1 PRENET, 2 Bellver Cards, 3 ClickBaitPays,
-4 MoveMint, 5 JetUp · TAG Markets, 6 Aureus Alliance, 7 Bitcoin Wealth. ALTRUVA is no longer one of his streams: leave it out.
+guide it mentions today. Follow the dashboard order (MTG, 15 Dec 2026): 1 PRENET, 2 Parity Arbitrage, 3 Bellver Cards,
+4 ClickBaitPays, 5 MoveMint, 6 JetUp · TAG Markets, 7 Aureus Alliance. ALTRUVA and Bitcoin Wealth are no longer in his lists: leave them out.
 
 MTG wants this video upgraded every time his income streams change, so it always reflects all of them.
 
@@ -41,6 +41,21 @@ ask MTG first. Without new voice lines they can be shown on screen only. Storybo
 publish without approval.
 
 ## MTG's income streams, in his order (MTG, 27 Nov 2026; MoveMint added 28 Nov 2026; PRENET moved to #1 on 10 Dec 2026)
+
+**15 Dec 2026, the order today (it replaces the lists below): 1 PRENET 🏆, 2 Parity Arbitrage, 3 Bellver Cards, 4 ClickBaitPays, 5 MoveMint,
+6 JetUp · TAG Markets, 7 Aureus Alliance.** MTG: "Add Parity to my income streams on all my websites ... as the second income stream ... drop
+Bitcoin Wealth ... from all the listings ... Just leave it on its own domain, bitcoinwealthpays.com." Done and published the same day on all four
+sites: `streams.json`; the mtgtribe.com dashboard (menu, ranking, a wide Parity card `#parity` under PRENET with Parity's mark, `.pa-top`/`.pa-brand`
+in dash.css; Bellver #3 panel; ClickBaitPays #4 wide; MoveMint and JetUp a pair; Aureus #7 the closing wide card; a Parity tile first in the video
+library; the Bitcoin Wealth Zoom item, website link, video tiles and slot calculator removed); every footer and `STREAMS` in `mint/_build/build.py`;
+llms.txt (its Bitcoin Wealth section removed); the dashboard preview (`make_og.py`); `/cbp` and clickbaitpaysus.com (`MY_STREAMS` with
+`parity-tile.webp`, drawn by `tools/parity/covers.py tile`; the example program lists say Parity instead of Bitcoin Wealth); the More From MTG menu of
+the Bitcoin Wealth guide (`NAV` in `bw/_build/build/config.py`, the built /bw pages and bitcoinwealthpays.com patched: Parity after PRENET);
+musathegiant.com (dashboard.html: #1 PRENET, #2 Parity `.pa`, #3 Bellver full width, then two pairs; its llms.txt; its legal pages' examples).
+The /bw and /bwcopy pages stay online on mtgtribe.com, unpromoted (like ALTRUVA). **The MusaTheGiant repos (clickbaitpays, bitcoinwealthpays) were
+not reachable from the session on 15 Dec 2026**: clickbaitpaysus.com was built into a plain folder (`/home/user/clickbaitpays` with `git init`) and
+bitcoinwealthpays.com's pages were taken from its bucket and patched; both went up with `tools/cf-site/r2patch.py` (new or changed files only, MD5
+checked, never deletes, so client copies and old pages stay). Do the same next time if the repos stay out of reach.
 
 **14 Dec 2026: Bitcoin Wealth moved to the bottom (MTG: "Move Bitcoin Wealth to the bottom of the lists"; he now tells new prospects it has become
 crowded and points them to PRENET).** The order today: **1 PRENET 🏆, 2 Bellver Cards, 3 ClickBaitPays, 4 MoveMint, 5 JetUp · TAG Markets,
@@ -175,6 +190,56 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
   "What You Get The Day You Join". Stay honest: no income promises, no claims that PRENET is approved or guaranteed. FAQ questions people search
   ("Is PRENET a pyramid scheme?") stay, with calm factual answers.
 - Referral links carry `rel="sponsored noopener"` (PRENET, Aureus, the join links).
+
+## Parity Arbitrage, mtgtribe.com/parity (MTG, 15 Dec 2026)
+
+MTG joined Parity (Parity Arbitrage, parity.club, prediction market arbitrage, pre-launch) and asked for "a one page similar to
+mtgtribe.com/prenet ... very, very compelling because I'll be promoting it on ClickBaitPays ... put it live already". **Live since 15 Dec 2026.**
+His invitation link (every Join button, `rel="sponsored noopener"`): https://parity.club/join?ref=64A37BC04B7F. Parity joins by personal invitation.
+- Built by `parity/_build/build.py` (words, FAQ, structured data, sitemap entry; its opening comment has the rules), `parity.css`, `parity.js`,
+  `sky.js` (the PRENET sky in Parity's navy, gold and teal: MTG asked for "that orbiting thing ... and then that web thing ... in the colors of Parity").
+  `PARITY_LOCAL=1` builds a copy that plays the videos from the repo, for local checks only; build without it before publishing.
+- MTG's rules for this page: hero above the fold (headline, Parity's 2:18 explainer in the laptop, the gold Join button, **"Minimum To Start: $1,000"**
+  right under it: "upfront and crystal clear"), WhatsApp MTG, **no pictures on the page** (his flyers were only for content, logo and colours; the
+  cover is the video's own thumbnail, `tools/parity/covers.py`), not too long. The 2FA tutorial (0:53, vertical) plays in the pop-up phone.
+- Never on the page: Parity's ROI, daily rates or yields (68.1% November ROI, 1.4% daily: Parity labels them internally reported and unverified),
+  income promises. Parity's industry figures are named as Parity's. The $1,000 minimum is MTG's statement; Parity's announcement ties $1,000 to
+  team commissions.
+- Videos: `parity/media/` (excluded from Pages) on R2 at media.mtgtribe.com/parity/media/ (`python3 tools/media/r2media.py sync`).
+- **15 Dec 2026, MTG's second round (live the same day):** the Join buttons never name MTG ("Join Parity Now"; the last one "Join While It's $1,000");
+  a **Log In** button (top bar, menu, FAQ, last card) opens https://parity.club/account; **every Join and Log In link opens in a new tab**
+  (`R` and `L` in build.py); **no income stream links or buttons** on this page (menu and footer; the MTG line in the footer is plain text);
+  the minimum: "$1,000 today, **expected to rise to $5,000**" (`RISE`: MTG heard it will rise, date unknown, so always "expected", never a date or
+  "last chance"), under the hero button, in Why Now, step 3, the FAQ and the last card, and on the social preview.
+- **The compensation plan, #plan (MTG, 15 Dec 2026: "a small, compelling Compensation Plan section for those who are interested in building, which is
+  optional"; live the same day):** "04 For Builders" between the 3 steps and the quick answers, from Parity's own plan page (his screenshots):
+  optional, 3 levels on the referrals' daily income (not deposits), paid daily, Level 1 9%, Level 2 4%, Level 3 2% (`LEVELS`), Parity's example
+  $100 x 9% = $9 labelled "Example only" with Parity's "varies, not guaranteed" line, team commissions from $1,000 in trading volume. Drawn in code
+  (You, the levels with bars sized 9/4/2, the sum), no images. The menu's Comp Plan tile replaced Quick Answers (the bottom bar keeps FAQ).
+- **Round 4 (MTG, 15 Dec 2026: "extract some more useful information ... more compelling, more clearer, more optimised for conversions and rankings";
+  live the same day), from Parity's program materials in his screenshots, in our own words:** "02 The Difference: Let's Be Clear: This Is Not Crypto
+  Trading" (`VS_NO`, `VS_YES`, Parity's quote as its close); "The Terms, Up Front" under the 3 steps (`TERMS`: free account, USDT or USDC on ERC20 or
+  BEP20 with no deposit fee, $1,000 for now, withdrawals in up to 48 hours with a 1% fee, a 90-day hold with an extra 5% early (6% total, trading funds
+  only), commissions any time; one source line); the rising minimum is now **$5,000 to $10,000** (`RISE`, `RISE_PILL`); "Free Account" chip in the
+  hero; FAQ: deposits and withdrawals, "Is Parity crypto trading?"; the menu is 9 tiles. **Never** the program's "1.2% to 2.3% daily" payout range.
+- **Step 3 shows the proof of payment (MTG, 15 Dec 2026: "Add the Amount sent / to send, and transaction hash on step 3 ... the members know that they
+  must submit their proof of payment like that"; live the same day):** "Then Submit Your Proof Of Payment" (`#proof`) inside step 3: a, b, c (accept the deposit
+  conditions with the wallet access button and send; fill in **Amount sent / to send** and paste the **Transaction hash**; tap **Submit payment for verification**),
+  Parity's Funds form drawn in code with its exact labels (never his screenshot), what a transaction hash is (starts with 0x; Binance calls it TxID), and Parity's
+  line "keep your payment receipt, do not send a second payment while verification is pending". The dashboard tab is **Funds** (not "Add funds"). The HowTo,
+  the deposits FAQ and llms.txt say the same.
+  **The FAQ has the same steps (MTG, 15 Dec 2026: "Add the same proof of payment steps to the FAQ"):** "How do I submit my proof of payment?" after the
+  deposits question, the same a, b, c and notes. Step 3, that answer and the HowTo all read `PROOF_*` in build.py: change the words there.
+  **The proof of payment tutorial video (MTG, 15 Dec 2026: "create a short tutorial video to demonstrate how to send proof of payment ... make that
+  section smaller because you'll just put a similar play button like the one for the 2FA video ... the same button in the FAQ as well"):** 2:11, 9:16,
+  his V3 voice (one request), the tutorial formula and signature ending, Parity's Funds page drawn from his screenshot (no recording exists; unseen
+  parts are grey bars). Step 3 is now one line and "Watch How (2:11)" (`data-play="proof"`, the pop-up phone); the FAQ answer has the same button.
+  `VIDEOS['proof']` in build.py, kit `tools/parity-proof/` (README). If MTG records his Funds page, swap in the real screen with the same voice.
+- **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
+- **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
+  end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,
+  a HowTo for the 3 steps, both videos with transcripts and tags, video tags in the sitemap), the llms.txt entry, and an IndexNow ping (key file
+  `f823902c04cfbce2c98af25999c7a9ae.txt` at the site root) after each publish. The FAQPage stays exactly the visible questions.
 
 ## MoveMint (MTG, 28 Nov 2026)
 
@@ -420,7 +485,7 @@ The 34 addresses of the old site (before 22 Nov 2026, kept in that repo's histor
 **Every /cbp change is published to BOTH repos** (a PR in each) and checked on both domains. Never edit the
 clickbaitpaysus.com files by hand. Links to MTG's other guides and his group use full mtgtribe.com addresses (`HUB`). Every personal copy lives at clickbaitpaysus.com/theirname,
 the only address on the order form (MTG, 24 Nov 2026). The menu's More From MTG 👑 lists his income streams to promote there, in his
-order (PRENET 🏆, Bellver Cards, MoveMint, JetUP, Aureus Alliance, Bitcoin Wealth since 14 Dec 2026; never ALTRUVA): `MY_STREAMS`.
+order (PRENET 🏆, Parity Arbitrage, Bellver Cards, MoveMint, JetUP, Aureus Alliance since 15 Dec 2026; never ALTRUVA or Bitcoin Wealth): `MY_STREAMS`.
 
 ## bitcoinwealthpays.com and clickbaitpaysus.com off GitHub Pages (3 Dec 2026)
 
@@ -691,7 +756,7 @@ How to buy Canton Coin, step by step:
 "If you have a link for it, you can promote it on ClickBaitPays, get traffic, while you make money with ClickBaitPays at the
 same time, increasing your streams of income ... this is my biggest selling point." Every ClickBaitPays page, script and
 video (tutorials, explainers, reels, shorts, ads, promos) follows `tools/cbp/MESSAGE.md`: Got a link? Get it seen. Name the
-programs people really promote (PRENET first since 10 Dec 2026, then BellverCards, MoveMint, Bitcoin Wealth, JetUP, XFUSION, Solar Group, Aureus Alliance, stokvels,
+programs people really promote (PRENET first since 10 Dec 2026, then Parity, BellverCards, MoveMint, JetUP, XFUSION, Solar Group, Aureus Alliance, stokvels,
 MLM and affiliate programs, digital products), use MTG's own BellverCards story as proof, and sell the website copy as the
 guide that sells the real reason people join. A traffic source, never an investment; no income promises.
 

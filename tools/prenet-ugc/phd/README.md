@@ -44,3 +44,12 @@ hands, black t-shirt, plain wall), Avatar 6 Pro, 9:16 1080p, the same V3 voice t
   `ffmpeg -i avatar4.mp4 -framerate 30 -i of2/o%05d.png -filter_complex "[0:v]fps=30,scale=1080:1920,tpad=stop_mode=clone:stop_duration=1.6,format=rgba[a];[a][1:v]overlay=0:0:shortest=1,format=yuv420p[v];[0:a]apad=pad_dur=1.6,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[au]" -map "[v]" -map "[au]" -c:v libx264 -crf 17 -c:a aac -b:a 192k -movflags +faststart -t 44.46 out.mp4`
 - Result: 44.5 s, -14 LUFS, speech check clean. media.bitcoinwealthpays.com/downloads/prenet-posts/PRENET-UGC-PhD-Motion-9x16.mp4
   (private copy: prenet-media posts/).
+
+## The version to use: his Avatar 6 (16 Dec 2026)
+
+MTG on the recorded-twin build ("What happened to my avatar V6?"): the job is always his HeyGen **Avatar 6** render of his approved look
+`31b9f6af40d5d3878589f987658bcf64` (navy blazer, white tee, city office), never the t-shirt Motion Look recording. That render already exists
+(`avatar.mp4`, Avatar 6 Pro, 9:16, made in the first take), so the fix cost no credits. Because his head fills the top of the frame, everything
+sits on the lower half (`ov3.html`): name tag under his chin (y 1060, first 6 s), captions on a dark navy pill at y 1420, the gold
+mtgtribe.com/prenet pill with 👉 👈 ☝️ at y 1300 from "Go to" to the end; all above y 1700, where his hands show now and then.
+`node ro3.js <dir> 0 1334`, then the same ffmpeg line with `avatar.mp4` and `of3/`. File: PRENET-UGC-PhD-Avatar6-9x16.mp4 (44.5 s, -14 LUFS).

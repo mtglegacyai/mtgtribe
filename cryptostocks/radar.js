@@ -283,7 +283,7 @@ function pcard(s, extra = '') {
 
 /* tokenized stocks: the real share and its token side by side, live (MTG, 16 Dec 2026) */
 function tokNow(s) {
-  const l = live(s.tok.y), p = l ? l.p : null, sp = price(s);
+  const l = s.tok.y ? live(s.tok.y) : null, p = l ? l.p : null, sp = price(s);
   return { p, ch: l ? l.ch : null, gap: p != null && sp ? (p / sp - 1) * 100 : null };
 }
 const gapTxt = (g) => (g == null ? 'n/a' : Math.abs(g) < 0.05 ? '0.0%' : (g > 0 ? '+' : '−') + Math.abs(g).toFixed(1) + '%');
@@ -299,8 +299,8 @@ function tokenized() {
   el.innerHTML = tokOrder().map((s) => { const k = tokNow(s), sl = live(s.y);
     return `<div class="card"><h2>${esc(s.n)}: ${esc(s.tok.t)} on ${esc(s.tok.on)}</h2><p class="cap">${esc(s.focus || s.what)}</p>
 <div class="tw"><div><small>The real share, ${esc(s.t)} (${esc(s.x)})</small><div class="pz">${money(price(s), S.ccy, 2)}</div>${pctPill(day(s))} <small style="display:inline">${sl ? 'last trade ' + new Date(sl.t * 1000).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }) : 'research price'}</small></div>
-<div class="gap"><span>Token vs share<b>${gapTxt(k.gap)}</b>1 token = 1 share</span></div>
-<div class="tk"><small>The token, ${esc(s.tok.t)} (${esc(s.tok.on)}, 24/7)</small><div class="pz">${k.p == null ? 'n/a' : money(k.p, S.ccy, 2)}</div>${pctPill(k.ch)} <small style="display:inline">on ${esc(s.tok.on)} since ${esc(s.tok.since)}</small></div></div>
+<div class="gap"><span>Token vs share<b>${s.tok.y ? gapTxt(k.gap) : 'on Binance'}</b>1 token = 1 share</span></div>
+<div class="tk"><small>The token, ${esc(s.tok.t)} (${esc(s.tok.on)}, 24/7)</small>${s.tok.y ? `<div class="pz">${k.p == null ? 'n/a' : money(k.p, S.ccy, 2)}</div>${pctPill(k.ch)} <small style="display:inline">on ${esc(s.tok.on)} since ${esc(s.tok.since)}</small>` : `<div class="pz" style="font-size:22px">Price on ${esc(s.tok.on)}</div><small>No reliable live feed for this token: check its price on ${esc(s.tok.on)}. 1 token follows 1 share.</small>`}</div></div>
 <div class="kv"><div><span>Market value, live</span><b>${big(mcUSD(s))}</b></div>${s.ipo ? `<div><span>Vs $${s.ipo} IPO price</span><b>${sign((price(s) / s.ipo - 1) * 100)}%</b></div>` : `<div><span>Vs $${s.hi52.toLocaleString('en-US', { minimumFractionDigits: s.hi52 % 1 ? 2 : 0, maximumFractionDigits: 2 })} 52-week high</span><b>${sign((price(s) / s.hi52 - 1) * 100)}%</b></div>`}${s.cash ? `<div><span>${s.debtUsd === undefined ? 'Cash' : 'Cash and debt'}</span><b>${esc(s.cashShort || s.cash)} cash${s.debtUsd > 0 ? ', ' + big(s.debtUsd) + ' debt' : s.debtUsd === 0 ? ', no borrowing' : ''}</b></div>` : ''}<div><span>Since 11 Dec</span>${pctTxt(since(s))}</div>${s.coin ? `<div><span>Its ${s.held >= 1e6 ? (s.held / 1e6).toFixed(2) + 'm' : (s.held / 1e3).toFixed(1) + 'k'} ${esc(s.coin)}, live</span><b>${big(coinUSD(s))}</b></div><div><span>mNAV (value ÷ coins)</span><b>${esc(metric(s).h)}</b></div>` : ''}<div class="w"><span>${s.coin ? 'Latest holdings' : 'Latest results'}</span><b>${esc(s.res)}</b></div></div>
 <div class="gl">${tokBtns(s)}<button type="button" class="btn gh" data-s="${s.t}">Full profile and chart</button>${s.web ? out(s.web, 'Official website') : ''}</div>${caBox(s)}</div>`; }).join('');
 }
@@ -418,7 +418,7 @@ function fillStock(t, keepChart) {
   if (s.coin && s.held) kv.push([`${s.coin} held (${s.heldDate || 'latest'})`, s.held.toLocaleString('en-US') + ' ' + s.coin], ['Coins worth, live', big(coinUSD(s))]);
   if (s.cash) kv.push(['Cash', s.cash]); if (s.debt) kv.push(['Debt', s.debt]);
   if (s.shares) kv.push(['Shares counted', s.shares]);
-  if (s.tok) { const k = tokNow(s); kv.push([`${s.tok.t} token on ${s.tok.on}, live`, k.p == null ? 'n/a' : `${money(k.p, S.ccy, 2)} (${gapTxt(k.gap)} vs the share)`], ['Token issuer', s.tok.issuer]); }
+  if (s.tok) { const k = tokNow(s); kv.push([`${s.tok.t} token on ${s.tok.on}${s.tok.y ? ', live' : ''}`, !s.tok.y ? `Check the price on ${s.tok.on} (no reliable live feed)` : k.p == null ? 'n/a' : `${money(k.p, S.ccy, 2)} (${gapTxt(k.gap)} vs the share)`], ['Token issuer', s.tok.issuer]); }
   if (s.res) kv.push(['Latest results', s.res]);
   if (s.target) kv.push(['Analyst average target', '$' + s.target + ' (Yahoo, stale after the sell-off)']);
   const chart = keepChart && $('#chartbox') ? $('#chartbox').outerHTML : `<div class="ch" id="chartbox"><div class="rg">${['1mo', '6mo', '1y', '5y'].map((r) => `<button type="button" data-r="${r}" aria-pressed="${S.range === r}">${r.replace('mo', 'M').replace('y', 'Y')}</button>`).join('')}</div><div class="msg">Loading the chart...</div></div>`;
@@ -462,7 +462,7 @@ function drawChart(s, j) {
 function setLive(state, txt) { const el = $('#live'); el.className = 'live ' + state; $('#lt').textContent = txt; }
 async function refresh(manual) {
   if (S.busy) return; S.busy = true; $('#rf').classList.add('spin');
-  const syms = [...new Set([...D.stocks.map((s) => s.y), ...D.coins.filter((c) => !c.noLive).map((c) => c.y), ...Object.values(D.fx).filter(Boolean), ...D.etfs.map((e) => e.t), ...D.stocks.filter((s) => s.tok).map((s) => s.tok.y)])];
+  const syms = [...new Set([...D.stocks.map((s) => s.y), ...D.coins.filter((c) => !c.noLive).map((c) => c.y), ...Object.values(D.fx).filter(Boolean), ...D.etfs.map((e) => e.t), ...D.stocks.filter((s) => s.tok && s.tok.y).map((s) => s.tok.y)])];
   try {
     const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 15000);
     const r = await fetch(`${API}/quotes?s=${encodeURIComponent(syms.join(','))}`, { cache: 'no-store', signal: ctl.signal });

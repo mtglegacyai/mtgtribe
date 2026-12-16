@@ -17,6 +17,7 @@ const VIEWS = [
   ['miners', 'AI miners', '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>'],
   ['exchanges', 'Exchanges', '<path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/>'],
   ['treasury', 'Treasuries', '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>'],
+  ['tokenized', 'Tokenized', '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M15 6v12" stroke-dasharray="2 2"/><path d="M7 10h4M7 14h3"/>'],
   ['etfs', 'ETFs', '<path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>'],
   ['buy', 'Buy from SA', '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>'],
   ['risk', 'Risk check', '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/>'],
@@ -120,7 +121,8 @@ function px(s, p = price(s)) {
 }
 const tags = (s) => s.flags.map((f) => FLAGS[f] ? `<span class="tag ${FLAGS[f][1]}">${FLAGS[f][0]}</span>` : '').join('');
 const list = () => D.stocks;
-const core = () => D.stocks.filter((s) => !s.ref);
+const core = () => D.stocks.filter((s) => !s.ref && s.g !== 'tokenized');   /* tokenized stocks are not crypto companies */
+const inGroup = (g) => (g === 'tokenized' ? D.stocks : core()).filter((s) => s.g === g);
 /* outside links: official websites, platforms, exchanges (MTG, 12 Dec 2026: "make it easy to go to the buy page") */
 const PLAT = {
   ee: ['EasyEquities', 'https://www.easyequities.co.za/'],
@@ -144,7 +146,7 @@ function nav() {
 function count(k) { if (!D) return ''; if (k === 'screener') return D.stocks.length; if (D.groups[k]) return D.stocks.filter((s) => s.g === k).length; if (k === 'etfs') return D.etfs.length; return ''; }
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
-  if (h.startsWith('s-')) { const t = h.slice(2).toUpperCase(); if (D && D.stocks.find((s) => s.t === t)) { openStock(t, false); return; } }
+  if (h.startsWith('s-')) { const t = h.slice(2).toUpperCase(), hit = D && D.stocks.find((s) => s.t === t || (s.tok && s.tok.t === t)); if (hit) { openStock(hit.t, false); return; } }
   if (S.open) closeStock(false);
   const alias = { coins: 'buy' }, v = VIEWS.some(([k]) => k === h) ? h : alias[h] || 'overview';
   S.view = v;
@@ -161,7 +163,7 @@ function route() {
 /* ---------- renderers ---------- */
 function renderAll() {
   if (!D) return;
-  focus(); overview(); screener(); miners(); exchanges(); treasury(); etfs(); buy(); risk(); research();
+  focus(); overview(); screener(); miners(); exchanges(); treasury(); tokenized(); etfs(); buy(); risk(); research();
   if (S.open) fillStock(S.open, true);
   ['USD', 'ZAR'].forEach((c) => $('#c-' + c.toLowerCase()).setAttribute('aria-pressed', S.ccy === c));
 }
@@ -228,13 +230,13 @@ function overview() {
   const row = (s) => `<button type="button" class="mvr" data-s="${s.t}"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${px(s)}</small></span>${pctPill(day(s))}</button>`;
   $('#movers').innerHTML = withDay.length ? `<div class="mcols"><div><h3>Up the most</h3><div class="mv">${withDay.slice(0, 4).map(row).join('')}</div></div><div><h3>Down the most</h3><div class="mv">${withDay.slice(-4).reverse().map(row).join('')}</div></div></div>` : '<p class="cap">Waiting for live prices.</p>';
 
-  const rows = Object.keys(D.groups).map((g) => { const m = cs.filter((s) => s.g === g); return [D.groups[g].n, m.reduce((a, s) => a + since(s), 0) / m.length]; });
+  const rows = Object.keys(D.groups).map((g) => { const m = inGroup(g); return [D.groups[g].n, m.reduce((a, s) => a + since(s), 0) / m.length]; });
   rows.push(['Bitcoin', (b / coin('BTC').px - 1) * 100]);
   const mx = Math.max(5, ...rows.map((r) => Math.abs(r[1])));
   $('#since').innerHTML = `<div class="bars">${rows.map(([n, v]) => divBar(n, v, mx, n === 'Bitcoin')).join('')}</div>`;
 
   $('#groups').innerHTML = Object.entries(D.groups).map(([g, x]) => {
-    const m = cs.filter((s) => s.g === g), tot = m.reduce((a, s) => a + mcUSD(s), 0), dd = m.filter((s) => day(s) != null), av = dd.length ? dd.reduce((a, s) => a + day(s), 0) / dd.length : null;
+    const m = inGroup(g), tot = m.reduce((a, s) => a + mcUSD(s), 0), dd = m.filter((s) => day(s) != null), av = dd.length ? dd.reduce((a, s) => a + day(s), 0) / dd.length : null;
     return `<a class="grp" href="#${g === 'jse' ? 'buy' : g}"><h3>${esc(x.n)}</h3><p>${esc(x.line)}</p><div class="row"><span><b>${m.length}</b> ${m.length === 1 ? 'company' : 'companies'}</span><span><b>${big(tot)}</b> total</span><span>Day ${av == null ? 'n/a' : pctTxt(av)}</span><span class="go">Open</span></div></a>`;
   }).join('');
 
@@ -258,7 +260,7 @@ function divBar(n, v, mx, btc) {
 
 function screener() {
   const q = S.search.trim().toLowerCase();
-  let rows = list().filter((s) => (S.grp === 'all' || s.g === S.grp) && (!S.flt || s.flags.includes(S.flt)) && (!q || (s.n + ' ' + s.t + ' ' + s.y + ' ' + s.x).toLowerCase().includes(q)));
+  let rows = list().filter((s) => (S.grp === 'all' || s.g === S.grp) && (!S.flt || s.flags.includes(S.flt)) && (!q || (s.n + ' ' + s.t + ' ' + s.y + ' ' + s.x + (s.tok ? ' ' + s.tok.t + ' ' + s.tok.n : '')).toLowerCase().includes(q)));
   const key = { n: (s) => s.n.toLowerCase(), p: (s) => toUSD(price(s) / unit(s), s.cur), ch: (s) => day(s) ?? -1e9, si: since, mc: mcUSD, m: (s) => metric(s).v ?? -1e9 }[S.sort];
   rows.sort((a, b) => { const x = key(a), y = key(b); return (x > y ? 1 : x < y ? -1 : 0) * (S.sort === 'n' ? -S.dir : S.dir); });
   $('#count').textContent = `${rows.length} of ${list().length} companies` + (S.ok ? '' : ' (research prices)');
@@ -276,6 +278,24 @@ function chipsInit() {
 function pcard(s, extra = '') {
   const m = metric(s);
   return `<button type="button" class="pc${s.feature ? ' feat' : ''}" data-s="${s.t}">${s.feature ? '<span class="fx">In focus</span>' : ''}<div class="t"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)}${s.since ? ' · ' + esc(s.since) : ''}</small></span><span class="pr"><b>${px(s)}</b><br>${pctPill(day(s))}</span></div><p>${esc(s.what)}</p>${extra}<div>${tags(s)}</div><div class="st"><div><span>Market value</span><b>${big(mcUSD(s))}</b></div><div><span>Since 11 Dec</span>${pctTxt(since(s))}</div><div><span>${esc(m.l)}</span><b>${esc(m.h)}</b></div></div><span class="more">Full profile</span></button>`;
+}
+
+/* tokenized stocks: the real share and its token side by side, live (MTG, 16 Dec 2026) */
+function tokNow(s) {
+  const l = live(s.tok.y), p = l ? l.p : null, sp = price(s);
+  return { p, ch: l ? l.ch : null, gap: p != null && sp ? (p / sp - 1) * 100 : null };
+}
+const gapTxt = (g) => (g == null ? 'n/a' : (g >= 0 ? '+' : '−') + Math.abs(g).toFixed(1) + '%');
+const tokBtns = (s) => out(s.tok.trade, `Trade ${s.tok.t} on ${s.tok.on}`, 'btn') + out(s.tok.join, `Open a ${s.tok.on} account`, 'btn gh', true);
+function tokenized() {
+  const el = $('#tokcards'); if (!el) return;
+  el.innerHTML = D.stocks.filter((s) => s.tok).map((s) => { const k = tokNow(s), sl = live(s.y);
+    return `<div class="card"><h2>${esc(s.n)}: ${esc(s.tok.t)} on ${esc(s.tok.on)}</h2><p class="cap">${esc(s.focus || s.what)}</p>
+<div class="tw"><div><small>The real share, ${esc(s.t)} (${esc(s.x)})</small><div class="pz">${money(price(s), S.ccy, 2)}</div>${pctPill(day(s))} <small style="display:inline">${sl ? 'last trade ' + new Date(sl.t * 1000).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }) : 'research price'}</small></div>
+<div class="gap"><span>Token vs share<b>${gapTxt(k.gap)}</b>1 token = 1 share</span></div>
+<div class="tk"><small>The token, ${esc(s.tok.t)} (${esc(s.tok.on)}, 24/7)</small><div class="pz">${k.p == null ? 'n/a' : money(k.p, S.ccy, 2)}</div>${pctPill(k.ch)} <small style="display:inline">on ${esc(s.tok.on)} since ${esc(s.tok.since)}</small></div></div>
+<div class="kv"><div><span>Market value, live</span><b>${big(mcUSD(s))}</b></div><div><span>Vs $${s.ipo} IPO price</span><b>${sign((price(s) / s.ipo - 1) * 100)}%</b></div><div><span>Cash</span><b>${esc(s.cashShort || s.cash)}</b></div><div><span>Since 11 Dec</span>${pctTxt(since(s))}</div><div class="w"><span>Latest results</span><b>${esc(s.res)}</b></div></div>
+<div class="gl">${tokBtns(s)}<button type="button" class="btn gh" data-s="${s.t}">Full profile and chart</button>${s.web ? out(s.web, 'Official website') : ''}</div></div>`; }).join('');
 }
 
 function miners() {
@@ -377,6 +397,7 @@ function closeStock(push = true) {
   if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
 function buyHow(s) {
+  if (s.tok) return `Two ways. The token: ${s.tok.t} on ${s.tok.on} with USDT, 24/7, if your country is eligible (never US persons). The real share: ${s.t} through an EasyEquities USD account (if it is missing, use the share request form) or Interactive Brokers, with the W-8BEN filled in first and a limit order.`;
   if (s.g === 'jse') return 'Any JSE broker, in rand (no offshore allowance used). Use a limit order: only a few thousand shares trade a week. Confirm the share code on SENS first.';
   if (/Hong Kong/.test(s.x)) return 'Hong Kong shares: access from South Africa was not confirmed for any route in our research. Check with Interactive Brokers inside the account.';
   if (/TSX Venture|Tokyo|London/.test(s.x)) return 'Not on EasyEquities. Interactive Brokers lists this exchange (check inside the account before sending money; Tokyo shares may trade in blocks of 100).';
@@ -390,18 +411,19 @@ function fillStock(t, keepChart) {
   if (s.coin && s.held) kv.push([`${s.coin} held (${s.heldDate || 'latest'})`, s.held.toLocaleString('en-US') + ' ' + s.coin], ['Coins worth, live', big(coinUSD(s))]);
   if (s.cash) kv.push(['Cash', s.cash]); if (s.debt) kv.push(['Debt', s.debt]);
   if (s.shares) kv.push(['Shares counted', s.shares]);
+  if (s.tok) { const k = tokNow(s); kv.push([`${s.tok.t} token on ${s.tok.on}, live`, k.p == null ? 'n/a' : `${money(k.p, S.ccy, 2)} (${gapTxt(k.gap)} vs the share)`], ['Token issuer', s.tok.issuer]); }
   if (s.res) kv.push(['Latest results', s.res]);
   if (s.target) kv.push(['Analyst average target', '$' + s.target + ' (Yahoo, stale after the sell-off)']);
   const chart = keepChart && $('#chartbox') ? $('#chartbox').outerHTML : `<div class="ch" id="chartbox"><div class="rg">${['1mo', '6mo', '1y', '5y'].map((r) => `<button type="button" data-r="${r}" aria-pressed="${S.range === r}">${r.replace('mo', 'M').replace('y', 'Y')}</button>`).join('')}</div><div class="msg">Loading the chart...</div></div>`;
   $('#db').innerHTML = `<div class="dp"><span class="p">${px(s)}</span>${pctPill(day(s))}<span class="mu" style="font-size:13.5px">Since 11 Dec ${pctTxt(since(s))}</span><small>${l ? 'Live, ' + new Date(l.t * 1000).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }) : 'Research price, 11 Dec 2026 (live price unavailable)'}</small></div>
-<div class="dact"><button type="button" class="btn" data-jump="dbuy">Buy ${esc(s.t)}</button>${s.web ? out(s.web, 'Official website') : ''}${s.ir ? out(s.ir, 'Investor relations') : ''}</div>
+<div class="dact"><button type="button" class="btn" data-jump="dbuy">Buy ${esc(s.tok ? s.tok.t + ' or ' + s.t : s.t)}</button>${s.web ? out(s.web, 'Official website') : ''}${s.ir ? out(s.ir, 'Investor relations') : ''}</div>
 ${chart}
 <div class="kv">${kv.map(([a, b]) => `<div${String(b).length > 34 ? ' class="w"' : ''}><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
 <div>${tags(s)}</div>
 <div class="ds"><h3>What it does</h3><p>${esc(s.what)}</p></div>
 <div class="ds up2"><h3>What could lift it</h3><ul>${s.up.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
 <div class="ds dn2"><h3>What could sink it</h3><ul>${s.down.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-<div class="ds" id="dbuy"><h3>Buy ${esc(s.t)} from South Africa</h3><p>${esc(buyHow(s))}</p><div class="gl">${(s.guide || []).map((g, i) => linkBtn(g, i ? 'btn gh' : 'btn')).join('')}${plats(s).map(([n, u], i) => out(u, 'Open ' + n, i || s.guide ? 'btn gh' : 'btn')).join('')}<button type="button" class="btn gh" data-copy="${esc(s.t)}">Copy ticker ${esc(s.t)}</button><a class="btn gh" href="#buy">Costs, tax and every step</a></div></div>
+<div class="ds" id="dbuy"><h3>Buy ${esc(s.t)} from South Africa</h3><p>${esc(buyHow(s))}</p><div class="gl">${s.tok ? tokBtns(s) : ''}${(s.guide || []).map((g, i) => linkBtn(g, i ? 'btn gh' : 'btn')).join('')}${plats(s).map(([n, u], i) => out(u, 'Open ' + n, i || s.guide || s.tok ? 'btn gh' : 'btn')).join('')}<button type="button" class="btn gh" data-copy="${esc(s.t)}">Copy ticker ${esc(s.t)}</button><a class="btn gh" href="#buy">Costs, tax and every step</a></div></div>
 <div class="ds"><h3>Sources</h3><div class="srcs">${s.web ? `<a href="${esc(s.web)}" target="_blank" rel="noopener">Official website</a>` : ''}${s.src.map(([n, u]) => `<a href="${esc(u)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${esc(n)}</a>`).join('')}<a href="https://finance.yahoo.com/quote/${encodeURIComponent(s.y)}/" target="_blank" rel="noopener">Live quote</a></div></div>
 <p class="cap">General information, not a recommendation. Market value uses the 11 Dec 2026 share count.</p>`;
 }
@@ -433,7 +455,7 @@ function drawChart(s, j) {
 function setLive(state, txt) { const el = $('#live'); el.className = 'live ' + state; $('#lt').textContent = txt; }
 async function refresh(manual) {
   if (S.busy) return; S.busy = true; $('#rf').classList.add('spin');
-  const syms = [...new Set([...D.stocks.map((s) => s.y), ...D.coins.filter((c) => !c.noLive).map((c) => c.y), ...Object.values(D.fx).filter(Boolean), ...D.etfs.map((e) => e.t)])];
+  const syms = [...new Set([...D.stocks.map((s) => s.y), ...D.coins.filter((c) => !c.noLive).map((c) => c.y), ...Object.values(D.fx).filter(Boolean), ...D.etfs.map((e) => e.t), ...D.stocks.filter((s) => s.tok).map((s) => s.tok.y)])];
   try {
     const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 15000);
     const r = await fetch(`${API}/quotes?s=${encodeURIComponent(syms.join(','))}`, { cache: 'no-store', signal: ctl.signal });

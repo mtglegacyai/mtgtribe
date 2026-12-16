@@ -695,6 +695,12 @@ tags (V3 does not support them: one paragraph per pause, cut with the word times
 (`3931c505632149ceb2bbfecf2778c09c`) is retired: HeyGen's new voice model refuses it. Everything already recorded in V2
 (the voice bank, every live video) stays usable. Still ask MTG before spending credits, never use any other voice.
 
+**His face must always be his approved face (MTG, 16 Dec 2026: "my face looks roundish, not my usual face ... My left hand repeats the same
+movement way too many times, making it obvious that this is AI ... Stop wasting my time and credits"):** use his approved HeyGen look
+`31b9f6af40d5d3878589f987658bcf64` (MTG Blazer Profile) as it is. Never generate a new still of him with `create_look_remix` or any image model
+(it redraws his face), and never prompt for hand gestures (Avatar 6 loops them): calm motion (`motion_expressiveness: less`, hands low). For a
+wider 9:16 frame, build it around the square render (`tools/prenet-ugc/phd/comp.sh`). Check likeness and repeated motion before showing him.
+
 ## MTG's social addresses (confirmed by MTG, 10 Nov 2026)
 
 TikTok @joinmtgtribe, YouTube @mtgtribe, WhatsApp mtgtribe.com/group, **Telegram t.me/mtgtribe (@mtgtribe)**,

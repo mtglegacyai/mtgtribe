@@ -294,7 +294,7 @@ function tokenized() {
 <div class="tw"><div><small>The real share, ${esc(s.t)} (${esc(s.x)})</small><div class="pz">${money(price(s), S.ccy, 2)}</div>${pctPill(day(s))} <small style="display:inline">${sl ? 'last trade ' + new Date(sl.t * 1000).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }) : 'research price'}</small></div>
 <div class="gap"><span>Token vs share<b>${gapTxt(k.gap)}</b>1 token = 1 share</span></div>
 <div class="tk"><small>The token, ${esc(s.tok.t)} (${esc(s.tok.on)}, 24/7)</small><div class="pz">${k.p == null ? 'n/a' : money(k.p, S.ccy, 2)}</div>${pctPill(k.ch)} <small style="display:inline">on ${esc(s.tok.on)} since ${esc(s.tok.since)}</small></div></div>
-<div class="kv"><div><span>Market value, live</span><b>${big(mcUSD(s))}</b></div><div><span>Vs $${s.ipo} IPO price</span><b>${sign((price(s) / s.ipo - 1) * 100)}%</b></div><div><span>Cash</span><b>${esc(s.cashShort || s.cash)}</b></div><div><span>Since 11 Dec</span>${pctTxt(since(s))}</div><div class="w"><span>Latest results</span><b>${esc(s.res)}</b></div></div>
+<div class="kv"><div><span>Market value, live</span><b>${big(mcUSD(s))}</b></div><div><span>Vs $${s.ipo} IPO price</span><b>${sign((price(s) / s.ipo - 1) * 100)}%</b></div><div><span>Cash and debt</span><b>${esc(s.cashShort || s.cash)} cash, ${s.debtUsd ? big(s.debtUsd) + ' debt' : 'no borrowing reported'}</b></div><div><span>Since 11 Dec</span>${pctTxt(since(s))}</div><div class="w"><span>Latest results</span><b>${esc(s.res)}</b></div></div>
 <div class="gl">${tokBtns(s)}<button type="button" class="btn gh" data-s="${s.t}">Full profile and chart</button>${s.web ? out(s.web, 'Official website') : ''}</div></div>`; }).join('');
 }
 

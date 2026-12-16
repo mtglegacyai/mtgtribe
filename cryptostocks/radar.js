@@ -83,7 +83,7 @@ function metric(s) {
   if (s.contract) return { l: 'Signed contracts', v: s.contract / mc, t: 'x', h: (s.contract / mc).toFixed(1) + 'x market value' };
   if (s.parts) { const st = D.stocks.find((x) => x.t === s.parts.stake); const v = mcUSD(st) * s.parts.pct + coinPx(s.parts.coin) * s.parts.held; return { l: 'Holdings vs value', v: v / mc, h: (v / mc).toFixed(2) + 'x market value' }; }
   if (s.cashUsd) return { l: 'Cash vs value', v: s.cashUsd / mc, h: (s.cashUsd / mc).toFixed(2) + 'x market value' };
-  if (s.g === 'treasury' || s.g === 'jse') {
+  if (s.g === 'treasury' || s.g === 'jse' || (s.g === 'tokenized' && s.coin)) {
     if (s.mnavResearch) return { l: 'mNAV (research)', v: s.mnavResearch, h: s.mnavResearch.toFixed(2) + ' (research)' };
     const cv = coinUSD(s); if (!cv) return { l: 'mNAV', v: null, h: 'n/a' };
     const m = mc / cv; return { l: s.g === 'jse' ? 'Value vs its BTC' : 'mNAV', v: m, h: m.toFixed(2) + (s.g === 'jse' ? 'x its bitcoin' : '') };
@@ -291,12 +291,12 @@ const caBox = (s) => s.tok.ca ? `<div class="ca"><span>Official ${esc(s.tok.t)} 
 const tokBtns = (s) => out(s.tok.trade, `Trade ${s.tok.t} on ${s.tok.on}`, 'btn') + out(s.tok.join, `Open a ${s.tok.on} account`, 'btn gh', true);
 function tokenized() {
   const el = $('#tokcards'); if (!el) return;
-  el.innerHTML = D.stocks.filter((s) => s.tok).map((s) => { const k = tokNow(s), sl = live(s.y);
+  el.innerHTML = D.stocks.filter((s) => s.tok).sort((a, b) => (b.coin ? 1 : 0) - (a.coin ? 1 : 0)).map((s) => { const k = tokNow(s), sl = live(s.y);
     return `<div class="card"><h2>${esc(s.n)}: ${esc(s.tok.t)} on ${esc(s.tok.on)}</h2><p class="cap">${esc(s.focus || s.what)}</p>
 <div class="tw"><div><small>The real share, ${esc(s.t)} (${esc(s.x)})</small><div class="pz">${money(price(s), S.ccy, 2)}</div>${pctPill(day(s))} <small style="display:inline">${sl ? 'last trade ' + new Date(sl.t * 1000).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }) : 'research price'}</small></div>
 <div class="gap"><span>Token vs share<b>${gapTxt(k.gap)}</b>1 token = 1 share</span></div>
 <div class="tk"><small>The token, ${esc(s.tok.t)} (${esc(s.tok.on)}, 24/7)</small><div class="pz">${k.p == null ? 'n/a' : money(k.p, S.ccy, 2)}</div>${pctPill(k.ch)} <small style="display:inline">on ${esc(s.tok.on)} since ${esc(s.tok.since)}</small></div></div>
-<div class="kv"><div><span>Market value, live</span><b>${big(mcUSD(s))}</b></div>${s.ipo ? `<div><span>Vs $${s.ipo} IPO price</span><b>${sign((price(s) / s.ipo - 1) * 100)}%</b></div>` : `<div><span>Vs $${s.hi52.toLocaleString('en-US', { minimumFractionDigits: s.hi52 % 1 ? 2 : 0, maximumFractionDigits: 2 })} 52-week high</span><b>${sign((price(s) / s.hi52 - 1) * 100)}%</b></div>`}<div><span>Cash and debt</span><b>${esc(s.cashShort || s.cash)} cash, ${s.debtUsd ? big(s.debtUsd) + ' debt' : 'no borrowing reported'}</b></div><div><span>Since 11 Dec</span>${pctTxt(since(s))}</div><div class="w"><span>Latest results</span><b>${esc(s.res)}</b></div></div>
+<div class="kv"><div><span>Market value, live</span><b>${big(mcUSD(s))}</b></div>${s.ipo ? `<div><span>Vs $${s.ipo} IPO price</span><b>${sign((price(s) / s.ipo - 1) * 100)}%</b></div>` : `<div><span>Vs $${s.hi52.toLocaleString('en-US', { minimumFractionDigits: s.hi52 % 1 ? 2 : 0, maximumFractionDigits: 2 })} 52-week high</span><b>${sign((price(s) / s.hi52 - 1) * 100)}%</b></div>`}<div><span>Cash and debt</span><b>${esc(s.cashShort || s.cash)} cash, ${s.debtUsd ? big(s.debtUsd) + ' debt' : 'no borrowing reported'}</b></div><div><span>Since 11 Dec</span>${pctTxt(since(s))}</div>${s.coin ? `<div><span>Its ${s.held >= 1e6 ? (s.held / 1e6).toFixed(2) + 'm' : (s.held / 1e3).toFixed(1) + 'k'} ${esc(s.coin)}, live</span><b>${big(coinUSD(s))}</b></div><div><span>mNAV (value ÷ coins)</span><b>${esc(metric(s).h)}</b></div>` : ''}<div class="w"><span>${s.coin ? 'Latest holdings' : 'Latest results'}</span><b>${esc(s.res)}</b></div></div>
 <div class="gl">${tokBtns(s)}<button type="button" class="btn gh" data-s="${s.t}">Full profile and chart</button>${s.web ? out(s.web, 'Official website') : ''}</div>${caBox(s)}</div>`; }).join('');
 }
 

@@ -38,5 +38,12 @@ Finished files are kept in the private R2 bucket `prenet-media`, folder `posts/`
    live page in the gold phone. TikTok-safe as is: no money, team-building or structure words. Covers: `p02/cover/cover.html?v=916|pin|yt`.
    Renders from the files (`BASE=file://$PWD`, render.js allows file access), no server needed.
 
+3. **p03 "130,000+ Members In 24 Days" (14 Dec 2026, MTG: "Animate this like you did the other one"):** PRENET's own poster (`p03/stage/poster.jpg`),
+   kept whole and brought to life, 15 s: fireworks at the top corners, 130,000+ lands with the counter and ding, each line punches in with its
+   own sound, gold shines, the robot's eyes glow, the city lights on the globe twinkle, the prelaunch banner breathes. Frame 0 is the whole
+   poster (the preview). `?v=916` (1080x1920, hook "Still Free To Join. Still Early." above, the pill and two pointing fingers below) and
+   `?v=45` (1080x1350, the poster alone): `Q='?v=45' VH=1350 FR=frames45 node render.js p03 all 6`. Files on R2 (`prenet-media/posts/`,
+   public copies in bitcoinwealth-media `downloads/prenet-posts/`).
+
 Next ideas, in order: the old way vs the PRENET way ("every new company makes you start from zero"); South Africa #2 (country
 pride, then Nigeria, the Philippines); what PRENET is and is NOT; spillover is real (Binary 15 vs 13 referred); inside the back office (32 languages, team broadcast, live counter). Vary the format every time.

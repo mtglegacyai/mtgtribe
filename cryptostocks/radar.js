@@ -90,6 +90,7 @@ function metric(s) {
   }
   if (s.coin) { const cv = coinUSD(s); return { l: 'BTC held vs value', v: cv / mc, h: (cv / mc).toFixed(2) + 'x market value' }; }
   if (s.cost) { const b = coinPx('BTC'); return { l: 'All-in cost per BTC', v: s.cost / b, h: '$' + s.cost.toLocaleString('en-US') + ' (' + Math.round((s.cost / b - 1) * 100) + '% above BTC)' }; }
+  if (s.hi52 && !s.ipo) { const v = (price(s) / s.hi52 - 1) * 100; return { l: 'Vs 52-week high', v, h: sign(v) + '%' }; }
   if (s.ipo) { const v = (price(s) / s.ipo - 1) * 100; return { l: 'Vs IPO price', v, h: sign(v) + '%' }; }
   if (s.flags.includes('profit')) return { l: 'Q3 2026', v: 1, h: 'Profitable' };
   if (s.flags.includes('loss')) return { l: 'Q3 2026', v: -1, h: 'Loss-making' };
@@ -286,6 +287,7 @@ function tokNow(s) {
   return { p, ch: l ? l.ch : null, gap: p != null && sp ? (p / sp - 1) * 100 : null };
 }
 const gapTxt = (g) => (g == null ? 'n/a' : (g >= 0 ? '+' : '−') + Math.abs(g).toFixed(1) + '%');
+const caBox = (s) => s.tok.ca ? `<div class="ca"><span>Official ${esc(s.tok.t)} contract (BNB Chain)</span><code>${esc(s.tok.ca)}</code><div class="gl"><button type="button" class="btn gh" data-copy="${esc(s.tok.ca)}" data-label="Copy contract" data-done="Copied">Copy contract</button>${out('https://bscscan.com/token/' + s.tok.ca, 'Check on BscScan')}</div><p>Tokens with the same name made by others exist. Buy on Binance, or check this address before you buy anywhere else.</p></div>` : '';
 const tokBtns = (s) => out(s.tok.trade, `Trade ${s.tok.t} on ${s.tok.on}`, 'btn') + out(s.tok.join, `Open a ${s.tok.on} account`, 'btn gh', true);
 function tokenized() {
   const el = $('#tokcards'); if (!el) return;
@@ -294,8 +296,8 @@ function tokenized() {
 <div class="tw"><div><small>The real share, ${esc(s.t)} (${esc(s.x)})</small><div class="pz">${money(price(s), S.ccy, 2)}</div>${pctPill(day(s))} <small style="display:inline">${sl ? 'last trade ' + new Date(sl.t * 1000).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }) : 'research price'}</small></div>
 <div class="gap"><span>Token vs share<b>${gapTxt(k.gap)}</b>1 token = 1 share</span></div>
 <div class="tk"><small>The token, ${esc(s.tok.t)} (${esc(s.tok.on)}, 24/7)</small><div class="pz">${k.p == null ? 'n/a' : money(k.p, S.ccy, 2)}</div>${pctPill(k.ch)} <small style="display:inline">on ${esc(s.tok.on)} since ${esc(s.tok.since)}</small></div></div>
-<div class="kv"><div><span>Market value, live</span><b>${big(mcUSD(s))}</b></div><div><span>Vs $${s.ipo} IPO price</span><b>${sign((price(s) / s.ipo - 1) * 100)}%</b></div><div><span>Cash and debt</span><b>${esc(s.cashShort || s.cash)} cash, ${s.debtUsd ? big(s.debtUsd) + ' debt' : 'no borrowing reported'}</b></div><div><span>Since 11 Dec</span>${pctTxt(since(s))}</div><div class="w"><span>Latest results</span><b>${esc(s.res)}</b></div></div>
-<div class="gl">${tokBtns(s)}<button type="button" class="btn gh" data-s="${s.t}">Full profile and chart</button>${s.web ? out(s.web, 'Official website') : ''}</div></div>`; }).join('');
+<div class="kv"><div><span>Market value, live</span><b>${big(mcUSD(s))}</b></div>${s.ipo ? `<div><span>Vs $${s.ipo} IPO price</span><b>${sign((price(s) / s.ipo - 1) * 100)}%</b></div>` : `<div><span>Vs $${s.hi52.toLocaleString('en-US')} 52-week high</span><b>${sign((price(s) / s.hi52 - 1) * 100)}%</b></div>`}<div><span>Cash and debt</span><b>${esc(s.cashShort || s.cash)} cash, ${s.debtUsd ? big(s.debtUsd) + ' debt' : 'no borrowing reported'}</b></div><div><span>Since 11 Dec</span>${pctTxt(since(s))}</div><div class="w"><span>Latest results</span><b>${esc(s.res)}</b></div></div>
+<div class="gl">${tokBtns(s)}<button type="button" class="btn gh" data-s="${s.t}">Full profile and chart</button>${s.web ? out(s.web, 'Official website') : ''}</div>${caBox(s)}</div>`; }).join('');
 }
 
 function miners() {
@@ -423,7 +425,7 @@ ${chart}
 <div class="ds"><h3>What it does</h3><p>${esc(s.what)}</p></div>
 <div class="ds up2"><h3>What could lift it</h3><ul>${s.up.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
 <div class="ds dn2"><h3>What could sink it</h3><ul>${s.down.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-<div class="ds" id="dbuy"><h3>Buy ${esc(s.t)} from South Africa</h3><p>${esc(buyHow(s))}</p><div class="gl">${s.tok ? tokBtns(s) : ''}${(s.guide || []).map((g, i) => linkBtn(g, i ? 'btn gh' : 'btn')).join('')}${plats(s).map(([n, u], i) => out(u, 'Open ' + n, i || s.guide || s.tok ? 'btn gh' : 'btn')).join('')}<button type="button" class="btn gh" data-copy="${esc(s.t)}">Copy ticker ${esc(s.t)}</button><a class="btn gh" href="#buy">Costs, tax and every step</a></div></div>
+<div class="ds" id="dbuy"><h3>Buy ${esc(s.t)} from South Africa</h3><p>${esc(buyHow(s))}</p><div class="gl">${s.tok ? tokBtns(s) : ''}${(s.guide || []).map((g, i) => linkBtn(g, i ? 'btn gh' : 'btn')).join('')}${plats(s).map(([n, u], i) => out(u, 'Open ' + n, i || s.guide || s.tok ? 'btn gh' : 'btn')).join('')}<button type="button" class="btn gh" data-copy="${esc(s.t)}">Copy ticker ${esc(s.t)}</button><a class="btn gh" href="#buy">Costs, tax and every step</a></div>${s.tok ? caBox(s) : ''}</div>
 <div class="ds"><h3>Sources</h3><div class="srcs">${s.web ? `<a href="${esc(s.web)}" target="_blank" rel="noopener">Official website</a>` : ''}${s.src.map(([n, u]) => `<a href="${esc(u)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${esc(n)}</a>`).join('')}<a href="https://finance.yahoo.com/quote/${encodeURIComponent(s.y)}/" target="_blank" rel="noopener">Live quote</a></div></div>
 <p class="cap">General information, not a recommendation. Market value uses the 11 Dec 2026 share count.</p>`;
 }
@@ -477,7 +479,7 @@ function schedule() { clearInterval(S.timer); S.timer = setInterval(() => { if (
 document.addEventListener('click', (e) => {
   if (e.target.closest('a[href]')) return;      /* links always go where they point */
   const j = e.target.closest('[data-jump]'); if (j) { const t = document.getElementById(j.dataset.jump); if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
-  const cp = e.target.closest('[data-copy]'); if (cp) { const t = cp.dataset.copy, done = () => { cp.textContent = 'Copied ' + t; setTimeout(() => { cp.textContent = 'Copy ticker ' + t; }, 2000); }; if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, done); else done(); return; }
+  const cp = e.target.closest('[data-copy]'); if (cp) { const t = cp.dataset.copy, done = () => { cp.textContent = cp.dataset.done || 'Copied ' + t; setTimeout(() => { cp.textContent = cp.dataset.label || 'Copy ticker ' + t; }, 2000); }; if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, done); else done(); return; }
   const st = e.target.closest('[data-s]'); if (st) { e.preventDefault(); openStock(st.dataset.s); return; }
   const g = e.target.closest('[data-g]'); if (g) { S.grp = g.dataset.g; chipsInit(); screener(); return; }
   const f = e.target.closest('[data-f]'); if (f) { S.flt = S.flt === f.dataset.f ? '' : f.dataset.f; chipsInit(); screener(); return; }

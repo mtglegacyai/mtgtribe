@@ -23,3 +23,12 @@ first was the closest likeness: `mtg-executive-office-look.jpg`). It was animate
 Overlay: the name tag "MTG 👑 | Your Digital Architect" at the top for the first 6 s, captions over the desk (y 1560, Manrope 800, white with a
 thin outline, gold key words), the CTA over the desk from 34.45 s (captions off then). File: PRENET-UGC-PhD-Executive-Office-9x16.mp4.
 For the next premium videos, use the same still with `create_video_from_image`.
+
+## Version 3 (MTG, 16 Dec 2026: "Not approved, my face looks roundish ... My left hand repeats the same movement way too many times")
+
+Lesson: **never remix MTG's face into a new still** (`create_look_remix` redraws the face: rounder, not his) and **never prompt for hand
+gestures** (Avatar 6 loops the same movement). Use his approved look 31b9f6af40d5d3878589f987658bcf64 as it is: 1:1 render, Avatar 6 Pro with
+`motion_expressiveness: less` and a calm prompt (hands low, out of frame, no looping gestures), the same V3 take. The 9:16 frame is built by
+`comp.sh`: the square in the middle, the ceiling extended 300 px above (his top rows stretched and softened: seamless), and below him a smooth
+fade into deep navy (#0a1128, `shade.png`), where the captions and the closing button sit, clear of his face and body. The name tag sits on the
+ceiling. File: PRENET-UGC-PhD-Approved-Face-9x16.mp4. The 2nd version (the remixed office still) is not approved: do not reuse it.

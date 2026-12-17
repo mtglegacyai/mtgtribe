@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://quotes.mtgtribe.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/cryptostocks/radar.css?v=3">
+<link rel="stylesheet" href="/cryptostocks/radar.css?v=7">
 <script>if(location.protocol==='http:'&&location.hostname==='mtgtribe.com')location.replace('https:'+location.href.slice(5));</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mtgtribe.com/cryptostocks/#webpage","url":"https://mtgtribe.com/cryptostocks/","name":"Crypto Stocks Radar","description":"Live dashboard of small listed crypto companies: AI miners, exchanges, crypto treasury companies and the JSE option, with live prices, market values, warning signs and how to buy from South Africa.","inLanguage":"en-ZA","isPartOf":{"@type":"WebSite","name":"MTG TRIBE","url":"https://mtgtribe.com/"},"author":{"@type":"Person","name":"MTG","url":"https://mtgtribe.com/"},"dateModified":"2026-12-12","hasPart":{"@type":"Article","headline":"Bear Market Shrinks Crypto Stocks, Not Their Risks","url":"https://mtgtribe.com/cryptostocks/report/"}}]}</script>
 </head>
@@ -89,7 +89,7 @@
 <section class="view" id="v-screener" data-t="Screener" data-sub="Every company, sorted your way" hidden>
  <div class="tools">
   <label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search a name or ticker" autocomplete="off" aria-label="Search a name or ticker"></label>
-  <label class="sel">Sort <select id="sort" aria-label="Sort by"><option value="mc">Market value</option><option value="ch">Latest session</option><option value="si">Since 11 Dec</option><option value="m">Key number</option><option value="n">Name</option></select></label>
+  <label class="sel">Sort <select id="sort" aria-label="Sort by"><option value="p">Price, cheapest first</option><option value="pd">Price, highest first</option><option value="mc">Market value</option><option value="ch">Latest session</option><option value="si">Since 11 Dec</option><option value="m">Key number</option><option value="n">Name</option></select></label>
  </div>
  <div class="chips" id="gchips" role="group" aria-label="Group"></div>
  <div class="chips" id="fchips" role="group" aria-label="Filter"></div>
@@ -103,8 +103,8 @@
 
 <!-- MINERS -->
 <section class="view" id="v-miners" data-t="AI miners" data-sub="Miners turning into AI landlords" hidden>
- <p class="intro">Plain bitcoin mining loses money at today's prices, so miners are renting their power connections and buildings to AI companies on 5 to 12 year contracts. Four small miners have signed deals with named tenants.</p>
- <div class="card"><h2>Signed AI contracts versus live market value</h2><p class="cap">Grey: market value now. Gold: signed contract value (striped: Digi Power X's phase 2, if it starts). Contract value is income spread over up to ten years, not profit.</p><div id="conchart"></div></div>
+ <p class="intro">Plain bitcoin mining loses money at today's prices, so miners are renting their power connections and buildings to AI companies on 5 to 12 year contracts. Four small miners have signed deals with named tenants. Added on 17 Dec 2026: nine larger AI infrastructure names (Core Scientific, Galaxy Digital, TeraWulf, Cipher Digital, Applied Digital, TSS, Hut 8, Nebius and CoreWeave), the builders and AI clouds the miners work with.</p>
+ <div class="card"><h2>Signed AI contracts versus live market value</h2><p class="cap">Grey: market value now. Gold: signed contract value (striped: Digi Power X's phase 2, if it starts). Each row is drawn to its own scale, so the bars compare a company with itself. Contract value is income spread over up to ten years, not profit.</p><div id="conchart"></div></div>
  <div class="card"><h2>Cost to mine one bitcoin versus the live price</h2><p class="cap" id="costcap"></p><div id="costchart"></div></div>
  <div class="pcards" id="g-miners"></div>
  <div class="notes">
@@ -151,6 +151,27 @@
   <div><h3>Cleanest balance sheets</h3><p>SharpLink and Hyperliquid Strategies have no debt and earn staking income of about $12m to $13m a quarter. Strive has no debt but pays 15% on its preferred shares.</p></div>
   <div><h3>Index pressure</h3><p>MSCI removed Strategy and Metaplanet from key indexes at the end of November 2026 under a new rule for companies with few operating assets, taking away a natural buyer.</p></div>
  </div>
+</section>
+
+<!-- TOKENIZED (MTG, 16 Dec 2026: "Add QNTB to the Crypto Stocks Radar"; "Add CRWVB ... too"; "add MUB and the contract addresses"; "add SNDKB with its contract"; "add MSTRB and BMNRB"; CRCLB, COINB, HOODB, WENB and easy copying; SECZB, NUB, SHAZB) -->
+<section class="view" id="v-tokenized" data-t="Tokenized stocks" data-sub="Real shares you can hold as tokens" hidden>
+ <p class="intro">A tokenized stock is a token that follows the price of one real share. On Binance they are called bStocks: you buy them with USDT, any hour of any day, from about $5. These companies are here for their tokens, which trade like crypto. Two hold crypto themselves: Strategy (MSTRB) holds the most bitcoin of any company and BitMine (BMNRB) the most Ether. Four are crypto businesses: Coinbase (COINB), the biggest US crypto exchange, Circle (CRCLB), the company behind USDC, Robinhood (HOODB), the trading app, and Securitize (SECZB), which turns real assets into tokens. Nubank (NUB) offers crypto to its 142 million customers, and SharonAI (SHAZB) rents out AI computing power. The others: Quantinuum (QNTB) builds quantum computers, CoreWeave (CRWVB), which began as an Ethereum miner, rents AI computing power, Micron (MUB) makes the memory chips AI needs, Sandisk (SNDKB) makes flash storage, and Wendy's (WENB) sells burgers. Each card shows the token's official contract: tokens with the same name made by others exist, so check the address before you buy outside Binance.</p>
+ <div id="tokcards"></div>
+ <div class="card" id="catable"></div>
+ <div class="card explain">
+  <div><h2>A bStock in one picture</h2>
+   <p>Think of a <b>coat-check ticket</b>. You hand your coat to the attendant and get a numbered ticket. The ticket is not the coat, but it stands for it and you can swap it back.</p>
+   <p>Here the coat is one real share (for example one CoreWeave share), kept by a regulated custodian in the US. The attendant is the issuer, BTech Holdings Limited (a Binance group company). Your ticket is the token (CRWVB), so its price follows the share one for one.</p>
+   <p class="stop"><b>Where the picture stops:</b> the ticket gives you no vote at the company, it is only as good as the issuer and the custodian, and it is only sold to people in eligible countries (never to US persons).</p>
+  </div>
+  <div class="tkt" aria-hidden="true"><div class="tk-a"><small>Kept in the US</small><b>1 CRWV share</b><span>Nasdaq, set hours</span></div><div class="tk-x">1 : 1</div><div class="tk-b"><small>In your Binance</small><b>1 CRWVB token</b><span>Binance, 24/7</span></div></div>
+ </div>
+ <div class="notes">
+  <div><h3>What you hold</h3><p>Binance says bStocks are certificates, "not stocks or shares", backed 1:1 by a US share held at a regulated custodian, with a daily Proof of Collateral. Converting between the share and the bStock is 1:1 with no conversion fee; normal trading fees apply.</p></div>
+  <div><h3>Who can buy</h3><p>bStocks are offered under a prospectus approved in Abu Dhabi (ADGM), never to US persons, and only in eligible countries. We could not confirm South Africa: search the token (QNTB or CRWVB) in your Binance app. If you can trade it, your country is eligible.</p></div>
+  <div><h3>Weekends and gaps</h3><p>The real share trades only while the Nasdaq is open. On weekends and at night the token keeps trading, so its price is people's best guess of the next opening price and can drift a little from the share.</p></div>
+ </div>
+ <p class="cap">Share price from the Nasdaq (it stays at the last close while the market is shut); token price from Binance via Yahoo Finance. General information, not a recommendation.</p>
 </section>
 
 <!-- ETFS -->
@@ -274,7 +295,7 @@
  <div class="db" id="db"></div>
 </aside>
 
-<script src="/cryptostocks/radar.js?v=5" defer></script>
+<script src="/cryptostocks/radar.js?v=13" defer></script>
 <script src="/assets/tribe/bottom-nav.js?v=1" defer></script>
 </body>
 </html>

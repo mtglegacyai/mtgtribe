@@ -33,7 +33,7 @@ def stereo(m, pan):   # pan -1..1, equal power
     a = (pan + 1) * np.pi / 4; return np.stack([m * np.cos(a), m * np.sin(a)], 1)
 
 # --- ocean: a deep, slow surf underneath and waves that swell, break and wash back. They break where the story lands.
-crash = sorted({0.9, HIT, (HIT + 18.6) / 2 - .4, 18.6 - .3, CTA, min(CTA + 4.4, T - 2.2)})
+crash = sorted(c for c in {0.9, HIT, (HIT + 18.6) / 2 - .4, 18.6 - .3, CTA, min(CTA + 4.4, T - 2.2)} if c < T - 1)   # short posts (p03, 15 s) drop the waves past the end
 def ocean():
     out = np.zeros((N, 2))
     for ch in range(2):   # distant surf, slightly different per ear

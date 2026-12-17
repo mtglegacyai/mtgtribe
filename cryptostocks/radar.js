@@ -17,6 +17,7 @@ const VIEWS = [
   ['miners', 'AI miners', '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>'],
   ['exchanges', 'Exchanges', '<path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/>'],
   ['treasury', 'Treasuries', '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>'],
+  ['tokenized', 'Tokenized', '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M15 6v12" stroke-dasharray="2 2"/><path d="M7 10h4M7 14h3"/>'],
   ['etfs', 'ETFs', '<path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>'],
   ['buy', 'Buy from SA', '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>'],
   ['risk', 'Risk check', '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/>'],
@@ -40,7 +41,7 @@ const WARN = [
 ];
 
 let D = null;
-const S = { q: {}, asOf: null, ok: null, ccy: store.get('ccy', 'USD'), view: 'overview', search: '', grp: 'all', flt: '', sort: 'mc', dir: -1, last: null, range: '1y', open: null, timer: null, busy: false, spark: {}, hist: {} };
+const S = { q: {}, asOf: null, ok: null, ccy: store.get('ccy', 'USD'), view: 'overview', search: '', grp: 'all', flt: '', sort: 'p', dir: 1, last: null, range: '1y', open: null, timer: null, busy: false, spark: {}, hist: {} };
 
 /* ---------- live numbers ---------- */
 const live = (y) => (S.q[y] && typeof S.q[y].p === 'number' ? S.q[y] : null);
@@ -53,8 +54,17 @@ const price = (s) => { const l = live(s.y); return l ? l.p : s.px; };
 const isLive = (s) => !!live(s.y);
 const day = (s) => { const l = live(s.y); return l && typeof l.ch === 'number' ? l.ch : null; };
 const since = (s) => (price(s) / s.px - 1) * 100;
+/* research date of a stock's price: 11 Dec 2026, or its own date (pxd) for the few added later without a confirmed 11 Dec close.
+   Those stay out of the "since 11 Dec" averages so every average starts from the same day. */
+const base = (s) => s.pxd || '11 Dec';
 const mcLocal = (s) => (s.mc / (s.px / unit(s))) * (price(s) / unit(s));
 const mcUSD = (s) => toUSD(mcLocal(s), s.cur);
+/* price of one share in US dollars, so shares in rand, yen, pence or HK$ compare fairly.
+   Every list on the page runs cheapest first (MTG, 17 Dec 2026: "from the cheapest ... to the most expensive one"). */
+const usdPx = (s) => toUSD(price(s) / unit(s), s.cur);
+const cheapFirst = (a, b) => usdPx(a) - usdPx(b);
+/* shares priced in HK$, yen, pence, C$ or rand also show their dollar price, so the cheapest-first order is easy to follow */
+const usdNote = (s) => (s.cur === 'USD' ? '' : `<small class="usd">about $${usdPx(s).toFixed(2)}</small>`);
 const coinUSD = (s) => { const p = coinPx(s.coin); return p && s.held ? p * s.held : null; };
 /* Peaks never go stale (MTG, 12 Dec 2026): the peak is the highest of the researched peak, the highest weekly close in
    the last 5 years (S.hist, read once from the price service) and the live price, so a new high shows as a new high. */
@@ -82,13 +92,14 @@ function metric(s) {
   if (s.contract) return { l: 'Signed contracts', v: s.contract / mc, t: 'x', h: (s.contract / mc).toFixed(1) + 'x market value' };
   if (s.parts) { const st = D.stocks.find((x) => x.t === s.parts.stake); const v = mcUSD(st) * s.parts.pct + coinPx(s.parts.coin) * s.parts.held; return { l: 'Holdings vs value', v: v / mc, h: (v / mc).toFixed(2) + 'x market value' }; }
   if (s.cashUsd) return { l: 'Cash vs value', v: s.cashUsd / mc, h: (s.cashUsd / mc).toFixed(2) + 'x market value' };
-  if (s.g === 'treasury' || s.g === 'jse') {
+  if (s.g === 'treasury' || s.g === 'jse' || (s.g === 'tokenized' && s.coin)) {
     if (s.mnavResearch) return { l: 'mNAV (research)', v: s.mnavResearch, h: s.mnavResearch.toFixed(2) + ' (research)' };
     const cv = coinUSD(s); if (!cv) return { l: 'mNAV', v: null, h: 'n/a' };
     const m = mc / cv; return { l: s.g === 'jse' ? 'Value vs its BTC' : 'mNAV', v: m, h: m.toFixed(2) + (s.g === 'jse' ? 'x its bitcoin' : '') };
   }
   if (s.coin) { const cv = coinUSD(s); return { l: 'BTC held vs value', v: cv / mc, h: (cv / mc).toFixed(2) + 'x market value' }; }
   if (s.cost) { const b = coinPx('BTC'); return { l: 'All-in cost per BTC', v: s.cost / b, h: '$' + s.cost.toLocaleString('en-US') + ' (' + Math.round((s.cost / b - 1) * 100) + '% above BTC)' }; }
+  if (s.hi52 && !s.ipo) { const v = (price(s) / s.hi52 - 1) * 100; return { l: 'Vs 52-week high', v, h: sign(v) + '%' }; }
   if (s.ipo) { const v = (price(s) / s.ipo - 1) * 100; return { l: 'Vs IPO price', v, h: sign(v) + '%' }; }
   if (s.flags.includes('profit')) return { l: 'Q3 2026', v: 1, h: 'Profitable' };
   if (s.flags.includes('loss')) return { l: 'Q3 2026', v: -1, h: 'Loss-making' };
@@ -120,7 +131,8 @@ function px(s, p = price(s)) {
 }
 const tags = (s) => s.flags.map((f) => FLAGS[f] ? `<span class="tag ${FLAGS[f][1]}">${FLAGS[f][0]}</span>` : '').join('');
 const list = () => D.stocks;
-const core = () => D.stocks.filter((s) => !s.ref);
+const core = () => D.stocks.filter((s) => !s.ref && s.g !== 'tokenized');   /* tokenized stocks are not crypto companies */
+const inGroup = (g) => (g === 'tokenized' ? D.stocks.filter((s) => s.tok) : core().filter((s) => s.g === g));
 /* outside links: official websites, platforms, exchanges (MTG, 12 Dec 2026: "make it easy to go to the buy page") */
 const PLAT = {
   ee: ['EasyEquities', 'https://www.easyequities.co.za/'],
@@ -141,10 +153,10 @@ function nav() {
   $('#snav').innerHTML = a(true);
   $('#tabs').innerHTML = a(false) + '<a href="/path-to-1/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/></svg>Coins: Path to $1</a>';
 }
-function count(k) { if (!D) return ''; if (k === 'screener') return D.stocks.length; if (D.groups[k]) return D.stocks.filter((s) => s.g === k).length; if (k === 'etfs') return D.etfs.length; return ''; }
+function count(k) { if (!D) return ''; if (k === 'screener') return D.stocks.length; if (k === 'tokenized') return D.stocks.filter((s) => s.tok).length; if (D.groups[k]) return D.stocks.filter((s) => s.g === k).length; if (k === 'etfs') return D.etfs.length; return ''; }
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
-  if (h.startsWith('s-')) { const t = h.slice(2).toUpperCase(); if (D && D.stocks.find((s) => s.t === t)) { openStock(t, false); return; } }
+  if (h.startsWith('s-')) { const t = h.slice(2).toUpperCase(), hit = D && D.stocks.find((s) => s.t === t || (s.tok && s.tok.t === t)); if (hit) { openStock(hit.t, false); return; } }
   if (S.open) closeStock(false);
   const alias = { coins: 'buy' }, v = VIEWS.some(([k]) => k === h) ? h : alias[h] || 'overview';
   S.view = v;
@@ -161,7 +173,7 @@ function route() {
 /* ---------- renderers ---------- */
 function renderAll() {
   if (!D) return;
-  focus(); overview(); screener(); miners(); exchanges(); treasury(); etfs(); buy(); risk(); research();
+  focus(); overview(); screener(); miners(); exchanges(); treasury(); tokenized(); etfs(); buy(); risk(); research();
   if (S.open) fillStock(S.open, true);
   ['USD', 'ZAR'].forEach((c) => $('#c-' + c.toLowerCase()).setAttribute('aria-pressed', S.ccy === c));
 }
@@ -213,7 +225,7 @@ function sparkSvg(j) {
 function overview() {
   const b = coinPx('BTC'), bl = live('BTC-USD');
   const cs = core(), ups = cs.filter((s) => day(s) > 0).length, dns = cs.filter((s) => day(s) < 0).length;
-  const avgSince = cs.reduce((a, s) => a + since(s), 0) / cs.length;
+  const same = cs.filter((s) => !s.pxd), avgSince = same.reduce((a, s) => a + since(s), 0) / same.length;
   $('#find').innerHTML = `${peakTxt('BTC', 'long')} ${S.ok ? `In the latest session, ${ups} of ${cs.length} small crypto stocks rose and ${dns} fell.` : 'Showing research prices until the live feed connects.'}`;
   const k = [];
   k.push(kpi('Bitcoin', money(b), bl ? pctPill(bl.ch) : '', peakTxt('BTC', 'short'), true));
@@ -228,13 +240,13 @@ function overview() {
   const row = (s) => `<button type="button" class="mvr" data-s="${s.t}"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${px(s)}</small></span>${pctPill(day(s))}</button>`;
   $('#movers').innerHTML = withDay.length ? `<div class="mcols"><div><h3>Up the most</h3><div class="mv">${withDay.slice(0, 4).map(row).join('')}</div></div><div><h3>Down the most</h3><div class="mv">${withDay.slice(-4).reverse().map(row).join('')}</div></div></div>` : '<p class="cap">Waiting for live prices.</p>';
 
-  const rows = Object.keys(D.groups).map((g) => { const m = cs.filter((s) => s.g === g); return [D.groups[g].n, m.reduce((a, s) => a + since(s), 0) / m.length]; });
+  const rows = Object.keys(D.groups).map((g) => { const m = inGroup(g).filter((s) => !s.pxd); return [D.groups[g].n, m.reduce((a, s) => a + since(s), 0) / m.length]; });
   rows.push(['Bitcoin', (b / coin('BTC').px - 1) * 100]);
   const mx = Math.max(5, ...rows.map((r) => Math.abs(r[1])));
   $('#since').innerHTML = `<div class="bars">${rows.map(([n, v]) => divBar(n, v, mx, n === 'Bitcoin')).join('')}</div>`;
 
   $('#groups').innerHTML = Object.entries(D.groups).map(([g, x]) => {
-    const m = cs.filter((s) => s.g === g), tot = m.reduce((a, s) => a + mcUSD(s), 0), dd = m.filter((s) => day(s) != null), av = dd.length ? dd.reduce((a, s) => a + day(s), 0) / dd.length : null;
+    const m = inGroup(g), tot = m.reduce((a, s) => a + mcUSD(s), 0), dd = m.filter((s) => day(s) != null), av = dd.length ? dd.reduce((a, s) => a + day(s), 0) / dd.length : null;
     return `<a class="grp" href="#${g === 'jse' ? 'buy' : g}"><h3>${esc(x.n)}</h3><p>${esc(x.line)}</p><div class="row"><span><b>${m.length}</b> ${m.length === 1 ? 'company' : 'companies'}</span><span><b>${big(tot)}</b> total</span><span>Day ${av == null ? 'n/a' : pctTxt(av)}</span><span class="go">Open</span></div></a>`;
   }).join('');
 
@@ -258,13 +270,13 @@ function divBar(n, v, mx, btc) {
 
 function screener() {
   const q = S.search.trim().toLowerCase();
-  let rows = list().filter((s) => (S.grp === 'all' || s.g === S.grp) && (!S.flt || s.flags.includes(S.flt)) && (!q || (s.n + ' ' + s.t + ' ' + s.y + ' ' + s.x).toLowerCase().includes(q)));
-  const key = { n: (s) => s.n.toLowerCase(), p: (s) => toUSD(price(s) / unit(s), s.cur), ch: (s) => day(s) ?? -1e9, si: since, mc: mcUSD, m: (s) => metric(s).v ?? -1e9 }[S.sort];
+  let rows = list().filter((s) => (S.grp === 'all' || (S.grp === 'tokenized' ? !!s.tok : s.g === S.grp)) && (!S.flt || s.flags.includes(S.flt)) && (!q || (s.n + ' ' + s.t + ' ' + s.y + ' ' + s.x + (s.tok ? ' ' + s.tok.t + ' ' + s.tok.n : '')).toLowerCase().includes(q)));
+  const key = { n: (s) => s.n.toLowerCase(), p: usdPx, ch: (s) => day(s) ?? -1e9, si: since, mc: mcUSD, m: (s) => metric(s).v ?? -1e9 }[S.sort];
   rows.sort((a, b) => { const x = key(a), y = key(b); return (x > y ? 1 : x < y ? -1 : 0) * (S.sort === 'n' ? -S.dir : S.dir); });
   $('#count').textContent = `${rows.length} of ${list().length} companies` + (S.ok ? '' : ' (research prices)');
   document.querySelectorAll('#tbl th').forEach((th) => { const b = th.querySelector('button'); if (b && b.dataset.k === S.sort) th.setAttribute('aria-sort', (S.sort === 'n' ? -S.dir : S.dir) > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); });
-  $('#rows').innerHTML = rows.map((s) => { const m = metric(s); return `<tr data-s="${s.t}" tabindex="0"><td class="co"><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)} · ${esc(D.groups[s.g].n)}</small></td><td class="r"><b>${px(s)}</b>${isLive(s) ? '' : '<br><small class="mu">research</small>'}</td><td class="r">${pctPill(day(s))}</td><td class="r">${pctTxt(since(s))}</td><td class="r"><b>${big(mcUSD(s))}</b></td><td class="km"><b>${esc(m.h)}</b><small>${esc(m.l)}</small></td><td>${tags(s)}</td></tr>`; }).join('') || '<tr><td colspan="7" class="mu">No company matches. Clear the search or the filters.</td></tr>';
-  $('#mcards').innerHTML = rows.map((s) => { const m = metric(s); return `<button type="button" class="sc" data-s="${s.t}"><div class="t"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)}</small></span><span class="pr"><b>${px(s)}</b><br>${pctPill(day(s))}</span></div><div class="st"><div><span>Market value</span><b>${big(mcUSD(s))}</b></div><div><span>Since 11 Dec</span>${pctTxt(since(s))}</div><div><span>${esc(m.l)}</span><b>${esc(m.h)}</b></div></div><div>${tags(s)}</div></button>`; }).join('') || '<p class="cap">No company matches. Clear the search or the filters.</p>';
+  $('#rows').innerHTML = rows.map((s) => { const m = metric(s); return `<tr data-s="${s.t}" tabindex="0"><td class="co"><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)} · ${esc(D.groups[s.g].n)}</small></td><td class="r"><b>${px(s)}</b>${usdNote(s)}${isLive(s) ? '' : '<br><small class="mu">research</small>'}</td><td class="r">${pctPill(day(s))}</td><td class="r">${pctTxt(since(s))}${s.pxd ? `<br><small class="mu">since ${esc(s.pxd)}</small>` : ''}</td><td class="r"><b>${big(mcUSD(s))}</b></td><td class="km"><b>${esc(m.h)}</b><small>${esc(m.l)}</small></td><td>${tags(s)}</td></tr>`; }).join('') || '<tr><td colspan="7" class="mu">No company matches. Clear the search or the filters.</td></tr>';
+  $('#mcards').innerHTML = rows.map((s) => { const m = metric(s); return `<button type="button" class="sc" data-s="${s.t}"><div class="t"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)}</small></span><span class="pr"><b>${px(s)}</b><br>${pctPill(day(s))}${usdNote(s)}</span></div><div class="st"><div><span>Market value</span><b>${big(mcUSD(s))}</b></div><div><span>Since ${esc(base(s))}</span>${pctTxt(since(s))}</div><div><span>${esc(m.l)}</span><b>${esc(m.h)}</b></div></div><div>${tags(s)}</div></button>`; }).join('') || '<p class="cap">No company matches. Clear the search or the filters.</p>';
 }
 function chipsInit() {
   const g = [['all', 'All']].concat(Object.entries(D.groups).map(([k, v]) => [k, v.n]));
@@ -275,19 +287,43 @@ function chipsInit() {
 
 function pcard(s, extra = '') {
   const m = metric(s);
-  return `<button type="button" class="pc${s.feature ? ' feat' : ''}" data-s="${s.t}">${s.feature ? '<span class="fx">In focus</span>' : ''}<div class="t"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)}${s.since ? ' · ' + esc(s.since) : ''}</small></span><span class="pr"><b>${px(s)}</b><br>${pctPill(day(s))}</span></div><p>${esc(s.what)}</p>${extra}<div>${tags(s)}</div><div class="st"><div><span>Market value</span><b>${big(mcUSD(s))}</b></div><div><span>Since 11 Dec</span>${pctTxt(since(s))}</div><div><span>${esc(m.l)}</span><b>${esc(m.h)}</b></div></div><span class="more">Full profile</span></button>`;
+  return `<button type="button" class="pc${s.feature ? ' feat' : ''}" data-s="${s.t}">${s.feature ? '<span class="fx">In focus</span>' : ''}<div class="t"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)}${s.since ? ' · ' + esc(s.since) : ''}</small></span><span class="pr"><b>${px(s)}</b><br>${pctPill(day(s))}${usdNote(s)}</span></div><p>${esc(s.what)}</p>${extra}<div>${tags(s)}</div><div class="st"><div><span>Market value</span><b>${big(mcUSD(s))}</b></div><div><span>Since ${esc(base(s))}</span>${pctTxt(since(s))}</div><div><span>${esc(m.l)}</span><b>${esc(m.h)}</b></div></div><span class="more">Full profile</span></button>`;
+}
+
+/* tokenized stocks: the real share and its token side by side, live (MTG, 16 Dec 2026) */
+function tokNow(s) {
+  const l = s.tok.y ? live(s.tok.y) : null, p = l ? l.p : null, sp = price(s);
+  return { p, ch: l ? l.ch : null, gap: p != null && sp ? (p / sp - 1) * 100 : null };
+}
+const gapTxt = (g) => (g == null ? 'n/a' : Math.abs(g) < 0.05 ? '0.0%' : (g > 0 ? '+' : '−') + Math.abs(g).toFixed(1) + '%');
+const caBtn = (ca) => `<button type="button" class="cacode" data-copy="${esc(ca)}" data-label="${esc(ca)}" data-done="Copied ✔️" aria-label="Copy contract ${esc(ca)}">${esc(ca)}</button>`;
+const caBox = (s) => s.tok.ca ? `<div class="ca"><span>Official ${esc(s.tok.t)} contract (BNB Chain)</span>${caBtn(s.tok.ca)}<div class="gl"><button type="button" class="btn gh" data-copy="${esc(s.tok.ca)}" data-label="Copy contract" data-done="Copied">Copy contract</button>${out('https://bscscan.com/token/' + s.tok.ca, 'Check on BscScan')}</div><p>Tokens with the same name made by others exist. Buy on Binance, or check this address before you buy anywhere else.</p></div>` : '';
+const tokBtns = (s) => out(s.tok.trade, `Trade ${s.tok.t} on ${s.tok.on}`, 'btn') + out(s.tok.join, `Open a ${s.tok.on} account`, 'btn gh', true);
+/* coin holders first, then crypto businesses, then the rest */
+const tokOrder = () => D.stocks.filter((s) => s.tok).map((s, i) => [s.coin ? 0 : s.cryptoBiz ? 1 : 2, i, s]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
+function tokenized() {
+  const el = $('#tokcards'); if (!el) return;
+  const ts = tokOrder().filter((s) => s.tok.ca);
+  $('#catable').innerHTML = `<h2>All official contracts (BNB Chain)</h2><p class="cap">Tap an address to copy it. Each one was checked on the blockchain: it belongs to Binance's official bStocks family. Tokens with the same name made by others exist, so paste the address in your wallet rather than searching by name.</p><div class="calist">${ts.map((s) => `<div><b>${esc(s.tok.t)}<small>${esc(s.n)}</small></b>${caBtn(s.tok.ca)}<div class="gl">${out('https://bscscan.com/token/' + s.tok.ca, 'BscScan')}</div></div>`).join('')}</div>`;
+  el.innerHTML = tokOrder().map((s) => { const k = tokNow(s), sl = live(s.y);
+    return `<div class="card"><h2>${esc(s.n)}: ${esc(s.tok.t)} on ${esc(s.tok.on)}</h2><p class="cap">${esc(s.focus || s.what)}</p>
+<div class="tw"><div><small>The real share, ${esc(s.t)} (${esc(s.x)})</small><div class="pz">${money(price(s), S.ccy, 2)}</div>${pctPill(day(s))} <small style="display:inline">${sl ? 'last trade ' + new Date(sl.t * 1000).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }) : 'research price'}</small></div>
+<div class="gap"><span>Token vs share<b>${s.tok.y ? gapTxt(k.gap) : 'on Binance'}</b>1 token = 1 share</span></div>
+<div class="tk"><small>The token, ${esc(s.tok.t)} (${esc(s.tok.on)}, 24/7)</small>${s.tok.y ? `<div class="pz">${k.p == null ? 'n/a' : money(k.p, S.ccy, 2)}</div>${pctPill(k.ch)} <small style="display:inline">on ${esc(s.tok.on)} since ${esc(s.tok.since)}</small>` : `<div class="pz" style="font-size:22px">Price on ${esc(s.tok.on)}</div><small>No reliable live feed for this token: check its price on ${esc(s.tok.on)}. 1 token follows 1 share.</small>`}</div></div>
+<div class="kv"><div><span>Market value, live</span><b>${big(mcUSD(s))}</b></div>${s.ipo ? `<div><span>Vs $${s.ipo} IPO price</span><b>${sign((price(s) / s.ipo - 1) * 100)}%</b></div>` : `<div><span>Vs $${s.hi52.toLocaleString('en-US', { minimumFractionDigits: s.hi52 % 1 ? 2 : 0, maximumFractionDigits: 2 })} 52-week high</span><b>${sign((price(s) / s.hi52 - 1) * 100)}%</b></div>`}${s.cash ? `<div><span>${s.debtUsd === undefined ? 'Cash' : 'Cash and debt'}</span><b>${esc(s.cashShort || s.cash)} cash${s.debtUsd > 0 ? ', ' + big(s.debtUsd) + ' debt' : s.debtUsd === 0 ? ', no borrowing' : ''}</b></div>` : ''}<div><span>Since 11 Dec</span>${pctTxt(since(s))}</div>${s.coin ? `<div><span>Its ${s.held >= 1e6 ? (s.held / 1e6).toFixed(2) + 'm' : (s.held / 1e3).toFixed(1) + 'k'} ${esc(s.coin)}, live</span><b>${big(coinUSD(s))}</b></div><div><span>mNAV (value ÷ coins)</span><b>${esc(metric(s).h)}</b></div>` : ''}<div class="w"><span>${s.coin ? 'Latest holdings' : 'Latest results'}</span><b>${esc(s.res)}</b></div></div>
+<div class="gl">${tokBtns(s)}<button type="button" class="btn gh" data-s="${s.t}">Full profile and chart</button>${s.web ? out(s.web, 'Official website') : ''}</div>${caBox(s)}</div>`; }).join('');
 }
 
 function miners() {
   const ms = D.stocks.filter((s) => s.g === 'miners');
   const c = ms.filter((s) => s.contract).sort((a, b) => b.contract / mcUSD(b) - a.contract / mcUSD(a));
-  const mx = Math.max(...c.map((s) => Math.max(s.contract2 || s.contract, mcUSD(s))));
-  $('#conchart').innerHTML = `<div class="cb">${c.map((s) => { const mc = mcUSD(s); return `<div><div class="lb"><span><b>${esc(s.n)}</b> <small class="mu">${s.t}</small></span><span class="mult">${(s.contract / mc).toFixed(1)}x</span></div><div class="hb"><i class="mc" style="width:${mc / mx * 100}%"></i></div><small>Market value ${big(mc)}</small><div class="hb" style="margin-top:6px">${s.contract2 ? `<i class="ex" style="width:${s.contract2 / mx * 100}%"></i>` : ''}<i class="ct" style="width:${s.contract / mx * 100}%"></i></div><small>Signed: ${big(s.contract)}${s.contract2 ? ' (up to ' + big(s.contract2) + ' if phase 2 starts)' : ''}. ${esc(s.contractNote)}</small></div>`; }).join('')}</div>`;
+  /* each row has its own scale (17 Dec 2026): CoreWeave's $132bn backlog would shrink the small miners' bars to nothing on one shared scale */
+  $('#conchart').innerHTML = `<div class="cb">${c.map((s) => { const mc = mcUSD(s), mx = Math.max(s.contract2 || s.contract, mc); return `<div><div class="lb"><span><b>${esc(s.n)}</b> <small class="mu">${s.t}</small></span><span class="mult">${(s.contract / mc).toFixed(1)}x</span></div><div class="hb"><i class="mc" style="width:${mc / mx * 100}%"></i></div><small>Market value ${big(mc)}</small><div class="hb" style="margin-top:6px">${s.contract2 ? `<i class="ex" style="width:${s.contract2 / mx * 100}%"></i>` : ''}<i class="ct" style="width:${s.contract / mx * 100}%"></i></div><small>Signed: ${big(s.contract)}${s.contract2 ? ' (up to ' + big(s.contract2) + ' if phase 2 starts)' : ''}. ${esc(s.contractNote)}</small></div>`; }).join('')}</div>`;
   const b = coinPx('BTC'), avg = 75500, lo = 0, hi = 100000, pos = (v) => Math.max(1, Math.min(99, (v - lo) / (hi - lo) * 100));
   const marks = [[42100, 'American Bitcoin', 'b'], [59204, 'Cango cash cost', 't'], [75500, 'Listed miners avg', 'b'], [90681, 'Cango all-in', 't']];
   $('#costcap').innerHTML = `Bitcoin at <b>${money(b, 'USD')}</b> is <b class="${b < avg ? 'dn' : 'up'}">${Math.abs((b / avg - 1) * 100).toFixed(0)}% ${b < avg ? 'below' : 'above'}</b> the average cash cost of listed miners (about $75,500 in Q2 2026). That is why plain mining loses money and AI rent matters.`;
   $('#costchart').innerHTML = `<div class="scale"><div class="ax"></div>${marks.map(([v, n, p]) => `<div class="mk ${p}" style="left:${pos(v)}%"><span><b>$${(v / 1000).toFixed(1)}k</b>${n}</span></div>`).join('')}<div class="mk now t" style="left:${pos(b)}%"><span><b>Live BTC $${(b / 1000).toFixed(1)}k</b></span></div></div>`;
-  $('#g-miners').innerHTML = ms.sort((a, b) => mcUSD(b) - mcUSD(a)).map((s) => pcard(s)).join('');
+  $('#g-miners').innerHTML = ms.sort(cheapFirst).map((s) => pcard(s)).join('');
 }
 
 function exchanges() {
@@ -295,7 +331,7 @@ function exchanges() {
   const ip = xs.filter((s) => s.ipo).map((s) => [s, (price(s) / s.ipo - 1) * 100]).sort((a, b) => b[1] - a[1]);
   const lo = Math.min(-100, ...ip.map((x) => x[1])), hi = Math.max(50, ...ip.map((x) => x[1])), z = -lo / (hi - lo) * 100;
   $('#ipochart').innerHTML = `<div class="bars">${ip.map(([s, v]) => { const w = Math.abs(v) / (hi - lo) * 100, l = v >= 0 ? z : z - w; return `<button type="button" class="br" data-s="${s.t}" style="background:none;border:0;padding:0;text-align:left;width:100%"><div class="lb"><span><b>${esc(s.n)}</b> <small class="mu">${s.t} · IPO ${px(s, s.ipo)}, now ${px(s)}${s.ref ? ' · reference' : ''}</small></span>${pctTxt(v)}</div><div class="dv"><div class="in"><span class="z" style="left:${z}%"></span><i class="${v >= 0 ? 'up' : 'dn'}" style="left:${l}%;width:${Math.max(w, .6)}%"></i></div></div></button>`; }).join('')}</div>`;
-  $('#g-exchanges').innerHTML = xs.sort((a, b) => (a.ref - b.ref) || mcUSD(b) - mcUSD(a)).map((s) => pcard(s, s.res ? `<p class="mu" style="font-size:13px">${esc(s.res)}</p>` : '')).join('');
+  $('#g-exchanges').innerHTML = xs.sort(cheapFirst).map((s) => pcard(s, s.res ? `<p class="mu" style="font-size:13px">${esc(s.res)}</p>` : '')).join('');
 }
 
 function treasury() {
@@ -309,11 +345,12 @@ function treasury() {
   }).join('')}</div>`;
   const below = r.filter((x) => x[1] < 1).length;
   $('#mnavcap').innerHTML = `Market value divided by coins held times the live coin price. The light line marks 1.0. <b>${below} of ${r.length}</b> trade below the value of their coins right now. Red: debt is larger than the coins.`;
-  $('#g-treasury').innerHTML = ts.sort((a, b) => (b.feature ? 1 : 0) - (a.feature ? 1 : 0) || mcUSD(b) - mcUSD(a)).map((s) => pcard(s, `<p class="mu" style="font-size:13px">${s.held.toLocaleString('en-US')} ${esc(s.coin)} (${esc(s.heldDate)}). ${esc(s.debt)}</p>`)).join('');
+  $('#g-treasury').innerHTML = ts.sort((a, b) => (b.feature ? 1 : 0) - (a.feature ? 1 : 0) || cheapFirst(a, b)).map((s) => pcard(s, `<p class="mu" style="font-size:13px">${s.held.toLocaleString('en-US')} ${esc(s.coin)} (${esc(s.heldDate)}). ${esc(s.debt)}</p>`)).join('');
 }
 
 function etfs() {
-  $('#g-etfs').innerHTML = D.etfs.map((e) => { const l = live(e.t); return `<div class="pc etf" style="cursor:default"><div class="t"><span><b>${esc(e.t)}</b><small>${esc(e.n)}</small></span><span class="pr"><b>${l ? '$' + l.p.toFixed(2) : 'n/a'}</b><br>${pctPill(l ? l.ch : null)}</span></div><p>${esc(e.holds)}</p><div class="st"><div><span>Yearly fee</span><b>${esc(e.fee)}</b></div><div style="grid-column:span 2"><span>2026 data point</span><b style="font-size:13.5px">${esc(e.pt)}</b></div></div><div class="eb2">${e.web ? out(e.web, 'Fund website') : ''}${out(PLAT.ee[1], 'Buy on EasyEquities')}${out(PLAT.ib[1], 'Interactive Brokers')}</div><a class="more" href="https://finance.yahoo.com/quote/${encodeURIComponent(e.t)}/" target="_blank" rel="noopener">Live quote on Yahoo Finance</a></div>`; }).join('');
+  const ep = (e) => { const l = live(e.t); return l ? l.p : Infinity; };
+  $('#g-etfs').innerHTML = D.etfs.slice().sort((a, b) => ep(a) - ep(b)).map((e) => { const l = live(e.t); return `<div class="pc etf" style="cursor:default"><div class="t"><span><b>${esc(e.t)}</b><small>${esc(e.n)}</small></span><span class="pr"><b>${l ? '$' + l.p.toFixed(2) : 'n/a'}</b><br>${pctPill(l ? l.ch : null)}</span></div><p>${esc(e.holds)}</p><div class="st"><div><span>Yearly fee</span><b>${esc(e.fee)}</b></div><div style="grid-column:span 2"><span>2026 data point</span><b style="font-size:13.5px">${esc(e.pt)}</b></div></div><div class="eb2">${e.web ? out(e.web, 'Fund website') : ''}${out(PLAT.ee[1], 'Buy on EasyEquities')}${out(PLAT.ib[1], 'Interactive Brokers')}</div><a class="more" href="https://finance.yahoo.com/quote/${encodeURIComponent(e.t)}/" target="_blank" rel="noopener">Live quote on Yahoo Finance</a></div>`; }).join('');
 }
 
 const ROUTES = [
@@ -377,6 +414,7 @@ function closeStock(push = true) {
   if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
 function buyHow(s) {
+  if (s.tok) return `Two ways. The token: ${s.tok.t} on ${s.tok.on} with USDT, 24/7, if your country is eligible (never US persons). The real share: ${s.t} through an EasyEquities USD account (if it is missing, use the share request form) or Interactive Brokers, with the W-8BEN filled in first and a limit order.`;
   if (s.g === 'jse') return 'Any JSE broker, in rand (no offshore allowance used). Use a limit order: only a few thousand shares trade a week. Confirm the share code on SENS first.';
   if (/Hong Kong/.test(s.x)) return 'Hong Kong shares: access from South Africa was not confirmed for any route in our research. Check with Interactive Brokers inside the account.';
   if (/TSX Venture|Tokyo|London/.test(s.x)) return 'Not on EasyEquities. Interactive Brokers lists this exchange (check inside the account before sending money; Tokyo shares may trade in blocks of 100).';
@@ -386,24 +424,25 @@ function fillStock(t, keepChart) {
   const s = D.stocks.find((x) => x.t === t), m = metric(s), l = live(s.y);
   $('#dn').textContent = s.n;
   $('#dx').textContent = `${s.t} · ${s.x} · ${D.groups[s.g].n}${s.since ? ' · ' + s.since : ''}`;
-  const kv = [['Market value, live', big(mcUSD(s))], ['On 11 Dec 2026', big(toUSD(s.mc, s.cur), S.ccy)], [m.l, m.h]];
+  const kv = [['Market value, live', big(mcUSD(s))], [`On ${base(s)} 2026`, big(toUSD(s.mc, s.cur), S.ccy)], [m.l, m.h]];
   if (s.coin && s.held) kv.push([`${s.coin} held (${s.heldDate || 'latest'})`, s.held.toLocaleString('en-US') + ' ' + s.coin], ['Coins worth, live', big(coinUSD(s))]);
   if (s.cash) kv.push(['Cash', s.cash]); if (s.debt) kv.push(['Debt', s.debt]);
   if (s.shares) kv.push(['Shares counted', s.shares]);
+  if (s.tok) { const k = tokNow(s); kv.push([`${s.tok.t} token on ${s.tok.on}${s.tok.y ? ', live' : ''}`, !s.tok.y ? `Check the price on ${s.tok.on} (no reliable live feed)` : k.p == null ? 'n/a' : `${money(k.p, S.ccy, 2)} (${gapTxt(k.gap)} vs the share)`], ['Token issuer', s.tok.issuer]); }
   if (s.res) kv.push(['Latest results', s.res]);
   if (s.target) kv.push(['Analyst average target', '$' + s.target + ' (Yahoo, stale after the sell-off)']);
   const chart = keepChart && $('#chartbox') ? $('#chartbox').outerHTML : `<div class="ch" id="chartbox"><div class="rg">${['1mo', '6mo', '1y', '5y'].map((r) => `<button type="button" data-r="${r}" aria-pressed="${S.range === r}">${r.replace('mo', 'M').replace('y', 'Y')}</button>`).join('')}</div><div class="msg">Loading the chart...</div></div>`;
-  $('#db').innerHTML = `<div class="dp"><span class="p">${px(s)}</span>${pctPill(day(s))}<span class="mu" style="font-size:13.5px">Since 11 Dec ${pctTxt(since(s))}</span><small>${l ? 'Live, ' + new Date(l.t * 1000).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }) : 'Research price, 11 Dec 2026 (live price unavailable)'}</small></div>
-<div class="dact"><button type="button" class="btn" data-jump="dbuy">Buy ${esc(s.t)}</button>${s.web ? out(s.web, 'Official website') : ''}${s.ir ? out(s.ir, 'Investor relations') : ''}</div>
+  $('#db').innerHTML = `<div class="dp"><span class="p">${px(s)}</span>${pctPill(day(s))}<span class="mu" style="font-size:13.5px">Since ${esc(base(s))} ${pctTxt(since(s))}</span><small>${l ? 'Live, ' + new Date(l.t * 1000).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }) : `Research price, ${esc(base(s))} 2026 (live price unavailable)`}</small></div>
+<div class="dact"><button type="button" class="btn" data-jump="dbuy">Buy ${esc(s.tok ? s.tok.t + ' or ' + s.t : s.t)}</button>${s.web ? out(s.web, 'Official website') : ''}${s.ir ? out(s.ir, 'Investor relations') : ''}</div>
 ${chart}
 <div class="kv">${kv.map(([a, b]) => `<div${String(b).length > 34 ? ' class="w"' : ''}><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
 <div>${tags(s)}</div>
 <div class="ds"><h3>What it does</h3><p>${esc(s.what)}</p></div>
 <div class="ds up2"><h3>What could lift it</h3><ul>${s.up.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
 <div class="ds dn2"><h3>What could sink it</h3><ul>${s.down.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-<div class="ds" id="dbuy"><h3>Buy ${esc(s.t)} from South Africa</h3><p>${esc(buyHow(s))}</p><div class="gl">${(s.guide || []).map((g, i) => linkBtn(g, i ? 'btn gh' : 'btn')).join('')}${plats(s).map(([n, u], i) => out(u, 'Open ' + n, i || s.guide ? 'btn gh' : 'btn')).join('')}<button type="button" class="btn gh" data-copy="${esc(s.t)}">Copy ticker ${esc(s.t)}</button><a class="btn gh" href="#buy">Costs, tax and every step</a></div></div>
+<div class="ds" id="dbuy"><h3>Buy ${esc(s.t)} from South Africa</h3><p>${esc(buyHow(s))}</p><div class="gl">${s.tok ? tokBtns(s) : ''}${(s.guide || []).map((g, i) => linkBtn(g, i ? 'btn gh' : 'btn')).join('')}${plats(s).map(([n, u], i) => out(u, 'Open ' + n, i || s.guide || s.tok ? 'btn gh' : 'btn')).join('')}<button type="button" class="btn gh" data-copy="${esc(s.t)}">Copy ticker ${esc(s.t)}</button><a class="btn gh" href="#buy">Costs, tax and every step</a></div>${s.tok ? caBox(s) : ''}</div>
 <div class="ds"><h3>Sources</h3><div class="srcs">${s.web ? `<a href="${esc(s.web)}" target="_blank" rel="noopener">Official website</a>` : ''}${s.src.map(([n, u]) => `<a href="${esc(u)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${esc(n)}</a>`).join('')}<a href="https://finance.yahoo.com/quote/${encodeURIComponent(s.y)}/" target="_blank" rel="noopener">Live quote</a></div></div>
-<p class="cap">General information, not a recommendation. Market value uses the 11 Dec 2026 share count.</p>`;
+<p class="cap">General information, not a recommendation. Market value uses the ${esc(base(s))} 2026 share count.</p>`;
 }
 async function loadChart(s) {
   const box = $('#chartbox'); if (!box) return;
@@ -433,7 +472,7 @@ function drawChart(s, j) {
 function setLive(state, txt) { const el = $('#live'); el.className = 'live ' + state; $('#lt').textContent = txt; }
 async function refresh(manual) {
   if (S.busy) return; S.busy = true; $('#rf').classList.add('spin');
-  const syms = [...new Set([...D.stocks.map((s) => s.y), ...D.coins.filter((c) => !c.noLive).map((c) => c.y), ...Object.values(D.fx).filter(Boolean), ...D.etfs.map((e) => e.t)])];
+  const syms = [...new Set([...D.stocks.map((s) => s.y), ...D.coins.filter((c) => !c.noLive).map((c) => c.y), ...Object.values(D.fx).filter(Boolean), ...D.etfs.map((e) => e.t), ...D.stocks.filter((s) => s.tok && s.tok.y).map((s) => s.tok.y)])];
   try {
     const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 15000);
     const r = await fetch(`${API}/quotes?s=${encodeURIComponent(syms.join(','))}`, { cache: 'no-store', signal: ctl.signal });
@@ -451,15 +490,33 @@ async function refresh(manual) {
 }
 function schedule() { clearInterval(S.timer); S.timer = setInterval(() => { if (!document.hidden) refresh(); }, 60000); }
 
+/* ---------- copying (MTG, 16 Dec 2026: contracts "can be copied easily") ---------- */
+function oldCopy(t) {
+  const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length); let ok = false;
+  try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+  ta.remove(); return ok;
+}
+function copyText(cp) {
+  const t = cp.dataset.copy, label = cp.dataset.label || 'Copy ticker ' + t;
+  const show = (ok) => {
+    if (ok) { cp.textContent = cp.dataset.done || 'Copied ' + t; }
+    else { cp.textContent = t; const r = document.createRange(); r.selectNodeContents(cp); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+    clearTimeout(cp._t); cp._t = setTimeout(() => { cp.textContent = label; }, ok ? 2000 : 6000);
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(() => show(true), () => show(oldCopy(t)));
+  else show(oldCopy(t));
+}
+
 /* ---------- events ---------- */
 document.addEventListener('click', (e) => {
   if (e.target.closest('a[href]')) return;      /* links always go where they point */
   const j = e.target.closest('[data-jump]'); if (j) { const t = document.getElementById(j.dataset.jump); if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
-  const cp = e.target.closest('[data-copy]'); if (cp) { const t = cp.dataset.copy, done = () => { cp.textContent = 'Copied ' + t; setTimeout(() => { cp.textContent = 'Copy ticker ' + t; }, 2000); }; if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, done); else done(); return; }
+  const cp = e.target.closest('[data-copy]'); if (cp) { copyText(cp); return; }
   const st = e.target.closest('[data-s]'); if (st) { e.preventDefault(); openStock(st.dataset.s); return; }
   const g = e.target.closest('[data-g]'); if (g) { S.grp = g.dataset.g; chipsInit(); screener(); return; }
   const f = e.target.closest('[data-f]'); if (f) { S.flt = S.flt === f.dataset.f ? '' : f.dataset.f; chipsInit(); screener(); return; }
-  const k = e.target.closest('#tbl th button'); if (k) { const n = k.dataset.k; if (S.sort === n) S.dir = -S.dir; else { S.sort = n; S.dir = -1; } $('#sort').value = ['mc', 'ch', 'si', 'm', 'n'].includes(n) ? n : 'mc'; screener(); return; }
+  const k = e.target.closest('#tbl th button'); if (k) { const n = k.dataset.k; if (S.sort === n) S.dir = -S.dir; else { S.sort = n; S.dir = n === 'p' ? 1 : -1; } $('#sort').value = n === 'p' && S.dir < 0 ? 'pd' : ['p', 'mc', 'ch', 'si', 'm', 'n'].includes(n) ? n : 'p'; screener(); return; }
   const c = e.target.closest('.ccy button'); if (c) { S.ccy = c.dataset.c; store.set('ccy', S.ccy); renderAll(); return; }
   const r = e.target.closest('#chartbox .rg button'); if (r) { S.range = r.dataset.r; $('#chartbox').querySelectorAll('.rg button').forEach((b) => b.setAttribute('aria-pressed', String(b === r))); loadChart(D.stocks.find((x) => x.t === S.open)); return; }
   const p = e.target.closest('#presets button'); if (p) { $('#amt').value = p.dataset.a; buy(); return; }
@@ -471,7 +528,7 @@ document.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr[data-s]')) { e.preventDefault(); openStock(e.target.dataset.s); }
 });
 $('#q').addEventListener('input', (e) => { S.search = e.target.value; screener(); });
-$('#sort').addEventListener('change', (e) => { S.sort = e.target.value; S.dir = -1; screener(); });
+$('#sort').addEventListener('change', (e) => { const v = e.target.value; S.sort = v === 'pd' ? 'p' : v; S.dir = v === 'p' ? 1 : -1; screener(); });
 ['#amt', '#lim', '#thr'].forEach((id) => $(id).addEventListener('input', buy));
 window.addEventListener('hashchange', route);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.asOf && Date.now() - S.asOf > 55000) refresh(); });

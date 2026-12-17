@@ -151,6 +151,12 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
   no structured data or sitemap (never competes with his guide), one "Get Your Own PRENET Page" link to his WhatsApp. Rebuild every copy
   after a guide change. First: Niranjan (prenetind, +91 WhatsApp, live 9 Dec 2026). His goal: 1,000 direct partners by 31 Jan 2027
   (`tools/prenet/GOAL-1000.md`); the offer "join through MTG, get your own PRENET website free" serves it.
+- **The free order form for his team, mtgtribe.com/prenetcopy (MTG, 16 Dec 2026: "offer them a free what is Prenet page ... customize with their
+  referral links, WhatsApp numbers, profile pics, WhatsApp groups ... This is just ... for my team. It's free"; live the same day):** one hand-written
+  page (`prenetcopy/index.html`, noindex, its own `og.jpg`), PRENET's navy and gold, "See The Page You'll Get" (his guide), the form (first name,
+  PRENET username or referral link, page name, WhatsApp number with "show it on my page?", optional WhatsApp group link, photo: send it in the chat
+  or use the initial) opens WhatsApp to MTG with every answer filled in; nothing is stored. Each order becomes `prenet/_build/clients/<slug>.json`
+  (`group` added to clone.py the same day), then `clone.py <slug>`. MTG checks in his back office that the person is in his team first.
 - **Video length (MTG, 12 Dec 2026): never cut an approved video to fit a time limit, for ads or posts: "my videos can be as long as 3
   minutes if need be."** Shorts and ads up to 3 minutes; the 4:5 ad version keeps the whole picture.
 - **"Cook a video" means make it, no questions (MTG, 13 Dec 2026: "When I give you an instruction and say cook today's video, it means go
@@ -366,6 +372,11 @@ for facts, the page files for design. Education only, never a recommendation, no
 **CNTN is in focus (MTG, 12 Dec 2026: "that's my number one priority"):** a gold "In focus" card tops the Overview (live CNTN and
 Canton Coin prices, market value on 218.4m shares, its CC, mNAV), it leads the Treasuries group, and the report has a CNTN section.
 CC comes from Kraken through the same Worker. Keep CNTN first whenever companies are added.
+**Cheapest first, everywhere (MTG, 17 Dec 2026: "sort ... from the cheapest ... to the most expensive one ... if there's a stock that is under $1,
+list it at the top"):** the Screener opens on "Price, cheapest first" (the price of one share in US dollars, live, so HK$, yen, pence, C$
+and rand shares compare fairly; those also show "about $0.16" under their own price), and the AI miners, Exchanges, Treasury (CNTN still
+first) and ETF cards run cheapest first, re-sorted with every live update. The report's three company tables and its websites lists follow
+the same order at the 11 Dec prices (`report.md` by hand, `report.py` sorts the lists). Keep this order when companies are added.
 **musathegiant.com carries the same radar (MTG, 12 Dec 2026: "Update musathegiant.com accordingly as well"):** its hourly sync
 (step 3b in musathegiant's `.github/sync/sync.py`) copies /cryptostocks/ and its report to musathegiant.com/cryptostocks with musathegiant.com
 links, canonical kept on mtgtribe.com, no sitemap entry; it is in its dashboard menu (Tools), /tools/ (#5), the home page Free Tools and
@@ -746,6 +757,12 @@ How to buy Canton Coin, step by step:
   earning or income words, no "paid to view ads", no recruiting or pay-plan language (referrals, downline, spillover, Matrix, Binary,
   Unilevel), no #MLM or #NetworkMarketing, links only as "link in bio". Every video is new (no repeated angle or hook) and teases toward
   the website. Details: `tools/prenet-shorts/README.md`, "Standing rules".
+- **Hashtags are search terms real people type, never made-up mood tags (MTG, 16 Dec 2026: "the hashtags that you give me are actually stupid
+  ... pre-launch, get in early, online community, Zoom live, future tech, MTG tribe ... Do you think that there are people who are searching for
+  that? ... don't give me these stupid hashtags ever again"):** every hashtag must be something a person would actually search for the video's
+  topic. PRENET: #prenet, #whatisprenet, #prenetreview, #prenetregistration, #howtojoinprenet, #prenetlogin, #prenetpresentation,
+  #nexgenerationsystems. A topic video adds the topic's own searched tags (financial advice: #financialadvice, #moneytips, #financialliteracy).
+  Never #mtgtribe, #getinearly, #onlinecommunity, #zoomlive, #futuretech, #prelaunch, #ai or other filler; fewer, sharper tags beat many.
 - **Check mark bullets are always ✔️** (MTG, 3 Dec 2026: "My favourite check mark for bulleted list is this ✔️"), never ✅ or
   other ticks: in every post, caption, description, prospect reply and client message.
 

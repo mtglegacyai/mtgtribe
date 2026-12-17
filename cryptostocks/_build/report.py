@@ -31,12 +31,16 @@ def where(x):
         return IB
     return EE + " (USD account) or " + IB
 GN = {k: v["n"] for k, v in D["groups"].items()}
+# cheapest share first, in US dollars at the 11 Dec 2026 rates; CNTN stays first in its group (MTG, 17 Dec 2026: "from the cheapest ... to the
+# most expensive one"; the tables in report.md are kept in the same order)
+FXR = {"USD": 1, "HKD": 7.83, "JPY": 161.4, "CAD": 1.44, "ZAR": 17.63, "GBP": 1 / 1.29}
+cheap = lambda x: (0 if x.get("feature") else 1, x["px"] / (x.get("unit") or 1) / FXR[x["cur"]])
 W = ["", "## Official websites, and where to buy each one", "",
      "Every company's own website, its investor relations page where it has one, and the simplest route from South Africa. "
      "Check the ticker and exchange on the company's own site before you buy.", ""]
 for g in GN:
-    xs = [x for x in D["stocks"] if x["g"] == g]
-    if not xs:
+    xs = sorted((x for x in D["stocks"] if x["g"] == g), key=cheap)
+    if not xs or g == "tokenized":   # the report is the 11 Dec research set; the tokenized stocks (added 16 Dec) live on the dashboard
         continue
     W += ["### " + GN[g], "", "| Company | Ticker and exchange | Official website | Where to buy from South Africa |", "|---|---|---|---|"]
     for x in xs:

@@ -368,6 +368,11 @@ for facts, the page files for design. Education only, never a recommendation, no
 **CNTN is in focus (MTG, 12 Dec 2026: "that's my number one priority"):** a gold "In focus" card tops the Overview (live CNTN and
 Canton Coin prices, market value on 218.4m shares, its CC, mNAV), it leads the Treasuries group, and the report has a CNTN section.
 CC comes from Kraken through the same Worker. Keep CNTN first whenever companies are added.
+**Cheapest first, everywhere (MTG, 17 Dec 2026: "sort ... from the cheapest ... to the most expensive one ... if there's a stock that is under $1,
+list it at the top"):** the Screener opens on "Price, cheapest first" (the price of one share in US dollars, live, so HK$, yen, pence, C$
+and rand shares compare fairly; those also show "about $0.16" under their own price), and the AI miners, Exchanges, Treasury (CNTN still
+first) and ETF cards run cheapest first, re-sorted with every live update. The report's three company tables and its websites lists follow
+the same order at the 11 Dec prices (`report.md` by hand, `report.py` sorts the lists). Keep this order when companies are added.
 **musathegiant.com carries the same radar (MTG, 12 Dec 2026: "Update musathegiant.com accordingly as well"):** its hourly sync
 (step 3b in musathegiant's `.github/sync/sync.py`) copies /cryptostocks/ and its report to musathegiant.com/cryptostocks with musathegiant.com
 links, canonical kept on mtgtribe.com, no sitemap entry; it is in its dashboard menu (Tools), /tools/ (#5), the home page Free Tools and

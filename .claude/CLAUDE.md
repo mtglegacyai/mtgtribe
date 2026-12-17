@@ -700,7 +700,7 @@ movement way too many times, making it obvious that this is AI ... Stop wasting 
 `31b9f6af40d5d3878589f987658bcf64` (MTG Blazer Profile) as it is. Never generate a new still of him with `create_look_remix` or any image model
 (it redraws his face), and never prompt for hand gestures (Avatar 6 loops them): calm motion (`motion_expressiveness: less`, hands low). For a
 wider 9:16 frame, build it around the square render (`tools/prenet-ugc/phd/comp.sh`). Check likeness and repeated motion before showing him.
-**When he wants a serious, unsmiling face** (MTG, 17 Dec 2026, promo 2: "I don't want to laugh. I don't want to smile"): render look 31b9 with `engine: avatar_iii`. Avatar 6 grins on its own even with "less" and a stern prompt. Check the peak smile frames before showing him (`tools/prenet-explainers/ep08/README.md`).
+**When he wants a serious, unsmiling face** (MTG, 17 Dec 2026, promo 2: "I don't want to laugh. I don't want to smile"): render look 31b9 with `engine: avatar_iii`. Avatar 6 grins on its own even with "less" and a stern prompt. Check the peak smile frames before showing him (`tools/prenet-explainers/ep08/README.md`). Avatar III moves the lips about 80 ms late: start its frames 0.08 s in (`ep08/frames.sh ... 0.08`) and measure the lip sync against Promo 1 before showing him (MTG, 17 Dec 2026: "my lip sync is ... lagging").
 
 ## MTG's social addresses (confirmed by MTG, 10 Nov 2026)
 

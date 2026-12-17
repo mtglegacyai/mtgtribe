@@ -55,6 +55,7 @@ while j < len(words):
     j += 1
 WEAK = {'the', 'a', 'an', 'in', 'at', 'to', 'of', 'and', 'for', 'your', 'my', 'is', 'you', 'who', 'every', 'same', 'new', 'one', 'that'}
 def lines(cl):
+    if cl[-1].get('url') and len(cl) == 3 and len(cl[0]['w']) <= 3: return [cl]          # "Go to mtgtribe.com/prenet" stays one line (MTG, 17 Dec 2026: a lone "Go" flashed for 0.15 s)
     if cl[-1].get('url') and len(cl) > 2: return lines(cl[:-2]) + [cl[-2:]]          # an address stands with its 'at' only
     chars = sum(len(x['w']) + 1 for x in cl)
     n = max(-(-len(cl) // 5), -(-chars // 24)); n = min(n, len(cl)); size = [len(cl) // n + (1 if i < len(cl) % n else 0) for i in range(n)]   # short lines: never two rows on a phone

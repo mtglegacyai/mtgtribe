@@ -31,7 +31,7 @@ WA = 'https://wa.me/' + WA_NUM + '?text=' + urllib.parse.quote("Hi MTG, I'm on y
 LOCAL = os.environ.get('PARITY_LOCAL') == '1'
 MEDIA = '/parity/media/' if LOCAL else 'https://media.mtgtribe.com/parity/media/'
 PUBLISHED = '2026-12-15'
-MODIFIED = '2026-12-15'
+MODIFIED = '2026-12-17'
 UPLOADED = '2026-12-15T09:00:00+02:00'
 PRIVACY = 'https://www.musathegiant.com/privacy-policy.html'
 MIN = '$1,000'                                             # MTG: "the minimum to get started with Parity is $1,000"

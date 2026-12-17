@@ -241,6 +241,10 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   his V3 voice (one request), the tutorial formula and signature ending, Parity's Funds page drawn from his screenshot (no recording exists; unseen
   parts are grey bars). Step 3 is now one line and "Watch How (2:11)" (`data-play="proof"`, the pop-up phone); the FAQ answer has the same button.
   `VIDEOS['proof']` in build.py, kit `tools/parity-proof/` (README). If MTG records his Funds page, swap in the real screen with the same voice.
+- **Commission eligibility (MTG, 17 Dec 2026, Parity's notice "PARITY | READY WHEN YOU ARE.": "add it where it fits in"):** commissions from your
+  personal referral link need a minimum **trading balance** of $1,000 in your own Parity account (`ELIG`); registering and sharing alone does not qualify.
+  The card "Ready When You Are." (`#eligible`) under the comp plan (the rule, Funded vs Registered And Sharing Only, go to Funds, Watch How To Deposit),
+  FAQ "Do I earn commissions just by sharing my link?", and every "team commissions from $1,000 in trading volume" now says trading balance.
 - **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,

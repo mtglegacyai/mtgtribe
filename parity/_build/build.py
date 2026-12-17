@@ -31,12 +31,15 @@ WA = 'https://wa.me/' + WA_NUM + '?text=' + urllib.parse.quote("Hi MTG, I'm on y
 LOCAL = os.environ.get('PARITY_LOCAL') == '1'
 MEDIA = '/parity/media/' if LOCAL else 'https://media.mtgtribe.com/parity/media/'
 PUBLISHED = '2026-12-15'
-MODIFIED = '2026-12-15'
+MODIFIED = '2026-12-17'
 UPLOADED = '2026-12-15T09:00:00+02:00'
 PRIVACY = 'https://www.musathegiant.com/privacy-policy.html'
 MIN = '$1,000'                                             # MTG: "the minimum to get started with Parity is $1,000"
 # The rising minimum: MTG, 15 Dec 2026, "the minimum of $1000 will be increased to be $5000, I am not sure when"; then Parity's program materials
 # (MTG's screenshots, same day): "$1,000 minimum, for now ... expected to rise to $5,000 to $10,000 ... terms can change". Always "expected", never a date.
+# Commission eligibility (MTG, 17 Dec 2026, Parity's notice "PARITY | READY WHEN YOU ARE."): commissions from your personal referral link need a
+# minimum TRADING BALANCE of $1,000 in your own Parity account; registering and sharing the link alone does not qualify. Section #eligible, FAQ.
+ELIG = '$1,000'
 RISE = 'between $5,000 and $10,000'                        # in sentences: "expected to rise to between $5,000 and $10,000"
 RISE_PILL = '$5,000 To $10,000'                            # on the gold pills
 LOGIN = 'https://parity.club/account'                      # MTG, 15 Dec 2026: "so that those who already have accounts can login directly"
@@ -184,7 +187,7 @@ DESC = ('What is Parity Arbitrage (Parity Club)? AI built to spot price gaps bet
 KEYWORDS = ['Parity Arbitrage', 'Parity Club', 'parity.club', 'what is Parity Arbitrage', 'how does Parity Arbitrage work', 'how to join Parity Arbitrage',
             'Parity Arbitrage sign up', 'Parity Arbitrage invitation link', 'Parity Arbitrage minimum deposit', 'Parity Arbitrage $1,000',
             'Parity Arbitrage withdrawal', 'Parity Arbitrage fees', 'Parity Arbitrage USDT deposit', 'Parity deposit verification', 'Parity transaction hash', 'Parity proof of payment', 'Parity Arbitrage 90 day hold',
-            'prediction market arbitrage vs crypto trading', 'Parity Arbitrage $10,000', 'Parity Arbitrage compensation plan', 'Parity comp plan', 'Parity referral bonus', 'Parity Arbitrage 2FA', 'Parity Arbitrage login', 'parity.club account', 'Parity Arbitrage $5,000', 'Parity Panama Leaders Summit', 'prediction market arbitrage', 'Polymarket Kalshi arbitrage',
+            'prediction market arbitrage vs crypto trading', 'Parity Arbitrage $10,000', 'Parity Arbitrage compensation plan', 'Parity commission eligibility', 'Parity minimum trading balance', 'Parity referral commission requirements', 'Parity comp plan', 'Parity referral bonus', 'Parity Arbitrage 2FA', 'Parity Arbitrage login', 'parity.club account', 'Parity Arbitrage $5,000', 'Parity Panama Leaders Summit', 'prediction market arbitrage', 'Polymarket Kalshi arbitrage',
             'AI arbitrage platform', 'cross-platform arbitrage', 'JD Osorio', 'Eduardo Castillo', 'MTG']
 OG_T = 'Same event. Two prices. Parity finds the gap.'
 OG_D = 'Not crypto trading. Start with $1,000 today: the minimum is expected to rise to $5,000 to $10,000.'
@@ -211,8 +214,8 @@ VS_YES = ["You don't predict the outcome: you target the <b>price gap</b> betwee
           'Every opportunity is checked for costs, liquidity and execution risk first.']
 
 # The compensation plan (MTG, 15 Dec 2026: "a small, compelling Compensation Plan section for those who are interested in building, which is
-# optional"), from Parity's own plan: 3 levels on the referrals' daily income, paid daily; recruiting optional; team commissions from $1,000
-# in trading volume. Parity's own arithmetic example ($100 of daily income at 9% = $9) is labelled as an example, never a promise.
+# optional"), from Parity's own plan: 3 levels on the referrals' daily income, paid daily; recruiting optional; commissions need a $1,000
+# trading balance in your own account (Parity's notice, 17 Dec 2026). Parity's own arithmetic example ($100 of daily income at 9% = $9) is labelled as an example, never a promise.
 LEVELS = [(1, '9%', 9, 'People you invite directly'), (2, '4%', 4, 'People your Level 1 invites'), (3, '2%', 2, 'People your Level 2 invites')]
 
 # Proof of payment (MTG, 15 Dec 2026: "the members know that they must submit their proof of payment like that"), Parity's exact labels in **.
@@ -234,8 +237,12 @@ FAQ = [
   "An AI-powered platform built to find and act on price gaps between prediction markets, where the same event can be priced differently "
   "from one platform to the next. Parity was founded by JD Osorio (CEO) and Eduardo Castillo (CTO). Its official website is parity.club."),
  ('How much do I need to start?',
-  f"{MIN} today. That is the minimum to get started with Parity during launch, and it is also the level Parity asks for before team commissions "
-  f"apply. Parity's materials say the minimum is expected to rise to {RISE} (no date yet), so starting now means starting at {MIN}."),
+  f"{MIN} today. That is the minimum to get started with Parity during launch, and {ELIG} is also the trading balance Parity asks you to keep in "
+  f"your own account to qualify for commissions. Parity's materials say the minimum is expected to rise to {RISE} (no date yet), so starting now means starting at {MIN}."),
+ ('Do I earn commissions just by sharing my link?',
+  f"Not on its own. To qualify for commissions generated through your personal referral link, Parity asks you to keep a minimum trading balance "
+  f"of {ELIG} in your own Parity account. Registering and sharing your link does not make you eligible by itself. Registered but not funded yet, or "
+  f"below {ELIG}? Go to Funds, the Deposit section of your dashboard, when you are ready. Commission eligibility is subject to the club's terms and conditions."),
  ('How do I join Parity?',
   "Parity joins by personal invitation. Tap Join Parity Now: the link opens Parity's sign-up page in a new tab, with MTG as your inviter. "
   f"Creating your account is free (no joining fee, no monthly fee). Then turn on 2FA, tap Funds in your dashboard and deposit ({MIN} to start), then submit your proof of payment."),
@@ -390,7 +397,7 @@ def page():
    <a class="mini" {R}>Join Parity Now{NT} {ic('arrow')}</a></div></li>
   <li class="rv"><span class="n">2</span><div><p class="t">Turn On 2FA</p><p>Two-factor authentication protects your withdrawals. It takes a minute with Google Authenticator.</p>
    <button type="button" class="mini ghost" data-play="twofa">{ic('pf')}Watch How (0:53)</button></div></li>
-  <li class="rv big"><span class="n">3</span><div><p class="t">Add Funds: <span class="g">{MIN} To Start</span></p><p>In your dashboard, tap <b>Funds</b>: USDT or USDC on ERC20 or BEP20, no deposit fee. {MIN} is today's minimum and the level for team commissions. It is expected to rise to <b>{RISE}</b>, so now is the time to start.</p></div>
+  <li class="rv big"><span class="n">3</span><div><p class="t">Add Funds: <span class="g">{MIN} To Start</span></p><p>In your dashboard, tap <b>Funds</b>: USDT or USDC on ERC20 or BEP20, no deposit fee. {MIN} is today's minimum, and a {ELIG} trading balance is what qualifies you for commissions. It is expected to rise to <b>{RISE}</b>, so now is the time to start.</p></div>
    <div class="proof" id="proof">
     <p class="pt">{ic('receipt')}<span>Then Submit Your Proof Of Payment <span class="must">Must Do</span></span></p>
     <p>{esc(PROOF_LEAD)} Under <b>Funds</b>, fill in <b>Amount sent / to send</b> and your <b>Transaction hash</b>, then tap <b>Submit payment for verification</b>.</p>
@@ -415,7 +422,20 @@ def page():
    <div class="eq" role="img" aria-label="Example only: if a direct referral had $100 of daily income on a given day, a 9% Level 1 bonus would be $9 for that day."><span><b>$100</b><small>A direct referral's daily income</small></span><i aria-hidden="true">&times;</i><span><b>9%</b><small>Level 1</small></span><i aria-hidden="true">=</i><span class="res"><b>$9</b><small>Your bonus that day</small></span></div>
    <p class="exn">Example only. Daily income varies, can be lower and is not guaranteed, so bonuses vary too.</p>
   </div>
-  <ul class="cq"><li>{ic('check')}Optional</li><li>{ic('check')}Paid Daily</li><li>{ic('wallet')}Team Commissions From {MIN} In Trading Volume</li></ul>
+  <ul class="cq"><li>{ic('check')}Optional</li><li>{ic('check')}Paid Daily</li><li>{ic('wallet')}<a href="#eligible">Commissions Need A {ELIG} Trading Balance</a></li></ul>
+ </div>
+ <div class="elig rv" id="eligible">
+  <p class="elk">{ic('shield')}Commission Eligibility</p>
+  <h3 class="elh">Ready When You Are.</h3>
+  <p class="ell">Good things are worth sharing. Just make sure you're eligible to receive the commissions.</p>
+  <div class="elr"><b>{ELIG}</b><span>The minimum <strong>trading balance</strong> to keep in your own Parity account, to qualify for commissions from your personal referral link.</span></div>
+  <ul class="elx">
+   <li class="ok">{ic('check')}<span><b>Funded With {ELIG} Or More</b>Eligible for commissions</span></li>
+   <li class="no">{ic('x')}<span><b>Registered And Sharing Only</b>Not eligible yet</span></li>
+  </ul>
+  <p class="eln">Registered but not funded yet, or below {ELIG}? Go to <b>Funds</b>, the Deposit section of your dashboard, when you're ready. Parity's support team is there to help you get started.</p>
+  <button type="button" class="mini ghost" data-play="proof">{ic('pf')}Watch How To Deposit ({VIDEOS['proof']['d']})</button>
+  <p class="tsrc">From Parity's commission eligibility notice, December 2026. Commission eligibility is subject to the club's terms and conditions.</p>
  </div>
 </section>
 
@@ -503,7 +523,7 @@ def jsonld():
     wiki = lambda t: 'https://en.wikipedia.org/wiki/' + t
     steps = [('Tap Join Parity Now', "Parity joins by personal invitation. MTG's link is your invitation: create your Parity account in a few minutes."),
              ('Turn On 2FA', 'Two-factor authentication protects your withdrawals. It takes a minute with Google Authenticator; Parity\'s 53 second video shows every tap.'),
-             (f'Add Funds: {MIN} To Start', f'In your Parity dashboard, tap Funds and deposit USDT or USDC (ERC20 or BEP20, no deposit fee). Then submit your proof of payment. {PROOF_TEXT} {MIN} is the minimum to get started today, and the level Parity asks for before team commissions apply. The minimum is expected to rise to {RISE}.')]
+             (f'Add Funds: {MIN} To Start', f'In your Parity dashboard, tap Funds and deposit USDT or USDC (ERC20 or BEP20, no deposit fee). Then submit your proof of payment. {PROOF_TEXT} {MIN} is the minimum to get started today, and keeping a {ELIG} trading balance in your own account is what qualifies you for commissions from your referral link. The minimum is expected to rise to {RISE}.')]
     g = [
      {'@type': 'WebPage', '@id': URL + '#webpage', 'url': URL, 'name': TITLE, 'headline': 'Same Event. Two Prices. Parity Finds The Gap.',
       'description': DESC, 'keywords': ', '.join(KEYWORDS), 'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#website'},
@@ -514,7 +534,7 @@ def jsonld():
                    "on one platform and NO at 55 cents on another cost 96 cents together for a contract that pays $1.00, a 4 cent gap before costs. Every "
                    f"opportunity is checked for trading costs, liquidity, settlement rules and execution risk. The minimum to start is {MIN}, expected to rise to {RISE}. "
                    "Building a team is optional; the compensation plan pays referral bonuses daily on 3 levels (9%, 4% and 2% of the referrals' daily income), "
-                   f"with team commissions from {MIN} in trading volume. Terms: creating an account is free (no joining or monthly fee); deposits in USDT or USDC "
+                   f"and commissions from a member's personal referral link need a minimum trading balance of {ELIG} in their own account (registering and sharing the link alone does not qualify). Terms: creating an account is free (no joining or monthly fee); deposits in USDT or USDC "
                    "on ERC20 or BEP20 with no deposit fee; withdrawals in up to 48 hours with a 1% fee; a 90-day hold on each deposit (an extra 5% for early "
                    "withdrawal of trading funds, 6% in total); commissions can be withdrawn any time. Parity joins "
                    "by personal invitation and is in pre-launch until about 15 February 2027. Trading and arbitrage involve risk; returns are not guaranteed."),

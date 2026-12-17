@@ -39,7 +39,7 @@ W = ["", "## Official websites, and where to buy each one", "",
      "Every company's own website, its investor relations page where it has one, and the simplest route from South Africa. "
      "Check the ticker and exchange on the company's own site before you buy.", ""]
 for g in GN:
-    xs = sorted((x for x in D["stocks"] if x["g"] == g), key=cheap)
+    xs = sorted((x for x in D["stocks"] if x["g"] == g and not x.get("added")), key=cheap)   # names added after the research (17 Dec) live on the dashboard
     if not xs or g == "tokenized":   # the report is the 11 Dec research set; the tokenized stocks (added 16 Dec) live on the dashboard
         continue
     W += ["### " + GN[g], "", "| Company | Ticker and exchange | Official website | Where to buy from South Africa |", "|---|---|---|---|"]

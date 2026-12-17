@@ -45,6 +45,12 @@ python3 tools/quotes/deploy.py test
   (`ROUTES`). The report's "Official websites, and where to buy each one" section is written from the same data by report.py.
   Every link and button is checked with a click audit: the views' subtitle attribute is `data-sub` (never `data-s`, which opens a
   company), and the page's click handler lets every real link through.
+- **Shares outstanding (MTG, 17 Dec 2026: "Include shares outstanding on all the radar stocks"):** each company and ETF has `so`:
+  `n` (the count), `d` (its date), `src` and `u` (the filing), and where known `p` on `pd` (about a year earlier) and `g` (the change in %).
+  Class A and B are added; warrants, options and preference shares are not; `avg` marks a quarterly average; `na` explains a missing ETF count.
+  The Screener has a Shares column (sort "New shares in a year, most first"), every card a Shares outstanding line (red at 20% a year or
+  more, green when the count fell), the drawer the count, the change and the source, and the report a Shares section (report.py).
+  After each quarterly filing, update `so` for that company. `so` does not change the market value, which still uses `mc` / `px`.
 - GRAM (Toncoin) has no reliable Yahoo feed: `noLive` in data.json, TONX shows its research mNAV.
 
 ## Peaks never go stale (MTG, 12 Dec 2026)

@@ -35,6 +35,42 @@ GN = {k: v["n"] for k, v in D["groups"].items()}
 # most expensive one"; the tables in report.md are kept in the same order)
 FXR = {"USD": 1, "HKD": 7.83, "JPY": 161.4, "CAD": 1.44, "ZAR": 17.63, "GBP": 1 / 1.29}
 cheap = lambda x: (0 if x.get("feature") else 1, x["px"] / (x.get("unit") or 1) / FXR[x["cur"]])
+# shares outstanding for every company on the radar, from data.json (MTG, 17 Dec 2026: "Include shares outstanding on all the radar
+# stocks"), cheapest first like every other list; the change is about a year, so heavy dilution stands out
+def cnt(n):
+    return f"{n/1e9:.2f}bn" if n >= 1e9 else f"{n/1e6:.1f}m"
+MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+def dl(d):
+    y, m, dd = d.split("-"); return f"{int(dd)} {MON[int(m)-1]} {y}"
+def chg(g):
+    if g is None: return "n/a"
+    s = ("+" if g > 0 else "minus " if g < 0 else "") + (f"{abs(g):.0f}" if abs(g) >= 10 else f"{abs(g):.1f}") + "%"
+    return f"**{s}**" if g >= 20 else s
+SH = ["", "## Shares outstanding, and how fast each company adds new shares", "",
+      "Shares outstanding is how many shares of a company exist. When a company sells new shares to raise money (dilution), "
+      "each existing share owns a smaller slice of the business, so the share price can fall even when the business grows. "
+      "The number to watch is how fast the count rises: 20% or more in a year is shown in bold. A falling count means the company "
+      "bought shares back. Counts come from each company's latest filing on the date shown; Class A and Class B shares are added together, "
+      "warrants, options and preference shares are not. \"Average\" means the filing gave only the average for the quarter.", ""]
+for g in GN:
+    xs = sorted((x for x in D["stocks"] if x["g"] == g), key=cheap)
+    if not xs: continue
+    SH += ["### " + GN[g], "", "| Company | Shares outstanding | About a year earlier | Change |", "|---|---|---|---|"]
+    for x in xs:
+        so = x.get("so") or {}
+        if not so.get("n"):
+            SH.append(f"| {x['n']} ({x['t']}) | n/a | n/a | n/a |"); continue
+        now = f"{cnt(so['n'])}{' (average)' if so.get('avg') else ''}, {dl(so['d'])} ([{so['src']}]({so['u']}))"
+        prev = f"{cnt(so['p'])}, {dl(so['pd'])}" if so.get("p") else "n/a"
+        note = "".join(f" {so[k]}." for k in ("note", "gNote") if so.get(k))
+        SH.append(f"| {x['n']} ({x['t']}) | {now}{note} | {prev} | {chg(so.get('g'))} |")
+    SH.append("")
+SH += ["### ETFs", "", "For a fund, the share count rises and falls as money comes in and goes out. That is not dilution.", "",
+       "| Fund | Fund shares outstanding |", "|---|---|"]
+for e in D["etfs"]:
+    so = e.get("so") or {}
+    SH.append(f"| {e['n']} ({e['t']}) | " + (f"{cnt(so['n'])}, {dl(so['d'])} ([{so['src']}]({so['u']}))" if so.get("n") else "n/a (" + so.get("na", "not found").lower() + ")") + " |")
+SH.append("")
 W = ["", "## Official websites, and where to buy each one", "",
      "Every company's own website, its investor relations page where it has one, and the simplest route from South Africa. "
      "Check the ticker and exchange on the company's own site before you buy.", ""]
@@ -57,7 +93,7 @@ for c in sorted(D["coins"], key=lambda c: c["k"] != "CC"):
         W.append(f"| {c['n']} ({c['k']}) | " + " · ".join(f"[{n}]({'https://mtgtribe.com' + u if u.startswith('/') else u})" for n, u, *_ in c["buy"]) + " |")
 W += ["", "VALR and Binance links are MTG's invite links."]
 cut = body_md.index("\n## Conclusion")
-body_md = body_md[:cut] + "\n".join(W) + "\n" + body_md[cut:]
+body_md = body_md[:cut] + "\n".join(SH + W) + "\n" + body_md[cut:]
 
 # the summary and the note on figures come before the first ## heading
 first = body_md.index("\n## ")
@@ -67,8 +103,8 @@ conv = lambda s: markdown.markdown(s, extensions=["tables"])
 intro_html, rest_html = conv(intro_md), conv(rest_md)
 
 # short labels for the section links, in report order
-NAV = ["Market", "History", "Miners", "Exchanges", "Treasury firms", "JSE", "ETFs", "How to buy", "Websites", "Conclusion"]
-IDS = ["market", "history", "miners", "exchanges", "treasury", "jse", "etfs", "buy", "websites", "conclusion"]
+NAV = ["Market", "History", "Miners", "Exchanges", "Treasury firms", "JSE", "ETFs", "How to buy", "Shares", "Websites", "Conclusion"]
+IDS = ["market", "history", "miners", "exchanges", "treasury", "jse", "etfs", "buy", "shares", "websites", "conclusion"]
 h2s = re.findall(r"<h2>(.*?)</h2>", rest_html)
 assert len(h2s) == len(IDS), h2s
 for i, t in zip(IDS, h2s):

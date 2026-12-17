@@ -109,6 +109,19 @@ function metric(s) {
 /* ---------- formatting ---------- */
 const sign = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(Math.abs(v) >= 10 ? 0 : 1);
 const pctPill = (v) => (v == null || !isFinite(v) ? '<span class="pill mu">n/a</span>' : `<span class="pill ${v > 0 ? 'up' : v < 0 ? 'dn' : 'mu'}">${sign(v)}%</span>`);
+/* Shares outstanding (MTG, 17 Dec 2026: "Include shares outstanding on all the radar stocks"): the count from each company's
+   latest filing (`so` in data.json: n, its date d, source, and p on date pd about a year earlier). g is the growth in %, so heavy
+   dilution (new shares sold) shows at a glance: 20% or more a year is red, a falling count (buybacks) green. */
+const cnt = (n) => (n >= 1e9 ? (n / 1e9).toFixed(2) + 'bn' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'm' : Math.round(n).toLocaleString('en-US'));
+const isoD = (d) => new Date(d + 'T00:00:00Z');
+const dLong = (d) => { const x = isoD(d); return `${x.getUTCDate()} ${MON[x.getUTCMonth()].slice(0, 3)} ${x.getUTCFullYear()}`; };
+const mShort = (d) => { const x = isoD(d); return `${MON[x.getUTCMonth()].slice(0, 3)} ${x.getUTCFullYear()}`; };
+const soG = (s) => (s.so && s.so.g != null ? s.so.g : null);
+const soCls = (g) => (g >= 20 ? 'dn' : g < 0 ? 'up' : '');
+const soPct = (g) => (g == null ? '' : `<b class="${soCls(g)}">${g > 0 ? '+' : g < 0 ? '−' : ''}${Math.abs(g).toFixed(Math.abs(g) >= 10 ? 0 : 1)}%</b>`);
+const soNow = (s) => (s.so && s.so.n ? cnt(s.so.n) : 'n/a');
+const soSince = (s) => (soG(s) == null ? (s.so && s.so.n ? 'no count a year earlier' : '') : `${soPct(soG(s))} since ${mShort(s.so.pd)}`);
+const soLine = (s) => `<p class="shl"><span>Shares outstanding</span> <b>${soNow(s)}</b>${soSince(s) ? ' · ' + soSince(s) : ''}</p>`;
 const pctTxt = (v) => (v == null || !isFinite(v) ? 'n/a' : `<b class="${v > 0 ? 'up' : v < 0 ? 'dn' : ''}">${sign(v)}%</b>`);
 function big(usd, c = S.ccy) {
   if (usd == null || !isFinite(usd)) return 'n/a';
@@ -271,12 +284,12 @@ function divBar(n, v, mx, btc) {
 function screener() {
   const q = S.search.trim().toLowerCase();
   let rows = list().filter((s) => (S.grp === 'all' || (S.grp === 'tokenized' ? !!s.tok : s.g === S.grp)) && (!S.flt || s.flags.includes(S.flt)) && (!q || (s.n + ' ' + s.t + ' ' + s.y + ' ' + s.x + (s.tok ? ' ' + s.tok.t + ' ' + s.tok.n : '')).toLowerCase().includes(q)));
-  const key = { n: (s) => s.n.toLowerCase(), p: usdPx, ch: (s) => day(s) ?? -1e9, si: since, mc: mcUSD, m: (s) => metric(s).v ?? -1e9 }[S.sort];
+  const key = { n: (s) => s.n.toLowerCase(), p: usdPx, ch: (s) => day(s) ?? -1e9, si: since, mc: mcUSD, sh: (s) => soG(s) ?? -1e9, m: (s) => metric(s).v ?? -1e9 }[S.sort];
   rows.sort((a, b) => { const x = key(a), y = key(b); return (x > y ? 1 : x < y ? -1 : 0) * (S.sort === 'n' ? -S.dir : S.dir); });
   $('#count').textContent = `${rows.length} of ${list().length} companies` + (S.ok ? '' : ' (research prices)');
   document.querySelectorAll('#tbl th').forEach((th) => { const b = th.querySelector('button'); if (b && b.dataset.k === S.sort) th.setAttribute('aria-sort', (S.sort === 'n' ? -S.dir : S.dir) > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); });
-  $('#rows').innerHTML = rows.map((s) => { const m = metric(s); return `<tr data-s="${s.t}" tabindex="0"><td class="co"><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)} · ${esc(D.groups[s.g].n)}</small></td><td class="r"><b>${px(s)}</b>${usdNote(s)}${isLive(s) ? '' : '<br><small class="mu">research</small>'}</td><td class="r">${pctPill(day(s))}</td><td class="r">${pctTxt(since(s))}${s.pxd ? `<br><small class="mu">since ${esc(s.pxd)}</small>` : ''}</td><td class="r"><b>${big(mcUSD(s))}</b></td><td class="km"><b>${esc(m.h)}</b><small>${esc(m.l)}</small></td><td>${tags(s)}</td></tr>`; }).join('') || '<tr><td colspan="7" class="mu">No company matches. Clear the search or the filters.</td></tr>';
-  $('#mcards').innerHTML = rows.map((s) => { const m = metric(s); return `<button type="button" class="sc" data-s="${s.t}"><div class="t"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)}</small></span><span class="pr"><b>${px(s)}</b><br>${pctPill(day(s))}${usdNote(s)}</span></div><div class="st"><div><span>Market value</span><b>${big(mcUSD(s))}</b></div><div><span>Since ${esc(base(s))}</span>${pctTxt(since(s))}</div><div><span>${esc(m.l)}</span><b>${esc(m.h)}</b></div></div><div>${tags(s)}</div></button>`; }).join('') || '<p class="cap">No company matches. Clear the search or the filters.</p>';
+  $('#rows').innerHTML = rows.map((s) => { const m = metric(s); return `<tr data-s="${s.t}" tabindex="0"><td class="co"><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)} · ${esc(D.groups[s.g].n)}</small></td><td class="r"><b>${px(s)}</b>${usdNote(s)}${isLive(s) ? '' : '<br><small class="mu">research</small>'}</td><td class="r">${pctPill(day(s))}</td><td class="r">${pctTxt(since(s))}${s.pxd ? `<br><small class="mu">since ${esc(s.pxd)}</small>` : ''}</td><td class="r"><b>${big(mcUSD(s))}</b></td><td class="r"><b>${soNow(s)}</b>${soSince(s) ? `<br><small class="mu">${soSince(s)}</small>` : ''}</td><td class="km"><b>${esc(m.h)}</b><small>${esc(m.l)}</small></td><td>${tags(s)}</td></tr>`; }).join('') || '<tr><td colspan="8" class="mu">No company matches. Clear the search or the filters.</td></tr>';
+  $('#mcards').innerHTML = rows.map((s) => { const m = metric(s); return `<button type="button" class="sc" data-s="${s.t}"><div class="t"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)}</small></span><span class="pr"><b>${px(s)}</b><br>${pctPill(day(s))}${usdNote(s)}</span></div><div class="st"><div><span>Market value</span><b>${big(mcUSD(s))}</b></div><div><span>Since ${esc(base(s))}</span>${pctTxt(since(s))}</div><div><span>${esc(m.l)}</span><b>${esc(m.h)}</b></div></div>${soLine(s)}<div>${tags(s)}</div></button>`; }).join('') || '<p class="cap">No company matches. Clear the search or the filters.</p>';
 }
 function chipsInit() {
   const g = [['all', 'All']].concat(Object.entries(D.groups).map(([k, v]) => [k, v.n]));
@@ -287,7 +300,7 @@ function chipsInit() {
 
 function pcard(s, extra = '') {
   const m = metric(s);
-  return `<button type="button" class="pc${s.feature ? ' feat' : ''}" data-s="${s.t}">${s.feature ? '<span class="fx">In focus</span>' : ''}<div class="t"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)}${s.since ? ' · ' + esc(s.since) : ''}</small></span><span class="pr"><b>${px(s)}</b><br>${pctPill(day(s))}${usdNote(s)}</span></div><p>${esc(s.what)}</p>${extra}<div>${tags(s)}</div><div class="st"><div><span>Market value</span><b>${big(mcUSD(s))}</b></div><div><span>Since ${esc(base(s))}</span>${pctTxt(since(s))}</div><div><span>${esc(m.l)}</span><b>${esc(m.h)}</b></div></div><span class="more">Full profile</span></button>`;
+  return `<button type="button" class="pc${s.feature ? ' feat' : ''}" data-s="${s.t}">${s.feature ? '<span class="fx">In focus</span>' : ''}<div class="t"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)}${s.since ? ' · ' + esc(s.since) : ''}</small></span><span class="pr"><b>${px(s)}</b><br>${pctPill(day(s))}${usdNote(s)}</span></div><p>${esc(s.what)}</p>${extra}<div>${tags(s)}</div><div class="st"><div><span>Market value</span><b>${big(mcUSD(s))}</b></div><div><span>Since ${esc(base(s))}</span>${pctTxt(since(s))}</div><div><span>${esc(m.l)}</span><b>${esc(m.h)}</b></div></div>${soLine(s)}<span class="more">Full profile</span></button>`;
 }
 
 /* tokenized stocks: the real share and its token side by side, live (MTG, 16 Dec 2026) */
@@ -350,7 +363,7 @@ function treasury() {
 
 function etfs() {
   const ep = (e) => { const l = live(e.t); return l ? l.p : Infinity; };
-  $('#g-etfs').innerHTML = D.etfs.slice().sort((a, b) => ep(a) - ep(b)).map((e) => { const l = live(e.t); return `<div class="pc etf" style="cursor:default"><div class="t"><span><b>${esc(e.t)}</b><small>${esc(e.n)}</small></span><span class="pr"><b>${l ? '$' + l.p.toFixed(2) : 'n/a'}</b><br>${pctPill(l ? l.ch : null)}</span></div><p>${esc(e.holds)}</p><div class="st"><div><span>Yearly fee</span><b>${esc(e.fee)}</b></div><div style="grid-column:span 2"><span>2026 data point</span><b style="font-size:13.5px">${esc(e.pt)}</b></div></div><div class="eb2">${e.web ? out(e.web, 'Fund website') : ''}${out(PLAT.ee[1], 'Buy on EasyEquities')}${out(PLAT.ib[1], 'Interactive Brokers')}</div><a class="more" href="https://finance.yahoo.com/quote/${encodeURIComponent(e.t)}/" target="_blank" rel="noopener">Live quote on Yahoo Finance</a></div>`; }).join('');
+  $('#g-etfs').innerHTML = D.etfs.slice().sort((a, b) => ep(a) - ep(b)).map((e) => { const l = live(e.t); return `<div class="pc etf" style="cursor:default"><div class="t"><span><b>${esc(e.t)}</b><small>${esc(e.n)}</small></span><span class="pr"><b>${l ? '$' + l.p.toFixed(2) : 'n/a'}</b><br>${pctPill(l ? l.ch : null)}</span></div><p>${esc(e.holds)}</p><div class="st"><div><span>Yearly fee</span><b>${esc(e.fee)}</b></div><div style="grid-column:span 2"><span>2026 data point</span><b style="font-size:13.5px">${esc(e.pt)}</b></div></div><p class="shl"><span>Fund shares outstanding</span> <b>${e.so && e.so.n ? cnt(e.so.n) : 'n/a'}</b> · ${e.so && e.so.n ? `${dLong(e.so.d)}, <a href="${esc(e.so.u)}" target="_blank" rel="noopener">${esc(e.so.src)}</a>` : esc(e.so && e.so.na || 'not found')}</p><div class="eb2">${e.web ? out(e.web, 'Fund website') : ''}${out(PLAT.ee[1], 'Buy on EasyEquities')}${out(PLAT.ib[1], 'Interactive Brokers')}</div><a class="more" href="https://finance.yahoo.com/quote/${encodeURIComponent(e.t)}/" target="_blank" rel="noopener">Live quote on Yahoo Finance</a></div>`; }).join('');
 }
 
 const ROUTES = [
@@ -427,7 +440,12 @@ function fillStock(t, keepChart) {
   const kv = [['Market value, live', big(mcUSD(s))], [`On ${base(s)} 2026`, big(toUSD(s.mc, s.cur), S.ccy)], [m.l, m.h]];
   if (s.coin && s.held) kv.push([`${s.coin} held (${s.heldDate || 'latest'})`, s.held.toLocaleString('en-US') + ' ' + s.coin], ['Coins worth, live', big(coinUSD(s))]);
   if (s.cash) kv.push(['Cash', s.cash]); if (s.debt) kv.push(['Debt', s.debt]);
-  if (s.shares) kv.push(['Shares counted', s.shares]);
+  if (s.so && s.so.n) {
+    kv.push([s.so.avg ? 'Shares outstanding (average for the quarter)' : 'Shares outstanding', `${cnt(s.so.n)} on ${dLong(s.so.d)}`]);
+    kv.push(['Change in about a year', s.so.g == null ? 'No count from a year earlier' : `${s.so.g > 0 ? '+' : s.so.g < 0 ? '−' : ''}${Math.abs(s.so.g).toFixed(1)}% (${cnt(s.so.p)} on ${dLong(s.so.pd)})`]);
+    if (s.so.note || s.so.gNote) kv.push(['About the share count', [s.so.note, s.so.gNote].filter(Boolean).join('. ')]);
+  }
+  if (s.shares) kv.push(['Shares counted for market value', s.shares]);
   if (s.tok) { const k = tokNow(s); kv.push([`${s.tok.t} token on ${s.tok.on}${s.tok.y ? ', live' : ''}`, !s.tok.y ? `Check the price on ${s.tok.on} (no reliable live feed)` : k.p == null ? 'n/a' : `${money(k.p, S.ccy, 2)} (${gapTxt(k.gap)} vs the share)`], ['Token issuer', s.tok.issuer]); }
   if (s.res) kv.push(['Latest results', s.res]);
   if (s.target) kv.push(['Analyst average target', '$' + s.target + ' (Yahoo, stale after the sell-off)']);
@@ -441,7 +459,7 @@ ${chart}
 <div class="ds up2"><h3>What could lift it</h3><ul>${s.up.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
 <div class="ds dn2"><h3>What could sink it</h3><ul>${s.down.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
 <div class="ds" id="dbuy"><h3>Buy ${esc(s.t)} from South Africa</h3><p>${esc(buyHow(s))}</p><div class="gl">${s.tok ? tokBtns(s) : ''}${(s.guide || []).map((g, i) => linkBtn(g, i ? 'btn gh' : 'btn')).join('')}${plats(s).map(([n, u], i) => out(u, 'Open ' + n, i || s.guide || s.tok ? 'btn gh' : 'btn')).join('')}<button type="button" class="btn gh" data-copy="${esc(s.t)}">Copy ticker ${esc(s.t)}</button><a class="btn gh" href="#buy">Costs, tax and every step</a></div>${s.tok ? caBox(s) : ''}</div>
-<div class="ds"><h3>Sources</h3><div class="srcs">${s.web ? `<a href="${esc(s.web)}" target="_blank" rel="noopener">Official website</a>` : ''}${s.src.map(([n, u]) => `<a href="${esc(u)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${esc(n)}</a>`).join('')}<a href="https://finance.yahoo.com/quote/${encodeURIComponent(s.y)}/" target="_blank" rel="noopener">Live quote</a></div></div>
+<div class="ds"><h3>Sources</h3><div class="srcs">${s.web ? `<a href="${esc(s.web)}" target="_blank" rel="noopener">Official website</a>` : ''}${s.src.map(([n, u]) => `<a href="${esc(u)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${esc(n)}</a>`).join('')}${s.so && s.so.u ? `<a href="${esc(s.so.u)}" target="_blank" rel="noopener">Share count: ${esc(s.so.src)}</a>` : ''}<a href="https://finance.yahoo.com/quote/${encodeURIComponent(s.y)}/" target="_blank" rel="noopener">Live quote</a></div></div>
 <p class="cap">General information, not a recommendation. Market value uses the ${esc(base(s))} 2026 share count.</p>`;
 }
 async function loadChart(s) {
@@ -516,7 +534,7 @@ document.addEventListener('click', (e) => {
   const st = e.target.closest('[data-s]'); if (st) { e.preventDefault(); openStock(st.dataset.s); return; }
   const g = e.target.closest('[data-g]'); if (g) { S.grp = g.dataset.g; chipsInit(); screener(); return; }
   const f = e.target.closest('[data-f]'); if (f) { S.flt = S.flt === f.dataset.f ? '' : f.dataset.f; chipsInit(); screener(); return; }
-  const k = e.target.closest('#tbl th button'); if (k) { const n = k.dataset.k; if (S.sort === n) S.dir = -S.dir; else { S.sort = n; S.dir = n === 'p' ? 1 : -1; } $('#sort').value = n === 'p' && S.dir < 0 ? 'pd' : ['p', 'mc', 'ch', 'si', 'm', 'n'].includes(n) ? n : 'p'; screener(); return; }
+  const k = e.target.closest('#tbl th button'); if (k) { const n = k.dataset.k; if (S.sort === n) S.dir = -S.dir; else { S.sort = n; S.dir = n === 'p' ? 1 : -1; } $('#sort').value = n === 'p' && S.dir < 0 ? 'pd' : ['p', 'mc', 'ch', 'si', 'sh', 'm', 'n'].includes(n) ? n : 'p'; screener(); return; }
   const c = e.target.closest('.ccy button'); if (c) { S.ccy = c.dataset.c; store.set('ccy', S.ccy); renderAll(); return; }
   const r = e.target.closest('#chartbox .rg button'); if (r) { S.range = r.dataset.r; $('#chartbox').querySelectorAll('.rg button').forEach((b) => b.setAttribute('aria-pressed', String(b === r))); loadChart(D.stocks.find((x) => x.t === S.open)); return; }
   const p = e.target.closest('#presets button'); if (p) { $('#amt').value = p.dataset.a; buy(); return; }

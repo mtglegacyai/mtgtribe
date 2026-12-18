@@ -40,6 +40,8 @@ MIN = '$1,000'                                             # MTG: "the minimum t
 # Commission eligibility (MTG, 17 Dec 2026, Parity's notice "PARITY | READY WHEN YOU ARE."): commissions from your personal referral link need a
 # minimum TRADING BALANCE of $1,000 in your own Parity account; registering and sharing the link alone does not qualify. Section #eligible, FAQ.
 ELIG = '$1,000'
+# Parity's "Everybody sees the game" card for section 01 (18 Dec 2026): built, waiting for MTG's OK to publish. True puts it on the page.
+GAME_CARD = False
 # Timing (MTG, 18 Dec 2026, Parity Essentials "TIMING IS EVERYTHING."): every trading cycle is posted, trades, results; funds trade the day after
 # they are posted, results (with any resulting profits available to withdraw) the day after that; the 7 PM Panama cutoff for new deposits;
 # up to 24 hours to post. Trading cycles run 12:01 AM to 11:59 PM Panama time (UTC-5). Section #timing, drawn in code, no picture.
@@ -320,6 +322,17 @@ def page():
             f'<a href="#how" data-k="how">{ic("scale")}<span>How</span></a>'
             f'<a class="go" {R} aria-label="Join Parity: opens Parity\'s sign-up page in a new tab"><span class="disc">{ic("userplus")}</span><span>Join</span></a>'
             f'<a href="#start" data-k="start">{ic("steps")}<span>Steps</span></a><a href="#faq" data-k="faq">{ic("help")}<span>FAQ</span></a></nav>')
+    game_card = (f''' <div class="game rv" id="game">
+  <p class="gk"><span class="clk" aria-hidden="true">0.0</span><b>Everybody Sees The Game. Not Everybody Sees The Market.</b></p>
+  <p class="gl">The clock hits zero. The ball is in the air. Thousands of fans hope for one outcome. Across prediction markets, another game is being played: the same shot can be priced differently on different platforms.</p>
+  <div class="gx">
+   <p class="gout gin">{ic('check')}<span>Shot Goes In</span><b>The YES contract pays $1.00</b></p>
+   <p class="gout gmi">{ic('check')}<span>Shot Misses</span><b>The NO contract pays $1.00</b></p>
+  </div>
+  <p class="gl">Bought together for 96&cent;, one of them pays $1.00 either way, if both positions are executed and settle as expected. The opportunity is in the difference between the prices, not in the outcome of the game.</p>
+  <p class="gq">Let the fans predict the outcome. Let the AI find the inefficiencies.</p>
+ </div>
+''' if GAME_CARD else '')
     proof_list = ('<ol class="psteps">' + ''.join(f'<li><span class="pn" aria-hidden="true">{l}</span><p>{rich(t)}</p></li>'
                                                 for l, t in zip('abc', PROOF_STEPS)) + '</ol>')
     vs_no = ''.join(f'<li>{ic("x")}<span>{t}</span></li>' for t in VS_NO)
@@ -391,17 +404,7 @@ def page():
   <div class="sum"><span>Together <b>96&cent;</b></span><span>Pays <b class="tq">$1.00</b></span><span class="gp">The Gap: <b>4&cent;</b> before costs</span></div>
   <p class="note">The example from Parity's video. Gaps like this can close in milliseconds, so every one is checked before Parity acts.</p>
  </div>
- <div class="game rv" id="game">
-  <p class="gk"><span class="clk" aria-hidden="true">0.0</span><b>Everybody Sees The Game. Not Everybody Sees The Market.</b></p>
-  <p class="gl">The clock hits zero. The ball is in the air. Thousands of fans hope for one outcome. Across prediction markets, another game is being played: the same shot can be priced differently on different platforms.</p>
-  <div class="gx">
-   <p class="gout gin">{ic('check')}<span>Shot Goes In</span><b>The YES contract pays $1.00</b></p>
-   <p class="gout gmi">{ic('check')}<span>Shot Misses</span><b>The NO contract pays $1.00</b></p>
-  </div>
-  <p class="gl">Bought together for 96&cent;, one of them pays $1.00 either way, if both positions are executed and settle as expected. The opportunity is in the difference between the prices, not in the outcome of the game.</p>
-  <p class="gq">Let the fans predict the outcome. Let the AI find the inefficiencies.</p>
- </div>
-</section>
+{game_card}</section>
 
 <section class="sec" id="diff" aria-labelledby="h-diff">
  <p class="eb rv"><span>02</span>The Difference</p>
@@ -565,7 +568,7 @@ def page():
 <link rel="apple-touch-icon" href="/parity/img/app-apple-180.png">
 <link rel="preload" href="{a('/prenet/fonts/manrope-latin.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://media.mtgtribe.com">
-<link rel="preload" as="image" href="{a(COVER.format(640))}" imagesrcset="{a(COVER.format(640))} 640w, {a(COVER.format(960))} 960w, {a(COVER.format(1280))} 1280w" imagesizes="(max-width:980px) 92vw, 600px">
+<link rel="preload" as="image" fetchpriority="high" href="{a(COVER.format(640))}" imagesrcset="{a(COVER.format(640))} 640w, {a(COVER.format(960))} 960w, {a(COVER.format(1280))} 1280w" imagesizes="(max-width:980px) 92vw, 600px">
 <link rel="stylesheet" href="{a('/assets/tribe/mtg-player.css')}">
 <script>if(location.protocol==='http:'&&location.hostname==='mtgtribe.com')location.replace('https:'+location.href.slice(5));if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('js');</script>
 <style>@font-face{{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url({a('/prenet/fonts/manrope-latin.woff2')}) format('woff2')}}{css}</style>

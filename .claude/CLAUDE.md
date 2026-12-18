@@ -282,6 +282,12 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   name, noindex and no structured data, canonical, keywords or sitemap, MTG's code notes removed (terser), a README with the GitHub Pages steps.
   It stops if anything of MTG is left. On phones the top bar shows only their initial or photo where the name would cover the word Parity
   (measured per name). Build MTG's page first: the copy is made from `parity/index.html`. Demos: `_demo.json`, `_demo-long.json`.
+  `"placeholder": true` makes a copy for someone whose details are not known yet (YOURCODE, 10000000000, Your Name, the initial Y; the README
+  has the find and replace table; no name in the WhatsApp message or the link preview); a .json path outside the repo works as the first
+  argument. **18 Dec 2026, MTG's friend's copy (MTG: "please do it for me, complete all the required steps"):** the private repository
+  mtglegacyai/parity-page (placeholder copy, its link preview set for the friend's GitHub Pages address) was created and filled from the session;
+  the session's GitHub proxy refuses ownership transfers, collaborator invites and settings changes, so MTG transfers it himself
+  (Settings, Danger Zone, Transfer ownership). Demo of that exact copy: preview.mtgtribe.com/parity-copy-demo/ (removed by the next full preview sync).
 - **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,

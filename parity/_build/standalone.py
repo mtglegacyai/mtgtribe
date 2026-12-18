@@ -37,7 +37,14 @@ LEFT = [r'\bMTG\b', 'mtgtribe', 'musathegiant', MTG_WA, '64A37BC04B7F', 'Digital
         'mtg-player', 'MTG TRIBE', '👑']
 
 slug = sys.argv[1]
-cfg = json.load(open(os.path.join(HERE, 'copies', slug + '.json'), encoding='utf-8'))
+# a .json path works too (a copy whose settings stay out of this repository, e.g. one with the new owner's GitHub Pages address)
+cfg_path = slug if slug.endswith('.json') else os.path.join(HERE, 'copies', slug + '.json')
+slug = os.path.basename(slug)[:-5] if slug.endswith('.json') else slug
+cfg = json.load(open(cfg_path, encoding='utf-8'))
+# placeholder: true makes a copy for someone whose details are not known yet (MTG, 18 Dec 2026: "hand me something I can send to David,
+# then he can take things from there"): name "Your Name", ref ...?ref=YOURCODE, whatsapp 10000000000; their own team swaps them with the
+# README's find and replace table. The WhatsApp message carries no name and the link preview no "Invited by" block, so neither needs redrawing.
+PH = bool(cfg.get('placeholder'))
 OUT = os.path.abspath(sys.argv[2] if len(sys.argv) > 2 else os.path.join('/home/user', 'parity-' + slug))
 name = cfg['name'].strip()
 ref = cfg['ref'].strip()
@@ -50,7 +57,8 @@ assert ref != MTG_REF and wa != MTG_WA, 'that is MTG\'s own link or number'
 assert 8 <= len(wa) <= 15, 'whatsapp: digits with the country code'
 assert 0 < len(name) <= 12, 'name: 12 letters or less (it sits in the top bar)'
 N = html.escape(name, quote=True)
-WA = 'https://wa.me/' + wa + '?text=' + urllib.parse.quote(f"Hi {name}, I'm on your Parity page and I have a question.")
+WA = 'https://wa.me/' + wa + '?text=' + urllib.parse.quote("Hi, I'm on your Parity page and I have a question." if PH
+                                                             else f"Hi {name}, I'm on your Parity page and I have a question.")
 
 def sub(s, old, new, n=None):
     c = s.count(old)
@@ -193,9 +201,11 @@ if photo:
     im = ImageOps.fit(Image.open(photo).convert('RGB'), (96, 96), Image.LANCZOS)
     im.save(os.path.join(OUT, 'img', 'inviter-96.webp'), 'WEBP', quality=84, method=6)
 og = covers.OG
-og = sub(og, 'mtgtribe.com/parity</div>', html.escape(re.sub(r'^https?://|/$', '', site) if site else 'Join Parity Today') + '</div>', 1)
+og = sub(og, 'mtgtribe.com/parity</div>', html.escape(re.sub(r'^https?://|/$', '', site) if site and not PH else 'Join Parity Today') + '</div>', 1)
 og = sub(og, 'MTG &#128081;', N, 1)
-if photo:
+if PH:
+    og = rsub(og, r'<div style="position:absolute;right:56px;bottom:40px.*?\n</div>\n', '', 1, flags=re.S)
+elif photo:
     covers.PHOTO = 'file://' + os.path.abspath(photo)
 else:
     og = sub(og, '<div style="width:100%;height:100%;border-radius:50%;background:url(PHOTO) center/cover"></div>',
@@ -206,7 +216,46 @@ for q in (88, 84, 80, 76):
     im.save(os.path.join(OUT, 'img', 'og-parity.jpg'), 'JPEG', quality=q, optimize=True, progressive=True)
     if os.path.getsize(os.path.join(OUT, 'img', 'og-parity.jpg')) < 200 * 1024: break
 
-open(os.path.join(OUT, 'README.md'), 'w', encoding='utf-8').write(f"""# Parity Arbitrage page: {name}
+PH_README = f"""# Parity Arbitrage: a one-page website, ready to publish
+
+A one-page website for Parity Arbitrage (parity.club). It works on its own: every picture, video, font and script is in this
+repository. It comes with placeholders: put in your own invitation link, WhatsApp number and name before you share it.
+
+## 1. Put in your details (about 5 minutes)
+
+On this repository's page on GitHub, press the **.** key (full stop): GitHub opens its editor in the browser. Open `index.html`,
+open **Find and Replace** (Ctrl+H on Windows, Cmd+Option+F on a Mac), and replace each placeholder with **Replace All**:
+
+| Find | Replace with | Example |
+|---|---|---|
+| `YOURCODE` | your Parity invitation code: the part after `ref=` in your invitation link | `ABC123DEF456` |
+| `10000000000` | your WhatsApp number: country code and number, digits only | `447700900123` |
+| `Your Name` | the name visitors see (a first name works best) | `David` |
+| `aria-hidden="true">Y</span>` | the same, with your first initial in place of Y (the round badge in the top bar) | `aria-hidden="true">D</span>` |
+
+Then open **Source Control** (the branch icon on the left), type a short message and tap **Commit and Push**.
+
+Optional, a photo instead of the initial: upload a small square picture as `img/photo.webp`, then replace
+`<span class="ini" aria-hidden="true">D</span>` with `<img src="img/photo.webp" width="28" height="28" alt="">`.
+
+## 2. Publish it free on GitHub Pages
+
+1. GitHub Pages is free for **public** repositories: **Settings**, **General**, scroll to **Danger Zone**, **Change visibility**, **Public**.
+2. **Settings**, then **Pages** (in the menu on the left).
+3. Under **Build and deployment**, set **Source** to **Deploy from a branch**, **Branch** to **main** and the folder to **/ (root)**. Tap **Save**.
+4. Wait a minute or two and refresh: the page's address appears at the top of that screen.
+
+The link preview (the picture people see when the link is pasted on WhatsApp or Facebook) is set for {site or 'this repository on GitHub Pages'}.
+If the page lives at another address, replace `{site or 'img/og-parity.jpg'}` in `index.html` with the new address (keep the ending slash).
+You can also upload everything to any other web host.
+
+## Good to know
+
+- The page tells search engines not to list it (noindex), on purpose.
+- The videos: Parity's own explainer (2:18) and 2FA tutorial (0:53), and a step by step proof of payment tutorial (2:06).
+- The words make no income promises and show no returns. Keep it that way if you edit them.
+"""
+open(os.path.join(OUT, 'README.md'), 'w', encoding='utf-8').write(PH_README if PH else f"""# Parity Arbitrage page: {name}
 
 A one-page website for Parity Arbitrage (parity.club), ready to publish. Every Join button opens {name}'s Parity invitation link,
 and every help button opens {name}'s WhatsApp. It works on its own: every picture, video, font and script is in this folder.

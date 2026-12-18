@@ -106,6 +106,24 @@
     });
   })();
 
+  /* speed (MTG, 18 Dec 2026): the looping decorations rest while the page scrolls (html.scrl) and the hero's rest once the hero and
+     the tape are out of view (html.hero-off), so a phone only draws what moves on screen; parity.css has the rules */
+  (function () {
+    var st = 0;
+    w.addEventListener('scroll', function () {
+      if (!st) html.classList.add('scrl');
+      clearTimeout(st); st = setTimeout(function () { st = 0; html.classList.remove('scrl'); }, 180);
+    }, { passive: true });
+    var hero = d.getElementById('top'), tape = $('.tape');
+    if (!hero || !('IntersectionObserver' in w)) return;
+    var seen = { hero: true, tape: true };
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { seen[en.target === hero ? 'hero' : 'tape'] = en.isIntersecting; });
+      html.classList.toggle('hero-off', !seen.hero && !seen.tape);
+    });
+    io.observe(hero); if (tape) io.observe(tape); else seen.tape = false;
+  })();
+
   /* a playing video hides the bar (nothing may lie on the picture); pause or the end brings it back */
   var sync = function () {
     var on = $$('video').some(function (v) { return !v.paused && !v.ended; });

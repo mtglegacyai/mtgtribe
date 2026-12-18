@@ -65,8 +65,10 @@ section[id],main [id]{scroll-margin-top:84px}
 .hero>*{min-width:0}
 .tag{display:inline-flex;align-items:center;gap:9px;margin:0;padding:6px 14px;border-radius:999px;border:1.5px solid rgba(233,189,102,.8);
   background:rgba(4,17,23,.55);font-weight:800;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#ffe3a3}
-.tag i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:beat 2.2s ease-out infinite}
-@keyframes beat{0%{box-shadow:0 0 0 0 rgba(233,189,102,.65)}70%,100%{box-shadow:0 0 0 10px rgba(233,189,102,0)}}
+.tag i{position:relative;flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+/* the beat is a ring that grows and fades (transform and opacity only: the phone never repaints it) */
+.tag i:after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(233,189,102,.65);animation:beat 2.2s ease-out infinite}
+@keyframes beat{0%{transform:scale(1);opacity:1}70%,100%{transform:scale(3.5);opacity:0}}
 h1{margin:0;font-weight:800;font-size:clamp(1.95rem,8.4vw,3.6rem);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
 h1 .g{display:block}
 .lead{margin:0;max-width:31em;font-size:1.04rem;color:var(--soft);text-wrap:pretty}
@@ -601,3 +603,9 @@ html.menu-open .appbar{transform:none}
 }
 @media (max-width:359px){.tiles{gap:5px}.tile{padding:9px 3px 8px}.tile .tk2{font-size:.64rem}.tile b{font-size:.76rem}.tl-min b{font-size:1rem}}
 @media print{.appbar{display:none}}
+
+/* speed (MTG, 18 Dec 2026: "loads very, very fast across all devices"): the looping decorations rest while the page scrolls (html.scrl),
+   and the hero's once the hero and the tape are out of view (html.hero-off); parity.js sets both. Nothing changes on screen at rest. */
+.scrl .tag i:after,.scrl .cta:before,.scrl .tw,.scrl .vplay .pbtn,.scrl .vplay .pbtn:before,.scrl .vplay .pbtn:after,.scrl .tl li.on .dot:after,
+.scrl .dock .go .disc:after,.scrl .trk .s3,.scrl .game .clk,
+.hero-off .tag i:after,.hero-off #top .cta:before,.hero-off .tw,.hero-off #top .vplay .pbtn,.hero-off #top .vplay .pbtn:before,.hero-off #top .vplay .pbtn:after{animation-play-state:paused}

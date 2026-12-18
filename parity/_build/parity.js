@@ -65,6 +65,64 @@
     w.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(paint); } }, { passive: true });
     w.addEventListener('resize', paint); paint();
   }
+  /* the app navigation (MTG, 18 Dec 2026: "easy to navigate in all directions, up, down, left, and right, section by section"):
+     the app bar turns to glass once you scroll, slides away while you read down and comes back the moment you scroll up; the section
+     strip (phones and tablets) and the side rail (wide screens) light up the part you are in, and the strip slides it into view;
+     the left and right arrow keys go to the previous and the next part. Up and Down stay with updown.js. */
+  (function () {
+    var bar = d.getElementById('appbar'), strip = d.getElementById('secnav'), hero = d.getElementById('top');
+    var links = $$('[data-s]'), ids = [], seen = {};
+    links.forEach(function (a) { var k = a.getAttribute('data-s'); if (!seen[k] && d.getElementById(k)) { seen[k] = 1; ids.push(k); } });
+    if (!ids.length) return;
+    var cur = -1, lastY = w.pageYOffset || 0, ticking = false;
+    function at() {
+      var mid = w.innerHeight * 0.38, k = 0;
+      ids.forEach(function (id, i) { var el = d.getElementById(id); if (el && el.getBoundingClientRect().top <= mid) k = i; });
+      if (w.innerHeight + (w.pageYOffset || 0) >= d.documentElement.scrollHeight - 4) k = ids.length - 1;
+      return k;
+    }
+    function center(a) {
+      if (!strip || !a || strip.offsetParent === null) return;
+      var left = a.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2;
+      try { strip.scrollTo({ left: Math.max(0, left), behavior: RM ? 'auto' : 'smooth' }); } catch (e) { strip.scrollLeft = left; }
+    }
+    function paint() {
+      ticking = false;
+      var y = w.pageYOffset || 0, hb = hero ? hero.getBoundingClientRect().bottom : 0;
+      html.classList.toggle('scrolled', y > 8);
+      html.classList.toggle('past-hero', hb < 90);
+      if (bar && !html.classList.contains('menu-open')) {
+        if (hb > 90 || y < lastY - 6) html.classList.remove('bar-up');
+        else if (y > lastY + 6) html.classList.add('bar-up');
+      }
+      lastY = y;
+      var k = at();
+      if (k !== cur) {
+        cur = k;
+        links.forEach(function (a) { var on = a.getAttribute('data-s') === ids[k]; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+        if (strip) center(strip.querySelector('[data-s="' + ids[k] + '"]'));
+      }
+    }
+    w.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+    w.addEventListener('resize', function () { cur = -1; paint(); });
+    paint();
+    function go(k) {
+      k = Math.max(0, Math.min(ids.length - 1, k)); var el = d.getElementById(ids[k]); if (!el) return;
+      items.forEach(function (x) { x.classList.add('in'); });
+      var top = ids[k] === 'top' ? 0 : el.getBoundingClientRect().top + (w.pageYOffset || 0) - (parseInt(getComputedStyle(el).scrollMarginTop, 10) || 0);
+      w.scrollTo({ top: Math.max(0, top), behavior: RM ? 'auto' : 'smooth' });
+    }
+    d.addEventListener('keydown', function (e) {
+      if ((e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+      var t = e.target, tag = t && t.tagName;
+      if (/^(INPUT|TEXTAREA|SELECT|VIDEO|AUDIO)$/.test(tag || '') || (t && t.isContentEditable) || html.classList.contains('menu-open') || html.classList.contains('vid-on')) return;
+      if (t && t.closest && t.closest('.pl, .sheet, .secnav')) return;
+      if (d.fullscreenElement || d.webkitFullscreenElement) return;
+      e.preventDefault(); go(at() + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+    links.forEach(function (a) { a.addEventListener('click', function () { items.forEach(function (x) { x.classList.add('in'); }); }); });
+  })();
+
   /* a playing video hides the bar (nothing may lie on the picture); pause or the end brings it back */
   var sync = function () {
     var on = $$('video').some(function (v) { return !v.paused && !v.ended; });

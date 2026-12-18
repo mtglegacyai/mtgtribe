@@ -177,6 +177,36 @@ VIDEOS = {
          'Parity Arbitrage deposit', 'Parity Club', 'USDT BEP20 deposit'],
    moments=[]),
 }
+# "Everybody Sees The Game" (MTG, 18 Dec 2026: "put my URL mtgtribe.com/parity ... on the CTA button ... the commentator says the strongest call
+# to action ... put it in the section that was actually created for this video ... the horizontal one will look perfect with a beautiful thumbnail").
+# MTG's own cut (his address on the end card, four pointing fingers, the spoken call to action); the neutral cuts are for builders' copies.
+# Kit: tools/parity-game/ (VARIANT=mtg). It plays in place in the laptop of the game card (#v-game).
+VIDEOS['game'] = dict(file='parity-everybody-sees-the-game-mtg.mp4', hd='parity-everybody-sees-the-game-mtg-1080p.mp4', d='1:54', iso='PT1M54S', sec=114,
+   o='h', by='mtg', cover='/parity/img/parity-game-cover-{}.webp', up='2026-12-18T18:00:00+02:00', anchor='#v-game',
+   t='Everybody Sees The Game', bar='Parity · Everybody Sees The Game',
+   name='Everybody sees the game, not everybody sees the market: prediction market arbitrage in one basketball shot (1:54)',
+   desc=("Parity's own story, told as one basketball shot: everybody sees the game, not everybody sees the market. What a prediction market is, "
+         "how the same event can be priced differently (YES at 41 cents on one platform, NO at 55 cents on another, 96 cents together for a "
+         "contract that pays $1), why the opportunity is the gap between the prices and not the outcome of the game, and Parity's technology: "
+         "find the gaps, filter out the false ones, execute with speed and precision."),
+   transcript=("Panama City. Final second. Number eleven rises, and lets it fly! The clock hits zero! The ball is in the air. Thousands of fans, all "
+     "hoping for one outcome. And Papi? Papi is cheering for Panama. But there's another game being played, entirely. Everybody sees the game. But "
+     "not everybody sees the market. On a prediction market, people buy YES or NO on real events. The price is the crowd's best guess. And the side "
+     "that turns out right pays one dollar. But across prediction markets, the same event can be priced differently. On one platform, YES costs "
+     "forty one cents. On another, NO costs fifty five cents. Together, that's ninety six cents. And one of them pays a full dollar. That's the gap. "
+     "Shot goes in? YES pays one dollar. Shot misses? NO pays one dollar. If both positions are executed, and the contracts settle as expected, it "
+     "doesn't matter whether the shot goes in, or misses. The opportunity lies in the difference between the prices. Not in the outcome of the game. "
+     "But gaps like this can close in milliseconds. Finding them, filtering out the false ones, and executing with speed and precision. That's where "
+     "Parity's technology comes into play. So let the fans predict the outcome. Let the AI find the inefficiencies. And Papi? Papi can enjoy the "
+     "game. Same event. Two prices. Parity finds the gap. Everybody sees the game. Now, you see the market. Your invitation is waiting! Go to "
+     "mtgtribe.com/parity, and claim your place today!"),
+   tags=['Parity Arbitrage', 'Parity Club', 'prediction market arbitrage', 'what is a prediction market', 'prediction markets explained',
+         'arbitrage explained', 'Everybody sees the game'],
+   moments=[(0, 'Panama City: the final shot'), (5, 'The clock hits zero'), (12, 'Papi cheers for Panama'),
+            (18, 'Everybody sees the game. Not everybody sees the market'), (23, 'How a prediction market works'),
+            (34, 'Same event, two prices: 41 cents and 55 cents'), (45, 'Together 96 cents, one side pays $1'),
+            (52, 'Shot goes in, shot misses: one side pays either way'), (68, 'The opportunity is the gap, not the score'),
+            (74, "Find, filter, execute: Parity's technology"), (86, 'Let the AI find the inefficiencies'), (94, 'Same event. Two prices. Parity finds the gap')])
 COVER = '/parity/img/parity-explainer-cover-{}.webp'
 POSTER = '/parity/img/parity-2fa-poster.webp'
 poster = lambda v: v.get('poster', POSTER)
@@ -198,6 +228,17 @@ def hero_video():
     return (f'<figure class="vid mtgp" id="v-explainer"><div class="pl pl-h"><div class="pl-dev">{bar(v["bar"], v["d"])}<div class="pl-scr">{img}{btn}</div></div>'
             '<i class="pl-deck" aria-hidden="true"><i></i></i></div></figure>')
 
+def game_video():
+    v = VIDEOS['game']
+    s640, s768, s960, s1280 = (v['cover'].format(w) for w in (640, 768, 960, 1280))
+    img = (f'<img src="{a(s640)}" srcset="{a(s640)} 640w, {a(s768)} 768w, {a(s960)} 960w, {a(s1280)} 1280w" sizes="(max-width:980px) 92vw, 700px" width="1280" height="720" '
+           'loading="lazy" decoding="async" alt="Everybody sees the game, not everybody sees the market: the ball frozen over the rim at 0.0, '
+           'Papi with his popcorn, YES 41 cents and NO 55 cents, together 96 cents, pays $1.00">')
+    btn = (f'<button type="button" class="vplay pulse" data-code="game" data-src="{MEDIA}{v["file"]}" data-src-hd="{MEDIA}{v["hd"]}" '
+           f'aria-label="{esc("Play: " + v["t"] + " (" + v["d"] + ")")}"><span class="pbtn">{ic("pf")}</span></button>')
+    return (f'<figure class="vid mtgp" id="v-game"><div class="pl pl-h"><div class="pl-dev">{bar(v["bar"], v["d"])}<div class="pl-scr">{img}{btn}</div></div>'
+            '<i class="pl-deck" aria-hidden="true"><i></i></i></div></figure>')
+
 # ------------------------------------------------------------------ words
 TITLE = 'Parity Arbitrage: Join Parity Club With MTG ($1,000 To Start)'
 DESC = ('What is Parity Arbitrage (Parity Club)? AI built to spot price gaps between prediction markets like Polymarket and Kalshi. '
@@ -207,7 +248,7 @@ DESC = ('What is Parity Arbitrage (Parity Club)? AI built to spot price gaps bet
 KEYWORDS = ['Parity Arbitrage', 'Parity Club', 'parity.club', 'what is Parity Arbitrage', 'how does Parity Arbitrage work', 'how to join Parity Arbitrage',
             'Parity Arbitrage sign up', 'Parity Arbitrage invitation link', 'Parity Arbitrage minimum deposit', 'Parity Arbitrage $1,000',
             'Parity Arbitrage withdrawal', 'Parity Arbitrage fees', 'Parity Arbitrage USDT deposit', 'Parity deposit verification', 'Parity transaction hash', 'Parity proof of payment', 'Parity Arbitrage 90 day hold',
-            'prediction market arbitrage vs crypto trading', 'Parity Arbitrage $10,000', 'Parity Arbitrage compensation plan', 'Parity commission eligibility', 'Parity deposit posting time', 'Parity trading cycle', 'Parity 7 PM cutoff', 'Parity Panama time', 'when do Parity results post', 'Parity automatic compounding', 'Parity minimum trading balance', 'Parity referral commission requirements', 'Parity comp plan', 'Parity referral bonus', 'Parity Arbitrage 2FA', 'Parity Arbitrage login', 'parity.club account', 'Parity Arbitrage $5,000', 'Parity Panama Leaders Summit', 'prediction market arbitrage', 'Polymarket Kalshi arbitrage',
+            'prediction market arbitrage vs crypto trading', 'Parity Arbitrage $10,000', 'Parity Arbitrage compensation plan', 'Parity commission eligibility', 'Parity deposit posting time', 'Parity trading cycle', 'Parity 7 PM cutoff', 'Parity Panama time', 'when do Parity results post', 'Parity automatic compounding', 'Parity minimum trading balance', 'Parity referral commission requirements', 'Parity comp plan', 'Parity referral bonus', 'Parity Arbitrage 2FA', 'Parity Arbitrage login', 'what is a prediction market', 'prediction markets explained', 'parity.club account', 'Parity Arbitrage $5,000', 'Parity Panama Leaders Summit', 'prediction market arbitrage', 'Polymarket Kalshi arbitrage',
             'AI arbitrage platform', 'cross-platform arbitrage', 'JD Osorio', 'Eduardo Castillo', 'MTG']
 OG_T = 'Same event. Two prices. Parity finds the gap.'
 OG_D = 'Not crypto trading. Start with $1,000 today: the minimum is expected to rise to $5,000 to $10,000.'
@@ -328,12 +369,8 @@ def page():
             f'<a href="#start" data-k="start">{ic("steps")}<span>Steps</span></a><a href="#faq" data-k="faq">{ic("help")}<span>FAQ</span></a></nav>')
     game_card = (f''' <div class="game rv" id="game">
   <p class="gk"><span class="clk" aria-hidden="true">0.0</span><b>Everybody Sees The Game. Not Everybody Sees The Market.</b></p>
-  <p class="gl">The clock hits zero. The ball is in the air. Thousands of fans hope for one outcome. Across prediction markets, another game is being played: the same shot can be priced differently on different platforms.</p>
-  <div class="gx">
-   <p class="gout gin">{ic('check')}<span>Shot Goes In</span><b>The YES contract pays $1.00</b></p>
-   <p class="gout gmi">{ic('check')}<span>Shot Misses</span><b>The NO contract pays $1.00</b></p>
-  </div>
-  <p class="gl">Bought together for 96&cent;, one of them pays $1.00 either way, if both positions are executed and settle as expected. The opportunity is in the difference between the prices, not in the outcome of the game.</p>
+  <div class="gv">{game_video()}</div>
+  <p class="gl">One shot, two prices: see why Parity looks at the gap between the prices, not at the outcome of the game.</p>
   <p class="gq">Let the fans predict the outcome. Let the AI find the inefficiencies.</p>
  </div>
 ''' if GAME_CARD else '')
@@ -587,16 +624,16 @@ def jsonld():
     tribe = {'@id': SITE + '/#tribe'}
     parity = {'@id': URL + '#parity'}
     img = {'@type': 'ImageObject', 'url': SITE + '/parity/img/og-parity.jpg', 'width': 1200, 'height': 630}
-    def clips(k, v):   # key moments: the explainer only (?t=47#v-explainer starts it there); the 2FA tutorial plays in the pop-up
+    def clips(k, v):   # key moments: the laptop videos (?t=47#v-explainer, ?t=34#v-game start them there); the pop-up ones have none
         ms = v['moments']
         return [{'@type': 'Clip', 'name': t, 'startOffset': s, 'endOffset': ms[i + 1][0] if i + 1 < len(ms) else v['sec'],
-                 'url': f'{URL}?t={s}#v-explainer'} for i, (s, t) in enumerate(ms)]
+                 'url': f"{URL}?t={s}{v.get('anchor', '#v-explainer')}"} for i, (s, t) in enumerate(ms)]
     vids = [{'@type': 'VideoObject', '@id': URL + '#video-' + k, 'name': v['name'], 'description': v['desc'],
-             'thumbnailUrl': ([SITE + COVER.format(w) for w in (1280, 960, 640)] if k == 'explainer' else [SITE + poster(v)]),
+             'thumbnailUrl': ([SITE + v.get('cover', COVER).format(w) for w in (1280, 960, 640)] if k in ('explainer', 'game') else [SITE + poster(v)]),
              'uploadDate': v.get('up', UPLOADED), 'duration': v['iso'], 'contentUrl': 'https://media.mtgtribe.com/parity/media/' + v['file'],
-             'embedUrl': URL + ('#v-explainer' if k == 'explainer' else '#proof' if k == 'proof' else '#start'), 'inLanguage': 'en', 'isFamilyFriendly': True,
+             'embedUrl': URL + ('#v-explainer' if k == 'explainer' else v['anchor'] if 'anchor' in v else '#proof' if k == 'proof' else '#start'), 'inLanguage': 'en', 'isFamilyFriendly': True,
              'keywords': ', '.join(v['tags']), 'transcript': v['transcript'], 'author': mtg if v.get('by') == 'mtg' else parity, 'publisher': tribe,
-             **({'hasPart': clips(k, v)} if k == 'explainer' else {})} for k, v in VIDEOS.items()]
+             **({'hasPart': clips(k, v)} if v['moments'] and v['o'] == 'h' else {})} for k, v in VIDEOS.items()]
     wiki = lambda t: 'https://en.wikipedia.org/wiki/' + t
     steps = [('Tap Join Parity Now', "Parity joins by personal invitation. MTG's link is your invitation: create your Parity account in a few minutes."),
              ('Turn On 2FA', 'Two-factor authentication protects your withdrawals. It takes a minute with Google Authenticator; Parity\'s 53 second video shows every tap.'),
@@ -650,7 +687,7 @@ def jsonld():
 
 def sitemap_url():
     def x(s): return html.escape(s, quote=False)
-    vs = ''.join(f'<video:video><video:thumbnail_loc>{SITE}{COVER.format(1280) if k == "explainer" else poster(v)}</video:thumbnail_loc><video:title>{x(v["name"])}</video:title>'
+    vs = ''.join(f'<video:video><video:thumbnail_loc>{SITE}{v.get("cover", COVER).format(1280) if k in ("explainer", "game") else poster(v)}</video:thumbnail_loc><video:title>{x(v["name"])}</video:title>'
                  f'<video:description>{x(v["desc"])}</video:description><video:content_loc>https://media.mtgtribe.com/parity/media/{v["file"]}</video:content_loc>'
                  f'<video:duration>{v["sec"]}</video:duration><video:publication_date>{v.get("up", UPLOADED)}</video:publication_date><video:family_friendly>yes</video:family_friendly>'
                  + ''.join(f'<video:tag>{x(t)}</video:tag>' for t in v['tags']) + '</video:video>'

@@ -549,6 +549,7 @@ html.vid-on .dock{transform:translateY(120%);opacity:0;pointer-events:none}
 .js .game.rv .clk{animation:clk 2.4s steps(1) infinite}
 @keyframes clk{0%,60%{opacity:1}80%{opacity:.35}}
 .game .gl{margin:12px auto 0;max-width:600px;font-size:.95rem;color:var(--soft);text-wrap:pretty}
+.game .gv{margin:14px auto 0;max-width:700px;text-align:left}
 .gx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 0}
 .gx .gout{display:grid;justify-items:center;gap:4px;margin:0;padding:12px 8px;border-radius:16px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line2)}
 .gx .gout .ic{width:16px;height:16px;padding:5px;box-sizing:content-box;border-radius:50%;color:#04101e;background:var(--yes);stroke-width:3}

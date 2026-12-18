@@ -265,6 +265,25 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   `parity/media/parity-proof-of-payment-neutral*.mp4` (2:06, same take, no new credits, soft closing track; `tools/parity-proof/README.md`). Use it
   on every builder's copy; his own page keeps the branded one. Material for the series (Parity's "Everybody sees the game" story and the
   proposed order): `tools/parity/material/README.md`.
+  **"Everybody Sees The Game" video (MTG, 18 Dec 2026: "converted into a video, no need to use my voice ... no need for my theme music ...
+  make the viewer feel like they are seeing real action, live and in person!"):** 36.3 s, 9:16, neutral (no voice, no MTG), from Parity's own
+  picture: AI key frames and shots (Kling 4.5 for the ball, HeyGen Video 1 for the crowd), the freeze on the music's silence, the price boards,
+  both endings, Papi's popcorn, the Parity end card. `parity/media/parity-everybody-sees-the-game*.mp4`, kit `tools/parity-game/` (README),
+  115 credits. **The narrated cut, the same day** (MTG: "a deep voice narrator ... with enthusiasm, with energy ... finish strong", "different sizes",
+  Parity's full story "even the name of the character", "the CTA ... must stay on the screen even after it has completely finished playing"):
+  1:43, MTG Master Voice V3 with `[deep voice]` tags and pitch -1.5 (his only approved voice; it never says his name), Parity's story word for
+  word plus what a prediction market is and Find, Filter, Execute; Papi (the teal mascot) named with a tag; five sizes (9:16, 4:5, 1:1, 16:9,
+  2:3: `parity-everybody-sees-the-game-<size>.mp4`); the end card and its button hold to the last frame. **Every word in full (MTG, the same day: "market" and "invitation" were
+  cut off; "each and every single word must be pronounced in full ... to the last letter"):** HeyGen's word end times run 0.2 to 0.6 s early
+  before a pause, so narration is cut where the take's sound really ends, never on HeyGen's end time (`tools/parity-game/README.md`, step 3;
+  applies to every video), and the final mix is checked against the script word by word. Rebuilt the same day: 1:50, the button now
+  "Ask For Your Invitation" with "BY INVITATION ONLY" and "from the person who shared this video". MTG approved it (18 Dec 2026), and these
+  neutral cuts are for builders' copies and other people (`standalone.py` uses the neutral 16:9). **His own cut is live on his page (MTG, 18 Dec
+  2026: "put my URL mtgtribe.com/parity ... on the CTA button ... pointing fingers from all directions ... the commentator says the strongest call
+  to action ... the horizontal one ... with a beautiful thumbnail ... put it live"):** 16:9, 1:54, in the laptop of the game card (#v-game), the
+  card shortened to its title, the video, one line and Parity's quote; the end card shows mtgtribe.com/parity with four fingers and ends on
+  "Your invitation is waiting! Go to MTG tribe dot com slash Parity, and claim your place today!" (`tools/parity-game/README.md`, "MTG's own cut").
+  Like every player it closes to its cover after the held end card (never black).
 - **Speed (MTG, 18 Dec 2026, after a visitor said it was "very slow to open" in Chrome: "loads very, very fast across all devices, across all
   connection speeds ... all my websites ... for now, just prioritize my parity page"; live the same day, PR #290):** the sky (`sky.js`) starts after
   load and idle, runs only while the hero is on screen, stops while scrolling, draws less on small or budget phones and with Data Saver, and stays
@@ -274,6 +293,20 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   (never box-shadow or filter in a loop); the player's CSS is inlined (`PLAYER_CSS`), cover widths 640/768/960/1280. Results live: Lighthouse mobile
   100/100/100/100, 111 KB, blocking time 60 ms (was 200), phone scrolling half the work it was. Measure with a phone viewport and the CPU slowed 4x
   (CDP `Emulation.setCPUThrottlingRate`, `Performance.getMetrics`) before and after any change to motion. The other sites are next, when MTG says.
+- **Standalone copies for other people (MTG, 18 Dec 2026: a friend asked for the page's HTML files via GitHub; "Yes, make the standalone copy with
+  his invitation link"):** `python3 parity/_build/standalone.py <slug> [out_dir]` with `parity/_build/copies/<slug>.json` (name, 12 letters or less;
+  ref, their parity.club/join?ref= link; whatsapp, digits with country code; optional photo and site) writes a folder that works on any host on its
+  own (default `/home/user/parity-<slug>`, about 145 MB with the videos since the neutral Everybody Sees The Game was added on 18 Dec 2026; it becomes its own repository, never part of this one): their link on every
+  Join button, their name and initial or photo, their WhatsApp on every help button, the neutral proof of payment video, a link preview with their
+  name, noindex and no structured data, canonical, keywords or sitemap, MTG's code notes removed (terser), a README with the GitHub Pages steps.
+  It stops if anything of MTG is left. On phones the top bar shows only their initial or photo where the name would cover the word Parity
+  (measured per name). Build MTG's page first: the copy is made from `parity/index.html`. Demos: `_demo.json`, `_demo-long.json`.
+  `"placeholder": true` makes a copy for someone whose details are not known yet (YOURCODE, 10000000000, Your Name, the initial Y; the README
+  has the find and replace table; no name in the WhatsApp message or the link preview); a .json path outside the repo works as the first
+  argument. **18 Dec 2026, MTG's friend's copy (MTG: "please do it for me, complete all the required steps"):** the private repository
+  mtglegacyai/parity-page (placeholder copy, its link preview set for the friend's GitHub Pages address) was created and filled from the session;
+  the session's GitHub proxy refuses ownership transfers, collaborator invites and settings changes, so MTG transfers it himself
+  (Settings, Danger Zone, Transfer ownership). Demo of that exact copy: preview.mtgtribe.com/parity-copy-demo/ (removed by the next full preview sync).
 - **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,

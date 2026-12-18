@@ -1,0 +1,196 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- "Everybody Sees The Game" (Parity, MTG 18 Dec 2026): the stage, drawn frame by frame by render.js (window.R(t)), in five sizes:
+     stage.html?f=916 (1080x1920), 45 (1080x1350), 23 (1000x1500), 11 (1080x1080), 169 (1920x1080). The titles and boards are laid out once,
+     on a 1080x1920 plane (#ui), which game.js scales and places for each size; the footage is framed for each size around its subject.
+     Neutral: no MTG name, logo, music or signature, so every builder's copy can use it. No em or en dashes. -->
+<style>
+@font-face{font-family:Anton;src:url(../../youtube-thumbnails/Anton-Regular.ttf)}
+@font-face{font-family:Manrope;font-weight:200 800;src:url(../../../prenet/fonts/manrope-latin.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow:hidden;background:#000}
+body{font-family:Manrope,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;overflow:hidden;background:#000}
+/* footage: a 1080x1920 layer of two stacked frames (the second blended in for smooth retimed motion), placed by game.js */
+.vl{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;will-change:transform}
+.vl img{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+.box{position:absolute;overflow:hidden}
+#bgv .vl{filter:blur(38px) brightness(.38) saturate(1.25)}
+#bgv{position:absolute;inset:0;overflow:hidden}
+#panel{position:absolute;box-shadow:0 0 0 3px rgba(233,189,102,.75),0 30px 80px rgba(0,0,0,.7);border-radius:6px;pointer-events:none}
+#seam{position:absolute;background:linear-gradient(90deg,#e9bd66,#ffe08a,#e9bd66);box-shadow:0 0 30px rgba(233,189,102,.8)}
+.htag{position:absolute;padding:12px 22px;border-radius:14px;font:800 34px/1 Manrope;letter-spacing:.06em;text-transform:uppercase;transform-origin:0 0}
+#ttop{background:rgba(18,140,90,.92)}#tbot{background:rgba(196,52,52,.92)}
+/* grade, vignette, grain */
+.full{position:absolute;inset:0}
+#vig{background:radial-gradient(120% 80% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#grain{inset:-40px;opacity:.07;mix-blend-mode:overlay;background-size:256px 256px}
+#dark{background:#020a12;opacity:0}
+#tint{background:linear-gradient(180deg,rgba(3,14,24,.92) 0%,rgba(3,14,24,.55) 34%,rgba(3,14,24,0) 52%);opacity:0}
+#btint{background:linear-gradient(0deg,rgba(3,14,24,.94) 0%,rgba(3,14,24,.6) 30%,rgba(3,14,24,0) 50%);opacity:0}
+#flash{background:#fff;opacity:0}#black{background:#000;opacity:0}
+#rew{opacity:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 3px,transparent 3px 9px)}
+/* the live bug (screen coordinates, placed per size) */
+#bug{position:absolute;display:flex;align-items:center;gap:16px;transform-origin:0 0}
+#bug .live{display:flex;align-items:center;gap:10px;padding:10px 18px 10px 14px;border-radius:10px;background:#d8232a;font:800 30px/1 Manrope;letter-spacing:.08em}
+#bug .live i{width:14px;height:14px;border-radius:50%;background:#fff;display:block}
+#bug .what{padding:10px 18px;border-radius:10px;background:rgba(4,14,24,.78);font:700 28px/1 Manrope;letter-spacing:.06em;color:#e7eef4}
+/* the 1080x1920 plane for every title and board */
+#ui,#endui{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;overflow:visible}
+#ui > *,#endui > *{position:absolute}
+.title{left:76px;right:60px;font:400 112px/1.02 Anton;letter-spacing:.005em;text-shadow:0 6px 30px rgba(0,0,0,.55)}
+.title .w,.msg .w{display:inline-block;will-change:transform,opacity,filter}
+.title .gold,.msg .l2{color:#ffd56b}
+.rule{left:80px;top:160px;height:10px;width:150px;border-radius:5px;background:#f26a21;transform-origin:0 50%}
+.msg{left:84px;right:84px;top:250px;text-align:left}
+.msg .l1,.msg .l2{font:400 104px/1.02 Anton;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.msg .l2{margin-top:18px}
+/* price boards, as on the page (Platform A YES 41c, Platform B NO 55c) */
+.board{top:1130px;width:430px;height:270px;padding:28px 30px;border-radius:30px;background:linear-gradient(180deg,rgba(14,34,52,.96),rgba(6,20,30,.97));
+  box-shadow:inset 0 0 0 3px rgba(233,189,102,.85),0 24px 60px rgba(0,0,0,.6),0 0 60px rgba(233,189,102,.25)}
+#ba{left:90px}#bb{left:560px}
+.board .pf{font:800 26px/1 Manrope;letter-spacing:.16em;color:#9fb6c8}
+.board .ch{position:absolute;right:28px;top:24px;padding:8px 16px;border-radius:10px;font:800 26px/1 Manrope;letter-spacing:.08em}
+.ch.yes{background:rgba(52,199,128,.18);color:#5be3a0;box-shadow:inset 0 0 0 2px #3fd18d}
+.ch.no{background:rgba(240,84,84,.16);color:#ff8a8a;box-shadow:inset 0 0 0 2px #f05a5a}
+.board .pr{margin-top:22px;font:800 132px/1 Manrope;letter-spacing:-.03em}
+.board .if{margin-top:14px;font:700 27px/1.2 Manrope;color:#c9d7e2;white-space:nowrap}
+#sum{left:90px;width:900px;top:1430px;height:100px;border-radius:24px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;
+  background:rgba(6,20,30,.96);box-shadow:inset 0 0 0 3px rgba(233,189,102,.9),0 20px 50px rgba(0,0,0,.6);font:700 34px/1 Manrope;color:#c9d7e2;white-space:nowrap}
+#sum b{color:#fff;font-weight:800}#sum .g{color:#1d1400;background:linear-gradient(180deg,#ffe08a,#e9b04a);padding:14px 20px;border-radius:14px;font-weight:800}
+#sum span{display:inline-block}
+svg#lines{left:0;top:0;width:1080px;height:1920px;overflow:visible}
+#ring,#ring2{border-radius:50%;opacity:0}
+#ring{box-shadow:0 0 0 5px rgba(255,213,107,.95),0 0 50px rgba(255,213,107,.8)}
+#ring2{box-shadow:0 0 0 3px rgba(255,213,107,.8)}
+/* outcome labels */
+.oc{left:70px;top:170px;display:flex;align-items:center;gap:18px;font:400 86px/1 Anton;transform-origin:0 50%;text-shadow:0 6px 24px rgba(0,0,0,.6);white-space:nowrap}
+.oc .ck{width:84px;height:84px;flex:none;border-radius:50%;display:grid;place-items:center}
+#ocin .ck{background:#22b573}#ocmiss .ck{background:#d8393b}
+.pay{left:70px;top:290px;padding:18px 26px;border-radius:18px;font:800 52px/1 Manrope;background:rgba(4,14,24,.88);box-shadow:inset 0 0 0 3px #e9bd66;white-space:nowrap}
+.pay b{color:#ffd56b}
+#rewic{left:60px;top:110px;font:800 64px/1 Manrope;letter-spacing:.06em;opacity:0;text-shadow:0 0 20px rgba(0,0,0,.6);white-space:nowrap}
+/* split screen copy */
+#either{left:0;right:0;top:744px;padding:40px 70px;text-align:center;background:linear-gradient(180deg,rgba(3,14,24,.0),rgba(3,14,24,.92) 22%,rgba(3,14,24,.92) 78%,rgba(3,14,24,0));opacity:0}
+#either .a{font:400 100px/1.02 Anton}#either .a b{color:#ffd56b;font-weight:400}
+#either .s{margin-top:20px;font:700 38px/1.3 Manrope;color:#dbe6ee}
+#either .f{margin-top:14px;font:600 28px/1.3 Manrope;color:#9fb6c8}
+/* the gap bar: every word inside its box */
+#gap{left:90px;width:900px;top:1180px;opacity:0}
+#gap .lab{display:flex;justify-content:space-between;font:800 32px/1 Manrope;color:#c9d7e2;margin-bottom:16px;white-space:nowrap}
+#gap .bar{position:relative;height:96px;border-radius:22px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 3px rgba(255,255,255,.25);overflow:hidden}
+#gap .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#1d5a74,#5e9ba9);display:flex;align-items:center;padding-left:26px;font:800 42px/1 Manrope}
+#gap .hole{position:absolute;top:0;bottom:0;right:0;background:repeating-linear-gradient(135deg,#ffe08a 0 12px,#e9b04a 12px 24px)}
+#gap .scan{position:absolute;top:-30px;bottom:-30px;width:10px;background:#bff3ff;box-shadow:0 0 40px 14px rgba(120,230,255,.75);opacity:0}
+#gap .chip{position:absolute;top:50%;right:58px;transform:translateY(-50%);padding:12px 18px;border-radius:14px;background:rgba(3,14,24,.9);
+  box-shadow:inset 0 0 0 2px rgba(255,213,107,.85);font:800 32px/1 Manrope;color:#ffd56b;white-space:nowrap}
+/* v2: the prediction market card, Parity's three steps, Papi's name tags */
+#pm,#steps{left:90px;width:900px;top:760px;padding:34px 40px 30px;border-radius:30px;background:linear-gradient(180deg,rgba(14,34,52,.96),rgba(6,20,30,.97));
+  box-shadow:inset 0 0 0 3px rgba(233,189,102,.85),0 24px 60px rgba(0,0,0,.6);opacity:0}
+#pm .h,#steps .h{font:800 26px/1 Manrope;letter-spacing:.16em;color:#7cc5d4}
+#pm .q{margin-top:16px;font:400 70px/1.05 Anton}
+#pm .opts{display:flex;gap:22px;margin-top:22px}
+#pm .o{flex:1;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-radius:18px;font:800 46px/1 Manrope}
+#pm .o b{font-weight:800}#pm .o.yes{background:rgba(52,199,128,.16);box-shadow:inset 0 0 0 3px #3fd18d;color:#5be3a0}
+#pm .o.no{background:rgba(240,84,84,.14);box-shadow:inset 0 0 0 3px #f05a5a;color:#ff8a8a}#pm .o span{color:#fff}
+#pm ul,#steps ul{list-style:none;margin-top:24px;display:grid;gap:14px}
+#pm li,#steps li{display:flex;align-items:center;gap:20px;font:700 36px/1.2 Manrope;color:#e7eef4;white-space:nowrap}
+#pm li i,#steps li i{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:800 28px/1 Manrope;font-style:normal;
+  background:rgba(233,189,102,.15);box-shadow:inset 0 0 0 2px rgba(233,189,102,.8);color:#ffd56b}
+#steps li{padding:12px 16px;border-radius:18px;font-size:40px}
+#steps li.on{background:rgba(233,189,102,.12);box-shadow:inset 0 0 0 2px rgba(233,189,102,.7)}
+.ptag{display:flex;flex-direction:column;gap:6px;padding:16px 26px 18px 22px;border-radius:18px;background:rgba(4,14,24,.9);
+  box-shadow:inset 6px 0 0 #e9bd66,0 16px 40px rgba(0,0,0,.55);white-space:nowrap}
+.ptag b{font:400 64px/1 Anton;color:#ffd56b;letter-spacing:.04em}.ptag span{font:700 30px/1 Manrope;color:#e7eef4}
+/* end card */
+#end{position:absolute;inset:0;opacity:0;background:radial-gradient(90% 60% at 50% 38%,#123448 0%,#071a26 55%,#030c13 100%)}
+#endui .mk{left:390px;top:420px;width:300px;height:300px}
+#endui .word{left:0;right:0;top:770px;text-align:center;font:800 150px/1 Manrope;letter-spacing:-.04em}
+#endui .tag,#endui .fin{left:50px;right:50px;top:970px;text-align:center;font:400 88px/1.05 Anton;white-space:nowrap}
+#endui .tag b,#endui .fin b{color:#ffd56b;font-weight:400}
+#endui .inv{left:0;right:0;top:1190px;text-align:center;font:800 30px/1 Manrope;letter-spacing:.3em;color:#ffd56b}
+#endui .inv span{display:inline-block;padding:13px 19px 13px 28px;border-radius:999px;background:rgba(255,213,107,.08);box-shadow:inset 0 0 0 2px rgba(255,213,107,.75)}
+#endui .cta{left:110px;right:110px;top:1270px;padding:30px;border-radius:999px;text-align:center;font:800 58px/1.1 Manrope;color:#1d1400;white-space:nowrap;
+  overflow:hidden;background:linear-gradient(180deg,#ffe08a,#e9b04a);box-shadow:0 20px 50px rgba(233,176,74,.45)}
+#endui .cta .sheen{position:absolute;top:-30%;bottom:-30%;left:0;width:150px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);opacity:0}
+#endui .who{left:60px;right:60px;top:1418px;text-align:center;font:700 36px/1.2 Manrope;color:#e7eef4}
+#endui .risk{left:110px;right:110px;top:1500px;text-align:center;font:600 24px/1.4 Manrope;color:#7f97a8}
+#endui .halo{left:240px;top:270px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(233,189,102,.28),transparent 65%)}
+/* MTG's own cut (?v=mtg): his address on the button, four pointing fingers aimed at it from above, below, left and right */
+#endui .fg{display:none;width:96px;height:96px;font:88px/96px 'Noto Color Emoji';text-align:center;filter:drop-shadow(0 0 18px rgba(255,213,107,.55)) drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+#endui.mtg .fg{display:block}
+#endui.mtg .halo{top:180px}#endui.mtg .mk{top:330px}#endui.mtg .word{top:670px}#endui.mtg .tag,#endui.mtg .fin{top:860px}
+#endui.mtg .inv{top:1080px}
+#endui.mtg .cta{left:160px;right:160px;top:1258px;padding:30px 24px;font:800 58px/1.1 Manrope;letter-spacing:-.01em}
+#endui.mtg .who{top:1508px;font:800 40px/1.2 Manrope;color:#ffd56b}
+#endui.mtg .risk{top:1590px}
+#endui .fg.up{left:492px;top:1152px}#endui .fg.dn{left:492px;top:1402px}#endui .fg.lt{left:40px;top:1274px}#endui .fg.rt{left:944px;top:1274px}
+/* MTG's cut in 16:9 (the laptop on his page): a landscape card at full size, Parity on the left, his address and the fingers on the right */
+#endui.wide{width:1920px;height:1080px}
+#endui.wide .halo{left:160px;top:20px}#endui.wide .mk{left:310px;top:170px}
+#endui.wide .word{left:60px;right:auto;width:800px;top:500px}
+#endui.wide .tag,#endui.wide .fin{left:20px;right:auto;width:880px;top:690px;font-size:78px}
+#endui.wide .inv{left:940px;right:auto;width:800px;top:250px}
+#endui.wide .cta{left:940px;right:auto;width:800px;top:452px;padding:34px 24px;font-size:64px;box-sizing:border-box}
+#endui.wide .who{left:940px;right:auto;width:800px;top:735px;font-size:46px}
+#endui.wide .risk{left:110px;right:110px;top:1000px}
+#endui.wide .fg{width:110px;height:110px;font-size:100px;line-height:110px}
+#endui.wide .fg.up{left:1285px;top:325px}#endui.wide .fg.dn{left:1285px;top:610px}#endui.wide .fg.lt{left:815px;top:465px}#endui.wide .fg.rt{left:1755px;top:465px}
+</style></head>
+<body>
+<div id="stage">
+ <div id="bgv"><div class="vl" id="vbg"><img><img></div></div>
+ <div class="box" id="view"><div class="vl" id="main"><img><img></div></div>
+ <div id="panel"></div>
+ <div class="box" id="htop"><div class="vl" id="vtop"><img><img></div></div>
+ <div class="box" id="hbot"><div class="vl" id="vbot"><img><img></div></div>
+ <div id="seam"></div>
+ <div class="full" id="dark"></div><div class="full" id="tint"></div><div class="full" id="btint"></div>
+ <div class="full" id="rew"></div>
+ <div class="full" id="vig"></div><div class="full" id="grain"></div>
+ <div class="htag" id="ttop">Shot goes in</div><div class="htag" id="tbot">Shot misses</div>
+ <div id="bug"><div class="live"><i></i>LIVE</div><div class="what">FINAL SHOT</div></div>
+ <div id="ui">
+  <div id="ring"></div><div id="ring2"></div>
+  <svg id="lines"><line id="la" stroke="#ffd56b" stroke-width="4" stroke-linecap="round"/><line id="lb" stroke="#ffd56b" stroke-width="4" stroke-linecap="round"/>
+   <circle id="pa" r="9" fill="#ffd56b"/><circle id="pb" r="9" fill="#ffd56b"/>
+   <line id="lp" stroke="#ffd56b" stroke-width="4" stroke-linecap="round"/><circle id="pp" r="10" fill="#ffd56b"/></svg>
+  <div class="title" id="t1" style="top:196px"></div><div class="rule" id="r1"></div>
+  <div class="title" id="t2" style="top:470px"></div>
+  <div class="board" id="ba"><div class="pf">PLATFORM A</div><span class="ch yes">YES</span><div class="pr">41&cent;</div><div class="if">Pays $1.00 if it goes in</div></div>
+  <div class="board" id="bb"><div class="pf">PLATFORM B</div><span class="ch no">NO</span><div class="pr">55&cent;</div><div class="if">Pays $1.00 if it misses</div></div>
+  <div id="sum"><span id="s1">Together <b>96&cent;</b></span><span id="s2">One side pays <b>$1.00</b></span><span id="s3" class="g">Gap 4&cent;</span></div>
+  <div class="oc" id="ocin"><div class="ck"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>Shot goes in</div>
+  <div class="pay" id="payin"><b>YES</b> pays $1.00</div>
+  <div class="oc" id="ocmiss"><div class="ck"><svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>Shot misses</div>
+  <div class="pay" id="paymiss"><b>NO</b> pays $1.00</div>
+  <div id="rewic">&#9664;&#9664; REWIND</div>
+  <div id="either"><div class="a">Either way, one side<br>pays <b>$1.00</b>.</div><div class="s">Both sides were bought together for 96&cent;.</div><div class="f">If both positions are executed and the contracts settle as expected.</div></div>
+  <div class="msg" id="m1"><div class="l1"></div><div class="l2"></div></div>
+  <div class="msg" id="m2"><div class="l1"></div><div class="l2"></div></div>
+  <div class="msg" id="m3"><div class="l1"></div><div class="l2"></div></div>
+  <div id="pm"><div class="h">HOW A PREDICTION MARKET WORKS</div><div class="q">Will the shot go in?</div>
+   <div class="opts"><div class="o yes"><b>YES</b><span>41&cent;</span></div><div class="o no"><b>NO</b><span>59&cent;</span></div></div>
+   <ul><li id="pm1"><i>1</i>People buy YES or NO on real events</li><li id="pm2"><i>2</i>The price is the crowd&#x27;s best guess</li><li id="pm3"><i>3</i>The right side pays $1.00</li></ul></div>
+  <div id="steps"><div class="h">PARITY&#x27;S TECHNOLOGY</div>
+   <ul><li id="st1"><i>1</i>Find the gaps</li><li id="st2"><i>2</i>Filter out the false ones</li><li id="st3"><i>3</i>Execute with speed and precision</li></ul></div>
+  <div class="msg" id="m4"><div class="l1"></div><div class="l2"></div></div>
+  <div class="ptag" id="papi1"><b>PAPI</b><span>Cheering for Panama</span></div>
+  <div class="ptag" id="papi2"><b>PAPI</b><span>Enjoying the game</span></div>
+  <div id="gap"><div class="lab"><span>Both sides: 96&cent;</span><span>One side pays: $1.00</span></div><div class="bar"><div class="fill">96&cent;</div><div class="hole"></div><div class="scan"></div><div class="chip">The gap: 4&cent;</div></div></div>
+ </div>
+ <div id="end"><div id="endui"><div class="halo"></div><div class="mk" id="mk"></div><div class="word">parity</div>
+  <div class="tag">Same event. Two prices.<br><b>Parity finds the gap.</b></div>
+  <div class="fin">Everybody sees the game.<br><b>Now you see the market.</b></div>
+  <div class="inv"><span>BY INVITATION ONLY</span></div>
+  <div class="cta"><i class="sheen"></i>Ask For Your Invitation</div>
+  <div class="who">from the person who shared this video</div>
+  <div class="fg up" aria-hidden="true">👇</div><div class="fg dn" aria-hidden="true">👆</div><div class="fg lt" aria-hidden="true">👉</div><div class="fg rt" aria-hidden="true">👈</div>
+  <div class="risk">Arbitrage involves execution, liquidity and settlement risks, including potential loss of capital. Returns are not guaranteed.</div></div></div>
+ <div class="full" id="flash"></div><div class="full" id="black"></div>
+</div>
+<script src="data.js"></script>
+<script src="timeline.js"></script>
+<script src="timeline-mtg.js"></script>
+<script src="game.js"></script>
+</body></html>

@@ -1,7 +1,7 @@
 /* mtgtribe.com/parity (MTG, 15 Dec 2026): the PRENET page's one-screen hero, in Parity's own look (its explainer video: deep navy,
    warm gold, teal and sage, corner brackets, a price ticker), then four short parts. Mobile first; reduced motion respected.
    18 Dec 2026 (MTG: "model the design of my Parity page to look and feel like that dashboard design ... like a professional, premium app"):
-   the dashboard's slate-teal, every part a panel, the hero's facts as its tiles, a glass app bar with a section strip, a side rail on wide screens. */
+   the dashboard's slate-teal, every part a panel, the hero's facts as its tiles, a glass app bar. The section strip and the side rail were removed the same day: the bottom bar on every screen. */
 :root{--bg0:#06141b;--ink:#fff;--soft:#d5e3ec;--muted:#9db3c3;--gold:#e9bd66;--gold2:#ffe08a;--teal:#7cc5d4;--teal2:#5e9ba9;--sage:#99b79d;
   --yes:#46e0a8;--no:#ff7b7b;--line:rgba(150,200,225,.16);--line2:rgba(150,200,225,.3);
   --font:Manrope,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
@@ -542,7 +542,7 @@ html.vid-on .dock{transform:translateY(120%);opacity:0;pointer-events:none}
 html,body{-webkit-tap-highlight-color:transparent}
 a,button,summary{touch-action:manipulation}
 body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
-section[id],main [id]{scroll-margin-top:118px}
+section[id],main [id]{scroll-margin-top:84px}
 /* the app bar: clear over the hero, glass once you scroll; it slides away while you read down and returns when you scroll up */
 .appbar{position:sticky;top:0;z-index:96;transition:transform .38s var(--ease)}
 .appbar:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(9,30,40,.9),rgba(6,22,30,.84));
@@ -553,26 +553,6 @@ section[id],main [id]{scroll-margin-top:118px}
 .top{transition:padding .3s var(--ease)}
 html.bar-up .appbar{transform:translateY(-100%)}
 html.menu-open .appbar{transform:none}
-/* the section strip: swipe it left and right, tap a part; the part you are in is lit and slides to the middle */
-.secnav{position:absolute;left:0;right:0;top:100%;display:flex;align-items:center;gap:7px;height:50px;padding:0 max(12px,env(safe-area-inset-left,0px));
-  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
-  background:linear-gradient(180deg,rgba(8,27,36,.94),rgba(6,22,30,.9));-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);
-  box-shadow:inset 0 -1px 0 rgba(150,205,215,.14),0 14px 28px -20px rgba(0,0,0,.9);
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);
-  opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .3s,transform .38s var(--ease),visibility 0s .3s}
-.secnav::-webkit-scrollbar{display:none}
-.past-hero .secnav{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .38s var(--ease),visibility 0s}
-html.menu-open .secnav{opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,visibility 0s .2s}
-.secnav a{flex:none;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px 0 11px;border-radius:999px;scroll-snap-align:center;
-  background:rgba(255,255,255,.045);box-shadow:inset 0 0 0 1px rgba(150,205,215,.16);color:#a9bfcc;font-weight:800;font-size:.82rem;line-height:1;
-  text-decoration:none;white-space:nowrap;transition:background-color .25s,color .25s,box-shadow .25s}
-.secnav a .ic{width:16px;height:16px;color:var(--teal);transition:color .25s}
-.secnav a:hover{color:#fff;box-shadow:inset 0 0 0 1px rgba(124,197,212,.45)}
-.secnav a.on{color:#04161d;background:linear-gradient(180deg,#a6e6ec,#69c1cc);box-shadow:0 6px 18px -6px rgba(124,197,212,.7)}
-.secnav a.on .ic{color:#04161d}
-.secnav a[data-s="join"]{color:#ffe3a3;box-shadow:inset 0 0 0 1px rgba(233,189,102,.55)}.secnav a[data-s="join"] .ic{color:var(--gold)}
-.secnav a[data-s="join"].on{color:#1d1400;background:linear-gradient(180deg,#ffe08a,#e9b04a)}.secnav a[data-s="join"].on .ic{color:#1d1400}
-.secnav a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* every part is a panel, like the dashboard's cards */
 .sec{width:min(100% - 16px,1100px);margin:14px auto 0;padding:46px 14px 30px;border-radius:30px;
   background:radial-gradient(120% 60% at 50% 0,rgba(124,197,212,.07),transparent 60%),linear-gradient(180deg,rgba(15,40,51,.74),rgba(6,20,27,.82));
@@ -602,27 +582,4 @@ html.menu-open .secnav{opacity:0;visibility:hidden;transform:translateY(-6px);tr
   .tile .tk2{font-size:.7rem}.tile b{font-size:.84rem}.tl-min b{font-size:1.12rem}
 }
 @media (max-width:359px){.tiles{gap:5px}.tile{padding:9px 3px 8px}.tile .tk2{font-size:.64rem}.tile b{font-size:.76rem}.tl-min b{font-size:1rem}}
-/* the side rail on wide screens, like the dashboard's sidebar; it takes over from the floating bottom bar there */
-.rail{display:none}
-@media (min-width:1440px){
-  .rail{position:fixed;left:22px;top:50%;z-index:80;display:grid;gap:6px;padding:10px;border-radius:24px;transform:translateY(-50%);
-    background:linear-gradient(180deg,rgba(14,38,49,.9),rgba(6,20,27,.94));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
-    box-shadow:inset 0 0 0 1px rgba(150,205,215,.18),0 24px 60px rgba(0,0,0,.55);transition:opacity .3s,transform .4s var(--ease)}
-  .rail a{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;color:#9db3c3;text-decoration:none;transition:background-color .2s,color .2s}
-  .rail a .ic{width:21px;height:21px}
-  .rail a:hover{color:#fff;background:rgba(255,255,255,.06)}
-  .rail a.on{color:#fff;background:rgba(124,197,212,.16);box-shadow:inset 0 0 0 1px rgba(124,197,212,.5)}
-  .rail a.on .ic{color:var(--teal)}
-  .rail a.on:before{content:"";position:absolute;left:-10px;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--teal);box-shadow:0 0 12px rgba(124,197,212,.8)}
-  .rail a span{position:absolute;left:calc(100% + 14px);top:50%;padding:7px 11px;border-radius:10px;background:#0d2834;box-shadow:inset 0 0 0 1px rgba(150,205,215,.22),0 10px 24px rgba(0,0,0,.5);
-    color:#fff;font-weight:800;font-size:.8rem;white-space:nowrap;opacity:0;transform:translate(-6px,-50%);pointer-events:none;transition:opacity .2s,transform .25s var(--ease)}
-  .rail a:hover span,.rail a:focus-visible span{opacity:1;transform:translate(0,-50%)}
-  .rail a:focus-visible{outline:2px solid #fff;outline-offset:2px}
-  .rail .rj{margin-top:6px;color:#1d1400;background:radial-gradient(circle at 34% 26%,#fff6d6 0,#ffe08a 38%,#e9b04a 72%,#c58a2c 100%);box-shadow:0 10px 24px rgba(233,176,74,.45)}
-  .rail .rj:hover{color:#1d1400;background:radial-gradient(circle at 34% 26%,#fff6d6 0,#ffe08a 38%,#e9b04a 72%,#c58a2c 100%)}
-  .dock,.secnav{display:none}
-  body{padding-bottom:28px}
-  .mtg-ud.mtg-up{bottom:24px!important}
-  html.vid-on .rail,html.menu-open .rail{opacity:0;pointer-events:none}
-}
-@media print{.appbar,.rail,.secnav{display:none}}
+@media print{.appbar{display:none}}

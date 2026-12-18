@@ -253,9 +253,10 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
 - **The app look (MTG, 18 Dec 2026: "model the design of my Parity page to look and feel like that dashboard design ... easy to navigate in all
   directions, up, down, left, and right, section by section ... like a professional, premium app"):** the flyer's dashboard slate-teal (every navy tint
   shifted), every section a panel (`.sec`), the hero's facts as its three tiles (`.tiles`, `tl-min` gold; never `t-min`: the player uses it), a glass
-  app bar (`#appbar`, sticky: hides while reading down, returns on scroll up) with a swipeable section strip (`#secnav`, phones and tablets, from
-  `SECTIONS` in build.py), a side rail like the dashboard's sidebar at 1440 px and wider (it replaces the floating bottom bar there), the left and
-  right arrow keys (parity.js), and Add To Home Screen as an app (`parity/manifest.webmanifest`, `parity/img/app-*.png` with Parity's mark).
+  app bar (`#appbar`, sticky: hides while reading down, returns on scroll up), the left and right arrow keys (parity.js), and Add To Home Screen
+  as an app (`parity/manifest.webmanifest`, `parity/img/app-*.png` with Parity's mark). **The section strip and the side rail were removed the same
+  day (MTG: "we overdid the navigation ... the top one that pops up once you start scrolling down is too much ... on bigger screens ... it must be
+  at the bottom ... just like on the mobile devices"): the bottom bar is the navigation on every screen size. Never add a top strip or side rail.**
 - **Explainer videos for this page (MTG, 18 Dec 2026: "we will start making explainer videos soon to make longer sections shorter and easier to
   understand, we will use my voice, but not my name, music, or signature ... so that it will be easier to clone this page and sell copies later on
   to the other builders"):** Parity explainers use MTG Master Voice V3 but never say MTG's name, never carry his theme song, his signature ending,

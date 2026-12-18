@@ -5,6 +5,7 @@ stage/timeline.js (window.TT: every cue of the picture) and WORK/timeline.json (
 The first 9.4 s stay locked to the music (the freeze on its silence, the big hit on "But not everybody sees the market"); after the hit
 the narration leads: each board, total, ending, message and the call to action appears on the word that names it."""
 import json, os, re, sys
+import numpy as np, soundfile as sf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 W = os.path.abspath(sys.argv[1])
@@ -32,40 +33,55 @@ TAGS = {'excited', 'deep', 'voice', 'serious', 'warm'}
 norm = lambda s: re.sub(r"[^a-z0-9']", '', s.lower())
 words = json.load(open(os.path.join(W, 'voice.json')))['original_words'][4:]          # the first four are "like a sports commentator"
 words = [w for w in words if norm(w['text']) not in TAGS]
+
+# Where the voice really stops. HeyGen's end time for the last word before a pause runs 0.2 to 0.6 s early (it marks "mar" of
+# "market"): cut there, MTG heard "market" and "invitation" clipped (18 Dec 2026: "every word ... pronounced in full ... to the last
+# letter"). So every word's end is measured in the take itself: the last 10 ms above -50 dB before the next word starts.
+x, SR = sf.read(os.path.join(W, 'voice.wav')); x = x.mean(1) if x.ndim > 1 else x
+nf = len(x) // int(SR * 0.01)
+ENV = 20 * np.log10(np.sqrt((x[:nf * int(SR * 0.01)].reshape(nf, -1) ** 2).mean(1)) + 1e-9)
+def real_end(e, nxt):
+    a, b = int(e * 100), int((nxt - 0.05) * 100)
+    act = np.where(ENV[a:b] > -50)[0]
+    return max(e, (a + act[-1] + 1) / 100) if len(act) else e
+
 P, i = [], 0
 for line in PARAS:
     out = []
     for want in line.split():
         w = words[i]; i += 1
         assert norm(w['text']) == norm(want), (want, w['text'])
-        out.append((w['start_time'], w['end_time'], norm(want)))
+        nxt = words[i]['start_time'] if i < len(words) else len(x) / SR
+        out.append((w['start_time'], real_end(w['end_time'], nxt), norm(want), nxt, w['end_time']))
     P.append(out)
 assert i == len(words), 'unmatched narration words'
 start = lambda p: P[p][0][0]
 end = lambda p: P[p][-1][1]
-rel = lambda p, word, n=1: [s for s, e, x in P[p] if x == word][n - 1] - start(p)   # a word's time inside its line
+rel = lambda p, word, n=1: [s for s, e, x, *_ in P[p] if x == word][n - 1] - start(p)   # a word's time inside its line
 dur = lambda p: end(p) - start(p)
 
 V, T = [], {}
-def put(p, at, a=None, b=None):                     # place line p (or words a..b of it) at timeline time `at`
-    s = P[p][a or 0][0]; e = P[p][(b if b is not None else len(P[p])) - 1][1]
-    V.append({'src': round(s - 0.08, 3), 'dur': round(e - s + 0.3, 3), 'at': round(at - 0.08, 3)})
+def put(p, at, a=None, b=None, g=1.0):                     # place line p (or words a..b of it) at timeline time `at`
+    s = P[p][a or 0][0]; _, e, _, nxt, he = P[p][(b if b is not None else len(P[p])) - 1]
+    stop = min(e + 0.12, nxt - 0.03)                # the whole word and its natural fade, never the next word's start
+    V.append({'src': round(s - 0.08, 3), 'dur': round(stop - s + 0.08, 3), 'at': round(at - 0.08, 3), 'fo': round(max(0.02, min(0.08, stop - e)), 3),
+              'heard': round(at + e - s, 3), 'lift': round(he - s + 0.06, 3) if e - he > 0.1 else None, 'g': g})   # mix.py: the soft ending, +5 dB
     return at + (e - s)
 
-RATE_A = 0.866                                      # the release in gentle slow motion
+RATE_A = 0.80                                       # the release in gentle slow motion (0.866 before 18 Dec: the first line in full needs 0.4 s more)
 T['A_RATE'] = RATE_A; T['BUZZ'] = 4.10 / RATE_A; T['B'] = 4.83 / RATE_A
-e = put(0, 0.25, 0, 2); e = put(0, e + 0.22, 2, 4); e = put(0, e + 0.22, 4, None)    # "Panama City." "Final second." "Number eleven ..."
+e = put(0, 0.25, 0, 2); e = put(0, e + 0.18, 2, 4); e = put(0, e + 0.18, 4, None)    # "Panama City." "Final second." "Number eleven ..."
 assert e < T['BUZZ'] + 0.05, ('the first line runs into the buzzer', e)
 t2 = T['BUZZ'] + 0.12; put(1, t2)                   # the clock hits zero (shot a), the ball is in the air (s1), thousands of fans (b)
 T['S1C'] = T['B']; T['BC'] = t2 + rel(1, 'thousands') - 0.15
 T['P3'] = t2 + dur(1) + 0.35; put(2, T['P3']); T['PAPI1'] = T['P3'] + rel(2, 'papi', 2) - 0.1
 T['C'] = T['P3'] + dur(2) + 0.35; put(3, T['C'] + 0.1)   # the ball slows into the freeze under "another game being played, entirely"
 T['FZ'] = round(T['C'] + 0.1 + dur(3) + 0.35, 3)
-T['HIT'] = T['FZ'] + 1.68                           # the music: silence at 20.75, hit at 22.43
-T['MUSIC_OFF'] = 20.75 - T['FZ']
-put(4, T['FZ'] + 0.15)
-assert T['FZ'] + 0.15 + dur(4) < T['HIT'] + 0.12, 'line 5 runs past the hit'
-T['T2A'] = T['HIT'] + 0.05; put(5, T['T2A']); T['T2B'] = T['T2A'] + rel(5, 'sees')
+T['MUSIC_OFF'] = 20.75 - T['FZ']                    # the music: its quiet break at 20.75, the hit at 22.43 (1.68 s later)
+put(4, T['FZ'] + 0.1)
+T['MUSIC_GAP'] = max(0.0, T['FZ'] + 0.1 + dur(4) + 0.12 - (T['FZ'] + 1.68))   # "Everybody sees the game." in full before the hit: mix.py
+T['HIT'] = T['FZ'] + 1.68 + T['MUSIC_GAP']          # holds the quiet break this much longer
+T['T2A'] = T['HIT'] + 0.05; put(5, T['T2A'], g=1.33); T['T2B'] = T['T2A'] + rel(5, 'sees')   # line 6 on the music's big hit: +2.5 dB
 T['PM'] = T['T2A'] + dur(5) + 0.45; put(6, T['PM'])     # what a prediction market is
 T['PM1'] = T['PM'] + rel(6, 'people'); T['PM2'] = T['PM'] + rel(6, 'price'); T['PM3'] = T['PM'] + rel(6, 'side')
 T['BD'] = T['PM'] + dur(6) + 0.45; put(7, T['BD']); T['BA'] = T['BD'] + rel(7, 'on', 1); T['BB'] = T['BD'] + rel(7, 'on', 2)
@@ -87,9 +103,13 @@ T['E'] = m2 + dur(13) + 0.45; put(14, T['E'] + 0.2); T['M3B'] = T['E'] + 0.2 + r
 T['M4'] = T['E'] + 0.2 + dur(14) + 0.4; put(15, T['M4']); T['PAPI2'] = T['M4'] + rel(15, 'papi', 2) - 0.1
 T['END'] = T['M4'] + dur(15) + 0.5
 put(16, T['END'] + 0.55); T['TAG'] = T['END'] + 0.55; T['TAG2'] = T['TAG'] + rel(16, 'parity'); T['CTA'] = T['TAG'] + rel(16, 'ask')
-T['FIN'] = T['TAG'] + dur(16) + 0.45; put(17, T['FIN']); T['NOW'] = T['FIN'] + rel(17, 'now')
+T['WHO'] = T['TAG'] + rel(16, 'person'); T['INV'] = T['TAG'] + rel(16, 'invitation')
+T['FIN'] = T['TAG'] + dur(16) + 0.45; put(17, T['FIN'], g=1.33); T['NOW'] = T['FIN'] + rel(17, 'now')
 T['TOTAL'] = round(T['FIN'] + dur(17) + 3.6, 2)      # the call to action stays on screen after the last word (MTG, 18 Dec 2026)
 T = {k: round(v, 3) for k, v in T.items()}
+vs = sorted(V, key=lambda v: v['at'])
+for a_, b_ in zip(vs, vs[1:]):                      # no line's last sound may run under the next line's first word
+    assert a_['heard'] + 0.08 < b_['at'] + 0.08, ('lines overlap', a_, b_)
 open(os.path.join(HERE, 'stage', 'timeline.js'), 'w').write('window.TT = ' + json.dumps(T) + ';\n')
 json.dump({'T': T, 'voice': V}, open(os.path.join(W, 'timeline.json'), 'w'), indent=1)
 print(json.dumps(T))

@@ -27,12 +27,20 @@ def add(bus, path, at, gain=1.0, ss=0.0, dur=None, fin=0.0, fout=0.0, tempo=None
 
 # the narration, line by line, where timeline.py put it
 for v in TLJ['voice']:
-    add('voice', os.path.join(W, 'voice.wav'), v['at'], 1.0, ss=v['src'], dur=v['dur'], fin=0.02, fout=0.08)
+    add('voice', os.path.join(W, 'voice.wav'), v['at'], v.get('g', 1.0), ss=v['src'], dur=v['dur'], fin=0.02, fout=v.get('fo', 0.08))
+    if v.get('lift') is not None:                   # the last sounds of a line ("ket" of market, "tion" of invitation) +5 dB, eased in over 60 ms
+        buses['voice'][-1] = buses['voice'][-1].replace(f",volume={v.get('g', 1.0)},", f",volume={v.get('g', 1.0)}*(1+0.78*clip((t-{v['lift']})/0.06\\,0\\,1)):eval=frame,", 1)
 
 # the music
 m = os.path.join(S, 'm_b1923.wav'); OFF = T['MUSIC_OFF']; BEAT = 28.43        # a beat of the track near its calm part
-a_end = BEAT - OFF
-add('bed', m, 0.0, 0.78, ss=OFF, dur=a_end + 0.3, fin=0.2, fout=0.5)
+G = T.get('MUSIC_GAP', 0.0)                                                     # the quiet break held longer, so the line before the hit is heard in full
+if G > 0.01:
+    b_at = T['HIT'] - (22.43 - 21.45)                                           # the second half starts inside the break's soft tail (-34 dB) ...
+    add('bed', m, 0.0, 0.78, ss=OFF, dur=b_at + 0.3, fin=0.2, fout=0.3)
+    add('bed', m, b_at, 0.78, ss=21.45, dur=BEAT - 21.45 + 0.3, fin=0.3, fout=0.5)   # ... crossfaded, the hit on T['HIT']
+else:
+    add('bed', m, 0.0, 0.78, ss=OFF, dur=BEAT - OFF + 0.3, fin=0.2, fout=0.5)
+a_end = BEAT - OFF + G
 LOOP = (0.12, 18.32); t = a_end; calm_at = T['E'] - 2.0
 while t < calm_at:
     d = min(LOOP[1] - LOOP[0], calm_at - t + 0.8)
@@ -71,6 +79,7 @@ fx('s_pop.mp3', T['CLOSE'], 0.32)
 fx('s_boom.mp3', T['END'], 0.36)
 for i in range(4): fx('s_pop.mp3', T['END'] + 0.15 + i * 0.08, 0.25)
 fx('s_pop.mp3', T['CTA'], 0.45)
+if 'INV' in T: fx('s_pop.mp3', T['INV'] + 0.05, 0.3)                          # BY INVITATION ONLY stamps in on "invitation"
 fx('s_boom.mp3', T['NOW'], 0.42)
 
 def busmix(name, extra=''):
@@ -79,8 +88,9 @@ def busmix(name, extra=''):
 fc = ';'.join([
     busmix('voice', ',highpass=f=70,equalizer=f=140:t=q:w=1:g=2.5,equalizer=f=400:t=q:w=1.2:g=-2,equalizer=f=3200:t=q:w=1.5:g=2,'
                     'acompressor=threshold=-20dB:ratio=3:attack=5:release=120:makeup=2,volume=1.25'),
-    busmix('bed'), busmix('fx'),
-    '[voice]asplit=2[vo][key]',
+    busmix('bed', ',volume=1.25'), busmix('fx'),         # +2 dB: the arena as loud as the approved cut, now that the ducking holds through word endings
+    '[voice]asplit=3[vo][k0][k1]',                      # the ducking also hears the voice 0.3 s late: it holds through a soft ending, then lets go
+    '[k1]adelay=300:all=1,volume=0.8[k2]', '[k0][k2]amix=inputs=2:normalize=0:duration=longest[key]',
     '[bed][key]sidechaincompress=threshold=0.025:ratio=4.5:attack=12:release=420:knee=4:makeup=1[bedd]',
     f'[vo][bedd][fx]amix=inputs=3:normalize=0:duration=longest,atrim=0:{TOTAL},asetpts=PTS-STARTPTS[pre]'])
 if os.environ.get('STEMS'):                         # STEMS=1: also write the voice and the ducked bed alone, to check the balance

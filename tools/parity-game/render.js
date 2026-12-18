@@ -10,7 +10,7 @@ fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch(process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {});
   const open = async () => {
     const p = await b.newPage({ viewport: { width: SIZE[0], height: SIZE[1] }, deviceScaleFactor: 1 });
-    p.on('pageerror', e => console.error('pageerror', e.message));
+    p.on('pageerror', e => { console.error('pageerror', e.message); process.exit(1); });   // a broken stage never becomes a video
     await p.goto('file://' + path.resolve(DIR, 'stage.html') + '?f=' + FMT);
     await p.evaluate(() => window.READY); await p.waitForTimeout(400);
     return p;

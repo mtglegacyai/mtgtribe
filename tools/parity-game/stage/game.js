@@ -14,19 +14,20 @@
   const eback = x => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
   const lerp = (a, b, u) => a + (b - a) * u;
 
-  const T = window.TT;
+  const T = new Proxy(window.TT, { get: (o, k) => {        // a missing cue stops the render (18 Dec: a lost T2B hid a title line silently)
+    if (typeof k === 'string' && /^[A-Z]/.test(k) && !(k in o)) throw new Error('timeline.js has no cue ' + k); return o[k]; } });
   const FZSRC = 0.2, BALL = { x: 440, y: 850 }, BALLD = 260;
   const CROP = { a: 820, b: 760, c: 1000, d: 1000, e: 1150, f: 800, a2: 700, s1: 700 };
   const FMTS = {
     // fz: the freeze's slow push-in, ring: the ring's size against the ball, over: the plane's positions that differ in a size
     916: { W: 1080, H: 1920, view: [0, 0, 1080, 1920], ui: [1, 0, 0], end: [1, 0, 0], split: 'v', bug: [56, 96, 1], ballY: 882, fz: [1.08, 1.18], ring: 1.15 },
-    45:  { W: 1080, H: 1350, view: [0, 0, 1080, 1350], ui: [0.8, 108, 0], end: [0.72, 151.2, -16], split: 'v', bug: [40, 40, 0.85], fy: CROP, ballY: 752, fz: [1.0, 1.06], ring: 1.06,
+    45:  { W: 1080, H: 1350, view: [0, 0, 1080, 1350], ui: [0.8, 108, 0], end: [1, 0, -310], split: 'v', bug: [40, 40, 0.85], fy: CROP, ballY: 752, fz: [1.0, 1.06], ring: 1.06,
            over: { ba: 1160, bb: 1160, sum: 1455, m3: 1130, m4: 1130 }, msgLow: true },
-    23:  { W: 1000, H: 1500, view: [0, 0, 1000, 1500], ui: [0.8, 68, 0], end: [0.76, 89.6, 20], split: 'v', bug: [36, 40, 0.82], fy: CROP, ballY: 752, fz: [1.0, 1.06], ring: 1.06,
+    23:  { W: 1000, H: 1500, view: [0, 0, 1000, 1500], ui: [0.8, 68, 0], end: [0.92, 3, -156], split: 'v', bug: [36, 40, 0.82], fy: CROP, ballY: 752, fz: [1.0, 1.06], ring: 1.06,
            over: { ba: 1160, bb: 1160, sum: 1455, m3: 1130, m4: 1130 }, msgLow: true },
-    11:  { W: 1080, H: 1080, view: [0, 0, 1080, 1080], ui: [0.66, 183.6, 0], end: [0.6, 216, -36], split: 'v', bug: [34, 34, 0.75], fy: Object.assign({}, CROP, { a: 760 }), ballY: 612,
+    11:  { W: 1080, H: 1080, view: [0, 0, 1080, 1080], ui: [0.66, 183.6, 0], end: [0.86, 76, -307], split: 'v', bug: [34, 34, 0.75], fy: Object.assign({}, CROP, { a: 760 }), ballY: 612,
            fz: [1.0, 1.04], ring: 1.04, over: { t1: 150, r1: 118, t2: 410, ba: 1185, bb: 1185, sum: 1478, m3: 1120, m4: 1120 }, msgLow: true },
-    169: { W: 1920, H: 1080, view: [150, 0, 607.5, 1080], ui: [0.7, 960, 0], end: [0.6, 636, -36], split: 'h', bug: [174, 26, 0.75], ballY: 600, bg: true, fz: [1.08, 1.18], ring: 1.15 },
+    169: { W: 1920, H: 1080, view: [150, 0, 607.5, 1080], ui: [0.7, 960, 0], end: [0.86, 496, -307], split: 'h', bug: [174, 26, 0.75], ballY: 600, bg: true, fz: [1.08, 1.18], ring: 1.15 },
   };
   const F = new URLSearchParams(location.search).get('f') || '916', FM = FMTS[F];
   window.FMT = { f: F, W: FM.W, H: FM.H };
@@ -303,7 +304,14 @@
       finE.querySelector('b').style.opacity = k(t, T.NOW - 0.05, T.NOW + 0.25);
       const cu = eback(k(t, T.CTA - 0.05, T.CTA + 0.3)); cta.style.opacity = k(t, T.CTA - 0.05, T.CTA + 0.1);
       cta.style.transform = `scale(${(0.85 + 0.15 * cu + (t > T.CTA + 0.5 ? 0.015 * Math.sin((t - T.CTA) * 5) : 0)).toFixed(3)})`;
-      rk.style.opacity = k(t, T.CTA + 0.4, T.CTA + 0.7); halo.style.opacity = 0.6 + 0.4 * Math.sin((t - T.END) * 2.2) + 0.4 * k(t, T.NOW, T.NOW + 0.3);
+      rk.style.opacity = k(t, T.CTA + 0.4, T.CTA + 0.7);
+      // under the button, on "person"; the BY INVITATION ONLY pill stamps in on "invitation"; a shine crosses the button every 2.4 s
+      const who = ED.querySelector('.who'), inv = ED.querySelector('.inv'), sh = cta.querySelector('.sheen');
+      const hu = eo(k(t, T.WHO - 0.05, T.WHO + 0.3)); who.style.opacity = hu; who.style.transform = `translateY(${(1 - hu) * 24}px)`;
+      const iu = eback(k(t, T.INV - 0.05, T.INV + 0.28)); inv.style.opacity = k(t, T.INV - 0.05, T.INV + 0.08);
+      inv.style.transform = `scale(${(1.35 - 0.35 * iu).toFixed(3)})`;
+      const ph = t > T.CTA + 0.7 ? ((t - T.CTA - 0.7) % 2.4) / 0.85 : 2;
+      sh.style.opacity = ph < 1 ? 1 : 0; sh.style.transform = `translateX(${(-220 + ph * 1120).toFixed(1)}px) skewX(-18deg)`; halo.style.opacity = 0.6 + 0.4 * Math.sin((t - T.END) * 2.2) + 0.4 * k(t, T.NOW, T.NOW + 0.3);
     }
     return Promise.all(pending);
   };
@@ -318,7 +326,7 @@
       return out;
     };
     const boxes = ['.board', '#sum', '#gap .bar', '#gap .lab', '.pay', '.oc', '#either', '.msg', '.title', '#endui .cta', '#endui .tag', '#endui .fin',
-                   '#endui .risk', '#endui .word', '.htag', '#bug', '#rewic', '#gap .chip', '#pm', '#pm li', '#steps', '#steps li', '.ptag'];
+                   '#endui .risk', '#endui .word', '#endui .inv', '#endui .who', '.htag', '#bug', '#rewic', '#gap .chip', '#pm', '#pm li', '#steps', '#steps li', '.ptag'];
     const blocks = [];
     boxes.forEach(sel => document.querySelectorAll(sel).forEach(el => {
       if (!shown(el)) return;

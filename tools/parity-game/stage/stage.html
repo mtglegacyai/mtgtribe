@@ -108,9 +108,13 @@ svg#lines{left:0;top:0;width:1080px;height:1920px;overflow:visible}
 #endui .word{left:0;right:0;top:770px;text-align:center;font:800 150px/1 Manrope;letter-spacing:-.04em}
 #endui .tag,#endui .fin{left:50px;right:50px;top:970px;text-align:center;font:400 88px/1.05 Anton;white-space:nowrap}
 #endui .tag b,#endui .fin b{color:#ffd56b;font-weight:400}
-#endui .cta{left:80px;right:80px;top:1200px;padding:32px 34px;border-radius:999px;text-align:center;font:800 44px/1.2 Manrope;color:#1d1400;
-  background:linear-gradient(180deg,#ffe08a,#e9b04a);box-shadow:0 20px 50px rgba(233,176,74,.45)}
-#endui .risk{left:110px;right:110px;top:1400px;text-align:center;font:600 24px/1.4 Manrope;color:#7f97a8}
+#endui .inv{left:0;right:0;top:1190px;text-align:center;font:800 30px/1 Manrope;letter-spacing:.3em;color:#ffd56b}
+#endui .inv span{display:inline-block;padding:13px 19px 13px 28px;border-radius:999px;background:rgba(255,213,107,.08);box-shadow:inset 0 0 0 2px rgba(255,213,107,.75)}
+#endui .cta{left:110px;right:110px;top:1270px;padding:30px;border-radius:999px;text-align:center;font:800 58px/1.1 Manrope;color:#1d1400;white-space:nowrap;
+  overflow:hidden;background:linear-gradient(180deg,#ffe08a,#e9b04a);box-shadow:0 20px 50px rgba(233,176,74,.45)}
+#endui .cta .sheen{position:absolute;top:-30%;bottom:-30%;left:0;width:150px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);opacity:0}
+#endui .who{left:60px;right:60px;top:1418px;text-align:center;font:700 36px/1.2 Manrope;color:#e7eef4}
+#endui .risk{left:110px;right:110px;top:1500px;text-align:center;font:600 24px/1.4 Manrope;color:#7f97a8}
 #endui .halo{left:240px;top:270px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(233,189,102,.28),transparent 65%)}
 </style></head>
 <body>
@@ -158,7 +162,9 @@ svg#lines{left:0;top:0;width:1080px;height:1920px;overflow:visible}
  <div id="end"><div id="endui"><div class="halo"></div><div class="mk" id="mk"></div><div class="word">parity</div>
   <div class="tag">Same event. Two prices.<br><b>Parity finds the gap.</b></div>
   <div class="fin">Everybody sees the game.<br><b>Now you see the market.</b></div>
-  <div class="cta">Ask the person who shared this video for your invitation</div>
+  <div class="inv"><span>BY INVITATION ONLY</span></div>
+  <div class="cta"><i class="sheen"></i>Ask For Your Invitation</div>
+  <div class="who">from the person who shared this video</div>
   <div class="risk">Arbitrage involves execution, liquidity and settlement risks, including potential loss of capital. Returns are not guaranteed.</div></div></div>
  <div class="full" id="flash"></div><div class="full" id="black"></div>
 </div>

@@ -273,8 +273,12 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   Parity's full story "even the name of the character", "the CTA ... must stay on the screen even after it has completely finished playing"):
   1:43, MTG Master Voice V3 with `[deep voice]` tags and pitch -1.5 (his only approved voice; it never says his name), Parity's story word for
   word plus what a prediction market is and Find, Filter, Execute; Papi (the teal mascot) named with a tag; five sizes (9:16, 4:5, 1:1, 16:9,
-  2:3: `parity-everybody-sees-the-game-<size>.mp4`); the end card and its button hold to the last frame. Waiting for MTG's OK before it goes
-  on a page or an account. On a page, its player must end on that card, never on black.
+  2:3: `parity-everybody-sees-the-game-<size>.mp4`); the end card and its button hold to the last frame. **Every word in full (MTG, the same day: "market" and "invitation" were
+  cut off; "each and every single word must be pronounced in full ... to the last letter"):** HeyGen's word end times run 0.2 to 0.6 s early
+  before a pause, so narration is cut where the take's sound really ends, never on HeyGen's end time (`tools/parity-game/README.md`, step 3;
+  applies to every video), and the final mix is checked against the script word by word. Rebuilt the same day: 1:50, the button now
+  "Ask For Your Invitation" with "BY INVITATION ONLY" and "from the person who shared this video" (MTG will later want his URL on it).
+  Waiting for MTG's OK before it goes on a page or an account. On a page, its player must end on that card, never on black.
 - **Speed (MTG, 18 Dec 2026, after a visitor said it was "very slow to open" in Chrome: "loads very, very fast across all devices, across all
   connection speeds ... all my websites ... for now, just prioritize my parity page"; live the same day, PR #290):** the sky (`sky.js`) starts after
   load and idle, runs only while the hero is on screen, stops while scrolling, draws less on small or budget phones and with Data Saver, and stays

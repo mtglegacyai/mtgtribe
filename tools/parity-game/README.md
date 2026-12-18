@@ -32,7 +32,7 @@ use them. Nothing is on a page or an account yet: that waits for MTG's OK.
 
 ## MTG's own cut (`VARIANT=mtg`, 18 Dec 2026): live on mtgtribe.com/parity
 
-`parity/media/parity-everybody-sees-the-game-mtg.mp4` (720p) and `-mtg-1080p.mp4`, 16:9, 1:54, in the laptop of the game card (`#v-game`,
+`parity/media/parity-everybody-sees-the-game-mtg.mp4` (720p) and `-mtg-1080p.mp4`, 16:9, 1:54, first in the laptop of the game card (`#v-game`,
 `VIDEOS['game']` and `game_video()` in `parity/_build/build.py`; cover `parity/img/parity-game-cover-*.webp` by `cover.py`). The same video as the
 neutral cut until the end card; then: "Same event. Two prices. Parity finds the gap." (the "Ask the person who shared this video" line is left
 out), the button **mtgtribe.com/parity** appears, "Everybody sees the game. Now, you see the market." on the music's hit, then a second V3
@@ -41,7 +41,14 @@ Parity, and claim your place today!" BY INVITATION ONLY stamps in on "invitation
 Noto Color Emoji) fly in on "Go" and keep tapping toward the button, the button punches on "MTG", "Claim your invitation today" on "claim",
 and all of it holds 3.6 s to the last frame. In 16:9 the end card is a landscape layout at full size (`#endui.wide`: Parity left, the address and
 the fingers right) so the address reads in a small laptop on a phone; the tall sizes use `endm` in game.js. Build: `VARIANT=mtg timeline.py`,
-`VARIANT=mtg mix.py`, `VARIANT=mtg FMT=169 node render.js ...`. Builders' copies (`parity/_build/standalone.py`) play the neutral 16:9 instead.
+`VARIANT=mtg mix.py`, `VARIANT=mtg FMT=169 node render.js ...`. The page now plays the vertical cut (below); builders' copies
+(`parity/_build/standalone.py`) play the neutral 9:16 in the same place.
+
+**Vertical (MTG, 18 Dec 2026: "Yes" to a 9:16 of his cut, then "Replace the horizontal video with the [vertical one], leave the thumbnail as is, the
+vertical video looks much better"):** `parity-everybody-sees-the-game-mtg-9x16-1080p.mp4` (1:54, his address: his page's game card plays it in the
+pop-up phone from the same laptop thumbnail, `-mtg-9x16.mp4` is its 720p for phones; also for Reels, Shorts, Facebook, WhatsApp and Telegram status) and `parity-everybody-sees-the-game-tiktok-9x16.mp4` (`VARIANT=tiktok`, 1:51): TikTok's rules
+(`tools/prenet-shorts/README.md`: "links only as 'link in bio'", in the voice and on screen), so the spoken address is left out (the voice ends
+on "Your invitation is waiting!") and the button reads **Link In Bio**, the same four fingers around it. No new credits.
 
 ## The story (cues in `stage/timeline.js`, from `timeline.py`)
 

@@ -41,3 +41,22 @@ ffmpeg -i parity/media/parity-proof-of-payment-1080p.mp4 -vf scale=720:1280 -c:v
 ```
 Then the poster (`parity/img/parity-proof-poster.webp`, frame 0), `python3 tools/media/r2media.py sync`, and `python3 parity/_build/build.py`.
 The voice take is kept privately in R2 (`prenet-media/parity-proof/`): `2026-12-15-voice.wav`, `-voice.json`, `-timeline.json`.
+
+## The neutral version (MTG, 18 Dec 2026: "Make the neutral version of the proof of payment video")
+For builders' copies of the page: MTG's voice, but never his name, music, signature, logo, address or socials. Made from the same V3 take,
+no new credits: `neutral.py` cuts the take to `NEUTRAL_PLAN` in script.py (out: "my name is MTG, Your Digital Architect", the WhatsApp line
+with his address, "We learn best ...", "It pays to ...", "You are the best. I'm MTG ..."; the greeting becomes "Hi, thank you for taking the
+time to watch this video."), and the stage's neutral mode (`window.NEUTRAL`, written by make_data.py with NEUTRAL=1) shows "Parity, Step By
+Step" in the header, no name in the greeting, no WhatsApp, "We learn best" or "It pays" scenes, a plain thank you, and an end card with no
+address or socials. The closing music is the soft track of the white-label MoveMint videos (`tools/movemint-neutral/compose_soft.py`), 2 dB
+under the theme song's level. 2:06; files `parity/media/parity-proof-of-payment-neutral*.mp4`, poster `parity/img/parity-proof-neutral-poster.webp`.
+Checked: speech to text hears none of his branding, every step intact, -14 LUFS, true peak -1.5 dB.
+```bash
+python3 neutral.py $B                                   # voice_n.wav, voice_n.json
+NEUTRAL=1 python3 timeline.py real $B/timeline_n.json $B/voice_n.json
+NEUTRAL=1 python3 make_data.py $B/timeline_n.json $B/n/stage/data.js      # $B/n/stage: a copy of stage/
+node render.js $B/n/stage $B/n/frames 6
+NEUTRAL=1 python3 place_voice.py $B/timeline_n.json $B/voice_n.wav $B/n/voice_placed.wav
+python3 ../movemint-neutral/compose_soft.py $B/n/soft_raw.wav   # then 2 dB under the theme's loudness: soft.wav
+python3 mix.py $B/timeline_n.json $B/n/frames/sfx.json $B/n/soft.wav $B/n/mix.wav $B/n/voice_placed.wav
+```

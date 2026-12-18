@@ -538,6 +538,25 @@ html.vid-on .dock{transform:translateY(120%);opacity:0;pointer-events:none}
 @media (min-width:821px){.mtg-ud.mtg-up{bottom:24px!important}}
 @media print{.dock,.sky,.tape{display:none}}
 
+/* 01 "Everybody Sees The Game" (Parity's story, 18 Dec 2026): the buzzer-beater, tied to the 41 + 55 cents example; no picture, a scoreboard drawn in code */
+.game{max-width:760px;margin:16px auto 0;padding:18px 16px 16px;border-radius:22px;text-align:center;
+  background:radial-gradient(90% 70% at 50% 0,rgba(255,92,92,.08),transparent 60%),linear-gradient(180deg,rgba(17,44,56,.6),rgba(5,19,26,.75));box-shadow:inset 0 0 0 1px var(--line2)}
+.game .gk{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0;font-size:1.08rem;line-height:1.3;color:#fff}
+.game .gk b{font-weight:800;text-wrap:balance}
+.clk{display:inline-grid;place-items:center;min-width:76px;height:38px;padding:0 12px;border-radius:9px;background:#120607;box-shadow:inset 0 0 0 2px #3a1416,0 0 22px rgba(255,70,70,.25);
+  font:800 1.3rem/1 var(--mono);letter-spacing:.08em;color:#ff5a4e;text-shadow:0 0 10px rgba(255,90,78,.8)}
+.js .game.rv .clk{animation:clk 2.4s steps(1) infinite}
+@keyframes clk{0%,60%{opacity:1}80%{opacity:.35}}
+.game .gl{margin:12px auto 0;max-width:600px;font-size:.95rem;color:var(--soft);text-wrap:pretty}
+.gx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.gx .gout{display:grid;justify-items:center;gap:4px;margin:0;padding:12px 8px;border-radius:16px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line2)}
+.gx .gout .ic{width:16px;height:16px;padding:5px;box-sizing:content-box;border-radius:50%;color:#04101e;background:var(--yes);stroke-width:3}
+.gx .gout span{font-weight:800;font-size:.95rem;color:#fff}
+.gx .gout b{font-weight:700;font-size:.82rem;line-height:1.3;color:var(--soft)}
+.gx .gin{box-shadow:inset 0 0 0 1.5px rgba(70,224,168,.45)}.gx .gmi{box-shadow:inset 0 0 0 1.5px rgba(124,197,212,.45)}.gx .gmi .ic{background:var(--teal)}
+.game .gq{margin:14px 0 0;font-weight:800;font-size:1.04rem;color:var(--gold2);text-wrap:balance}
+@media (prefers-reduced-motion:reduce){.js .game.rv .clk{animation:none}}
+
 /* ================= 18 Dec 2026: the app (MTG: "look, feel, behave and function like a professional, premium app") ================= */
 html,body{-webkit-tap-highlight-color:transparent}
 a,button,summary{touch-action:manipulation}

@@ -391,6 +391,16 @@ def page():
   <div class="sum"><span>Together <b>96&cent;</b></span><span>Pays <b class="tq">$1.00</b></span><span class="gp">The Gap: <b>4&cent;</b> before costs</span></div>
   <p class="note">The example from Parity's video. Gaps like this can close in milliseconds, so every one is checked before Parity acts.</p>
  </div>
+ <div class="game rv" id="game">
+  <p class="gk"><span class="clk" aria-hidden="true">0.0</span><b>Everybody Sees The Game. Not Everybody Sees The Market.</b></p>
+  <p class="gl">The clock hits zero. The ball is in the air. Thousands of fans hope for one outcome. Across prediction markets, another game is being played: the same shot can be priced differently on different platforms.</p>
+  <div class="gx">
+   <p class="gout gin">{ic('check')}<span>Shot Goes In</span><b>The YES contract pays $1.00</b></p>
+   <p class="gout gmi">{ic('check')}<span>Shot Misses</span><b>The NO contract pays $1.00</b></p>
+  </div>
+  <p class="gl">Bought together for 96&cent;, one of them pays $1.00 either way, if both positions are executed and settle as expected. The opportunity is in the difference between the prices, not in the outcome of the game.</p>
+  <p class="gq">Let the fans predict the outcome. Let the AI find the inefficiencies.</p>
+ </div>
 </section>
 
 <section class="sec" id="diff" aria-labelledby="h-diff">

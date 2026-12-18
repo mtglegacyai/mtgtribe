@@ -261,7 +261,10 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   understand, we will use my voice, but not my name, music, or signature ... so that it will be easier to clone this page and sell copies later on
   to the other builders"):** Parity explainers use MTG Master Voice V3 but never say MTG's name, never carry his theme song, his signature ending,
   his logo, his address or his socials: neutral, so they work unchanged on every builder's copy. Each one replaces a long section with a short
-  line and a play button. The proof of payment tutorial (15 Dec) still carries his name and ending: a neutral cut is needed before the page is cloned.
+  line and a play button. **The neutral cut of the proof of payment tutorial exists (18 Dec 2026, MTG: "Make the neutral version"):**
+  `parity/media/parity-proof-of-payment-neutral*.mp4` (2:06, same take, no new credits, soft closing track; `tools/parity-proof/README.md`). Use it
+  on every builder's copy; his own page keeps the branded one. Material for the series (Parity's "Everybody sees the game" story and the
+  proposed order): `tools/parity/material/README.md`.
 - **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,

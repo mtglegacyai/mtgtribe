@@ -43,4 +43,6 @@ for p in tl['paras']:
         CH.append({'t0': c[0]['t0'], 't1': c[-1]['t1'], 'ws': [{'w': w['w'], 't0': w['t0']} for w in c]})
 with open(sys.argv[2], 'w') as f:
     f.write(f'window.TL={json.dumps(tl, separators=(",", ":"))};\nwindow.CH={json.dumps(CH, separators=(",", ":"))};\n')
+    if __import__('os').environ.get('NEUTRAL') == '1':
+        f.write('window.NEUTRAL=true;\n')
 print('chunks', len(CH), 'longest', max(len(c['ws']) for c in CH), 'total', tl['total'])

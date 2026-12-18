@@ -4,7 +4,7 @@ python3 tools/parity/covers.py              draws everything
 python3 tools/parity/covers.py cover og     draws only those
 
 Writes, in Parity's own look (the explainer video's deep navy, warm gold and teal, its "Same event. Two prices." example):
-- parity/img/parity-explainer-cover-{640,960,1280}.webp: the 16:9 cover of Parity's 2:18 explainer in the hero laptop. The example
+- parity/img/parity-explainer-cover-{640,768,960,1280}.webp: the 16:9 cover of Parity's 2:18 explainer in the hero laptop. The example
   from the video itself (Platform A YES 41c, Platform B NO 55c, together 96c, one side pays $1.00), the two cards left and right
   so the middle stays clear for the play button (standing rule, 16 Nov 2026).
 - parity/img/parity-2fa-poster.webp: the first frame of Parity's 2FA tutorial (9:16), shown in the pop-up phone while it loads.
@@ -132,7 +132,7 @@ def shoot(body, w, h, scale=1):
 
 def cover():
     im = shoot(COVER, 1280, 720, 2)
-    for wd in (1280, 960, 640):
+    for wd in (1280, 960, 768, 640):
         p = os.path.join(IMG, f'parity-explainer-cover-{wd}.webp')
         im.resize((wd, wd * 9 // 16), Image.LANCZOS).save(p, 'WEBP', quality=86, method=6)
         print(p, os.path.getsize(p) // 1024, 'KB')

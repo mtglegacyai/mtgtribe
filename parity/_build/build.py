@@ -40,6 +40,8 @@ MIN = '$1,000'                                             # MTG: "the minimum t
 # Commission eligibility (MTG, 17 Dec 2026, Parity's notice "PARITY | READY WHEN YOU ARE."): commissions from your personal referral link need a
 # minimum TRADING BALANCE of $1,000 in your own Parity account; registering and sharing the link alone does not qualify. Section #eligible, FAQ.
 ELIG = '$1,000'
+# Parity's "Everybody sees the game" card for section 01 (18 Dec 2026): built, waiting for MTG's OK to publish. True puts it on the page.
+GAME_CARD = False
 # Timing (MTG, 18 Dec 2026, Parity Essentials "TIMING IS EVERYTHING."): every trading cycle is posted, trades, results; funds trade the day after
 # they are posted, results (with any resulting profits available to withdraw) the day after that; the 7 PM Panama cutoff for new deposits;
 # up to 24 hours to post. Trading cycles run 12:01 AM to 11:59 PM Panama time (UTC-5). Section #timing, drawn in code, no picture.
@@ -59,6 +61,9 @@ def ver(rel):
     p = os.path.join(REPO, rel.lstrip('/'))
     return hashlib.md5(open(p, 'rb').read()).hexdigest()[:8] if os.path.exists(p) else 'x'
 def a(rel): return rel + '?v=' + ver(rel)
+# speed (MTG, 18 Dec 2026): the shared player's styles go inside the page (one file less to wait for before the first paint);
+# a change to /assets/tribe/mtg-player.css reaches this page at its next build, as the ?v= hash did before
+PLAYER_CSS = open(os.path.join(REPO, 'assets/tribe/mtg-player.css'), encoding='utf-8').read().strip()
 def esc(s): return html.escape(s, quote=True)
 
 # ------------------------------------------------------------------ icons (lucide, ISC licence), plus the player's own
@@ -184,8 +189,8 @@ def bar(left, dur):
 
 def hero_video():
     v = VIDEOS['explainer']
-    s640, s960, s1280 = (COVER.format(w) for w in (640, 960, 1280))
-    img = (f'<img src="{a(s640)}" srcset="{a(s640)} 640w, {a(s960)} 960w, {a(s1280)} 1280w" sizes="(max-width:980px) 92vw, 600px" width="1280" height="720" '
+    s640, s768, s960, s1280 = (COVER.format(w) for w in (640, 768, 960, 1280))
+    img = (f'<img src="{a(s640)}" srcset="{a(s640)} 640w, {a(s768)} 768w, {a(s960)} 960w, {a(s1280)} 1280w" sizes="(max-width:980px) 92vw, 600px" width="1280" height="720" '
            'loading="eager" fetchpriority="high" decoding="async" alt="Parity Arbitrage explained: same event, two prices. Platform A YES 41 cents, Platform B NO 55 cents, together 96 cents, pays $1.00, the gap is 4 cents">')
     btn = (f'<button type="button" class="vplay pulse" data-code="explainer" data-src="{MEDIA}{v["file"]}" data-src-hd="{MEDIA}{v["hd"]}" '
            f'aria-label="{esc("Play: " + v["t"] + " (" + v["d"] + ")")}"><span class="pbtn">{ic("pf")}</span></button>')
@@ -320,6 +325,17 @@ def page():
             f'<a href="#how" data-k="how">{ic("scale")}<span>How</span></a>'
             f'<a class="go" {R} aria-label="Join Parity: opens Parity\'s sign-up page in a new tab"><span class="disc">{ic("userplus")}</span><span>Join</span></a>'
             f'<a href="#start" data-k="start">{ic("steps")}<span>Steps</span></a><a href="#faq" data-k="faq">{ic("help")}<span>FAQ</span></a></nav>')
+    game_card = (f''' <div class="game rv" id="game">
+  <p class="gk"><span class="clk" aria-hidden="true">0.0</span><b>Everybody Sees The Game. Not Everybody Sees The Market.</b></p>
+  <p class="gl">The clock hits zero. The ball is in the air. Thousands of fans hope for one outcome. Across prediction markets, another game is being played: the same shot can be priced differently on different platforms.</p>
+  <div class="gx">
+   <p class="gout gin">{ic('check')}<span>Shot Goes In</span><b>The YES contract pays $1.00</b></p>
+   <p class="gout gmi">{ic('check')}<span>Shot Misses</span><b>The NO contract pays $1.00</b></p>
+  </div>
+  <p class="gl">Bought together for 96&cent;, one of them pays $1.00 either way, if both positions are executed and settle as expected. The opportunity is in the difference between the prices, not in the outcome of the game.</p>
+  <p class="gq">Let the fans predict the outcome. Let the AI find the inefficiencies.</p>
+ </div>
+''' if GAME_CARD else '')
     proof_list = ('<ol class="psteps">' + ''.join(f'<li><span class="pn" aria-hidden="true">{l}</span><p>{rich(t)}</p></li>'
                                                 for l, t in zip('abc', PROOF_STEPS)) + '</ol>')
     vs_no = ''.join(f'<li>{ic("x")}<span>{t}</span></li>' for t in VS_NO)
@@ -349,7 +365,7 @@ def page():
 <div class="appbar" id="appbar">
 <header class="top">
  <a class="brand" href="#top" aria-label="Parity Arbitrage, back to the top">{mark()}<span class="bn">Parity</span><span class="bt">Arbitrage</span></a>
- <div class="tr"><span class="inv"><img src="{a('/assets/tribe/mtg-face-200.webp')}" width="28" height="28" alt=""><span class="it">Invited By </span><b>MTG</b></span><a class="login" {L}>{ic("login")}<span>Log In</span>{NT}</a><button class="menu-b" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drop">{ic("menu", "i-open")}{ic("x", "i-close")}</button></div>
+ <div class="tr"><span class="inv"><img src="{a('/parity/img/mtg-face-96.webp')}" width="28" height="28" alt=""><span class="it">Invited By </span><b>MTG</b></span><a class="login" {L}>{ic("login")}<span>Log In</span>{NT}</a><button class="menu-b" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drop">{ic("menu", "i-open")}{ic("x", "i-close")}</button></div>
 </header>
 </div>
 {drop}
@@ -391,7 +407,7 @@ def page():
   <div class="sum"><span>Together <b>96&cent;</b></span><span>Pays <b class="tq">$1.00</b></span><span class="gp">The Gap: <b>4&cent;</b> before costs</span></div>
   <p class="note">The example from Parity's video. Gaps like this can close in milliseconds, so every one is checked before Parity acts.</p>
  </div>
-</section>
+{game_card}</section>
 
 <section class="sec" id="diff" aria-labelledby="h-diff">
  <p class="eb rv"><span>02</span>The Difference</p>
@@ -555,8 +571,8 @@ def page():
 <link rel="apple-touch-icon" href="/parity/img/app-apple-180.png">
 <link rel="preload" href="{a('/prenet/fonts/manrope-latin.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://media.mtgtribe.com">
-<link rel="preload" as="image" href="{a(COVER.format(640))}" imagesrcset="{a(COVER.format(640))} 640w, {a(COVER.format(960))} 960w, {a(COVER.format(1280))} 1280w" imagesizes="(max-width:980px) 92vw, 600px">
-<link rel="stylesheet" href="{a('/assets/tribe/mtg-player.css')}">
+<link rel="preload" as="image" fetchpriority="high" href="{a(COVER.format(640))}" imagesrcset="{a(COVER.format(640))} 640w, {a(COVER.format(768))} 768w, {a(COVER.format(960))} 960w, {a(COVER.format(1280))} 1280w" imagesizes="(max-width:980px) 92vw, 600px">
+<style>{PLAYER_CSS}</style>
 <script>if(location.protocol==='http:'&&location.hostname==='mtgtribe.com')location.replace('https:'+location.href.slice(5));if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('js');</script>
 <style>@font-face{{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url({a('/prenet/fonts/manrope-latin.woff2')}) format('woff2')}}{css}</style>
 <script type="application/ld+json">{jsonld()}</script>

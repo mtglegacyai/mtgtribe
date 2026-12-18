@@ -27,7 +27,10 @@ def add(bus, path, at, gain=1.0, ss=0.0, dur=None, fin=0.0, fout=0.0, tempo=None
     buses[bus].append(f)
 
 # the narration, line by line, where timeline.py put it
+VT = json.load(open(os.path.join(W, 'mix.json'))).get('voice', 1.0) if os.path.exists(os.path.join(W, 'mix.json')) else 1.0   # a take's own
+# level (Leo's take is about 2.5 dB hotter than MTG's: WORK/mix.json {"voice": 0.74} keeps the approved voice-to-arena balance)
 for v in TLJ['voice']:
+    v = dict(v, g=v.get('g', 1.0) * VT)
     add('voice', os.path.join(W, v.get('file', 'voice.wav')), v['at'], v.get('g', 1.0), ss=v['src'], dur=v['dur'], fin=0.02, fout=v.get('fo', 0.08))
     if v.get('lift') is not None:                   # the last sounds of a line ("ket" of market, "tion" of invitation) +5 dB, eased in over 60 ms
         buses['voice'][-1] = buses['voice'][-1].replace(f",volume={v.get('g', 1.0)},", f",volume={v.get('g', 1.0)}*(1+0.78*clip((t-{v['lift']})/0.06\\,0\\,1)):eval=frame,", 1)
@@ -37,7 +40,13 @@ m = os.path.join(S, 'm_b1923.wav'); OFF = T['MUSIC_OFF']; BEAT = 28.43        # 
 G = T.get('MUSIC_GAP', 0.0)                                                     # the quiet break held longer, so the line before the hit is heard in full
 if G > 0.01:
     b_at = T['HIT'] - (22.43 - 21.45)                                           # the second half starts inside the break's soft tail (-34 dB) ...
-    add('bed', m, 0.0, 0.78, ss=OFF, dur=b_at + 0.3, fin=0.2, fout=0.3)
+    if b_at + 0.3 <= 22.3 - OFF:                                                # a short hold: the first half runs into it (MTG's takes)
+        add('bed', m, 0.0, 0.78, ss=OFF, dur=b_at + 0.3, fin=0.2, fout=0.3)
+    else:                                                                       # a long hold (Leo, 1.55 s): the first half stops in the soft
+        a_len = 21.9 - OFF; add('bed', m, 0.0, 0.78, ss=OFF, dur=a_len, fin=0.2, fout=0.3)   # tail, never on the hit, and soft
+        t_ = a_len - 0.3                                                        # pieces of that tail bridge the gap, each crossfaded
+        while t_ < b_at:
+            add('bed', m, t_, 0.78, ss=21.0, dur=0.9, fin=0.3, fout=0.3); t_ += 0.6
     add('bed', m, b_at, 0.78, ss=21.45, dur=BEAT - 21.45 + 0.3, fin=0.3, fout=0.5)   # ... crossfaded, the hit on T['HIT']
 else:
     add('bed', m, 0.0, 0.78, ss=OFF, dur=BEAT - OFF + 0.3, fin=0.2, fout=0.5)

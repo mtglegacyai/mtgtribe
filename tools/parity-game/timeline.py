@@ -78,7 +78,9 @@ def put(p, at, a=None, b=None, g=1.0, tk=None, f='voice.wav'):   # place line p 
               'heard': round(at + e - s, 3), 'lift': round(he - s + 0.06, 3) if e - he > 0.1 else None, 'g': g, 'file': f})   # mix.py: the soft ending, +5 dB
     return at + (e - s)
 
-RATE_A = 0.80                                       # the release in gentle slow motion (0.866 before 18 Dec: the first line in full needs 0.4 s more)
+_first = 0.25 + (P[0][1][1] - P[0][0][0]) + 0.18 + (P[0][3][1] - P[0][2][0]) + 0.18 + (P[0][-1][1] - P[0][4][0])   # where "fly!" ends
+RATE_A = min(0.80, 4.10 / (_first + 0.1))          # the release in gentle slow motion (0.866 before 18 Dec: the first line in full needs 0.4 s more);
+                                                   # slower still when a voice needs it, so "lets it fly!" always ends before the buzzer (Leo: 0.74)
 T['A_RATE'] = RATE_A; T['BUZZ'] = 4.10 / RATE_A; T['B'] = 4.83 / RATE_A
 e = put(0, 0.25, 0, 2); e = put(0, e + 0.18, 2, 4); e = put(0, e + 0.18, 4, None)    # "Panama City." "Final second." "Number eleven ..."
 assert e < T['BUZZ'] + 0.05, ('the first line runs into the buzzer', e)

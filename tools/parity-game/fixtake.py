@@ -12,6 +12,8 @@ W = os.path.abspath(sys.argv[1])
 PATCHES = [  # (where to insert, in take seconds; the piece to copy from; its length): inside the "s" of "contracts settle"
     (59.03, 58.985, 0.10),
 ]
+if os.path.exists(os.path.join(W, 'patches.json')):   # another take (Leo's, 18 Dec 2026) names its own places: [[at, from, length], ...]
+    PATCHES = [tuple(p) for p in json.load(open(os.path.join(W, 'patches.json')))]
 FADE = 0.015
 
 wav, js = os.path.join(W, 'voice.wav'), os.path.join(W, 'voice.json')

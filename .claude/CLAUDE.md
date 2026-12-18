@@ -288,6 +288,10 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   by his phone: his own vertical cut at full quality went live instead, the swap offered): the laptop thumbnail stays, play opens the pop-up phone
   (`parity/media/parity-everybody-sees-the-game-mtg-9x16.mp4` 720p, `-mtg-9x16-1080p.mp4`, poster `parity/img/parity-game-poster.webp`). Also for his
   Reels, Shorts, Facebook and statuses; `-tiktok-9x16.mp4` is the TikTok cut (no address said or shown, the button reads Link In Bio, his TikTok rule).
+  **The commentator is Leo since 18 Dec 2026** (MTG: "Swap the commentator voice with Leo voice, the voice we used for Bitcoin Wealth Leo character",
+  then "Approved, put Leo's version live"): HeyGen "Leo deep (MTG mascot lion)" `4ec6a65bf38040b680767204ad759374`, the same script; his page plays
+  `parity-everybody-sees-the-game-leo-9x16*.mp4` (2:02). For this video Leo's voice replaces MTG Master Voice V3 at MTG's own request; everything
+  else of his stays V3. How it was made and its fixes: `tools/parity-game/README.md`, "Leo's voice".
 - **Speed (MTG, 18 Dec 2026, after a visitor said it was "very slow to open" in Chrome: "loads very, very fast across all devices, across all
   connection speeds ... all my websites ... for now, just prioritize my parity page"; live the same day, PR #290):** the sky (`sky.js`) starts after
   load and idle, runs only while the hero is on screen, stops while scrolling, draws less on small or budget phones and with Data Saver, and stays

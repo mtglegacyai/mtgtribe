@@ -313,6 +313,17 @@ def page():
             f'<p class="dhead">Take Action</p><a class="da wa" {W} style="--i:9">{ic("wa")}<span>WhatsApp MTG</span></a>'
             f'<a class="da li" {L} style="--i:10">{ic("login")}<span>Log In To Parity{NT}</span></a>'
             f'<a class="dgo" {R} style="--i:11"><span>Join Parity Now{NT}</span>{ic("arrow")}</a></nav>')
+    # App navigation (MTG, 18 Dec 2026: "easy to navigate in all directions, up, down, left, and right, section by section ... like a professional,
+    # premium app"): the swipeable section strip under the app bar (phones and tablets), the side rail like the dashboard's (wide screens),
+    # the left and right arrow keys (parity.js). One list for all of them.
+    SECTIONS = [('home', 'Overview', 'top'), ('scale', 'The Gap', 'how'), ('zap', 'Not Trading', 'diff'), ('clock', 'Why Now', 'now'),
+                ('steps', 'Get Started', 'start'), ('calendar', 'Timing', 'timing'), ('net', 'For Builders', 'plan'), ('help', 'Questions', 'faq'),
+                ('userplus', 'Join', 'join')]
+    secnav = ('<nav class="secnav" id="secnav" aria-label="Sections">' +
+              ''.join(f'<a href="#{t}" data-s="{t}">{ic(i)}<span>{l}</span></a>' for i, l, t in SECTIONS) + '</nav>')
+    rail = ('<nav class="rail" aria-label="Sections">' +
+            ''.join(f'<a href="#{t}" data-s="{t}" aria-label="{l}">{ic(i)}<span>{l}</span></a>' for i, l, t in SECTIONS[:-1]) +
+            f'<a class="rj" {R} aria-label="Join Parity Now: opens Parity\'s sign-up page in a new tab">{ic("userplus")}<span>Join Parity Now</span></a></nav>')
     dock = (f'<nav class="dock" aria-label="Quick links"><a href="#top" data-k="top" class="on" aria-current="location">{ic("home")}<span>Home</span></a>'
             f'<a href="#how" data-k="how">{ic("scale")}<span>How</span></a>'
             f'<a class="go" {R} aria-label="Join Parity: opens Parity\'s sign-up page in a new tab"><span class="disc">{ic("userplus")}</span><span>Join</span></a>'
@@ -343,12 +354,16 @@ def page():
     body = f'''<a class="skip" href="#top">Skip to the page</a>
 <div class="sky" aria-hidden="true"><canvas></canvas></div>
 {SPRITE}
+<div class="appbar" id="appbar">
 <header class="top">
  <a class="brand" href="#top" aria-label="Parity Arbitrage, back to the top">{mark()}<span class="bn">Parity</span><span class="bt">Arbitrage</span></a>
  <div class="tr"><span class="inv"><img src="{a('/assets/tribe/mtg-face-200.webp')}" width="28" height="28" alt=""><span class="it">Invited By </span><b>MTG</b></span><a class="login" {L}>{ic("login")}<span>Log In</span>{NT}</a><button class="menu-b" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drop">{ic("menu", "i-open")}{ic("x", "i-close")}</button></div>
 </header>
+{secnav}
+</div>
 {drop}
 {dock}
+{rail}
 
 <main id="main">
 <section class="hero" id="top">
@@ -358,7 +373,11 @@ def page():
  <div class="vidbox">{hero_video()}</div>
  <div class="act">
   <a class="cta" {R}>Join Parity Now{NT} {ic('arrow', 'go')}</a>
-  <p class="meta"><span class="min">{ic('wallet')}Minimum To Start: <b>{MIN}</b></span><span class="rise">{ic('trend')}<span class="rl">Expected To Rise:</span><span class="rs">Expected:</span> <b>{RISE_PILL}</b></span><span>{ic('check')}Free Account</span><span>{ic('check')}MTG Helps You</span></p>
+  <div class="tiles">
+   <p class="tile tl-min"><span class="ti">{ic('wallet')}</span><span class="tk2">Minimum To Start</span><b>{MIN}</b></p>
+   <p class="tile tl-rise"><span class="ti">{ic('trend')}</span><span class="tk2">Expected To Rise</span><b>{RISE_PILL}</b></p>
+   <p class="tile tl-free"><span class="ti">{ic('check')}</span><span class="tk2">Free Account</span><b>MTG Helps You</b></p>
+  </div>
   <a class="alt" {W}>{ic('wa', 'wai')}Questions? Chat With MTG</a>
  </div>
 </section>
@@ -525,7 +544,12 @@ def page():
 <meta name="author" content="MTG">
 <link rel="canonical" href="{URL}">
 <link rel="alternate" hreflang="en" href="{URL}"><link rel="alternate" hreflang="x-default" href="{URL}">
-<meta name="theme-color" content="#040e1d">
+<meta name="theme-color" content="#071821">
+<link rel="manifest" href="/parity/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Parity">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website"><meta property="og:site_name" content="MTG TRIBE"><meta property="og:locale" content="en_GB">
 <meta property="og:title" content="{esc(OG_T)}">
@@ -538,7 +562,7 @@ def page():
 <meta name="twitter:description" content="{esc(OG_D)}">
 <meta name="twitter:image" content="{SITE}{a('/parity/img/og-parity.jpg')}">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=2">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
+<link rel="apple-touch-icon" href="/parity/img/app-apple-180.png">
 <link rel="preload" href="{a('/prenet/fonts/manrope-latin.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://media.mtgtribe.com">
 <link rel="preload" as="image" href="{a(COVER.format(640))}" imagesrcset="{a(COVER.format(640))} 640w, {a(COVER.format(960))} 960w, {a(COVER.format(1280))} 1280w" imagesizes="(max-width:980px) 92vw, 600px">

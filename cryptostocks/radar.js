@@ -492,12 +492,14 @@ async function refresh(manual) {
   if (S.busy) return; S.busy = true; $('#rf').classList.add('spin');
   const syms = [...new Set([...D.stocks.map((s) => s.y), ...D.coins.filter((c) => !c.noLive).map((c) => c.y), ...Object.values(D.fx).filter(Boolean), ...D.etfs.map((e) => e.t), ...D.stocks.filter((s) => s.tok && s.tok.y).map((s) => s.tok.y)])];
   try {
-    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 15000);
-    const r = await fetch(`${API}/quotes?s=${encodeURIComponent(syms.join(','))}`, { cache: 'no-store', signal: ctl.signal });
+    /* the price service takes at most 100 symbols a call (18 Dec 2026: the radar passed 100), so ask in batches */
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 15000), parts = [];
+    for (let i = 0; i < syms.length; i += 100) parts.push(syms.slice(i, i + 100));
+    const js = await Promise.all(parts.map((b) => fetch(`${API}/quotes?s=${encodeURIComponent(b.join(','))}`, { cache: 'no-store', signal: ctl.signal }).then((r) => r.ok ? r.json() : null).catch(() => null)));
     clearTimeout(tm);
-    if (!r.ok) throw new Error('status ' + r.status);
-    const j = await r.json();
-    S.q = j.q || {}; S.asOf = new Date(j.asOf || Date.now()); S.ok = true;
+    const ok = js.filter((j) => j && j.q);
+    if (!ok.length) throw new Error('no prices');
+    S.q = Object.assign({}, S.q, ...ok.map((j) => j.q)); S.asOf = new Date(ok[0].asOf || Date.now()); S.ok = true;
     setLive('on', 'Live · ' + S.asOf.toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
   } catch (e) {
     S.ok = Object.keys(S.q).length > 0;

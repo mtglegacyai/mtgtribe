@@ -21,7 +21,7 @@ so it never competes with MTG's page in search. Parity's explainer and 2FA tutor
 
 Build MTG's page first (build.py): the copy is made from parity/index.html, so it always carries the latest version of the page.
 Every swap is checked: the build stops when one finds nothing, or when MTG's name, link, number or addresses are left anywhere.
-Needs Playwright (the link preview, through tools/parity/covers.py), Pillow and npx (terser, to drop the code notes). No em or en dashes.
+Needs Playwright (the link preview, through tools/parity/covers.py), Pillow and npx (terser, to drop the code notes and keep the code readable). No em or en dashes.
 """
 import glob, html, json, os, re, shutil, subprocess, sys, tempfile, urllib.parse
 from PIL import Image, ImageOps
@@ -62,7 +62,8 @@ def rsub(s, pat, new, n=None, flags=0):
     return s2
 def terser(js):
     with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False, encoding='utf-8') as f: f.write(js)
-    r = subprocess.run(['npx', '-y', 'terser@5', f.name, '-c', '-m', '--comments', 'false'], capture_output=True, text=True, check=True)
+    # readable, not squeezed: their team edits this code (David, 18 Dec 2026: "make our own modifications"); only MTG's notes go
+    r = subprocess.run(['npx', '-y', 'terser@5', f.name, '-f', 'beautify=true,comments=false'], capture_output=True, text=True, check=True)
     os.unlink(f.name)
     return r.stdout.strip()
 

@@ -265,6 +265,11 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   `parity/media/parity-proof-of-payment-neutral*.mp4` (2:06, same take, no new credits, soft closing track; `tools/parity-proof/README.md`). Use it
   on every builder's copy; his own page keeps the branded one. Material for the series (Parity's "Everybody sees the game" story and the
   proposed order): `tools/parity/material/README.md`.
+  **"Everybody Sees The Game" video (MTG, 18 Dec 2026: "converted into a video, no need to use my voice ... no need for my theme music ...
+  make the viewer feel like they are seeing real action, live and in person!"):** 36.3 s, 9:16, neutral (no voice, no MTG), from Parity's own
+  picture: AI key frames and shots (Kling 4.5 for the ball, HeyGen Video 1 for the crowd), the freeze on the music's silence, the price boards,
+  both endings, Papi's popcorn, the Parity end card. `parity/media/parity-everybody-sees-the-game*.mp4`, kit `tools/parity-game/` (README),
+  115 credits. Waiting for MTG's OK before it goes on a page or an account.
 - **Speed (MTG, 18 Dec 2026, after a visitor said it was "very slow to open" in Chrome: "loads very, very fast across all devices, across all
   connection speeds ... all my websites ... for now, just prioritize my parity page"; live the same day, PR #290):** the sky (`sky.js`) starts after
   load and idle, runs only while the hero is on screen, stops while scrolling, draws less on small or budget phones and with Data Saver, and stays

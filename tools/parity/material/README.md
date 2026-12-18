@@ -46,6 +46,7 @@ would not know him); he belongs in a video where we can show who he is.
 2. **Why the same event has two prices.** Each platform has its own traders and its own order book. Picture: the same phone in two shops.
 3. **What is arbitrage?** Buy both sides when together they cost less than $1.00. Picture: this buzzer-beater (section 1 above): the shot
    goes in or misses, one side pays either way. Where it stops: costs, liquidity and settlement can eat the gap.
+   **Made 18 Dec 2026 as "Everybody Sees The Game"** (no voice, at MTG's request): `tools/parity-game/` (README).
 4. **Why gaps close in milliseconds, and why that needs technology.** Finding, filtering out the false ones, executing both sides fast.
 5. **How Parity Club puts it together.** The AI looks for the gap, checks costs, liquidity, settlement and execution risk, then acts.
 6. **Timing is everything.** Posted, trades, results (the page's section 05, in motion).

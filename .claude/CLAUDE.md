@@ -803,6 +803,28 @@ as a no-brainer (R1,000 or $50 in USDT once-off, unlimited free edits forever, u
 link-in-bio address clickbaitpaysus.com/yourname), the strongest CTA and punchlines, and the next video named. **MTG never says
 "Let's Get This Crypto!" in his own voice: the theme song carries it** (all his videos). Details: `tools/cbp/VIDEOS.md`, section 3.
 
+## Standing rule: living characters, never plain dots (MTG, 18 Dec 2026)
+
+MTG on promo 3's concert scene: "the part where it says when the people who walk in early, I would have loved to see those people, small people
+walking in early, instead of just those small dots ... looking excited and maybe jumping around and taking their place or taking their seats
+... our emojis, our little people, animals, trees, rain, whatever objects we are using ... must be live and they must be exciting and excited,
+and just paint a clear picture ... let's not overdo any of this, but at the same time, let's not leave any opportunity on the table." For every
+video from now on (promos, explainers, tutorials, posts; PRENET, Parity, every stream and project):
+
+- **Whatever the words name, show it as a living thing that acts it out on the word.** People are small people (emoji people such as 🚶 🏃 🧍
+  🙋 with mixed skin tones, or little characters drawn in code), never dots or circles; animals, birds, trees, rain, cars, coins, doors are
+  the thing itself, moving. Promo 3 example: the early ones walk in through the gates, excited, hop, and drop into the front-row seats; the
+  late ones stroll in after the music starts and stand at the back.
+- **Give them life and feeling:** walk cycles (a bob and a lean), hops and little jumps on arrival, a wave, a cheer, squash and stretch, a
+  head turn toward what matters, a small burst of sparkles or confetti when they take their place. Excited, warm, never creepy.
+- **Pick the picture that is closest to the subject**, so the video makes sense before anyone tries the platform: the viewer should see the
+  idea happen (a queue forming, a door opening, a seat filling, a trade matching both sides), not just read about it.
+- **Do not overdo it:** one focal action at a time, readable at phone size, the moving thing lands on the word that names it, nothing covers
+  captions, faces or addresses, and the motion supports the lesson (no random decoration).
+- Tutorials too (Parity tutorials and explainers are next): steps, money flows (only where the program's rules allow money talk; never for
+  PRENET), screens and waiting times get the same living, visual treatment around the real screen.
+- Skills: `mtg-promo-video` section 3 and `mtg-tutorial-video` section 3 carry this rule.
+
 ## Standing rule: replies to prospects (MTG, 18 Nov 2026)
 
 When MTG asks for a message to send a prospect (WhatsApp, DM, comment reply), give it like this, every time:

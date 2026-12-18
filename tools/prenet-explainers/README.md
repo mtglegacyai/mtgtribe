@@ -31,6 +31,8 @@ These are different from the voiceless daily posts in `tools/prenet-posts/`: MTG
 - **Sound:** his voice at -16 LUFS, his theme "They Call Me MTG" in full at -29 LUFS ending on the last frame (+3 dB after his last word),
   the four signature sounds on the cues, master -14 LUFS. MTG never says "Let's Get This Crypto!" in his voice: the end card shows it
   while the song sings it.
+- **Living characters, never plain dots (MTG, 18 Dec 2026, after promo 3):** people are small people walking in, hopping and taking their
+  seats; animals, birds, trees, rain as themselves, moving on their word. See `.claude/CLAUDE.md`, "living characters".
 - **Thumbnails and the posting pack come after MTG approves the video** (MTG: "Don't do the thumbnails yet").
 
 ## Build (per episode, `epNN/`)

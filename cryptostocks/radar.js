@@ -265,7 +265,12 @@ function overview() {
 
   const today = new Date(); today.setHours(0, 0, 0, 0);
   let nextDone = false;
-  $('#tl').innerHTML = D.events.map((e) => {
+  // A passed date shows as Done for 7 days, then drops off. Month-only dates count from the end of that month.
+  const shown = D.events.filter((e) => {
+    const [y, m, d] = e.d.split('-').map(Number), last = e.approx ? new Date(y, m, 0) : new Date(y, m - 1, d);
+    return Math.round((today - last) / 864e5) <= 7;
+  });
+  $('#tl').innerHTML = !shown.length ? '<li><span class="d">&nbsp;</span><span>No dates to watch right now.</span></li>' : shown.map((e) => {
     const [y, m, d] = e.d.split('-').map(Number), dt = new Date(y, m - 1, d), days = Math.round((dt - today) / 864e5);
     const done = days < 0, next = !done && !nextDone; if (next) nextDone = true;
     const when = e.approx ? dt.toLocaleDateString('en-ZA', { month: 'short', year: 'numeric' }) : dt.toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' });

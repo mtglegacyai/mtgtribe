@@ -182,7 +182,9 @@ VIDEOS = {
 # MTG's own cut (his address on the end card, four pointing fingers, the spoken call to action); the neutral cuts are for builders' copies.
 # Kit: tools/parity-game/ (VARIANT=mtg). MTG, the same day, after seeing it live: "Replace the horizontal video with the [vertical one], leave the
 # thumbnail as is, the vertical video looks much better": the 9:16 cut plays in the pop-up phone from the laptop cover of the game card (#v-game).
-VIDEOS['game'] = dict(file='parity-everybody-sees-the-game-mtg-9x16.mp4', hd='parity-everybody-sees-the-game-mtg-9x16-1080p.mp4', d='1:54', iso='PT1M54S', sec=114,
+# Leo's voice (MTG, 18 Dec 2026: "Swap the commentator voice with Leo voice ... Approved, put Leo's version live"): HeyGen "Leo deep (MTG mascot lion)",
+# the Bitcoin Wealth presentation's voice; tools/parity-game/README.md, "Leo's voice". 2:02, the same script.
+VIDEOS['game'] = dict(file='parity-everybody-sees-the-game-leo-9x16.mp4', hd='parity-everybody-sees-the-game-leo-9x16-1080p.mp4', d='2:02', iso='PT2M2S', sec=122,
    o='v', by='mtg', cover='/parity/img/parity-game-cover-{}.webp', poster='/parity/img/parity-game-poster.webp', up='2026-12-18T18:00:00+02:00', anchor='#v-game',
    t='Everybody Sees The Game', bar='Parity · Everybody Sees The Game',
    name='Everybody sees the game, not everybody sees the market: prediction market arbitrage in one basketball shot (1:54)',

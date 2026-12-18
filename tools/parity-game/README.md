@@ -58,7 +58,7 @@ its preview, MFCC match 0.97 against 0.88 for the other Leo), no pitch shift, th
 is about 2.5 dB hotter, this keeps the approved voice-to-arena balance). Leo's call to action needed `<pron ipa="/ˈpærɪtʰiː/">Parity</pron>` (a crisp
 t; without it "slash Parity" was heard as "slash parody"). His slower first line makes the opening slow motion 0.74 (`RATE_A` adapts), and his longer
 "Everybody sees the game." holds the music's quiet break 1.55 s longer (mix.py bridges it with soft pieces of the tail, never the hit). 2:02 in his
-voice. Waiting for MTG's review before it replaces anything live.
+voice. **Approved and live on MTG's page the same day** ("Approved, put Leo's version live"): `parity/media/parity-everybody-sees-the-game-leo-9x16*.mp4`.
 
 ## The story (cues in `stage/timeline.js`, from `timeline.py`)
 

@@ -55,7 +55,7 @@
   var bar = $('.dock');
   if (bar) {
     var tabs = {}; $$('a[data-k]', bar).forEach(function (a) { tabs[a.getAttribute('data-k')] = a; });
-    var parts = [['how', d.getElementById('how')], ['how', d.getElementById('diff')], ['how', d.getElementById('now')], ['start', d.getElementById('start')], ['start', d.getElementById('plan')], ['faq', d.getElementById('faq')]];
+    var parts = [['how', d.getElementById('how')], ['how', d.getElementById('diff')], ['how', d.getElementById('now')], ['start', d.getElementById('start')], ['start', d.getElementById('timing')], ['start', d.getElementById('plan')], ['faq', d.getElementById('faq')]];
     var tick = false;
     var paint = function () {
       tick = false; var mid = w.innerHeight * 0.45, k = 'top';
@@ -71,6 +71,19 @@
     html.classList.toggle('vid-on', on);
   };
   ['play', 'playing', 'pause', 'ended', 'emptied'].forEach(function (t) { d.addEventListener(t, function (e) { if (e.target.tagName === 'VIDEO') sync(); }, true); });
+
+  /* Timing Is Everything: the 7 PM Panama cutoff (00:00 UTC every day: Panama keeps UTC-5 all year) on the visitor's own clock */
+  (function () {
+    var box = d.getElementById('yourtime'); if (!box || !w.Intl) return;
+    try {
+      var now = new Date(), cut = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 0, 0)),
+          tz = Intl.DateTimeFormat().resolvedOptions().timeZone, day = function (z) { return cut.toLocaleDateString('en-CA', { timeZone: z }); };
+      if (tz === 'America/Panama' || /^America\/(Bogota|Lima|Guayaquil|Cancun|Jamaica)$/.test(tz)) return;
+      var t = cut.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }), a = day(tz), b = day('America/Panama');
+      box.querySelector('[data-cut]').textContent = t + (a > b ? ' (the next day)' : a < b ? ' (the day before)' : '');
+      box.hidden = false;
+    } catch (e) {}
+  })();
 
   /* parts rise into view; the gap bar fills; the figures count up */
   function count(el) {

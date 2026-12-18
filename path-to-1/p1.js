@@ -1,8 +1,8 @@
-/* Path to $1 Radar (mtgtribe.com/path-to-1). Research facts: 13 to 14 Dec 2026 (fixed supply coins only, full check 13 to 14 Dec 2026). Live prices: CoinGecko public API, read in the visitor's browser every 60 seconds.
+/* Path to $1 Radar (mtgtribe.com/path-to-1). Research facts: 13 to 14 Dec 2026 (fixed supply coins, full check 13 to 14 Dec 2026). Canton Coin added 18 Dec 2026 at MTG's request: it has no max supply, so its card says so. Live prices: CoinGecko public API, read in the visitor's browser every 60 seconds.
    If CoinGecko cannot be reached, the page shows the dated research snapshot below and says so. */
 'use strict';
 const CG = 'https://api.coingecko.com/api/v3';
-const RESEARCH = '14 Dec 2026';
+const RESEARCH = '18 Dec 2026';
 
 // Research snapshot (CoinGecko, 12 to 13 Dec 2026). p = price in USD, circ = coins circulating, sup = coins counted for the $1 size.
 const PICKS = [
@@ -60,11 +60,17 @@ const PICKS = [
    lift: ['Earns real fees of about $13.7 million a year, shown on DefiLlama, and part of its BNB staking income buys back LISTA', 'No more than 1 billion LISTA can exist, and about 20% were burned in Aug 2025', 'Very little selling waiting: the next unlock, on 20 Dec 2026, is under 1% of the coins out'],
    hold: ['Money held in it fell from $2.5 billion in Oct 2025 to about $840 million in Dec 2026', 'Only one known backer, Binance Labs ($10 million), and holders get only a small share of the fees', 'Hit by problems with outside coins it accepts as security in Oct 2025, Nov 2025 and Mar 2026 (most of the Mar 2026 loans were repaid)'],
    cg: 'https://www.coingecko.com/en/coins/lista-dao' },
+ { id: 'canton-network', sym: 'CC', name: 'Canton Coin', pin: 13, tag: 'Coin of the Canton Network, the blockchain big banks use for tokenised assets (launched Jul 2024)', cap: 'none',
+   warn: 'Breaks this page\'s supply rule: there is no top limit, and new CC are created every day. On the list at MTG\'s request.',
+   snap: { p: 0.07268, circ: 40.242e9, sup: 40.242e9, ath: 0.1942, rank: 28 },
+   lift: ['Big finance is building on it: Goldman Sachs was approved to help run the network (8 Dec 2026), and India\'s clearing house CCIL chose Canton for settlement (10 Dec 2026)', 'Every network fee burns CC, so more use removes more coins', 'A Canton Coin ETF from REX-Osprey has a filing date of 8 Jan 2027, and Nasdaq listed CNTN holds CC'],
+   hold: ['No top limit: about 40.2 billion CC today, and new CC are created every day as rewards', 'At $1 it would be worth over $40 billion with today\'s supply, about 14 times today\'s price', 'About 63% below its Feb 2026 peak of $0.19, and down about 20% in the month to 13 Dec 2026'],
+   cg: 'https://www.coingecko.com/en/coins/canton-network', more: { href: '/canton-weekly/', t: 'Read MTG\'s Canton weekly report' } },
  { id: 'space-and-time', sym: 'SXT', name: 'Space and Time', pin: 2, tag: 'Proven data and database answers, backed by Microsoft (launched May 2025)', cap: 'max',
-   warn: 'Little selling waiting, but it needs the biggest jump of the ten.',
+   warn: 'Little selling waiting, but it needs the biggest jump on this list.',
    snap: { p: 0.007022, circ: 4.647e9, sup: 5e9, ath: 0.1621, rank: 493 },
    lift: ['About 93% of its coins are already out, so little selling is waiting', 'Launched a product for big companies in November 2026, with Maple Finance among the first users', 'Listed on Binance, Coinbase, Kraken and Upbit'],
-   hold: ['It needs the biggest jump of the ten, about 140 times', 'Companies can use its product without buying SXT'],
+   hold: ['It needs the biggest jump on this list, about 140 times', 'Companies can use its product without buying SXT'],
    cg: 'https://www.coingecko.com/en/coins/space-and-time' }
 ];
 const OUT = [
@@ -102,6 +108,7 @@ const REF = [
 ];
 const DATES = [
  { d: '2026-12-18', sym: 'BMT', t: 'Bubblemaps unlock: about 10 million BMT', s: 'About 1.2% more BMT for early investors. Small, because most BMT are already out.' },
+ { d: '2026-12-19', sym: 'CC', t: 'Canton upgrade: post-quantum signing goes live', s: 'Canton\'s main network adds signing that is built to resist future quantum computers. A network upgrade, not an unlock.' },
  { d: '2026-12-20', sym: 'LISTA', t: 'Lista DAO unlock: about 3 million LISTA', s: 'Under 1% more LISTA. Small.' },
  { d: '2026-12-27', sym: 'WAL', t: 'Walrus unlock: about 60 million WAL', s: 'About 2.2% more WAL reach the market. This repeats on the 27th of every month until 2033.' },
  { d: '2026-12-28', sym: 'SIGN', t: 'Sign unlock: about 50 million SIGN', s: 'About 1.8% more SIGN for community rewards. Small.' },
@@ -109,6 +116,7 @@ const DATES = [
  { d: '2026-12-30', sym: 'KMNO', t: 'Kamino unlock: about 229 million KMNO', s: 'About 3.7% more KMNO can reach the market. Kamino unlocks every month.' },
  { d: '2027-01-07', sym: 'KGEN', t: 'KGeN unlock: about 4.6 million KGEN', s: 'About 1.7% more KGEN. Small, but team and investor coins now unlock every month.' },
  { d: '2027-01-08', sym: 'SXT', t: 'Space and Time unlock: about 82 million SXT', s: 'About 1.8% more SXT. Small, because most SXT are already out.' },
+ { d: '2027-01-08', sym: 'CC', t: 'Canton Coin ETF: REX-Osprey filing date', s: 'The date REX-Osprey set for its Canton Coin ETF filing to take effect. It has moved before and can move again.' },
  { d: '2027-01-15', sym: 'SIGN', t: 'Sign unlock: about 667 million SIGN', s: 'About 23% more SIGN for backers and the team. A big unlock, so watch for selling around this date.' },
  { d: '2027-01-31', sym: 'NIGHT', approx: true, t: 'Midnight reserve may start paying out (around January)', s: 'Expected when anyone can start running the network. The reserve is a large share of all NIGHT, so watch how fast it pays out.' },
  { d: '2027-03-01', sym: 'NIGHT', approx: true, t: 'Midnight airdrop claims close (early March)', s: 'About 2.5 billion NIGHT were still unclaimed in mid September. What happens to coins nobody claims matters for supply.' }
@@ -185,18 +193,19 @@ function render() {
    <div class="need"><div class="n">${times(c.p)}x</div><p>The price would need to grow about <b>${times(c.p)} times</b> to reach $1.</p></div>
    <div class="stats">
     <div class="stat"><div class="l">Value today</div><div class="v">${money(c.mc)}</div></div>
-    <div class="stat"><div class="l">Value at $1</div><div class="v">${money(atOne)}</div></div>
-    <div class="stat"><div class="l">Max supply (fixed)</div><div class="v">${count(c.sup)}</div>${inPct != null ? `<div class="supbar" aria-hidden="true"><i style="width:${inPct.toFixed(0)}%"></i></div><small class="mu out">${count(c.circ)} out now</small>` : ''}</div>
+    <div class="stat"><div class="l">${c.cap === 'none' ? 'Value at $1 (today\'s coins)' : 'Value at $1'}</div><div class="v">${money(atOne)}</div></div>
+    <div class="stat"><div class="l">${c.cap === 'none' ? 'Coins today (no top limit)' : 'Max supply (fixed)'}</div><div class="v">${count(c.sup)}</div>${inPct != null && c.cap !== 'none' ? `<div class="supbar" aria-hidden="true"><i style="width:${inPct.toFixed(0)}%"></i></div><small class="mu out">${count(c.circ)} out now</small>` : ''}</div>
     <div class="stat"><div class="l">Highest price ever</div><div class="v">${athLine}</div></div>
    </div>
    ${vsXrp ? `<p style="margin:0;font-size:14px">At $1, ${esc(c.name)} would be worth about <b>${vsXrp >= 0.95 ? (vsXrp).toFixed(1) + ' times' : Math.round(vsXrp * 100) + '%'}</b> of XRP's size today.</p>` : ''}
    <div class="blk"><h4>What could lift it</h4><ul>${c.lift.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
    <div class="blk r"><h4>What could hold it back</h4><ul>${c.hold.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+   ${c.more ? `<a class="more" href="${c.more.href}">${esc(c.more.t)}</a>` : ''}
    <a class="more" href="${c.cg}" rel="nofollow noopener" target="_blank">See ${esc(c.sym)} on CoinGecko</a>
   </article>`;
  }).join('');
  // size check
- const rows = picks.map((c) => ({ nm: c.name, sub: 'at $1', v: c.sup, ref: false })).concat([xrp, sol].map((c) => ({ nm: c.name, sub: 'value today', v: c.live ? c.mc : c.snap.mc, ref: true })));
+ const rows = picks.map((c) => ({ nm: c.name, sub: c.cap === 'none' ? 'at $1, today\'s coins' : 'at $1', v: c.sup, ref: false })).concat([xrp, sol].map((c) => ({ nm: c.name, sub: 'value today', v: c.live ? c.mc : c.snap.mc, ref: true })));
  const mx = Math.max(...rows.map((r) => r.v || 0));
  $('#sizes').innerHTML = rows.map((r) => `<div class="srow"><div class="nm">${esc(r.nm)}<small>${r.sub}</small></div><div class="sb${r.ref ? ' ref' : ''}"><i style="width:${((r.v / mx) * 100).toFixed(1)}%"></i><span>${money(r.v)}</span></div></div>`).join('');
  const night = picks.find((c) => c.sym === 'NIGHT');

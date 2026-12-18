@@ -61,6 +61,9 @@ def ver(rel):
     p = os.path.join(REPO, rel.lstrip('/'))
     return hashlib.md5(open(p, 'rb').read()).hexdigest()[:8] if os.path.exists(p) else 'x'
 def a(rel): return rel + '?v=' + ver(rel)
+# speed (MTG, 18 Dec 2026): the shared player's styles go inside the page (one file less to wait for before the first paint);
+# a change to /assets/tribe/mtg-player.css reaches this page at its next build, as the ?v= hash did before
+PLAYER_CSS = open(os.path.join(REPO, 'assets/tribe/mtg-player.css'), encoding='utf-8').read().strip()
 def esc(s): return html.escape(s, quote=True)
 
 # ------------------------------------------------------------------ icons (lucide, ISC licence), plus the player's own
@@ -186,8 +189,8 @@ def bar(left, dur):
 
 def hero_video():
     v = VIDEOS['explainer']
-    s640, s960, s1280 = (COVER.format(w) for w in (640, 960, 1280))
-    img = (f'<img src="{a(s640)}" srcset="{a(s640)} 640w, {a(s960)} 960w, {a(s1280)} 1280w" sizes="(max-width:980px) 92vw, 600px" width="1280" height="720" '
+    s640, s768, s960, s1280 = (COVER.format(w) for w in (640, 768, 960, 1280))
+    img = (f'<img src="{a(s640)}" srcset="{a(s640)} 640w, {a(s768)} 768w, {a(s960)} 960w, {a(s1280)} 1280w" sizes="(max-width:980px) 92vw, 600px" width="1280" height="720" '
            'loading="eager" fetchpriority="high" decoding="async" alt="Parity Arbitrage explained: same event, two prices. Platform A YES 41 cents, Platform B NO 55 cents, together 96 cents, pays $1.00, the gap is 4 cents">')
     btn = (f'<button type="button" class="vplay pulse" data-code="explainer" data-src="{MEDIA}{v["file"]}" data-src-hd="{MEDIA}{v["hd"]}" '
            f'aria-label="{esc("Play: " + v["t"] + " (" + v["d"] + ")")}"><span class="pbtn">{ic("pf")}</span></button>')
@@ -362,7 +365,7 @@ def page():
 <div class="appbar" id="appbar">
 <header class="top">
  <a class="brand" href="#top" aria-label="Parity Arbitrage, back to the top">{mark()}<span class="bn">Parity</span><span class="bt">Arbitrage</span></a>
- <div class="tr"><span class="inv"><img src="{a('/assets/tribe/mtg-face-200.webp')}" width="28" height="28" alt=""><span class="it">Invited By </span><b>MTG</b></span><a class="login" {L}>{ic("login")}<span>Log In</span>{NT}</a><button class="menu-b" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drop">{ic("menu", "i-open")}{ic("x", "i-close")}</button></div>
+ <div class="tr"><span class="inv"><img src="{a('/parity/img/mtg-face-96.webp')}" width="28" height="28" alt=""><span class="it">Invited By </span><b>MTG</b></span><a class="login" {L}>{ic("login")}<span>Log In</span>{NT}</a><button class="menu-b" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drop">{ic("menu", "i-open")}{ic("x", "i-close")}</button></div>
 </header>
 </div>
 {drop}
@@ -568,8 +571,8 @@ def page():
 <link rel="apple-touch-icon" href="/parity/img/app-apple-180.png">
 <link rel="preload" href="{a('/prenet/fonts/manrope-latin.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://media.mtgtribe.com">
-<link rel="preload" as="image" fetchpriority="high" href="{a(COVER.format(640))}" imagesrcset="{a(COVER.format(640))} 640w, {a(COVER.format(960))} 960w, {a(COVER.format(1280))} 1280w" imagesizes="(max-width:980px) 92vw, 600px">
-<link rel="stylesheet" href="{a('/assets/tribe/mtg-player.css')}">
+<link rel="preload" as="image" fetchpriority="high" href="{a(COVER.format(640))}" imagesrcset="{a(COVER.format(640))} 640w, {a(COVER.format(768))} 768w, {a(COVER.format(960))} 960w, {a(COVER.format(1280))} 1280w" imagesizes="(max-width:980px) 92vw, 600px">
+<style>{PLAYER_CSS}</style>
 <script>if(location.protocol==='http:'&&location.hostname==='mtgtribe.com')location.replace('https:'+location.href.slice(5));if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('js');</script>
 <style>@font-face{{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url({a('/prenet/fonts/manrope-latin.woff2')}) format('woff2')}}{css}</style>
 <script type="application/ld+json">{jsonld()}</script>

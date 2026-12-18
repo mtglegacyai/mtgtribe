@@ -265,6 +265,15 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   `parity/media/parity-proof-of-payment-neutral*.mp4` (2:06, same take, no new credits, soft closing track; `tools/parity-proof/README.md`). Use it
   on every builder's copy; his own page keeps the branded one. Material for the series (Parity's "Everybody sees the game" story and the
   proposed order): `tools/parity/material/README.md`.
+- **Speed (MTG, 18 Dec 2026, after a visitor said it was "very slow to open" in Chrome: "loads very, very fast across all devices, across all
+  connection speeds ... all my websites ... for now, just prioritize my parity page"; live the same day, PR #290):** the sky (`sky.js`) starts after
+  load and idle, runs only while the hero is on screen, stops while scrolling, draws less on small or budget phones and with Data Saver, and stays
+  still under reduced motion; **no `backdrop-filter` anywhere on this page** (the bars are near-solid instead: a blur over the moving sky made weak
+  phones redraw it every frame); the looping decorations rest while scrolling (`html.scrl`) and once the hero and tape are out of view
+  (`html.hero-off`), set in parity.js, rules at the end of parity.css: add any new looping animation there; animate only transform and opacity
+  (never box-shadow or filter in a loop); the player's CSS is inlined (`PLAYER_CSS`), cover widths 640/768/960/1280. Results live: Lighthouse mobile
+  100/100/100/100, 111 KB, blocking time 60 ms (was 200), phone scrolling half the work it was. Measure with a phone viewport and the CPU slowed 4x
+  (CDP `Emulation.setCPUThrottlingRate`, `Performance.getMetrics`) before and after any change to motion. The other sites are next, when MTG says.
 - **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,

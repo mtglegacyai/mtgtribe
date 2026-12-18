@@ -106,6 +106,11 @@ s = rsub(s, r'/assets/updown\.js\?v=\w+', 'assets/updown.js', 1)
 # the proof of payment tutorial is the neutral cut (2:06, the same take without MTG's name, theme song or signature)
 s = sub(s, 'Watch How (2:11)', 'Watch How (2:06)')
 s = sub(s, '"d":"2:11"', '"d":"2:06"', 1)
+# Everybody Sees The Game: MTG's page plays his own cut (his address on the end card); every copy plays the neutral cut (1:50, "Ask the
+# person who shared this video for your invitation"; MTG, 18 Dec 2026: "I will use the rest of the videos for other people")
+s = sub(s, 'parity-everybody-sees-the-game-mtg', 'parity-everybody-sees-the-game-wide')
+s = sub(s, '<span class="pl-tx">1:54</span>', '<span class="pl-tx">1:50</span>', 1)
+s = sub(s, 'Everybody Sees The Game (1:54)', 'Everybody Sees The Game (1:50)', 1)
 
 # ---- their name, photo or initial, and WhatsApp
 face = (f'<img src="img/inviter-96.webp" width="28" height="28" alt="">' if photo
@@ -175,12 +180,15 @@ print(f'top bar: {name} shown from {w + 1 if w else 320} px wide' + (f', initial
 open(os.path.join(OUT, '.nojekyll'), 'w').write('')
 P = lambda *a: os.path.join(REPO, *a)
 for f in ['parity-explainer-cover-640.webp', 'parity-explainer-cover-768.webp', 'parity-explainer-cover-960.webp',
-          'parity-explainer-cover-1280.webp', 'parity-2fa-poster.webp', 'app-192.png', 'app-512.png', 'app-maskable-512.png', 'app-apple-180.png']:
+          'parity-explainer-cover-1280.webp', 'parity-2fa-poster.webp', 'parity-game-cover-640.webp', 'parity-game-cover-768.webp',
+          'parity-game-cover-960.webp', 'parity-game-cover-1280.webp', 'app-192.png', 'app-512.png', 'app-maskable-512.png', 'app-apple-180.png']:
     shutil.copy2(P('parity', 'img', f), os.path.join(OUT, 'img', f))
 shutil.copy2(P('parity', 'img', 'parity-proof-neutral-poster.webp'), os.path.join(OUT, 'img', 'parity-proof-poster.webp'))
 for f, src in [('parity-arbitrage-explained.mp4', None), ('parity-arbitrage-explained-1080p.mp4', None), ('parity-2fa-setup.mp4', None),
                ('parity-2fa-setup-1080p.mp4', None), ('parity-proof-of-payment.mp4', 'parity-proof-of-payment-neutral.mp4'),
-               ('parity-proof-of-payment-1080p.mp4', 'parity-proof-of-payment-neutral-1080p.mp4')]:
+               ('parity-proof-of-payment-1080p.mp4', 'parity-proof-of-payment-neutral-1080p.mp4'),
+               ('parity-everybody-sees-the-game-wide.mp4', 'parity-everybody-sees-the-game-16x9-720p.mp4'),
+               ('parity-everybody-sees-the-game-wide-1080p.mp4', 'parity-everybody-sees-the-game-16x9.mp4')]:
     shutil.copy2(P('parity', 'media', src or f), os.path.join(OUT, 'media', f))
 shutil.copy2(P('prenet', 'fonts', 'manrope-latin.woff2'), os.path.join(OUT, 'fonts', 'manrope-latin.woff2'))
 player = open(P('assets', 'tribe', 'mtg-player.js'), encoding='utf-8').read()
@@ -252,7 +260,7 @@ You can also upload everything to any other web host.
 ## Good to know
 
 - The page tells search engines not to list it (noindex), on purpose.
-- The videos: Parity's own explainer (2:18) and 2FA tutorial (0:53), and a step by step proof of payment tutorial (2:06).
+- The videos: Parity's own explainer (2:18) and 2FA tutorial (0:53), a step by step proof of payment tutorial (2:06), and Everybody Sees The Game (1:50), Parity's story told as one basketball shot.
 - The words make no income promises and show no returns. Keep it that way if you edit them.
 """
 open(os.path.join(OUT, 'README.md'), 'w', encoding='utf-8').write(PH_README if PH else f"""# Parity Arbitrage page: {name}
@@ -278,7 +286,7 @@ GitHub Pages is free for public repositories. You can also upload the whole fold
 ## Good to know
 
 - The page tells search engines not to list it (noindex), on purpose.
-- The videos are Parity's explainer and 2FA tutorial, and a step by step proof of payment tutorial.
+- The videos are Parity's explainer and 2FA tutorial, a step by step proof of payment tutorial, and Everybody Sees The Game.
 - The words make no income promises. Keep it that way if you edit them.
 """)
 

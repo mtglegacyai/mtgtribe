@@ -116,6 +116,26 @@ svg#lines{left:0;top:0;width:1080px;height:1920px;overflow:visible}
 #endui .who{left:60px;right:60px;top:1418px;text-align:center;font:700 36px/1.2 Manrope;color:#e7eef4}
 #endui .risk{left:110px;right:110px;top:1500px;text-align:center;font:600 24px/1.4 Manrope;color:#7f97a8}
 #endui .halo{left:240px;top:270px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(233,189,102,.28),transparent 65%)}
+/* MTG's own cut (?v=mtg): his address on the button, four pointing fingers aimed at it from above, below, left and right */
+#endui .fg{display:none;width:96px;height:96px;font:88px/96px 'Noto Color Emoji';text-align:center;filter:drop-shadow(0 0 18px rgba(255,213,107,.55)) drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+#endui.mtg .fg{display:block}
+#endui.mtg .halo{top:180px}#endui.mtg .mk{top:330px}#endui.mtg .word{top:670px}#endui.mtg .tag,#endui.mtg .fin{top:860px}
+#endui.mtg .inv{top:1080px}
+#endui.mtg .cta{left:160px;right:160px;top:1258px;padding:30px 24px;font:800 58px/1.1 Manrope;letter-spacing:-.01em}
+#endui.mtg .who{top:1508px;font:800 40px/1.2 Manrope;color:#ffd56b}
+#endui.mtg .risk{top:1590px}
+#endui .fg.up{left:492px;top:1152px}#endui .fg.dn{left:492px;top:1402px}#endui .fg.lt{left:40px;top:1274px}#endui .fg.rt{left:944px;top:1274px}
+/* MTG's cut in 16:9 (the laptop on his page): a landscape card at full size, Parity on the left, his address and the fingers on the right */
+#endui.wide{width:1920px;height:1080px}
+#endui.wide .halo{left:160px;top:20px}#endui.wide .mk{left:310px;top:170px}
+#endui.wide .word{left:60px;right:auto;width:800px;top:500px}
+#endui.wide .tag,#endui.wide .fin{left:20px;right:auto;width:880px;top:690px;font-size:78px}
+#endui.wide .inv{left:940px;right:auto;width:800px;top:250px}
+#endui.wide .cta{left:940px;right:auto;width:800px;top:452px;padding:34px 24px;font-size:64px;box-sizing:border-box}
+#endui.wide .who{left:940px;right:auto;width:800px;top:735px;font-size:46px}
+#endui.wide .risk{left:110px;right:110px;top:1000px}
+#endui.wide .fg{width:110px;height:110px;font-size:100px;line-height:110px}
+#endui.wide .fg.up{left:1285px;top:325px}#endui.wide .fg.dn{left:1285px;top:610px}#endui.wide .fg.lt{left:815px;top:465px}#endui.wide .fg.rt{left:1755px;top:465px}
 </style></head>
 <body>
 <div id="stage">
@@ -165,10 +185,12 @@ svg#lines{left:0;top:0;width:1080px;height:1920px;overflow:visible}
   <div class="inv"><span>BY INVITATION ONLY</span></div>
   <div class="cta"><i class="sheen"></i>Ask For Your Invitation</div>
   <div class="who">from the person who shared this video</div>
+  <div class="fg up" aria-hidden="true">👇</div><div class="fg dn" aria-hidden="true">👆</div><div class="fg lt" aria-hidden="true">👉</div><div class="fg rt" aria-hidden="true">👈</div>
   <div class="risk">Arbitrage involves execution, liquidity and settlement risks, including potential loss of capital. Returns are not guaranteed.</div></div></div>
  <div class="full" id="flash"></div><div class="full" id="black"></div>
 </div>
 <script src="data.js"></script>
 <script src="timeline.js"></script>
+<script src="timeline-mtg.js"></script>
 <script src="game.js"></script>
 </body></html>

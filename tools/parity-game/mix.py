@@ -11,7 +11,8 @@ the game" sits in the silence and "Now, you see the market" lands on the hit. It
 import json, os, subprocess, sys
 
 W = os.path.abspath(sys.argv[1]); S = os.path.join(W, 'snd')
-TLJ = json.load(open(os.path.join(W, 'timeline.json'))); T = TLJ['T']; TOTAL = T['TOTAL']
+SUF = '-' + os.environ['VARIANT'] if os.environ.get('VARIANT') else ''          # VARIANT=mtg: MTG's own cut (timeline-mtg.json -> mix-mtg.wav)
+TLJ = json.load(open(os.path.join(W, f'timeline{SUF}.json'))); T = TLJ['T']; TOTAL = T['TOTAL']
 buses = {'voice': [], 'bed': [], 'fx': []}
 ins = []
 
@@ -27,7 +28,7 @@ def add(bus, path, at, gain=1.0, ss=0.0, dur=None, fin=0.0, fout=0.0, tempo=None
 
 # the narration, line by line, where timeline.py put it
 for v in TLJ['voice']:
-    add('voice', os.path.join(W, 'voice.wav'), v['at'], v.get('g', 1.0), ss=v['src'], dur=v['dur'], fin=0.02, fout=v.get('fo', 0.08))
+    add('voice', os.path.join(W, v.get('file', 'voice.wav')), v['at'], v.get('g', 1.0), ss=v['src'], dur=v['dur'], fin=0.02, fout=v.get('fo', 0.08))
     if v.get('lift') is not None:                   # the last sounds of a line ("ket" of market, "tion" of invitation) +5 dB, eased in over 60 ms
         buses['voice'][-1] = buses['voice'][-1].replace(f",volume={v.get('g', 1.0)},", f",volume={v.get('g', 1.0)}*(1+0.78*clip((t-{v['lift']})/0.06\\,0\\,1)):eval=frame,", 1)
 
@@ -79,6 +80,9 @@ fx('s_pop.mp3', T['CLOSE'], 0.32)
 fx('s_boom.mp3', T['END'], 0.36)
 for i in range(4): fx('s_pop.mp3', T['END'] + 0.15 + i * 0.08, 0.25)
 fx('s_pop.mp3', T['CTA'], 0.45)
+if 'GO' in T:                                       # MTG's cut: the four fingers fly in on "Go", each one lands with a soft pop
+    fx('s_swish.mp3', T['GO'] - 0.05, 0.4)
+    for i in range(4): fx('s_pop.mp3', T['GO'] + 0.3 + i * 0.07, 0.2)
 if 'INV' in T: fx('s_pop.mp3', T['INV'] + 0.05, 0.3)                          # BY INVITATION ONLY stamps in on "invitation"
 fx('s_boom.mp3', T['NOW'], 0.42)
 
@@ -90,16 +94,17 @@ fc = ';'.join([
                     'acompressor=threshold=-20dB:ratio=3:attack=5:release=120:makeup=2,volume=1.25'),
     busmix('bed', ',volume=1.25'), busmix('fx'),         # +2 dB: the arena as loud as the approved cut, now that the ducking holds through word endings
     '[voice]asplit=3[vo][k0][k1]',                      # the ducking also hears the voice 0.3 s late: it holds through a soft ending, then lets go
-    '[k1]adelay=300:all=1,volume=0.8[k2]', '[k0][k2]amix=inputs=2:normalize=0:duration=longest[key]',
+    '[k1]adelay=300:all=1,volume=0.8[k2]', f'[k0][k2]amix=inputs=2:normalize=0:duration=longest,apad=whole_dur={TOTAL}[key]',   # the key lasts to the end: the ducked bed
+    # stopped with the last word before (18 Dec 2026: the music cut out about 3 s early, under the held end card)
     '[bed][key]sidechaincompress=threshold=0.025:ratio=4.5:attack=12:release=420:knee=4:makeup=1[bedd]',
     f'[vo][bedd][fx]amix=inputs=3:normalize=0:duration=longest,atrim=0:{TOTAL},asetpts=PTS-STARTPTS[pre]'])
 if os.environ.get('STEMS'):                         # STEMS=1: also write the voice and the ducked bed alone, to check the balance
     stem = fc.replace('[vo][bedd][fx]amix', '[vo]asplit=2[vo1][vo2];[bedd]asplit=2[bd1][bd2];[vo1][bd1][fx]amix') + ';[vo2]anull[vs];[bd2]anull[bs]'
     cmd0 = ['ffmpeg', '-v', 'error', '-y']
     for p_ in ins: cmd0 += ['-i', p_]
-    subprocess.run(cmd0 + ['-filter_complex', stem, '-map', '[vs]', os.path.join(W, 'stem-voice.wav'), '-map', '[bs]', os.path.join(W, 'stem-bed.wav'),
-                           '-map', '[pre]', os.path.join(W, 'stem-pre.wav')], check=True)
-tmp = os.path.join(W, 'mix-pre.wav')
+    subprocess.run(cmd0 + ['-filter_complex', stem, '-map', '[vs]', os.path.join(W, f'stem-voice{SUF}.wav'), '-map', '[bs]', os.path.join(W, f'stem-bed{SUF}.wav'),
+                           '-map', '[pre]', os.path.join(W, f'stem-pre{SUF}.wav')], check=True)
+tmp = os.path.join(W, f'mix-pre{SUF}.wav')
 cmd = ['ffmpeg', '-v', 'error', '-y']
 for p in ins: cmd += ['-i', p]
 subprocess.run(cmd + ['-filter_complex', fc, '-map', '[pre]', '-ac', '2', '-ar', '48000', tmp], check=True)
@@ -108,5 +113,5 @@ r = subprocess.run(['ffmpeg', '-hide_banner', '-i', tmp, '-af', 'loudnorm=I=-15:
 j = json.loads(r[r.rindex('{'):r.rindex('}') + 1])
 ln = (f"loudnorm=I=-15:TP=-1:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}"
       f":measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', ln, '-ar', '48000', os.path.join(W, 'mix.wav')], check=True)
-print('mix.wav', len(ins), 'layers; before:', j['input_i'], 'LUFS, peak', j['input_tp'])
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', ln, '-ar', '48000', os.path.join(W, f'mix{SUF}.wav')], check=True)
+print(f'mix{SUF}.wav', len(ins), 'layers; before:', j['input_i'], 'LUFS, peak', j['input_tp'])

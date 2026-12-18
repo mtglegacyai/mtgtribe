@@ -31,41 +31,50 @@ PARAS = [  # the script without its delivery tags, one line per narration paragr
 ]
 TAGS = {'excited', 'deep', 'voice', 'serious', 'warm'}
 norm = lambda s: re.sub(r"[^a-z0-9']", '', s.lower())
-words = json.load(open(os.path.join(W, 'voice.json')))['original_words'][4:]          # the first four are "like a sports commentator"
-words = [w for w in words if norm(w['text']) not in TAGS]
+CTA_PARAS = [  # MTG's own page only (18 Dec 2026: "put my URL ... on the CTA button ... the commentator says the strongest call to action"):
+    'Your invitation is waiting!',   # a second V3 request, voice-cta.wav / voice-cta.json, the same delivery and pitch
+    'Go to MTG tribe dot com slash Parity, and claim your place today!',
+]
+VARIANT = os.environ.get('VARIANT', '')            # '' = the neutral cut for everyone; 'mtg' = MTG's own, his address and the spoken call to action
 
 # Where the voice really stops. HeyGen's end time for the last word before a pause runs 0.2 to 0.6 s early (it marks "mar" of
 # "market"): cut there, MTG heard "market" and "invitation" clipped (18 Dec 2026: "every word ... pronounced in full ... to the last
 # letter"). So every word's end is measured in the take itself: the last 10 ms above -50 dB before the next word starts.
-x, SR = sf.read(os.path.join(W, 'voice.wav')); x = x.mean(1) if x.ndim > 1 else x
-nf = len(x) // int(SR * 0.01)
-ENV = 20 * np.log10(np.sqrt((x[:nf * int(SR * 0.01)].reshape(nf, -1) ** 2).mean(1)) + 1e-9)
-def real_end(e, nxt):
-    a, b = int(e * 100), int((nxt - 0.05) * 100)
-    act = np.where(ENV[a:b] > -50)[0]
-    return max(e, (a + act[-1] + 1) / 100) if len(act) else e
+def load(wav, js, paras):
+    words = json.load(open(os.path.join(W, js)))['original_words'][4:]          # the first four are "like a sports commentator"
+    words = [w for w in words if norm(w['text']) not in TAGS]
+    x, sr = sf.read(os.path.join(W, wav)); x = x.mean(1) if x.ndim > 1 else x
+    nf = len(x) // int(sr * 0.01)
+    env = 20 * np.log10(np.sqrt((x[:nf * int(sr * 0.01)].reshape(nf, -1) ** 2).mean(1)) + 1e-9)
+    def real_end(e, nxt):
+        a, b = int(e * 100), int((nxt - 0.05) * 100)
+        act = np.where(env[a:b] > -50)[0]
+        return max(e, (a + act[-1] + 1) / 100) if len(act) else e
+    out_p, i = [], 0
+    for line in paras:
+        out = []
+        for want in line.split():
+            w = words[i]; i += 1
+            assert norm(w['text']) == norm(want), (want, w['text'])
+            nxt = words[i]['start_time'] if i < len(words) else len(x) / sr
+            out.append((w['start_time'], real_end(w['end_time'], nxt), norm(want), nxt, w['end_time']))
+        out_p.append(out)
+    assert i == len(words), ('unmatched narration words', js)
+    return out_p
 
-P, i = [], 0
-for line in PARAS:
-    out = []
-    for want in line.split():
-        w = words[i]; i += 1
-        assert norm(w['text']) == norm(want), (want, w['text'])
-        nxt = words[i]['start_time'] if i < len(words) else len(x) / SR
-        out.append((w['start_time'], real_end(w['end_time'], nxt), norm(want), nxt, w['end_time']))
-    P.append(out)
-assert i == len(words), 'unmatched narration words'
-start = lambda p: P[p][0][0]
-end = lambda p: P[p][-1][1]
-rel = lambda p, word, n=1: [s for s, e, x, *_ in P[p] if x == word][n - 1] - start(p)   # a word's time inside its line
-dur = lambda p: end(p) - start(p)
+P = load('voice.wav', 'voice.json', PARAS)
+PC = load('voice-cta.wav', 'voice-cta.json', CTA_PARAS) if VARIANT == 'mtg' else None
+start = lambda p, tk=None: (tk or P)[p][0][0]
+end = lambda p, tk=None: (tk or P)[p][-1][1]
+rel = lambda p, word, n=1, tk=None: [s for s, e, x, *_ in (tk or P)[p] if x == word][n - 1] - start(p, tk)   # a word's time inside its line
+dur = lambda p, tk=None: end(p, tk) - start(p, tk)
 
 V, T = [], {}
-def put(p, at, a=None, b=None, g=1.0):                     # place line p (or words a..b of it) at timeline time `at`
-    s = P[p][a or 0][0]; _, e, _, nxt, he = P[p][(b if b is not None else len(P[p])) - 1]
+def put(p, at, a=None, b=None, g=1.0, tk=None, f='voice.wav'):   # place line p (or words a..b of it) at timeline time `at`
+    L = (tk or P)[p]; s = L[a or 0][0]; _, e, _, nxt, he = L[(b if b is not None else len(L)) - 1]
     stop = min(e + 0.12, nxt - 0.03)                # the whole word and its natural fade, never the next word's start
     V.append({'src': round(s - 0.08, 3), 'dur': round(stop - s + 0.08, 3), 'at': round(at - 0.08, 3), 'fo': round(max(0.02, min(0.08, stop - e)), 3),
-              'heard': round(at + e - s, 3), 'lift': round(he - s + 0.06, 3) if e - he > 0.1 else None, 'g': g})   # mix.py: the soft ending, +5 dB
+              'heard': round(at + e - s, 3), 'lift': round(he - s + 0.06, 3) if e - he > 0.1 else None, 'g': g, 'file': f})   # mix.py: the soft ending, +5 dB
     return at + (e - s)
 
 RATE_A = 0.80                                       # the release in gentle slow motion (0.866 before 18 Dec: the first line in full needs 0.4 s more)
@@ -102,14 +111,27 @@ T['SCAN'] = T['STEP1']; T['FOUND'] = T['STEP1'] + 0.7; T['CLOSE'] = T['STEP3'] +
 T['E'] = m2 + dur(13) + 0.45; put(14, T['E'] + 0.2); T['M3B'] = T['E'] + 0.2 + rel(14, 'let', 2)
 T['M4'] = T['E'] + 0.2 + dur(14) + 0.4; put(15, T['M4']); T['PAPI2'] = T['M4'] + rel(15, 'papi', 2) - 0.1
 T['END'] = T['M4'] + dur(15) + 0.5
-put(16, T['END'] + 0.55); T['TAG'] = T['END'] + 0.55; T['TAG2'] = T['TAG'] + rel(16, 'parity'); T['CTA'] = T['TAG'] + rel(16, 'ask')
-T['WHO'] = T['TAG'] + rel(16, 'person'); T['INV'] = T['TAG'] + rel(16, 'invitation')
-T['FIN'] = T['TAG'] + dur(16) + 0.45; put(17, T['FIN'], g=1.33); T['NOW'] = T['FIN'] + rel(17, 'now')
-T['TOTAL'] = round(T['FIN'] + dur(17) + 3.6, 2)      # the call to action stays on screen after the last word (MTG, 18 Dec 2026)
+T['TAG'] = T['END'] + 0.55; T['TAG2'] = T['TAG'] + rel(16, 'parity')
+if VARIANT == 'mtg':
+    # MTG's own: "Same event. Two prices. Parity finds the gap." (the line about the person who shared it is left out), his address on the
+    # button right after it, "Everybody sees the game. Now, you see the market." on the music's hit, then the spoken call to action last:
+    # the pill on "invitation", the four fingers fly in on "Go", the button punches on "MTG", "Claim your invitation today" on "claim"
+    e16 = put(16, T['TAG'], 0, 8); T['CTA'] = e16 + 0.2
+    T['FIN'] = e16 + 0.5; put(17, T['FIN'], g=1.33); T['NOW'] = T['FIN'] + rel(17, 'now')
+    T['C1'] = T['FIN'] + dur(17) + 0.5; e = put(0, T['C1'], tk=PC, f='voice-cta.wav', g=1.25); T['INV'] = T['C1'] + rel(0, 'invitation', tk=PC)
+    T['GO'] = e + 0.35; put(1, T['GO'], tk=PC, f='voice-cta.wav', g=1.25)
+    T['URL'] = T['GO'] + rel(1, 'mtg', tk=PC); T['WHO'] = T['GO'] + rel(1, 'claim', tk=PC)
+    T['TOTAL'] = round(T['GO'] + dur(1, PC) + 3.6, 2)  # the button, his address and the fingers stay on screen after the last word
+else:
+    put(16, T['TAG']); T['CTA'] = T['TAG'] + rel(16, 'ask')
+    T['WHO'] = T['TAG'] + rel(16, 'person'); T['INV'] = T['TAG'] + rel(16, 'invitation')
+    T['FIN'] = T['TAG'] + dur(16) + 0.45; put(17, T['FIN'], g=1.33); T['NOW'] = T['FIN'] + rel(17, 'now')
+    T['TOTAL'] = round(T['FIN'] + dur(17) + 3.6, 2)  # the call to action stays on screen after the last word (MTG, 18 Dec 2026)
 T = {k: round(v, 3) for k, v in T.items()}
 vs = sorted(V, key=lambda v: v['at'])
 for a_, b_ in zip(vs, vs[1:]):                      # no line's last sound may run under the next line's first word
     assert a_['heard'] + 0.08 < b_['at'] + 0.08, ('lines overlap', a_, b_)
-open(os.path.join(HERE, 'stage', 'timeline.js'), 'w').write('window.TT = ' + json.dumps(T) + ';\n')
-json.dump({'T': T, 'voice': V}, open(os.path.join(W, 'timeline.json'), 'w'), indent=1)
+SUF = '-' + VARIANT if VARIANT else ''
+open(os.path.join(HERE, 'stage', f'timeline{SUF}.js'), 'w').write(f'window.TT{SUF.replace("-", "_").upper()} = ' + json.dumps(T) + ';\n')
+json.dump({'T': T, 'voice': V}, open(os.path.join(W, f'timeline{SUF}.json'), 'w'), indent=1)
 print(json.dumps(T))

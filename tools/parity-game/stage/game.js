@@ -14,20 +14,21 @@
   const eback = x => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
   const lerp = (a, b, u) => a + (b - a) * u;
 
-  const T = new Proxy(window.TT, { get: (o, k) => {        // a missing cue stops the render (18 Dec: a lost T2B hid a title line silently)
+  const VARIANT = new URLSearchParams(location.search).get('v') || '';   // 'mtg': MTG's own cut, his address on the button (timeline-mtg.js)
+  const T = new Proxy(VARIANT === 'mtg' ? window.TT_MTG : window.TT, { get: (o, k) => {        // a missing cue stops the render (18 Dec: a lost T2B hid a title line silently)
     if (typeof k === 'string' && /^[A-Z]/.test(k) && !(k in o)) throw new Error('timeline.js has no cue ' + k); return o[k]; } });
   const FZSRC = 0.2, BALL = { x: 440, y: 850 }, BALLD = 260;
   const CROP = { a: 820, b: 760, c: 1000, d: 1000, e: 1150, f: 800, a2: 700, s1: 700 };
   const FMTS = {
     // fz: the freeze's slow push-in, ring: the ring's size against the ball, over: the plane's positions that differ in a size
-    916: { W: 1080, H: 1920, view: [0, 0, 1080, 1920], ui: [1, 0, 0], end: [1, 0, 0], split: 'v', bug: [56, 96, 1], ballY: 882, fz: [1.08, 1.18], ring: 1.15 },
-    45:  { W: 1080, H: 1350, view: [0, 0, 1080, 1350], ui: [0.8, 108, 0], end: [1, 0, -310], split: 'v', bug: [40, 40, 0.85], fy: CROP, ballY: 752, fz: [1.0, 1.06], ring: 1.06,
+    916: { W: 1080, H: 1920, view: [0, 0, 1080, 1920], ui: [1, 0, 0], end: [1, 0, 0], endm: [1, 0, -33], split: 'v', bug: [56, 96, 1], ballY: 882, fz: [1.08, 1.18], ring: 1.15 },
+    45:  { W: 1080, H: 1350, view: [0, 0, 1080, 1350], ui: [0.8, 108, 0], end: [1, 0, -310], endm: [0.95, 27, -268], split: 'v', bug: [40, 40, 0.85], fy: CROP, ballY: 752, fz: [1.0, 1.06], ring: 1.06,
            over: { ba: 1160, bb: 1160, sum: 1455, m3: 1130, m4: 1130 }, msgLow: true },
-    23:  { W: 1000, H: 1500, view: [0, 0, 1000, 1500], ui: [0.8, 68, 0], end: [0.92, 3, -156], split: 'v', bug: [36, 40, 0.82], fy: CROP, ballY: 752, fz: [1.0, 1.06], ring: 1.06,
+    23:  { W: 1000, H: 1500, view: [0, 0, 1000, 1500], ui: [0.8, 68, 0], end: [0.92, 3, -156], endm: [0.92, 3.2, -163.6], split: 'v', bug: [36, 40, 0.82], fy: CROP, ballY: 752, fz: [1.0, 1.06], ring: 1.06,
            over: { ba: 1160, bb: 1160, sum: 1455, m3: 1130, m4: 1130 }, msgLow: true },
-    11:  { W: 1080, H: 1080, view: [0, 0, 1080, 1080], ui: [0.66, 183.6, 0], end: [0.86, 76, -307], split: 'v', bug: [34, 34, 0.75], fy: Object.assign({}, CROP, { a: 760 }), ballY: 612,
+    11:  { W: 1080, H: 1080, view: [0, 0, 1080, 1080], ui: [0.66, 183.6, 0], end: [0.86, 76, -307], endm: [0.76, 129.6, -214.7], split: 'v', bug: [34, 34, 0.75], fy: Object.assign({}, CROP, { a: 760 }), ballY: 612,
            fz: [1.0, 1.04], ring: 1.04, over: { t1: 150, r1: 118, t2: 410, ba: 1185, bb: 1185, sum: 1478, m3: 1120, m4: 1120 }, msgLow: true },
-    169: { W: 1920, H: 1080, view: [150, 0, 607.5, 1080], ui: [0.7, 960, 0], end: [0.86, 496, -307], split: 'h', bug: [174, 26, 0.75], ballY: 600, bg: true, fz: [1.08, 1.18], ring: 1.15 },
+    169: { W: 1920, H: 1080, view: [150, 0, 607.5, 1080], ui: [0.7, 960, 0], end: [0.86, 496, -307], endm: [1, 0, 0], endWide: true, split: 'h', bug: [174, 26, 0.75], ballY: 600, bg: true, fz: [1.08, 1.18], ring: 1.15 },
   };
   const F = new URLSearchParams(location.search).get('f') || '916', FM = FMTS[F];
   window.FMT = { f: F, W: FM.W, H: FM.H };
@@ -39,7 +40,8 @@
   document.body.style.width = FM.W + 'px'; document.body.style.height = FM.H + 'px';
   px($('stage'), 0, 0, FM.W, FM.H); px($('view'), V.x, V.y, V.w, V.h); px($('panel'), V.x, V.y, V.w, V.h);
   $('ui').style.transform = `translate(${UX}px,${UY}px) scale(${UK})`;
-  $('endui').style.transform = `translate(${FM.end[1]}px,${FM.end[2]}px) scale(${FM.end[0]})`;
+  const EP = VARIANT === 'mtg' ? FM.endm : FM.end;   // MTG's end card is taller (four fingers around the button): its own fit per size
+  $('endui').style.transform = `translate(${EP[1]}px,${EP[2]}px) scale(${EP[0]})`;
   const bug = $('bug'); px(bug, FM.bug[0], FM.bug[1]); bug.style.transform = `scale(${FM.bug[2]})`;
   const HALF = FM.split === 'v'
     ? [{ x: V.x, y: V.y, w: V.w, h: V.h / 2 }, { x: V.x, y: V.y + V.h / 2, w: V.w, h: V.h / 2 }]
@@ -123,6 +125,12 @@
   const ring = $('ring'), ring2 = $('ring2'), la = $('la'), lb = $('lb'), pa = $('pa'), pb = $('pb');
   const ba = $('ba'), bb = $('bb'), sum = $('sum'), gap = $('gap');
   const ED = $('endui'), tagE = ED.querySelector('.tag'), finE = ED.querySelector('.fin');
+  const FG = [...ED.querySelectorAll('.fg')].map(el => ({ el, d: { up: [0, 1], dn: [0, -1], lt: [1, 0], rt: [-1, 0] }[el.classList[1]] }));   // each one's way to the button
+  if (VARIANT === 'mtg') {                           // MTG, 18 Dec 2026: "put my URL mtgtribe.com/parity ... on the CTA button"
+    ED.classList.add('mtg'); if (FM.endWide) ED.classList.add('wide');   // 16:9: the landscape card (stage.html), not the tall one scaled down
+    ED.querySelector('.cta').lastChild.textContent = 'mtgtribe.com/parity';
+    ED.querySelector('.who').textContent = 'Claim your invitation today';
+  }
 
   window.R = function (t) {
     pending.length = 0; slide(t);
@@ -303,14 +311,24 @@
       finE.style.transform = `translateY(${(1 - fu) * 30}px) scale(${(1 + 0.05 * Math.sin(Math.PI * k(t, T.NOW, T.NOW + 0.5))).toFixed(3)})`;
       finE.querySelector('b').style.opacity = k(t, T.NOW - 0.05, T.NOW + 0.25);
       const cu = eback(k(t, T.CTA - 0.05, T.CTA + 0.3)); cta.style.opacity = k(t, T.CTA - 0.05, T.CTA + 0.1);
-      cta.style.transform = `scale(${(0.85 + 0.15 * cu + (t > T.CTA + 0.5 ? 0.015 * Math.sin((t - T.CTA) * 5) : 0)).toFixed(3)})`;
+      const punch = VARIANT === 'mtg' ? 0.12 * Math.sin(Math.PI * k(t, T.URL - 0.05, T.URL + 0.4)) : 0;   // his address, on the spoken "MTG"
+      cta.style.transform = `scale(${(0.85 + 0.15 * cu + punch + (t > T.CTA + 0.5 ? 0.015 * Math.sin((t - T.CTA) * 5) : 0)).toFixed(3)})`;
       rk.style.opacity = k(t, T.CTA + 0.4, T.CTA + 0.7);
       // under the button, on "person"; the BY INVITATION ONLY pill stamps in on "invitation"; a shine crosses the button every 2.4 s
       const who = ED.querySelector('.who'), inv = ED.querySelector('.inv'), sh = cta.querySelector('.sheen');
       const hu = eo(k(t, T.WHO - 0.05, T.WHO + 0.3)); who.style.opacity = hu; who.style.transform = `translateY(${(1 - hu) * 24}px)`;
       const iu = eback(k(t, T.INV - 0.05, T.INV + 0.28)); inv.style.opacity = k(t, T.INV - 0.05, T.INV + 0.08);
       inv.style.transform = `scale(${(1.35 - 0.35 * iu).toFixed(3)})`;
-      const ph = t > T.CTA + 0.7 ? ((t - T.CTA - 0.7) % 2.4) / 0.85 : 2;
+      const ph = VARIANT === 'mtg' && t > T.GO ? ((t - T.GO) % 1.6) / 0.7 : t > T.CTA + 0.7 ? ((t - T.CTA - 0.7) % 2.4) / 0.85 : 2;
+      // the four fingers (MTG: "pointing fingers from all directions, from above, below, left and right"): in on "Go", one after the other,
+      // then a steady tap toward the button, a harder one on "MTG"
+      FG.forEach(({ el, d }, i) => {
+        if (VARIANT !== 'mtg') return;
+        const t0 = T.GO + i * 0.07, u = eback(k(t, t0, t0 + 0.45)), away = (1 - u) * 420;
+        const tap = t > t0 + 0.45 ? 12 * Math.max(0, Math.sin((t - t0 - 0.45) * Math.PI * 2 * 1.6)) : 0, hit = 16 * Math.sin(Math.PI * k(t, T.URL - 0.05, T.URL + 0.4));
+        const m = tap + hit - away;
+        el.style.opacity = k(t, t0, t0 + 0.12); el.style.transform = `translate(${(d[0] * m).toFixed(1)}px,${(d[1] * m).toFixed(1)}px) scale(${(0.6 + 0.4 * Math.min(1, u)).toFixed(3)})`;
+      });
       sh.style.opacity = ph < 1 ? 1 : 0; sh.style.transform = `translateX(${(-220 + ph * 1120).toFixed(1)}px) skewX(-18deg)`; halo.style.opacity = 0.6 + 0.4 * Math.sin((t - T.END) * 2.2) + 0.4 * k(t, T.NOW, T.NOW + 0.3);
     }
     return Promise.all(pending);

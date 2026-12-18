@@ -277,8 +277,13 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   cut off; "each and every single word must be pronounced in full ... to the last letter"):** HeyGen's word end times run 0.2 to 0.6 s early
   before a pause, so narration is cut where the take's sound really ends, never on HeyGen's end time (`tools/parity-game/README.md`, step 3;
   applies to every video), and the final mix is checked against the script word by word. Rebuilt the same day: 1:50, the button now
-  "Ask For Your Invitation" with "BY INVITATION ONLY" and "from the person who shared this video" (MTG will later want his URL on it).
-  Waiting for MTG's OK before it goes on a page or an account. On a page, its player must end on that card, never on black.
+  "Ask For Your Invitation" with "BY INVITATION ONLY" and "from the person who shared this video". MTG approved it (18 Dec 2026), and these
+  neutral cuts are for builders' copies and other people (`standalone.py` uses the neutral 16:9). **His own cut is live on his page (MTG, 18 Dec
+  2026: "put my URL mtgtribe.com/parity ... on the CTA button ... pointing fingers from all directions ... the commentator says the strongest call
+  to action ... the horizontal one ... with a beautiful thumbnail ... put it live"):** 16:9, 1:54, in the laptop of the game card (#v-game), the
+  card shortened to its title, the video, one line and Parity's quote; the end card shows mtgtribe.com/parity with four fingers and ends on
+  "Your invitation is waiting! Go to MTG tribe dot com slash Parity, and claim your place today!" (`tools/parity-game/README.md`, "MTG's own cut").
+  Like every player it closes to its cover after the held end card (never black).
 - **Speed (MTG, 18 Dec 2026, after a visitor said it was "very slow to open" in Chrome: "loads very, very fast across all devices, across all
   connection speeds ... all my websites ... for now, just prioritize my parity page"; live the same day, PR #290):** the sky (`sky.js`) starts after
   load and idle, runs only while the hero is on screen, stops while scrolling, draws less on small or budget phones and with Data Saver, and stays
@@ -291,7 +296,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
 - **Standalone copies for other people (MTG, 18 Dec 2026: a friend asked for the page's HTML files via GitHub; "Yes, make the standalone copy with
   his invitation link"):** `python3 parity/_build/standalone.py <slug> [out_dir]` with `parity/_build/copies/<slug>.json` (name, 12 letters or less;
   ref, their parity.club/join?ref= link; whatsapp, digits with country code; optional photo and site) writes a folder that works on any host on its
-  own (default `/home/user/parity-<slug>`, about 84 MB with the videos; it becomes its own repository, never part of this one): their link on every
+  own (default `/home/user/parity-<slug>`, about 145 MB with the videos since the neutral Everybody Sees The Game was added on 18 Dec 2026; it becomes its own repository, never part of this one): their link on every
   Join button, their name and initial or photo, their WhatsApp on every help button, the neutral proof of payment video, a link preview with their
   name, noindex and no structured data, canonical, keywords or sitemap, MTG's code notes removed (terser), a README with the GitHub Pages steps.
   It stops if anything of MTG is left. On phones the top bar shows only their initial or photo where the name would cover the word Parity

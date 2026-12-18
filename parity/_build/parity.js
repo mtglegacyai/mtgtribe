@@ -175,8 +175,9 @@
     var go = $('#v-explainer .vplay'); if (go) go.click();
   });
 
-  /* a key moment from search (?t=47#v-explainer): the explainer starts at that second when the visitor presses play */
-  var qt = /[?&]t=(\d+)/.exec(location.search), tpl = $('#v-explainer .pl');
+  /* a key moment from search (?t=47#v-explainer, ?t=34#v-game): that video starts at that second when the visitor presses play */
+  var qt = /[?&]t=(\d+)/.exec(location.search), hid = /^#v-[a-z]+$/.test(location.hash) && $(location.hash + ' .pl') ? location.hash : '#v-explainer',
+      tpl = $(hid + ' .pl');   // ?t=34#v-game starts the game video there (18 Dec 2026)
   if (qt && tpl) {
     var at = parseInt(qt[1], 10);
     tpl.addEventListener('click', function (e) {

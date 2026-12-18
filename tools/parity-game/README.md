@@ -11,7 +11,10 @@ MTG asked for it in three rounds, the same day:
 3. The narrated cut, below.
 4. "The narrator is not saying the words in full ... invitation ... market ... Every word, each and every single word must be pronounced in
    full ... to the last letter" and "if you find another way of making [the button] more punchy, more impactful without making it too long":
-   the full-words version, below (1:50). Later MTG will want his URL on the button (not yet).
+   the full-words version, below (1:50).
+5. "Approved, now put my URL on the CTA button ... animate it ... pointing fingers from all directions, from above, below, left and right ...
+   the commentator says the strongest call to action ... put it in the section that was actually created for this video ... the horizontal
+   one ... with a beautiful thumbnail ... put it live ... I will use the rest of the videos for other people": **MTG's own cut**, below.
 
 **The narrated video:** 1:50, five sizes, in `parity/media/` (the full-words version replaced the 1:43 one under the same names):
 
@@ -26,6 +29,19 @@ MTG asked for it in three rounds, the same day:
 The first, music-only cut stays as `parity-everybody-sees-the-game*.mp4` (36 s, 9:16). Neutral, both: no MTG name, logo, theme song or
 signature on screen (the narrator is MTG Master Voice V3, his only approved voice, but it never says his name), so every builder's copy can
 use them. Nothing is on a page or an account yet: that waits for MTG's OK.
+
+## MTG's own cut (`VARIANT=mtg`, 18 Dec 2026): live on mtgtribe.com/parity
+
+`parity/media/parity-everybody-sees-the-game-mtg.mp4` (720p) and `-mtg-1080p.mp4`, 16:9, 1:54, in the laptop of the game card (`#v-game`,
+`VIDEOS['game']` and `game_video()` in `parity/_build/build.py`; cover `parity/img/parity-game-cover-*.webp` by `cover.py`). The same video as the
+neutral cut until the end card; then: "Same event. Two prices. Parity finds the gap." (the "Ask the person who shared this video" line is left
+out), the button **mtgtribe.com/parity** appears, "Everybody sees the game. Now, you see the market." on the music's hit, then a second V3
+request (`voice-cta.wav`/`.json` in WORK, the same delivery and pitch, about 1 credit): "Your invitation is waiting! Go to MTG tribe dot com slash
+Parity, and claim your place today!" BY INVITATION ONLY stamps in on "invitation", four pointing fingers (👇 above, 👆 below, 👉 left, 👈 right,
+Noto Color Emoji) fly in on "Go" and keep tapping toward the button, the button punches on "MTG", "Claim your invitation today" on "claim",
+and all of it holds 3.6 s to the last frame. In 16:9 the end card is a landscape layout at full size (`#endui.wide`: Parity left, the address and
+the fingers right) so the address reads in a small laptop on a phone; the tall sizes use `endm` in game.js. Build: `VARIANT=mtg timeline.py`,
+`VARIANT=mtg mix.py`, `VARIANT=mtg FMT=169 node render.js ...`. Builders' copies (`parity/_build/standalone.py`) play the neutral 16:9 instead.
 
 ## The story (cues in `stage/timeline.js`, from `timeline.py`)
 
@@ -78,7 +94,8 @@ Honest: no returns, rates or income; Parity's own condition spoken in full; Pari
    ducks under the voice by itself; accents on top; -15 LUFS, true peak -1; `STEMS=1` also writes the voice and the bed alone: every line was
    8.6 to 23 dB above the bed in the full-words version). The ducking also hears the voice 0.3 s late, so the music stays down through a soft
    ending ("ket", "tion") and only then comes back; each line's ending (past HeyGen's end time) is lifted 5 dB; the two lines on the music's
-   hits get +2.5 dB; the bed +2 dB to keep the approved arena level. The music's quiet break before the big hit is held longer (`MUSIC_GAP`,
+   hits get +2.5 dB; the bed +2 dB to keep the approved arena level. The ducking key is padded to the video's end (`apad`): without it the
+   ducked bed stopped with the last word, so the music cut out about 3 s before the end (fixed 18 Dec in every cut). The music's quiet break before the big hit is held longer (`MUSIC_GAP`,
    0.51 s) so "Everybody sees the game." ends in full before the hit; the opening slow motion is 0.80 (was 0.866) so "lets it fly!" ends
    before the buzzer.
 6. **Encode:** `ffmpeg -framerate 30 -i OUT/f%05d.jpg -i WORK/mix.wav -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart ...`.

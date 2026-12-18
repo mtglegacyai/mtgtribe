@@ -11,7 +11,7 @@ fs.mkdirSync(OUT, { recursive: true });
   const open = async () => {
     const p = await b.newPage({ viewport: { width: SIZE[0], height: SIZE[1] }, deviceScaleFactor: 1 });
     p.on('pageerror', e => { console.error('pageerror', e.message); process.exit(1); });   // a broken stage never becomes a video
-    await p.goto('file://' + path.resolve(DIR, 'stage.html') + '?f=' + FMT);
+    await p.goto('file://' + path.resolve(DIR, 'stage.html') + '?f=' + FMT + (process.env.VARIANT ? '&v=' + process.env.VARIANT : ''));   // VARIANT=mtg: MTG's own cut
     await p.evaluate(() => window.READY); await p.waitForTimeout(400);
     return p;
   };

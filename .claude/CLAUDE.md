@@ -157,6 +157,10 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
   PRENET username or referral link, page name, WhatsApp number with "show it on my page?", optional WhatsApp group link, photo: send it in the chat
   or use the initial) opens WhatsApp to MTG with every answer filled in; nothing is stored. Each order becomes `prenet/_build/clients/<slug>.json`
   (`group` added to clone.py the same day), then `clone.py <slug>`. MTG checks in his back office that the person is in his team first.
+- **WhatsApp status: 4:5, not 9:16 (MTG, 18 Dec 2026: "The vertical video is too tall and doesn't display in full on my WhatsApp status";
+  he picked the 4:5 of the 140,000+ poster and asked for his URL on it):** for anything he posts to his WhatsApp status, give a 4:5 (1080 x 1350)
+  version with mtgtribe.com/prenet (or the right address) on the picture itself; the 9:16 stays for TikTok, Reels and Shorts. Post 4 is the model
+  (`tools/prenet-posts/p04`, `pill45()`).
 - **Video length (MTG, 12 Dec 2026): never cut an approved video to fit a time limit, for ads or posts: "my videos can be as long as 3
   minutes if need be."** Shorts and ads up to 3 minutes; the 4:5 ad version keeps the whole picture.
 - **"Cook a video" means make it, no questions (MTG, 13 Dec 2026: "When I give you an instruction and say cook today's video, it means go

@@ -51,6 +51,9 @@ Finished files are kept in the private R2 bucket `prenet-media`, folder `posts/`
    beacon and the parrot catching the light. 9:16: hook "They Didn't Wait." / "Free To Join. Are You In? 👀", then "Join Free Here 👇", the gold
    mtgtribe.com/prenet pill with 👉 and 👈 pointing in from each side and ☝️ below, all bobbing and flashing gently; 4:5: the poster alone.
    34 sound moments (`p04/sfx.json`), rain bed. Files on R2 like post 3.
+   **MTG chose the 4:5 (18 Dec 2026: "I like the second one, put my URL on it, just below the AND WE ARE STILL IN PRELAUNCH ... The vertical video is
+   too tall and doesn't display in full on my WhatsApp status"):** `pill45()` puts the gold mtgtribe.com/prenet pill on the globe under the banner, 👉 and
+   👈 each side and ☝️ below on soft dark halos, all bobbing and flashing gently, from frame 0. File: `PRENET-140000-Members-4x5.mp4`.
 
 Next ideas, in order: the old way vs the PRENET way ("every new company makes you start from zero"); South Africa #2 (country
 pride, then Nigeria, the Philippines); what PRENET is and is NOT; spillover is real (Binary 15 vs 13 referred); inside the back office (32 languages, team broadcast, live counter). Vary the format every time.

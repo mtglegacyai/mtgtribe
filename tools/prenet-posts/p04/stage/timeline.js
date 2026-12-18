@@ -157,6 +157,34 @@ function pill(t) {
   // tap ripple on the call to action
   const ru = (t - 12.6) / .8; if (ru > 0 && ru < 1) { x.save(); x.strokeStyle = '#ffffff'; x.globalAlpha = 1 - ru; x.lineWidth = 6; x.beginPath(); x.font = "800 56px Manrope"; const pw2 = x.measureText('mtgtribe.com/prenet').width + 150, gr = 60 * eo(ru); rr(W / 2 - pw2 / 2 - gr, py - 52 - gr * .6, pw2 + 2 * gr, 104 + 1.2 * gr, 52 + gr * .6); x.stroke(); x.restore(); }
 }
+// 4:5 (MTG, 18 Dec 2026: "I like the second one, put my URL on it, just below the AND WE ARE STILL IN PRELAUNCH"; the 9:16 did not show in
+// full on his WhatsApp status): the address pill sits on the globe right under the prelaunch banner, a finger each side, one pointing up.
+function pill45(t) {
+  const py = 1180, beat = 1 + .03 * Math.max(0, Math.sin(t * 6.3)) * (t > 1 ? 1 : 0) + .09 * Math.exp(-Math.pow(t - 12.6, 2) * 30);
+  const fl = k => .72 + .28 * (.5 + .5 * Math.sin(t * 4.2 + k));
+  x.save(); x.translate(W / 2, py); x.scale(beat, beat);
+  x.font = "800 50px Manrope"; const tw = x.measureText('mtgtribe.com/prenet').width, pw = tw + 132, ph = 90;
+  x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 30; x.shadowOffsetY = 8; x.fillStyle = 'rgba(0,0,0,.35)'; rr(-pw / 2, -ph / 2, pw, ph, ph / 2); x.fill();
+  x.shadowOffsetY = 0; x.shadowColor = 'rgba(245,182,15,.7)'; x.shadowBlur = 44; const g = x.createLinearGradient(0, -ph / 2, 0, ph / 2); g.addColorStop(0, '#ffe066'); g.addColorStop(1, '#f5b60f');
+  x.fillStyle = g; rr(-pw / 2, -ph / 2, pw, ph, ph / 2); x.fill(); x.shadowBlur = 0;
+  x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 2.5; rr(-pw / 2, -ph / 2, pw, ph, ph / 2); x.stroke();
+  x.save(); rr(-pw / 2, -ph / 2, pw, ph, ph / 2); x.clip(); const su = ((t - 1) % 2.6) / .8; if (t > 1 && su < 1) { const sx = -pw / 2 + su * (pw + 200) - 100, sg = x.createLinearGradient(sx - 70, 0, sx + 70, 0);
+    sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(.5, 'rgba(255,255,255,.75)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = sg; x.fillRect(-pw / 2, -ph / 2, pw, ph); } x.restore();
+  x.fillStyle = '#1b1300'; x.beginPath(); x.arc(-pw / 2 + 47, 0, 34, 0, 6.3); x.fill(); x.textBaseline = 'middle'; x.font = "34px 'Noto Color Emoji'"; x.textAlign = 'center';
+  x.fillText('\u{1F310}', -pw / 2 + 47, 3); x.font = "800 50px Manrope"; x.fillStyle = '#1b1300'; x.textAlign = 'left'; x.fillText('mtgtribe.com/prenet', -pw / 2 + 94, 3);
+  x.restore();
+  x.save(); x.textAlign = 'center'; x.textBaseline = 'middle'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 14;
+  x.font = "800 50px Manrope"; const half = (x.measureText('mtgtribe.com/prenet').width + 132) / 2 * beat; x.font = "62px 'Noto Color Emoji'";
+  const b = 11 * Math.abs(Math.sin(t * 4.2));
+  const halo = (hx, hy, r) => { x.save(); x.shadowBlur = 0; const g = x.createRadialGradient(hx, hy, 0, hx, hy, r); g.addColorStop(0, 'rgba(4,10,36,.72)'); g.addColorStop(.6, 'rgba(4,10,36,.45)'); g.addColorStop(1, 'rgba(4,10,36,0)'); x.fillStyle = g; x.fillRect(hx - r, hy - r, 2 * r, 2 * r); x.restore(); };
+  halo(W / 2 - half - 42 + b, py + 2, 52); halo(W / 2 + half + 42 - b, py + 2, 52); halo(W / 2, py + 96 - b * .7, 50);
+  x.globalAlpha = fl(1.1); x.fillText('\u{1F449}', W / 2 - half - 42 + b, py + 4);
+  x.globalAlpha = fl(1.1); x.fillText('\u{1F448}', W / 2 + half + 42 - b, py + 4);
+  x.globalAlpha = fl(2.2); x.font = "64px 'Noto Color Emoji'"; x.fillText('\u{261D}\u{FE0F}', W / 2, py + 96 - b * .7);
+  x.restore();
+  const ru = (t - 12.6) / .8; if (ru > 0 && ru < 1) { x.save(); x.strokeStyle = '#ffffff'; x.globalAlpha = 1 - ru; x.lineWidth = 5; x.font = "800 50px Manrope"; const pw2 = x.measureText('mtgtribe.com/prenet').width + 132, gr = 50 * eo(ru);
+    rr(W / 2 - pw2 / 2 - gr, py - 45 - gr * .6, pw2 + 2 * gr, 90 + 1.2 * gr, 45 + gr * .6); x.stroke(); x.restore(); }
+}
 function rr(a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
 
 function seek(t) {
@@ -175,6 +203,7 @@ function seek(t) {
   motes(t, IW, IH, 18);
   x.restore();
   const fl = Math.exp(-Math.max(0, t - P.num) * 9) * (t >= P.num ? .28 : 0); if (fl > .01) { x.fillStyle = `rgba(255,246,210,${fl})`; x.fillRect(0, Y0, W, IH * S); }   // a soft flash as 140,000+ lands (frame 0 stays the full poster: it is the preview)
+  if (V === '45') pill45(t);
   if (V !== '45') { // a thin gold rim round the poster
     x.save(); x.strokeStyle = 'rgba(255,217,85,.55)'; x.lineWidth = 3; x.strokeRect(1.5, Y0 + 1.5, W - 3, IH * S - 3); x.restore(); pill(t); }
 }

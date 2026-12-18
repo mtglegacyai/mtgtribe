@@ -1,74 +1,102 @@
-"""The soundtrack of "Everybody Sees The Game" (no voice, no theme song): python3 tools/parity-game/mix.py WORK
-WORK holds a.mp4, c.mp4, d.mp4 (Kling 4.5, with their own arena sound), snd/ (HeyGen catalog: m_b1923.wav, the epic orchestral
-sports track, and the effects) and full/sfx.json (the stage's timeline). Writes WORK/mix.wav at -15 LUFS, true peak -1 dB.
+"""The narrated soundtrack of "Everybody Sees The Game": python3 tools/parity-game/mix.py WORK
+WORK holds voice.wav (MTG Master Voice V3, one request, pitch -1.5) and timeline.json (from timeline.py), a.mp4, c.mp4, d.mp4 (Kling 4.5 with
+their own arena sound), snd/ (HeyGen catalog: m_b1923.wav, the epic orchestral sports track, and the effects). Writes WORK/mix.wav at
+-15 LUFS, true peak -1 dB. No theme song (MTG: "no need for my theme music").
 
-The music starts 13.75 s into the track, so its one second of silence lands on the freeze (7.0) and its big hit on "Not everybody
-sees the market." (8.68). Its calm part is played again from 29.2 s (a 1 s crossfade at 23.5) so it lasts to the end card, where
-it fades out by itself."""
+Three buses: the voice (warmth, presence, gentle compression), the bed (music, crowd, the shots' own sound) which ducks under the voice
+by itself (sidechain), and the accents (buzzer, booms, pops, swish, clank) on top. The music: the track's build from MUSIC_OFF so its
+silence lands on the freeze and its hit on "But not everybody sees the market"; then its build again, loop by loop on its own beat grid
+(18.2 s, 28 beats at 92.3 bpm); its calm part under Papi's popcorn; and for the finale the same silence and hit again, so "Everybody sees
+the game" sits in the silence and "Now, you see the market" lands on the hit. It plays on under the call to action to the last frame."""
 import json, os, subprocess, sys
 
 W = os.path.abspath(sys.argv[1]); S = os.path.join(W, 'snd')
-T = json.load(open(os.path.join(W, 'full', 'sfx.json')))['T']
-TOTAL = T['TOTAL']
-ins, parts = [], []
+TLJ = json.load(open(os.path.join(W, 'timeline.json'))); T = TLJ['T']; TOTAL = T['TOTAL']
+buses = {'voice': [], 'bed': [], 'fx': []}
+ins = []
 
-def add(path, at, gain=1.0, ss=0.0, dur=None, fin=0.0, fout=0.0, rate=None):
-    """place path (from ss, for dur seconds) at timeline time at"""
+def add(bus, path, at, gain=1.0, ss=0.0, dur=None, fin=0.0, fout=0.0, tempo=None):
     i = len(ins); ins.append(path)
     f = f'[{i}:a]aresample=48000,aformat=channel_layouts=stereo'
-    if rate: f += f',asetrate={int(48000 * rate)},aresample=48000'
-    if ss or dur: f += f',atrim=start={ss}' + (f':duration={dur}' if dur else '') + ',asetpts=PTS-STARTPTS'
+    if ss or dur: f += f',atrim=start={ss:.3f}' + (f':duration={dur:.3f}' if dur else '') + ',asetpts=PTS-STARTPTS'
+    if tempo: f += f',atempo={tempo}'
     if fin: f += f',afade=t=in:d={fin}'
-    if fout and dur: f += f',afade=t=out:st={max(0, dur - fout)}:d={fout}'
-    f += f',volume={gain},adelay={int(at * 1000)}:all=1'
-    parts.append(f + f'[s{i}]')
+    if fout and dur: f += f',afade=t=out:st={max(0, (dur / (tempo or 1)) - fout):.3f}:d={fout}'
+    f += f',volume={gain},adelay={int(max(0, at) * 1000)}:all=1[s{i}]'
+    buses[bus].append(f)
 
-m = os.path.join(S, 'm_b1923.wav')
-add(m, 0.0, 0.5, ss=13.75, dur=24.5, fin=0.25, fout=1.0)                  # build, break, hit, calm
-add(m, 23.5, 0.62, ss=29.2, dur=TOTAL - 23.5, fin=1.0)                    # the calm part again, to the end card
-# 1. live
-add(os.path.join(W, 'a.mp4'), 0.0, 1.0, dur=T['B'] + 0.12, fout=0.25)       # Kling's arena: the crowd rising
-add(os.path.join(S, 's_stadium.mp3'), 0.0, 0.32, ss=2.0, dur=T['FZ'], fin=0.3, fout=0.2)
-add(os.path.join(S, 's_buzzer.mp3'), 4.10, 0.5)                            # the shot clock hits 0.0
-add(os.path.join(S, 's_whoomp.mp3'), T['FZ'] - 2.405, 0.62)                 # time slows into the freeze
-# 2. the freeze and the market
-add(os.path.join(S, 's_boom.mp3'), T['FZ'], 0.5)
-for at in (T['BA'], T['BB'], T['S1'], T['S2']):
-    add(os.path.join(S, 's_pop.mp3'), at, 0.45)
-add(os.path.join(S, 's_beep.mp3'), T['S3'], 0.4)
-# 3. the endings
-add(os.path.join(W, 'c.mp4'), T['IN'], 1.1, ss=0.2, dur=T['F'] - T['IN'], fout=0.1)
-add(os.path.join(S, 's_swish.mp3'), T['IN'] + 1.35, 0.45)
-add(os.path.join(S, 's_burst.mp3'), T['F'] - 0.1, 0.7)
-add(os.path.join(S, 's_cheer.mp3'), T['F'], 0.55, ss=1.2, dur=T['REW'] - T['F'], fin=0.1, fout=0.08)
-add(os.path.join(S, 's_rewind.mp3'), T['REW'], 0.55, ss=1.1, dur=T['MISS'] - T['REW'], fout=0.05)
-add(os.path.join(W, 'd.mp4'), T['MISS'], 1.1, ss=0.2, dur=T['SPLIT'] - T['MISS'], fout=0.2)
-add(os.path.join(S, 's_clank.mp3'), T['MISS'] + 0.83, 0.4)
-# 4. both at once, then calm
-add(os.path.join(W, 'c.mp4'), T['SPLIT'], 0.55, ss=1.0, dur=T['DIM'] - T['SPLIT'] + 0.6, fout=0.6)
-add(os.path.join(W, 'd.mp4'), T['SPLIT'], 0.55, ss=0.7, dur=T['DIM'] - T['SPLIT'] + 0.6, fout=0.6)
-add(os.path.join(S, 's_cheer.mp3'), T['M1'], 0.18, ss=3.0, dur=T['M2'] - T['M1'], fin=0.4, fout=0.5)   # the fans celebrate, quietly
-add(os.path.join(S, 's_sweep.mp3'), T['M2'] + 0.85, 0.3)                   # the scan finds the gap
-add(os.path.join(S, 's_beep.mp3'), T['M2'] + 1.58, 0.45)
-add(os.path.join(S, 's_pop.mp3'), T['M2'] + 1.8, 0.4)
-add(os.path.join(S, 's_stadium.mp3'), T['E'], 0.14, ss=6.0, dur=T['END'] - T['E'] + 0.4, fin=0.4, fout=0.5)
-# 5. the end card
-add(os.path.join(S, 's_boom.mp3'), T['END'], 0.36)
-for i in range(4):
-    add(os.path.join(S, 's_pop.mp3'), T['END'] + 0.15 + i * 0.08, 0.25)
-add(os.path.join(S, 's_pop.mp3'), T['END'] + 1.28, 0.45)
+# the narration, line by line, where timeline.py put it
+for v in TLJ['voice']:
+    add('voice', os.path.join(W, 'voice.wav'), v['at'], 1.0, ss=v['src'], dur=v['dur'], fin=0.02, fout=0.08)
 
-n = len(parts)
-fc = ';'.join(parts) + ';' + ''.join(f'[s{i}]' for i in range(n)) + f'amix=inputs={n}:normalize=0:duration=longest,atrim=0:{TOTAL},asetpts=PTS-STARTPTS[pre]'
+# the music
+m = os.path.join(S, 'm_b1923.wav'); OFF = T['MUSIC_OFF']; BEAT = 28.43        # a beat of the track near its calm part
+a_end = BEAT - OFF
+add('bed', m, 0.0, 0.78, ss=OFF, dur=a_end + 0.3, fin=0.2, fout=0.5)
+LOOP = (0.12, 18.32); t = a_end; calm_at = T['E'] - 2.0
+while t < calm_at:
+    d = min(LOOP[1] - LOOP[0], calm_at - t + 0.8)
+    add('bed', m, t, 0.7, ss=LOOP[0], dur=d + 0.3, fin=0.3, fout=0.6)
+    t += LOOP[1] - LOOP[0]
+add('bed', m, calm_at, 0.95, ss=28.2, dur=T['END'] - calm_at + 0.6, fin=0.8, fout=0.6)
+X = 22.43 - (T['NOW'] - T['END'])                                               # the finale: its hit on "Now"
+add('bed', m, T['END'], 0.85, ss=X, dur=TOTAL - T['END'], fin=0.4, fout=1.6)
+
+# the crowd and the shots' own sound
+add('bed', os.path.join(W, 'a.mp4'), 0.0, 1.0, dur=4.83, tempo=T['A_RATE'], fout=0.3)
+add('bed', os.path.join(S, 's_stadium.mp3'), 0.0, 0.5, dur=T['FZ'], fin=0.3, fout=0.3)
+add('bed', os.path.join(W, 'c.mp4'), T['IN'], 1.1, ss=0.2, dur=T['F'] - T['IN'], fout=0.1)
+add('bed', os.path.join(S, 's_cheer.mp3'), T['F'], 0.55, ss=1.2, dur=T['REW'] - T['F'], fin=0.1, fout=0.08)
+add('bed', os.path.join(W, 'd.mp4'), T['MISS'], 1.1, ss=0.2, dur=T['SPLIT'] - T['MISS'], fout=0.2)
+add('bed', os.path.join(W, 'c.mp4'), T['SPLIT'], 0.55, ss=1.0, dur=T['DIM'] - T['SPLIT'] + 0.6, fout=0.6)
+add('bed', os.path.join(W, 'd.mp4'), T['SPLIT'], 0.55, ss=0.7, dur=T['DIM'] - T['SPLIT'] + 0.6, fout=0.6)
+add('bed', os.path.join(S, 's_cheer.mp3'), T['M1'], 0.2, ss=3.0, dur=T['M2'] - T['M1'], fin=0.4, fout=0.5)
+add('bed', os.path.join(S, 's_stadium.mp3'), T['E'], 0.16, ss=4.0, dur=T['END'] - T['E'] + 0.4, fin=0.4, fout=0.5)
+
+# the accents
+fx = lambda name, at, g: add('fx', os.path.join(S, name), at, g)
+fx('s_buzzer.mp3', T['BUZZ'], 0.5)
+fx('s_whoomp.mp3', T['FZ'] - 2.405, 0.62)
+fx('s_boom.mp3', T['FZ'], 0.5)
+for k_ in ('PM1', 'PM2', 'PM3'): fx('s_pop.mp3', T[k_], 0.32)
+for k_ in ('BA', 'BB', 'S1', 'S2'): fx('s_pop.mp3', T[k_], 0.42)
+fx('s_beep.mp3', T['S3'], 0.4)
+fx('s_swish.mp3', T['IN'] + 1.35, 0.45)
+fx('s_burst.mp3', T['F'] - 0.1, 0.7)
+add('fx', os.path.join(S, 's_rewind.mp3'), T['REW'], 0.55, ss=1.1, dur=T['MISS'] - T['REW'], fout=0.05)
+fx('s_clank.mp3', T['MISS'] + 0.83, 0.4)
+fx('s_sweep.mp3', T['SCAN'], 0.28); fx('s_beep.mp3', T['FOUND'], 0.42)
+for k_ in ('STEP2', 'STEP3'): fx('s_pop.mp3', T[k_], 0.36)
+fx('s_pop.mp3', T['CLOSE'], 0.32)
+fx('s_boom.mp3', T['END'], 0.36)
+for i in range(4): fx('s_pop.mp3', T['END'] + 0.15 + i * 0.08, 0.25)
+fx('s_pop.mp3', T['CTA'], 0.45)
+fx('s_boom.mp3', T['NOW'], 0.42)
+
+def busmix(name, extra=''):
+    labs = [f.rsplit('[', 1)[1][:-1] for f in buses[name]]
+    return ';'.join(buses[name]) + ';' + ''.join(f'[{l}]' for l in labs) + f'amix=inputs={len(labs)}:normalize=0:duration=longest{extra}[{name}]'
+fc = ';'.join([
+    busmix('voice', ',highpass=f=70,equalizer=f=140:t=q:w=1:g=2.5,equalizer=f=400:t=q:w=1.2:g=-2,equalizer=f=3200:t=q:w=1.5:g=2,'
+                    'acompressor=threshold=-20dB:ratio=3:attack=5:release=120:makeup=2,volume=1.25'),
+    busmix('bed'), busmix('fx'),
+    '[voice]asplit=2[vo][key]',
+    '[bed][key]sidechaincompress=threshold=0.025:ratio=4.5:attack=12:release=420:knee=4:makeup=1[bedd]',
+    f'[vo][bedd][fx]amix=inputs=3:normalize=0:duration=longest,atrim=0:{TOTAL},asetpts=PTS-STARTPTS[pre]'])
+if os.environ.get('STEMS'):                         # STEMS=1: also write the voice and the ducked bed alone, to check the balance
+    stem = fc.replace('[vo][bedd][fx]amix', '[vo]asplit=2[vo1][vo2];[bedd]asplit=2[bd1][bd2];[vo1][bd1][fx]amix') + ';[vo2]anull[vs];[bd2]anull[bs]'
+    cmd0 = ['ffmpeg', '-v', 'error', '-y']
+    for p_ in ins: cmd0 += ['-i', p_]
+    subprocess.run(cmd0 + ['-filter_complex', stem, '-map', '[vs]', os.path.join(W, 'stem-voice.wav'), '-map', '[bs]', os.path.join(W, 'stem-bed.wav'),
+                           '-map', '[pre]', os.path.join(W, 'stem-pre.wav')], check=True)
 tmp = os.path.join(W, 'mix-pre.wav')
 cmd = ['ffmpeg', '-v', 'error', '-y']
 for p in ins: cmd += ['-i', p]
 subprocess.run(cmd + ['-filter_complex', fc, '-map', '[pre]', '-ac', '2', '-ar', '48000', tmp], check=True)
-# two-pass loudness to -15 LUFS, true peak -1 dB
 r = subprocess.run(['ffmpeg', '-hide_banner', '-i', tmp, '-af', 'loudnorm=I=-15:TP=-1:LRA=11:print_format=json', '-f', 'null', '-'],
                    capture_output=True, text=True).stderr
 j = json.loads(r[r.rindex('{'):r.rindex('}') + 1])
 ln = (f"loudnorm=I=-15:TP=-1:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}"
       f":measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', ln, '-ar', '48000', os.path.join(W, 'mix.wav')], check=True)
-print('mix.wav', n, 'layers; before:', j['input_i'], 'LUFS, peak', j['input_tp'])
+print('mix.wav', len(ins), 'layers; before:', j['input_i'], 'LUFS, peak', j['input_tp'])

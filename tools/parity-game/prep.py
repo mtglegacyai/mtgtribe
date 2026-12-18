@@ -3,7 +3,7 @@ python3 tools/parity-game/prep.py WORK   (WORK holds a.mp4 ... f.mp4 from HeyGen
 import json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.path.abspath(sys.argv[1])
-SHOTS = ['a', 'b', 'c', 'd', 'e', 'f']
+SHOTS = ['a', 'b', 'c', 'd', 'e', 'f', 's1']   # s1: HeyGen Video 1's test shot, the ball in the air (its first 1.5 s only)
 data = {}
 for k in SHOTS:
     src = os.path.join(WORK, k + '.mp4')

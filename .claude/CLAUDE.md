@@ -269,7 +269,12 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   make the viewer feel like they are seeing real action, live and in person!"):** 36.3 s, 9:16, neutral (no voice, no MTG), from Parity's own
   picture: AI key frames and shots (Kling 4.5 for the ball, HeyGen Video 1 for the crowd), the freeze on the music's silence, the price boards,
   both endings, Papi's popcorn, the Parity end card. `parity/media/parity-everybody-sees-the-game*.mp4`, kit `tools/parity-game/` (README),
-  115 credits. Waiting for MTG's OK before it goes on a page or an account.
+  115 credits. **The narrated cut, the same day** (MTG: "a deep voice narrator ... with enthusiasm, with energy ... finish strong", "different sizes",
+  Parity's full story "even the name of the character", "the CTA ... must stay on the screen even after it has completely finished playing"):
+  1:43, MTG Master Voice V3 with `[deep voice]` tags and pitch -1.5 (his only approved voice; it never says his name), Parity's story word for
+  word plus what a prediction market is and Find, Filter, Execute; Papi (the teal mascot) named with a tag; five sizes (9:16, 4:5, 1:1, 16:9,
+  2:3: `parity-everybody-sees-the-game-<size>.mp4`); the end card and its button hold to the last frame. Waiting for MTG's OK before it goes
+  on a page or an account. On a page, its player must end on that card, never on black.
 - **Speed (MTG, 18 Dec 2026, after a visitor said it was "very slow to open" in Chrome: "loads very, very fast across all devices, across all
   connection speeds ... all my websites ... for now, just prioritize my parity page"; live the same day, PR #290):** the sky (`sky.js`) starts after
   load and idle, runs only while the hero is on screen, stops while scrolling, draws less on small or budget phones and with Data Saver, and stays

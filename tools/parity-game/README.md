@@ -1,55 +1,77 @@
 # "Everybody Sees The Game": the Parity video (MTG, 18 Dec 2026)
 
-MTG: "the 'Everybody Sees The Game' card, can be very interesting if converted into a video, no need to use my voice on it, no need for my
-theme music, but a professionally made video that will paint a clear picture of what that card says ... get the inspiration from the
-attached image ... make the viewer feel like they are seeing real action, live and in person!"
+MTG asked for it in three rounds, the same day:
+1. "a professionally made video that will paint a clear picture of what that card says ... make the viewer feel like they are seeing real
+   action, live and in person!" (no voice, no theme music): the first cut, 36 s, music only.
+2. "Fix the small issues ... the gap text should be inside the box ... have a deep voice narrator narrating what is happening ... with
+   enthusiasm, with energy ... finish strong" and "give it to me in different sizes ... 9 by 16, 16 by 9, and a square ... even the sizes
+   that I didn't mention", then Parity's full story text: "give this more context ... even the name of the character ... so that the person
+   who is watching this video can understand it even much, much better ... rich with action, with context, with sense", and "the CTA part ...
+   must stay on the screen even after it has completely finished playing."
+3. The narrated cut, below.
 
-**The video:** 36.3 s, 9:16, no voice, no theme song, no MTG name, logo or signature (neutral: it works on every builder's copy of the
-Parity page and on any account). `parity/media/parity-everybody-sees-the-game-1080p.mp4` (1080x1920, social posts) and
-`parity-everybody-sees-the-game.mp4` (720x1280, a page). Not on any page or account yet: that waits for MTG's OK.
+**The narrated video:** 1:43, five sizes, in `parity/media/`:
 
-## The story (timeline in `stage/game.js`, `T`)
-
-| Time | What you see | Sound |
+| File | Size | For |
 |---|---|---|
-| 0.00 | LIVE, final shot: #11 Panama releases, the clock counts 0.3 to 0.0 and turns red (4.10) | Kling's arena, crowd bed, buzzer at 4.10 |
-| 4.83 | The crowd holds its breath: Papi and his friend, arms up | the music builds |
-| 6.13 | Close-up: the ball drops toward the rim, slower and slower | a whoosh rises into the freeze |
-| 7.00 | Freeze. "Everybody sees the game." (the flyer's type and orange rule) | the music falls silent, a deep boom |
-| 8.68 | "Not everybody sees the market." Platform A YES 41¢ and Platform B NO 55¢ (as on the page), Together 96¢, One side pays $1.00, Gap 4¢ | the music's big hit, a pop on each board |
-| 12.77 | The shot goes in: YES pays $1.00; the crowd erupts | swish, crowd burst |
-| 15.10 | Rewind | tape rewind |
-| 15.65 | The shot misses: NO pays $1.00 | clank, groan |
-| 17.85 | Both at once (split screen), then "Either way, one side pays $1.00. Both sides were bought together for 96¢." and "If both positions are executed and settle as expected." | |
-| 22.10 | "The opportunity isn't the score. It's the gap between the prices." (over the celebrating fans; the 96¢ bar with the 4¢ gap) | |
-| 25.40 | "Gaps can close in milliseconds. Parity's AI is built to spot them." (a scan finds the gap, then it closes) | sweep, beep |
-| 28.10 | Papi eats popcorn, calm, while the fans panic: "Let the fans predict the outcome. Let the AI find the inefficiencies." | |
-| 31.80 | End card: Parity's mark, parity, "Same event. Two prices. Parity finds the gap.", "Ask the person who shared this video for your invitation", Parity's own risk line | the music fades out |
+| `parity-everybody-sees-the-game-9x16.mp4` | 1080x1920 | TikTok, Reels, Shorts, Stories, WhatsApp and Telegram status |
+| `parity-everybody-sees-the-game-4x5.mp4` | 1080x1350 | the Instagram and Facebook feed |
+| `parity-everybody-sees-the-game-1x1.mp4` | 1080x1080 | feeds, WhatsApp, X, LinkedIn |
+| `parity-everybody-sees-the-game-16x9.mp4` | 1920x1080 | YouTube, the website's laptop player, Facebook and X landscape |
+| `parity-everybody-sees-the-game-2x3.mp4` | 1000x1500 | Pinterest |
 
-Words stay up about 0.3 s a word. Honest: no returns, rates or income, the conditional line from Parity's own text, Parity's risk line.
-Papi is never named (a stranger would not know him; MTG's notes were not sure which character he is).
+The first, music-only cut stays as `parity-everybody-sees-the-game*.mp4` (36 s, 9:16). Neutral, both: no MTG name, logo, theme song or
+signature on screen (the narrator is MTG Master Voice V3, his only approved voice, but it never says his name), so every builder's copy can
+use them. Nothing is on a page or an account yet: that waits for MTG's OK.
+
+## The story (cues in `stage/timeline.js`, from `timeline.py`)
+
+The narration (one V3 request, `[deep voice]` and `[like a sports commentator]` delivery tags, pitch -1.5, 18 lines) is Parity's own story
+with two short teaching lines added: what a prediction market is, and Parity's three steps. The first part is locked to the music; after the
+hit every card, board and line appears on the word that names it.
+
+| Narration | Picture |
+|---|---|
+| "Panama City. Final second. Number eleven rises, and lets it fly!" | LIVE, the release (shot a, gentle slow motion), the clock 0.3 to 0.0, the buzzer |
+| "The clock hits zero! The ball is in the air. Thousands of fans, all hoping for one outcome." | the ball in the air (s1), the crowd (b) |
+| "And Papi? Papi is cheering for Panama." | the name tag PAPI, Cheering for Panama, pointing at him (the teal mascot) |
+| "But there's another game being played, entirely." | the ball slows to a stop over the rim (c) |
+| "Everybody sees the game." / "But not everybody, sees the market." | freeze in the music's silence; the hit on "not everybody" |
+| "On a prediction market, people buy YES or NO ... The price is the crowd's best guess ... the side that turns out right, pays one dollar." | the card How A Prediction Market Works, three lines on their words |
+| "But across prediction markets, the same event can be priced differently. On one platform, YES costs forty one cents. On another, NO costs fifty five cents." | the ring and the two boards (as on the page) |
+| "Together, that's ninety six cents. And one of them pays a full dollar. That's the gap." | Together 96c, One side pays $1.00, Gap 4c |
+| "Shot goes in? YES pays one dollar." / "Shot misses? NO pays one dollar." | the swish (c) and the fans (f), rewind, the rim out (d) |
+| "If both positions are executed, and the contracts settle as expected, it doesn't matter whether the shot goes in, or misses." | both endings side by side, then "Either way, one side pays $1.00." |
+| "The opportunity lies in the difference between the prices. Not in the outcome of the game." | over the fans; the 96c bar with its 4c gap |
+| "But gaps like this can close in milliseconds. Finding them, filtering out the false ones, and executing with speed and precision. That's where Parity's technology comes into play." | Parity's Technology: 1 Find the gaps, 2 Filter out the false ones, 3 Execute, each ticked on its word; the bar: found, checked, both sides in, closed |
+| "So let the fans predict the outcome. Let the AI find the inefficiencies." / "And Papi? Papi can enjoy the game." | Papi with his popcorn while the fans panic |
+| "Same event. Two prices. Parity finds the gap. Ask the person who shared this video for your invitation." | the end card; the button on "Ask" |
+| "Everybody sees the game. Now, you see the market." | the music falls silent again and hits on "Now"; the end card and its button stay to the last frame (3.6 s) |
+
+Honest: no returns, rates or income; Parity's own condition spoken in full; Parity's risk line on the end card.
 
 ## How it is made
 
-1. **Key frames** (HeyGen create_image, gpt-image-2.6, 2 credits each, from Parity's picture `tools/parity/material/2026-12-18-everybody-sees-the-game.jpg`,
-   uploaded as asset 966160fd93804eda83f92f8bd5f812c5): kwide (the picture without its text, 9:16), krelease (one moment earlier, clock 0.3),
-   kcrowd (Papi and his friend, suspense), khoop (the ball above the rim, clock 0.0), krelax (Papi with popcorn).
-2. **Shots** (image_to_video, 5 s each): a = Kling 4.5 from krelease to kwide (start and end frame pin the ball's flight; 29 credits);
-   c = Kling 4.5 from khoop, the swish (29); d = Kling 4.5 from khoop, the rim out (29); b, e, f = HeyGen Video 1 (about 4 each) from
-   kcrowd, krelax, kcrowd. HeyGen Video 1 was tried first on the ball in flight (s1): beautiful, but the ball flew at the camera, so the
-   ball shots are Kling. c and d start from the same picture, so the freeze, the rewind and the second ending join without a jump.
-3. **Frames:** `python3 tools/parity-game/prep.py WORK` (WORK holds a.mp4 ... f.mp4) writes 1080x1920 JPEGs and `stage/data.js`.
-4. **Picture:** `node tools/parity-game/render.js tools/parity-game/stage WORK/full 6` (30 fps, about 2 minutes; frames blend for smooth
-   retimed motion; grain, vignette and grade in the stage). Check frames: add a comma list of times as the fourth argument.
-5. **Sound:** `python3 tools/parity-game/mix.py WORK` (HeyGen catalog: music m_b1923, "epic cinematic sports trailer", starts at 13.75 s
-   so its silence lands on the freeze and its hit on the market; the calm part plays again from 29.2 s to reach the end card; effects
-   s_*.mp3; Kling's own arena sound; -15 LUFS, true peak -1).
-6. **Encode:** `ffmpeg -framerate 30 -i WORK/full/f%05d.jpg -i WORK/mix.wav -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart ...-1080p.mp4`,
-   then scale to 720x1280 (crf 22) for the page.
+1. **Key frames** (HeyGen create_image, gpt-image-2.6, from Parity's picture `tools/parity/material/2026-12-18-everybody-sees-the-game.jpg`):
+   kwide (the picture without its text, 9:16), krelease (clock 0.3), kcrowd (Papi and his friend), khoop (the ball over the rim, 0.0), krelax (Papi with popcorn).
+2. **Shots** (image_to_video, 5 s): a = Kling 4.5 from krelease to kwide (start and end frame pin the ball's flight); c = Kling 4.5 swish;
+   d = Kling 4.5 rim out (c and d start from the same picture, so the freeze, the rewind and the second ending join without a jump); b, e, f,
+   s1 = HeyGen Video 1 (s1, its first 1.5 s only: its ball later flies at the camera).
+3. `python3 tools/parity-game/prep.py WORK` (frames and `stage/data.js`), `python3 tools/parity-game/timeline.py WORK` (WORK/voice.json from
+   create_speech with word timestamps: writes `stage/timeline.js` and WORK/timeline.json).
+4. **Picture, per size:** `FMT=916|45|11|169|23 node tools/parity-game/render.js tools/parity-game/stage OUT 6`. The titles, boards and cards sit
+   on one 1080x1920 plane that `FMTS` in game.js scales and places per size; the footage is framed per size around its subject (`CROP`), the
+   ring follows the ball in every size; 16:9 puts the footage in a framed panel over a blurred copy, with the words beside it, and its split
+   screen side by side; the panel sits in the middle during the live action (no words beside it yet) and glides left in the
+   last 0.7 s before the freeze (`slide()` in game.js), so the opening never leaves the right side empty. `window.QA()` lists any text that leaves its box or the frame, or two text blocks that overlap: check every size
+   (a moment list and a Playwright loop, as in the 18 Dec session) before a render.
+5. **Sound:** `python3 tools/parity-game/mix.py WORK` (voice bus with warmth and presence; the bed, music plus crowd plus the shots' sound,
+   ducks under the voice by itself; accents on top; -15 LUFS, true peak -1; `STEMS=1` also writes the voice and the bed alone: every line was
+   7.5 to 23.6 dB above the bed on 18 Dec).
+6. **Encode:** `ffmpeg -framerate 30 -i OUT/f%05d.jpg -i WORK/mix.wav -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart ...`.
 
-**Kept privately** (R2 bucket `prenet-media`, folder `parity-game/`): the key frames (`keys/`), the seven shots (`shots/`, s1 is the unused
-test) and the music, so a re-edit costs no credits. Effects are re-found with search_audio_sounds (ids in mix.py's names: buzzer
-fa2bd3a7b20a676c, stadium 6ae21a8949c9bce2, cheer 70894df777ac4a9c, burst 380346728d423751, boom 6b74643ad8f504d5, whoomp 37c3003d3a91b71d,
-clank 0093df177df26887, swish df8c73ce46972f98, pop 4558aa1365870399, beep af9279e37cb2908c, sweep 498dc33e29e88b11, rewind 6b03a847ef81df8d).
+**Kept privately** (R2 bucket `prenet-media`, folder `parity-game/`): the key frames, the shots, the music, and both narration takes with
+their word timings (`voice/2026-12-18-narration-v1.*` and `-v2.*`), so any re-edit costs no credits.
 
-**Credits:** 115 in all (1,162 to 1,047 on 18 Dec 2026): 12 for the key frames, 87 for the three Kling shots, the rest HeyGen Video 1.
+**Credits:** 115 for the first cut (12 key frames, 87 for the three Kling shots, the rest HeyGen Video 1), then two V3 voice requests for
+the narration (the first was replaced the same day by the richer script).

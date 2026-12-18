@@ -1,0 +1,95 @@
+"""The narrated cut's timeline: python3 tools/parity-game/timeline.py WORK
+Reads WORK/voice.json (HeyGen create_speech with word timestamps, MTG Master Voice V3, pitch -1.5, one request) and writes
+stage/timeline.js (window.TT: every cue of the picture) and WORK/timeline.json (the same, plus where each narration line sits, for mix.py).
+
+The first 9.4 s stay locked to the music (the freeze on its silence, the big hit on "But not everybody sees the market"); after the hit
+the narration leads: each board, total, ending, message and the call to action appears on the word that names it."""
+import json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+W = os.path.abspath(sys.argv[1])
+PARAS = [  # the script without its delivery tags, one line per narration paragraph (v2, MTG 18 Dec 2026: Parity's own story, Papi named)
+    'Panama City. Final second. Number eleven rises, and lets it fly!',
+    'The clock hits zero! The ball is in the air. Thousands of fans, all hoping for one outcome.',
+    'And Papi? Papi is cheering for Panama.',
+    "But there's another game being played, entirely.",
+    'Everybody sees the game.',
+    'But not everybody, sees the market.',
+    "On a prediction market, people buy YES or NO on real events. The price is the crowd's best guess. And the side that turns out right, pays one dollar.",
+    'But across prediction markets, the same event can be priced differently. On one platform, YES costs forty one cents. On another, NO costs fifty five cents.',
+    "Together, that's ninety six cents. And one of them pays a full dollar. That's the gap.",
+    'Shot goes in? YES pays one dollar.',
+    'Shot misses? NO pays one dollar.',
+    "If both positions are executed, and the contracts settle as expected, it doesn't matter whether the shot goes in, or misses.",
+    'The opportunity lies in the difference between the prices. Not in the outcome of the game.',
+    "But gaps like this can close in milliseconds. Finding them, filtering out the false ones, and executing with speed and precision. That's where Parity's technology comes into play.",
+    'So let the fans predict the outcome. Let the AI find the inefficiencies.',
+    'And Papi? Papi can enjoy the game.',
+    'Same event. Two prices. Parity finds the gap. Ask the person who shared this video for your invitation.',
+    'Everybody sees the game. Now, you see the market.',
+]
+TAGS = {'excited', 'deep', 'voice', 'serious', 'warm'}
+norm = lambda s: re.sub(r"[^a-z0-9']", '', s.lower())
+words = json.load(open(os.path.join(W, 'voice.json')))['original_words'][4:]          # the first four are "like a sports commentator"
+words = [w for w in words if norm(w['text']) not in TAGS]
+P, i = [], 0
+for line in PARAS:
+    out = []
+    for want in line.split():
+        w = words[i]; i += 1
+        assert norm(w['text']) == norm(want), (want, w['text'])
+        out.append((w['start_time'], w['end_time'], norm(want)))
+    P.append(out)
+assert i == len(words), 'unmatched narration words'
+start = lambda p: P[p][0][0]
+end = lambda p: P[p][-1][1]
+rel = lambda p, word, n=1: [s for s, e, x in P[p] if x == word][n - 1] - start(p)   # a word's time inside its line
+dur = lambda p: end(p) - start(p)
+
+V, T = [], {}
+def put(p, at, a=None, b=None):                     # place line p (or words a..b of it) at timeline time `at`
+    s = P[p][a or 0][0]; e = P[p][(b if b is not None else len(P[p])) - 1][1]
+    V.append({'src': round(s - 0.08, 3), 'dur': round(e - s + 0.3, 3), 'at': round(at - 0.08, 3)})
+    return at + (e - s)
+
+RATE_A = 0.866                                      # the release in gentle slow motion
+T['A_RATE'] = RATE_A; T['BUZZ'] = 4.10 / RATE_A; T['B'] = 4.83 / RATE_A
+e = put(0, 0.25, 0, 2); e = put(0, e + 0.22, 2, 4); e = put(0, e + 0.22, 4, None)    # "Panama City." "Final second." "Number eleven ..."
+assert e < T['BUZZ'] + 0.05, ('the first line runs into the buzzer', e)
+t2 = T['BUZZ'] + 0.12; put(1, t2)                   # the clock hits zero (shot a), the ball is in the air (s1), thousands of fans (b)
+T['S1C'] = T['B']; T['BC'] = t2 + rel(1, 'thousands') - 0.15
+T['P3'] = t2 + dur(1) + 0.35; put(2, T['P3']); T['PAPI1'] = T['P3'] + rel(2, 'papi', 2) - 0.1
+T['C'] = T['P3'] + dur(2) + 0.35; put(3, T['C'] + 0.1)   # the ball slows into the freeze under "another game being played, entirely"
+T['FZ'] = round(T['C'] + 0.1 + dur(3) + 0.35, 3)
+T['HIT'] = T['FZ'] + 1.68                           # the music: silence at 20.75, hit at 22.43
+T['MUSIC_OFF'] = 20.75 - T['FZ']
+put(4, T['FZ'] + 0.15)
+assert T['FZ'] + 0.15 + dur(4) < T['HIT'] + 0.12, 'line 5 runs past the hit'
+T['T2A'] = T['HIT'] + 0.05; put(5, T['T2A']); T['T2B'] = T['T2A'] + rel(5, 'sees')
+T['PM'] = T['T2A'] + dur(5) + 0.45; put(6, T['PM'])     # what a prediction market is
+T['PM1'] = T['PM'] + rel(6, 'people'); T['PM2'] = T['PM'] + rel(6, 'price'); T['PM3'] = T['PM'] + rel(6, 'side')
+T['BD'] = T['PM'] + dur(6) + 0.45; put(7, T['BD']); T['BA'] = T['BD'] + rel(7, 'on', 1); T['BB'] = T['BD'] + rel(7, 'on', 2)
+T['S1'] = T['BD'] + dur(7) + 0.35; put(8, T['S1']); T['S2'] = T['S1'] + rel(8, 'and'); T['S3'] = T['S1'] + rel(8, "that's", 2)
+T['IN'] = T['S1'] + dur(8) + 0.55
+put(9, T['IN'] + 0.4); T['PAYIN'] = T['IN'] + 0.4 + rel(9, 'yes')
+T['F'] = T['IN'] + 1.75
+T['REW'] = max(T['F'] + 0.58, T['IN'] + 0.4 + dur(9) + 0.15)
+T['MISS'] = T['REW'] + 0.55
+put(10, T['MISS'] + 0.45); T['PAYMISS'] = T['MISS'] + 0.45 + rel(10, 'no')
+T['SPLIT'] = T['MISS'] + 0.45 + dur(10) + 0.3
+T['DIM'] = T['SPLIT'] + 1.2
+put(11, T['DIM'] + 0.1)
+T['M1'] = T['DIM'] + 0.1 + dur(11) + 0.45; put(12, T['M1'] + 0.15); T['M1B'] = T['M1'] + 0.15 + rel(12, 'not')
+T['M2'] = T['M1'] + 0.15 + dur(12) + 0.45; put(13, T['M2'] + 0.15); m2 = T['M2'] + 0.15
+T['M2B'] = m2 + rel(13, "that's"); T['STEP1'] = m2 + rel(13, 'finding'); T['STEP2'] = m2 + rel(13, 'filtering'); T['STEP3'] = m2 + rel(13, 'executing')
+T['SCAN'] = T['STEP1']; T['FOUND'] = T['STEP1'] + 0.7; T['CLOSE'] = T['STEP3'] + 1.1
+T['E'] = m2 + dur(13) + 0.45; put(14, T['E'] + 0.2); T['M3B'] = T['E'] + 0.2 + rel(14, 'let', 2)
+T['M4'] = T['E'] + 0.2 + dur(14) + 0.4; put(15, T['M4']); T['PAPI2'] = T['M4'] + rel(15, 'papi', 2) - 0.1
+T['END'] = T['M4'] + dur(15) + 0.5
+put(16, T['END'] + 0.55); T['TAG'] = T['END'] + 0.55; T['TAG2'] = T['TAG'] + rel(16, 'parity'); T['CTA'] = T['TAG'] + rel(16, 'ask')
+T['FIN'] = T['TAG'] + dur(16) + 0.45; put(17, T['FIN']); T['NOW'] = T['FIN'] + rel(17, 'now')
+T['TOTAL'] = round(T['FIN'] + dur(17) + 3.6, 2)      # the call to action stays on screen after the last word (MTG, 18 Dec 2026)
+T = {k: round(v, 3) for k, v in T.items()}
+open(os.path.join(HERE, 'stage', 'timeline.js'), 'w').write('window.TT = ' + json.dumps(T) + ';\n')
+json.dump({'T': T, 'voice': V}, open(os.path.join(W, 'timeline.json'), 'w'), indent=1)
+print(json.dumps(T))

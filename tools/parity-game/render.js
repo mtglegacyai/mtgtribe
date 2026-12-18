@@ -1,16 +1,17 @@
-// Renders the stage (stage.html + game.js) frame by frame: node render.js STAGE_DIR OUT_DIR [WORKERS=6] [T0] [T1] [STEP]
+// Renders the stage (stage.html + game.js) frame by frame: FMT=916|45|23|11|169 node render.js STAGE_DIR OUT_DIR [WORKERS=6] [T0] [T1] [STEP]
 // STAGE_DIR holds stage.html, data.js (from prep.py) and game.js.
 // Writes OUT_DIR/fNNNNN.jpg at 30 fps (or only the times T0..T1 every STEP seconds, for checks) and OUT_DIR/sfx.json.
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const [, , DIR, OUT, W0, T0, T1, STEP] = process.argv;
-const WORKERS = +(W0 || 6), FPS = 30;
+const WORKERS = +(W0 || 6), FPS = 30, FMT = process.env.FMT || '916';
+const SIZE = { 916: [1080, 1920], 45: [1080, 1350], 23: [1000, 1500], 11: [1080, 1080], 169: [1920, 1080] }[FMT];
 fs.mkdirSync(OUT, { recursive: true });
 (async () => {
   const b = await chromium.launch(process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {});
   const open = async () => {
-    const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+    const p = await b.newPage({ viewport: { width: SIZE[0], height: SIZE[1] }, deviceScaleFactor: 1 });
     p.on('pageerror', e => console.error('pageerror', e.message));
-    await p.goto('file://' + path.resolve(DIR, 'stage.html'));
+    await p.goto('file://' + path.resolve(DIR, 'stage.html') + '?f=' + FMT);
     await p.evaluate(() => window.READY); await p.waitForTimeout(400);
     return p;
   };

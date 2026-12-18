@@ -274,6 +274,14 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   (never box-shadow or filter in a loop); the player's CSS is inlined (`PLAYER_CSS`), cover widths 640/768/960/1280. Results live: Lighthouse mobile
   100/100/100/100, 111 KB, blocking time 60 ms (was 200), phone scrolling half the work it was. Measure with a phone viewport and the CPU slowed 4x
   (CDP `Emulation.setCPUThrottlingRate`, `Performance.getMetrics`) before and after any change to motion. The other sites are next, when MTG says.
+- **Standalone copies for other people (MTG, 18 Dec 2026: a friend asked for the page's HTML files via GitHub; "Yes, make the standalone copy with
+  his invitation link"):** `python3 parity/_build/standalone.py <slug> [out_dir]` with `parity/_build/copies/<slug>.json` (name, 12 letters or less;
+  ref, their parity.club/join?ref= link; whatsapp, digits with country code; optional photo and site) writes a folder that works on any host on its
+  own (default `/home/user/parity-<slug>`, about 84 MB with the videos; it becomes its own repository, never part of this one): their link on every
+  Join button, their name and initial or photo, their WhatsApp on every help button, the neutral proof of payment video, a link preview with their
+  name, noindex and no structured data, canonical, keywords or sitemap, MTG's code notes removed (terser), a README with the GitHub Pages steps.
+  It stops if anything of MTG is left. On phones the top bar shows only their initial or photo where the name would cover the word Parity
+  (measured per name). Build MTG's page first: the copy is made from `parity/index.html`. Demos: `_demo.json`, `_demo-long.json`.
 - **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,

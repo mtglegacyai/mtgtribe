@@ -40,8 +40,9 @@ MIN = '$1,000'                                             # MTG: "the minimum t
 # Commission eligibility (MTG, 17 Dec 2026, Parity's notice "PARITY | READY WHEN YOU ARE."): commissions from your personal referral link need a
 # minimum TRADING BALANCE of $1,000 in your own Parity account; registering and sharing the link alone does not qualify. Section #eligible, FAQ.
 ELIG = '$1,000'
-# Parity's "Everybody sees the game" card for section 01 (18 Dec 2026): built, waiting for MTG's OK to publish. True puts it on the page.
-GAME_CARD = False
+# Parity's "Everybody sees the game" card for section 01 (18 Dec 2026; MTG: "Put the Everybody Sees The Game card live", the same day).
+# False takes it off the page.
+GAME_CARD = True
 # Timing (MTG, 18 Dec 2026, Parity Essentials "TIMING IS EVERYTHING."): every trading cycle is posted, trades, results; funds trade the day after
 # they are posted, results (with any resulting profits available to withdraw) the day after that; the 7 PM Panama cutoff for new deposits;
 # up to 24 hours to post. Trading cycles run 12:01 AM to 11:59 PM Panama time (UTC-5). Section #timing, drawn in code, no picture.

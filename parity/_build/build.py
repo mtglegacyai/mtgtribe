@@ -31,7 +31,7 @@ WA = 'https://wa.me/' + WA_NUM + '?text=' + urllib.parse.quote("Hi MTG, I'm on y
 LOCAL = os.environ.get('PARITY_LOCAL') == '1'
 MEDIA = '/parity/media/' if LOCAL else 'https://media.mtgtribe.com/parity/media/'
 PUBLISHED = '2026-12-15'
-MODIFIED = '2026-12-17'
+MODIFIED = '2026-12-18'
 UPLOADED = '2026-12-15T09:00:00+02:00'
 PRIVACY = 'https://www.musathegiant.com/privacy-policy.html'
 MIN = '$1,000'                                             # MTG: "the minimum to get started with Parity is $1,000"
@@ -40,6 +40,17 @@ MIN = '$1,000'                                             # MTG: "the minimum t
 # Commission eligibility (MTG, 17 Dec 2026, Parity's notice "PARITY | READY WHEN YOU ARE."): commissions from your personal referral link need a
 # minimum TRADING BALANCE of $1,000 in your own Parity account; registering and sharing the link alone does not qualify. Section #eligible, FAQ.
 ELIG = '$1,000'
+# Timing (MTG, 18 Dec 2026, Parity Essentials "TIMING IS EVERYTHING."): every trading cycle is posted, trades, results; funds trade the day after
+# they are posted, results (with any resulting profits available to withdraw) the day after that; the 7 PM Panama cutoff for new deposits;
+# up to 24 hours to post. Trading cycles run 12:01 AM to 11:59 PM Panama time (UTC-5). Section #timing, drawn in code, no picture.
+TIMING = [
+ ('Automatic Compounding', 'Profits posted on Monday are compounded and trade on Tuesday.',
+  [('Mon', 'post', 'Profits Posted'), ('Tue', 'trade', 'Funds Trade'), ('Wed', 'res', 'Results Posted'), ('Thu', '', '')]),
+ ('New Deposit, Before 7 PM', 'Generally posted the same day.',
+  [('Mon', 'post', 'Sent & Posted'), ('Tue', 'trade', 'Funds Trade'), ('Wed', 'res', 'Results Posted'), ('Thu', '', '')]),
+ ('New Deposit, After 7 PM', 'Example: sent at 11 PM on Monday.',
+  [('Mon', 'sent', 'Sent 11 PM'), ('Tue', 'post', 'Deposit Posted'), ('Wed', 'trade', 'Funds Trade'), ('Thu', 'res', 'Results Posted')]),
+]
 RISE = 'between $5,000 and $10,000'                        # in sentences: "expected to rise to between $5,000 and $10,000"
 RISE_PILL = '$5,000 To $10,000'                            # on the gold pills
 LOGIN = 'https://parity.club/account'                      # MTG, 15 Dec 2026: "so that those who already have accounts can login directly"
@@ -80,6 +91,9 @@ ICONS = {
  'radio': '<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/>',
  'lock': '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
  'plus': '<path d="M5 12h14"/><path d="M12 5v14"/>',
+ 'calendar': '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+ 'chart': '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+ 'globe': '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
  'receipt': '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
  'hash': '<path d="M4 9h16"/><path d="M4 15h16"/><path d="M10 3 8 21"/><path d="M16 3l-2 18"/>',
  'chev': '<path d="m6 9 6 6 6-6"/>',
@@ -187,7 +201,7 @@ DESC = ('What is Parity Arbitrage (Parity Club)? AI built to spot price gaps bet
 KEYWORDS = ['Parity Arbitrage', 'Parity Club', 'parity.club', 'what is Parity Arbitrage', 'how does Parity Arbitrage work', 'how to join Parity Arbitrage',
             'Parity Arbitrage sign up', 'Parity Arbitrage invitation link', 'Parity Arbitrage minimum deposit', 'Parity Arbitrage $1,000',
             'Parity Arbitrage withdrawal', 'Parity Arbitrage fees', 'Parity Arbitrage USDT deposit', 'Parity deposit verification', 'Parity transaction hash', 'Parity proof of payment', 'Parity Arbitrage 90 day hold',
-            'prediction market arbitrage vs crypto trading', 'Parity Arbitrage $10,000', 'Parity Arbitrage compensation plan', 'Parity commission eligibility', 'Parity minimum trading balance', 'Parity referral commission requirements', 'Parity comp plan', 'Parity referral bonus', 'Parity Arbitrage 2FA', 'Parity Arbitrage login', 'parity.club account', 'Parity Arbitrage $5,000', 'Parity Panama Leaders Summit', 'prediction market arbitrage', 'Polymarket Kalshi arbitrage',
+            'prediction market arbitrage vs crypto trading', 'Parity Arbitrage $10,000', 'Parity Arbitrage compensation plan', 'Parity commission eligibility', 'Parity deposit posting time', 'Parity trading cycle', 'Parity 7 PM cutoff', 'Parity Panama time', 'when do Parity results post', 'Parity automatic compounding', 'Parity minimum trading balance', 'Parity referral commission requirements', 'Parity comp plan', 'Parity referral bonus', 'Parity Arbitrage 2FA', 'Parity Arbitrage login', 'parity.club account', 'Parity Arbitrage $5,000', 'Parity Panama Leaders Summit', 'prediction market arbitrage', 'Polymarket Kalshi arbitrage',
             'AI arbitrage platform', 'cross-platform arbitrage', 'JD Osorio', 'Eduardo Castillo', 'MTG']
 OG_T = 'Same event. Two prices. Parity finds the gap.'
 OG_D = 'Not crypto trading. Start with $1,000 today: the minimum is expected to rise to $5,000 to $10,000.'
@@ -252,6 +266,11 @@ FAQ = [
   "90-day hold: taking trading funds out in that window costs an extra 5% (6% in total), and after 90 days there is no early charge. "
   "Commissions can be withdrawn any time, with no minimum."),
  ('How do I submit my proof of payment?', PROOF_TEXT),
+ ('When will my deposit show, and when does it start trading?',
+  "Deposits sent before 7 PM Panama time are generally posted to your dashboard the same day; after 7 PM, typically the next day. Posting can take "
+  "up to 24 hours, though it is usually much sooner. Funds start trading the day after they are posted, and results, with any resulting profits "
+  "available to withdraw, are reported the day after that. Example: a deposit sent at 11 PM on Monday is typically posted on Tuesday, trades on "
+  "Wednesday, and its results are reported on Thursday. Trading cycles run from 12:01 AM to 11:59 PM each day, Panama time (UTC-5)."),
  ('I already have an account. Where do I log in?',
   "Tap Log In at the top of this page: it opens your Parity account at parity.club/account in a new tab."),
  ('Is Parity crypto trading?',
@@ -284,7 +303,9 @@ def page():
     tape = ''.join(f'<span class="tk"><b>{n}</b><em>{p}</em><i class="{d}">{"&#9650;" if d == "up" else "&#9660;"}{c}</i></span>' for n, p, d, c in TAPE)
     tiles = [('play', 'Watch The Video', 'type="button" data-watch'), ('scale', 'How It Works', 'href="#how"'), ('zap', 'Not Crypto Trading', 'href="#diff"'),
              ('clock', 'Why Now', 'href="#now"'), ('steps', '3 Simple Steps', 'href="#start"'), ('file', 'The Terms', 'href="#terms"'),
-             ('shield', 'Secure With 2FA', 'type="button" data-play="twofa"'), ('net', 'Comp Plan', 'href="#plan"'), ('help', 'Quick Answers', 'href="#faq"')]
+             ('shield', 'Secure With 2FA', 'type="button" data-play="twofa"'), ('receipt', 'Proof Of Payment', 'type="button" data-play="proof"'),
+             ('calendar', 'Timing Is Everything', 'href="#timing"'), ('net', 'Comp Plan', 'href="#plan"'), ('coins', 'Who Earns Commissions', 'href="#eligible"'),
+             ('help', 'Quick Answers', 'href="#faq"')]
     def tile(i, icon, label, attrs):
         tag = 'button' if attrs.startswith('type=') else 'a'
         return f'<{tag} class="dt" {attrs} style="--i:{i}">{ic(icon)}<span>{label}</span></{tag}>'
@@ -300,6 +321,10 @@ def page():
                                                 for l, t in zip('abc', PROOF_STEPS)) + '</ol>')
     vs_no = ''.join(f'<li>{ic("x")}<span>{t}</span></li>' for t in VS_NO)
     vs_yes = ''.join(f'<li>{ic("check")}<span>{t}</span></li>' for t in VS_YES)
+    tracks = ''.join(f'<div class="tmr" style="--r:{r}"><p class="tml"><b>{esc(lab)}</b><small>{esc(sub)}</small></p><ol class="tmd">'
+                     + ''.join(f'<li class="{k or "off"}" style="--d:{i}"><span class="dn">{d}</span><span class="dx">{esc(x) if x else "&nbsp;"}</span></li>'
+                               if k else f'<li class="off" aria-hidden="true"><span class="dn">{d}</span></li>' for i, (d, k, x) in enumerate(days))
+                     + '</ol></div>' for r, (lab, sub, days) in enumerate(TIMING))
     terms = ''.join(f'<li>{ic(i)}<span><b>{esc(t)}</b>{esc(x)}</span></li>' for i, t, x in TERMS)
     levels = ''.join(f'<li class="l{n}"><span class="lnum">{n}</span><span class="lt"><b>Level {n}</b><span>{esc(who)}</span></span>'
                      f'<b class="lpc" data-to="{v}" data-suf="%">{pc}</b><span class="lb" aria-hidden="true"><i style="--w:{v / 9 * 100:.1f}%"></i></span></li>'
@@ -409,8 +434,29 @@ def page():
   <p class="tsrc">From Parity's program materials, December 2026. Parity may change its terms.</p></div>
 </section>
 
+<section class="sec" id="timing" aria-labelledby="h-timing">
+ <p class="eb rv"><span>05</span>Parity Essentials</p>
+ <h2 id="h-timing" class="rv">Timing Is Everything</h2>
+ <p class="sub rv">Every trading cycle has three stages. Here is when your deposit, your trading and your results show in your dashboard.</p>
+ <ol class="cyc rv" aria-label="The three stages of every trading cycle">
+  <li class="post"><span class="cn">1</span>{ic('wallet')}<b>Funds Are Posted</b><small>Your deposit or your profits land in your dashboard</small></li>
+  <li class="trade"><span class="cn">2</span>{ic('trend')}<b>Funds Trade</b><small>The day after they are posted</small></li>
+  <li class="res"><span class="cn">3</span>{ic('chart')}<b>Results Are Reported</b><small>The day after that, with any resulting profits available to withdraw</small></li>
+ </ol>
+ <div class="tmx rv">
+  <p class="tmh" aria-hidden="true"><span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span></p>{tracks}
+ </div>
+ <div class="cut rv">
+  <p class="cutk">{ic('clock')}<b>The Daily Cutoff: 7 PM Panama Time</b></p>
+  <p>New deposits sent <b>before 7 PM</b> are generally posted the same day; <b>after 7 PM</b>, typically the next day. Posting can take up to 24 hours, though it is usually much sooner.</p>
+  <p class="yt" id="yourtime" hidden>{ic('globe')}<span>On your clock, the 7 PM cutoff is <b data-cut></b>.</span></p>
+ </div>
+ <p class="rule rv"><b>The principle is simple:</b> funds trade the day after they are posted. Results, and any resulting profits available to withdraw, are reported the day after that.</p>
+ <p class="tsrc rv">From Parity's "Timing Is Everything" guide, December 2026. Examples. Trading cycles run from 12:01 AM to 11:59 PM each calendar day, Panama time (UTC-5), the same clock as Panama City, Bogotá, Lima, Quito and New York in standard time. Withdrawals are subject to platform terms and processing times.</p>
+</section>
+
 <section class="sec" id="plan" aria-labelledby="h-plan">
- <p class="eb rv"><span>05</span>For Builders</p>
+ <p class="eb rv"><span>06</span>For Builders</p>
  <h2 id="h-plan" class="rv">The Compensation Plan, Plain And Simple</h2>
  <p class="sub rv">Building a team is optional: you can take part without inviting anyone. If you do share Parity, a simple 3&#8209;level plan pays referral bonuses <b>daily</b>, calculated on your team's daily income.</p>
  <div class="comp rv" id="compviz">
@@ -440,7 +486,7 @@ def page():
 </section>
 
 <section class="sec" id="faq" aria-labelledby="h-faq">
- <p class="eb rv"><span>06</span>Questions</p>
+ <p class="eb rv"><span>07</span>Questions</p>
  <h2 id="h-faq" class="rv">Quick Answers</h2>
  <div class="faq">{faq}</div>
 </section>
@@ -536,7 +582,7 @@ def jsonld():
                    "Building a team is optional; the compensation plan pays referral bonuses daily on 3 levels (9%, 4% and 2% of the referrals' daily income), "
                    f"and commissions from a member's personal referral link need a minimum trading balance of {ELIG} in their own account (registering and sharing the link alone does not qualify). Terms: creating an account is free (no joining or monthly fee); deposits in USDT or USDC "
                    "on ERC20 or BEP20 with no deposit fee; withdrawals in up to 48 hours with a 1% fee; a 90-day hold on each deposit (an extra 5% for early "
-                   "withdrawal of trading funds, 6% in total); commissions can be withdrawn any time. Parity joins "
+                   "withdrawal of trading funds, 6% in total); commissions can be withdrawn any time. Timing: funds trade the day after they are posted to the dashboard, and results are reported the day after that; new deposits sent before 7 PM Panama time (UTC-5) are generally posted the same day, after the cutoff typically the next day. Parity joins "
                    "by personal invitation and is in pre-launch until about 15 February 2027. Trading and arbitrage involve risk; returns are not guaranteed."),
       'about': [parity, {'@type': 'Thing', 'name': 'Prediction market', 'sameAs': wiki('Prediction_market')},
                 {'@type': 'Thing', 'name': 'Arbitrage', 'sameAs': wiki('Arbitrage')}],

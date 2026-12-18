@@ -245,6 +245,16 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   personal referral link need a minimum **trading balance** of $1,000 in your own Parity account (`ELIG`); registering and sharing alone does not qualify.
   The card "Ready When You Are." (`#eligible`) under the comp plan (the rule, Funded vs Registered And Sharing Only, go to Funds, Watch How To Deposit),
   FAQ "Do I earn commissions just by sharing my link?", and every "team commissions from $1,000 in trading volume" now says trading balance.
+- **Timing Is Everything (MTG, 18 Dec 2026, Parity Essentials: "create a beautiful section where it will flow smoothly with the other sections";
+  "Publish when done"):** section 05 `#timing` between the 3 steps and the comp plan (now 06; FAQ 07): the three stages (Posted, Trades, Results),
+  three day tracks drawn in code (`TIMING`: Automatic Compounding; New Deposit Before 7 PM; After 7 PM, one day later), the 7 PM Panama cutoff with
+  the visitor's own clock (parity.js: 00:00 UTC, Panama keeps UTC-5 all year), the principle line, Parity's source line. FAQ "When will my deposit
+  show, and when does it start trading?". The menu has 12 tiles (Proof Of Payment, Timing Is Everything, Who Earns Commissions added).
+- **Explainer videos for this page (MTG, 18 Dec 2026: "we will start making explainer videos soon to make longer sections shorter and easier to
+  understand, we will use my voice, but not my name, music, or signature ... so that it will be easier to clone this page and sell copies later on
+  to the other builders"):** Parity explainers use MTG Master Voice V3 but never say MTG's name, never carry his theme song, his signature ending,
+  his logo, his address or his socials: neutral, so they work unchanged on every builder's copy. Each one replaces a long section with a short
+  line and a play button. The proof of payment tutorial (15 Dec) still carries his name and ending: a neutral cut is needed before the page is cloned.
 - **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,

@@ -59,6 +59,9 @@ is about 2.5 dB hotter, this keeps the approved voice-to-arena balance). Leo's c
 t; without it "slash Parity" was heard as "slash parody"). His slower first line makes the opening slow motion 0.74 (`RATE_A` adapts), and his longer
 "Everybody sees the game." holds the music's quiet break 1.55 s longer (mix.py bridges it with soft pieces of the tail, never the hit). 2:02 in his
 voice. **Approved and live on MTG's page the same day** ("Approved, put Leo's version live"): `parity/media/parity-everybody-sees-the-game-leo-9x16*.mp4`.
+Every other cut followed in Leo's voice the same day (no new credits): the neutral five sizes (1:57, `parity-everybody-sees-the-game-<size>.mp4`,
+the copies' `-9x16-720p` and `-16x9-720p`), MTG's horizontal cut (`-mtg-1080p.mp4`, `-mtg.mp4`, 2:02) and the TikTok cut (`-tiktok-9x16.mp4`, 1:58).
+The `-mtg-9x16*` files are the earlier MTG Master Voice V3 page version, kept, no longer live.
 
 ## The story (cues in `stage/timeline.js`, from `timeline.py`)
 

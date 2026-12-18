@@ -15,7 +15,8 @@
   const lerp = (a, b, u) => a + (b - a) * u;
 
   const VARIANT = new URLSearchParams(location.search).get('v') || '';   // 'mtg': MTG's own cut, his address on the button (timeline-mtg.js)
-  const T = new Proxy(VARIANT === 'mtg' ? window.TT_MTG : window.TT, { get: (o, k) => {        // a missing cue stops the render (18 Dec: a lost T2B hid a title line silently)
+  const OWN = VARIANT === 'mtg' || VARIANT === 'tiktok';   // MTG's own end card; 'tiktok': Link In Bio instead of his address (TikTok's rules)
+  const T = new Proxy(VARIANT === 'mtg' ? window.TT_MTG : VARIANT === 'tiktok' ? window.TT_TIKTOK : window.TT, { get: (o, k) => {        // a missing cue stops the render (18 Dec: a lost T2B hid a title line silently)
     if (typeof k === 'string' && /^[A-Z]/.test(k) && !(k in o)) throw new Error('timeline.js has no cue ' + k); return o[k]; } });
   const FZSRC = 0.2, BALL = { x: 440, y: 850 }, BALLD = 260;
   const CROP = { a: 820, b: 760, c: 1000, d: 1000, e: 1150, f: 800, a2: 700, s1: 700 };
@@ -40,7 +41,7 @@
   document.body.style.width = FM.W + 'px'; document.body.style.height = FM.H + 'px';
   px($('stage'), 0, 0, FM.W, FM.H); px($('view'), V.x, V.y, V.w, V.h); px($('panel'), V.x, V.y, V.w, V.h);
   $('ui').style.transform = `translate(${UX}px,${UY}px) scale(${UK})`;
-  const EP = VARIANT === 'mtg' ? FM.endm : FM.end;   // MTG's end card is taller (four fingers around the button): its own fit per size
+  const EP = OWN ? FM.endm : FM.end;   // MTG's end card is taller (four fingers around the button): its own fit per size
   $('endui').style.transform = `translate(${EP[1]}px,${EP[2]}px) scale(${EP[0]})`;
   const bug = $('bug'); px(bug, FM.bug[0], FM.bug[1]); bug.style.transform = `scale(${FM.bug[2]})`;
   const HALF = FM.split === 'v'
@@ -126,9 +127,9 @@
   const ba = $('ba'), bb = $('bb'), sum = $('sum'), gap = $('gap');
   const ED = $('endui'), tagE = ED.querySelector('.tag'), finE = ED.querySelector('.fin');
   const FG = [...ED.querySelectorAll('.fg')].map(el => ({ el, d: { up: [0, 1], dn: [0, -1], lt: [1, 0], rt: [-1, 0] }[el.classList[1]] }));   // each one's way to the button
-  if (VARIANT === 'mtg') {                           // MTG, 18 Dec 2026: "put my URL mtgtribe.com/parity ... on the CTA button"
+  if (OWN) {                                        // MTG, 18 Dec 2026: "put my URL mtgtribe.com/parity ... on the CTA button"
     ED.classList.add('mtg'); if (FM.endWide) ED.classList.add('wide');   // 16:9: the landscape card (stage.html), not the tall one scaled down
-    ED.querySelector('.cta').lastChild.textContent = 'mtgtribe.com/parity';
+    ED.querySelector('.cta').lastChild.textContent = VARIANT === 'tiktok' ? 'Link In Bio' : 'mtgtribe.com/parity';
     ED.querySelector('.who').textContent = 'Claim your invitation today';
   }
 
@@ -311,7 +312,7 @@
       finE.style.transform = `translateY(${(1 - fu) * 30}px) scale(${(1 + 0.05 * Math.sin(Math.PI * k(t, T.NOW, T.NOW + 0.5))).toFixed(3)})`;
       finE.querySelector('b').style.opacity = k(t, T.NOW - 0.05, T.NOW + 0.25);
       const cu = eback(k(t, T.CTA - 0.05, T.CTA + 0.3)); cta.style.opacity = k(t, T.CTA - 0.05, T.CTA + 0.1);
-      const punch = VARIANT === 'mtg' ? 0.12 * Math.sin(Math.PI * k(t, T.URL - 0.05, T.URL + 0.4)) : 0;   // his address, on the spoken "MTG"
+      const punch = OWN ? 0.12 * Math.sin(Math.PI * k(t, T.URL - 0.05, T.URL + 0.4)) : 0;   // his address, on the spoken "MTG"
       cta.style.transform = `scale(${(0.85 + 0.15 * cu + punch + (t > T.CTA + 0.5 ? 0.015 * Math.sin((t - T.CTA) * 5) : 0)).toFixed(3)})`;
       rk.style.opacity = k(t, T.CTA + 0.4, T.CTA + 0.7);
       // under the button, on "person"; the BY INVITATION ONLY pill stamps in on "invitation"; a shine crosses the button every 2.4 s
@@ -319,11 +320,11 @@
       const hu = eo(k(t, T.WHO - 0.05, T.WHO + 0.3)); who.style.opacity = hu; who.style.transform = `translateY(${(1 - hu) * 24}px)`;
       const iu = eback(k(t, T.INV - 0.05, T.INV + 0.28)); inv.style.opacity = k(t, T.INV - 0.05, T.INV + 0.08);
       inv.style.transform = `scale(${(1.35 - 0.35 * iu).toFixed(3)})`;
-      const ph = VARIANT === 'mtg' && t > T.GO ? ((t - T.GO) % 1.6) / 0.7 : t > T.CTA + 0.7 ? ((t - T.CTA - 0.7) % 2.4) / 0.85 : 2;
+      const ph = OWN && t > T.GO ? ((t - T.GO) % 1.6) / 0.7 : t > T.CTA + 0.7 ? ((t - T.CTA - 0.7) % 2.4) / 0.85 : 2;
       // the four fingers (MTG: "pointing fingers from all directions, from above, below, left and right"): in on "Go", one after the other,
       // then a steady tap toward the button, a harder one on "MTG"
       FG.forEach(({ el, d }, i) => {
-        if (VARIANT !== 'mtg') return;
+        if (!OWN) return;
         const t0 = T.GO + i * 0.07, u = eback(k(t, t0, t0 + 0.45)), away = (1 - u) * 420;
         const tap = t > t0 + 0.45 ? 12 * Math.max(0, Math.sin((t - t0 - 0.45) * Math.PI * 2 * 1.6)) : 0, hit = 16 * Math.sin(Math.PI * k(t, T.URL - 0.05, T.URL + 0.4));
         const m = tap + hit - away;

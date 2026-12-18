@@ -180,9 +180,10 @@ VIDEOS = {
 # "Everybody Sees The Game" (MTG, 18 Dec 2026: "put my URL mtgtribe.com/parity ... on the CTA button ... the commentator says the strongest call
 # to action ... put it in the section that was actually created for this video ... the horizontal one will look perfect with a beautiful thumbnail").
 # MTG's own cut (his address on the end card, four pointing fingers, the spoken call to action); the neutral cuts are for builders' copies.
-# Kit: tools/parity-game/ (VARIANT=mtg). It plays in place in the laptop of the game card (#v-game).
-VIDEOS['game'] = dict(file='parity-everybody-sees-the-game-mtg.mp4', hd='parity-everybody-sees-the-game-mtg-1080p.mp4', d='1:54', iso='PT1M54S', sec=114,
-   o='h', by='mtg', cover='/parity/img/parity-game-cover-{}.webp', up='2026-12-18T18:00:00+02:00', anchor='#v-game',
+# Kit: tools/parity-game/ (VARIANT=mtg). MTG, the same day, after seeing it live: "Replace the horizontal video with the [vertical one], leave the
+# thumbnail as is, the vertical video looks much better": the 9:16 cut plays in the pop-up phone from the laptop cover of the game card (#v-game).
+VIDEOS['game'] = dict(file='parity-everybody-sees-the-game-mtg-9x16.mp4', hd='parity-everybody-sees-the-game-mtg-9x16-1080p.mp4', d='1:54', iso='PT1M54S', sec=114,
+   o='v', by='mtg', cover='/parity/img/parity-game-cover-{}.webp', poster='/parity/img/parity-game-poster.webp', up='2026-12-18T18:00:00+02:00', anchor='#v-game',
    t='Everybody Sees The Game', bar='Parity · Everybody Sees The Game',
    name='Everybody sees the game, not everybody sees the market: prediction market arbitrage in one basketball shot (1:54)',
    desc=("Parity's own story, told as one basketball shot: everybody sees the game, not everybody sees the market. What a prediction market is, "
@@ -234,7 +235,7 @@ def game_video():
     img = (f'<img src="{a(s640)}" srcset="{a(s640)} 640w, {a(s768)} 768w, {a(s960)} 960w, {a(s1280)} 1280w" sizes="(max-width:980px) 92vw, 700px" width="1280" height="720" '
            'loading="lazy" decoding="async" alt="Everybody sees the game, not everybody sees the market: the ball frozen over the rim at 0.0, '
            'Papi with his popcorn, YES 41 cents and NO 55 cents, together 96 cents, pays $1.00">')
-    btn = (f'<button type="button" class="vplay pulse" data-code="game" data-src="{MEDIA}{v["file"]}" data-src-hd="{MEDIA}{v["hd"]}" '
+    btn = (f'<button type="button" class="vplay pulse" data-play="game" '   # vertical: the laptop cover opens the pop-up phone (standing rule, 17 Nov 2026)
            f'aria-label="{esc("Play: " + v["t"] + " (" + v["d"] + ")")}"><span class="pbtn">{ic("pf")}</span></button>')
     return (f'<figure class="vid mtgp" id="v-game"><div class="pl pl-h"><div class="pl-dev">{bar(v["bar"], v["d"])}<div class="pl-scr">{img}{btn}</div></div>'
             '<i class="pl-deck" aria-hidden="true"><i></i></i></div></figure>')

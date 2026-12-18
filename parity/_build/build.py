@@ -313,17 +313,9 @@ def page():
             f'<p class="dhead">Take Action</p><a class="da wa" {W} style="--i:9">{ic("wa")}<span>WhatsApp MTG</span></a>'
             f'<a class="da li" {L} style="--i:10">{ic("login")}<span>Log In To Parity{NT}</span></a>'
             f'<a class="dgo" {R} style="--i:11"><span>Join Parity Now{NT}</span>{ic("arrow")}</a></nav>')
-    # App navigation (MTG, 18 Dec 2026: "easy to navigate in all directions, up, down, left, and right, section by section ... like a professional,
-    # premium app"): the swipeable section strip under the app bar (phones and tablets), the side rail like the dashboard's (wide screens),
-    # the left and right arrow keys (parity.js). One list for all of them.
-    SECTIONS = [('home', 'Overview', 'top'), ('scale', 'The Gap', 'how'), ('zap', 'Not Trading', 'diff'), ('clock', 'Why Now', 'now'),
-                ('steps', 'Get Started', 'start'), ('calendar', 'Timing', 'timing'), ('net', 'For Builders', 'plan'), ('help', 'Questions', 'faq'),
-                ('userplus', 'Join', 'join')]
-    secnav = ('<nav class="secnav" id="secnav" aria-label="Sections">' +
-              ''.join(f'<a href="#{t}" data-s="{t}">{ic(i)}<span>{l}</span></a>' for i, l, t in SECTIONS) + '</nav>')
-    rail = ('<nav class="rail" aria-label="Sections">' +
-            ''.join(f'<a href="#{t}" data-s="{t}" aria-label="{l}">{ic(i)}<span>{l}</span></a>' for i, l, t in SECTIONS[:-1]) +
-            f'<a class="rj" {R} aria-label="Join Parity Now: opens Parity\'s sign-up page in a new tab">{ic("userplus")}<span>Join Parity Now</span></a></nav>')
+    # App navigation (MTG, 18 Dec 2026): the section strip and the side rail were removed the same day (MTG: "we overdid the navigation ...
+    # the top one that pops up once you start scrolling down is too much ... on bigger screens ... it must be at the bottom"). The bottom
+    # bar is the navigation on every screen size; the left and right arrow keys stay (parity.js).
     dock = (f'<nav class="dock" aria-label="Quick links"><a href="#top" data-k="top" class="on" aria-current="location">{ic("home")}<span>Home</span></a>'
             f'<a href="#how" data-k="how">{ic("scale")}<span>How</span></a>'
             f'<a class="go" {R} aria-label="Join Parity: opens Parity\'s sign-up page in a new tab"><span class="disc">{ic("userplus")}</span><span>Join</span></a>'
@@ -359,11 +351,9 @@ def page():
  <a class="brand" href="#top" aria-label="Parity Arbitrage, back to the top">{mark()}<span class="bn">Parity</span><span class="bt">Arbitrage</span></a>
  <div class="tr"><span class="inv"><img src="{a('/assets/tribe/mtg-face-200.webp')}" width="28" height="28" alt=""><span class="it">Invited By </span><b>MTG</b></span><a class="login" {L}>{ic("login")}<span>Log In</span>{NT}</a><button class="menu-b" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drop">{ic("menu", "i-open")}{ic("x", "i-close")}</button></div>
 </header>
-{secnav}
 </div>
 {drop}
 {dock}
-{rail}
 
 <main id="main">
 <section class="hero" id="top">

@@ -65,6 +65,16 @@ Every other cut followed in Leo's voice the same day (no new credits): the neutr
 the copies' `-9x16-720p` and `-16x9-720p`), MTG's horizontal cut (`-mtg-1080p.mp4`, `-mtg.mp4`, 2:02) and the TikTok cut (`-tiktok-9x16.mp4`, 1:58).
 The `-mtg-9x16*` files are the earlier MTG Master Voice V3 page version, kept, no longer live.
 
+## Leo's voice (MTG, 18 Dec 2026: "Swap the commentator voice with Leo voice, the voice we used for Bitcoin Wealth Leo character")
+
+HeyGen **Leo deep (MTG mascot lion)**, `4ec6a65bf38040b680767204ad759374` (the Bitcoin Wealth presentation's voice: pitch about 98 Hz there, 93 Hz in
+its preview, MFCC match 0.97 against 0.88 for the other Leo), no pitch shift, the same script and tags. Its own WORK (takes in the private bucket,
+`prenet-media/parity-game/voice/leo/`): `patches.json` (its "contracts settle" place, for `fixtake.py`), `mix.json` (`{"voice": 0.74}`: Leo's take
+is about 2.5 dB hotter, this keeps the approved voice-to-arena balance). Leo's call to action needed `<pron ipa="/ˈpærɪtʰiː/">Parity</pron>` (a crisp
+t; without it "slash Parity" was heard as "slash parody"). His slower first line makes the opening slow motion 0.74 (`RATE_A` adapts), and his longer
+"Everybody sees the game." holds the music's quiet break 1.55 s longer (mix.py bridges it with soft pieces of the tail, never the hit). 2:02 in his
+voice. **Approved and live on MTG's page the same day** ("Approved, put Leo's version live"): `parity/media/parity-everybody-sees-the-game-leo-9x16*.mp4`.
+
 ## The story (cues in `stage/timeline.js`, from `timeline.py`)
 
 The narration (one V3 request, `[deep voice]` and `[like a sports commentator]` delivery tags, pitch -1.5, 18 lines) is Parity's own story

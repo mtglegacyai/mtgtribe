@@ -2,7 +2,7 @@
 MTG, 18 Dec 2026: "the horizontal one will look perfect with a beautiful thumbnail". Shows the idea in one glance: the ball frozen over the
 rim at 0.0 (left), Papi relaxed with his popcorn (right), the line in Parity's words on top, the two prices and the gap at the bottom, the
 middle clear for the play button (standing rule, 16 Nov 2026). WORK holds the key frames (khoop.png, krelax.png, kwide-a.png; backed up in the
-private R2 bucket prenet-media, parity-game/keys). Writes parity/img/parity-game-cover-{640,768,960,1280}.webp. No em or en dashes."""
+private R2 bucket prenet-media, parity-game/keys). Writes parity/img/parity-arbitrage-everybody-sees-the-game-cover-{640,768,960,1280}.webp. No em or en dashes."""
 import os, subprocess, sys, tempfile
 from PIL import Image
 
@@ -63,7 +63,7 @@ env = dict(os.environ, NODE_PATH=subprocess.check_output(['npm', 'root', '-g'], 
 subprocess.run(['node', js, hp, op], check=True, env=env)
 im = Image.open(op).convert('RGB')
 for wd in (1280, 960, 768, 640):
-    p = os.path.join(OUT, f'parity-game-cover-{wd}.webp')
+    p = os.path.join(OUT, f'parity-arbitrage-everybody-sees-the-game-cover-{wd}.webp')
     im.resize((wd, wd * 9 // 16), Image.LANCZOS).save(p, 'WEBP', quality=82, method=6)
     print(p, os.path.getsize(p) // 1024, 'KB')
 im.save(os.path.join(tmp, 'full.png')); print(os.path.join(tmp, 'full.png'))

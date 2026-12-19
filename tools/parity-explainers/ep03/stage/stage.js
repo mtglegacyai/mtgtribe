@@ -66,7 +66,9 @@ on('f0', C.P6 - .1, F_OUT, 'pop'); on('fsrc', C.BERN - .1, F_OUT, 'up'); on('fbi
 on('fzer', C.TRIL + .4, F_OUT, 'fade'); on('fstp', C.FORECAST - .2, F_OUT, 'stamp');
 // G: who is behind Parity, then the story so far
 const G1_OUT = C.P8 - GO, G_OUT = C.P9 - GO;
-on('g0', C.P7 - .1, G1_OUT, 'pop'); on('gfc', C.JD - .2, G1_OUT, 'up', { din: .5 });
+on('g0', C.P7 - .1, G1_OUT, 'pop');
+// the answer lands on the question: JD's face (MTG, 19 Dec 2026: "pop up his smiley face ... so that people can see the face of the man behind Parity")
+on('gfc', C.WHO7 + .55, G1_OUT, 'up', { din: .5 }); on('gmono', C.WHO7 + .75, G1_OUT, 'pop', { din: .5 });
 on('gt1', C.MECH - .1, null, 'left'); on('gt2', C.TECH - .1, null, 'left'); on('gbin', C.BINANCE - .3, G1_OUT, 'up');
 on('gtl', C.P8 - .05, G_OUT, 'fade'); on('gs1', C.P8 + .05, null, 'left'); on('gs2', C.AUGUST - .15, null, 'left'); on('gs3', C.OCTOBER - .15, null, 'left');
 on('gchef', C.CHEF - .2, G_OUT, 'pop');

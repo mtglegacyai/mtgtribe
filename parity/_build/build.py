@@ -31,7 +31,7 @@ WA = 'https://wa.me/' + WA_NUM + '?text=' + urllib.parse.quote("Hi MTG, I'm on y
 LOCAL = os.environ.get('PARITY_LOCAL') == '1'
 MEDIA = '/parity/media/' if LOCAL else 'https://media.mtgtribe.com/parity/media/'
 PUBLISHED = '2026-12-15'
-MODIFIED = '2026-12-18'
+MODIFIED = '2026-12-19'
 UPLOADED = '2026-12-15T09:00:00+02:00'
 PRIVACY = 'https://www.musathegiant.com/privacy-policy.html'
 MIN = '$1,000'                                             # MTG: "the minimum to get started with Parity is $1,000"
@@ -149,9 +149,9 @@ VIDEOS = {
    moments=[(0, 'Prediction markets: from niche to $640 billion'), (17, 'Trading real-world events, around the clock'), (28, 'Same event, different prices'),
             (39, 'The idea behind Parity Arbitrage'), (47, 'A simple example: 41 cents plus 55 cents'), (70, 'Simple in theory, complex in execution'),
             (87, "How Parity's technology works"), (108, 'Probability maths and capital management'), (119, 'Not predicting the future')]),
- 'twofa': dict(file='parity-2fa-setup.mp4', hd='parity-2fa-setup-1080p.mp4', d='0:53', iso='PT53S', sec=53, o='v',
+ 'twofa': dict(file='parity-arbitrage-2fa-setup-google-authenticator.mp4', hd='parity-arbitrage-2fa-setup-google-authenticator-1080p.mp4', d='0:53', iso='PT53S', sec=53, o='v',
    t='How To Turn On 2FA On Parity', bar='Parity · 2FA Setup',
-   name='How to turn on 2FA on Parity with Google Authenticator (0:53)',
+   name='Parity Arbitrage 2FA setup: how to turn on 2FA on Parity with Google Authenticator (0:53)',
    desc=("Parity's official 53 second tutorial: download Google Authenticator, log in to Parity, tap Set up 2FA, confirm the email, scan the QR "
          "code or copy the setup key, enter the six-digit code, save your eight backup codes, and turn 2FA on for withdrawals and, if you like, logins."),
    transcript=("Let's secure your Parity account with two-factor authentication. It only takes a minute. First, download Google Authenticator from "
@@ -165,10 +165,10 @@ VIDEOS = {
             (33, 'Enter the six-digit code'), (36, 'Save your eight backup codes'), (42, '2FA on for withdrawals, optional for logins')]),
  # MTG's own tutorial (15 Dec 2026: "a short tutorial video to demonstrate how to send proof of payment ... a similar play button like the one for
  # the 2FA video ... the same button in the FAQ as well"): tools/parity-proof/ (script, stage, voice, mix). It plays in the pop-up phone.
- 'proof': dict(file='parity-proof-of-payment.mp4', hd='parity-proof-of-payment-1080p.mp4', d='2:11', iso='PT2M11S', sec=131, o='v', by='mtg',
-   poster='/parity/img/parity-proof-poster.webp', up='2026-12-15T18:00:00+02:00',
+ 'proof': dict(file='parity-arbitrage-proof-of-payment-deposit-tutorial.mp4', hd='parity-arbitrage-proof-of-payment-deposit-tutorial-1080p.mp4', d='2:11', iso='PT2M11S', sec=131, o='v', by='mtg',
+   poster='/parity/img/parity-arbitrage-proof-of-payment-poster.webp', up='2026-12-15T18:00:00+02:00',
    t='How To Submit Your Proof Of Payment', bar='Parity · Proof Of Payment',
-   name='How to submit your proof of payment on Parity: Amount sent and Transaction hash (2:11)',
+   name='Parity Arbitrage deposit: how to submit your proof of payment on Parity, Amount sent and Transaction hash (2:11)',
    desc=("MTG's 2:11 step-by-step tutorial: tap Funds, accept the deposit conditions with the wallet access button, send USDT or USDC on ERC20 "
          "or BEP20, copy your transaction hash (it starts with 0x; Binance calls it TxID), fill in Amount sent / to send and Transaction hash, "
          "and tap Submit payment for verification. Keep your payment receipt, and do not send a second payment while verification is pending."),
@@ -186,10 +186,10 @@ VIDEOS = {
 # the Bitcoin Wealth presentation's voice; tools/parity-game/README.md, "Leo's voice". 2:02, the same script.
 # the cut for this page (MTG, 19 Dec 2026: "tell the person who is already on my website ... click the button ... register and create their account"):
 # no address, the page's own Join button, register, the $1,000 minimum (tools/parity-game/README.md, "The cut on his page")
-VIDEOS['game'] = dict(file='parity-everybody-sees-the-game-site-9x16.mp4', hd='parity-everybody-sees-the-game-site-9x16-1080p.mp4', d='2:08', iso='PT2M8S', sec=128,
-   o='v', by='mtg', cover='/parity/img/parity-game-cover-{}.webp', poster='/parity/img/parity-game-poster.webp', up='2026-12-18T18:00:00+02:00', anchor='#v-game',
+VIDEOS['game'] = dict(file='parity-arbitrage-everybody-sees-the-game-9x16.mp4', hd='parity-arbitrage-everybody-sees-the-game-9x16-1080p.mp4', d='2:08', iso='PT2M8S', sec=128,
+   o='v', by='mtg', cover='/parity/img/parity-arbitrage-everybody-sees-the-game-cover-{}.webp', poster='/parity/img/parity-arbitrage-everybody-sees-the-game-poster.webp', up='2026-12-18T18:00:00+02:00', anchor='#v-game',
    t='Everybody Sees The Game', bar='Parity · Everybody Sees The Game',
-   name='Everybody sees the game, not everybody sees the market: prediction market arbitrage in one basketball shot (2:08)',
+   name='Parity Arbitrage: everybody sees the game, not everybody sees the market. Prediction market arbitrage in one basketball shot (2:08)',
    desc=("Parity's own story, told as one basketball shot: everybody sees the game, not everybody sees the market. What a prediction market is, "
          "how the same event can be priced differently (YES at 41 cents on one platform, NO at 55 cents on another, 96 cents together for a "
          "contract that pays $1), why the opportunity is the gap between the prices and not the outcome of the game, and Parity's technology: "
@@ -215,10 +215,10 @@ VIDEOS['game'] = dict(file='parity-everybody-sees-the-game-site-9x16.mp4', hd='p
 # Parity explainer 1 (MTG, 19 Dec 2026: "Put explainer 1 live on my Parity page"): "What Is A Prediction Market?" in Leo's voice, the cut for this page
 # (the viewer is already here: "Keep scrolling ... tap any gold Join button to register and create your account", no address). Kit:
 # tools/parity-explainers/ (VAR site). It plays in the pop-up phone from the button at the top of 01 and from its FAQ answer.
-VIDEOS['predict'] = dict(file='parity-what-is-a-prediction-market-site-9x16.mp4', hd='parity-what-is-a-prediction-market-site-9x16-1080p.mp4', d='3:02',
-   iso='PT3M2S', sec=182, o='v', by='mtg', poster='/parity/img/parity-predict-poster.webp', up='2026-12-19T09:00:00+02:00', anchor='#how',
+VIDEOS['predict'] = dict(file='what-is-a-prediction-market-parity-arbitrage-9x16.mp4', hd='what-is-a-prediction-market-parity-arbitrage-9x16-1080p.mp4', d='3:02',
+   iso='PT3M2S', sec=182, o='v', by='mtg', poster='/parity/img/what-is-a-prediction-market-parity-arbitrage-poster.webp', up='2026-12-19T09:00:00+02:00', anchor='#how',
    t='What Is A Prediction Market?', bar='Parity · Prediction Markets 101',
-   name='What is a prediction market? Prediction markets explained simply: Kalshi, Polymarket and the price gap (3:02)',
+   name='What is a prediction market? Prediction markets explained simply: Kalshi, Polymarket and the price gap Parity Arbitrage finds (3:02)',
    desc=("A 3 minute explainer in plain words: on a prediction market people buy and sell YES or NO on real questions about the future. Each side "
          "costs between 0 and 1 dollar, the right answer pays $1.00, and the price is the crowd's best guess: YES at 70 cents means about a 70% chance. "
          "A worked example, what people trade on, the 1988 Iowa Electronic Markets, Kalshi and Polymarket today, and why the same question can carry "
@@ -230,19 +230,19 @@ VIDEOS['predict'] = dict(file='parity-what-is-a-prediction-market-site-9x16.mp4'
 # Parity explainer 3 (MTG, 19 Dec 2026: "identify ... a section ... on my Parity page ... explain that section even much better through a video ...
 # Papi ... react"): "Why Now", the section video for 03 Why Now, Leo narrating, Papi reacting without a word. One cut: this page and builders' copies
 # alike (no MTG, no address: "tap any gold Join button"). Kit: tools/parity-explainers/ep03/. It plays in the pop-up phone from the card at the top of 03.
-VIDEOS['whynow'] = dict(file='parity-why-now-9x16.mp4', hd='parity-why-now-9x16-1080p.mp4', d='2:32', iso='PT2M32S', sec=152, o='v', by='mtg',
-   poster='/parity/img/parity-whynow-poster.webp', up='2026-12-19T12:00:00+02:00', anchor='#now',
+VIDEOS['whynow'] = dict(file='parity-arbitrage-why-now-founder-ceo-jd-osorio-9x16.mp4', hd='parity-arbitrage-why-now-founder-ceo-jd-osorio-9x16-1080p.mp4', d='2:32', iso='PT2M32S', sec=152, o='v', by='mtg',
+   poster='/parity/img/parity-arbitrage-why-now-founder-ceo-jd-osorio-poster.webp', up='2026-12-19T12:00:00+02:00', anchor='#now',
    t='Why Now?', bar='Parity · Why Now',
-   name='Why now? Prediction market growth in 2026, who is behind Parity, and the early start (2:32)',
+   name='Who is the founder and CEO of Parity Arbitrage? JD Osorio, prediction market growth in 2026, and why now (2:32)',
    desc=("A 2 minute explainer of Parity's Why Now: monthly prediction market volume grew from $27 billion in January 2026 to $79.5 billion in "
          "September (face value, not deposits, revenue or profits), daily activity up 24 times, traders up 10 times, Bernstein's $10 trillion "
          "forecast for 2035 (not a promise), founder JD Osorio and Parity's story so far, and the pre-launch start at $1,000, expected to rise."),
    transcript="Twenty seven billion dollars in January. Seventy nine and a half billion in September. That's one month of prediction market trading, then and now: nearly three times bigger, in nine months. Let's unpack what's behind it, who's behind Parity, and why now matters. First, what that number means. It's volume: the face value of every contract traded. Like adding up the price printed on every ticket at a concert. A big number, but not money in anyone's pocket. Not deposits, revenue or profits. Now, the growth. Daily activity is up twenty four times: from ninety nine million contracts a day, to two point four billion. Like your phone going from one message an hour, to twenty four. Traders are up ten times: from six hundred and sixty thousand, to six point eight million. From a few packed stadiums, to a whole city. Why does that matter? More activity can create more price differences between platforms. More gaps for Parity to find. And looking ahead, Bernstein forecasts ten trillion dollars a year by twenty thirty five. A forecast, not a promise. So, who's behind Parity? Founder JD Osorio, a mechanical engineer and technology entrepreneur. Parity says he worked with Binance as a technology contractor. He started building Parity in March. In August, the team traded its own capital first, like a chef tasting the dish before serving guests. And in October, Parity opened to members. Which brings us to now: pre-launch. The minimum to start is one thousand dollars, and Parity's materials say it's expected to rise, to between five and ten thousand. Early-bird pricing, in plain words. Next: the Parity Panama Leaders Summit in January, for qualifying members. Then the official launch, expected around mid February. A booming market. A team that tested first. An early start. Take your time with this page. When you're ready, tap any gold Join button, register, and create your account. Then fund it with a minimum of one thousand dollars, and claim your early place.",
-   tags=['prediction market growth', 'prediction market volume 2026', 'who is behind Parity Arbitrage', 'JD Osorio', 'Parity Arbitrage',
+   tags=['Parity Arbitrage founder', 'Parity Arbitrage CEO', 'JD Osorio', 'who is behind Parity Arbitrage', 'prediction market growth', 'prediction market volume 2026', 'Parity Arbitrage',
          'Parity Panama Leaders Summit', 'Parity minimum deposit'],
-   moments=[(0, '$27 billion to $79.5 billion a month'), (20, 'What volume means: face value, not money in a pocket'), (37, 'Daily activity up 24 times'), (51, 'Traders up 10 times'), (61, 'More activity, more gaps for Parity to find'), (70, 'The $10 trillion forecast (Bernstein)'), (79, "Who's behind Parity: JD Osorio"), (105, 'Now: pre-launch, $1,000 to start'), (120, 'The Panama Leaders Summit and the launch')])
-COVER = '/parity/img/parity-explainer-cover-{}.webp'
-POSTER = '/parity/img/parity-2fa-poster.webp'
+   moments=[(0, '$27 billion to $79.5 billion a month'), (20, 'What volume means: face value, not money in a pocket'), (37, 'Daily activity up 24 times'), (51, 'Traders up 10 times'), (61, 'More activity, more gaps for Parity to find'), (70, 'The $10 trillion forecast (Bernstein)'), (79, "Who's behind Parity Arbitrage: founder and CEO JD Osorio"), (105, 'Now: pre-launch, $1,000 to start'), (120, 'The Panama Leaders Summit and the launch')])
+COVER = '/parity/img/parity-arbitrage-explained-cover-{}.webp'
+POSTER = '/parity/img/parity-arbitrage-2fa-setup-poster.webp'
 poster = lambda v: v.get('poster', POSTER)
 
 def bar(left, dur):
@@ -283,7 +283,7 @@ KEYWORDS = ['Parity Arbitrage', 'Parity Club', 'parity.club', 'what is Parity Ar
             'Parity Arbitrage sign up', 'Parity Arbitrage invitation link', 'Parity Arbitrage minimum deposit', 'Parity Arbitrage $1,000',
             'Parity Arbitrage withdrawal', 'Parity Arbitrage fees', 'Parity Arbitrage USDT deposit', 'Parity deposit verification', 'Parity transaction hash', 'Parity proof of payment', 'Parity Arbitrage 90 day hold',
             'prediction market arbitrage vs crypto trading', 'Parity Arbitrage $10,000', 'Parity Arbitrage compensation plan', 'Parity commission eligibility', 'Parity deposit posting time', 'Parity trading cycle', 'Parity 7 PM cutoff', 'Parity Panama time', 'when do Parity results post', 'Parity automatic compounding', 'Parity minimum trading balance', 'Parity referral commission requirements', 'Parity comp plan', 'Parity referral bonus', 'Parity Arbitrage 2FA', 'Parity Arbitrage login', 'what is a prediction market', 'prediction markets explained', 'parity.club account', 'Parity Arbitrage $5,000', 'Parity Panama Leaders Summit', 'prediction market arbitrage', 'Polymarket Kalshi arbitrage',
-            'AI arbitrage platform', 'cross-platform arbitrage', 'JD Osorio', 'Eduardo Castillo', 'who is behind Parity Arbitrage', 'Parity Arbitrage founder',
+            'AI arbitrage platform', 'cross-platform arbitrage', 'JD Osorio', 'Eduardo Castillo', 'who is behind Parity Arbitrage', 'Parity Arbitrage founder', 'Parity Arbitrage CEO', 'Parity Arbitrage founder and CEO', 'Parity Arbitrage owner', 'who owns Parity Arbitrage', 'JD Osorio Parity Arbitrage', 'Parity Club founder', 'Parity Arbitrage CTO',
             'prediction market growth 2026', 'prediction market volume', 'MTG']
 OG_T = 'Same event. Two prices. Parity finds the gap.'
 OG_D = 'Not crypto trading. Start with $1,000 today: the minimum is expected to rise to $5,000 to $10,000.'
@@ -337,7 +337,7 @@ GROWTH = [('24.2&times;', 'Daily Trading Activity', '99.4 million to 2.41 billio
 STORY = [('Mar 2026', 'Development Begins', 'JD Osorio began developing Parity.'),
          ('Aug 2026', 'Trading Its Own Capital', 'The team began trading with its own capital first.'),
          ('Oct 2026', 'Open To Members', 'Parity launched its platform for members.')]
-FOUNDER = ("JD Osorio is Parity's owner and founder (CEO): a mechanical engineer and technology entrepreneur who, Parity says, worked with Binance "
+FOUNDER = ("JD Osorio is the founder, owner and CEO of Parity Arbitrage: a mechanical engineer and technology entrepreneur who, Parity says, worked with Binance "
            "as a technology contractor. Eduardo Castillo is co-founder and CTO.")
 
 FAQ = [
@@ -349,7 +349,7 @@ FAQ = [
   "between 0 and $1.00, the right answer pays $1.00, and the price is the crowd's best guess: YES at 70 cents means about a 70% chance. Kalshi "
   "(regulated in the United States) and Polymarket (built on a blockchain) are the big names today, and the same question can carry different "
   "prices on different platforms. That difference is the gap Parity is built to find."),
- ('Who is behind Parity?',
+ ('Who is the founder and CEO of Parity Arbitrage?',
   FOUNDER + " JD began developing Parity in March 2026, the team began trading with its own capital in August 2026, and Parity launched its "
   "platform for members in October 2026. Panama is the planned jurisdiction of incorporation."),
  ('How big are prediction markets?',
@@ -561,6 +561,8 @@ def page():
  </div>
  <div class="who rv" id="who">
   <p class="wk">{ic('user')}Who Is Behind Parity?</p>
+  <figure class="jd"><img class="jdp" src="/parity/img/parity-arbitrage-founder-ceo-jd-osorio-96.webp" srcset="/parity/img/parity-arbitrage-founder-ceo-jd-osorio-96.webp 96w, /parity/img/parity-arbitrage-founder-ceo-jd-osorio-192.webp 192w" sizes="76px" width="76" height="76" loading="lazy" decoding="async" alt="JD Osorio, founder and CEO of Parity Arbitrage">
+   <figcaption><h3 class="jdn">JD Osorio</h3><p class="jdr">Founder &amp; CEO, Parity Arbitrage</p></figcaption></figure>
   <p class="wt">{esc(FOUNDER).replace('JD Osorio', '<b>JD Osorio</b>', 1).replace('Eduardo Castillo', '<b>Eduardo Castillo</b>', 1)}</p>
   <p class="ws">{ic('pin')}<span>Panama is the planned jurisdiction of incorporation. Built in Latin America, for a global market.</span></p>
  </div>
@@ -663,7 +665,7 @@ def page():
 </section>
 </main>
 
-<footer class="foot"><p>MTG's own page as an independent Parity member, not Parity's official website (parity.club). Invited by someone else? Please use their link. Trading and arbitrage involve risk, including loss of capital, and returns are not guaranteed. <a href="{PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p><p class="mtg">MTG 👑 | Your Digital Architect</p></footer>
+<footer class="foot"><p class="vids">{ic('play')}<a href="/parity/videos/">Parity Arbitrage Videos</a>: <a href="/parity/videos/parity-arbitrage-explained/">Parity Explained</a> · <a href="/parity/videos/what-is-a-prediction-market/">What Is A Prediction Market?</a> · <a href="/parity/videos/everybody-sees-the-game/">Everybody Sees The Game</a> · <a href="/parity/videos/founder-ceo-jd-osorio/">Founder &amp; CEO JD Osorio</a> · <a href="/parity/videos/proof-of-payment/">Proof Of Payment</a> · <a href="/parity/videos/2fa-setup/">2FA Setup</a></p><p>MTG's own page as an independent Parity member, not Parity's official website (parity.club). Invited by someone else? Please use their link. Trading and arbitrage involve risk, including loss of capital, and returns are not guaranteed. <a href="{PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p><p class="mtg">MTG 👑 | Your Digital Architect</p></footer>
 
 <div class="sheet player" id="player" role="dialog" aria-modal="true" aria-label="Video player" hidden><div class="sheet-in"><div class="pl pl-h" id="pl-pop"><div class="pl-dev">{bar('', '')}<div class="pl-scr"></div></div><i class="pl-deck" aria-hidden="true"><i></i></i></div></div></div>
 <script>window.MTGV={json.dumps(mtgv, separators=(',', ':'))};</script>
@@ -720,6 +722,10 @@ def jsonld():
     tribe = {'@id': SITE + '/#tribe'}
     parity = {'@id': URL + '#parity'}
     img = {'@type': 'ImageObject', 'url': SITE + '/parity/img/og-parity.jpg', 'width': 1200, 'height': 630}
+    jd = {'@type': 'Person', '@id': URL + '#jd-osorio', 'name': 'JD Osorio', 'jobTitle': 'Founder and CEO', 'worksFor': parity,
+          'description': 'Founder, owner and CEO of Parity Arbitrage (Parity Club): a mechanical engineer and technology entrepreneur who, Parity says, worked with Binance as a technology contractor.',
+          'image': {'@type': 'ImageObject', 'url': SITE + '/parity/img/parity-arbitrage-founder-ceo-jd-osorio.jpg', 'width': 512, 'height': 512, 'caption': 'JD Osorio, founder and CEO of Parity Arbitrage'},
+          'knowsAbout': ['Prediction markets', 'Arbitrage', 'Mechanical engineering', 'Technology entrepreneurship']}
     def clips(k, v):   # key moments: the laptop videos (?t=47#v-explainer, ?t=34#v-game start them there); the pop-up ones have none
         ms = v['moments']
         return [{'@type': 'Clip', 'name': t, 'startOffset': s, 'endOffset': ms[i + 1][0] if i + 1 < len(ms) else v['sec'],
@@ -753,7 +759,7 @@ def jsonld():
       'mentions': [{'@type': 'Organization', 'name': 'Polymarket', 'url': 'https://polymarket.com', 'sameAs': wiki('Polymarket')},
                    {'@type': 'Organization', 'name': 'Kalshi', 'url': 'https://kalshi.com', 'sameAs': wiki('Kalshi')},
                    {'@type': 'SoftwareApplication', 'name': 'Google Authenticator', 'applicationCategory': 'SecurityApplication', 'sameAs': wiki('Google_Authenticator')},
-                   {'@type': 'Place', 'name': 'Panama City', 'sameAs': wiki('Panama_City')}],
+                   {'@type': 'Place', 'name': 'Panama City', 'sameAs': wiki('Panama_City')}, {'@id': URL + '#jd-osorio'}],
       'speakable': {'@type': 'SpeakableSpecification', 'cssSelector': ['h1', '.lead', '#faq .qa']},
       'video': [{'@id': URL + '#video-' + k} for k in VIDEOS], 'hasPart': [{'@id': URL + '#faq'}, {'@id': URL + '#join-parity'}],
       'potentialAction': {'@type': 'JoinAction', 'target': REF, 'name': 'Join Parity Arbitrage'}, 'significantLink': [LOGIN]},
@@ -762,7 +768,7 @@ def jsonld():
       'description': 'An AI-powered financial technology platform built to identify, analyse and execute cross-platform arbitrage opportunities in prediction markets. In pre-launch until about 15 February 2027; joining is by personal invitation.',
       'knowsAbout': ['Prediction markets', 'Arbitrage', 'Cross-platform arbitrage', 'Artificial intelligence', 'Automated trade execution'],
       'areaServed': 'Worldwide', 'foundingLocation': {'@type': 'Place', 'name': 'Latin America'},
-      'founder': [{'@type': 'Person', 'name': 'JD Osorio', 'jobTitle': 'Founder and CEO', 'description': 'Mechanical engineer and technology entrepreneur'}, {'@type': 'Person', 'name': 'Eduardo Castillo', 'jobTitle': 'Co-founder and CTO'}]},
+      'founder': [jd, {'@type': 'Person', 'name': 'Eduardo Castillo', 'jobTitle': 'Co-founder and CTO', 'worksFor': parity}]},
      {'@type': 'HowTo', '@id': URL + '#join-parity', 'name': 'How to join Parity Arbitrage with MTG in 3 steps', 'inLanguage': 'en',
       'description': f'Join Parity Arbitrage (Parity Club) by invitation: create your account with MTG\'s link, turn on 2FA, then add funds ({MIN} to start) and submit your proof of payment.',
       'estimatedCost': {'@type': 'MonetaryAmount', 'currency': 'USD', 'value': 1000},
@@ -789,14 +795,15 @@ def sitemap_url():
                  + ''.join(f'<video:tag>{x(t)}</video:tag>' for t in v['tags']) + '</video:video>'
                  for k, v in VIDEOS.items())
     return (f'<url><loc>{URL}</loc><lastmod>{MODIFIED}</lastmod><image:image><image:loc>{SITE}/parity/img/og-parity.jpg</image:loc>'
-            f'<image:title>Same event, two prices: Parity finds the gap</image:title></image:image>{vs}</url>')
+            f'<image:title>Same event, two prices: Parity finds the gap</image:title></image:image>'
+            f'<image:image><image:loc>{SITE}/parity/img/parity-arbitrage-founder-ceo-jd-osorio.jpg</image:loc><image:title>JD Osorio, founder and CEO of Parity Arbitrage</image:title></image:image></url>')
 
-def update_sitemap():
+def update_sitemap(watch_entries=()):
     p = os.path.join(REPO, 'sitemap-home.xml'); s = open(p).read()
-    s = re.sub(r'<url><loc>' + re.escape(URL) + r'</loc>.*?</url>\n', '', s, flags=re.S)
+    s = re.sub(r'<url><loc>' + re.escape(URL) + r'(videos/[^<]*)?</loc>.*?</url>\n', '', s, flags=re.S)
     anchor = '<url><loc>' + SITE + '/mint/</loc>'
     i = s.index(anchor)
-    s = s[:i] + sitemap_url() + '\n' + s[i:]
+    s = s[:i] + sitemap_url() + '\n' + ''.join(e + '\n' for e in watch_entries) + s[i:]
     open(p, 'w').write(s)
     q = os.path.join(REPO, 'sitemap.xml'); m = open(q).read()
     cur = re.search(r'<loc>https://mtgtribe.com/sitemap-home.xml</loc><lastmod>([^<]+)', m).group(1)
@@ -808,5 +815,7 @@ if __name__ == '__main__':
     bad = [c for c in ('\u2014', '\u2013') if c in out]
     if bad: sys.exit('em or en dash found in the page: ' + repr(bad))
     open(os.path.join(REPO, 'parity', 'index.html'), 'w').write(out)
-    if not LOCAL: update_sitemap()
+    import watch                                       # the video pages, mtgtribe.com/parity/videos/ (MTG, 19 Dec 2026)
+    entries = watch.write_all(sys.modules[__name__])
+    if not LOCAL: update_sitemap(entries)
     print('parity/index.html', len(out) // 1024, 'KB' + ('' if LOCAL else '; sitemap-home.xml updated'), '(LOCAL videos)' if LOCAL else '')

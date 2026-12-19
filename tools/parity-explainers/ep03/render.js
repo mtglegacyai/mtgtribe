@@ -16,7 +16,7 @@ const URL = 'file://' + path.join(__dirname, 'stage', 'stage.html') + '?v=' + VA
   if (ok.includes(false)) { console.error('FONTS MISSING', ok); process.exit(2); }
   const fps = await p.evaluate(() => window.TL.fps), T = await p.evaluate(() => window.TL.T);
   const shot = async (t, file, q) => { await p.evaluate(t => window.R(t), t); if (err) process.exit(3);
-    await p.evaluate(() => Promise.all(['pcimg', 'psimg', 'peekimg'].map(id => { const i = document.getElementById(id);
+    await p.evaluate(() => Promise.all(['pcimg', 'psimg', 'peekimg', 'jdimg'].map(id => { const i = document.getElementById(id);
       return i && i.getAttribute('src') ? i.decode().catch(() => {}) : null; })));   // Papi's frame is drawn before the shot
     await p.screenshot({ path: file, type: 'jpeg', quality: q }); };
   if (mode === 'test') {

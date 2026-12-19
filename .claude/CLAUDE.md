@@ -256,7 +256,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   the notional-volume source line) and "Who Is Behind Parity?" (`#who`, `FOUNDER`: JD Osorio, mechanical engineer and technology entrepreneur who, Parity
   says, worked with Binance as a technology contractor; Eduardo Castillo CTO; Panama the planned jurisdiction of incorporation), the timeline now six steps
   (`STORY`: Mar, Aug, Oct 2026, then Now, the Jan 2027 summit, the Feb 2027 launch); FAQ "Who is behind Parity?" and "How big are prediction markets?";
-  the comp plan says Parity's line "No commissions are paid from member deposits." The $640B+ tile stays (Parity's own video on the page says it). No JD photo.
+  the comp plan says Parity's line "No commissions are paid from member deposits." The $640B+ tile stays (Parity's own video on the page says it). JD's photo: see "JD Osorio's face" below.
 - **The app look (MTG, 18 Dec 2026: "model the design of my Parity page to look and feel like that dashboard design ... easy to navigate in all
   directions, up, down, left, and right, section by section ... like a professional, premium app"):** the flyer's dashboard slate-teal (every navy tint
   shifted), every section a panel (`.sec`), the hero's facts as its three tiles (`.tiles`, `tl-min` gold; never `t-min`: the player uses it), a glass
@@ -352,6 +352,23 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,
   a HowTo for the 3 steps, both videos with transcripts and tags, video tags in the sitemap), the llms.txt entry, and an IndexNow ping (key file
   `f823902c04cfbce2c98af25999c7a9ae.txt` at the site root) after each publish. The FAQPage stays exactly the visible questions.
+- **JD Osorio's face (MTG, 19 Dec 2026: "pop up his smiley face ... so that people can see the face of the man behind Parity Arbitrage ... on the
+  website ... just the top half of him in a round profile pic ... strip off the text"):** from Parity's "meet jd, founder & ceo" flyer, the text painted
+  out and cropped round (head and shoulders): `parity/img/parity-arbitrage-founder-ceo-jd-osorio-{96,192}.webp` and `.jpg` (512, for structured data
+  and the image sitemap). On the page: the round photo, "JD Osorio" and "Founder & CEO, Parity Arbitrage" in the Who Is Behind Parity? card (`.jd`).
+  In the Why Now video: his face replaces the JD letters in the founder card (from "So, who's behind Parity?", 1:20), labelled FOUNDER & CEO.
+- **Search names and video pages (MTG, 19 Dec 2026: "if someone was searching for Parity Arbitrage CEO or Parity Arbitrage founder, I want them to be
+  able to find my videos and to find his picture through my website ... name all the videos accordingly ... the images as well ... optimize my entire
+  Parity website"):** every video and picture on the page has a search name starting with what people type (`parity-arbitrage-...`,
+  `what-is-a-prediction-market-...`): the old names stay on R2 (r2media never deletes), so old links keep playing. Standalone copies keep their own
+  file names for the swapped cuts (`standalone.py`). **Every video has a page of its own** (`parity/_build/watch.py`, built by build.py):
+  mtgtribe.com/parity/videos/ (the hub) and /parity/videos/<slug>/ (parity-arbitrage-explained, what-is-a-prediction-market, everybody-sees-the-game,
+  founder-ceo-jd-osorio, proof-of-payment, 2fa-setup): the search name as the heading, the video in the laptop (a 16:9 cover, the vertical ones open
+  the pop-up phone), key moments with time buttons (?t=79 starts it there), the gold Join card, the full transcript, the other videos, a VideoObject as
+  the page's main entity with a SeekToAction; the founder page also has JD's photo card and his Person. Each video is listed once in the sitemap, on
+  its own page; the main page's sitemap entry keeps its pictures (JD's too). Their covers and social previews: `python3 tools/parity/covers.py watch`
+  (words in `ART` in watch.py). The main page's footer links them (the copies remove that line). A new video on /parity gets its page the same way:
+  add it to `SLUG`, `ORDER`, `PAGES` and `ART`.
 
 ## MoveMint (MTG, 28 Nov 2026)
 

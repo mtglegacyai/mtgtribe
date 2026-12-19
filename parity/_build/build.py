@@ -246,7 +246,7 @@ VIDEOS['gap'] = dict(file='parity-arbitrage-how-parity-finds-the-gap-9x16.mp4', 
 # example worked out on screen (10, 100, 1,000 people at Parity's own $100 example: $90 + $400 + $2,000 = $2,490 a day from a team of 1,110),
 # labelled EXAMPLE ONLY, NOT A PROMISE. Its own cut for this page ("tap any gold Join button ... fund your account with at least $1,000").
 VIDEOS['plan'] = dict(file='parity-arbitrage-compensation-plan-explained-9x16.mp4', hd='parity-arbitrage-compensation-plan-explained-9x16-1080p.mp4', d='4:40',
-   iso='PT4M40S', sec=280, o='v', by='mtg', poster='/parity/img/parity-arbitrage-compensation-plan-poster.webp', up='2026-12-19T18:00:00+02:00', anchor='#plan',
+   iso='PT4M40S', sec=280, o='v', by='mtg', poster='/parity/img/parity-arbitrage-compensation-plan-poster.webp', up='2026-12-19T17:00:00+02:00', anchor='#plan',
    t='The Compensation Plan', bar='Parity · The Compensation Plan',
    name='Parity Arbitrage compensation plan explained: 9%, 4% and 2% on 3 levels, worked out with an example, and how to lead your team (4:40)',
    desc=("For builders: Parity's optional plan pays referral bonuses daily on 3 levels, 9%, 4% and 2% of the team's daily earnings, never of deposits, "

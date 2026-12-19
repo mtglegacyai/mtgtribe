@@ -308,7 +308,8 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   promise", then the leadership chapter. Not for TikTok (pay-plan words). **Papi's rule from now on, every video: each reaction answers the exact
   words it sits on** (a hard hat and a serious point at a building on "builders build", never a dance there). Files
   `parity/media/parity-arbitrage-compensation-plan{-mtg,,-explained}-9x16*.mp4`, the page card in #plan ("See It In Numbers") and
-  /parity/videos/compensation-plan/ are built but **wait for MTG's OK before going live**. Kit `tools/parity-explainers/ep04/`, README "Episode 4".
+  /parity/videos/compensation-plan/ are **live since 19 Dec 2026** (MTG: "Yes, put it live"; his page plays the page cut, builders' copies the
+  neutral 4:37). Kit `tools/parity-explainers/ep04/`, README "Episode 4".
   **MTG's two corrections on version 2 (19 Dec 2026, "When I tell you something, just stick to that thing and just keep doing that thing until I
   tell you to change"):** (1) **a video for his page is reviewed as his page sees it:** send him the page cut (`-explained-` here: "Tap any gold Join
   button", Join Parity Now, never his address), never the social cut with mtgtribe.com/parity; the address belongs only on the cuts for his socials.
@@ -384,7 +385,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   `what-is-a-prediction-market-...`): the old names stay on R2 (r2media never deletes), so old links keep playing. Standalone copies keep their own
   file names for the swapped cuts (`standalone.py`). **Every video has a page of its own** (`parity/_build/watch.py`, built by build.py):
   mtgtribe.com/parity/videos/ (the hub) and /parity/videos/<slug>/ (parity-arbitrage-explained, what-is-a-prediction-market, how-parity-finds-the-gap,
-  everybody-sees-the-game, founder-ceo-jd-osorio, proof-of-payment, 2fa-setup): the search name as the heading, the video in the laptop (a 16:9 cover, the vertical ones open
+  everybody-sees-the-game, founder-ceo-jd-osorio, compensation-plan, proof-of-payment, 2fa-setup): the search name as the heading, the video in the laptop (a 16:9 cover, the vertical ones open
   the pop-up phone), key moments with time buttons (?t=79 starts it there), the gold Join card, the full transcript, the other videos, a VideoObject as
   the page's main entity with a SeekToAction; the founder page also has JD's photo card and his Person. Each video is listed once in the sitemap, on
   its own page; the main page's sitemap entry keeps its pictures (JD's too). Their covers and social previews: `python3 tools/parity/covers.py watch`

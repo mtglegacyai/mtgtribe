@@ -1,0 +1,477 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Parity explainer 4: The Compensation Plan, for the builders (MTG, 19 Dec 2026). Leo narrates; Papi reacts (papi-frames/<clip>/NNNN.webp,
+     cut out). 1080x1920, drawn frame by frame by render.js (window.R(t)), ?v=mtg|neutral|site. MTG's example, worked out on screen: 10, 100,
+     1,000 people at Parity's own $100 example, 9%, 4%, 2%: $90 + $400 + $2,000 = $2,490 a day from a team of 1,110; always labelled an
+     example, not a promise. Fresh pictures: a network of lights, a candle lighting ten, a skyline of builders, the night clock. No em or en dashes. -->
+<style>
+@font-face{font-family:Anton;src:url(../../../youtube-thumbnails/Anton-Regular.ttf)}
+@font-face{font-family:Manrope;font-weight:200 800;src:url(../../../../prenet/fonts/manrope-latin.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow:hidden;background:#030c13;width:1080px;height:1920px}
+body{font-family:Manrope,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(110% 70% at 50% 34%,#16405a 0%,#0a2433 48%,#041019 100%)}
+#net{position:absolute;inset:0}
+#vig{position:absolute;inset:0;background:radial-gradient(120% 85% at 50% 42%,transparent 58%,rgba(0,0,0,.5) 100%)}
+#W{position:absolute;inset:0;transform-origin:540px 250px;will-change:transform}
+.em{font-family:'Noto Color Emoji';font-weight:400}
+.ab{position:absolute}
+.g{color:#ffd56b}.gr{color:#5be3a0}.rd{color:#ff8a8a}.t{color:#7fd3e0}
+.cx{left:0;right:0;text-align:center}
+#hdr{left:72px;top:92px;display:flex;align-items:center;gap:20px}
+#hdr .tx b{display:block;font:800 24px/1 Manrope;letter-spacing:.2em;color:#8fc9d6}
+#hdr .tx span{display:block;margin-top:9px;font:700 30px/1 Manrope;color:#eef5f9}
+#hdr .ep{margin-left:6px;padding:8px 13px;border-radius:10px;font:800 24px/1 Manrope;color:#1d1400;background:linear-gradient(180deg,#ffe08a,#e9b04a)}
+#addr{right:72px;top:104px;padding:12px 20px;border-radius:999px;font:800 26px/1 Manrope;color:#ffd56b;background:rgba(4,16,25,.7);box-shadow:inset 0 0 0 2px rgba(255,213,107,.75)}
+#prog{left:72px;right:72px;top:190px;height:5px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+#prog i{display:block;height:100%;width:100%;transform-origin:0 50%;background:linear-gradient(90deg,#5e9ba9,#e9bd66)}
+#cap{z-index:7;left:40px;right:40px;top:1452px;height:120px;display:flex;align-items:center;justify-content:center}
+#cap .ln{padding:16px 30px 18px;border-radius:22px;background:rgba(3,12,19,.7);box-shadow:0 10px 30px rgba(0,0,0,.35);white-space:nowrap;font:800 58px/1.1 Manrope;letter-spacing:-.01em;text-align:center}
+#cap .ln.p{background:rgba(6,44,48,.88);box-shadow:inset 0 0 0 3px #3fe0cf,0 10px 30px rgba(0,0,0,.35)}
+#cap .w{display:inline-block;margin:0 .2em;color:#f4f8fb}
+#cap .w.k{color:#ffd56b}
+#cap .ln.p .w{color:#b9fff6}#cap .ln.p .w.k{color:#ffd56b}
+.card{border-radius:34px;background:linear-gradient(180deg,rgba(16,44,62,.97),rgba(6,22,33,.98));box-shadow:inset 0 0 0 3px rgba(233,189,102,.8),0 30px 70px rgba(0,0,0,.55)}
+.cardt{border-radius:30px;background:linear-gradient(180deg,rgba(16,44,62,.95),rgba(6,22,33,.97));box-shadow:inset 0 0 0 2px rgba(127,211,224,.45),0 24px 60px rgba(0,0,0,.5)}
+.lab{font:800 25px/1 Manrope;letter-spacing:.18em;color:#8fc9d6}
+.chip{display:inline-flex;align-items:center;gap:14px;padding:16px 26px;border-radius:999px;font:800 38px/1 Manrope;white-space:nowrap;background:rgba(4,16,25,.88);box-shadow:inset 0 0 0 2px rgba(255,213,107,.8);color:#fff}
+.chip .em{font-size:40px}
+.btn{display:flex;align-items:center;justify-content:space-between;padding:0 34px;border-radius:24px;font:800 60px/1 Manrope}
+.btn.yes{background:rgba(52,199,128,.15);box-shadow:inset 0 0 0 4px #3fd18d;color:#5be3a0}
+.btn.no{background:rgba(240,84,84,.13);box-shadow:inset 0 0 0 4px #f05a5a;color:#ff8a8a}
+.btn span{color:#fff}
+.row{display:flex;align-items:center;gap:22px;padding:22px 28px;border-radius:24px;background:rgba(4,16,25,.82);box-shadow:inset 0 0 0 2px rgba(127,211,224,.35);font:700 46px/1.15 Manrope;white-space:nowrap}
+.ck{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#22b573;box-shadow:0 0 24px rgba(34,181,115,.5)}
+.ck.x{background:#d8393b;box-shadow:0 0 24px rgba(216,57,59,.45)}
+.ck svg{width:38px;height:38px}
+.ch{display:inline-block;padding:10px 18px;border-radius:12px;font:800 32px/1 Manrope;letter-spacing:.08em}
+.ch.yes{background:rgba(52,199,128,.18);color:#5be3a0;box-shadow:inset 0 0 0 2px #3fd18d}
+.ch.no{background:rgba(240,84,84,.16);color:#ff8a8a;box-shadow:inset 0 0 0 2px #f05a5a}
+.person{position:absolute;width:30px;height:62px;margin:-31px 0 0 -15px}
+.person::before{content:'';position:absolute;left:5px;top:0;width:20px;height:20px;border-radius:50%;background:inherit}
+.person::after{content:'';position:absolute;left:0;top:24px;width:30px;height:38px;border-radius:15px 15px 6px 6px;background:inherit}
+.person{background:none!important}
+.person i{position:absolute;inset:0}
+.person i::before{content:'';position:absolute;left:5px;top:0;width:20px;height:20px;border-radius:50%;background:var(--c)}
+.person i::after{content:'';position:absolute;left:0;top:24px;width:30px;height:38px;border-radius:15px 15px 6px 6px;background:var(--c)}
+/* A: the hook: one month, then and now */
+#a1{top:250px;font:400 128px/1 Anton;white-space:nowrap}
+
+#peek{left:290px;top:1395px;width:500px;height:500px}
+#peek img{width:100%;height:100%}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:8;pointer-events:none}
+#team{position:absolute;inset:0}
+#exo{right:60px;top:104px;padding:10px 14px;border-radius:12px;font:800 19px/1 Manrope;letter-spacing:.12em;color:#ffd56b;background:rgba(4,16,25,.8);box-shadow:inset 0 0 0 2px rgba(255,213,107,.7)}
+.big{font:400 1px/1 Anton}
+/* A: the hook */
+#ahead{top:258px;font:800 34px/1 Manrope;letter-spacing:.24em;color:#8fc9d6}
+#anum{top:300px;font:400 420px/1 Anton;color:#ffd56b;text-shadow:0 0 60px rgba(255,213,107,.45)}
+#alab{top:742px;font:800 46px/1 Manrope;letter-spacing:.3em;color:#eef5f9}
+#atz{top:820px}
+#asm{top:1220px}#abg{top:1310px}
+.line{font:800 44px/1.15 Manrope;white-space:nowrap}
+/* B: the builders */
+#b1{top:300px;font:800 40px/1 Manrope;letter-spacing:.3em;color:#8fc9d6}
+#b2{top:352px;font:400 200px/1 Anton;color:#ffd56b;text-shadow:0 0 50px rgba(255,213,107,.35)}
+#b3{top:600px}#b4{top:680px}
+#sky{left:60px;right:60px;top:820px;height:560px;display:flex;align-items:flex-end;gap:14px}
+#sky .bd{flex:1;border-radius:10px 10px 0 0;background:linear-gradient(180deg,#1f5770,#0d2c3d);box-shadow:inset 0 0 0 2px rgba(127,211,224,.3);transform-origin:50% 100%;position:relative;overflow:hidden}
+#sky .bd i{position:absolute;width:14px;height:18px;border-radius:3px;background:#ffd56b;box-shadow:0 0 12px rgba(255,213,107,.8)}
+#sky .crane{position:absolute;left:66%;bottom:100%;width:8px;height:120px;background:#e9bd66}
+/* C: the plan */
+#c0{top:262px}
+#ctg{left:0;right:0;top:340px;display:flex;gap:16px;justify-content:center}
+#plan{left:70px;width:940px;top:420px;padding:16px 34px 30px}
+#ctg .tg{padding:12px 20px;border-radius:999px;font:800 30px/1 Manrope;background:rgba(4,16,25,.85);box-shadow:inset 0 0 0 2px #7fd3e0;white-space:nowrap}
+.lvl{display:grid;grid-template-columns:150px 1fr 190px;align-items:center;gap:22px;padding:14px 24px;margin-top:16px;border-radius:24px;background:rgba(4,16,25,.82);box-shadow:inset 0 0 0 2px rgba(127,211,224,.3)}
+.lvl .n{font:800 26px/1.1 Manrope;letter-spacing:.12em;color:#8fc9d6}
+.lvl .n b{display:block;margin-top:6px;font:400 56px/1 Anton;letter-spacing:0;color:#fff}
+.lvl .w{font:700 36px/1.2 Manrope;color:#eef5f9}
+.lvl .bar{height:20px;margin-top:14px;border-radius:10px;background:linear-gradient(90deg,#e9b04a,#ffe08a);transform-origin:0 50%}
+.lvl .p{text-align:right;font:400 92px/1 Anton;color:#ffd56b}
+#rules{left:70px;width:940px;top:930px;display:grid;gap:16px}
+#rules .row{font-size:40px;padding:20px 26px}
+#qual{left:70px;width:940px;top:1180px;padding:24px 30px;display:flex;align-items:center;gap:22px;border-radius:26px;background:linear-gradient(180deg,rgba(255,213,107,.16),rgba(255,213,107,.06));box-shadow:inset 0 0 0 3px #e9bd66;font:700 38px/1.2 Manrope}
+#qual b{color:#ffd56b}
+#qual .em{font-size:60px}
+/* D: the example */
+#d0{top:300px}
+#d1{top:380px;font:400 300px/1 Anton;color:#ffd56b;text-shadow:0 0 60px rgba(255,213,107,.4)}
+#d2{top:690px;font:800 46px/1.2 Manrope}
+#d3{top:842px}
+#d4{left:140px;right:140px;top:950px;height:280px}
+#d4 svg{width:100%;height:100%;overflow:visible}
+#d5{top:1250px;font:700 40px/1.2 Manrope;color:#dbe6ee}
+/* the levels */
+#tmc{left:64px;top:232px;display:flex;gap:14px}
+#tmc .chip{font-size:32px;padding:12px 20px}
+#tmc .chip b{color:#ffd56b}
+#ledg{right:64px;top:232px;display:flex;gap:10px}
+#ledg .lc{padding:12px 16px;border-radius:16px;font:800 28px/1 Manrope;background:rgba(4,16,25,.9);box-shadow:inset 0 0 0 2px rgba(255,213,107,.6);white-space:nowrap}
+#ledg .lc small{font-size:20px;color:#8fc9d6;margin-right:8px;letter-spacing:.08em}
+.lvt{top:318px}
+.lvt .chip{font-size:36px}
+.calc{left:80px;width:920px;top:1180px;padding:26px 30px;text-align:center}
+.calc .l1{font:800 50px/1.2 Manrope;white-space:nowrap}
+.calc .l1 small{display:block;margin-top:6px;font:700 28px/1 Manrope;color:#8fc9d6;letter-spacing:.06em}
+.calc .l2{margin-top:16px;font:400 96px/1 Anton;color:#ffd56b;white-space:nowrap}
+.calc .l2 span{color:#fff;font-size:70px}
+/* F: the candle */
+#f0{top:262px}
+#cand{left:90px;right:90px;top:330px;height:820px}
+.cd{position:absolute;width:56px;height:150px;margin-left:-28px}
+.cd .wax{position:absolute;left:0;right:0;bottom:0;height:100%;border-radius:10px;background:linear-gradient(90deg,#efe3c8,#fff7e6 45%,#d9c7a2)}
+.cd .wick{position:absolute;left:50%;top:-14px;width:4px;height:16px;margin-left:-2px;background:#3a2b1a;border-radius:2px}
+.cd .fl{position:absolute;left:50%;top:-92px;width:44px;height:80px;margin-left:-22px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(60% 45% at 50% 70%,#fff 0%,#ffe08a 35%,#ff9d2e 70%,rgba(255,120,30,0) 100%);transform-origin:50% 100%;filter:blur(.5px)}
+.cd .gl{position:absolute;left:50%;top:-170px;width:240px;height:240px;margin-left:-120px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,200,90,.38),transparent)}
+.cd.main{width:84px;height:230px;margin-left:-42px}
+.cd.main .fl{width:64px;height:118px;margin-left:-32px;top:-132px}
+#room{position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 38%,rgba(255,196,90,.32),transparent 70%);opacity:0}
+#f1{top:1190px}#f2{top:1278px}
+/* I: read that again */
+#i0{top:330px}
+#ism{left:60px;top:520px;width:320px;text-align:center}
+#ism b{display:block;font:400 150px/1 Anton;color:#9fb6c8}
+#ism span{display:block;margin-top:14px;font:800 30px/1.2 Manrope;color:#9fb6c8}
+#ibg{left:370px;top:450px;width:640px;text-align:center}
+#ibg b{display:block;font:400 210px/1 Anton;color:#ffd56b;text-shadow:0 0 70px rgba(255,213,107,.55)}
+#ibg span{display:block;margin-top:14px;font:800 38px/1.2 Manrope;color:#fff}
+#ivs{left:430px;top:540px;width:30px;font:800 50px/1 Manrope;color:#7fd3e0}
+#iwh{top:1240px}
+/* J: all together */
+#j0{top:262px}
+#jsum{left:120px;width:840px;top:790px;padding:22px 34px}
+#jsum .r{display:flex;justify-content:space-between;font:800 54px/1.3 Manrope}
+#jsum .r small{font:700 32px/1 Manrope;color:#8fc9d6;align-self:center}
+#jsum hr{border:0;height:4px;margin:12px 0;border-radius:2px;background:linear-gradient(90deg,#5e9ba9,#e9bd66)}
+#jtot{top:1080px;font:400 170px/1 Anton;color:#ffd56b;text-shadow:0 0 70px rgba(255,213,107,.6);white-space:nowrap}
+#jtot small{font-size:64px;color:#fff}
+#jteam{top:1272px}
+#jyou{top:1352px}
+/* K: teaching */
+#k1{top:300px;font:800 54px/1.2 Manrope}
+#k2{top:380px;font:400 150px/1 Anton;color:#9fb6c8;white-space:nowrap}
+#k2s{left:200px;right:200px;top:455px;height:12px;border-radius:6px;background:#ff6b6b;transform-origin:0 50%}
+#k3{top:560px;font:400 170px/1 Anton;color:#ffd56b;text-shadow:0 0 60px rgba(255,213,107,.45)}
+#k4{top:790px;font:400 112px/1.05 Anton;white-space:nowrap}
+#k4 b{color:#ffd56b;font-weight:400}
+#kq{left:100px;width:880px;top:1010px;padding:36px 40px;text-align:center;font:italic 800 52px/1.25 Manrope}
+#kq .em{font-style:normal}
+/* L: go together */
+#l1{left:80px;width:920px;top:300px}
+#l2{left:80px;width:920px;top:1180px}
+.pv{display:flex;align-items:center;gap:26px;padding:28px 32px;border-radius:28px;background:rgba(4,16,25,.85);box-shadow:inset 0 0 0 2px rgba(127,211,224,.4);font:800 50px/1.2 Manrope}
+.pv .em{font-size:84px}
+.pv b{color:#ffd56b}
+/* M: honest */
+#mh{left:80px;width:920px;top:330px;padding:36px 34px}
+#mh .t{text-align:center;font:400 84px/1.05 Anton}
+#mh .t b{color:#ffd56b;font-weight:400}
+#mh .rw{display:flex;align-items:center;gap:20px;margin-top:22px;padding:20px 24px;border-radius:22px;background:rgba(4,16,25,.82);box-shadow:inset 0 0 0 2px rgba(127,211,224,.3);font:700 40px/1.2 Manrope}
+#mh .rw .em{font-size:48px}
+#mw{top:1080px;font:400 104px/1.05 Anton}
+#mw b{color:#ffd56b;font-weight:400}
+/* N: the night */
+#night{position:absolute;inset:0;opacity:0;background:radial-gradient(90% 60% at 60% 25%,#0f2747 0%,#060f22 60%,#02060f 100%)}
+#moon{position:absolute;left:690px;top:280px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fff9e0,#f3e3a6 60%,#d8c27a);box-shadow:0 0 80px rgba(255,236,170,.55)}
+#moon i{position:absolute;left:58px;top:40px;width:150px;height:150px;border-radius:50%;background:#0a1a33;transform:translate(36px,-26px)}
+.st{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff}
+#clock{left:480px;top:620px;padding:22px 34px;border-radius:22px;font:400 120px/1 Anton;color:#ff6b6b;background:#0a0f18;box-shadow:inset 0 0 0 4px #24324a,0 0 60px rgba(255,80,80,.25);letter-spacing:.04em}
+#clock small{font:800 40px/1 Manrope;color:#ff9b9b;margin-left:12px}
+#n1{left:370px;right:30px;top:850px;text-align:center;font:400 104px/1.02 Anton;white-space:nowrap}
+#n2{left:370px;right:30px;top:975px;text-align:center;font:400 104px/1.02 Anton;color:#ffd56b;white-space:nowrap}
+/* O: the leadership chapter (version 2) */
+#hab{left:0;right:0;top:244px;display:flex;justify-content:center;gap:10px}
+#hab .hb{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:800 26px/1 Manrope;white-space:nowrap;color:#6f8a99;background:rgba(4,16,25,.85);box-shadow:inset 0 0 0 2px rgba(127,211,224,.25)}
+#hab .hb.on{color:#1d1400;background:linear-gradient(180deg,#ffe08a,#e9b04a);box-shadow:0 8px 24px rgba(233,176,74,.4)}
+#hab .hb.dn{color:#7fd3e0;box-shadow:inset 0 0 0 2px rgba(127,211,224,.6)}
+.ttl{font:400 150px/1 Anton;white-space:nowrap}
+.ttl b{color:#ffd56b;font-weight:400}
+#o0a{top:300px;font:800 40px/1 Manrope;letter-spacing:.24em;color:#8fc9d6}
+#o0b{top:356px;font:400 230px/1 Anton;color:#ffd56b;text-shadow:0 0 60px rgba(255,213,107,.4)}
+.lrow{left:110px;width:860px;position:absolute}
+.lrow .row{position:relative}
+.strk{position:absolute;left:110px;right:40px;top:50%;height:8px;margin-top:-4px;border-radius:4px;background:#ff6b6b;transform-origin:0 50%;transform:scaleX(0)}
+#o0x1{top:690px}#o0x2{top:830px}#o0v{top:1010px}
+#o0v .row{background:linear-gradient(180deg,rgba(255,213,107,.18),rgba(255,213,107,.06));box-shadow:inset 0 0 0 3px #e9bd66}
+.ttl.hb2{top:320px}
+#o1t,#o2t,#o3t,#o4t,#o5t{top:322px}
+#call{left:110px;width:860px;top:510px;height:640px;border-radius:30px;background:#0b1b27;box-shadow:inset 0 0 0 3px rgba(127,211,224,.45),0 30px 70px rgba(0,0,0,.5);overflow:hidden}
+#call .bar{height:58px;display:flex;align-items:center;gap:12px;padding:0 22px;background:#11293a;font:800 26px/1 Manrope;color:#cfe3ec}
+#call .bar i{width:14px;height:14px;border-radius:50%;background:#3d5a6b}
+#call .bar .lv{margin-left:auto;color:#ff8a8a;letter-spacing:.1em}
+#tiles{position:absolute;left:22px;right:22px;top:80px;bottom:22px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:14px}
+.tile{position:relative;border-radius:18px;background:#0f2433;box-shadow:inset 0 0 0 2px rgba(127,211,224,.18);overflow:hidden}
+.tile .pp{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%) scale(2.1)}
+.tile .nm{position:absolute;left:12px;bottom:10px;font:800 20px/1 Manrope;color:#cfe3ec;padding:5px 9px;border-radius:8px;background:rgba(0,0,0,.45)}
+.tile.you{box-shadow:inset 0 0 0 4px #e9bd66}
+.tile.you .nm{color:#1d1400;background:#ffd56b}
+#o1n{top:1196px}#o1y{top:1196px}
+.chip.no{box-shadow:inset 0 0 0 2px #f05a5a;color:#ffb3b3}
+#hall{left:70px;width:940px;top:500px;height:720px}
+#hall .stg{position:absolute;left:120px;right:120px;top:0;height:170px;border-radius:24px 24px 60px 60px;background:linear-gradient(180deg,#1d4a63,#0e2738);box-shadow:inset 0 0 0 3px rgba(233,189,102,.7),0 0 80px rgba(255,213,107,.18);display:grid;place-items:center;font:400 72px/1 Anton;color:#ffd56b;letter-spacing:.04em}
+#hall .spot{position:absolute;top:-40px;width:240px;height:420px;background:linear-gradient(180deg,rgba(255,236,170,.32),rgba(255,236,170,0));clip-path:polygon(45% 0,55% 0,100% 100%,0 100%)}
+.seat{position:absolute;width:92px;height:82px;margin-left:-46px}
+.seat .bk{position:absolute;left:5px;right:5px;top:0;height:58px;border-radius:14px 14px 6px 6px;background:#163a4d;box-shadow:inset 0 0 0 2px rgba(127,211,224,.25)}
+.seat .bs{position:absolute;left:0;right:0;bottom:0;height:26px;border-radius:8px;background:#0f2b3a}
+.seat .pp{position:absolute;left:50%;top:-30px;margin-left:-15px;transform:scale(1.25);transform-origin:50% 100%}
+#o2c{top:1262px;display:flex;justify-content:center;gap:14px}
+#o2c .chip{font-size:32px;padding:14px 22px}
+#o3r{left:100px;width:880px;top:560px;display:grid;gap:34px}
+#o3r .row{font-size:52px;padding:30px 32px;gap:26px}
+#o3r .row .em{font-size:64px}
+#steps{left:60px;width:960px;top:500px;height:520px}
+#steps svg{width:100%;height:100%;overflow:visible}
+#o4a{top:1050px;color:#9fb6c8}
+#o4b{top:1140px;font:400 96px/1 Anton;white-space:nowrap}
+#o4b b{color:#ffd56b;font-weight:400}
+#o4s{left:250px;right:250px;top:1076px;height:7px;border-radius:4px;background:#ff6b6b;transform-origin:0 50%}
+#o5t i{display:inline-block;width:56px;height:56px;margin-right:22px;border-radius:50%;background:#ff3b4f;box-shadow:0 0 40px rgba(255,59,79,.7);vertical-align:middle;position:relative;top:-12px}
+#ph{left:130px;width:440px;top:500px;height:800px;border-radius:62px;background:#05090f;box-shadow:inset 0 0 0 4px #c9a25a,0 30px 80px rgba(0,0,0,.6)}
+#ph .scr{position:absolute;left:16px;right:16px;top:16px;bottom:16px;border-radius:48px;overflow:hidden;background:radial-gradient(90% 60% at 50% 35%,#1f5770 0%,#0b2333 70%,#06141d 100%)}
+#ph .lv{position:absolute;left:24px;top:30px;padding:9px 14px;border-radius:10px;background:#ff3b4f;font:800 24px/1 Manrope;letter-spacing:.1em;color:#fff}
+#ph .ey{position:absolute;right:24px;top:30px;padding:9px 14px;border-radius:10px;background:rgba(0,0,0,.45);font:800 24px/1 Manrope;color:#fff}
+#ph .pm{position:absolute;left:50%;top:190px;margin-left:-75px;width:150px;height:150px}
+#ph .q{position:absolute;left:24px;right:24px;top:380px;text-align:center;font:800 46px/1.15 Manrope;color:#fff}
+#ph .h{position:absolute;left:24px;right:24px;top:520px;text-align:center;font:800 32px/1.2 Manrope;color:#ffd56b}
+.cm{position:absolute;padding:16px 22px;border-radius:22px 22px 22px 6px;font:800 32px/1 Manrope;white-space:nowrap;color:#062a2c;background:#bff6ef;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+#cm1{left:540px;top:700px}#cm2{left:590px;top:840px}#cm3{left:560px;top:980px}
+.ht{position:absolute;width:60px;height:60px;font:52px/60px 'Noto Color Emoji';text-align:center}
+#o5m{top:1336px}
+#crowd{left:140px;width:800px;top:330px;height:620px}
+#crowd .pp{position:absolute;transform-origin:50% 100%}
+#o6l{left:90px;width:900px;top:1000px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#o6l .chip{justify-content:center;font-size:36px;padding:16px 18px}
+#o7a{top:296px;font:400 190px/1 Anton;color:#ffd56b;text-shadow:0 0 60px rgba(255,213,107,.45)}
+#o7b{top:486px;font:400 120px/1 Anton}
+#o7c{top:1080px;font:800 58px/1.15 Manrope}
+#o8{top:262px}
+.emo{position:absolute;left:80px;width:920px;display:flex;align-items:center;gap:26px;padding:26px 32px;border-radius:28px;background:rgba(4,16,25,.86);box-shadow:inset 0 0 0 2px rgba(127,211,224,.4);font:800 46px/1.18 Manrope}
+.emo .em{flex:none;font-size:72px}
+.emo b{color:#ffd56b}
+#e1{top:390px}#e2{top:600px}#e3{top:780px}
+#mon{left:80px;width:920px;top:370px;padding:30px 34px}
+#mon .lb{display:flex;justify-content:space-between;font:800 30px/1 Manrope;letter-spacing:.12em;color:#8fc9d6;margin-top:6px}
+#mon .lb b{letter-spacing:0;color:#fff}
+#mon .tr{height:38px;margin:14px 0 24px;border-radius:19px;background:rgba(255,255,255,.08);overflow:hidden}
+#mon .fl{height:100%;border-radius:19px;transform-origin:0 50%}
+#mon .fm{background:linear-gradient(90deg,#5e9ba9,#7fd3e0)}
+#mon .fs{background:linear-gradient(90deg,#e9b04a,#ffe08a)}
+#mon .lb b.gone{color:#ff8a8a}
+#e4{top:720px}#e5{top:900px}
+#cloud{left:150px;width:780px;top:340px;height:430px}
+#cloud .c{position:absolute;border-radius:50%;background:linear-gradient(180deg,#e9f6fb,#bcd9e6);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#cloud .tx{position:absolute;left:0;right:0;top:150px;text-align:center;font:400 96px/1 Anton;color:#0b2333}
+#cloud .ems{position:absolute;left:0;right:0;top:262px;text-align:center;font:70px/1 'Noto Color Emoji';letter-spacing:.2em}
+#o8y{top:830px;font:400 190px/1 Anton;color:#ffd56b;text-shadow:0 0 60px rgba(255,213,107,.4);white-space:nowrap}
+#o8y .em{font-size:120px;vertical-align:middle}
+#o8w{top:1060px;font:800 54px/1.2 Manrope}
+#o9a{top:292px;font:800 56px/1 Manrope;color:#dbe6ee}
+#o9b{top:366px;font:400 150px/1 Anton;color:#9fb6c8;white-space:nowrap}
+#o9s{left:250px;right:250px;top:438px;height:12px;border-radius:6px;background:#ff6b6b;transform-origin:0 50%}
+#o9c{top:540px;font:400 180px/1 Anton;color:#ffd56b;text-shadow:0 0 60px rgba(255,213,107,.45);white-space:nowrap}
+#o9d{top:1350px}
+#road{left:0;width:1080px;top:540px;height:800px}
+#road svg{width:100%;height:100%;overflow:visible}
+#o10q{top:300px;font:800 56px/1.1 Manrope;color:#8fc9d6}
+#o10a{top:290px;font:400 170px/1 Anton;color:#ffd56b;text-shadow:0 0 60px rgba(255,213,107,.45)}
+#o10s1{left:330px;top:1190px}
+#o10s2{left:600px;top:560px}
+#o10s1 .chip{box-shadow:inset 0 0 0 2px #7fd3e0;font-size:30px}
+#o10s2 .chip{font-size:30px}
+#o10m{left:480px;top:560px;width:120px;height:120px}
+#o10b{top:1340px}
+#o10b .chip{font-size:36px}
+
+/* Papi: his card when he talks, his whole body when he acts */
+#pcard{left:270px;top:860px;width:540px;height:540px;border-radius:40px;overflow:hidden;background:radial-gradient(85% 85% at 50% 30%,#2a7f8f 0%,#123c4f 55%,#071a24 100%);box-shadow:0 0 0 8px rgba(4,16,25,.6),0 30px 80px rgba(0,0,0,.6);transform-origin:50% 100%}
+#pcard .glow{position:absolute;left:-20%;right:-20%;bottom:-30%;height:70%;background:radial-gradient(closest-side,rgba(63,224,207,.35),transparent)}
+#pcimg{position:absolute;left:0;top:0;width:540px;height:540px;transform-origin:50% 40%}
+#pcname{position:absolute;left:22px;top:20px;padding:8px 14px;border-radius:12px;font:800 24px/1 Manrope;letter-spacing:.16em;color:#062a2c;background:#3fe0cf;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+#pcard .rim{position:absolute;inset:0;border-radius:40px;box-shadow:inset 0 0 0 5px #e9bd66}
+#pcut{left:0;top:0;width:640px;height:640px;transform-origin:50% 100%;z-index:6}
+#pcut img{width:100%;height:100%;filter:drop-shadow(0 26px 26px rgba(0,0,0,.45))}
+#pshadow{position:absolute;z-index:6;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent)}
+/* end card */
+#end{position:absolute;inset:0;opacity:0;z-index:5;background:radial-gradient(90% 60% at 50% 34%,#16405a 0%,#071a26 55%,#030c13 100%)}
+#end > *{position:absolute}
+#end .halo{left:290px;top:110px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(233,189,102,.26),transparent 65%)}
+#end .mk{left:440px;top:190px;width:200px;height:200px}
+#end .word{left:0;right:0;top:420px;text-align:center;font:800 120px/1 Manrope;letter-spacing:-.04em}
+#end .ask{left:60px;right:60px;top:580px;text-align:center;font:400 92px/1.04 Anton}
+#end .ask b{color:#ffd56b;font-weight:400}
+#end .lead{left:60px;right:60px;top:800px;text-align:center;font:700 40px/1.2 Manrope;color:#dbe6ee}
+#end .cta{left:150px;right:150px;top:980px;padding:32px 24px;border-radius:999px;text-align:center;font:800 60px/1.1 Manrope;color:#1d1400;white-space:nowrap;overflow:hidden;background:linear-gradient(180deg,#ffe08a,#e9b04a);box-shadow:0 20px 50px rgba(233,176,74,.45)}
+#end .cta .sheen{position:absolute;top:-30%;bottom:-30%;left:0;width:150px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);opacity:0}
+#end .fg{width:96px;height:96px;font:88px/96px 'Noto Color Emoji';text-align:center;filter:drop-shadow(0 0 18px rgba(255,213,107,.55)) drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+#end .fg.up{left:492px;top:866px}#end .fg.dn{left:492px;top:1132px}#end .fg.lt{left:50px;top:1000px}#end .fg.rt{left:926px;top:1000px}
+#end .who{left:60px;right:60px;top:1240px;text-align:center;font:800 40px/1.25 Manrope;color:#ffd56b}
+#end .min{left:60px;right:60px;top:1300px;text-align:center;font:800 38px/1.2 Manrope;color:#dbe6ee}
+#end .min b{color:#ffd56b}
+#end .risk{left:60px;right:60px;top:1362px;text-align:center;font:600 22px/1.4 Manrope;color:#7f97a8}
+
+</style></head>
+<body>
+<div id="stage">
+ <canvas id="net" width="1080" height="1920"></canvas>
+ <div id="vig"></div>
+ <div id="room"></div>
+ <div id="night"><div id="moon"><i></i></div></div>
+ <div class="ab" id="hdr"><div id="hmk" style="width:58px;height:58px"></div><div class="tx"><b>PARITY EXPLAINED</b><span>Compensation Plan</span></div><div class="ep">04</div></div>
+ <div class="ab" id="prog"><i></i></div>
+ <div class="ab" id="exo">EXAMPLE ONLY &#183; NOT A PROMISE</div>
+ <div id="W">
+ <canvas id="team" width="1080" height="1920"></canvas>
+ <!-- A: the hook -->
+ <div class="ab cx" id="ahead">IT ALL STARTS WITH</div>
+ <div class="ab cx" id="anum">10</div>
+ <div class="ab cx" id="alab">PEOPLE</div>
+ <div class="ab cx" id="atz"><span class="chip"><span class="t">10</span>&#8594;<b class="g">1,110?</b></span></div>
+ <div class="ab cx line" id="asm">The smallest number&#8230;</div>
+ <div class="ab cx line" id="abg">&#8230;becomes the <span class="g">biggest</span>.</div>
+ <!-- B: for the builders -->
+ <div class="ab cx" id="b1">THIS ONE IS FOR THE</div>
+ <div class="ab cx" id="b2">BUILDERS</div>
+ <div class="ab cx line" id="b3">Who see the <span class="g">bigger picture</span>.</div>
+ <div class="ab cx line" id="b4">Who never settle for <span class="t">okay</span>.</div>
+ <div class="ab" id="sky"></div>
+ <!-- C: the plan -->
+ <div class="ab cx" id="c0"><span class="chip"><span class="em">&#128203;</span>The Plan</span></div>
+ <div class="ab" id="ctg"><span class="tg" id="cg1">Optional</span><span class="tg" id="cg2">Paid daily</span><span class="tg" id="cg3">3 levels deep</span></div>
+ <div class="ab card" id="plan">
+  <div class="lvl" id="cl1"><div class="n">LEVEL<b>1</b></div><div><div class="w">People you invite</div><div class="bar" style="width:100%"></div></div><div class="p">9%</div></div>
+  <div class="lvl" id="cl2"><div class="n">LEVEL<b>2</b></div><div><div class="w">People they invite</div><div class="bar" style="width:44%"></div></div><div class="p">4%</div></div>
+  <div class="lvl" id="cl3"><div class="n">LEVEL<b>3</b></div><div><div class="w">The level after that</div><div class="bar" style="width:22%"></div></div><div class="p">2%</div></div></div>
+ <div class="ab" id="rules">
+  <div class="row" id="r1"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>From your team's <span class="g">daily earnings</span></div>
+  <div class="row" id="r2"><div class="ck x"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></div>Never from their deposits</div></div>
+ <div class="ab" id="qual"><span class="em">&#128737;&#65039;</span><span>To qualify, keep at least <b>$1,000</b> trading in your own account.</span></div>
+ <!-- D: the example -->
+ <div class="ab cx" id="d0"><span class="chip"><span class="em">&#128161;</span>The Example</span></div>
+ <div class="ab cx" id="d1">$100</div>
+ <div class="ab cx" id="d2">of daily income per person,<br><span class="t">on a given day</span></div>
+ <div class="ab cx" id="d3"><span class="chip" style="font-size:32px">Parity's own example number</span></div>
+ <div class="ab" id="d4"><svg viewBox="0 0 800 300"><path id="spark" d="" fill="none" stroke="#7fd3e0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><line x1="0" y1="150" x2="800" y2="150" stroke="rgba(255,213,107,.6)" stroke-width="3" stroke-dasharray="14 12"/><text x="800" y="140" text-anchor="end" fill="#ffd56b" font-family="Manrope" font-weight="800" font-size="30">$100</text></svg></div>
+ <div class="ab cx" id="d5">Real income goes up and down.</div>
+ <!-- the levels -->
+ <div class="ab" id="tmc"><span class="chip"><span class="em">&#128101;</span>Team <b id="tmn">0</b></span></div>
+ <div class="ab" id="ledg"><span class="lc" id="lg1"><small>L1</small>$90</span><span class="lc" id="lg2"><small>L2</small>$400</span><span class="lc" id="lg3"><small>L3</small>$2,000</span></div>
+ <div class="ab cx lvt" id="t1"><span class="chip"><b class="g">LEVEL 1</b>&#160;&#183; you invite &#183;&#160;<b class="g">9%</b></span></div>
+ <div class="ab cx lvt" id="t2"><span class="chip"><b class="g">LEVEL 2</b>&#160;&#183; they invite &#183;&#160;<b class="g">4%</b></span></div>
+ <div class="ab cx lvt" id="t3"><span class="chip"><b class="g">LEVEL 3</b>&#160;&#183; the level after &#183;&#160;<b class="g">2%</b></span></div>
+ <div class="ab card calc" id="k1c"><div class="l1" id="k1a">10 people &#215; $100 = $1,000<small>DAILY INCOME OF YOUR LEVEL 1 (EXAMPLE)</small></div><div class="l2" id="k1b"><span>&#215; 9% =</span> $90 a day</div></div>
+ <div class="ab card calc" id="k2c"><div class="l1" id="k2a">100 people &#215; $100 = $10,000<small>DAILY INCOME OF YOUR LEVEL 2 (EXAMPLE)</small></div><div class="l2" id="k2b"><span>&#215; 4% =</span> $400 a day</div></div>
+ <div class="ab card calc" id="k3c"><div class="l1" id="k3a">1,000 people &#215; $100 = $100,000<small>DAILY INCOME OF YOUR LEVEL 3 (EXAMPLE)</small></div><div class="l2" id="k3b"><span>&#215; 2% =</span> $2,000 a day</div></div>
+ <!-- F: the candle -->
+ <div class="ab cx" id="f0"><span class="chip"><span class="em">&#128367;&#65039;</span>Picture a candle</span></div>
+ <div class="ab" id="cand"></div>
+ <div class="ab cx line" id="f1">Your flame <span class="g">doesn't shrink</span>.</div>
+ <div class="ab cx line" id="f2">The whole room gets <span class="g">brighter</span>.</div>
+ <!-- I: read that again -->
+ <div class="ab cx" id="i0"><span class="chip"><span class="em">&#128064;</span>Read that again</span></div>
+ <div class="ab" id="ism"><b>2%</b><span>THE SMALLEST<br>PERCENTAGE</span></div>
+ <div class="ab" id="ibg"><b>$2,000</b><span>THE BIGGEST<br>NUMBER</span></div>
+ <div class="ab cx line" id="iwh">Because that's where <span class="g">the people</span> are.</div>
+ <!-- J: all together -->
+ <div class="ab cx" id="j0"><span class="chip"><span class="em">&#129518;</span>All together</span></div>
+ <div class="ab card" id="jsum"><div class="r" id="jr1"><small>LEVEL 1</small><span>$90</span></div><div class="r" id="jr2"><small>LEVEL 2</small><span>+ $400</span></div><div class="r" id="jr3"><small>LEVEL 3</small><span>+ $2,000</span></div></div>
+ <div class="ab cx" id="jtot"><span id="jtv">$2,490</span><small> a day</small></div>
+ <div class="ab cx" id="jteam"><span class="chip"><span class="em">&#128101;</span>From a team of&#160;<b class="g">1,110</b></span></div>
+ <div class="ab cx" id="jyou"><span class="chip" style="box-shadow:inset 0 0 0 3px #3fe0cf">You introduced just&#160;<b class="t">10</b></span></div>
+ <!-- K: the secret -->
+ <div class="ab cx" id="k1">The secret isn't</div>
+ <div class="ab cx" id="k2">RECRUITING</div>
+ <div class="ab" id="k2s"></div>
+ <div class="ab cx" id="k3">TEACHING</div>
+ <div class="ab cx" id="k4">EACH ONE, <b>TEACH 10</b></div>
+ <div class="ab cardt" id="kq">&#8220;We learn best when we <span class="g">teach others</span>.&#8221;</div>
+ <!-- L: go together -->
+ <div class="ab" id="l1"><div class="pv"><span class="em">&#127939;</span><span>Want to go fast?<br>Go <b>alone</b>.</span></div></div>
+ <div class="ab" id="l2"><div class="pv"><span class="em">&#129309;</span><span>Want to go far?<br>Go <b>together</b>.</span></div></div>
+ <!-- O: the leadership chapter (version 2) -->
+ <div class="ab" id="hab"><span class="hb" id="hb1">Show up</span><span class="hb" id="hb2">Go together</span><span class="hb" id="hb3">Support</span><span class="hb" id="hb4">Example</span><span class="hb" id="hb5">Go live</span></div>
+ <div class="ab cx" id="o0a">WHAT DOES IT TAKE</div>
+ <div class="ab cx" id="o0b">TO LEAD?</div>
+ <div class="lrow" id="o0x1"><div class="row"><div class="ck x"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></div>Not a title<div class="strk" id="o0s1"></div></div></div>
+ <div class="lrow" id="o0x2"><div class="row"><div class="ck x"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></div>Not a big speech<div class="strk" id="o0s2"></div></div></div>
+ <div class="lrow" id="o0v"><div class="row"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>Small things, <span class="g">&#160;every single day</span></div></div>
+ <div class="ab cx ttl" id="o1t">SHOW <b>UP</b></div>
+ <div class="ab" id="call"><div class="bar"><i></i><i></i><i></i><span>Zoom call &#183; presentation</span><span class="lv">&#9679; LIVE</span></div><div id="tiles"></div></div>
+ <div class="ab cx" id="o1n"><span class="chip no">&#10007;&#160; Don't join alone</span></div>
+ <div class="ab cx" id="o1y"><span class="chip"><span class="em">&#128233;</span>Invite your team, <b class="g">&#160;every time</b></span></div>
+ <div class="ab cx ttl" id="o2t">DON'T GO <b>ALONE</b></div>
+ <div class="ab" id="hall"><div class="spot" style="left:60px;transform:rotate(-14deg)"></div><div class="spot" style="right:60px;transform:rotate(14deg)"></div><div class="stg">LIVE EVENT</div></div>
+ <div class="ab" id="o2c"><span class="chip" id="o2c1">Sit <b class="g">&#160;together</b></span><span class="chip" id="o2c2">Learn <b class="g">&#160;together</b></span><span class="chip" id="o2c3">Grow <b class="g">&#160;together</b></span></div>
+ <div class="ab cx ttl" id="o3t">THE <b>LITTLE</b> THINGS</div>
+ <div class="ab" id="o3r">
+  <div class="row" id="o3a"><span class="em">&#129309;</span>Support each other</div>
+  <div class="row" id="o3b"><span class="em">&#128218;</span>Attend the trainings</div>
+  <div class="row" id="o3c"><span class="em">&#9200;</span>Always be <span class="g">&#160;on time</span></div></div>
+ <div class="ab cx ttl" id="o4t" style="font-size:132px">LEAD BY <b>EXAMPLE</b></div>
+ <div class="ab" id="steps"><svg viewBox="0 0 960 520" id="stsvg"></svg></div>
+ <div class="ab cx line" id="o4a">They won't do what you say.</div>
+ <div class="ab" id="o4s"></div>
+ <div class="ab cx" id="o4b">They'll do what you <b>DO.</b></div>
+ <div class="ab cx ttl" id="o5t"><i></i>GO <b>LIVE</b></div>
+ <div class="ab" id="ph"><div class="scr"><div class="lv">&#9679; LIVE</div><div class="pm" id="phmk"></div><div class="q">What is Parity Arbitrage?</div><div class="h">And how does it work?</div></div></div>
+ <div class="cm" id="cm1">What is Parity?</div><div class="cm" id="cm2">How does it work?</div><div class="cm" id="cm3">How do I start?</div>
+ <div id="hts"></div>
+ <div class="ab cx" id="o5m"><span class="chip"><span class="em">&#127891;</span>Teach <b class="g">&#160;more people</b></span></div>
+ <div class="ab" id="crowd"></div>
+ <div class="ab" id="o6l"><span class="chip" id="lw" style="color:#8a9aa6;box-shadow:inset 0 0 0 2px #4a5a66">Some won't join</span><span class="chip" id="ln" style="color:#9fb6c8;box-shadow:inset 0 0 0 2px #5f7d8c">Join, do nothing</span><span class="chip" id="lsm" style="color:#7fd3e0;box-shadow:inset 0 0 0 2px #7fd3e0">Join, do something</span><span class="chip" id="lb">Build <b class="g">&#160;with you</b></span></div>
+ <div class="ab cx" id="o7a">10 STRONG</div>
+ <div class="ab cx" id="o7b">PARTNERS</div>
+ <div class="ab cx" id="o7c">with <span class="g">big dreams</span> <span class="em">&#10024;</span></div>
+ <div class="ab cx" id="o8"><span class="chip"><span class="em">&#128155;</span>Who are your 10?</span></div>
+ <div class="emo" id="e1"><span class="em">&#128548;</span><span>Sick and tired of being <b>sick and tired</b></span></div>
+ <div class="emo" id="e2"><span class="em">&#128293;</span><span>Hungry for <b>the next level</b></span></div>
+ <div class="emo" id="e3"><span class="em">&#127969;</span><span>Ready to change their family's <b>financial story</b></span></div>
+ <div class="ab card" id="mon"><div class="lb"><span>THE MONTH</span><b id="mdays">30 days left</b></div><div class="tr"><div class="fl fm" id="mfm"></div></div>
+  <div class="lb"><span>THE SALARY</span><b id="msal">100% left</b></div><div class="tr"><div class="fl fs" id="mfs"></div></div></div>
+ <div class="emo" id="e4"><span class="em">&#127890;</span><span>Give their children <b>what they never had</b></span></div>
+ <div class="emo" id="e5"><span class="em">&#129330;</span><span>Look after the parents <b>who looked after them</b></span></div>
+ <div class="ab" id="cloud"><div class="c" style="left:120px;top:90px;width:560px;height:300px"></div><div class="c" style="left:60px;top:150px;width:240px;height:240px"></div><div class="c" style="left:250px;top:20px;width:300px;height:300px"></div><div class="c" style="left:470px;top:60px;width:260px;height:260px"></div><div class="c" style="left:540px;top:170px;width:240px;height:220px"></div><div class="tx">THE DREAM</div><div class="ems">&#127969;&#9992;&#65039;&#127891;</div></div>
+ <div class="ab cx" id="o8y"><span class="em">&#8987;</span> <span id="o8n">10</span> YEARS</div>
+ <div class="ab cx" id="o8w">Still waiting for<br><span class="g">the right vehicle</span>.</div>
+ <div class="ab cx" id="o9a">You don't need</div>
+ <div class="ab cx" id="o9b">100 PEOPLE</div>
+ <div class="ab" id="o9s"></div>
+ <div class="ab cx" id="o9c">YOU NEED 10</div>
+ <div class="ab cx" id="o9d"><span class="chip"><span class="em">&#127939;</span>Side by side. Each one, <b class="g">&#160;teaching their 10</b></span></div>
+ <div class="ab" id="road"><svg viewBox="0 0 1080 800" id="rdsvg"><defs><radialGradient id="hz" cx="50%" cy="0%" r="60%"><stop offset="0" stop-color="#ffe08a" stop-opacity=".85"/><stop offset=".5" stop-color="#e9b04a" stop-opacity=".25"/><stop offset="1" stop-color="#e9b04a" stop-opacity="0"/></radialGradient><linearGradient id="asp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a3a4c"/><stop offset="1" stop-color="#0b1d29"/></linearGradient></defs>
+  <ellipse cx="540" cy="70" rx="520" ry="260" fill="url(#hz)" id="rhz"/><polygon points="526,70 554,70 980,800 100,800" fill="url(#asp)"/><polyline points="526,70 100,800" fill="none" stroke="rgba(233,189,102,.7)" stroke-width="6"/><polyline points="554,70 980,800" fill="none" stroke="rgba(233,189,102,.7)" stroke-width="6"/><g id="rdash"></g></svg></div>
+ <div class="ab" id="o10m"></div>
+ <div class="ab" id="o10s1"><span class="chip">&#128205; Where you are</span></div>
+ <div class="ab" id="o10s2"><span class="chip">&#11088; Where you want to be</span></div>
+ <div class="ab cx" id="o10q">Waiting for your vehicle?</div>
+ <div class="ab cx" id="o10a">Here it is.</div>
+ <div class="ab cx" id="o10b"><span class="chip">Where it takes you is up to <b class="g">&#160;you, and your 10</b>.</span></div>
+ <!-- M: honest -->
+ <div class="ab card" id="mh"><div class="t">An example,<br><b>not a promise</b></div>
+  <div class="rw" id="m1"><span class="em">&#127793;</span>Real teams grow at their own pace</div>
+  <div class="rw" id="m2"><span class="em">&#128200;</span>Daily income varies</div>
+  <div class="rw" id="m3"><span class="em">&#128737;&#65039;</span>Commissions need a $1,000 trading balance</div></div>
+ <div class="ab cx" id="mw">Now you see why<br><b>builders build.</b></div>
+ <!-- N: the night -->
+ <div class="ab" id="clock"><span id="clk">2:47</span><small>AM</small></div>
+ <div class="ab" id="n1">Sleep on that.</div>
+ <div class="ab" id="n2">If you can.</div>
+ </div>
+ <div class="ab" id="peek"><img id="peekimg" alt=""></div>
+ <div id="pshadow"></div>
+ <div class="ab" id="pcut"><img id="psimg" alt=""></div>
+ <div class="ab" id="pcard"><div class="glow"></div><img id="pcimg" alt=""><div id="pcname">PAPI</div><div class="rim"></div></div>
+ <div class="ab" id="cap"><div class="ln"></div></div>
+ <div id="end"><div class="halo"></div><div class="mk" id="emk"></div><div class="word">parity</div>
+  <div class="ask">Your 10<br><b>starts today.</b></div>
+  <div class="lead" id="elead"></div>
+  <div class="cta" id="ecta"><i class="sheen"></i><span id="ectat"></span></div>
+  <div class="fg up">&#128071;</div><div class="fg dn">&#128070;</div><div class="fg lt">&#128073;</div><div class="fg rt">&#128072;</div>
+  <div class="who" id="ewho"></div>
+  <div class="min" id="emin">Then teach <b>your 10</b> to do the same.</div>
+  <div class="risk">Example only, with Parity's own $100 example. Income and commissions vary, are not guaranteed, and need a $1,000 trading balance. Not financial advice.</div></div>
+ <div id="flash"></div>
+</div>
+<script>window.VAR=new URLSearchParams(location.search).get('v')||'mtg';document.write('<script src="timeline-'+window.VAR+'.js"><\/script>');</script>
+<script src="stage.js"></script>
+</body></html>

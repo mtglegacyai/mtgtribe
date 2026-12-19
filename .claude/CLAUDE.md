@@ -300,6 +300,21 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   take at its exact length (`tools/parity-explainers/reparity.py`, Rubber Band, joins in the silence), so every picture, caption and cue stayed;
   every cut's soundtrack rebuilt and swapped into all 21 published files (picture copied, sound in sync to the millisecond). The V3 `-mtg-9x16`
   game files are MTG's own voice and were left as they are.
+  **Episode 4, "The Compensation Plan" for builders (19 Dec 2026; MTG: "make someone sweat ... hard to even go to bed after watching it"), then
+  version 2 the same day** (MTG: "teach them some few leadership skills ... Zoom calls ... live events ... do not go alone ... lead by an example ...
+  go live on TikTok ... 10 strong leaders ... sick and tired of being sick and tired ... Puppy ... congruent with the script ... exactly when he says
+  it ... let him dance when something ... is actually making him dance ... If it has to be 5 minutes long, so be it"): 4:39 his cut, 4:37 neutral,
+  4:40 his page; MTG's example at Parity's own $100 number ($90 + $400 + $2,000 = $2,490 a day from a team of 1,110), always "an example, not a
+  promise", then the leadership chapter. Not for TikTok (pay-plan words). **Papi's rule from now on, every video: each reaction answers the exact
+  words it sits on** (a hard hat and a serious point at a building on "builders build", never a dance there). Files
+  `parity/media/parity-arbitrage-compensation-plan{-mtg,,-explained}-9x16*.mp4`, the page card in #plan ("See It In Numbers") and
+  /parity/videos/compensation-plan/ are **live since 19 Dec 2026** (MTG: "Yes, put it live"; his page plays the page cut, builders' copies the
+  neutral 4:37). Kit `tools/parity-explainers/ep04/`, README "Episode 4".
+  **MTG's two corrections on version 2 (19 Dec 2026, "When I tell you something, just stick to that thing and just keep doing that thing until I
+  tell you to change"):** (1) **a video for his page is reviewed as his page sees it:** send him the page cut (`-explained-` here: "Tap any gold Join
+  button", Join Parity Now, never his address), never the social cut with mtgtribe.com/parity; the address belongs only on the cuts for his socials.
+  (2) **Papi points AT the call to action**, never away from it or off screen: his `point` clip points up and left, so it is mirrored (`flip` in
+  stage.js `CUT`) and placed under the end card's text, finger toward the gold button; the same on "Here it is." Check every pointing moment.
   **"Everybody Sees The Game" video (MTG, 18 Dec 2026: "converted into a video, no need to use my voice ... no need for my theme music ...
   make the viewer feel like they are seeing real action, live and in person!"):** 36.3 s, 9:16, neutral (no voice, no MTG), from Parity's own
   picture: AI key frames and shots (Kling 4.5 for the ball, HeyGen Video 1 for the crowd), the freeze on the music's silence, the price boards,
@@ -343,7 +358,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
 - **Standalone copies for other people (MTG, 18 Dec 2026: a friend asked for the page's HTML files via GitHub; "Yes, make the standalone copy with
   his invitation link"):** `python3 parity/_build/standalone.py <slug> [out_dir]` with `parity/_build/copies/<slug>.json` (name, 12 letters or less;
   ref, their parity.club/join?ref= link; whatsapp, digits with country code; optional photo and site) writes a folder that works on any host on its
-  own (default `/home/user/parity-<slug>`, about 313 MB with the videos since Why Now and explainer 2 were added on 19 Dec 2026; it becomes its own repository, never part of this one): their link on every
+  own (default `/home/user/parity-<slug>`, about 404 MB with the videos since Why Now, explainer 2 and the compensation plan were added on 19 Dec 2026; it becomes its own repository, never part of this one): their link on every
   Join button, their name and initial or photo, their WhatsApp on every help button, the neutral proof of payment video, a link preview with their
   name, noindex and no structured data, canonical, keywords or sitemap, MTG's code notes removed (terser), a README with the GitHub Pages steps.
   It stops if anything of MTG is left. On phones the top bar shows only their initial or photo where the name would cover the word Parity
@@ -370,7 +385,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   `what-is-a-prediction-market-...`): the old names stay on R2 (r2media never deletes), so old links keep playing. Standalone copies keep their own
   file names for the swapped cuts (`standalone.py`). **Every video has a page of its own** (`parity/_build/watch.py`, built by build.py):
   mtgtribe.com/parity/videos/ (the hub) and /parity/videos/<slug>/ (parity-arbitrage-explained, what-is-a-prediction-market, how-parity-finds-the-gap,
-  everybody-sees-the-game, founder-ceo-jd-osorio, proof-of-payment, 2fa-setup): the search name as the heading, the video in the laptop (a 16:9 cover, the vertical ones open
+  everybody-sees-the-game, founder-ceo-jd-osorio, compensation-plan, proof-of-payment, 2fa-setup): the search name as the heading, the video in the laptop (a 16:9 cover, the vertical ones open
   the pop-up phone), key moments with time buttons (?t=79 starts it there), the gold Join card, the full transcript, the other videos, a VideoObject as
   the page's main entity with a SeekToAction; the founder page also has JD's photo card and his Person. Each video is listed once in the sitemap, on
   its own page; the main page's sitemap entry keeps its pictures (JD's too). Their covers and social previews: `python3 tools/parity/covers.py watch`

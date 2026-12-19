@@ -265,6 +265,11 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   `parity/media/parity-proof-of-payment-neutral*.mp4` (2:06, same take, no new credits, soft closing track; `tools/parity-proof/README.md`). Use it
   on every builder's copy; his own page keeps the branded one. Material for the series (Parity's "Everybody sees the game" story and the
   proposed order): `tools/parity/material/README.md`.
+  **Parity explainers are in Leo's voice since 19 Dec 2026** (MTG: "use this Leo voice to make these explainer videos, educational videos about
+  prediction market, about parity arbitrage ... do not use my theme music. Do not use my voice"): HeyGen Leo `4ec6a65bf38040b680767204ad759374`,
+  music from HeyGen's catalog, three cuts per episode (his address mtgtribe.com/parity; neutral for builders' copies; TikTok, Link In Bio), educational,
+  a calm call to action ("Learn first, then decide."). Episode 1 "What Is A Prediction Market?" (2:58, 9:16, made 19 Dec 2026, waits for his OK):
+  `parity/media/parity-what-is-a-prediction-market{-mtg,,-tiktok}-9x16.mp4`, kit and the series rules in `tools/parity-explainers/README.md`.
   **"Everybody Sees The Game" video (MTG, 18 Dec 2026: "converted into a video, no need to use my voice ... no need for my theme music ...
   make the viewer feel like they are seeing real action, live and in person!"):** 36.3 s, 9:16, neutral (no voice, no MTG), from Parity's own
   picture: AI key frames and shots (Kling 4.5 for the ball, HeyGen Video 1 for the crowd), the freeze on the music's silence, the price boards,

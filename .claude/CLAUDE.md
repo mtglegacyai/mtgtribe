@@ -325,6 +325,12 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   If you can." he sleeps in his bed, the alarm rings on "can", he flips out of bed, then works at his laptop ("Wide awake. Time to build.", 2:48 AM)
   before the call to action (4:44 his cut, 4:43 neutral, 4:46 his page). Why Now: a gaze over a huge crowd on "from a few packed stadiums, to a whole
   city", a chef tasting on "like a chef tasting the dish". The game video is excluded (MTG: "That one is perfect. Don't mess with that one").
+  **Episode 5, "This Is Not Crypto Trading", for the socials (MTG, 19 Dec 2026: "the next explainer video for the socials, which means the CTA must
+  be a full mtgtribe.com/parity URL because it doesn't go to Parity, but drives traffic to the mtgtribe.com/parity page"):** the page's section 02 in
+  pictures (the crystal ball guesses, the measuring tape measures a gap that is already there), 2:48 his cut (the address said, in the header pill and on
+  the gold button; every platform, TikTok included: no pay-plan or income words), 2:46 neutral; Papi asks the first and last question in his own voice and
+  points with his LEFT hand at the button. Kit `tools/parity-explainers/ep05/`, README "Episode 5"; files in the work folder until MTG approves. Not on his
+  page: a page cut (`site`) is in the same take if he wants it there later.
   **"Everybody Sees The Game" video (MTG, 18 Dec 2026: "converted into a video, no need to use my voice ... no need for my theme music ...
   make the viewer feel like they are seeing real action, live and in person!"):** 36.3 s, 9:16, neutral (no voice, no MTG), from Parity's own
   picture: AI key frames and shots (Kling 4.5 for the ball, HeyGen Video 1 for the crowd), the freeze on the music's silence, the price boards,

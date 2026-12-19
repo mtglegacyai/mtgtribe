@@ -258,3 +258,46 @@ flexing ("strong partners"), hand on heart for the hard lines (`heart`: its clip
 back and forth, `LOOPR`), jogging ("running with you"), pointing ahead ("here it is", `pointup`, at the side).
 Credits: 11 key frames (11), 11 clips (about 83), 4 background masks (shrug, yawn and example changed colour; flex left a haze; the leader clip
 came with black side bars and was cropped before its magenta key), one Leo request: 105 credits (818 before, 713 after).
+
+## Episode 5: This Is Not Crypto Trading, for the socials (`ep05/`, 19 Dec 2026)
+
+MTG: "Let's cook the next explainer video for the socials, which means the CTA must be a full mtgtribe.com/parity URL because it doesn't go to
+Parity, but drives traffic to the mtgtribe.com/parity page." So his cut says and shows mtgtribe.com/parity (the address pill in the header, the gold
+button, "Go to MTG tribe dot com slash Parity. It's all explained, step by step. Learn first, then decide."). The page's own section 02 The Difference
+in pictures (`VS_NO`, `VS_YES`, the FAQ "Is Parity crypto trading?"), so it is congruent with the page it sends people to.
+
+2:48 (mtg, every platform: no pay-plan words), 2:46 (neutral: "Ask the person who shared this video to show you, step by step"), 9:16. A page cut
+(`site`, "Keep scrolling ... tap any gold Join button") is in the same Leo take and timeline but not rendered yet (no comments line on the page).
+
+| Leo (narrator) / Papi | Picture |
+|---|---|
+| Papi: "Wait... isn't this just crypto trading?" / Short answer, Papi: no. ... you can't unsee it. | IS PARITY JUST CRYPTO TRADING? with the crystal ball VS the measuring tape and Papi peeking (frame 0 is the preview); his card; the "?" goes as a red NO. lands |
+| Picture two tools ... One guesses. One measures. Guess which one Parity uses. | the ball (GUESSES) and the tape running out (MEASURES), "Which one does Parity use?" |
+| Crypto trading is the crystal ball. Will the price go up, or down? You buy, and hope ... | a price line wobbling inside a big crystal ball, UP? and DOWN?; Papi squints into his own crystal ball |
+| one bad headline, and your position is underwater | a red BREAKING banner, the line plunges, the water rises inside the ball, UNDERWATER |
+| glued to the screen. Charts at breakfast. News at midnight. Hype in every group chat. | three tiles (coffee and a chart, the moon, the group chat); Papi bites his nails at his phone |
+| emotions take the wheel. Fear sells low. Greed buys high. | the fear and greed dial, SELLS LOW, BUYS HIGH; Papi's facepalm (card) |
+| put the crystal ball down, and pick up the measuring tape | the ball sinks, greyed, struck out; the tape snaps out |
+| will the new bridge open this year? Two sides, YES, or NO ... settles at one dollar | the question card, an unfinished bridge with a "?" in its gap, YES or NO |
+| Platform A sells YES for 44c. Platform B sells NO for 53c. Together: 97c, for one dollar at the end. / a three cent gap. Nobody guessed. It was measured. | two boards, 44c + 53c = 97c, the bar to $1.00 with the gap glowing, the tape's blade over it, 3c GAP; Papi reads his tape measure, a firm nod |
+| Bridge opens or not, one side settles at a dollar. Maths, not opinion. | OPENS: YES and DOESN'T: NO, both settle at $1.00, $1.00 EITHER WAY, MATHS, NOT OPINION.; Papi winks, thumbs up |
+| gaps like that can close in milliseconds. By the time you unlock your phone, it's gone. | the stopwatch racing in thousandths, the 3c gap bar shrinking to CLOSED, a phone unlocking too late, GONE.; Papi checks his watch |
+| technology that watches prices around the clock, while you live your life | the 24/7 dial (sun and moon going round, a sweep, Parity's mark); Papi in his hammock |
+| every gap goes through a checklist, like a pilot before take off. Trading costs? Checked. ... One box fails? No go. | the runway and the plane, the pre-flight clipboard ticked on each "Checked", one box turns red, NO GO; Papi the pilot ticks his clipboard, then wags his finger |
+| side by side | the page's own two columns (Crypto Trading x4, Prediction Market Arbitrage x4) |
+| Or, as Parity puts it: we're not trying to predict the future ... | Parity's quote, its words lighting up as they are said |
+| Nothing is guaranteed, and every method has its risks. But now you know: this isn't crypto trading. | THIS ISN'T CRYPTO TRADING.; Papi claps and pumps his fist (card) |
+| Papi: "So which one were you using? The crystal ball, or the tape?" / Tell us in the comments, and send this to a friend ... | the two answers as a poll, the comments and share chips |
+| the call to action | the end card: "Not crypto trading. See the full picture.", the gold button with three fingers and Papi's LEFT hand pointing at it, "Learn first, then decide.", the risk line, held to the last frame |
+
+**TikTok-safe, every word:** no earning, income, profit or returns, no betting words, no platform names (Platform A and B), no recruiting or pay-plan
+words. **Fresh pictures:** the crystal ball and the measuring tape, the sinking chart, breakfast, midnight and the group chat, the fear and greed dial,
+the new bridge, 44c + 53c = 97c and its 3c gap, the stopwatch and the phone, the 24/7 dial, the pilot's checklist.
+**Papi:** two talking lines (his card; the clips spoke them, one `convert_speech` turned both into "Papi (Parity mascot)"), eight new silent clips
+(crystal ball, glued to his phone, facepalm, tape measure, hammock, pilot with clipboard, finger wag; plus the two talking clips) and four reused
+(nod, watch, execute, leftpoint). The pilot's first take zoomed into the clipboard (no face): made again with "wide full body ... no zoom"; the pilot,
+hammock and finger wag clips changed their background and were cut out with HeyGen masks. One key frame ("oh no", hands on his head) was refused by the
+image filter: not needed, the headline scene carries that moment on its own.
+Credits: 96 (664 before, 568 after): 11 key frames, 11 clips, 3 masks, one Leo request, one voice conversion.
+Build: `ep05/gen_tl.py WORK VARIANT`, `ep05/mix.py WORK VARIANT`, `ep05/render.js` (WORK `pe05`: voice-raw.json, voice-take.wav, papi/, clips.json, pf/
+with the new clips cut out by `ep02/papikey.py` and links to episodes 3 and 4's, snd/ with `s_zip.mp3` and `s_splash.mp3` added).

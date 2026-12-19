@@ -82,6 +82,11 @@ Let's be consistent ... It doesn't have any strong hooks." So, for every next ep
   ... exactly when he says it ... let him dance when something ... is actually making him dance"): serious and pointing at a building on "builders
   build", a calculator on the big numbers, a chalkboard on "teach", his watch on "on time", a hand on his heart for the hard lines. Plan each
   reaction from its line first, then make the clip.
+- **Papi points AT the call to action, never away from it** (MTG, 19 Dec 2026: "Papi is not pointing towards where the CTA button is ... Make
+  sure that Papi is actually pointing towards the CTA button on the video, not the other way"): look at the end card frame before rendering.
+  His `point` clip points up and left: mirror it (`flip: true` in `CUT`) when he stands left of the button, and keep him under the end card's text.
+- **MTG reviews a video for his page in its page cut** (MTG, 19 Dec 2026: "all the videos that I'm going to be putting live on my website mustn't
+  have my mtgtribe.com/parity as a call to action"): send him the page cut ("Tap any gold Join button"), not the social cut with his address.
 - **Papi is alive and talks with Leo** (the Leo and Thandi way, `mtg-studio/projects/bitcoin-wealth/videos/cartoon-01-the-missing-piece/PRODUCTION.md`):
   his own clips, never stickers. Leo narrates (voice only, so the neutral cut stays neutral); Papi is on screen and asks, reacts, dances.
 - **The music is explainer 1's track, every episode:** HeyGen's `m_2143f.wav` ("calm, curious, upbeat explainer ambient with light electronic

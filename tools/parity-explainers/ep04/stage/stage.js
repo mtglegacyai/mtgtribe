@@ -268,10 +268,13 @@ function drawTeam(t) {
 const CARDCLIP = new Set(['find', 'execute', 'calc', 'teach', 'example', 'golive']);
 const SKIP = { find: .55, execute: .5, calc: .7, teach: .7, example: .5, golive: .45 };     // these zoom in after half a second: the card starts on the close up
 const SIDE = { x: -190, y: 700, s: 740, m: 'side' };
-const CUT = { mindblown: SIDE, shades: SIDE, nod: SIDE, wiggle: SIDE, dance: SIDE, watch: SIDE, wave: SIDE, pointup: SIDE,
+const CUT = { mindblown: SIDE, shades: SIDE, nod: SIDE, wiggle: SIDE, dance: SIDE, watch: SIDE, wave: SIDE,
+  pointup: { ...SIDE, flip: true },                            // MTG, 19 Dec 2026: Papi points AT what matters: his clip points up and left,
+                                                               // so it is mirrored to point up and right, at the road and "Here it is."
   lapels: SIDE, zoomcall: SIDE, beckon: SIDE, shrug: SIDE, flex: SIDE, heart: SIDE, run: SIDE, yawn: SIDE,
   build: { x: -30, y: 870, s: 620, m: 'side', sq: .37 },          // his building stays on screen: smaller, and the scene squeezes a little more
-  point: { x: -170, y: 1300, s: 620, m: 'scene' }, bye: { x: 300, y: 1440, s: 480, m: 'scene' } };
+  point: { x: -40, y: 1445, s: 520, m: 'scene', flip: true },   // mirrored: his finger points up and right, at the gold button (never off screen)
+  bye: { x: 300, y: 1440, s: 480, m: 'scene' } };
 const PL = TL.papi.map(d => ({ ...d, card: CARDCLIP.has(d.name), n: Math.round(d.len * 24) }));
 for (let i = 0; i < PL.length; i++) {
   const d = PL[i]; if (d.card) continue;
@@ -281,7 +284,7 @@ window.PAPI = PL;
 const pcard = $('pcard'), pcimg = $('pcimg'), pcut = $('pcut'), psimg = $('psimg'), pshadow = $('pshadow'), peek = $('peek'), peekimg = $('peekimg');
 const fpath = (n, f) => `papi-frames/${n}/${String(f).padStart(4, '0')}.webp`;
 let curC = '', curS = '';
-const LOOPR = { heart: [.15, 2.05] };                           // his heart clip cuts to a close up of his hand at 2.1 s: its first part, back and forth
+const LOOPR = { heart: [.15, 2.05], point: [1.2, 5.0] };   // point: he keeps pointing at the button, back and forth, until he waves;                           // his heart clip cuts to a close up of his hand at 2.1 s: its first part, back and forth
 function clipTime(d, t) {
   let ct = t - d.at + (SKIP[d.name] || 0);
   if (LOOPR[d.name]) { const [lo, hi] = LOOPR[d.name]; if (ct > hi) { const per = 2 * (hi - lo), r = (ct - hi) % per; ct = r < per / 2 ? hi - r : lo + (r - per / 2); } return ct; }
@@ -311,6 +314,7 @@ function drawPapi(t) {
   else {
     const g = CUT[cut.name], src = fpath(cut.name, frameOf(cut, clipTime(cut, t)));
     if (src !== curS) { psimg.src = src; curS = src; }
+    psimg.style.transform = g.flip ? 'scaleX(-1)' : '';
     const pin = prog(t, cut.at - .02, .45), pout = cut.out >= TL.T - .01 ? 0 : prog(t, cut.out, .32);
     const from = g.m === 'side' ? -260 : 0, sc = (.6 + .4 * back(pin)) * (1 - .3 * pout);
     pcut.style.left = g.x + 'px'; pcut.style.top = g.y + 'px'; pcut.style.width = pcut.style.height = g.s + 'px';

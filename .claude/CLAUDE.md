@@ -309,6 +309,11 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   words it sits on** (a hard hat and a serious point at a building on "builders build", never a dance there). Files
   `parity/media/parity-arbitrage-compensation-plan{-mtg,,-explained}-9x16*.mp4`, the page card in #plan ("See It In Numbers") and
   /parity/videos/compensation-plan/ are built but **wait for MTG's OK before going live**. Kit `tools/parity-explainers/ep04/`, README "Episode 4".
+  **MTG's two corrections on version 2 (19 Dec 2026, "When I tell you something, just stick to that thing and just keep doing that thing until I
+  tell you to change"):** (1) **a video for his page is reviewed as his page sees it:** send him the page cut (`-explained-` here: "Tap any gold Join
+  button", Join Parity Now, never his address), never the social cut with mtgtribe.com/parity; the address belongs only on the cuts for his socials.
+  (2) **Papi points AT the call to action**, never away from it or off screen: his `point` clip points up and left, so it is mirrored (`flip` in
+  stage.js `CUT`) and placed under the end card's text, finger toward the gold button; the same on "Here it is." Check every pointing moment.
   **"Everybody Sees The Game" video (MTG, 18 Dec 2026: "converted into a video, no need to use my voice ... no need for my theme music ...
   make the viewer feel like they are seeing real action, live and in person!"):** 36.3 s, 9:16, neutral (no voice, no MTG), from Parity's own
   picture: AI key frames and shots (Kling 4.5 for the ball, HeyGen Video 1 for the crowd), the freeze on the music's silence, the price boards,

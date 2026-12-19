@@ -136,7 +136,7 @@ SIL = [('mindblown', C['K1110'] - 0.25, C['P2'] - 0.4), ('build', C['BUILD'] - 0
        ('shrug', C['WONT'] - 0.35, C['SOME5'] - 0.3), ('nod', C['BUILDW'] - 0.35, C['LP7'] - 0.4), ('flex', C['STRONG'] - 0.4, C['LP8'] - 0.4),
        ('heart', C['SICK'] - 0.3, C['LP9'] - 0.35, 5.6), ('run', C['RUNNING'] - 0.4, C['LP12'] - 0.4), ('pointup', C['HERE'] - 0.35, C['P14'] - 0.4),
        ('build', C['WHYB'] - 1.0, C['P15'] - 0.45), ('yawn', C['SLEEP'] - 0.25, C['CTA'] - 0.3),
-       ('point', C['ACT'] - 0.3, C['SAME16'] - 0.6), ('bye', C['SAME16'] - 0.3, TOTAL)]
+       ('point', C['ACT'] - 0.3, C['SAME16'] - 0.45, 30), ('bye', C['SAME16'] - 0.3, TOTAL)]   # he keeps pointing at the button until he waves
 papi = []
 for n, a, b, *mx in SIL:
     if mx: o = min(b, a + mx[0])

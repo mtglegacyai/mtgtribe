@@ -51,3 +51,15 @@ music `m_2143f.wav` and the effects). The takes and the music are kept privately
    (about 15 frames a second per worker; three workers), x264 CRF 19 with `mix-VARIANT.wav`.
 5. QA: a transcription of the final mix against the script, word by word (faster-whisper medium.en; it hears Kalshi as "Cauchy" unless told
    the name), frames at every scene change (no two scenes at once), no dashes, the end card to the last frame.
+
+## On MTG's Parity page (19 Dec 2026, MTG: "Put explainer 1 live on my Parity page")
+
+A video on his page never sends the viewer to the page they are already on (MTG, the same day, about the Papi video). So the page has its own cut,
+`VAR site` (`parity/media/parity-what-is-a-prediction-market-site-9x16.mp4`, 720p, and `-site-9x16-1080p.mp4`, 3:02): the same video, the header's
+address pill hidden, and its own call to action, one more Leo request (`ctasite.wav`/`.json` in WORK, paragraph 22 in script.py): "Want to see how Parity
+finds the gaps? Keep scrolling: it's all explained, step by step, right here on this page. And when you're ready, tap any gold Join button to register
+and create your account." The end card: "Keep scrolling: it's all explained right here.", the gold Join Parity Now button with the four fingers,
+"Register and create your account". The page opens it from the New To Prediction Markets? card at the top of section 01 (Watch This First) and from the
+FAQ "What is a prediction market?" (`VIDEOS['predict']` in `parity/_build/build.py`, poster `parity/img/parity-predict-poster.webp`, frame 0).
+Builders' copies play the neutral cut (`-story-` names in `standalone.py`; the 720p is `parity-what-is-a-prediction-market-9x16-720p.mp4`).
+Socials keep the mtg cut with the address.

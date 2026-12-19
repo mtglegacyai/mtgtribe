@@ -268,8 +268,13 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   **Parity explainers are in Leo's voice since 19 Dec 2026** (MTG: "use this Leo voice to make these explainer videos, educational videos about
   prediction market, about parity arbitrage ... do not use my theme music. Do not use my voice"): HeyGen Leo `4ec6a65bf38040b680767204ad759374`,
   music from HeyGen's catalog, two cuts per episode (his address mtgtribe.com/parity, which TikTok gets too; neutral for builders' copies), educational,
-  a calm call to action ("Learn first, then decide."). Episode 1 "What Is A Prediction Market?" (2:58, 9:16, made 19 Dec 2026, waits for his OK):
+  a calm call to action ("Learn first, then decide."). Episode 1 "What Is A Prediction Market?" (2:58, 9:16, made 19 Dec 2026):
   `parity/media/parity-what-is-a-prediction-market{-mtg,}-9x16.mp4`, kit and the series rules in `tools/parity-explainers/README.md`.
+  **Live on his page since 19 Dec 2026** (MTG: "Put explainer 1 live on my Parity page"), in its own cut for the page (`-site-9x16*.mp4`, 3:02: "Keep
+  scrolling: it's all explained, step by step, right here on this page. And when you're ready, tap any gold Join button to register and create your
+  account", no address; MTG's rule the same day: a video on his page never sends the viewer to the page they are on): the New To Prediction Markets?
+  card at the top of 01 (`.pm101`, Watch This First) and the FAQ "What is a prediction market?" both open it in the pop-up phone (`VIDEOS['predict']`).
+  Builders' copies play the neutral cut (`standalone.py`).
   **"Everybody Sees The Game" video (MTG, 18 Dec 2026: "converted into a video, no need to use my voice ... no need for my theme music ...
   make the viewer feel like they are seeing real action, live and in person!"):** 36.3 s, 9:16, neutral (no voice, no MTG), from Parity's own
   picture: AI key frames and shots (Kling 4.5 for the ball, HeyGen Video 1 for the crowd), the freeze on the music's silence, the price boards,
@@ -313,7 +318,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
 - **Standalone copies for other people (MTG, 18 Dec 2026: a friend asked for the page's HTML files via GitHub; "Yes, make the standalone copy with
   his invitation link"):** `python3 parity/_build/standalone.py <slug> [out_dir]` with `parity/_build/copies/<slug>.json` (name, 12 letters or less;
   ref, their parity.club/join?ref= link; whatsapp, digits with country code; optional photo and site) writes a folder that works on any host on its
-  own (default `/home/user/parity-<slug>`, about 170 MB with the videos since the neutral Everybody Sees The Game (9:16) was added on 18 Dec 2026; it becomes its own repository, never part of this one): their link on every
+  own (default `/home/user/parity-<slug>`, about 212 MB with the videos since explainer 1's neutral cut was added on 19 Dec 2026; it becomes its own repository, never part of this one): their link on every
   Join button, their name and initial or photo, their WhatsApp on every help button, the neutral proof of payment video, a link preview with their
   name, noindex and no structured data, canonical, keywords or sitemap, MTG's code notes removed (terser), a README with the GitHub Pages steps.
   It stops if anything of MTG is left. On phones the top bar shows only their initial or photo where the name would cover the word Parity

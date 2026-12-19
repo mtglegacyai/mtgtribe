@@ -33,8 +33,10 @@ PARAS = [
     ('warm', "Want to see how Parity finds the gaps? It's all explained, step by step, at MTG tribe dot com slash Parity."),          # MTG's cut
     ('warm', 'Want to see how Parity finds the gaps? Ask the person who shared this video to show you, step by step.'),            # neutral
     ('warm', "Want to see how Parity finds the gaps? It's all explained, step by step, at the link in bio."),                      # TikTok
+    ('warm', "Want to see how Parity finds the gaps? Keep scrolling: it's all explained, step by step, right here on this page. And when you're ready, "
+             "tap any gold Join button to register and create your account."),   # his page itself (19 Dec 2026), its own Leo request: ctasite.wav/.json
 ]
-CTA = {'mtg': 19, 'neutral': 20}        # paragraph 21 (link in bio) is retired: never a cut of its own
+CTA = {'mtg': 19, 'neutral': 20, 'site': 22}   # 'site': the cut on his Parity page (the viewer is already there, so no address)        # paragraph 21 (link in bio) is retired: never a cut of its own
 IPA = {'Parity': '/ˈpærɪtʰiː/', 'Kalshi': '/ˈkɑːlʃi/'}
 import re
 def tts_text():

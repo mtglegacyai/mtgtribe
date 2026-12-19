@@ -22,6 +22,11 @@ mark('hmk', 58, 'h'); mark('pmkm', 170, 'p'); mark('emk', 260, 'e');
 
 /* ---------- variant texts ---------- */
 if (VAR !== 'mtg') $('addr').style.display = 'none';
+if (VAR === 'site') {    // his Parity page itself (MTG, 19 Dec 2026): the viewer is already there: the page's own Join button, no address
+  $('elead').textContent = 'Keep scrolling: it\u2019s all explained right here.';
+  $('ectat').textContent = 'Join Parity Now';
+  $('ewho').textContent = 'Register and create your account';
+}
 if (VAR === 'neutral') {
   $('elead').textContent = 'Ask the person who shared this video:';
   $('ectat').textContent = 'Show Me, Step By Step';

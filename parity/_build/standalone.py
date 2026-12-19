@@ -112,6 +112,12 @@ s = sub(s, 'parity-everybody-sees-the-game-site', 'parity-everybody-sees-the-gam
 s = sub(s, '<span class="pl-tx">2:08</span>', '<span class="pl-tx">1:57</span>', 1)
 s = sub(s, '"d":"2:08"', '"d":"1:57"', 1)
 s = sub(s, 'Everybody Sees The Game (2:08)', 'Everybody Sees The Game (1:57)', 1)
+# explainer 1, What Is A Prediction Market?: MTG's page plays its own cut ("tap any gold Join button"); every copy plays the neutral cut (2:56, "Ask the
+# person who shared this video to show you, step by step"), the same take (tools/parity-explainers/README.md)
+s = sub(s, 'parity-what-is-a-prediction-market-site', 'parity-what-is-a-prediction-market-story')
+s = sub(s, 'Watch This First (3:02)', 'Watch This First (2:56)', 1)
+s = sub(s, 'What Is A Prediction Market? (3:02)', 'What Is A Prediction Market? (2:56)', 1)
+s = sub(s, '"d":"3:02"', '"d":"2:56"', 1)
 
 # ---- their name, photo or initial, and WhatsApp
 face = (f'<img src="img/inviter-96.webp" width="28" height="28" alt="">' if photo
@@ -182,14 +188,16 @@ open(os.path.join(OUT, '.nojekyll'), 'w').write('')
 P = lambda *a: os.path.join(REPO, *a)
 for f in ['parity-explainer-cover-640.webp', 'parity-explainer-cover-768.webp', 'parity-explainer-cover-960.webp',
           'parity-explainer-cover-1280.webp', 'parity-2fa-poster.webp', 'parity-game-cover-640.webp', 'parity-game-cover-768.webp',
-          'parity-game-cover-960.webp', 'parity-game-cover-1280.webp', 'parity-game-poster.webp', 'app-192.png', 'app-512.png', 'app-maskable-512.png', 'app-apple-180.png']:
+          'parity-game-cover-960.webp', 'parity-game-cover-1280.webp', 'parity-game-poster.webp', 'parity-predict-poster.webp', 'app-192.png', 'app-512.png', 'app-maskable-512.png', 'app-apple-180.png']:
     shutil.copy2(P('parity', 'img', f), os.path.join(OUT, 'img', f))
 shutil.copy2(P('parity', 'img', 'parity-proof-neutral-poster.webp'), os.path.join(OUT, 'img', 'parity-proof-poster.webp'))
 for f, src in [('parity-arbitrage-explained.mp4', None), ('parity-arbitrage-explained-1080p.mp4', None), ('parity-2fa-setup.mp4', None),
                ('parity-2fa-setup-1080p.mp4', None), ('parity-proof-of-payment.mp4', 'parity-proof-of-payment-neutral.mp4'),
                ('parity-proof-of-payment-1080p.mp4', 'parity-proof-of-payment-neutral-1080p.mp4'),
                ('parity-everybody-sees-the-game-story-9x16.mp4', 'parity-everybody-sees-the-game-9x16-720p.mp4'),
-               ('parity-everybody-sees-the-game-story-9x16-1080p.mp4', 'parity-everybody-sees-the-game-9x16.mp4')]:
+               ('parity-everybody-sees-the-game-story-9x16-1080p.mp4', 'parity-everybody-sees-the-game-9x16.mp4'),
+               ('parity-what-is-a-prediction-market-story-9x16.mp4', 'parity-what-is-a-prediction-market-9x16-720p.mp4'),
+               ('parity-what-is-a-prediction-market-story-9x16-1080p.mp4', 'parity-what-is-a-prediction-market-9x16.mp4')]:
     shutil.copy2(P('parity', 'media', src or f), os.path.join(OUT, 'media', f))
 shutil.copy2(P('prenet', 'fonts', 'manrope-latin.woff2'), os.path.join(OUT, 'fonts', 'manrope-latin.woff2'))
 player = open(P('assets', 'tribe', 'mtg-player.js'), encoding='utf-8').read()

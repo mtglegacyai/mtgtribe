@@ -212,6 +212,21 @@ VIDEOS['game'] = dict(file='parity-everybody-sees-the-game-site-9x16.mp4', hd='p
             (34, 'Same event, two prices: 41 cents and 55 cents'), (45, 'Together 96 cents, one side pays $1'),
             (52, 'Shot goes in, shot misses: one side pays either way'), (68, 'The opportunity is the gap, not the score'),
             (74, "Find, filter, execute: Parity's technology"), (86, 'Let the AI find the inefficiencies'), (94, 'Same event. Two prices. Parity finds the gap')])
+# Parity explainer 1 (MTG, 19 Dec 2026: "Put explainer 1 live on my Parity page"): "What Is A Prediction Market?" in Leo's voice, the cut for this page
+# (the viewer is already here: "Keep scrolling ... tap any gold Join button to register and create your account", no address). Kit:
+# tools/parity-explainers/ (VAR site). It plays in the pop-up phone from the button at the top of 01 and from its FAQ answer.
+VIDEOS['predict'] = dict(file='parity-what-is-a-prediction-market-site-9x16.mp4', hd='parity-what-is-a-prediction-market-site-9x16-1080p.mp4', d='3:02',
+   iso='PT3M2S', sec=182, o='v', by='mtg', poster='/parity/img/parity-predict-poster.webp', up='2026-12-19T09:00:00+02:00', anchor='#how',
+   t='What Is A Prediction Market?', bar='Parity · Prediction Markets 101',
+   name='What is a prediction market? Prediction markets explained simply: Kalshi, Polymarket and the price gap (3:02)',
+   desc=("A 3 minute explainer in plain words: on a prediction market people buy and sell YES or NO on real questions about the future. Each side "
+         "costs between 0 and 1 dollar, the right answer pays $1.00, and the price is the crowd's best guess: YES at 70 cents means about a 70% chance. "
+         "A worked example, what people trade on, the 1988 Iowa Electronic Markets, Kalshi and Polymarket today, and why the same question can carry "
+         "two prices: the price gap Parity is built to find."),
+   transcript="What if you could put a price on tomorrow? Will it rain? Will interest rates fall? Who wins the final? People trade billions of dollars on questions like these. It's called a prediction market. Here's how it works, in two minutes. A prediction market is where people buy and sell answers to real questions about the future. Every question has two sides. YES, or NO. Each side has a price, between zero and $1.00. When it's over, the right answer pays $1.00. The wrong answer pays nothing. Here's the clever part. The price is the crowd's best guess. If YES costs 70 cents, the market is saying: about a 70 percent chance. Like a weather forecast. Seventy percent chance of rain. But this number doesn't come from one weather service. It comes from thousands of people, backing what they believe with real money. And it moves as the news comes in. Let's try it. Will it rain in Cape Town tomorrow? YES costs 70 cents. Then the clouds roll in. More people buy YES, and the price climbs to 85 cents. The next day, it rains. YES pays $1.00. NO pays zero. And you can sell any time before the end, at the market's price. There are markets on almost anything. Elections. Sports. The economy. Crypto. Even award shows. And the idea isn't new. In 1988, the University of Iowa opened a small market to forecast elections, and its prices often beat the polls. Today, the big names are Kalshi, regulated in the United States, and Polymarket, built on the blockchain. Tens of billions of dollars now trade on them every month. But here's what most people never notice. Each platform has its own buyers and sellers. So the same question can carry two different prices. On one platform, YES costs 41 cents. On another, NO costs 55 cents. Together, that's 96 cents, for a pair where one side pays a full $1.00. That difference is called a price gap. Gaps like this can close in milliseconds. Finding them, checking them, and acting fast, is exactly what Parity is built to do. So now you know. A prediction market turns a question into a price. And the price shows what the crowd believes. Everybody sees the question. Now, you see the market. Want to see how Parity finds the gaps? Keep scrolling: it's all explained, step by step, right here on this page. And when you're ready, tap any gold Join button to register and create your account.",
+   tags=['what is a prediction market', 'prediction markets explained', 'how prediction markets work', 'Kalshi', 'Polymarket',
+         'Iowa Electronic Markets', 'prediction market arbitrage', 'Parity Arbitrage'],
+   moments=[])
 COVER = '/parity/img/parity-explainer-cover-{}.webp'
 POSTER = '/parity/img/parity-2fa-poster.webp'
 poster = lambda v: v.get('poster', POSTER)
@@ -302,6 +317,11 @@ FAQ = [
  ('What is Parity Arbitrage?',
   "An AI-powered platform built to find and act on price gaps between prediction markets, where the same event can be priced differently "
   "from one platform to the next. Parity was founded by JD Osorio (CEO) and Eduardo Castillo (CTO). Its official website is parity.club."),
+ ('What is a prediction market?',
+  "A market where people buy and sell YES or NO on real questions about the future: elections, sports, the economy, the weather. Each side costs "
+  "between 0 and $1.00, the right answer pays $1.00, and the price is the crowd's best guess: YES at 70 cents means about a 70% chance. Kalshi "
+  "(regulated in the United States) and Polymarket (built on a blockchain) are the big names today, and the same question can carry different "
+  "prices on different platforms. That difference is the gap Parity is built to find."),
  ('How much do I need to start?',
   f"{MIN} today. That is the minimum to get started with Parity during launch, and {ELIG} is also the trading balance Parity asks you to keep in "
   f"your own account to qualify for commissions. Parity's materials say the minimum is expected to rise to {RISE} (no date yet), so starting now means starting at {MIN}."),
@@ -399,6 +419,7 @@ def page():
         return f'<p>{esc(ans)}'
     faq = ''.join(f'<details class="qa rv"><summary><span>{esc(q)}</span>{ic("chev")}</summary>{answer(q, ans)}'
                   + (f' <button type="button" class="inl" data-play="twofa">{ic("pf")}Watch The 2FA Video (0:53)</button>' if 'every tap' in ans else '')
+                  + (f' <button type="button" class="inl" data-play="predict">{ic("pf")}Watch: What Is A Prediction Market? ({VIDEOS["predict"]["d"]})</button>' if q == 'What is a prediction market?' else '')
                   + (f' <a class="inl wa" {W}>{ic("wa")}WhatsApp MTG</a>' if q.startswith('Can I talk') else '')
                   + (f' <a class="inl" {L}>{ic("login")}Log In To Parity{NT}</a>' if q.startswith('I already') else '')
                   + '</p></details>' for q, ans in FAQ)
@@ -437,6 +458,9 @@ def page():
  <p class="eb rv"><span>01</span>The Gap</p>
  <h2 id="h-how" class="rv">How Parity Finds The Gap</h2>
  <p class="sub rv">Think of two shops selling the same item at different prices. Parity looks for that difference across prediction markets like Polymarket and Kalshi, where each platform sets its own prices.</p>
+ <div class="pm101 rv"><span class="pmg" aria-hidden="true"><b>70%</b></span><p class="pmt">New To Prediction Markets?</p>
+  <p class="pms">What they are, how the price works, and why the same question can carry two prices.</p>
+  <button type="button" class="mini ghost" data-play="predict">{ic('pf')}Watch This First ({VIDEOS['predict']['d']})</button></div>
  <div class="gap rv" id="gapviz">
   <div class="mk2">
    <div class="pc"><span class="pp">Platform A</span><span class="pr"><b class="pv">41&cent;</b><span class="ch yes">YES</span></span></div>

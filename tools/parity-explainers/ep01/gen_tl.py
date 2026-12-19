@@ -28,7 +28,7 @@ def real_start(s, prv):                      # HeyGen's start times are not late
     return max(prv + 0.05, s - 0.06)
 
 # the paragraphs in the take; a retake replaces a whole paragraph (RETAKE: paragraph -> its own wav and json in WORK)
-RETAKE = {3: 'fix3'}
+RETAKE = {3: 'fix3', 22: 'ctasite'}   # 22: the call to action for his own page (MTG, 19 Dec 2026), recorded on its own
 def envelope(path):
     y, r = sf.read(path); y = y.mean(1) if y.ndim > 1 else y; h = int(r * 0.01); m = len(y) // h
     return 20 * np.log10(np.sqrt((y[:m * h].reshape(m, -1) ** 2).mean(1)) + 1e-9), len(y) / r
@@ -94,6 +94,7 @@ C = dict(
     CTA=pstart(19), VOICE_END=round(VOICE_END, 3), TOTAL=TOTAL)
 if VAR == 'mtg': C.update(URL=cue(19, 'mtg'), STEP=cue(19, 'step'))
 elif VAR == 'tiktok': C.update(URL=cue(19, 'link'), STEP=cue(19, 'step'))
+elif VAR == 'site': C.update(URL=cue(19, 'join'), STEP=cue(19, 'step'), KEEP=cue(19, 'keep'))
 else: C.update(URL=cue(19, 'ask'), STEP=cue(19, 'step'))
 C['END'] = round(pend(18) + 0.3, 3)
 

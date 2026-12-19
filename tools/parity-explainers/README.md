@@ -155,7 +155,7 @@ speak, but he just needs to react on the most important parts ... the call to ac
 will be on the Parity page already ... very educational, opens a bulb moment ... hooks from start to finish ... without being pushy". The first of the
 section videos; each section video gets a card with a Watch button at the top of its section (the pop-up phone).
 
-2:31, 9:16, one cut (`parity/media/parity-why-now-9x16.mp4` 720p and `-1080p.mp4`; poster `parity/img/parity-whynow-poster.webp`, frame 0): it never
+2:32, 9:16, one cut (`parity/media/parity-why-now-9x16.mp4` 720p and `-1080p.mp4`; poster `parity/img/parity-whynow-poster.webp`, frame 0): it never
 says MTG or an address ("tap any gold Join button, register, and create your account. Then fund it with a minimum of one thousand dollars"), so his
 page and builders' copies play the same file. From Parity's presentation (the slides MTG sent on 19 Dec 2026, now in 03 Why Now): $27B to $79.5B a month
 (the chart), what volume means (face value, not deposits, revenue or profits), 24 times the daily activity, 10 times the traders, more gaps to find,

@@ -105,6 +105,7 @@ const OUT = [
  { id: 'huma-finance', sym: 'HUMA', name: 'Huma Finance', why: 'Only about 1.7 billion of the 10 billion max supply circulates, so heavy unlocks are still to come', snap: { p: 0.005, sup: 10e9 } },
  { id: 'aethir', sym: 'ATH', name: 'Aethir', why: '42 billion max supply, so $1 would mean a $42 billion FDV. Its ticker ATH is its name, not an all-time high', snap: { p: 0.002629, sup: 42e9 } },
  { id: 'ethena', sym: 'ENA', name: 'Ethena', why: 'TGE 2 Apr 2024, before the April 2024 halving, and already above 10 cents', snap: { p: 0.12, sup: 15e9 } },
+{ id: 'edel', sym: 'EDEL', name: 'Edel Finance', why: 'Two security incidents in 2026 (a $403K lending exploit in Jun, about $300K of EDEL stolen in Nov), no finished audits, and its Canton token EDELx has no published max supply', snap: { p: 0.006869, sup: 1e9 } },
  { id: 'rain', sym: 'RAIN', name: 'Rain', why: '1.15 trillion max supply', snap: { p: 0.001831, sup: 1.15e12 } },
  { id: 'linea', sym: 'LINEA', name: 'Linea', why: '72 billion max supply', snap: { p: 0.001689, sup: 72e9 } }
 ];
@@ -325,7 +326,7 @@ if ('IntersectionObserver' in window) {
  document.querySelectorAll('main > section').forEach((s) => io.observe(s));
 }
 
-fetch('/path-to-1/tokenomics.json?v=3', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
+fetch('/path-to-1/tokenomics.json?v=5', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
  if (j && j.coins) { j.coins.forEach((x) => { TOK[x.sym] = x; }); TOKD = j.updated || ''; render(); }
 }).catch(() => { /* page works without the tokenomics file */ });
 render();

@@ -250,6 +250,13 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   three day tracks drawn in code (`TIMING`: Automatic Compounding; New Deposit Before 7 PM; After 7 PM, one day later), the 7 PM Panama cutoff with
   the visitor's own clock (parity.js: 00:00 UTC, Panama keeps UTC-5 all year), the principle line, Parity's source line. FAQ "When will my deposit
   show, and when does it start trading?". The menu has 12 tiles (Proof Of Payment, Timing Is Everything, Who Earns Commissions added).
+- **Parity's presentation slides (MTG, 19 Dec 2026: screenshots of the 18 Dec presentation, "read the content ... see where you can fit it in on my
+  website ... put it live"; live the same day):** in 03 Why Now, "The Prediction Market Explosion" (`#boom`: `VOL` monthly volume Jan to Sep 2026 as a gold
+  bar chart drawn in code, `GROWTH` 24.2x, 10.3x, +65.6%, $410B+ on CFTC-registered markets alone to October, $10T Bernstein 2035 forecast "not guaranteed",
+  the notional-volume source line) and "Who Is Behind Parity?" (`#who`, `FOUNDER`: JD Osorio, mechanical engineer and technology entrepreneur who, Parity
+  says, worked with Binance as a technology contractor; Eduardo Castillo CTO; Panama the planned jurisdiction of incorporation), the timeline now six steps
+  (`STORY`: Mar, Aug, Oct 2026, then Now, the Jan 2027 summit, the Feb 2027 launch); FAQ "Who is behind Parity?" and "How big are prediction markets?";
+  the comp plan says Parity's line "No commissions are paid from member deposits." The $640B+ tile stays (Parity's own video on the page says it). No JD photo.
 - **The app look (MTG, 18 Dec 2026: "model the design of my Parity page to look and feel like that dashboard design ... easy to navigate in all
   directions, up, down, left, and right, section by section ... like a professional, premium app"):** the flyer's dashboard slate-teal (every navy tint
   shifted), every section a panel (`.sec`), the hero's facts as its three tiles (`.tiles`, `tl-min` gold; never `t-min`: the player uses it), a glass

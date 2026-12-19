@@ -269,7 +269,8 @@ KEYWORDS = ['Parity Arbitrage', 'Parity Club', 'parity.club', 'what is Parity Ar
             'Parity Arbitrage sign up', 'Parity Arbitrage invitation link', 'Parity Arbitrage minimum deposit', 'Parity Arbitrage $1,000',
             'Parity Arbitrage withdrawal', 'Parity Arbitrage fees', 'Parity Arbitrage USDT deposit', 'Parity deposit verification', 'Parity transaction hash', 'Parity proof of payment', 'Parity Arbitrage 90 day hold',
             'prediction market arbitrage vs crypto trading', 'Parity Arbitrage $10,000', 'Parity Arbitrage compensation plan', 'Parity commission eligibility', 'Parity deposit posting time', 'Parity trading cycle', 'Parity 7 PM cutoff', 'Parity Panama time', 'when do Parity results post', 'Parity automatic compounding', 'Parity minimum trading balance', 'Parity referral commission requirements', 'Parity comp plan', 'Parity referral bonus', 'Parity Arbitrage 2FA', 'Parity Arbitrage login', 'what is a prediction market', 'prediction markets explained', 'parity.club account', 'Parity Arbitrage $5,000', 'Parity Panama Leaders Summit', 'prediction market arbitrage', 'Polymarket Kalshi arbitrage',
-            'AI arbitrage platform', 'cross-platform arbitrage', 'JD Osorio', 'Eduardo Castillo', 'MTG']
+            'AI arbitrage platform', 'cross-platform arbitrage', 'JD Osorio', 'Eduardo Castillo', 'who is behind Parity Arbitrage', 'Parity Arbitrage founder',
+            'prediction market growth 2026', 'prediction market volume', 'MTG']
 OG_T = 'Same event. Two prices. Parity finds the gap.'
 OG_D = 'Not crypto trading. Start with $1,000 today: the minimum is expected to rise to $5,000 to $10,000.'
 
@@ -313,6 +314,18 @@ def rich(t): return re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', html.escape(t, quote=
 PROOF_TEXT = (f'{PROOF_LEAD} Under Funds in your dashboard: ' + ' '.join(f'{i}. {plain(t)}' for i, t in enumerate(PROOF_STEPS, 1))
               + f' {plain(PROOF_HASH)} {PROOF_KEEP}')
 
+# Parity's presentation (MTG's screenshots of the 18 Dec 2026 call, slides "parity / EXPLAINED"): market volume, the prediction market explosion,
+# who is behind Parity, the compensation plan. Parity's figures, named as Parity's; notional volume is face value, not deposits, revenue or profits.
+VOL = [('Jan', 27), ('Feb', 22.9), ('Mar', 26.6), ('Apr', 30.1), ('May', 31.3), ('Jun', 53.2), ('Jul', 58.2), ('Aug', 52), ('Sep', 79.5)]
+GROWTH = [('24.2&times;', 'Daily Trading Activity', '99.4 million to 2.41 billion contracts a day'),
+          ('10.3&times;', 'Market Participation', '660,000 to 6.8 million traders'),
+          ('+65.6%', 'Quarterly Volume Growth', 'Q3 2026 against Q2 2026')]
+STORY = [('Mar 2026', 'Development Begins', 'JD Osorio began developing Parity.'),
+         ('Aug 2026', 'Trading Its Own Capital', 'The team began trading with its own capital first.'),
+         ('Oct 2026', 'Open To Members', 'Parity launched its platform for members.')]
+FOUNDER = ("JD Osorio is Parity's owner and founder (CEO): a mechanical engineer and technology entrepreneur who, Parity says, worked with Binance "
+           "as a technology contractor. Eduardo Castillo is co-founder and CTO.")
+
 FAQ = [
  ('What is Parity Arbitrage?',
   "An AI-powered platform built to find and act on price gaps between prediction markets, where the same event can be priced differently "
@@ -322,6 +335,15 @@ FAQ = [
   "between 0 and $1.00, the right answer pays $1.00, and the price is the crowd's best guess: YES at 70 cents means about a 70% chance. Kalshi "
   "(regulated in the United States) and Polymarket (built on a blockchain) are the big names today, and the same question can carry different "
   "prices on different platforms. That difference is the gap Parity is built to find."),
+ ('Who is behind Parity?',
+  FOUNDER + " JD began developing Parity in March 2026, the team began trading with its own capital in August 2026, and Parity launched its "
+  "platform for members in October 2026. Panama is the planned jurisdiction of incorporation."),
+ ('How big are prediction markets?',
+  "Big, and growing fast. Parity's presentation (December 2026) shows monthly trading volume rising from $27 billion in January 2026 to $79.5 "
+  "billion in September, over $410 billion traded on CFTC-registered markets alone from January to October 2026, daily activity up 24.2 times "
+  "(99.4 million to 2.41 billion contracts a day), traders up 10.3 times (660,000 to 6.8 million) and 65.6% more volume in Q3 than in Q2 2026. "
+  "Bernstein forecasts $10 trillion a year by 2035 (a forecast, not guaranteed). Volume here is the contracts' face value, not deposits, revenue "
+  "or profits. More activity can create more price differences between platforms: the gaps Parity is built to find."),
  ('How much do I need to start?',
   f"{MIN} today. That is the minimum to get started with Parity during launch, and {ELIG} is also the trading balance Parity asks you to keep in "
   f"your own account to qualify for commissions. Parity's materials say the minimum is expected to rise to {RISE} (no date yet), so starting now means starting at {MIN}."),
@@ -372,6 +394,13 @@ def page():
     W = f'href="{esc(WA)}" target="_blank" rel="noopener"'
     mtgv = {k: {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': 'v', 's': MEDIA + v['file'], 'h': MEDIA + v['hd'], 'p': a(poster(v))}
             for k, v in VIDEOS.items() if v['o'] == 'v'}
+    vmax = max(v for _, v in VOL)
+    LAB = ' class="lab"'
+    vol_bars = ''.join(f'<li tabindex="0" style="--h:{v / vmax * 100:.1f}%;--k:{k}"{LAB if k in (0, len(VOL) - 1) else ""}><b>${v:g}B</b><i></i><span>{m}</span></li>'
+                       for k, (m, v) in enumerate(VOL))
+    vol_aria = 'Monthly prediction market trading volume in 2026, in billions of dollars: ' + ', '.join(f'{m} {v:g}' for m, v in VOL) + '.'
+    growth = ''.join(f'<div class="gt"><b>{x}</b><p>{t}</p><span>{d}</span></div>' for x, t, d in GROWTH)
+    story = ''.join(f'<li class="past"><span class="dot" aria-hidden="true"></span><p class="when">{w}</p><p class="what">{t}</p><p class="how">{h}</p></li>' for w, t, h in STORY)
     tape = ''.join(f'<span class="tk"><b>{n}</b><em>{p}</em><i class="{d}">{"&#9650;" if d == "up" else "&#9660;"}{c}</i></span>' for n, p, d, c in TAPE)
     tiles = [('play', 'Watch The Video', 'type="button" data-watch'), ('scale', 'How It Works', 'href="#how"'), ('zap', 'Not Crypto Trading', 'href="#diff"'),
              ('clock', 'Why Now', 'href="#now"'), ('steps', '3 Simple Steps', 'href="#start"'), ('file', 'The Terms', 'href="#terms"'),
@@ -498,12 +527,33 @@ def page():
   <div class="st"><b>24/7</b><span>Open around the clock</span></div>
  </div>
  <p class="src rv">Industry figures from Parity's video.</p>
- <ol class="tl rv">
+ <div class="boom rv" id="boom">
+  <p class="bk">{ic('rocket')}The Prediction Market Explosion</p>
+  <h3 class="bh">Trading Volume Is Scaling Fast</h3>
+  <figure class="vol" role="img" aria-label="{vol_aria}">
+   <figcaption>Monthly trading volume, 2026 <span>($ billions)</span></figcaption>
+   <div class="vplot"><i class="vg" style="--y:25%"></i><i class="vg" style="--y:50%"></i><i class="vg" style="--y:75%"></i><ol class="vbars">{vol_bars}</ol></div>
+  </figure>
+  <div class="grw">{growth}</div>
+  <div class="b2">
+   <div class="bb"><b>$410B+</b><span>Traded in 2026 to October, on CFTC&#8209;registered markets alone</span></div>
+   <div class="bb fc"><b>$10T</b><span>Yearly volume forecast for 2035 (Bernstein, not guaranteed)</span></div>
+  </div>
+  <p class="bline">More activity can create more price differences between platforms. <b>More gaps for Parity to find.</b></p>
+  <p class="tsrc">From Parity's presentation, December 2026. Volume is notional: the contracts' face value, not deposits, revenue or profits. Coverage differs by source.</p>
+ </div>
+ <div class="who rv" id="who">
+  <p class="wk">{ic('user')}Who Is Behind Parity?</p>
+  <p class="wt">{esc(FOUNDER).replace('JD Osorio', '<b>JD Osorio</b>', 1).replace('Eduardo Castillo', '<b>Eduardo Castillo</b>', 1)}</p>
+  <p class="ws">{ic('pin')}<span>Panama is the planned jurisdiction of incorporation. Built in Latin America, for a global market.</span></p>
+ </div>
+ <p class="tlh rv">The Story So Far, And What&#x27;s Next</p>
+ <ol class="tl tl6 rv">
+  {story}
   <li class="on"><span class="dot" aria-hidden="true"></span><p class="when">Now</p><p class="what">Pre-Launch, {MIN} To Start</p><p class="how">The platform is live while Parity refines the back office, onboarding and reporting. The minimum is expected to rise to {RISE}, so early members start at {MIN}.</p></li>
   <li><span class="dot" aria-hidden="true"></span><p class="when">22 To 24 Jan 2027</p><p class="what">Parity Panama Leaders Summit</p><p class="how">Parity's first leadership gathering, in Panama City, for qualifying members.</p></li>
   <li><span class="dot" aria-hidden="true"></span><p class="when">About 15 Feb 2027</p><p class="what">Official Launch (Expected)</p><p class="how">The end of pre-launch, as Parity has announced it.</p></li>
  </ol>
- <p class="by rv">{ic('pin')}<span>Founded by <b>JD Osorio</b> (CEO) and <b>Eduardo Castillo</b> (CTO). Built in Latin America, for a global market.</span></p>
 </section>
 
 <section class="sec" id="start" aria-labelledby="h-start">
@@ -556,7 +606,7 @@ def page():
   <ol class="lv">{levels}</ol>
   <div class="ex">
    <p class="exh">How To Read It</p>
-   <p class="ext">The percentages apply to daily income, not to deposits.</p>
+   <p class="ext">Percentages are calculated on daily earnings. <span class="g">No commissions are paid from member deposits.</span></p>
    <div class="eq" role="img" aria-label="Example only: if a direct referral had $100 of daily income on a given day, a 9% Level 1 bonus would be $9 for that day."><span><b>$100</b><small>A direct referral's daily income</small></span><i aria-hidden="true">&times;</i><span><b>9%</b><small>Level 1</small></span><i aria-hidden="true">=</i><span class="res"><b>$9</b><small>Your bonus that day</small></span></div>
    <p class="exn">Example only. Daily income varies, can be lower and is not guaranteed, so bonuses vary too.</p>
   </div>
@@ -695,7 +745,7 @@ def jsonld():
       'description': 'An AI-powered financial technology platform built to identify, analyse and execute cross-platform arbitrage opportunities in prediction markets. In pre-launch until about 15 February 2027; joining is by personal invitation.',
       'knowsAbout': ['Prediction markets', 'Arbitrage', 'Cross-platform arbitrage', 'Artificial intelligence', 'Automated trade execution'],
       'areaServed': 'Worldwide', 'foundingLocation': {'@type': 'Place', 'name': 'Latin America'},
-      'founder': [{'@type': 'Person', 'name': 'JD Osorio', 'jobTitle': 'Founder and CEO'}, {'@type': 'Person', 'name': 'Eduardo Castillo', 'jobTitle': 'Co-founder and CTO'}]},
+      'founder': [{'@type': 'Person', 'name': 'JD Osorio', 'jobTitle': 'Founder and CEO', 'description': 'Mechanical engineer and technology entrepreneur'}, {'@type': 'Person', 'name': 'Eduardo Castillo', 'jobTitle': 'Co-founder and CTO'}]},
      {'@type': 'HowTo', '@id': URL + '#join-parity', 'name': 'How to join Parity Arbitrage with MTG in 3 steps', 'inLanguage': 'en',
       'description': f'Join Parity Arbitrage (Parity Club) by invitation: create your account with MTG\'s link, turn on 2FA, then add funds ({MIN} to start) and submit your proof of payment.',
       'estimatedCost': {'@type': 'MonetaryAmount', 'currency': 'USD', 'value': 1000},

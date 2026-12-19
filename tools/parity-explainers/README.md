@@ -79,6 +79,10 @@ Let's be consistent ... It doesn't have any strong hooks." So, for every next ep
 - **The music is explainer 1's track, every episode:** HeyGen's `m_2143f.wav` ("calm, curious, upbeat explainer ambient with light electronic
   pulses"), looped on its beat grid as in `ep01/mix.py`.
 - **A hook every few seconds:** a question Papi asks out loud, a "remember that, it's about to matter", a "so why isn't everybody doing it?".
+- **How Leo says Parity: `<pron ipa="/ˈpærɪti/">Parity</pron>`, PAIR-ih-tee, the stress on the first part** (MTG, 19 Dec 2026, on Why Now: "I do
+  not like the way that Parity is pronounced by Leo ... I want Leo to say this correctly. It's Parity. Fix that."). The older `/ˈpærɪtʰiː/` (used in
+  episodes 1 and 2 and the game video, chosen because without IPA "slash Parity" was heard as "parody") drew the last part out (pari-TEE). Every new
+  Leo request uses `/ˈpærɪti/`. A test of five spellings (one short request) is in the session notes: `/ˈpærɪti/` kept the first part strongest.
 
 ## Episode 2: How Parity Finds The Gap, with Leo and Papi (`ep02/`, 19 Dec 2026, the remake)
 
@@ -162,5 +166,6 @@ early-bird pricing.
 **Papi reacts, never speaks:** 13 reactions, his clips cut out (`ep02/papikey.py`, now with `--size`, `--largest` and `--nored`), five of them new
 (mind blown, an impressed nod, checking his watch, a sunglasses dance for the Panama summit, pointing at the Join button), the rest reused from episode 2
 (head shake, clap and fist pump, wiggle, magnifying glass, popcorn as the chef's tasting, dance, goodbye wave). Credits: 3 key frames, 5 clips, 2 masks,
-one Leo request. Build: `ep03/gen_tl.py WORK`, `ep03/mix.py WORK site`, `ep03/render.js`; QA: the mix against the script word by word, frames every
+one Leo request, then a second Leo request on 19 Dec 2026 for the corrected Parity (MTG; the take is `voice-take.wav`, the first one kept as
+`v1/`). Build: `ep03/gen_tl.py WORK`, `ep03/mix.py WORK site`, `ep03/render.js`; QA: the mix against the script word by word, frames every
 2.5 s, then the page's player and sideways checks.

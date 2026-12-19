@@ -289,6 +289,10 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   talks with Leo: his own HeyGen Video 1 clips (lip sync, dancing, reacting), cut out, his lines in his designed voice "Papi (Parity mascot)"
   `5a3a84cb8057485ba4e30845c663d43d`; explainer 1's music in every episode; fresh pictures every episode, never a repeat (the used ones are listed in
   `tools/parity-explainers/README.md`, "Series rules"). 132 credits. The first version (stickers, bread, rain) is only in the history.
+  **Episode 3, "Why Now" (19 Dec 2026):** the first section video (Papi reacts, never speaks; card at the top of 03 Why Now, pop-up phone; one cut for
+  his page and copies), `parity/media/parity-why-now-9x16*.mp4`; waits for his OK to go live. **How Leo says Parity (MTG, 19 Dec 2026: "I do not like
+  the way that Parity is pronounced by Leo ... Fix that"): `<pron ipa="/ˈpærɪti/">Parity</pron>`, PAIR-ih-tee, the stress on the first part, in every
+  new Leo request.** The older `/ˈpærɪtʰiː/` (explainers 1 and 2, the game video) drew out the end; those still carry it until MTG asks for them redone.
   **"Everybody Sees The Game" video (MTG, 18 Dec 2026: "converted into a video, no need to use my voice ... no need for my theme music ...
   make the viewer feel like they are seeing real action, live and in person!"):** 36.3 s, 9:16, neutral (no voice, no MTG), from Parity's own
   picture: AI key frames and shots (Kling 4.5 for the ball, HeyGen Video 1 for the crowd), the freeze on the music's silence, the price boards,

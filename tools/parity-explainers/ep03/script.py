@@ -36,7 +36,7 @@ PARAS = [
     ('excited', "Take your time with this page. When you're ready, tap any gold Join button, register, and create your account. Then "
                 'fund it with a minimum of one thousand dollars, and claim your early place.'),                                    # 12
 ]
-IPA = {'Parity': '/ˈpærɪtʰiː/', 'Osorio': '/oʊˈsɔːrioʊ/', 'Bernstein': '/ˈbɜːrnstaɪn/'}
+IPA = {'Parity': '/ˈpærɪti/', 'Osorio': '/oʊˈsɔːrioʊ/', 'Bernstein': '/ˈbɜːrnstaɪn/'}
 import re
 def tts_text():
     out = []

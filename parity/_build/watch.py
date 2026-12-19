@@ -12,9 +12,9 @@ The covers and social previews are drawn by tools/parity/covers.py watch (it rea
 These pages are MTG's own: the standalone copies for other builders do not get them. No em or en dashes."""
 import html, json, os
 
-SLUG = {'explainer': 'parity-arbitrage-explained', 'predict': 'what-is-a-prediction-market', 'gap': 'how-parity-finds-the-gap', 'game': 'everybody-sees-the-game',
+SLUG = {'explainer': 'parity-arbitrage-explained', 'predict': 'what-is-a-prediction-market', 'game': 'everybody-sees-the-game',
         'whynow': 'founder-ceo-jd-osorio', 'plan': 'compensation-plan', 'proof': 'proof-of-payment', 'twofa': '2fa-setup'}
-ORDER = ['explainer', 'predict', 'gap', 'game', 'whynow', 'plan', 'proof', 'twofa']
+ORDER = ['explainer', 'predict', 'game', 'whynow', 'plan', 'proof', 'twofa']
 HUB = 'https://mtgtribe.com/parity/videos/'
 
 # per video: the page heading, its one line, its title tag, the cover and preview words (covers.py), the section of the main page it belongs to
@@ -27,10 +27,6 @@ PAGES = {
                  title='What Is A Prediction Market? Explained Simply (Video, 3 Minutes)',
                  lead='YES and NO on real questions, a price between $0 and $1.00, the crowd\'s best guess, and why the same question can carry two prices: the gap Parity Arbitrage is built to find.',
                  sec=('#how', 'How Parity Works')),
- 'gap': dict(h1='How Does Parity Arbitrage Find The Gap? Prediction Market Arbitrage Explained',
-             title='How Parity Arbitrage Finds The Gap: Prediction Market Arbitrage Explained (Video, 3 Minutes)',
-             lead='Same question, two prices: Leo and Papi show how a 5 cent gap appears between two prediction markets, and how Parity finds it, filters it and executes it.',
-             sec=('#how', 'How Parity Works')),
  'game': dict(h1='Everybody Sees The Game, Not Everybody Sees The Market',
               title='Everybody Sees The Game: Prediction Market Arbitrage Explained (Parity Arbitrage Video)',
               lead="Parity Arbitrage's own story, told as one basketball shot: the opportunity is the gap between the prices, not the outcome of the game.",
@@ -61,10 +57,6 @@ ART = {
                  sub='Explained simply: YES, NO, the price, and the gap Parity finds.', poster='what-is-a-prediction-market-parity-arbitrage-poster.webp',
                  title='What Is A <span class="g">Prediction Market?</span>', pts=['YES or NO on real questions', 'Each side: $0 to $1.00', 'Same question, two prices'],
                  cover='what-is-a-prediction-market-parity-arbitrage-cover', d='3:02'),
- 'gap': dict(eye='PARITY ARBITRAGE VIDEO &middot; 3:01', og=['How Parity', '<span class="g">Finds</span>', '<span class="g">The Gap</span>'],
-             sub='Same question, two prices. Find, filter, execute.', poster='parity-arbitrage-how-parity-finds-the-gap-poster.webp',
-             title='How Parity <span class="g">Finds The Gap</span>', pts=['37&cent; + 58&cent; = 95&cent;', 'A 5&cent; gap, before fees', 'Find, filter, execute'],
-             cover='parity-arbitrage-how-parity-finds-the-gap-cover', d='3:01'),
  'game': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:08', og=['Everybody Sees', 'The Game.', '<span class="g">Not The Market.</span>'],
               sub="Prediction market arbitrage in one basketball shot.", wide='parity-arbitrage-everybody-sees-the-game-cover-1280.webp'),
  'whynow': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:32', og=['Who Is The', '<span class="g">Founder &amp; CEO</span>', 'Of Parity Arbitrage?'], os=60,
@@ -82,7 +74,7 @@ ART = {
                sub='Google Authenticator, the QR code, your 8 backup codes.', poster='parity-arbitrage-2fa-setup-poster.webp',
                title='Turn On <span class="g">2FA</span> In 1 Minute', pts=['Google Authenticator', 'Scan the QR code', 'Save 8 backup codes'],
                cover='parity-arbitrage-2fa-setup-cover', d='0:53'),
- 'hub': dict(eye='PARITY ARBITRAGE &middot; 8 VIDEOS', og=['Parity Arbitrage', '<span class="g">Videos</span>'], os=66, subtop=272,
+ 'hub': dict(eye='PARITY ARBITRAGE &middot; 7 VIDEOS', og=['Parity Arbitrage', '<span class="g">Videos</span>'], os=66, subtop=272,
              sub='How it works, prediction markets, the founder and CEO, the compensation plan, deposits and 2FA, in short videos.',
              fan=['what-is-a-prediction-market-parity-arbitrage-poster.webp', 'parity-arbitrage-proof-of-payment-poster.webp', 'parity-arbitrage-why-now-founder-ceo-jd-osorio-poster.webp']),
 }

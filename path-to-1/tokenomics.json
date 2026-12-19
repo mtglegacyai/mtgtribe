@@ -1405,6 +1405,39 @@
     "https://www.coingecko.com/en/coins/ethena",
     "https://tokenomist.ai/ethena"
    ]
+  },
+  {
+   "sym": "EDEL",
+   "name": "Edel Finance",
+   "coingecko_id": "edel",
+   "list": "ruled_out",
+   "max_supply": 1000000000,
+   "total_supply": 1000000000,
+   "circulating_supply": 715487000,
+   "supply_as_of": "2026-12-19",
+   "tge": "2025-11-12",
+   "inflation": "None: fixed 1 billion max supply on Base, no mint function in the contract. EDELx, Edel's separate Canton token, has no published max supply",
+   "buyback": {
+    "status": "proposed",
+    "note": "Planned from Edel Stocks and Edel Markets fees. Size and timing not defined, and Edel says there is no buyback guarantee"
+   },
+   "burn": {
+    "status": "no",
+    "note": "No burn defined. Edel says whether bought back EDEL is burned is still to be decided"
+   },
+   "vesting": "Team 12.7%, 36 months with 6 month cliffs (co-founder, Nov 2025). Edel said about 60% went into a vesting contract; no public record found",
+   "next_unlock": null,
+   "next_unlock_note": "No unlock schedule published",
+   "ath": 0.1109,
+   "ath_date": "2025-11-19",
+   "atl": 0.00529,
+   "atl_date": null,
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/edel",
+    "https://docs.edel.finance/token/economics",
+    "https://defillama.com/protocol/edel"
+   ]
   }
  ]
 }

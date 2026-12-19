@@ -299,6 +299,11 @@ document.querySelectorAll('.ccy button').forEach((b) => b.addEventListener('clic
 }));
 try { const c = localStorage.getItem('p1ccy'); if (c === 'ZAR') { S.ccy = 'ZAR'; document.querySelectorAll('.ccy button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.c === 'ZAR'))); } } catch (e) { /* ignore */ }
 $('#rf').addEventListener('click', load);
+$('#tall').addEventListener('click', () => {
+ const b = $('#tall'), open = b.getAttribute('aria-pressed') !== 'true';
+ document.querySelectorAll('#outtbl details.tokd').forEach((d) => { d.open = open; });
+ b.setAttribute('aria-pressed', String(open)); b.textContent = open ? 'Close all tokenomics' : 'Open all tokenomics';
+});
 
 // highlight the section in view
 const tabs = [...document.querySelectorAll('.tabs a')];

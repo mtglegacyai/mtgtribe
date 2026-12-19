@@ -35,9 +35,11 @@ highlight the importance of getting started as soon as possible")
 - **TikTok-safe (its Community Guidelines on frauds and scams and on multi-level marketing):** in the voice, on screen and in the caption:
   no earning or income words ("get paid", "earn", "income", "make money"), no "paid to view ads", no recruiting or pay-plan language
   ("referrals", "downline", "spillover", "people you never invited", "join my team"), and no Matrix, Binary or Unilevel pay-plan names
-  in TikTok cuts; no #MLM or #NetworkMarketing on TikTok; links only as "link in bio". Frame PRENET as a free community and its AI and
+  in TikTok cuts; no #MLM or #NetworkMarketing on TikTok. Frame PRENET as a free community and its AI and
   digital projects. When an episode needs those words for its website or YouTube version, make a TikTok cut without them (cut whole
   paragraphs with the word times: no new credits).
+- **Never "Link in bio" (MTG, 19 Dec 2026: "Never use 'Link in bio' CTA ever again on any of my videos. Always use the given website
+  address"):** the voice, the button, the cover and the caption name the address (mtgtribe.com/prenet), on TikTok too.
 
 ## Build: as `tools/cbp-shorts/README.md`, with this folder's files (`BUILD=<dir>`; the stage opens straight from the files).
 

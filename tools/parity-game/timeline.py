@@ -35,7 +35,13 @@ CTA_PARAS = [  # MTG's own page only (18 Dec 2026: "put my URL ... on the CTA bu
     'Your invitation is waiting!',   # a second V3 request, voice-cta.wav / voice-cta.json, the same delivery and pitch
     'Go to MTG tribe dot com slash Parity, and claim your place today!',
 ]
+CTA_SITE = [  # MTG's page itself (19 Dec 2026: "tell the person who is already on my website ... click the button ... register and create their account
+    'Your invitation is right here, on this page!',          # ... they need to fund their account with a minimum of $1,000"): voice-cta-site.wav / .json,
+    'Tap any gold Join button, register, and create your account.',      # one Leo request, the same delivery tags
+    'Then fund it with a minimum of one thousand dollars, and claim your place today!',
+]
 VARIANT = os.environ.get('VARIANT', '')            # '' = the neutral cut for everyone; 'mtg' = MTG's own, his address and the spoken call to action;
+if VARIANT == 'tiktok': sys.exit("retired: never 'Link in bio' (MTG, 19 Dec 2026); TikTok gets VARIANT=mtg")
                                                    # 'tiktok' = MTG's own without his address (Link In Bio), for TikTok
 
 # Where the voice really stops. HeyGen's end time for the last word before a pause runs 0.2 to 0.6 s early (it marks "mar" of
@@ -64,7 +70,8 @@ def load(wav, js, paras):
     return out_p
 
 P = load('voice.wav', 'voice.json', PARAS)
-PC = load('voice-cta.wav', 'voice-cta.json', CTA_PARAS) if VARIANT in ('mtg', 'tiktok') else None
+PC = (load('voice-cta.wav', 'voice-cta.json', CTA_PARAS) if VARIANT == 'mtg' else
+      load('voice-cta-site.wav', 'voice-cta-site.json', CTA_SITE) if VARIANT == 'site' else None)
 start = lambda p, tk=None: (tk or P)[p][0][0]
 end = lambda p, tk=None: (tk or P)[p][-1][1]
 rel = lambda p, word, n=1, tk=None: [s for s, e, x, *_ in (tk or P)[p] if x == word][n - 1] - start(p, tk)   # a word's time inside its line
@@ -115,7 +122,17 @@ T['E'] = m2 + dur(13) + 0.45; put(14, T['E'] + 0.2); T['M3B'] = T['E'] + 0.2 + r
 T['M4'] = T['E'] + 0.2 + dur(14) + 0.4; put(15, T['M4']); T['PAPI2'] = T['M4'] + rel(15, 'papi', 2) - 0.1
 T['END'] = T['M4'] + dur(15) + 0.5
 T['TAG'] = T['END'] + 0.55; T['TAG2'] = T['TAG'] + rel(16, 'parity')
-if VARIANT in ('mtg', 'tiktok'):
+if VARIANT == 'site':
+    # the cut on MTG's own page: the viewer is already there, so no address: the pill on "invitation", the four fingers fly in on "Tap",
+    # the button (Join Parity Now, like the page's own) punches on "Join", Register And Create Your Account on "register", the minimum on "minimum"
+    e16 = put(16, T['TAG'], 0, 8); T['CTA'] = e16 + 0.2
+    T['FIN'] = e16 + 0.5; put(17, T['FIN'], g=1.33); T['NOW'] = T['FIN'] + rel(17, 'now')
+    T['C1'] = T['FIN'] + dur(17) + 0.5; e = put(0, T['C1'], tk=PC, f='voice-cta-site.wav', g=1.25); T['INV'] = T['C1'] + rel(0, 'invitation', tk=PC)
+    T['GO'] = e + 0.35; e = put(1, T['GO'], tk=PC, f='voice-cta-site.wav', g=1.25)
+    T['URL'] = T['GO'] + rel(1, 'join', tk=PC); T['WHO'] = T['GO'] + rel(1, 'register', tk=PC)
+    T['C3'] = e + 0.35; put(2, T['C3'], tk=PC, f='voice-cta-site.wav', g=1.25); T['MIN'] = T['C3'] + rel(2, 'minimum', tk=PC)
+    T['TOTAL'] = round(T['C3'] + dur(2, PC) + 3.6, 2)   # the button, the minimum and the fingers stay on screen after the last word
+elif VARIANT == 'mtg':
     # MTG's own: "Same event. Two prices. Parity finds the gap." (the line about the person who shared it is left out), his address on the
     # button right after it, "Everybody sees the game. Now, you see the market." on the music's hit, then the spoken call to action last:
     # the pill on "invitation", the four fingers fly in on "Go", the button punches on "MTG", "Claim your invitation today" on "claim"

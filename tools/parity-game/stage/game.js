@@ -15,8 +15,8 @@
   const lerp = (a, b, u) => a + (b - a) * u;
 
   const VARIANT = new URLSearchParams(location.search).get('v') || '';   // 'mtg': MTG's own cut, his address on the button (timeline-mtg.js)
-  const OWN = VARIANT === 'mtg' || VARIANT === 'tiktok';   // MTG's own end card; 'tiktok': Link In Bio instead of his address (TikTok's rules)
-  const T = new Proxy(VARIANT === 'mtg' ? window.TT_MTG : VARIANT === 'tiktok' ? window.TT_TIKTOK : window.TT, { get: (o, k) => {        // a missing cue stops the render (18 Dec: a lost T2B hid a title line silently)
+  const OWN = VARIANT === 'mtg' || VARIANT === 'site';   // 'site': the cut on MTG's page itself (no address: the viewer is there)   // MTG's own end card; 'tiktok': Link In Bio instead of his address (TikTok's rules)
+  const T = new Proxy(VARIANT === 'mtg' ? window.TT_MTG : VARIANT === 'site' ? window.TT_SITE : window.TT, { get: (o, k) => {        // a missing cue stops the render (18 Dec: a lost T2B hid a title line silently)
     if (typeof k === 'string' && /^[A-Z]/.test(k) && !(k in o)) throw new Error('timeline.js has no cue ' + k); return o[k]; } });
   const FZSRC = 0.2, BALL = { x: 440, y: 850 }, BALLD = 260;
   const CROP = { a: 820, b: 760, c: 1000, d: 1000, e: 1150, f: 800, a2: 700, s1: 700 };
@@ -129,8 +129,13 @@
   const FG = [...ED.querySelectorAll('.fg')].map(el => ({ el, d: { up: [0, 1], dn: [0, -1], lt: [1, 0], rt: [-1, 0] }[el.classList[1]] }));   // each one's way to the button
   if (OWN) {                                        // MTG, 18 Dec 2026: "put my URL mtgtribe.com/parity ... on the CTA button"
     ED.classList.add('mtg'); if (FM.endWide) ED.classList.add('wide');   // 16:9: the landscape card (stage.html), not the tall one scaled down
-    ED.querySelector('.cta').lastChild.textContent = VARIANT === 'tiktok' ? 'Link In Bio' : 'mtgtribe.com/parity';
+    ED.querySelector('.cta').lastChild.textContent = 'mtgtribe.com/parity';   // never 'Link In Bio' (MTG, 19 Dec 2026)
     ED.querySelector('.who').textContent = 'Claim your invitation today';
+    if (VARIANT === 'site') {                       // MTG, 19 Dec 2026: the viewer is already on his page: the page's own Join button, register, the minimum
+      ED.classList.add('site'); ED.querySelector('.cta').lastChild.textContent = 'Join Parity Now';
+      ED.querySelector('.who').textContent = 'Register and create your account';
+      ED.querySelector('.inv span').textContent = 'YOUR INVITATION IS RIGHT HERE';
+    }
   }
 
   window.R = function (t) {
@@ -315,6 +320,8 @@
       const punch = OWN ? 0.12 * Math.sin(Math.PI * k(t, T.URL - 0.05, T.URL + 0.4)) : 0;   // his address, on the spoken "MTG"
       cta.style.transform = `scale(${(0.85 + 0.15 * cu + punch + (t > T.CTA + 0.5 ? 0.015 * Math.sin((t - T.CTA) * 5) : 0)).toFixed(3)})`;
       rk.style.opacity = k(t, T.CTA + 0.4, T.CTA + 0.7);
+      if (VARIANT === 'site') { const mn = ED.querySelector('.min'), mu = eback(k(t, T.MIN - 0.05, T.MIN + 0.3));   // the minimum, on "minimum"
+        mn.style.opacity = k(t, T.MIN - 0.05, T.MIN + 0.1); mn.style.transform = `scale(${(0.8 + 0.2 * mu).toFixed(3)})`; }
       // under the button, on "person"; the BY INVITATION ONLY pill stamps in on "invitation"; a shine crosses the button every 2.4 s
       const who = ED.querySelector('.who'), inv = ED.querySelector('.inv'), sh = cta.querySelector('.sheen');
       const hu = eo(k(t, T.WHO - 0.05, T.WHO + 0.3)); who.style.opacity = hu; who.style.transform = `translateY(${(1 - hu) * 24}px)`;

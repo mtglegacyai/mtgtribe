@@ -123,7 +123,7 @@ POV: you just found ClickBaitPays and want to find everything in seconds 👆
 ✔️ The menu, your contents page
 ✔️ Your first 4 pages, in order
 
-Full guide: clickbaitpaysus.com (link in bio)
+Full guide: 👉 clickbaitpaysus.com
 
 ClickBaitPays is advertising, not an investment. Not financial advice.
 

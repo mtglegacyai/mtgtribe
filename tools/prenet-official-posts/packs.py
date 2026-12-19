@@ -54,8 +54,8 @@ for v in V:
     out = (f"PRENET OFFICIAL {v['k'].upper().replace('-', ' ')} ({v['length']}): POSTING PACK (5 Dec 2026)\n" + files +
            block('YOUTUBE: TITLE', v['yt']) + block('YOUTUBE: DESCRIPTION', yt) + block('YOUTUBE: TAGS', v['tags']) +
            block('YOUTUBE: PINNED COMMENT', f"Claim your free PRENET place here 👉 {P}youtube\n\n{v['ask']}") +
-           block('TIKTOK (cover: Edit cover, Upload, the Cover-9x16 image; link in bio)', tt) +
-           block('INSTAGRAM REELS (cover: Edit cover, Add from camera roll; link in bio)', ig) + block('FACEBOOK (Reels or page post)', fb) +
+           block('TIKTOK (cover: Edit cover, Upload, the Cover-9x16 image; the address in the caption, never "link in bio")', tt) +
+           block('INSTAGRAM REELS (cover: Edit cover, Add from camera roll; the address in the caption, never "link in bio")', ig) + block('FACEBOOK (Reels or page post)', fb) +
            block(f'TELEGRAM STATUS ({len(tg)} characters)', tg) + block('WHATSAPP STATUS', wa))
     assert '–' not in out and '—' not in out
     open(os.path.join(OUT, f"PRENET-{v['k']}-POSTING-PACK.txt"), 'w', encoding='utf-8').write(out)

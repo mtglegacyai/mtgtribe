@@ -78,7 +78,7 @@ POV: you just found the MTG TRIBE and want to find everything in seconds 👆
 
 The home page, the menu, the dashboard, tap by tap. Our income streams are ranked from #1 and can change over time, so come back and check.
 
-Start here: mtgtribe.com/dashboard (link in bio)
+Start here: 👉 mtgtribe.com/dashboard
 
 {RISK}
 

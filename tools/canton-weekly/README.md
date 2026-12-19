@@ -88,12 +88,12 @@ Pinterest pin `-pinterest-1000x1500.jpg`; Facebook feed and WhatsApp `-square.jp
 **Then, per platform, in that order, each in its own plain-text code block:** a compelling hook or title (factual, this week's
 real news, no hype), the description, one clear CTA, the links laid out with pointing fingers (label, blank line, 👉 link, blank
 line: the "post descriptions" rule in `.claude/CLAUDE.md`, no trailing slash), MTG's full four-line signature, hashtags last.
-- **TikTok:** hook line for the first second of the video, a short caption, CTA "Full report: link in bio" (no clickable links in
-  TikTok captions, no earning or income words, no #MLM). Hashtags 4 to 6.
+- **TikTok:** hook line for the first second of the video, a short caption, CTA "Full report:" then 👉 and the report address (never
+  "link in bio": MTG, 19 Dec 2026; no earning or income words, no #MLM). Hashtags 4 to 6.
 - **Pinterest:** pin title (under 100 characters, search words first: "Canton Coin price analysis ..."), description of 2 to 3
   sentences rich in search words, and the destination link (the report address).
 - **Facebook:** hook, short description with the 3 or 4 key points as ✔️ lines, CTA, report link and /cc link, signature, hashtags.
-- **Instagram:** hook, short caption with ✔️ lines, CTA "Tap the link in bio" (Instagram captions do not click), signature, hashtags (up to 10).
+- **Instagram:** hook, short caption with ✔️ lines, CTA with 👉 and the report address (never "link in bio": MTG, 19 Dec 2026), signature, hashtags (up to 10).
 - **YouTube:** title under 70 characters, description (summary, "In this report" emoji list, links with pointing fingers:
   report, /cc, /cntn, WhatsApp group, Telegram, Facebook; chapters if known; risk line; signature), tags as one comma list.
 - WhatsApp group (greet the tribe first, CLAUDE.md), WhatsApp Status, X (under 280 characters).

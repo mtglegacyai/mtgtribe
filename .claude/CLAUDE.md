@@ -329,8 +329,13 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   be a full mtgtribe.com/parity URL because it doesn't go to Parity, but drives traffic to the mtgtribe.com/parity page"):** the page's section 02 in
   pictures (the crystal ball guesses, the measuring tape measures a gap that is already there), 2:48 his cut (the address said, in the header pill and on
   the gold button; every platform, TikTok included: no pay-plan or income words), 2:46 neutral; Papi asks the first and last question in his own voice and
-  points with his LEFT hand at the button. Kit `tools/parity-explainers/ep05/`, README "Episode 5"; files in the work folder until MTG approves. Not on his
-  page: a page cut (`site`) is in the same take if he wants it there later.
+  points with his LEFT hand at the button. Kit `tools/parity-explainers/ep05/`, README "Episode 5"; posting pack `ep05/posting/`. **Its page cut is live in
+  02 The Difference since 19 Dec 2026** (MTG: "this video is perfect for the 'Let's Be Clear: This Is Not Crypto Trading', make a version with the CTA of a
+  video that goes to my website, just the CTA part ... Put it live"): 2:45, `parity/media/is-parity-arbitrage-crypto-trading-9x16{,-1080p}.mp4`, poster
+  `parity/img/is-parity-arbitrage-crypto-trading-poster.webp`: no comments line (Papi's closing question stays, as a thought to take along), "Keep scrolling
+  ... tap any gold Join button", and while Leo says "it's all explained, step by step, right here on this page" the page's own sections (01 to 07) scroll
+  past on the end card. The card "Crystal Ball Or Measuring Tape?" at the top of #diff and the FAQ "Is Parity crypto trading?" open it in the pop-up phone
+  (`VIDEOS['diff']`); its own page /parity/videos/is-parity-arbitrage-crypto-trading/ (8 videos on the hub); builders' copies play the same cut.
   **"Everybody Sees The Game" video (MTG, 18 Dec 2026: "converted into a video, no need to use my voice ... no need for my theme music ...
   make the viewer feel like they are seeing real action, live and in person!"):** 36.3 s, 9:16, neutral (no voice, no MTG), from Parity's own
   picture: AI key frames and shots (Kling 4.5 for the ball, HeyGen Video 1 for the crowd), the freeze on the music's silence, the price boards,
@@ -374,7 +379,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
 - **Standalone copies for other people (MTG, 18 Dec 2026: a friend asked for the page's HTML files via GitHub; "Yes, make the standalone copy with
   his invitation link"):** `python3 parity/_build/standalone.py <slug> [out_dir]` with `parity/_build/copies/<slug>.json` (name, 12 letters or less;
   ref, their parity.club/join?ref= link; whatsapp, digits with country code; optional photo and site) writes a folder that works on any host on its
-  own (default `/home/user/parity-<slug>`, about 345 MB with the Why Now and compensation plan videos (19 Dec 2026); it becomes its own repository, never part of this one): their link on every
+  own (default `/home/user/parity-<slug>`, about 393 MB with the Why Now, compensation plan and not crypto trading videos (19 Dec 2026); it becomes its own repository, never part of this one): their link on every
   Join button, their name and initial or photo, their WhatsApp on every help button, the neutral proof of payment video, a link preview with their
   name, noindex and no structured data, canonical, keywords or sitemap, MTG's code notes removed (terser), a README with the GitHub Pages steps.
   It stops if anything of MTG is left. On phones the top bar shows only their initial or photo where the name would cover the word Parity
@@ -419,7 +424,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   `what-is-a-prediction-market-...`): the old names stay on R2 (r2media never deletes), so old links keep playing. Standalone copies keep their own
   file names for the swapped cuts (`standalone.py`). **Every video has a page of its own** (`parity/_build/watch.py`, built by build.py):
   mtgtribe.com/parity/videos/ (the hub) and /parity/videos/<slug>/ (parity-arbitrage-explained, what-is-a-prediction-market,
-  everybody-sees-the-game, founder-ceo-jd-osorio, compensation-plan, proof-of-payment, 2fa-setup): the search name as the heading, the video in the laptop (a 16:9 cover, the vertical ones open
+  everybody-sees-the-game, is-parity-arbitrage-crypto-trading, founder-ceo-jd-osorio, compensation-plan, proof-of-payment, 2fa-setup): the search name as the heading, the video in the laptop (a 16:9 cover, the vertical ones open
   the pop-up phone), key moments with time buttons (?t=79 starts it there), the gold Join card, the full transcript, the other videos, a VideoObject as
   the page's main entity with a SeekToAction; the founder page also has JD's photo card and his Person. Each video is listed once in the sitemap, on
   its own page; the main page's sitemap entry keeps its pictures (JD's too). Their covers and social previews: `python3 tools/parity/covers.py watch`
@@ -931,6 +936,10 @@ How to buy Canton Coin, step by step:
   9:16 cover; Pinterest 2:3 pin, 1000 x 1500; Facebook Reels 9:16 cover; Telegram status 9:16; Instagram Reels 9:16 cover with its 3:4 grid
   middle safe; YouTube 16:9 thumbnail), then per platform in the same order: hook, description, call to action, hashtags (Pinterest: pin
   title, description with search keywords, destination link). Reference: tools/prenet-official-posts/three-people/.
+  **7 X (Twitter) is in every posting pack too (MTG, 19 Dec 2026: "Please include twitter in the posting pack as well, from now going forward"):**
+  after YouTube, an image 16:9 (1600 x 900, numbered 7) and the post itself, under 280 characters as X counts them (a link counts as 23, an emoji as 2),
+  with his full signature, the clickable address with `?utm_source=x` and one or two searched hashtags; an optional reply under it (a thread) carries
+  the signature too. Reference: tools/parity-explainers/ep05/posting/ (thumbs.py, POSTING-PACK.txt).
 - **TikTok must not delete his videos (MTG, 9 Dec 2026, after TikTok removed a ClickBaitPays short):** TikTok cuts and captions carry no
   earning or income words, no "paid to view ads", no recruiting or pay-plan language (referrals, downline, spillover, Matrix, Binary,
   Unilevel), no #MLM or #NetworkMarketing. Every video is new (no repeated angle or hook) and teases toward

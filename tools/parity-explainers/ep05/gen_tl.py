@@ -128,14 +128,13 @@ C = dict(
     P16=ps(16), PUTS=cue(16, 'puts'), PREDICT=cue(16, 'predict'), IDENT=cue(16, 'identifying'), INEFF=cue(16, 'inefficiencies'),
     P17=ps(17), GUAR=cue(17, 'guaranteed'), RISKS=cue(17, 'risks'), NOWKNOW=cue(17, 'now'), ISNT=cue(17, "isn't"),
     CTA=ps('CTA'), PICTURE=cue('CTA', 'picture'), VOICE_END=round(VOICE_END, 3), TOTAL=TOTAL)
-if VAR != 'site':
-    C.update(WHICHP=ps('which'), CRYSTALP=cue('which', 'crystal'), TAPEP=cue('which', 'tape'),
-             P18=ps(18), COMMENTS=cue(18, 'comments'), SEND=cue(18, 'send'), FRIEND=cue(18, 'friend'))
+C.update(WHICHP=ps('which'), CRYSTALP=cue('which', 'crystal'), TAPEP=cue('which', 'tape'))
+if VAR != 'site': C.update(P18=ps(18), COMMENTS=cue(18, 'comments'), SEND=cue(18, 'send'), FRIEND=cue(18, 'friend'))
 C['ACT'] = cue('CTA', {'mtg': 'go', 'neutral': 'ask', 'site': 'tap'}[VAR])
-C['LEARN'] = cue('CTA', 'learn') if VAR != 'site' else cue('CTA', 'tap')
+C['LEARN'] = cue('CTA', 'learn') if VAR != 'site' else round(cue('CTA', 'register') + 0.6, 3)
 if VAR == 'mtg': C.update(URL=cue('CTA', 'mtg'), EXPL=cue('CTA', 'explained'))
 if VAR == 'neutral': C.update(PERSON=cue('CTA', 'person'), EXPL=cue('CTA', 'step'))
-if VAR == 'site': C.update(JOIN=cue('CTA', 'join'), EXPL=cue('CTA', 'explained'), REG=cue('CTA', 'register'))
+if VAR == 'site': C.update(JOIN=cue('CTA', 'join'), EXPL=cue('CTA', 'explained'), REG=cue('CTA', 'register'), KEEP=cue('CTA', 'keep'))
 C['BTN'] = round({'mtg': C.get('URL', 0) - 0.2, 'neutral': C['ACT'] - 0.15, 'site': C.get('JOIN', 0) - 0.25}[VAR], 3)   # the gold button appears
 
 # Papi's silent reactions, each on the very words it answers: clip, in, latest out, and (optional) the longest he stays
@@ -148,7 +147,7 @@ SIL = [('ball', C['BUY'] - 0.35, C['P4'] - 0.45),                       # "You b
        ('hammock', C['WHILE'] - 0.3, C['P13'] - 0.4),                   # "while you live your life": in his hammock
        ('pilot', C['PILOT'] - 0.4, C['FAILS'] - 0.3, 30),               # "like a pilot before take off" and the checks: ticking his clipboard
        ('nono', C['FAILS'] - 0.2, C['P15'] - 0.4),                      # "One box fails? No go.": the finger wag
-       ('execute', C['NOWKNOW'] - 0.35, (C['WHICHP'] - 0.3) if VAR != 'site' else C['CTA'] - 0.4),   # "now you know": a clap and a fist pump
+       ('execute', C['NOWKNOW'] - 0.35, C['WHICHP'] - 0.3),           # "now you know": a clap and a fist pump
        ('leftpoint', C['BTN'] - 0.1, TOTAL, 300)]                       # his LEFT hand points at the gold button from the moment it appears
 SKIPS = {'leftpoint': 0.4}
 for n, a, b, *mx in SIL:

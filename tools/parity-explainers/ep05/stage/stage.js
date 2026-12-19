@@ -155,22 +155,25 @@ document.querySelectorAll('#or li').forEach((e, i) => on(e, C.TAPE15 + .1 + i * 
 const P_OUT = C.P17 - GO;
 on('pq', C.P16 - .1, P_OUT, 'pop');
 // Q: the payoff
-const Q_OUT = (SITE ? C.CTA : C.WHICHP) - GO;
+const Q_OUT = C.WHICHP - GO;
 on('q1', C.P17 - .1, Q_OUT, 'up'); on('q2', C.ISNT - .25, Q_OUT, 'slam'); on('q3', C.ISNT + .12, Q_OUT, 'slam');
 // R: Papi's question; tell us in the comments, send it to a friend
 const ECTA = C.CTA - .25;
-if (!SITE) { on('r1', C.CRYSTALP - .2, ECTA, 'pop'); on('r2', C.TAPEP - .2, ECTA, 'pop'); on('r3', C.COMMENTS - .4, ECTA, 'up'); on('r4', C.SEND - .25, ECTA, 'up'); }
-else ['r1', 'r2', 'r3', 'r4'].forEach(id => { $(id).style.display = 'none'; });
+on('r1', C.CRYSTALP - .2, ECTA, 'pop'); on('r2', C.TAPEP - .2, ECTA, 'pop');
+if (!SITE) { on('r3', C.COMMENTS - .4, ECTA, 'up'); on('r4', C.SEND - .25, ECTA, 'up'); }
+else ['r3', 'r4'].forEach(id => { $(id).style.display = 'none'; });     // his page: no comments line
 // end card: this cut's own call to action
 const END = { mtg: ['Go to', 'mtgtribe.com/parity', "It's all explained, step by step."],
   neutral: ['', 'Ask For The Full Picture', 'from the person who shared this video'],
-  site: ['Tap any gold Join button', 'Join Parity Now', 'Register and create your account'] }[VAR];
+  site: ['Keep scrolling: it\'s all explained right here.', 'Join Parity Now', 'Register and create your account'] }[VAR];
 $('elead').textContent = END[0]; $('ectat').textContent = END[1]; $('ewho').textContent = END[2];
 if (VAR === 'mtg') $('ecta').style.fontSize = '64px';
 on(Q('#end .mk'), C.CTA - .1, null, 'pop', { din: .6 }); on(Q('#end .word'), C.CTA + .05, null, 'up');
 on(Q('#end .ask'), C.PICTURE - .3, null, 'slam');
-if (END[0]) on('elead', C.ACT - .1, null, 'up');
-on('ecta', C.BTN, null, 'slam'); on('ewho', C.EXPL - .1, null, 'up'); on('emin', C.LEARN - .15, null, 'up'); on(Q('#end .risk'), C.LEARN + .6, null, 'fade');
+if (END[0]) on('elead', SITE ? C.KEEP - .1 : C.ACT - .1, null, 'up');
+on('ecta', C.BTN, null, 'slam'); on('ewho', SITE ? C.REG - .1 : C.EXPL - .1, null, 'up'); on('emin', C.LEARN - .15, null, 'up'); on(Q('#end .risk'), C.LEARN + .6, null, 'fade');
+if (SITE) { on('escroll', C.EXPL - .2, C.BTN - .45, 'up'); on('earrow', C.EXPL + .3, C.BTN - .45, 'fade'); }
+else ['escroll', 'earrow'].forEach(id => { $(id).style.display = 'none'; });
 document.querySelectorAll('#end .fg').forEach((d, i) => on(d, C.BTN + .3 + i * .07, null, 'fg' + (d.classList.contains('up') ? 0 : d.classList.contains('dn') ? 1 : 3), { din: .45 }));
 
 function apply(t) {
@@ -345,6 +348,8 @@ function R(t) {
   $('end').style.opacity = out3(prog(t, ECTA, .5)).toFixed(3);
   const sh = Q('#end .sheen'); const spp = t >= C.BTN + .6 ? ((t - C.BTN - .6) % 2.4) / 1.1 : 2;
   sh.style.opacity = spp < 1 ? '1' : '0'; sh.style.transform = `translateX(${(-200 + 1000 * cl(spp)).toFixed(0)}px) skewX(-18deg)`;
+  if (SITE) { const sp = Math.max(0, t - (C.EXPL - .2)); $('els').style.transform = `translateY(${(-(sp * 70) % (7 * 76)).toFixed(1)}px)`;
+    X.earrow = `translateY(${(14 * Math.abs(Math.sin(t * 3.4))).toFixed(1)}px)`; }
   X.ecta = t >= C.BTN + .9 ? `scale(${(1 + .05 * Math.max(0, Math.sin((t - C.BTN - .9) * 3.2))).toFixed(3)})` : '';
   apply(t);
   drawPapi(t);

@@ -267,7 +267,7 @@ button, "Go to MTG tribe dot com slash Parity. It's all explained, step by step.
 in pictures (`VS_NO`, `VS_YES`, the FAQ "Is Parity crypto trading?"), so it is congruent with the page it sends people to.
 
 2:48 (mtg, every platform: no pay-plan words), 2:46 (neutral: "Ask the person who shared this video to show you, step by step"), 9:16. A page cut
-(`site`, "Keep scrolling ... tap any gold Join button") is in the same Leo take and timeline but not rendered yet (no comments line on the page).
+(`site`, "Keep scrolling ... tap any gold Join button") is in the same Leo take: **live in 02 The Difference since 19 Dec 2026** (see "On his page" below).
 
 | Leo (narrator) / Papi | Picture |
 |---|---|
@@ -301,3 +301,13 @@ image filter: not needed, the headline scene carries that moment on its own.
 Credits: 96 (664 before, 568 after): 11 key frames, 11 clips, 3 masks, one Leo request, one voice conversion.
 Build: `ep05/gen_tl.py WORK VARIANT`, `ep05/mix.py WORK VARIANT`, `ep05/render.js` (WORK `pe05`: voice-raw.json, voice-take.wav, papi/, clips.json, pf/
 with the new clips cut out by `ep02/papikey.py` and links to episodes 3 and 4's, snd/ with `s_zip.mp3` and `s_splash.mp3` added).
+
+### Episode 5 on his page (19 Dec 2026, MTG: "make a version with the CTA of a video that goes to my website, just the CTA part ... Put it live")
+
+2:45, `VAR site`, no new credits. Papi's closing question stays ("So which one were you using? The crystal ball, or the tape?": a thought to take along,
+the poll on screen), the comments line goes, then Leo's page ending from the same take. The end card: "Not crypto trading. See the full picture.", "Keep
+scrolling: it's all explained right here.", and while Leo says "it's all explained, step by step, right here on this page" the page's own sections
+(01 How Parity Finds The Gap to 07 Quick Answers, 02 in gold) scroll past in a panel with a bouncing arrow; then the gold Join Parity Now button with the
+fingers and Papi's left hand, "Register and create your account", "Learn first, then decide.", the risk line. Files `parity/media/is-parity-arbitrage-crypto-trading-9x16.mp4`
+(720p) and `-1080p.mp4`, poster frame 0. On the page: the card at the top of #diff, the FAQ "Is Parity crypto trading?" and its own page
+/parity/videos/is-parity-arbitrage-crypto-trading/ (`VIDEOS['diff']` in build.py, `SLUG`, `ORDER`, `PAGES`, `ART` in watch.py, covers by `tools/parity/covers.py watch diff hub`).

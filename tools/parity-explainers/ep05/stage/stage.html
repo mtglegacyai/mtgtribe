@@ -223,6 +223,15 @@ body{font-family:Manrope,sans-serif;color:#fff;-webkit-font-smoothing:antialiase
 #peek{left:290px;top:1395px;width:500px;height:500px}
 #peek img{width:100%;height:100%}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:8;pointer-events:none}
+/* his page only: while Leo says "it's all explained, step by step, right here on this page", the page's own sections scroll past */
+#end #escroll{left:150px;right:150px;top:880px;height:300px;overflow:hidden;border-radius:26px;background:rgba(6,26,38,.75);box-shadow:inset 0 0 0 2px rgba(127,211,224,.35);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
+#escroll .ls{position:absolute;left:0;right:0;top:0}
+#escroll .it{height:76px;display:flex;align-items:center;gap:22px;padding:0 34px;font:800 38px/1 Manrope;color:#eef5f9;white-space:nowrap}
+#escroll .it b{font:400 40px/1 Anton;color:#ffd56b;width:52px}
+#escroll .it.me{color:#ffd56b}
+#end #earrow{left:0;right:0;top:1206px;text-align:center}
+#earrow i{display:inline-block;width:64px;height:64px;border-right:12px solid #ffd56b;border-bottom:12px solid #ffd56b;transform:rotate(45deg);border-radius:6px;filter:drop-shadow(0 0 16px rgba(255,213,107,.6))}
 /* Papi: his card when he talks, his whole body when he acts */
 #pcard{left:270px;top:860px;width:540px;height:540px;border-radius:40px;overflow:hidden;background:radial-gradient(85% 85% at 50% 30%,#2a7f8f 0%,#123c4f 55%,#071a24 100%);box-shadow:0 0 0 8px rgba(4,16,25,.6),0 30px 80px rgba(0,0,0,.6);transform-origin:50% 100%}
 #pcard .glow{position:absolute;left:-20%;right:-20%;bottom:-30%;height:70%;background:radial-gradient(closest-side,rgba(63,224,207,.35),transparent)}
@@ -377,6 +386,8 @@ body{font-family:Manrope,sans-serif;color:#fff;-webkit-font-smoothing:antialiase
  <div id="end"><div class="halo"></div><div class="mk" id="emk"></div><div class="word">parity</div>
   <div class="ask">Not crypto trading.<br><b>See the full picture.</b></div>
   <div class="lead" id="elead"></div>
+  <div id="escroll"><div class="ls" id="els"><div class="it"><b>01</b>How Parity Finds The Gap</div><div class="it me"><b>02</b>Not Crypto Trading</div><div class="it"><b>03</b>Why Now</div><div class="it"><b>04</b>Start In 3 Simple Steps</div><div class="it"><b>05</b>Timing Is Everything</div><div class="it"><b>06</b>The Compensation Plan</div><div class="it"><b>07</b>Quick Answers</div><div class="it"><b>01</b>How Parity Finds The Gap</div><div class="it me"><b>02</b>Not Crypto Trading</div><div class="it"><b>03</b>Why Now</div><div class="it"><b>04</b>Start In 3 Simple Steps</div><div class="it"><b>05</b>Timing Is Everything</div><div class="it"><b>06</b>The Compensation Plan</div><div class="it"><b>07</b>Quick Answers</div></div></div>
+  <div id="earrow"><i></i></div>
   <div class="cta" id="ecta"><i class="sheen"></i><span id="ectat"></span></div>
   <div class="fg up">&#128071;</div><div class="fg dn">&#128070;</div><div class="fg rt">&#128072;</div>
   <div class="who" id="ewho"></div>

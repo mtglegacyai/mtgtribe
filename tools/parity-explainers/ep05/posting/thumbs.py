@@ -1,7 +1,8 @@
 """The six posting thumbnails for Parity explainer 5, "This Is Not Crypto Trading" (MTG, 19 Dec 2026: "Make the posting pack"), in his order:
 python3 tools/parity-explainers/ep05/posting/thumbs.py WORK
 1 TikTok cover 9:16 (his address on every cover: never "link in bio"), 2 Pinterest pin 2:3 (1000 x 1500), 3 Facebook Reels cover 9:16,
-4 Telegram status 9:16, 5 Instagram Reels cover 9:16 (the 3:4 grid middle, y 240 to 1680, holds everything that matters), 6 YouTube thumbnail 16:9.
+4 Telegram status 9:16, 5 Instagram Reels cover 9:16 (the 3:4 grid middle, y 240 to 1680, holds everything that matters), 6 YouTube thumbnail 16:9,
+7 X (Twitter) image 16:9, 1600 x 900 (MTG, 19 Dec 2026: "include twitter in the posting pack as well, from now going forward").
 WORK holds keys/which.png (Papi holding the crystal ball and the tape measure on magenta; private bucket prenet-media,
 parity-explainers/ep05/ep05-work.tgz). Papi is cut out here by a magenta key. Writes into this folder. No em or en dashes."""
 import os, subprocess, sys, tempfile
@@ -120,3 +121,4 @@ shoot(tall(), 1080, 1920, N + '3-Facebook-Reels-cover-9x16')
 shoot(tall(), 1080, 1920, N + '4-Telegram-status-9x16')
 shoot(tall(), 1080, 1920, N + '5-Instagram-Reels-cover-9x16')
 shoot(yt(), 1280, 720, N + '6-YouTube-thumbnail-16x9')
+shoot('<div style="position:absolute;left:0;top:0;width:1280px;height:720px;transform:scale(1.25);transform-origin:0 0">' + yt() + '</div>', 1600, 900, N + '7-X-Twitter-image-16x9')

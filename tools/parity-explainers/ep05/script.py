@@ -50,8 +50,10 @@ CTA = {'mtg': 19, 'neutral': 20, 'site': 21}
 # Papi's own lines (his clips speak them; convert_speech turns them into his voice "Papi (Parity mascot)")
 PAPI = {'wait': "Wait... isn't this just crypto trading?",
         'which': 'So which one were you using? The crystal ball, or the tape?'}
-# the order: Papi asks, Leo answers; Papi asks again before the comments line; his page has no comments line
-SEQ = {v: [('P', 'wait')] + [('N', k) for k in range(18)] + ([('P', 'which'), ('N', 18)] if v != 'site' else []) + [('N', 'CTA')]
+# the order: Papi asks, Leo answers; Papi asks again before the comments line. His page (MTG, 19 Dec 2026: "make a version with the CTA of a
+# video that goes to my website, just the CTA part") keeps Papi's question as a thought to take along, and has no comments line: nothing to
+# comment on there, the page itself is the full picture.
+SEQ = {v: [('P', 'wait')] + [('N', k) for k in range(18)] + [('P', 'which')] + ([('N', 18)] if v != 'site' else []) + [('N', 'CTA')]
        for v in CTA}
 IPA = {'Parity': '/ˈpærɪti/'}
 import re

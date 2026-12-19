@@ -169,3 +169,20 @@ main{max-width:1180px;margin:0 auto;padding:22px var(--gut) 10px;display:grid;ga
 .slogan{font:400 28px/1.2 var(--d);color:var(--hi);letter-spacing:.3px}
 .foot .links{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center}
 .src{font-size:12px}
+/* tokenomics */
+.tok{border:1px solid var(--line2);border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.02)}
+.tok h4{margin:0 0 8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.tok dl{margin:0;display:grid;gap:7px}
+.tok dl>div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:10px;font-size:14px;line-height:1.4}
+.tok dt{color:var(--muted);font-weight:700;font-size:13px}
+.tok dd{margin:0;color:var(--ink)}
+.tok .tsrc{margin:10px 0 0;font-size:12px;color:var(--muted)}
+.tok .tsrc a{color:var(--hi)}
+.pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 8px;margin-right:4px;border:1px solid}
+.pill.y{color:#46e08f;border-color:rgba(70,224,143,.5)}.pill.n{color:var(--muted);border-color:var(--line2)}.pill.p{color:var(--hi);border-color:var(--lg)}
+.tokd{margin-top:10px}
+.tall{margin:0 0 12px;font:800 13px/1 var(--b);color:#170d02;background:linear-gradient(180deg,var(--hi),var(--gold));border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
+.tokd summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--hi);list-style:revert}
+.tokd[open] summary{margin-bottom:10px}
+.tokd .stats{margin-bottom:10px}
+@media(max-width:480px){.tok dl>div{grid-template-columns:1fr;gap:2px}}

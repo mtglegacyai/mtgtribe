@@ -1,8 +1,8 @@
-/* Path to $1 Radar (mtgtribe.com/path-to-1). Research facts: 13 to 14 Dec 2026 (fixed supply coins, full check 13 to 14 Dec 2026). Canton Coin added 18 Dec 2026 at MTG's request: it has no max supply, so its card says so. Live prices: CoinGecko public API, read in the visitor's browser every 60 seconds.
+/* Path to $1 Radar (mtgtribe.com/path-to-1). Research facts: 13 to 14 Dec 2026 (fixed supply coins, full check 13 to 14 Dec 2026). Canton Coin added 18 Dec 2026 at MTG's request: it has no max supply, so its card says so. HandlPay (HANDL) added 19 Dec 2026 at MTG's request (fixed 1 billion supply, very small). Live prices: CoinGecko public API, read in the visitor's browser every 60 seconds.
    If CoinGecko cannot be reached, the page shows the dated research snapshot below and says so. */
 'use strict';
 const CG = 'https://api.coingecko.com/api/v3';
-const RESEARCH = '18 Dec 2026';
+const RESEARCH = '19 Dec 2026';
 
 // Research snapshot (CoinGecko, 12 to 13 Dec 2026). p = price in USD, circ = coins circulating, sup = coins counted for the $1 size.
 const PICKS = [
@@ -66,11 +66,17 @@ const PICKS = [
    lift: ['Big finance is building on it: Goldman Sachs was approved to help run the network (8 Dec 2026), and India\'s clearing house CCIL chose Canton for settlement (10 Dec 2026)', 'Every network fee burns CC, so more use removes more coins', 'A Canton Coin ETF from REX-Osprey has a filing date of 8 Jan 2027, and Nasdaq listed CNTN holds CC'],
    hold: ['No top limit: about 40.2 billion CC today, and new CC are created every day as rewards', 'At $1 it would be worth over $40 billion with today\'s supply, about 14 times today\'s price', 'About 63% below its Feb 2026 peak of $0.19, and down about 20% in the month to 13 Dec 2026'],
    cg: 'https://www.coingecko.com/en/coins/canton-network', more: { href: '/canton-weekly/', t: 'Read MTG\'s Canton weekly report' } },
+ { id: 'handlpay', alt: 'handl-pay', sym: 'HANDL', name: 'HandlPay', pin: 14, tag: 'Payments app that sends dollar coins to a WhatsApp number, email or social media name (launched Jun 2026)', cap: 'max',
+   warn: 'High risk: the smallest coin on this list, worth only about $1 million, so the price can swing hard.',
+   snap: { p: 0.00195, circ: 695.1e6, sup: 1e9, ath: 0.01164, rank: 2487 },
+   lift: ['Send dollar coins to a WhatsApp number, email or social media name, with no wallet address needed', 'HANDL pays the app\'s fees and unlocks premium features, and the app works with the Canton Network for private payments', 'Only 1 billion HANDL can ever exist, and about 70% are already out'],
+   hold: ['Very small today, about $1 million in value, with little daily trading', 'More than 80% below its June 2026 peak of about 1.2 cents', 'At $1 it would be a $1 billion network, hundreds of times today\'s price'],
+   cg: 'https://www.coingecko.com/en/coins/handlpay' },
  { id: 'space-and-time', sym: 'SXT', name: 'Space and Time', pin: 2, tag: 'Proven data and database answers, backed by Microsoft (launched May 2025)', cap: 'max',
-   warn: 'Little selling waiting, but it needs the biggest jump on this list.',
+   warn: 'Little selling waiting, but it needs one of the biggest jumps on this list.',
    snap: { p: 0.007022, circ: 4.647e9, sup: 5e9, ath: 0.1621, rank: 493 },
    lift: ['About 93% of its coins are already out, so little selling is waiting', 'Launched a product for big companies in November 2026, with Maple Finance among the first users', 'Listed on Binance, Coinbase, Kraken and Upbit'],
-   hold: ['It needs the biggest jump on this list, about 140 times', 'Companies can use its product without buying SXT'],
+   hold: ['It needs one of the biggest jumps on this list, well over 100 times', 'Companies can use its product without buying SXT'],
    cg: 'https://www.coingecko.com/en/coins/space-and-time' }
 ];
 const OUT = [
@@ -145,7 +151,7 @@ function times(p) { const x = 1 / p; return x >= 100 ? Math.round(x).toLocaleStr
 
 // merge live data over the snapshot
 function coin(c) {
- const l = S.live && S.live[c.id];
+ const l = S.live && (S.live[c.id] || (c.alt && S.live[c.alt]));
  if (!l || !l.current_price) return { ...c, p: c.snap.p, circ: c.snap.circ, sup: c.snap.sup, mc: c.snap.mc || (c.snap.circ ? c.snap.p * c.snap.circ : null), rank: c.snap.rank, ath: c.snap.ath, live: false };
  const sup = l.max_supply || l.total_supply || c.snap.sup;
  return { ...c, p: l.current_price, circ: l.circulating_supply || c.snap.circ, sup, mc: l.market_cap || null, rank: l.market_cap_rank, ath: l.ath, img: l.image,
@@ -226,7 +232,7 @@ function clock() { return new Date().toLocaleTimeString('en-ZA', { hour: '2-digi
 
 async function load() {
  if (S.busy) return; S.busy = true; $('#rf').classList.add('spin');
- const ids = PICKS.concat(OUT, REF).map((c) => c.id).join(',');
+ const ids = PICKS.concat(OUT, REF).flatMap((c) => c.alt ? [c.id, c.alt] : [c.id]).join(',');
  const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 12000);
  try {
   const [m, g] = await Promise.all([

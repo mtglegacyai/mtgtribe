@@ -290,7 +290,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   `5a3a84cb8057485ba4e30845c663d43d`; explainer 1's music in every episode; fresh pictures every episode, never a repeat (the used ones are listed in
   `tools/parity-explainers/README.md`, "Series rules"). 132 credits. The first version (stickers, bread, rain) is only in the history.
   **Episode 3, "Why Now" (19 Dec 2026):** the first section video (Papi reacts, never speaks; card at the top of 03 Why Now, pop-up phone; one cut for
-  his page and copies), `parity/media/parity-why-now-9x16*.mp4`; waits for his OK to go live. **How Leo says Parity (MTG, 19 Dec 2026: "I do not like
+  his page and copies), `parity/media/parity-arbitrage-why-now-founder-ceo-jd-osorio-9x16*.mp4`; **live since 19 Dec 2026** (MTG: "Yes, put them live", with JD's face and the video pages). **How Leo says Parity (MTG, 19 Dec 2026: "I do not like
   the way that Parity is pronounced by Leo ... Fix that"): `<pron ipa="/ˈpærɪti/">Parity</pron>`, PAIR-ih-tee, the stress on the first part, in every
   new Leo request.** The older `/ˈpærɪtʰiː/` (explainers 1 and 2, the game video) drew out the end; those still carry it until MTG asks for them redone.
   **"Everybody Sees The Game" video (MTG, 18 Dec 2026: "converted into a video, no need to use my voice ... no need for my theme music ...
@@ -357,7 +357,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   out and cropped round (head and shoulders): `parity/img/parity-arbitrage-founder-ceo-jd-osorio-{96,192}.webp` and `.jpg` (512, for structured data
   and the image sitemap). On the page: the round photo, "JD Osorio" and "Founder & CEO, Parity Arbitrage" in the Who Is Behind Parity? card (`.jd`).
   In the Why Now video: his face replaces the JD letters in the founder card (from "So, who's behind Parity?", 1:20), labelled FOUNDER & CEO.
-- **Search names and video pages (MTG, 19 Dec 2026: "if someone was searching for Parity Arbitrage CEO or Parity Arbitrage founder, I want them to be
+- **Search names and video pages (live since 19 Dec 2026; MTG, 19 Dec 2026: "if someone was searching for Parity Arbitrage CEO or Parity Arbitrage founder, I want them to be
   able to find my videos and to find his picture through my website ... name all the videos accordingly ... the images as well ... optimize my entire
   Parity website"):** every video and picture on the page has a search name starting with what people type (`parity-arbitrage-...`,
   `what-is-a-prediction-market-...`): the old names stay on R2 (r2media never deletes), so old links keep playing. Standalone copies keep their own

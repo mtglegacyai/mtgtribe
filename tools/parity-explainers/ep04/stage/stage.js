@@ -1,7 +1,9 @@
 /* Parity explainer 4 (the compensation plan): the picture, frame by frame. window.R(t) draws time t; window.QA() lists text that leaves the frame.
    The engine (registry, Papi, background, captions) is episodes 2 and 3's. New here: the team network (you, 10, 100, 1,000 lights, drawn in
    #team), the math written out as it is said, the running team count and the per-level amounts, the candle, the skyline, the night clock.
-   Every amount is MTG's example at Parity's own $100 example number, labelled EXAMPLE ONLY on screen from the example to the honest line. */
+   Every amount is MTG's example at Parity's own $100 example number, labelled EXAMPLE ONLY on screen from the example to the honest line.
+   Version 2 adds the leadership chapter (O0 to O10) between the proverb and the honest line: the five habits, who joins, your 10 strong
+   partners, who they are, you need 10, here is your vehicle. Every Papi reaction sits on the words it answers. */
 (() => {
 const VAR = window.VAR || 'mtg';
 const TL = window.TLS[VAR]; if (!TL) throw new Error('no timeline');
@@ -21,7 +23,7 @@ const P = ['M13 0H34A13 13 0 0 1 47 13V23A24 24 0 0 1 23 47H13A13 13 0 0 1 0 34V
   'M77 53H87A13 13 0 0 1 100 66V87A13 13 0 0 1 87 100H66A13 13 0 0 1 53 87V77A24 24 0 0 1 77 53Z'];
 const PC = ['#2a5c8f', '#5e9ba9', '#99b79d', '#e9bd66'];
 const mark = (id, s) => { $(id).innerHTML = `<svg viewBox="-4 -4 108 108" width="${s}" height="${s}">` + P.map((d, i) => `<path d="${d}" fill="${PC[i]}"/>`).join('') + '</svg>'; };
-mark('hmk', 58); mark('emk', 200);
+mark('hmk', 58); mark('emk', 200); mark('phmk', 150); mark('o10m', 120);
 let sd = 77; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
 
 /* ---------- generated pieces ---------- */
@@ -40,6 +42,43 @@ for (let i = 0; i < 46; i++) { const s = document.createElement('i'); s.classNam
   const z = 2 + rnd() * 5; s.style.width = s.style.height = z + 'px'; $('night').appendChild(s); STARS.push([s, rnd() * 6.28, .6 + rnd() * 1.6]); }
 { let d = 'M0 150'; for (let x = 0; x <= 800; x += 20) d += ` L${x} ${(150 + 62 * Math.sin(x / 61) * Math.cos(x / 137) + 26 * Math.sin(x / 23)).toFixed(1)}`; $('spark').setAttribute('d', d); }
 const SPARK = $('spark'); const SPL = SPARK.getTotalLength(); SPARK.style.strokeDasharray = SPL; SPARK.style.strokeDashoffset = SPL;
+
+
+/* ---------- version 2: the leadership chapter's pieces ---------- */
+const PER = (c, extra = '') => `<div class="person pp" style="--c:${c};${extra}"><i></i></div>`;
+const TILES = [];
+for (let i = 0; i < 9; i++) { const d = document.createElement('div'); d.className = 'tile' + (i === 4 ? ' you' : '');
+  d.innerHTML = PER(i === 4 ? '#ffd56b' : '#7fd3e0', 'left:50%;top:60%;transform:scale(2.1)') + `<span class="nm">${i === 4 ? 'You' : 'Team'}</span>`;
+  $('tiles').appendChild(d); TILES.push(d); }
+const SEATS = [];                                     // three rows of seats; yours in the middle row; your team fills the seats around you
+for (let r = 0; r < 3; r++) { const w = 640 + r * 120, n = 8;
+  for (let i = 0; i < n; i++) { const d = document.createElement('div'); d.className = 'seat';
+    const x = 470 - w / 2 + i * w / (n - 1), y = 290 + r * 140; d.style.left = x + 'px'; d.style.top = y + 'px';
+    const you = r === 1 && i === 3; d.innerHTML = '<div class="bk"></div><div class="bs"></div>' + PER(you ? '#ffd56b' : '#7fd3e0', 'left:50%;top:-6px');
+    $('hall').appendChild(d); SEATS.push({ d, r, i, you, dist: Math.hypot(i - 3, (r - 1) * 1.4) }); } }
+const TEAMSEATS = SEATS.filter(z => !z.you).sort((a, b) => a.dist - b.dist).slice(0, 9);
+const STEPS = [];                                     // your footsteps, then theirs in the same steps
+{ const B = (u) => { const p0 = [110, 470], p1 = [420, 520], p2 = [560, 90], p3 = [870, 70], m = 1 - u;
+    return [0, 1].map(k => m * m * m * p0[k] + 3 * m * m * u * p1[k] + 3 * m * u * u * p2[k] + u * u * u * p3[k]); };
+  const NS = 'http://www.w3.org/2000/svg';
+  for (let i = 0; i < 9; i++) { const u = .05 + i * .11, [x, y] = B(u), [x2, y2] = B(u + .01), ang = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI, side = i % 2 ? 1 : -1;
+    const g = (fill, sc) => { const e = document.createElementNS(NS, 'g');
+      e.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${(ang + 90).toFixed(1)}) translate(${side * 24},0) scale(${sc})`);
+      e.innerHTML = `<ellipse cx="0" cy="-12" rx="16" ry="27" fill="${fill}"/><ellipse cx="0" cy="28" rx="12" ry="14" fill="${fill}"/>`; $('stsvg').appendChild(e); return e; };
+    STEPS.push([g('#ffd56b', 1), g('#7fd3e0', .62)]); } }
+const HEARTS = [];
+$('hts').style.cssText = 'position:absolute;inset:0;z-index:2';
+for (let i = 0; i < 7; i++) { const h = document.createElement('div'); h.className = 'ht'; h.textContent = '\u2764\uFE0F'; $('hts').appendChild(h); HEARTS.push(h); }
+const CROWD = [];                                     // 60 people: 20 won't, 16 join and do nothing, 14 do something, 10 build with you
+{ const kinds = [].concat(Array(20).fill('w'), Array(16).fill('n'), Array(14).fill('s'), Array(10).fill('b'));
+  let s2 = 4242; const r2 = () => (s2 = (s2 * 16807) % 2147483647) / 2147483647;   // its own sequence: version 1's pictures stay exactly as they were
+  for (let i = kinds.length - 1; i > 0; i--) { const j = Math.floor(r2() * (i + 1)); [kinds[i], kinds[j]] = [kinds[j], kinds[i]]; }
+  let nb = 0;
+  kinds.forEach((k, idx) => { const col = idx % 10, row = Math.floor(idx / 10); const d = document.createElement('div'); d.innerHTML = PER('#7fd3e0'); const e = d.firstChild;
+    e.style.left = (40 + col * 80) + 'px'; e.style.top = (70 + row * 100) + 'px'; $('crowd').appendChild(e);
+    CROWD.push({ e, k, x: 40 + col * 80, y: 70 + row * 100, b: k === 'b' ? nb++ : -1, i: idx }); }); }
+const DASH = [];
+{ const NS = 'http://www.w3.org/2000/svg'; for (let i = 0; i < 9; i++) { const l = document.createElementNS(NS, 'line'); l.setAttribute('stroke', '#ffd56b'); l.setAttribute('stroke-linecap', 'round'); $('rdash').appendChild(l); DASH.push(l); } }
 
 /* ---------- the registry: what appears when ---------- */
 const S = [];
@@ -91,8 +130,36 @@ const K_OUT = C.P13 - GO;
 on('k1', C.P12 - .1, K_OUT, 'up'); on('k2', C.RECRUIT - .35, K_OUT, 'slam'); on('k2s', C.TEACHING - .3, K_OUT, 'fade');
 on('k3', C.TEACHING - .1, K_OUT, 'slam'); on('k4', C.EACH - .2, K_OUT, 'slam'); on('kq', C.LEARN - .45, K_OUT, 'up');
 // L: go far, go together
-const L_OUT = C.P14 - GO;
+const L_OUT = C.LP0 - GO;
 on('l1', C.FAST - .55, L_OUT, 'left'); on('l2', C.FAR - .45, L_OUT, 'right');
+// O: the leadership chapter (version 2)
+const O0_OUT = C.LP1 - GO, O1_OUT = C.LP2 - GO, O2_OUT = C.LP3 - GO, O3_OUT = C.LP4 - GO, O4_OUT = C.LP5 - GO, O5_OUT = C.LP6 - GO,
+  O6_OUT = C.LP7 - GO, O7_OUT = C.LP8 - GO, O8A_OUT = C.LP9 - GO, O8B_OUT = C.LP10 - GO, O8C_OUT = C.LP11 - GO, O9_OUT = C.LP12 - GO, O10_OUT = C.P14 - GO;
+on('o0a', C.LP0 - .1, O0_OUT, 'up'); on('o0b', C.LEADQ - .3, O0_OUT, 'slam');
+on('o0x1', C.TITLE - .4, O0_OUT, 'left'); on('o0x2', C.SPEECH - .45, O0_OUT, 'left'); on('o0v', C.SMALLT - .3, O0_OUT, 'pop');
+on('hab', C.LP1 - .25, O5_OUT, 'fade');
+on('o1t', C.SHOW - .25, O1_OUT, 'slam'); on('call', C.ZOOM - .4, O1_OUT, 'up');
+on('o1n', C.ALONE1 - .4, C.INVITE - .25, 'pop', { dout: .2 }); on('o1y', C.INVITE - .05, O1_OUT, 'pop');
+on('hall', C.LIVEEV - .4, O2_OUT, 'up'); on('o2t', C.ALONE2 - .45, O2_OUT, 'slam');
+on('o2c', C.SIT - .25, O2_OUT, 'fade', { din: .1 }); on('o2c1', C.SIT - .15, null, 'pop'); on('o2c2', C.LEARNT - .15, null, 'pop'); on('o2c3', C.GROW - .15, null, 'pop');
+on('o3t', C.LP3 - .1, O3_OUT, 'up'); on('o3r', C.SUPPORT - .35, O3_OUT, 'fade', { din: .1 });
+on('o3a', C.SUPPORT - .3, null, 'left'); on('o3b', C.TRAIN - .45, null, 'left'); on('o3c', C.ALWAYS - .3, null, 'left');
+on('o4t', C.EXAMPLE2 - .5, O4_OUT, 'slam'); on('steps', C.EXAMPLE2 - .3, O4_OUT, 'fade');
+on('o4a', C.THEYW - .2, O4_OUT, 'up'); on('o4s', C.THEYLL - .25, O4_OUT, 'fade', { din: .1 }); on('o4b', C.THEYLL - .1, O4_OUT, 'slam');
+on('o5t', C.GOLIVE - .35, O5_OUT, 'slam'); on('ph', C.TIKTOK - .35, O5_OUT, 'up');
+on('cm1', C.EXPLAIN - .15, O5_OUT, 'right'); on('cm2', C.HOWW - .25, O5_OUT, 'right'); on('cm3', C.TEACHM - .35, O5_OUT, 'right'); on('o5m', C.TEACHM - .2, O5_OUT, 'pop');
+on('crowd', C.LP6 - .1, O7_OUT, 'fade'); on('o6l', C.WONT - .3, O6_OUT, 'fade', { din: .1 });
+on('lw', C.WONT - .2, null, 'pop'); on('ln', C.NOTHING - .35, null, 'pop'); on('lsm', C.SOMETH - .35, null, 'pop'); on('lb', C.BUILDW - .3, null, 'pop');
+on('o7a', C.TENSP - .25, O7_OUT, 'slam'); on('o7b', C.PARTN - .25, O7_OUT, 'up'); on('o7c', C.BIGD - .3, O7_OUT, 'up');
+on('o8', C.LP8 - .1, O8C_OUT, 'pop');
+on('e1', C.SICK - .3, O8A_OUT, 'left'); on('e2', C.HUNGRY - .3, O8A_OUT, 'left'); on('e3', C.READY - .3, O8A_OUT, 'left');
+on('mon', C.SALARY - .45, O8B_OUT, 'up'); on('e4', C.GIVE - .3, O8B_OUT, 'left'); on('e5', C.LOOK - .3, O8B_OUT, 'left');
+on('cloud', C.CARRIED - .2, O8C_OUT, 'pop'); on('o8y', C.TENY - .3, O8C_OUT, 'slam'); on('o8w', C.STILL - .3, O8C_OUT, 'up');
+on('o9a', C.LP11 - .1, O9_OUT, 'up'); on('o9b', C.HUNDREDP - .35, O9_OUT, 'slam'); on('o9s', C.HUNDREDP + .3, O9_OUT, 'fade', { din: .1 });
+on('o9c', C.NEEDTEN - .3, O9_OUT, 'slam'); on('o9d', C.EACHL - .25, O9_OUT, 'up');
+on('road', C.LP12 - .15, O10_OUT, 'fade', { din: .5 }); on('o10q', C.LP12 - .05, C.HERE - .3, 'up', { dout: .2 }); on('o10a', C.HERE - .1, O10_OUT, 'slam');
+on('o10m', C.HERE - .05, O10_OUT, 'pop', { din: .6 }); on('o10s1', C.LP12 + .3, O10_OUT, 'left'); on('o10s2', C.TAKES - .3, O10_OUT, 'right');
+on('o10b', C.UPTO - .5, O10_OUT, 'up');
 // M: an example, not a promise
 const M_OUT = C.P15 - GO;
 on('mh', C.P14 - .1, M_OUT, 'up'); on('m1', C.PACE - .45, null, 'left'); on('m2', C.VARIES - .35, null, 'left'); on('m3', C.VARIES + .45, null, 'left');
@@ -145,7 +212,9 @@ for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5; N1.push
 for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) N2.push({ p: i, a: N1[i].a + (j - 4.5) * .056, r: 300 + (j % 2) * 30 });
 for (let k = 0; k < 1000; k++) { const p = Math.floor(k / 10), i = Math.floor(p / 10), j = p % 10, m = k % 10;
   N3.push({ p, a: N1[i].a + ((j * 10 + m) - 49.5) * .00628 + (rnd() - .5) * .004, r: 440 + (m % 3) * 22 + rnd() * 16 }); }
-const SCHED = t => t < C.P3
+const SCHED = t => t >= C.LP11 - .6
+  ? { a1: i => C.NEEDTEN + .15 + i * .07, a2: k => C.EACHL + .1 + k * .006, a3: k => C.TEACHL + .1 + k * .0009 }
+  : t < C.P3
   ? { a1: () => -1, a2: k => C.K1110 + .05 + k * .004, a3: k => C.K1110 + .35 + k * .0008 }
   : { a1: i => C.TENP + i * .09, a2: k => C.TEACH8 + .15 + k * .012, a3: k => C.TEACH9 + .15 + k * .0018 };
 function teamView(t) {          // where the team sits and how bright it is, scene by scene
@@ -157,6 +226,8 @@ function teamView(t) {          // where the team sits and how bright it is, sce
   if (t < C.P11) return { al: lerp(1, .32, io(prog(t, C.P10 - .2, .6))), cx: 540, cy: 790, s: .9, dim: 1, rot: 0, pulse: prog(t, C.PEOPLE10 - .2, .3) };
   if (t < C.P12) return { al: .9 * fout(J_OUT), cx: 540, cy: lerp(790, 520, io(prog(t, C.P11 - .3, .7))), s: lerp(.9, .5, io(prog(t, C.P11 - .3, .7))), dim: 1, rot: 0 };
   if (t < C.P13) return { al: 0, cx: 540, cy: 790, s: .85, dim: 1, rot: 0 };
+  if (t >= C.LP11 - .6) return { al: fin(C.LP11 - .2, .5) * fout(O9_OUT), cx: 540, cy: 1010, s: .48, dim: 1,
+    rot: (t - C.LP11) * .03 + .6 * Math.pow(prog(t, C.RUNNING, 4), 1.6) };      // running with you: the team turns with you
   return { al: fin(C.P13 - .25, .5) * fout(L_OUT), cx: 540, cy: 760, s: .85, dim: 1, rot: (t - C.P13) * .05 };
 }
 const shown = { n: 0 };
@@ -194,10 +265,12 @@ function drawTeam(t) {
 }
 
 /* ---------- Papi ---------- */
-const CARDCLIP = new Set(['find', 'execute', 'calc', 'teach']);
-const SKIP = { find: .55, execute: .5, calc: .7, teach: .7 };     // these zoom in after half a second: the card starts on the close up
+const CARDCLIP = new Set(['find', 'execute', 'calc', 'teach', 'example', 'golive']);
+const SKIP = { find: .55, execute: .5, calc: .7, teach: .7, example: .5, golive: .45 };     // these zoom in after half a second: the card starts on the close up
 const SIDE = { x: -190, y: 700, s: 740, m: 'side' };
-const CUT = { mindblown: SIDE, shades: SIDE, nod: SIDE, wiggle: SIDE, dance: SIDE, watch: SIDE,
+const CUT = { mindblown: SIDE, shades: SIDE, nod: SIDE, wiggle: SIDE, dance: SIDE, watch: SIDE, wave: SIDE, pointup: SIDE,
+  lapels: SIDE, zoomcall: SIDE, beckon: SIDE, shrug: SIDE, flex: SIDE, heart: SIDE, run: SIDE, yawn: SIDE,
+  build: { x: -30, y: 870, s: 620, m: 'side', sq: .37 },          // his building stays on screen: smaller, and the scene squeezes a little more
   point: { x: -170, y: 1300, s: 620, m: 'scene' }, bye: { x: 300, y: 1440, s: 480, m: 'scene' } };
 const PL = TL.papi.map(d => ({ ...d, card: CARDCLIP.has(d.name), n: Math.round(d.len * 24) }));
 for (let i = 0; i < PL.length; i++) {
@@ -208,21 +281,23 @@ window.PAPI = PL;
 const pcard = $('pcard'), pcimg = $('pcimg'), pcut = $('pcut'), psimg = $('psimg'), pshadow = $('pshadow'), peek = $('peek'), peekimg = $('peekimg');
 const fpath = (n, f) => `papi-frames/${n}/${String(f).padStart(4, '0')}.webp`;
 let curC = '', curS = '';
+const LOOPR = { heart: [.15, 2.05] };                           // his heart clip cuts to a close up of his hand at 2.1 s: its first part, back and forth
 function clipTime(d, t) {
   let ct = t - d.at + (SKIP[d.name] || 0);
+  if (LOOPR[d.name]) { const [lo, hi] = LOOPR[d.name]; if (ct > hi) { const per = 2 * (hi - lo), r = (ct - hi) % per; ct = r < per / 2 ? hi - r : lo + (r - per / 2); } return ct; }
   const L = d.len - .05;
   if (ct > L && (d.name === 'bye' || d.name === 'dance' || d.name === 'shades' || d.name === 'watch')) { const per = 2 * (L - 2.2); const r = (ct - L) % per; ct = r < per / 2 ? L - r : 2.2 + (r - per / 2); }
   return ct;
 }
 const frameOf = (d, ct) => Math.max(0, Math.min(d.n - 1, Math.floor(ct * 24 + 1e-6)));
-let sqCard = 0, sqSide = 0;
+let sqCard = 0, sqSide = 0, sqAmt = .24;
 function drawPapi(t) {
-  sqCard = 0; sqSide = 0;
+  sqCard = 0; sqSide = 0; sqAmt = .24;
   let card = null, cut = null;
   for (const d of PL) {
     if (t < d.at - .02 || t >= d.out + .32) continue;
     const env = out3(prog(t, d.at - .05, .38)) * (1 - prog(t, d.out, .32));
-    if (d.card) { card = d; sqCard = Math.max(sqCard, env); } else { cut = d; if (CUT[d.name].m === 'side') sqSide = Math.max(sqSide, env); }
+    if (d.card) { card = d; sqCard = Math.max(sqCard, env); } else { cut = d; if (CUT[d.name].m === 'side') { sqSide = Math.max(sqSide, env); sqAmt = CUT[d.name].sq || .24; } }
   }
   if (!card) pcard.style.opacity = '0';
   else {
@@ -296,6 +371,50 @@ function R(t) {
   const tp = prog(t, C.THATS, 1.3); $('jtv').textContent = '$' + fmt(2490 * out3(tp));
   // K: recruiting is struck through as teaching arrives
   $('k2s').style.transform = `scaleX(${out3(prog(t, C.TEACHING - .3, .4)).toFixed(3)})`;
+  // O: the leadership chapter
+  ['o0s1', 'o0s2'].forEach((id, i) => { $(id).style.transform = `scaleX(${out3(prog(t, [C.TITLE, C.SPEECH][i] + .35, .35)).toFixed(3)})`; });
+  if (t > C.LP1 - .5 && t < O5_OUT + .5) { const act = t < C.LP2 - .2 ? 1 : t < C.LP3 - .2 ? 2 : t < C.LP4 - .2 ? 3 : t < C.LP5 - .2 ? 4 : 5;
+    for (let k = 1; k <= 5; k++) { const e = $('hb' + k); const c = k === act ? 'hb on' : k < act ? 'hb dn' : 'hb'; if (e.className !== c) e.className = c;
+      const tx = ['', 'Show up', 'Go together', 'Support', 'Example', 'Go live'][k]; const want = (k < act ? '\u2713 ' : '') + tx; if (e.textContent !== want) e.textContent = want; } }
+  TILES.forEach((d, i) => { const a = i === 4 ? C.ZOOM - .2 : C.INVITE + .15 + [0, 1, 2, 3, 0, 4, 5, 6, 7][i] * .12, p = prog(t, a, .3);
+    const pp = d.querySelector('.pp'); pp.style.opacity = cl(p * 2).toFixed(3); pp.style.transform = `scale(${(2.1 * (.5 + .5 * back(p))).toFixed(3)})`;
+    d.querySelector('.nm').style.opacity = cl(p * 2).toFixed(3);
+    d.style.background = i === 4 ? '#183447' : p > 0 ? `rgba(25,60,80,${(.5 + .5 * p).toFixed(3)})` : '#0f2433'; });
+  SEATS.forEach(z => { const k = TEAMSEATS.indexOf(z), a = z.you ? C.ALONE2 - .3 : C.GOWITH + .1 + k * .11, p = (z.you || k >= 0) ? prog(t, a, .3) : 0, pp = z.d.querySelector('.pp');
+    pp.style.opacity = cl(p * 2).toFixed(3); pp.style.transform = `translateY(${(30 * (1 - out3(p))).toFixed(1)}px) scale(${(1.5 * (.6 + .4 * back(p))).toFixed(3)})`;
+    z.d.querySelector('.bk').style.boxShadow = p > .5 ? `inset 0 0 0 3px ${z.you ? '#e9bd66' : '#7fd3e0'}` : 'inset 0 0 0 2px rgba(127,211,224,.25)'; });
+  STEPS.forEach(([g1, g2], i) => { const p1 = prog(t, C.EXAMPLE2 - .1 + i * .2, .25), p2 = prog(t, C.THEYLL + .05 + i * .13, .22);
+    g1.style.opacity = cl(p1 * 1.5).toFixed(3); g2.style.opacity = cl(p2 * 1.5).toFixed(3); });
+  $('o4s').style.transform = `scaleX(${out3(prog(t, C.THEYLL - .2, .4)).toFixed(3)})`;
+  const hw = win(t, C.GOLIVE, O5_OUT);
+  HEARTS.forEach((h, i) => { if (hw <= 0) { h.style.opacity = '0'; return; } const ph = ((t - C.GOLIVE) * .55 + i / 7) % 1;
+    h.style.left = (470 + 30 * Math.sin(ph * 7 + i * 1.7)).toFixed(1) + 'px'; h.style.top = (1230 - ph * 640).toFixed(1) + 'px';
+    h.style.opacity = (hw * Math.sin(Math.PI * ph)).toFixed(3); h.style.transform = `scale(${(.7 + .5 * ph).toFixed(3)})`; });
+  if (t > C.LP6 - .5 && t < O7_OUT + .5) {
+    const ap = k => prog(t, C.JOINY - .25 + k * .012, .3), mv = io(prog(t, C.ONES - .1, 1.1));
+    CROWD.forEach(z => { const e = z.e, a = ap(z.i); let col = '#7fd3e0', op = cl(a * 2), sc = 1.55 * (.6 + .4 * back(a)), dy = 0, x = z.x, y = z.y;
+      if (z.k === 'w') { const p = prog(t, C.WONT - .1, .5); col = p > .5 ? '#4a5a66' : col; op *= 1 - .72 * p; dy = 18 * p; }
+      if (z.k === 'n') { const p = prog(t, C.NOTHING - .1, .5); col = p > .5 ? '#5f7d8c' : col; op *= 1 - .45 * p; }
+      if (z.k === 's') { const p = prog(t, C.SOMETH - .1, .4); sc *= 1 + .12 * Math.sin(Math.PI * p); }
+      if (z.k === 'b') { const p = prog(t, C.BUILDW - .1, .4); col = p > .3 ? '#ffd56b' : col; sc *= 1 + .25 * out3(p);
+        x = lerp(z.x, 58 + z.b * 76, mv); y = lerp(z.y, 470, mv); sc *= 1 + .1 * mv; }
+      else op *= 1 - prog(t, C.ONES - .1, .5);
+      e.style.left = x.toFixed(1) + 'px'; e.style.top = (y + dy).toFixed(1) + 'px'; e.style.setProperty('--c', col);
+      e.style.opacity = op.toFixed(3); e.style.transform = `scale(${sc.toFixed(3)})`;
+      e.style.filter = z.k === 'b' && t > C.BUILDW ? 'drop-shadow(0 0 14px rgba(255,213,107,.8))' : ''; }); }
+  { const p = prog(t, C.SALARY - .1, C.DOES + .4 - (C.SALARY - .1)), mp = .6 * p;
+    $('mfm').style.transform = `scaleX(${(1 - mp).toFixed(4)})`; $('mfs').style.transform = `scaleX(${(1 - p).toFixed(4)})`;
+    $('mdays').textContent = (30 - Math.round(30 * mp)) + ' days left'; const sl = Math.round(100 * (1 - p));
+    $('msal').textContent = sl > 0 ? sl + '% left' : 'gone'; $('msal').className = sl > 0 ? '' : 'gone'; }
+  $('o8n').textContent = String(Math.round(10 + 10 * out3(prog(t, C.TWENTY - .1, .6))));
+  X.cloud = `translateY(${(8 * Math.sin(t * 1.6)).toFixed(1)}px)`;
+  $('o9s').style.transform = `scaleX(${out3(prog(t, C.HUNDREDP + .3, .4)).toFixed(3)})`;
+  if (t > C.LP12 - .5 && t < O10_OUT + .5) { const f = (t - C.LP12) * .35;
+    DASH.forEach((l, i) => { const u = ((i / DASH.length) + f) % 1, y1 = 70 + 730 * u * u, u2 = Math.min(1, u + .045), y2 = 70 + 730 * u2 * u2;
+      l.setAttribute('x1', 540); l.setAttribute('x2', 540); l.setAttribute('y1', y1.toFixed(1)); l.setAttribute('y2', y2.toFixed(1));
+      l.setAttribute('stroke-width', (3 + 14 * u).toFixed(1)); l.setAttribute('opacity', (.3 + .7 * u).toFixed(2)); });
+    $('rhz').setAttribute('opacity', (.55 + .45 * out3(prog(t, C.HERE - .1, .6)) + .05 * Math.sin(t * 3)).toFixed(3)); }
+  X.o10m = t > C.HERE + .6 ? `scale(${(1 + .05 * Math.sin((t - C.HERE) * 3)).toFixed(3)})` : '';
   // N: the night: stars twinkle, the clock's colon blinks
   $('night').style.opacity = nightA.toFixed(3);
   STARS.forEach(([s, ph, w]) => { s.style.opacity = (.35 + .65 * (.5 + .5 * Math.sin(t * w + ph))).toFixed(3); });
@@ -311,7 +430,7 @@ function R(t) {
   X.ecta = t >= END[3] + .9 ? `scale(${(1 + .05 * Math.max(0, Math.sin((t - END[3] - .9) * 3.2))).toFixed(3)})` : '';
   apply(t);
   drawPapi(t);
-  const sc = 1 - .48 * io(sqCard) - .24 * io(sqSide);
+  const sc = 1 - .48 * io(sqCard) - sqAmt * io(sqSide);
   const W = $('W'); W.style.transformOrigin = sqSide > sqCard ? '1040px 560px' : '540px 250px';
   W.style.transform = sc < .9999 ? `scale(${sc.toFixed(4)})` : '';
   // captions: hidden on frame 0 (the hook says it in big letters) and under the end card

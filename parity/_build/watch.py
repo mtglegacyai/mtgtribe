@@ -70,10 +70,10 @@ ART = {
  'whynow': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:32', og=['Who Is The', '<span class="g">Founder &amp; CEO</span>', 'Of Parity Arbitrage?'], os=60,
                 sub='Meet JD Osorio, and see why prediction markets are booming in 2026.', poster='parity-arbitrage-why-now-founder-ceo-jd-osorio-poster.webp',
                 title='Meet The <span class="g">Founder &amp; CEO</span>', face=True, cover='parity-arbitrage-founder-ceo-jd-osorio-why-now-cover', d='2:32'),
- 'plan': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:51', og=['The Parity', '<span class="g">Compensation</span>', '<span class="g">Plan</span>'],
-              sub='You, 10, 100, 1,000: the 3 levels worked out. An example, not a promise.', poster='parity-arbitrage-compensation-plan-poster.webp',
-              title='The <span class="g">Compensation Plan</span>', pts=['9%, 4% and 2%, paid daily', 'You, 10, 100, 1,000', 'Each one, teach ten'],
-              cover='parity-arbitrage-compensation-plan-cover', d='2:51'),
+ 'plan': dict(eye='PARITY ARBITRAGE VIDEO &middot; 4:40', og=['The Parity', '<span class="g">Compensation</span>', '<span class="g">Plan</span>'],
+              sub='You, 10, 100, 1,000: the 3 levels worked out, and how to lead your 10. An example, not a promise.', poster='parity-arbitrage-compensation-plan-poster.webp',
+              title='The <span class="g">Compensation Plan</span>', pts=['9%, 4% and 2%, paid daily', 'You, 10, 100, 1,000', 'How to lead your 10'],
+              cover='parity-arbitrage-compensation-plan-cover', d='4:40'),
  'proof': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:11', og=['Submit Your', '<span class="g">Proof Of</span>', '<span class="g">Payment</span>'],
                sub='Amount sent / to send and Transaction hash, every tap shown.', poster='parity-arbitrage-proof-of-payment-poster.webp',
                title='Submit Your <span class="g">Proof Of Payment</span>', pts=['Tap Funds', 'Amount sent / to send', 'Transaction hash'],
@@ -83,7 +83,7 @@ ART = {
                title='Turn On <span class="g">2FA</span> In 1 Minute', pts=['Google Authenticator', 'Scan the QR code', 'Save 8 backup codes'],
                cover='parity-arbitrage-2fa-setup-cover', d='0:53'),
  'hub': dict(eye='PARITY ARBITRAGE &middot; 8 VIDEOS', og=['Parity Arbitrage', '<span class="g">Videos</span>'], os=66, subtop=272,
-             sub='How it works, prediction markets, the founder and CEO, deposits and 2FA, in short videos.',
+             sub='How it works, prediction markets, the founder and CEO, the compensation plan, deposits and 2FA, in short videos.',
              fan=['what-is-a-prediction-market-parity-arbitrage-poster.webp', 'parity-arbitrage-proof-of-payment-poster.webp', 'parity-arbitrage-why-now-founder-ceo-jd-osorio-poster.webp']),
 }
 for k, s in SLUG.items():

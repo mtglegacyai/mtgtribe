@@ -123,11 +123,11 @@ s = sub(s, '"d":"3:02"', '"d":"2:56"', 1)
 s = sub(s, 'parity-arbitrage-how-parity-finds-the-gap-9x16', 'parity-how-parity-finds-the-gap-story-9x16')
 s = sub(s, 'Then: How Parity Finds The Gap (3:01)', 'Then: How Parity Finds The Gap (2:57)', 1)
 s = sub(s, '"d":"3:01"', '"d":"2:57"', 1)
-# explainer 4, the compensation plan: MTG's page plays its own cut (2:51, "tap any gold Join button"); every copy plays the neutral cut (2:48,
+# explainer 4, the compensation plan: MTG's page plays its own cut (4:40, "tap any gold Join button"); every copy plays the neutral cut (4:37,
 # "Ask the person who shared this video to help you start"), the same take
 s = sub(s, 'parity-arbitrage-compensation-plan-explained-9x16', 'parity-arbitrage-compensation-plan-story-9x16')
-s = sub(s, 'Watch The Compensation Plan (2:51)', 'Watch The Compensation Plan (2:48)', 1)
-s = sub(s, '"d":"2:51"', '"d":"2:48"', 1)
+s = sub(s, 'Watch The Compensation Plan (4:40)', 'Watch The Compensation Plan (4:37)', 1)
+s = sub(s, '"d":"4:40"', '"d":"4:37"', 1)
 
 # the video pages (mtgtribe.com/parity/videos/) are MTG's own: the copy is one page, so the footer's links to them go
 s = rsub(s, r'<p class="vids">.*?</p>', '', 1)

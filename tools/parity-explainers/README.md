@@ -73,7 +73,15 @@ Let's be consistent ... It doesn't have any strong hooks." So, for every next ep
 
 - **Fresh pictures every episode, never a repeat.** Used so far, never again: episode 1, the weather forecast and "Will it rain in Cape Town
   tomorrow?", 41c + 55c = 96c; episode 2, the rocket and the Moon, the dollar torn in two, mangoes in two towns, two doors and both keys, an empty
-  seat on a busy bus, 37c + 58c = 95c. No taxis (MTG's rule). Say where each picture stops ("except here, nothing has to travel").
+  seat on a busy bus, 37c + 58c = 95c; episode 3, concert tickets, phone messages, stadiums to a city, a chef tasting the dish, early-bird pricing;
+  episode 4, the network of lights (you, 10, 100, 1,000), the skyline of builders, the candle lighting ten, the $100 line, recruiting struck for
+  teaching, the night clock at 2:47 AM, the video call grid, event seats, footsteps followed, a phone going live, 60 people sorting, the salary bar
+  that runs out before the month, the dream cloud, the road to where you want to be. No taxis (MTG's rule). Say where each picture stops ("except
+  here, nothing has to travel").
+- **Papi's reactions answer the exact words they sit on** (MTG, 19 Dec 2026, on episode 4: "everything that Papi does congruent with the script
+  ... exactly when he says it ... let him dance when something ... is actually making him dance"): serious and pointing at a building on "builders
+  build", a calculator on the big numbers, a chalkboard on "teach", his watch on "on time", a hand on his heart for the hard lines. Plan each
+  reaction from its line first, then make the clip.
 - **Papi is alive and talks with Leo** (the Leo and Thandi way, `mtg-studio/projects/bitcoin-wealth/videos/cartoon-01-the-missing-piece/PRODUCTION.md`):
   his own clips, never stickers. Leo narrates (voice only, so the neutral cut stays neutral); Papi is on screen and asks, reacts, dances.
 - **The music is explainer 1's track, every episode:** HeyGen's `m_2143f.wav` ("calm, curious, upbeat explainer ambient with light electronic
@@ -209,3 +217,33 @@ content filter: the night scene is drawn in code with his watch clip instead.
 Credits: 2 key frames, 2 clips (about 17), one Leo request. Build: `ep04/gen_tl.py WORK VARIANT`, `ep04/mix.py WORK VARIANT`, `ep04/render.js`
 (`?v=VARIANT`); WORK `pe04` (voice-raw.json, voice-take.wav, clips.json, pf/ with the new clips cut out by `ep02/papikey.py` and links to
 episode 3's, snd/).
+
+### Episode 4, version 2: the leadership chapter (19 Dec 2026)
+
+MTG on version 1: "That's a powerful video ... let's also just teach them some few leadership skills ... attend as many Zoom calls, presentations with
+your team ... invite your team ... live events ... do not go alone ... support each other ... attend the trainings ... always on time ... lead by an
+example ... go live on TikTok, explain about Parity Arbitrage ... Some will join you, some will not ... some will join you and build with you ... 10
+strong leaders ... sick and tired of being sick and tired ... hungry for the next level ... touch on all those sensitive and personal challenges ... in a
+motivational way ... Puppy ... congruent with the script ... exactly when he says it ... If it has to be 5 minutes long, so be it ... We are not deleting
+or removing or changing what's already good."
+
+Version 1 is kept whole (its take, pictures and reactions); the chapter goes between the proverb and the honest line. 4:39 (his cut), 4:37
+(neutral), 4:40 (his page). `LEAD` and `SEQ` in script.py; the chapter is a second Leo request (`voice-take2.wav`, `voice-raw2.json`, brought to
+the first take's level in mix.py). Scenes O0 to O10, drawn in code: "What does it take to lead?" (a title and a big speech struck through, small
+things every day); a habit strip (Show up, Go together, Support, Example, Go live); a video call whose tiles fill as you invite your team; event seats
+filling around yours; the little things ticked; your footsteps, then theirs in the same steps; a phone going live with the questions people ask;
+60 people sorting into won't, do nothing, do something and build with you, the 10 gold ones stepping forward as your 10 strong partners; who
+they are (sick and tired of being sick and tired, hungry for the next level, their family's financial story; the salary that runs out with 12 days
+of the month left; their children; their parents; a dream carried 10, 20 years); 100 people struck through for "you need 10", the network turning
+as it runs with you; a road from where you are to where you want to be ("Here it is.").
+
+**Papi, on the words (MTG's rule from this round, for every episode):** each reaction answers the exact words it sits on; he dances only when the
+words call for it. Changed from version 1: the sunglasses dance on "builders" is now Papi in a hard hat, serious, pointing at a building under
+construction (`build`, also on "builders build"); the wiggle on "strangers" is a wave hello (`wave`, the first 2.3 s of `bye`, at the side);
+the night is a yawn that snaps wide awake (`yawn`), and his watch moved to "Always be on time". New: straightening his blazer ("what does it
+take to lead?", `lapels`), waving at his laptop on a call (`zoomcall`), "come with me" (`beckon`), thumbs at himself then sleeves rolled up
+("lead by example", `example`, in his card), filming himself live (`golive`, card), a shrug ("some won't"), a thumbs up ("build with you"),
+flexing ("strong partners"), hand on heart for the hard lines (`heart`: its clip cuts to a close up of his hand at 2.1 s, so stage.js plays the first part
+back and forth, `LOOPR`), jogging ("running with you"), pointing ahead ("here it is", `pointup`, at the side).
+Credits: 11 key frames (11), 11 clips (about 83), 4 background masks (shrug, yawn and example changed colour; flex left a haze; the leader clip
+came with black side bars and was cropped before its magenta key), one Leo request: 105 credits (818 before, 713 after).

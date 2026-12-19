@@ -29,11 +29,12 @@ def speech_db(path):                      # loudness of the speech only (frames 
     e = np.sqrt((y[:m * h].reshape(m, -1) ** 2).mean(1)); db = 20 * np.log10(e + 1e-9)
     return 20 * np.log10(np.sqrt((e[db > -40] ** 2).mean()) + 1e-9)
 LEO = speech_db(os.path.join(W, 'voice-take.wav'))
+LG = {'voice-take.wav': 1.0, 'voice-take2.wav': 10 ** ((LEO - speech_db(os.path.join(W, 'voice-take2.wav'))) / 20)}   # version 2's take at version 1's level
 PG = {}
 for v in TJ['voice']:
     if v['kind'] == 'P' and v['k'] not in PG: PG[v['k']] = 10 ** ((LEO + 0.5 - speech_db(os.path.join(W, v['file']))) / 20)
 for v in TJ['voice']:
-    g = 1.0 if v['kind'] == 'N' else PG[v['k']]
+    g = LG[v['file']] if v['kind'] == 'N' else PG[v['k']]
     add('voice', os.path.join(W, v['file']), v['at'], g, ss=v['src'], dur=v['dur'], fin=0.02, fout=0.06, tempo=v.get('tempo', 1.0),
         pre='' if v['kind'] == 'N' else 'equalizer=f=3500:t=q:w=1.4:g=1.5')
 
@@ -68,6 +69,20 @@ fx('s_swish.mp3', C['CANDLE'], 0.24)
 for i in range(10): fx('s_pop.mp3', C['LIGHT'] + 0.05 + i * 0.1, 0.07)                 # ten small flames
 fx('s_swish.mp3', C['TEACHING'] - 0.3, 0.22)                                             # recruiting is struck through
 fx('s_whoosh.mp3', C['P15'] - 0.35, 0.16); fx('s_beep.mp3', C['SLEEP'], 0.1)             # the night, the clock
+# version 2: the leadership chapter
+for k in [f'LP{i}' for i in range(13)]: fx('s_whoosh.mp3', C[k] - 0.25, 0.18)
+for k in ('ZOOM', 'ALONE1', 'ALONE2', 'SIT', 'LEARNT', 'GROW', 'SUPPORT', 'TRAIN', 'ALWAYS', 'GOLIVE', 'EXPLAIN', 'HOWW', 'TEACHM', 'NOTHING', 'SOMETH',
+          'SICK', 'HUNGRY', 'READY', 'GIVE', 'LOOK', 'TWENTY', 'PARTN', 'TAKES', 'UPTO'):
+    fx('s_pop.mp3', C[k], 0.2)
+for k in ('TITLE', 'SPEECH', 'THEYLL', 'HUNDREDP'): fx('s_swish.mp3', C[k] + 0.3, 0.2)              # struck through
+for k in ('SMALLT', 'EXAMPLE2', 'BUILDW', 'DREAMS', 'STRONG'): fx('s_ding.mp3', C[k], 0.22)
+for k in ('LEADQ', 'TENSP', 'NEEDTEN', 'HERE'): fx('s_boom.mp3', C[k], 0.18)
+for k in ('INVITE', 'GOWITH', 'RUNNING', 'EACHL', 'TEACHL', 'SALARY'): fx('s_sweep.mp3', C[k] + 0.1, 0.15)
+for i in range(8): fx('s_pop.mp3', C['INVITE'] + 0.15 + i * 0.12, 0.06)                     # the team joins the call
+for i in range(9): fx('s_pop.mp3', C['GOWITH'] + 0.1 + i * 0.11, 0.06)                      # the team fills the seats
+for i in range(9): fx('s_pop.mp3', C['EXAMPLE2'] - 0.1 + i * 0.2, 0.05)                     # your footsteps
+fx('s_beep.mp3', C['ONTIME'], 0.1); fx('s_beep.mp3', C['DOES'] + 0.3, 0.1)                   # on time; the salary runs out
+fx('s_whoosh.mp3', C['WONT'], 0.12)
 fx('s_whoosh.mp3', C['CTA'] - 0.35, 0.26)
 ACT = G('URL') or G('JOIN') or C['ACT']
 fx('s_pop.mp3', ACT, 0.34)

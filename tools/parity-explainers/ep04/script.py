@@ -51,14 +51,44 @@ PARAS = [
 ]
 BODY = 16
 CTA = {'mtg': 16, 'neutral': 17, 'site': 18}
+# Version 2 (MTG, 19 Dec 2026: "teach them some few leadership skills ... attend as many Zoom calls, presentations with your team ... invite your
+# team ... live events ... do not go alone ... you support each other ... you attend the trainings, you are always on time, you lead by an example ...
+# go live on TikTok, explain about Parity Arbitrage ... Some will join you, some will not ... Some will join you and build with you. The aim is to try
+# to work with 10 strong leaders ... people who are sick and tired of being sick and tired ... hungry for the next level ... touch on all those
+# sensitive and personal challenges ... in a motivational way ... without having to recruit 100 people yourself ... This is the opportunity").
+# The leadership chapter, a second Leo request (voice-take2.wav, voice-raw2.json), goes between the proverb (13) and the honest line (14).
+# Nothing of version 1 is changed: its take stays as it is.
+LEAD = [
+    ('serious', "So, what does it take to lead? Not a title. Not a big speech. It's the small things, done every single day."),       # L0
+    ('warm', "Show up. Join the Zoom calls and the presentations. And don't join alone: invite your team, every time."),             # L1
+    ('excited', "When there's a live event near you, don't go alone. Go with your team. Sit together, learn together, grow together."),  # L2
+    ('warm', 'Support each other. Attend the trainings. Always be on time.'),                                                      # L3
+    ('serious', "And lead by example. You can't expect your team to do what you don't do yourself. They won't do what you say. "
+                "They'll do what you do."),                                                                                      # L4
+    ('excited', 'If you know TikTok, go live. Explain what Parity Arbitrage is, and how it works. Teach more people.'),             # L5
+    ('serious', "Some will join you. Some won't. Some will join, and do nothing. Some will join, and do something. And some will join, "
+                'and build with you.'),                                                                                          # L6
+    ('deep voice', "Those are the ones you're looking for. Ten strong partners, with big dreams."),                                  # L7
+    ('warm', "People who are sick and tired of being sick and tired. Hungry for the next level. Ready to change their family's "
+             'financial story.'),                                                                                                # L8
+    ('warm', 'The ones whose salary runs out before the month does. Who want to give their children what they never had. Who want to '
+             'look after the parents who looked after them.'),                                                                   # L9
+    ('serious', 'The ones who have carried a dream for ten, twenty years, still waiting for the right vehicle.'),                    # L10
+    ('deep voice', "You don't need a hundred people. You need ten. Running with you, side by side. Each one, teaching their ten to do "
+                   'the same.'),                                                                                                 # L11
+    ('excited', "If you've been waiting for your vehicle, here it is. Where it takes you is up to you, and your ten."),              # L12
+]
+# the body in order: (take, paragraph) with take 1 = PARAS, take 2 = LEAD
+SEQ = [(1, k) for k in range(14)] + [(2, k) for k in range(len(LEAD))] + [(1, 14), (1, 15)]
 IPA = {'Parity': '/ˈpærɪti/'}
 import re
-def tts_text():
+def tts_text(paras=None):
     out = []
-    for tag, t in PARAS:
+    for tag, t in (paras or PARAS):
         for w, ipa in IPA.items(): t = re.sub(rf'\b{w}\b', f'<pron ipa="{ipa}">{w}</pron>', t)
         out.append(f'[{tag}] {t}')
     return '\n\n'.join(out)
 if __name__ == '__main__':
     import json, sys
+    if 'tts2' in sys.argv: print(tts_text(LEAD)); sys.exit()
     print(tts_text() if 'tts' in sys.argv else json.dumps({'words': sum(len(t.split()) for _, t in PARAS[:BODY + 1]), 'chars': len(tts_text())}))

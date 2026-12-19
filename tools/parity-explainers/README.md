@@ -63,3 +63,83 @@ and create your account." The end card: "Keep scrolling: it's all explained righ
 FAQ "What is a prediction market?" (`VIDEOS['predict']` in `parity/_build/build.py`, poster `parity/img/parity-predict-poster.webp`, frame 0).
 Builders' copies play the neutral cut (`-story-` names in `standalone.py`; the 720p is `parity-what-is-a-prediction-market-9x16-720p.mp4`).
 Socials keep the mtg cut with the address.
+
+## Series rules MTG added on episode 2 (19 Dec 2026)
+
+MTG on the first episode 2: "You quickly ran out of analogies ... the rain and the Cape Town analogy ... We want to have something different on each
+and every single video ... Papi is not live, like he's just a picture. I want to see him move ... act ... dance ... Remember Leo and Tandy, how they
+were interacting? Give Papi a real life ... the background music was boring ... stick with the background music you used in the previous video ...
+Let's be consistent ... It doesn't have any strong hooks." So, for every next episode:
+
+- **Fresh pictures every episode, never a repeat.** Used so far, never again: episode 1, the weather forecast and "Will it rain in Cape Town
+  tomorrow?", 41c + 55c = 96c; episode 2, the rocket and the Moon, the dollar torn in two, mangoes in two towns, two doors and both keys, an empty
+  seat on a busy bus, 37c + 58c = 95c. No taxis (MTG's rule). Say where each picture stops ("except here, nothing has to travel").
+- **Papi is alive and talks with Leo** (the Leo and Thandi way, `mtg-studio/projects/bitcoin-wealth/videos/cartoon-01-the-missing-piece/PRODUCTION.md`):
+  his own clips, never stickers. Leo narrates (voice only, so the neutral cut stays neutral); Papi is on screen and asks, reacts, dances.
+- **The music is explainer 1's track, every episode:** HeyGen's `m_2143f.wav` ("calm, curious, upbeat explainer ambient with light electronic
+  pulses"), looped on its beat grid as in `ep01/mix.py`.
+- **A hook every few seconds:** a question Papi asks out loud, a "remember that, it's about to matter", a "so why isn't everybody doing it?".
+
+## Episode 2: How Parity Finds The Gap, with Leo and Papi (`ep02/`, 19 Dec 2026, the remake)
+
+2:59 (mtg: every platform, TikTok too, under YouTube Shorts' 3:00), 2:57 (neutral), 3:01 (his page), 9:16. The first version ("One Question, Two
+Prices", stickers, the bread and the rain) is in the history (commit 37a2fa6); MTG turned it down the same day.
+
+| Leo (narrator) / Papi (on screen) | Picture |
+|---|---|
+| Same question. Same second. Two different prices. / Papi: "Wait... is that even allowed?" | SAME QUESTION. TWO PRICES., two phones (Platform A, B), the same rocket question, clocks ticking the same second, YES 37c vs YES 42c, the gold not-equal sign; Papi peeking at the bottom (frame 0 is the preview), then in his card |
+| It is, Papi! It happens every day ... you'll spot it too. Let's go! | Papi dances, full body |
+| Will a rocket land on the Moon this year? YES has a price, NO has a price ... right side $1.00, the other zero | the night sky, the rocket flies toward the Moon (stops short, a question mark: the picture never answers), YES and NO, then $1.00 and $0 |
+| Picture one dollar, torn in two. YES is one half, NO the other. Together, one whole dollar. / Papi: "Two halves, one dollar. Got it!" | a dollar bill tears, YES and NO halves, back together, YES + NO = $1.00 |
+| Remember that. It's about to matter. | the pinned rule; it stays as a small badge (top right) until the gap, where it flashes |
+| every platform has its own crowd / mangoes in two towns, one packed (the price climbs), one quiet (it stays low) / Papi: "Same mango... two prices?" | four platforms with their own crowds; two market stalls with mangoes, a crowd, $1.00 climbing to $1.60, $0.90 |
+| Exactly. Except here, nothing has to travel. One question, two screens. | the stalls become Platform A and B (YES 37c, YES 42c) |
+| Platform A: YES 37c. Platform B: NO 58c. / Papi counts: "Thirty seven... plus fifty eight..." / 95c, for two halves that make one whole dollar / Papi: "Whoa! A five cent gap!" | the two boards, 37c + 58c = 95c, the bar (YES 37c, NO 58c, the 5c gap glowing), the badge flashes; Papi points at the gap |
+| two doors, a dollar behind one ... both keys for 95c ... rocket lands or not, one side settles at $1.00 | two doors with question marks, two gold keys (YES 37c, NO 58c), each door opens on $1.00 in turn; Papi wiggles, delighted |
+| In real life, it only works when both platforms settle by the same rules, and fees don't swallow the gap. | a calm card with two ticks |
+| So why isn't everybody doing it? ... like an empty seat on a busy bus: blink, and it's taken. Thousands of questions. / Papi: "Too many! I can't watch them all!" | the thinking face, a bus with one glowing GAP seat, a blink, TAKEN!; a wall of prices flickering faster and faster |
+| No person can. That's where Parity comes in ... three things, around the clock: Find, Filter, Execute (Parity's own words) | the wall freezes, Parity's mark; the three steps: a radar over the prices finds the two matching questions (Papi with his magnifying glass); the false gaps struck out (Papi shakes his head); both sides taken, the gap closes (Papi claps and pumps his fist) |
+| So Parity doesn't need to know if the rocket lands ... two prices, and the gap. / Papi: "So nobody has to guess. Just watch the gap!" | the wobbling rocket and a question mark, three rows |
+| Everybody sees the question. Now, you see the gap. / the call to action | the line on a flash, Papi with his popcorn; the end card with the four fingers, Papi waving and dancing to the last frame |
+
+**TikTok-safe, every word (voice, screen, caption):** no betting words (bet, odds, wager, gamble), no earning, income or "pays" for money (a side
+"settles at one dollar"), no platform names (Platform A to D), no returns or rates, no recruiting words. End card risk line: "Education only, not
+financial advice. Arbitrage involves execution, liquidity and settlement risks."
+
+### How Papi is made alive (reuse for every episode)
+
+1. **Key frames** (`create_image`, nano-banana-2.1, 1:1, 1 credit each): Papi from waist up for his talking lines, on flat magenta (#FF00FF), from his
+   seven poses of the first version (`raw-*.png`, full body, also used directly as key frames for his silent clips). Prompt: "Edit this image. Keep the
+   character exactly identical ... Keep a flat, solid, pure magenta background ... New framing: a medium close up from the waist up ... Change ONLY his
+   pose and expression". (A prompt with keys in his hand was refused by the image filter: no reason given.)
+2. **Clips** (`image_to_video`, HeyGen Video 1, 1080p, 5 or 6 s, quality enhancement, about 7.5 credits each): a talking clip has his line in quotes
+   ("speaks to the viewer right away, with clear, natural lip sync, in a bright, playful, cheeky young male cartoon voice ... saying: ..."), a silent
+   one "He does not speak ... Audio: no voice and no dialogue". Every word came out right the first time. But the model sometimes changes the
+   background (green, red, black, teal) or zooms in mid clip: 6 of 14 here.
+3. **Cut out** (`papikey.py`): magenta clips by a magenta key (free); the others with HeyGen's background removal mask (`create_background_removal`,
+   layers mask, a few credits each, handles teal on teal), then the soft edge cleaned. 800 px frames in WORK/pf, linked as `stage/papi-frames` (never
+   in the repo).
+4. **His voice:** each clip speaks in a random voice, so all seven lines go in one file (`voice/papi-slots.wav`, each clip's sound in its own slot,
+   a second of silence between) and one `convert_speech` turns them into **"Papi (Parity mascot)"** `5a3a84cb8057485ba4e30845c663d43d` (designed with
+   `design_voice`: playful, cheeky, bright young male cartoon voice). Timing stays within 0.1 s, so his lips still match. One line came back as "Get
+   it!" for "Got it!": that line alone was converted again with another seed (`voice/proud-conv2.wav`), then right.
+5. **On screen:** a talking clip plays in his card (gold rim, PAPI tag), its long pauses cut down to 0.22 s with a punch in at each cut (`PCUT`, `PKEEP`
+   in gen_tl.py); a silent clip plays as his whole body in the scene (or in the card, for the two that zoom in). The scene squeezes up for the card and
+   to the right for his whole body (left), so what he reacts to stays on screen. Never two Papis at once (gen_tl.py closes a card as his body arrives).
+   His captions are teal. A cartoon boing each time he appears.
+
+**Credits for episode 2 (the remake): 132** (1,020 before, 888 after): 7 key frames (7), 14 clips (about 105), 7 masks, one voice design, one Leo
+request, two voice conversions. The first version's stickers and Leo take were not reused.
+
+### Build (episode 2)
+
+WORK (outside the repo; private copy in R2 `prenet-media/parity-explainers/ep02r/`): `voice-raw.json`, `voice-take.wav` (Leo), `clips/` (Papi's 14
+clips), `masks/`, `key/` and `pf/` (cut out, 1080 and 800 px), `papi/<line>.wav` and `.json` (his lines in his voice, word times), `clips.json` (each
+clip's length and where his speech starts and ends), `tempo.json` (`{"tempo": 1.06}`: Leo a touch faster, pitch kept, so MTG's cut stays under 3:00),
+`snd/` (`m_2143f.wav`, explainer 1's music, and the effects with `s_boing.mp3`).
+
+1. `python3 ep02/script.py tts` for Leo's request; `PAPI` holds Papi's lines, `SEQ` the order, `DROP` two short phrases left out for length
+   ("Quick refresher." and Leo's "It isn't guessing.", which Papi says).
+2. `python3 ep02/papikey.py clips/NAME.mp4 key/NAME [masks/NAME.mp4]`, then the 800 px copies in `pf/`.
+3. `python3 ep02/gen_tl.py WORK mtg|neutral|site`, `python3 ep02/mix.py WORK VARIANT`, `node ep02/render.js VARIANT test|range ...` (three workers),
+   x264 CRF 19. QA: the final mix against the script word by word (all 414 words, both voices), frames every 2 s, no empty moments, no two Papis.

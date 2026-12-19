@@ -250,6 +250,13 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   three day tracks drawn in code (`TIMING`: Automatic Compounding; New Deposit Before 7 PM; After 7 PM, one day later), the 7 PM Panama cutoff with
   the visitor's own clock (parity.js: 00:00 UTC, Panama keeps UTC-5 all year), the principle line, Parity's source line. FAQ "When will my deposit
   show, and when does it start trading?". The menu has 12 tiles (Proof Of Payment, Timing Is Everything, Who Earns Commissions added).
+- **Parity's presentation slides (MTG, 19 Dec 2026: screenshots of the 18 Dec presentation, "read the content ... see where you can fit it in on my
+  website ... put it live"; live the same day):** in 03 Why Now, "The Prediction Market Explosion" (`#boom`: `VOL` monthly volume Jan to Sep 2026 as a gold
+  bar chart drawn in code, `GROWTH` 24.2x, 10.3x, +65.6%, $410B+ on CFTC-registered markets alone to October, $10T Bernstein 2035 forecast "not guaranteed",
+  the notional-volume source line) and "Who Is Behind Parity?" (`#who`, `FOUNDER`: JD Osorio, mechanical engineer and technology entrepreneur who, Parity
+  says, worked with Binance as a technology contractor; Eduardo Castillo CTO; Panama the planned jurisdiction of incorporation), the timeline now six steps
+  (`STORY`: Mar, Aug, Oct 2026, then Now, the Jan 2027 summit, the Feb 2027 launch); FAQ "Who is behind Parity?" and "How big are prediction markets?";
+  the comp plan says Parity's line "No commissions are paid from member deposits." The $640B+ tile stays (Parity's own video on the page says it). No JD photo.
 - **The app look (MTG, 18 Dec 2026: "model the design of my Parity page to look and feel like that dashboard design ... easy to navigate in all
   directions, up, down, left, and right, section by section ... like a professional, premium app"):** the flyer's dashboard slate-teal (every navy tint
   shifted), every section a panel (`.sec`), the hero's facts as its three tiles (`.tiles`, `tl-min` gold; never `t-min`: the player uses it), a glass
@@ -275,6 +282,13 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   account", no address; MTG's rule the same day: a video on his page never sends the viewer to the page they are on): the New To Prediction Markets?
   card at the top of 01 (`.pm101`, Watch This First) and the FAQ "What is a prediction market?" both open it in the pop-up phone (`VIDEOS['predict']`).
   Builders' copies play the neutral cut (`standalone.py`).
+  **Episode 2, the remake: "How Parity Finds The Gap", Leo and Papi (19 Dec 2026; MTG on the first version: "the rain and the Cape Town analogy
+  ... boring ... something different on each and every single video ... Papi is not live ... I want to see him move ... dance ... Remember Leo and
+  Tandy, how they were interacting? ... stick with the background music you used in the previous video ... cook something 100 times better"):**
+  2:59 (his cut, every platform), 9:16, `parity/media/parity-how-parity-finds-the-gap{-mtg,,-site}-9x16*.mp4`; waits for his OK. Papi is alive and
+  talks with Leo: his own HeyGen Video 1 clips (lip sync, dancing, reacting), cut out, his lines in his designed voice "Papi (Parity mascot)"
+  `5a3a84cb8057485ba4e30845c663d43d`; explainer 1's music in every episode; fresh pictures every episode, never a repeat (the used ones are listed in
+  `tools/parity-explainers/README.md`, "Series rules"). 132 credits. The first version (stickers, bread, rain) is only in the history.
   **"Everybody Sees The Game" video (MTG, 18 Dec 2026: "converted into a video, no need to use my voice ... no need for my theme music ...
   make the viewer feel like they are seeing real action, live and in person!"):** 36.3 s, 9:16, neutral (no voice, no MTG), from Parity's own
   picture: AI key frames and shots (Kling 4.5 for the ball, HeyGen Video 1 for the crowd), the freeze on the music's silence, the price boards,

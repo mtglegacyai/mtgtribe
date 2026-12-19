@@ -1,0 +1,292 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Parity explainer 3: "Why Now", the section video for 03 Why Now on mtgtribe.com/parity (MTG, 19 Dec 2026). Leo narrates; Papi never speaks, he
+     reacts (papi-frames/<clip>/NNNN.webp, cut out). 1080x1920, drawn frame by frame by render.js (window.R(t)). One cut: his page and builders'
+     copies alike (no MTG, no address: "tap any gold Join button"). Fresh pictures: concert tickets, phone messages, stadiums to a city, a chef
+     tasting the dish, early-bird pricing. Parity's figures, from its presentation (Dec 2026). No em or en dashes. -->
+<style>
+@font-face{font-family:Anton;src:url(../../../youtube-thumbnails/Anton-Regular.ttf)}
+@font-face{font-family:Manrope;font-weight:200 800;src:url(../../../../prenet/fonts/manrope-latin.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow:hidden;background:#030c13;width:1080px;height:1920px}
+body{font-family:Manrope,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(110% 70% at 50% 34%,#16405a 0%,#0a2433 48%,#041019 100%)}
+#net{position:absolute;inset:0}
+#vig{position:absolute;inset:0;background:radial-gradient(120% 85% at 50% 42%,transparent 58%,rgba(0,0,0,.5) 100%)}
+#W{position:absolute;inset:0;transform-origin:540px 250px;will-change:transform}
+.em{font-family:'Noto Color Emoji';font-weight:400}
+.ab{position:absolute}
+.g{color:#ffd56b}.gr{color:#5be3a0}.rd{color:#ff8a8a}.t{color:#7fd3e0}
+.cx{left:0;right:0;text-align:center}
+#hdr{left:72px;top:92px;display:flex;align-items:center;gap:20px}
+#hdr .tx b{display:block;font:800 24px/1 Manrope;letter-spacing:.2em;color:#8fc9d6}
+#hdr .tx span{display:block;margin-top:9px;font:700 30px/1 Manrope;color:#eef5f9}
+#hdr .ep{margin-left:6px;padding:8px 13px;border-radius:10px;font:800 24px/1 Manrope;color:#1d1400;background:linear-gradient(180deg,#ffe08a,#e9b04a)}
+#addr{right:72px;top:104px;padding:12px 20px;border-radius:999px;font:800 26px/1 Manrope;color:#ffd56b;background:rgba(4,16,25,.7);box-shadow:inset 0 0 0 2px rgba(255,213,107,.75)}
+#prog{left:72px;right:72px;top:190px;height:5px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+#prog i{display:block;height:100%;width:100%;transform-origin:0 50%;background:linear-gradient(90deg,#5e9ba9,#e9bd66)}
+#cap{z-index:7;left:40px;right:40px;top:1452px;height:120px;display:flex;align-items:center;justify-content:center}
+#cap .ln{padding:16px 30px 18px;border-radius:22px;background:rgba(3,12,19,.7);box-shadow:0 10px 30px rgba(0,0,0,.35);white-space:nowrap;font:800 58px/1.1 Manrope;letter-spacing:-.01em;text-align:center}
+#cap .ln.p{background:rgba(6,44,48,.88);box-shadow:inset 0 0 0 3px #3fe0cf,0 10px 30px rgba(0,0,0,.35)}
+#cap .w{display:inline-block;margin:0 .2em;color:#f4f8fb}
+#cap .w.k{color:#ffd56b}
+#cap .ln.p .w{color:#b9fff6}#cap .ln.p .w.k{color:#ffd56b}
+.card{border-radius:34px;background:linear-gradient(180deg,rgba(16,44,62,.97),rgba(6,22,33,.98));box-shadow:inset 0 0 0 3px rgba(233,189,102,.8),0 30px 70px rgba(0,0,0,.55)}
+.cardt{border-radius:30px;background:linear-gradient(180deg,rgba(16,44,62,.95),rgba(6,22,33,.97));box-shadow:inset 0 0 0 2px rgba(127,211,224,.45),0 24px 60px rgba(0,0,0,.5)}
+.lab{font:800 25px/1 Manrope;letter-spacing:.18em;color:#8fc9d6}
+.chip{display:inline-flex;align-items:center;gap:14px;padding:16px 26px;border-radius:999px;font:800 38px/1 Manrope;white-space:nowrap;background:rgba(4,16,25,.88);box-shadow:inset 0 0 0 2px rgba(255,213,107,.8);color:#fff}
+.chip .em{font-size:40px}
+.btn{display:flex;align-items:center;justify-content:space-between;padding:0 34px;border-radius:24px;font:800 60px/1 Manrope}
+.btn.yes{background:rgba(52,199,128,.15);box-shadow:inset 0 0 0 4px #3fd18d;color:#5be3a0}
+.btn.no{background:rgba(240,84,84,.13);box-shadow:inset 0 0 0 4px #f05a5a;color:#ff8a8a}
+.btn span{color:#fff}
+.row{display:flex;align-items:center;gap:22px;padding:22px 28px;border-radius:24px;background:rgba(4,16,25,.82);box-shadow:inset 0 0 0 2px rgba(127,211,224,.35);font:700 46px/1.15 Manrope;white-space:nowrap}
+.ck{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#22b573;box-shadow:0 0 24px rgba(34,181,115,.5)}
+.ck.x{background:#d8393b;box-shadow:0 0 24px rgba(216,57,59,.45)}
+.ck svg{width:38px;height:38px}
+.ch{display:inline-block;padding:10px 18px;border-radius:12px;font:800 32px/1 Manrope;letter-spacing:.08em}
+.ch.yes{background:rgba(52,199,128,.18);color:#5be3a0;box-shadow:inset 0 0 0 2px #3fd18d}
+.ch.no{background:rgba(240,84,84,.16);color:#ff8a8a;box-shadow:inset 0 0 0 2px #f05a5a}
+.person{position:absolute;width:30px;height:62px;margin:-31px 0 0 -15px}
+.person::before{content:'';position:absolute;left:5px;top:0;width:20px;height:20px;border-radius:50%;background:inherit}
+.person::after{content:'';position:absolute;left:0;top:24px;width:30px;height:38px;border-radius:15px 15px 6px 6px;background:inherit}
+.person{background:none!important}
+.person i{position:absolute;inset:0}
+.person i::before{content:'';position:absolute;left:5px;top:0;width:20px;height:20px;border-radius:50%;background:var(--c)}
+.person i::after{content:'';position:absolute;left:0;top:24px;width:30px;height:38px;border-radius:15px 15px 6px 6px;background:var(--c)}
+/* A: the hook: one month, then and now */
+#a1{top:250px;font:400 128px/1 Anton;white-space:nowrap}
+#a1 .ar{color:#7fd3e0;margin:0 18px}
+#a2{top:400px;font:800 27px/1 Manrope;letter-spacing:.1em;color:#9fb6c8}
+#ach{left:80px;top:500px;width:920px;height:620px;padding:30px 34px 70px}
+#ach .plot{position:absolute;left:34px;right:34px;top:90px;bottom:70px;border-bottom:2px solid rgba(150,200,225,.3)}
+#ach .gl{position:absolute;left:0;right:0;height:1px;background:rgba(150,200,225,.14)}
+#ach .bars{position:absolute;inset:0;display:grid;grid-template-columns:repeat(9,1fr);gap:16px;align-items:end}
+#ach .b{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+#ach .b i{display:block;width:100%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#f3d48d,#c99a45);transform-origin:50% 100%}
+#ach .b.hot i{background:linear-gradient(180deg,#ffe08a,#e9b04a);box-shadow:0 0 50px rgba(255,213,107,.8)}
+#ach .b em{position:absolute;bottom:-52px;font:800 26px/1 Manrope;font-style:normal;color:#9fb6c8}
+#ach .b b{position:absolute;font:800 34px/1 Manrope;color:#fff;white-space:nowrap}
+#ach .lab{font:800 26px/1 Manrope;letter-spacing:.14em;color:#8fc9d6}
+#a3{top:1180px}
+#a4{top:1180px}
+#a4 .sx{display:inline-flex;gap:14px}
+#a4 .sx > div{padding:16px 20px;border-radius:20px;font:800 34px/1.1 Manrope;background:rgba(4,16,25,.9);box-shadow:inset 0 0 0 2px #7fd3e0;white-space:nowrap}
+#a4 .sx b{color:#ffd56b;margin-right:8px}
+#peek{left:290px;top:1395px;width:500px;height:500px}
+#peek img{width:100%;height:100%}
+/* B: what volume means */
+#b0{top:262px}
+#b1{top:360px;font:400 104px/1 Anton}
+#b1 .g{color:#ffd56b}
+#tix{left:90px;top:540px;width:900px;height:330px}
+.tk{position:absolute;top:40px;width:250px;height:140px;border-radius:18px;padding:18px 22px;background:linear-gradient(135deg,#ffe08a,#e9b04a);color:#2a1d00;box-shadow:0 18px 40px rgba(0,0,0,.45);transform-origin:50% 120%}
+.tk:before,.tk:after{content:'';position:absolute;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:#0d2a3a}
+.tk:before{left:-15px}.tk:after{right:-15px}
+.tk .tt{font:800 22px/1 Manrope;letter-spacing:.16em}
+.tk .tp{margin-top:14px;font:400 64px/1 Anton}
+#bsum{left:90px;width:900px;top:900px;text-align:center}
+#bsum span{display:inline-block;padding:18px 28px;border-radius:22px;font:800 46px/1.1 Manrope;background:rgba(4,16,25,.92);box-shadow:inset 0 0 0 3px #e9bd66;white-space:nowrap}
+#bsum small{display:block;margin-top:10px;font:700 24px/1 Manrope;letter-spacing:.14em;color:#9fb6c8}
+#bnot{left:80px;width:920px;top:1060px;display:flex;justify-content:center;gap:14px}
+#bnot .row{font-size:38px;padding:16px 20px;gap:14px}
+#bnot .ck{width:50px;height:50px}
+#bnot .ck svg{width:30px;height:30px}
+#bpk{top:880px}
+/* C: 24 times, the phone */
+#c0{top:262px}
+#cbig{top:330px;font:400 300px/1 Anton;color:#ffd56b;text-shadow:0 0 80px rgba(255,213,107,.45)}
+#clab{top:640px;font:800 44px/1 Manrope;letter-spacing:.12em;color:#dbe6ee}
+#crow{top:720px}
+#crow span{display:inline-block;padding:16px 26px;border-radius:999px;font:800 44px/1 Manrope;background:rgba(4,16,25,.9);box-shadow:inset 0 0 0 2px rgba(127,211,224,.5);white-space:nowrap}
+#crow .ar{color:#7fd3e0;margin:0 12px}
+#phone{left:360px;top:830px;width:360px;height:560px;border-radius:56px;padding:22px;background:#071a24;box-shadow:inset 0 0 0 6px #2b4c5c,0 0 0 4px #0a1a24,0 30px 70px rgba(0,0,0,.6)}
+#phone .scr{position:absolute;inset:22px;border-radius:38px;background:linear-gradient(180deg,#123c4f,#0a2433);overflow:hidden}
+#phone .isl{position:absolute;left:50%;top:14px;width:100px;height:26px;margin-left:-50px;border-radius:14px;background:#02070b}
+.msg{position:absolute;left:18px;right:18px;height:46px;border-radius:14px;padding:0 14px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.9);color:#0b2230;font:800 20px/1 Manrope}
+.msg i{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#ffd56b,#e9b04a);flex:none}
+#cper{left:0;right:0;top:1400px;text-align:center;display:none}
+/* D: 10 times, stadiums to a city */
+#d0{top:262px}
+#dbig{top:330px;font:400 300px/1 Anton;color:#ffd56b;text-shadow:0 0 80px rgba(255,213,107,.45)}
+#dlab{top:640px;font:800 44px/1 Manrope;letter-spacing:.12em;color:#dbe6ee}
+#drow{top:720px}
+#drow span{display:inline-block;padding:16px 26px;border-radius:999px;font:800 44px/1 Manrope;background:rgba(4,16,25,.9);box-shadow:inset 0 0 0 2px rgba(127,211,224,.5);white-space:nowrap}
+#drow .ar{color:#7fd3e0;margin:0 12px}
+#dst{top:860px;font-size:150px;line-height:1}
+#dcity{top:830px;font-size:300px;line-height:1}
+#dtx{top:1180px}
+/* E: more gaps */
+#e0{top:262px}
+.pf4{position:absolute;top:400px;width:440px;height:230px;padding:24px 26px}
+.pf4 .pf{font:800 24px/1 Manrope;letter-spacing:.16em;color:#9fb6c8}
+.pf4 .px{margin-top:18px;font:800 80px/1 Manrope;white-space:nowrap}
+.pf4 .px small{font-size:34px;color:#9fb6c8;margin-left:8px}
+#pA{left:80px}#pB{left:560px}#pC{left:80px;top:660px}#pD{left:560px;top:660px}
+.gp{position:absolute;padding:10px 16px;border-radius:14px;font:800 30px/1 Manrope;color:#2a1d00;background:linear-gradient(180deg,#ffe08a,#e9b04a);box-shadow:0 0 30px rgba(255,213,107,.8)}
+#gp1{left:472px;top:470px}#gp2{left:472px;top:730px}
+#e1{top:940px;font:400 92px/1.05 Anton}
+#e1 .g{color:#ffd56b}
+/* F: ten trillion */
+#f0{top:262px}
+#fbig{top:360px;font:400 200px/1 Anton;color:#ffd56b;text-shadow:0 0 80px rgba(255,213,107,.45)}
+#fyr{top:590px;font:800 50px/1 Manrope;color:#dbe6ee}
+#fzer{top:690px;font:800 64px/1 Manrope;letter-spacing:.02em;color:#7fd3e0;white-space:nowrap}
+#fsrc{top:800px;font:700 34px/1 Manrope;color:#9fb6c8}
+#fstp{top:900px;left:150px!important;right:-150px!important}
+#fstp b{display:inline-block;padding:20px 32px;border-radius:20px;font:400 70px/1 Anton;color:#dbe6ee;background:rgba(4,16,25,.9);box-shadow:inset 0 0 0 4px #7fd3e0;transform:rotate(-4deg)}
+/* G: who is behind Parity, the story so far */
+#g0{top:262px}
+#gfc{left:80px;top:380px;width:920px;padding:36px 40px 40px;display:grid;grid-template-columns:200px 1fr;gap:34px;align-items:center}
+#gmono{width:200px;height:200px;border-radius:50%;display:grid;place-items:center;font:400 96px/1 Anton;color:#2a1d00;background:radial-gradient(circle at 35% 30%,#ffe08a,#e9b04a 70%);box-shadow:0 0 50px rgba(233,189,102,.5)}
+#gfc .nm{font:400 84px/1 Anton}
+#gfc .rl{margin-top:10px;font:800 30px/1 Manrope;letter-spacing:.16em;color:#ffd56b}
+.gtag{display:block;margin-top:16px;font:800 34px/1.25 Manrope;color:#dbe6ee}
+.gtag .em{font-size:36px;margin-right:8px}
+#gbin{left:80px;width:920px;top:830px;text-align:center}
+#gbin span{display:inline-block;padding:16px 24px;border-radius:999px;font:700 32px/1.2 Manrope;color:#dbe6ee;background:rgba(4,16,25,.9);box-shadow:inset 0 0 0 2px rgba(127,211,224,.5)}
+#gtl{left:80px;width:920px;top:380px;display:grid;gap:22px}
+.gst{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center;padding:24px 30px;border-radius:28px;background:linear-gradient(180deg,rgba(16,44,62,.95),rgba(6,22,33,.97));box-shadow:inset 0 0 0 2px rgba(127,211,224,.45),0 24px 60px rgba(0,0,0,.5)}
+.gst .em{font-size:110px;line-height:1;text-align:center}
+.gst .wh{font:800 28px/1 Manrope;letter-spacing:.18em;color:#7fd3e0}
+.gst .wt{margin-top:10px;font:400 60px/1.02 Anton}
+.gst.hot{box-shadow:inset 0 0 0 4px #e9bd66,0 0 50px rgba(233,189,102,.4)}
+#gchef{left:80px;width:920px;top:1010px;text-align:center}
+/* H: now, pre-launch; the road to the launch */
+#h0{top:262px}
+#hbig{top:350px;font:400 220px/1 Anton;color:#ffd56b;text-shadow:0 0 80px rgba(255,213,107,.45)}
+#hlab{top:590px;font:800 40px/1 Manrope;letter-spacing:.12em;color:#dbe6ee}
+#hup{top:670px}
+#hup span{display:inline-block;padding:18px 28px;border-radius:22px;font:800 46px/1.1 Manrope;background:rgba(4,16,25,.92);box-shadow:inset 0 0 0 3px #7fd3e0;white-space:nowrap}
+#hup .ar{color:#5be3a0}
+#hbird{top:810px}
+#hev{left:80px;width:920px;top:920px;display:grid;gap:18px}
+.hevr{display:grid;grid-template-columns:110px 1fr;gap:22px;align-items:center;padding:22px 28px;border-radius:26px;background:linear-gradient(180deg,rgba(16,44,62,.95),rgba(6,22,33,.97));box-shadow:inset 0 0 0 2px rgba(127,211,224,.45)}
+.hevr .em{font-size:84px;line-height:1;text-align:center}
+.hevr .wh{font:800 26px/1 Manrope;letter-spacing:.16em;color:#ffd56b}
+.hevr .wt{margin-top:8px;font:400 52px/1.04 Anton}
+.hevr .ws{margin-top:6px;font:700 28px/1.2 Manrope;color:#9fb6c8}
+/* I: the recap */
+#iv{left:80px;top:420px;width:920px;display:grid;gap:26px}
+#iv .row{font-size:52px;padding:26px 30px}
+#iv .row .em{font-size:56px}
+/* end card */
+#end .min{left:60px;right:60px;top:1298px;text-align:center;font:800 36px/1.2 Manrope;color:#dbe6ee}
+#end .min b{color:#ffd56b}
+/* Papi: his card when he talks, his whole body when he acts */
+#pcard{left:270px;top:860px;width:540px;height:540px;border-radius:40px;overflow:hidden;background:radial-gradient(85% 85% at 50% 30%,#2a7f8f 0%,#123c4f 55%,#071a24 100%);box-shadow:0 0 0 8px rgba(4,16,25,.6),0 30px 80px rgba(0,0,0,.6);transform-origin:50% 100%}
+#pcard .glow{position:absolute;left:-20%;right:-20%;bottom:-30%;height:70%;background:radial-gradient(closest-side,rgba(63,224,207,.35),transparent)}
+#pcimg{position:absolute;left:0;top:0;width:540px;height:540px;transform-origin:50% 40%}
+#pcname{position:absolute;left:22px;top:20px;padding:8px 14px;border-radius:12px;font:800 24px/1 Manrope;letter-spacing:.16em;color:#062a2c;background:#3fe0cf;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+#pcard .rim{position:absolute;inset:0;border-radius:40px;box-shadow:inset 0 0 0 5px #e9bd66}
+#pcut{left:0;top:0;width:640px;height:640px;transform-origin:50% 100%;z-index:6}
+#pcut img{width:100%;height:100%;filter:drop-shadow(0 26px 26px rgba(0,0,0,.45))}
+#pshadow{position:absolute;z-index:6;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent)}
+/* end card */
+#end{position:absolute;inset:0;opacity:0;z-index:5;background:radial-gradient(90% 60% at 50% 34%,#16405a 0%,#071a26 55%,#030c13 100%)}
+#end > *{position:absolute}
+#end .halo{left:290px;top:110px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(233,189,102,.26),transparent 65%)}
+#end .mk{left:440px;top:190px;width:200px;height:200px}
+#end .word{left:0;right:0;top:420px;text-align:center;font:800 120px/1 Manrope;letter-spacing:-.04em}
+#end .ask{left:60px;right:60px;top:580px;text-align:center;font:400 92px/1.04 Anton}
+#end .ask b{color:#ffd56b;font-weight:400}
+#end .lead{left:60px;right:60px;top:800px;text-align:center;font:700 40px/1.2 Manrope;color:#dbe6ee}
+#end .cta{left:150px;right:150px;top:980px;padding:32px 24px;border-radius:999px;text-align:center;font:800 60px/1.1 Manrope;color:#1d1400;white-space:nowrap;overflow:hidden;background:linear-gradient(180deg,#ffe08a,#e9b04a);box-shadow:0 20px 50px rgba(233,176,74,.45)}
+#end .cta .sheen{position:absolute;top:-30%;bottom:-30%;left:0;width:150px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);opacity:0}
+#end .fg{width:96px;height:96px;font:88px/96px 'Noto Color Emoji';text-align:center;filter:drop-shadow(0 0 18px rgba(255,213,107,.55)) drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+#end .fg.up{left:492px;top:866px}#end .fg.dn{left:492px;top:1132px}#end .fg.lt{left:50px;top:1000px}#end .fg.rt{left:926px;top:1000px}
+#end .who{left:60px;right:60px;top:1240px;text-align:center;font:800 40px/1.25 Manrope;color:#ffd56b}
+#end .risk{left:110px;right:110px;top:1360px;text-align:center;font:600 24px/1.4 Manrope;color:#7f97a8}
+</style></head>
+<body>
+<div id="stage">
+ <canvas id="net" width="1080" height="1920"></canvas>
+ <div id="vig"></div>
+ <div class="ab" id="hdr"><div id="hmk" style="width:58px;height:58px"></div><div class="tx"><b>PARITY EXPLAINED</b><span>Why Now</span></div><div class="ep">03</div></div>
+ <div class="ab" id="prog"><i></i></div>
+ <div id="W">
+ <!-- A: the hook: one month, then and now (frame 0 is the preview) -->
+ <div class="ab cx" id="a1"><span>$27B</span><span class="ar">&#8594;</span><span class="g">$79.5B</span></div>
+ <div class="ab cx" id="a2">ONE MONTH OF PREDICTION MARKET TRADING, 2026</div>
+ <div class="ab card" id="ach"><div class="lab">MONTHLY VOLUME, $ BILLIONS</div><div class="plot"><i class="gl" style="bottom:25%"></i><i class="gl" style="bottom:50%"></i><i class="gl" style="bottom:75%"></i><div class="bars" id="bars"></div></div></div>
+ <div class="ab cx" id="a3"><span class="chip"><span class="em">&#128200;</span>Nearly <b class="g">&nbsp;3&#215; bigger&nbsp;</b> in 9 months</span></div>
+ <div class="ab cx" id="a4"><div class="sx"><div id="a41"><b>1</b>What&#x27;s behind it</div><div id="a42"><b>2</b>Who&#x27;s behind Parity</div><div id="a43"><b>3</b>Why now</div></div></div>
+ <!-- B: what volume means -->
+ <div class="ab cx" id="b0"><span class="chip"><span class="em">&#127915;</span>What that number means</span></div>
+ <div class="ab cx" id="b1">VOLUME = <span class="g">FACE VALUE</span></div>
+ <div class="ab" id="tix"></div>
+ <div class="ab" id="bsum"><span>Every ticket&#x27;s price, added up</span><small>EXAMPLE: A BIG NUMBER</small></div>
+ <div class="ab" id="bnot"><div class="row" id="bn1"><div class="ck x"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>Deposits</div><div class="row" id="bn2"><div class="ck x"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>Revenue</div><div class="row" id="bn3"><div class="ck x"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>Profits</div></div>
+ <div class="ab cx" id="bpk"><span class="chip"><span class="em">&#128091;</span>Not money in anyone&#x27;s pocket</span></div>
+ <!-- C: 24 times -->
+ <div class="ab cx" id="c0"><span class="chip"><span class="em">&#128640;</span>The growth</span></div>
+ <div class="ab cx" id="cbig">24&#215;</div>
+ <div class="ab cx" id="clab">DAILY ACTIVITY</div>
+ <div class="ab cx" id="crow"><span>99 million<span class="ar">&#8594;</span><b class="g">2.4 billion</b> a day</span></div>
+ <div class="ab" id="phone"><div class="scr" id="pscr"></div><div class="isl"></div></div>
+ <!-- D: 10 times -->
+ <div class="ab cx" id="dbig">10&#215;</div>
+ <div class="ab cx" id="dlab">TRADERS</div>
+ <div class="ab cx" id="drow"><span>660,000<span class="ar">&#8594;</span><b class="g">6.8 million</b></span></div>
+ <div class="ab cx em" id="dst">&#127967;&#65039;&#127967;&#65039;&#127967;&#65039;</div>
+ <div class="ab cx em" id="dcity">&#127961;&#65039;</div>
+ <div class="ab cx" id="dtx"><span class="chip">From a few packed stadiums, <b class="g">&nbsp;to a whole city</b></span></div>
+ <!-- E: more gaps -->
+ <div class="ab cx" id="e0"><span class="chip"><span class="em">&#129300;</span>Why does that matter?</span></div>
+ <div class="ab cardt pf4" id="pA"><div class="pf">PLATFORM A</div><div class="px" id="pxA">--</div></div>
+ <div class="ab cardt pf4" id="pB"><div class="pf">PLATFORM B</div><div class="px" id="pxB">--</div></div>
+ <div class="ab cardt pf4" id="pC"><div class="pf">PLATFORM C</div><div class="px" id="pxC">--</div></div>
+ <div class="ab cardt pf4" id="pD"><div class="pf">PLATFORM D</div><div class="px" id="pxD">--</div></div>
+ <div class="ab gp" id="gp1">GAP</div><div class="ab gp" id="gp2">GAP</div>
+ <div class="ab cx" id="e1">More activity.<br><span class="g">More gaps to find.</span></div>
+ <!-- F: ten trillion -->
+ <div class="ab cx" id="f0"><span class="chip"><span class="em">&#128301;</span>Looking ahead</span></div>
+ <div class="ab cx" id="fbig">$10 TRILLION</div>
+ <div class="ab cx" id="fyr">a year, by 2035</div>
+ <div class="ab cx" id="fzer">$10,000,000,000,000</div>
+ <div class="ab cx" id="fsrc">Bernstein&#x27;s forecast</div>
+ <div class="ab cx" id="fstp"><b>A forecast, not a promise</b></div>
+ <!-- G: who is behind Parity -->
+ <div class="ab cx" id="g0"><span class="chip"><span class="em">&#128100;</span>Who&#x27;s behind Parity?</span></div>
+ <div class="ab card" id="gfc"><div id="gmono">JD</div><div><div class="nm">JD Osorio</div><div class="rl">FOUNDER</div>
+  <span class="gtag" id="gt1"><span class="em">&#9881;&#65039;</span>Mechanical engineer</span><span class="gtag" id="gt2"><span class="em">&#128187;</span>Technology entrepreneur</span></div></div>
+ <div class="ab" id="gbin"><span>Parity says: a technology contractor for Binance</span></div>
+ <div class="ab" id="gtl">
+  <div class="gst" id="gs1"><span class="em">&#128295;</span><div><div class="wh">MARCH 2026</div><div class="wt">Building Parity</div></div></div>
+  <div class="gst" id="gs2"><span class="em">&#129489;&#8205;&#127859;</span><div><div class="wh">AUGUST 2026</div><div class="wt">Trading its own capital first</div></div></div>
+  <div class="gst" id="gs3"><span class="em">&#128682;</span><div><div class="wh">OCTOBER 2026</div><div class="wt">Open to members</div></div></div></div>
+ <div class="ab" id="gchef"><span class="chip"><span class="em">&#129348;</span>A chef tastes the dish <b class="g">&nbsp;before serving guests</b></span></div>
+ <!-- H: now -->
+ <div class="ab cx" id="h0"><span class="chip"><span class="em">&#128205;</span>Now: pre-launch</span></div>
+ <div class="ab cx" id="hbig">$1,000</div>
+ <div class="ab cx" id="hlab">MINIMUM TO START</div>
+ <div class="ab cx" id="hup"><span><span class="ar">&#9650;</span> Expected to rise: <b class="g">$5,000 to $10,000</b></span></div>
+ <div class="ab cx" id="hbird"><span class="chip"><span class="em">&#128038;</span>Early-bird pricing, <b class="g">&nbsp;in plain words</b></span></div>
+ <div class="ab" id="hev">
+  <div class="hevr" id="he1"><span class="em">&#127477;&#127462;</span><div><div class="wh">22 TO 24 JAN 2027</div><div class="wt">Parity Panama Leaders Summit</div><div class="ws">For qualifying members</div></div></div>
+  <div class="hevr" id="he2"><span class="em">&#128640;</span><div><div class="wh">ABOUT 15 FEB 2027</div><div class="wt">Official launch (expected)</div></div></div></div>
+ <!-- I: the recap -->
+ <div class="ab" id="iv">
+  <div class="row" id="i1"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>A booming market</div>
+  <div class="row" id="i2"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>A team that tested first</div>
+  <div class="row" id="i3"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>An early start</div></div>
+ </div>
+ <div class="ab" id="peek"><img id="peekimg" alt=""></div>
+ <!-- Papi -->
+ <div id="pshadow"></div>
+ <div class="ab" id="pcut"><img id="psimg" alt=""></div>
+ <div class="ab" id="pcard"><div class="glow"></div><img id="pcimg" alt=""><div id="pcname">PAPI</div><div class="rim"></div></div>
+ <div class="ab" id="cap"><div class="ln"></div></div>
+ <div id="end"><div class="halo"></div><div class="mk" id="emk"></div><div class="word">parity</div>
+  <div class="ask">Ready when<br><b>you are.</b></div>
+  <div class="lead" id="elead">Take your time with this page.</div>
+  <div class="cta" id="ecta"><i class="sheen"></i><span id="ectat">Join Parity Now</span></div>
+  <div class="fg up">&#128071;</div><div class="fg dn">&#128070;</div><div class="fg lt">&#128073;</div><div class="fg rt">&#128072;</div>
+  <div class="who" id="ewho">Register and create your account</div>
+  <div class="min" id="emin">Minimum to start: <b>$1,000</b></div>
+  <div class="risk">Education only, not financial advice. Arbitrage involves execution, liquidity and settlement risks.</div></div>
+ <div id="flash"></div>
+</div>
+<script src="timeline-site.js"></script>
+<script src="stage.js"></script>
+</body></html>

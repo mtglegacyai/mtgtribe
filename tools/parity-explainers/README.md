@@ -143,3 +143,24 @@ clip's length and where his speech starts and ends), `tempo.json` (`{"tempo": 1.
 2. `python3 ep02/papikey.py clips/NAME.mp4 key/NAME [masks/NAME.mp4]`, then the 800 px copies in `pf/`.
 3. `python3 ep02/gen_tl.py WORK mtg|neutral|site`, `python3 ep02/mix.py WORK VARIANT`, `node ep02/render.js VARIANT test|range ...` (three workers),
    x264 CRF 19. QA: the final mix against the script word by word (all 414 words, both voices), frames every 2 s, no empty moments, no two Papis.
+
+## Episode 3: Why Now, the section video for 03 Why Now (`ep03/`, 19 Dec 2026)
+
+MTG: "identify ... a section ... on my Parity page ... that is going to explain that section even much better through a video. Papi doesn't have to
+speak, but he just needs to react on the most important parts ... the call to action must be relevant ... join Parity now ... because the person ...
+will be on the Parity page already ... very educational, opens a bulb moment ... hooks from start to finish ... without being pushy". The first of the
+section videos; each section video gets a card with a Watch button at the top of its section (the pop-up phone).
+
+2:31, 9:16, one cut (`parity/media/parity-why-now-9x16.mp4` 720p and `-1080p.mp4`; poster `parity/img/parity-whynow-poster.webp`, frame 0): it never
+says MTG or an address ("tap any gold Join button, register, and create your account. Then fund it with a minimum of one thousand dollars"), so his
+page and builders' copies play the same file. From Parity's presentation (the slides MTG sent on 19 Dec 2026, now in 03 Why Now): $27B to $79.5B a month
+(the chart), what volume means (face value, not deposits, revenue or profits), 24 times the daily activity, 10 times the traders, more gaps to find,
+Bernstein's $10 trillion forecast (a forecast, not a promise), JD Osorio and the story so far, pre-launch at $1,000 (expected to rise to between $5,000
+and $10,000), the Panama Leaders Summit and the launch. Fresh pictures: concert tickets, phone messages, stadiums to a city, a chef tasting the dish,
+early-bird pricing.
+
+**Papi reacts, never speaks:** 13 reactions, his clips cut out (`ep02/papikey.py`, now with `--size`, `--largest` and `--nored`), five of them new
+(mind blown, an impressed nod, checking his watch, a sunglasses dance for the Panama summit, pointing at the Join button), the rest reused from episode 2
+(head shake, clap and fist pump, wiggle, magnifying glass, popcorn as the chef's tasting, dance, goodbye wave). Credits: 3 key frames, 5 clips, 2 masks,
+one Leo request. Build: `ep03/gen_tl.py WORK`, `ep03/mix.py WORK site`, `ep03/render.js`; QA: the mix against the script word by word, frames every
+2.5 s, then the page's player and sideways checks.

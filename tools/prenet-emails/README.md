@@ -41,3 +41,16 @@ every other day ... each and every single one compelling ... include a video ...
   bitcoinwealth-media, made from each video's own thumbnail with a gold "WATCH · m:ss" pill), one clear action.
 - Free Gmail sends about 100 script emails a day. Every lead gets about one email every other day, plus broadcasts: beyond roughly 150 active
   leads the daily allowance runs out and emails wait for the next day. A Google Workspace address sends about 1,500 a day.
+
+
+## Super Saturday reminder (MTG, 19 Dec 2026)
+
+"There is a presentation, a global presentation that takes place every Saturday at 3 p.m. South African time ... send the reminder to my email
+list every Saturday at 8 a.m. South African time ... attend, be on time, and be ready to learn, to take notes, and encourage them to bring their
+teams." In Code.gs: `SUPER_SATURDAY` (Zoom link https://us06web.zoom.us/j/7752643935, meeting ID 775 264 3935, 3:00 PM SA, 2:00 PM West Africa,
+6:30 PM India, six weekly subjects in turn, the stop time 2:45 PM), `superSaturday()` (the weekly trigger, Saturday 8 AM Africa/Johannesburg;
+Google runs it between about 8:00 and 8:15) queues a Broadcasts row `SSyyyyMMdd` and sends it in the usual design (event card with the Zoom
+button, "how to get the most out of it": on time 10 minutes early, pen and notes, bring your team; then the gold card, the 4 links, the signature).
+On Saturdays before 3 PM the follow-up series waits, so the reminder gets the day's Gmail allowance first; leads not reached by 2:45 PM are
+skipped. Menu: Super Saturday: send me a test / turn on the weekly reminder (Sat 8 AM) / turn it off. MTG pastes the new Code.gs over the
+old one, saves, reloads the Sheet, sends himself the test, then turns it on (once). 29 leads on 19 Dec 2026, well under the daily allowance.

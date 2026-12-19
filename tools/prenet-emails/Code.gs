@@ -15,6 +15,10 @@
  *  - Unsubscribe: type STOP in a lead's "Unsubscribed" column (when they reply STOP) and they get nothing more.
  *  - The 21-email sequence (MTG, 12 Dec 2026): email 1 (WELCOME) at once, emails 2 and 3 on the next two days, then one email every other
  *    day up to email 21 on day 38, by the hourly check. The emails are written by sequence.py (edit it there, then run it).
+ *  - Super Saturday (MTG, 19 Dec 2026): every Saturday at 8 AM South Africa time, a reminder for PRENET's global Saturday presentation
+ *    (3 PM SA, Zoom) goes to every lead by itself. Turn it on once: PRENET Emails menu > Super Saturday: turn on the weekly reminder.
+ *    Change the Zoom link or the times in SUPER_SATURDAY below. On Saturdays the follow-up series waits until 3 PM, so the day's
+ *    Gmail allowance goes to the reminder first; anyone not reached by 2:45 PM is skipped (a reminder after the event is no use).
  * Columns are found by their headings, so the order in the Sheet does not matter. The script adds "Welcome sent",
  * "Series step", "Series sent", "Last broadcast" and "Unsubscribed" at the end the first time it runs.
  */
@@ -170,6 +174,7 @@ function cta_(href, bg, color, text) {
 }
 function p_(t) { return '<p style="margin:0 0 14px">' + t + '</p>'; }
 function sendSeries_() {
+  if (ssMorning_()) return 0;   // Saturday before 3 PM SA: the Super Saturday reminder gets the day's allowance first
   var L = leads_(), sent = 0, now = new Date();
   for (var i = 0; i < L.rows.length; i++) {
     var r = L.rows[i];
@@ -240,11 +245,13 @@ function continueBroadcasts_() {
   for (var i = 1; i < v.length; i++) {
     if (v[i][4] !== 'Sending') continue;
     var id = v[i][0], subject = v[i][2], text = String(v[i][3]), L = leads_(), left = 0;
+    if (ssExpired_(id)) { b.getRange(i + 1, 5).setValue('Done (the presentation has started) ' + Utilities.formatDate(new Date(), SS_TZ, 'd MMM yyyy HH:mm')); continue; }
+    var html = String(id).indexOf('SS') === 0 ? ssHtml_(id) : textToHtml_(text);
     for (var j = 0; j < L.rows.length; j++) {
       var r = L.rows[j];
       if (!r.ok || r.dup || r.bcast === id) continue;
       if (quota_() <= 0) { left++; continue; }
-      send_(r.email, subject, { preview: text.split('\n')[0].slice(0, 90), title: subject, firstName: r.name, bodyHtml: textToHtml_(text), bodyText: text, campaign: id });
+      send_(r.email, subject, { preview: String(id).indexOf('SS') === 0 ? SUPER_SATURDAY.preview : text.split('\n')[0].slice(0, 90), title: String(id).indexOf('SS') === 0 ? SUPER_SATURDAY.title : subject, firstName: r.name, bodyHtml: html, bodyText: text, campaign: id });
       L.sh.getRange(r.row, L.c.bcast + 1).setValue(id); sent++;
     }
     if (!left) b.getRange(i + 1, 5).setValue('Done ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'd MMM yyyy HH:mm'));
@@ -268,6 +275,92 @@ function sendTestToMe() {   // a broadcast preview, or the welcome, to the Sheet
   ui.alert('Sent to ' + me + '. Check your inbox (and Promotions or Spam the first time).');
 }
 
+// ---------- Super Saturday: PRENET's global Saturday presentation (MTG, 19 Dec 2026) ----------
+// "every Saturday at 3 p.m. South African time ... send the reminder to my email list every Saturday at 8 a.m. ... remind them all to attend,
+// be on time, and be ready to learn, to take notes, and encourage them to bring their teams." Change the link or the times here.
+var SS_TZ = 'Africa/Johannesburg';
+var SUPER_SATURDAY = {
+  zoom: 'https://us06web.zoom.us/j/7752643935', meetingId: '775 264 3935',
+  times: [['🇿🇦', 'South Africa', '3:00 PM'], ['🇳🇬', 'West Africa', '2:00 PM'], ['🇮🇳', 'India', '6:30 PM']],
+  title: 'Super Saturday Is Today 🎤',
+  preview: "PRENET's global presentation today at 3 PM (SA time): live testimonials and partner stories. Log in 10 minutes early.",
+  subjects: [   // one per week, in turn
+    '{{FirstName}}, Super Saturday is today at 3 PM 🎤',
+    "Today at 3 PM: PRENET's global Super Saturday 🌍",
+    '{{FirstName}}, grab a pen: Super Saturday starts at 3 PM ✍️',
+    'Live testimonials and partner stories, today at 3 PM 🎤',
+    '{{FirstName}}, bring your team to Super Saturday today 🤝',
+    "See you at 3 PM? PRENET's Super Saturday is live today 🎥"
+  ],
+  stopAt: [14, 45]   // nobody gets the reminder after 2:45 PM SA: the presentation starts at 3
+};
+function ssDate_(d) { return Utilities.formatDate(d || new Date(), SS_TZ, 'EEEE, d MMMM yyyy'); }
+function ssMorning_() {
+  if (PropertiesService.getScriptProperties().getProperty('SS_ON') !== 'yes') return false;
+  var now = new Date(), day = Utilities.formatDate(now, SS_TZ, 'u'), h = Number(Utilities.formatDate(now, SS_TZ, 'H'));
+  return day === '6' && h < 15;   // 'u': 6 = Saturday
+}
+function ssExpired_(id) {
+  var m = /^SS(\d{8})/.exec(String(id)); if (!m) return false;
+  var now = new Date(), today = Utilities.formatDate(now, SS_TZ, 'yyyyMMdd');
+  if (today > m[1]) return true;
+  if (today < m[1]) return false;
+  var h = Number(Utilities.formatDate(now, SS_TZ, 'H')), mi = Number(Utilities.formatDate(now, SS_TZ, 'm'));
+  return h * 60 + mi >= SUPER_SATURDAY.stopAt[0] * 60 + SUPER_SATURDAY.stopAt[1];
+}
+function ssHtml_(id) {   // the reminder: greeting, the event card with the Zoom button, how to get the most out of it (the script adds the gold card, the 4 links and the signature)
+  var S = SUPER_SATURDAY, m = /^SS(\d{4})(\d{2})(\d{2})/.exec(String(id || '')), d = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12) : new Date();
+  var rows = S.times.map(function (t) { return '<tr><td style="padding:3px 10px 3px 0;font-size:16px">' + t[0] + '</td><td style="padding:3px 12px 3px 0;font-size:16px">' + t[1] + '</td><td style="padding:3px 0;font-size:16px;font-weight:bold">' + t[2] + '</td></tr>'; }).join('');
+  var tick = function (t) { return '<tr><td valign="top" style="padding:0 10px 8px 0;font-size:16px">✔️</td><td style="padding:0 0 8px;font-size:16px;line-height:1.5">' + t + '</td></tr>'; };
+  return '<p style="margin:0 0 14px">Good morning {{FirstName}} ☀️ I hope your Saturday is off to a great start.</p>' +
+    '<p style="margin:0 0 14px">Today is <b>Super Saturday</b>: PRENET\'s global presentation, with <b>live testimonials and partner stories</b> from members around the world. Real experiences, practical insights and a community you can connect with. 🌍</p>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 18px"><tr><td bgcolor="#0a1440" style="background:#0a1440;border-radius:12px;padding:18px 20px;color:#ffffff">' +
+    '<p style="margin:0 0 4px;color:#ffd955;font-size:13px;font-weight:bold;letter-spacing:2px">SUPER SATURDAY · LIVE ON ZOOM</p>' +
+    '<p style="margin:0 0 12px;font-size:20px;font-weight:bold">📅 Today, ' + esc_(ssDate_(d)) + '</p>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 14px;color:#ffffff">' + rows + '</table>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" bgcolor="#2d8cff" style="background:#2d8cff;border-radius:10px">' +
+    '<a href="' + S.zoom + '" style="display:block;background:#2d8cff;color:#ffffff;text-decoration:none;border-radius:10px;padding:15px 16px;font-size:17px;font-weight:bold;text-align:center">🎥 Join The Zoom At 3 PM (SA Time)</a></td></tr></table>' +
+    '<p style="margin:10px 0 0;color:#c9d6ff;font-size:14px;text-align:center">Meeting ID: ' + S.meetingId + '</p></td></tr></table>' +
+    '<p style="margin:6px 0 12px;font-size:19px;font-weight:bold;color:#0a1440">How to get the most out of it</p>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 14px">' +
+    tick('<b>Be on time:</b> log in at least 10 minutes early (2:50 PM SA time), so you are settled when it starts.') +
+    tick('<b>Come ready to learn:</b> have a pen and notebook next to you and take notes. The best ideas are the ones you write down.') +
+    tick('<b>Bring your team:</b> forward this email or share the Zoom link with your team, friends and guests. It is a great way to show them PRENET.') +
+    '</table><p style="margin:0 0 14px">See you there, and bring a friend or two 🤝</p>';
+}
+function ssText_(d) {
+  var S = SUPER_SATURDAY;
+  return 'Good morning {{FirstName}} ☀️ I hope your Saturday is off to a great start.\n\nToday is Super Saturday: PRENET\'s global presentation, with live testimonials and partner stories from members around the world.\n\n' +
+    'Today, ' + ssDate_(d) + '\n' + S.times.map(function (t) { return t[0] + ' ' + t[1] + ': ' + t[2]; }).join('\n') +
+    '\n\nJoin the Zoom: ' + S.zoom + '\nMeeting ID: ' + S.meetingId +
+    '\n\n✔️ Be on time: log in at least 10 minutes early (2:50 PM SA time).\n✔️ Come ready to learn: have a pen and notebook and take notes.\n✔️ Bring your team: forward this email or share the Zoom link with your team, friends and guests.\n\nSee you there, and bring a friend or two 🤝';
+}
+function superSaturday() {   // the weekly trigger (Saturday, 8 AM SA): queue today's reminder as a broadcast and start sending
+  var now = new Date(), id = 'SS' + Utilities.formatDate(now, SS_TZ, 'yyyyMMdd');
+  if (Utilities.formatDate(now, SS_TZ, 'u') !== '6') return;   // Saturdays only
+  var b = bsheet_(), v = b.getDataRange().getValues();
+  for (var i = 1; i < v.length; i++) if (String(v[i][0]) === id) return;   // already queued today
+  var wk = Math.floor(now.getTime() / (7 * 86400000)), subject = SUPER_SATURDAY.subjects[wk % SUPER_SATURDAY.subjects.length];
+  b.appendRow([id, now, subject, ssText_(now), 'Sending']);
+  locked_(continueBroadcasts_);
+}
+function ssTurnOn() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'superSaturday') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('superSaturday').timeBased().onWeekDay(ScriptApp.WeekDay.SATURDAY).atHour(8).nearMinute(0).inTimezone(SS_TZ).create();
+  PropertiesService.getScriptProperties().setProperty('SS_ON', 'yes');
+  SpreadsheetApp.getUi().alert('Super Saturday reminder is ON', 'Every Saturday at about 8 AM South Africa time (Google sends it between 8:00 and 8:15), every lead gets the Super Saturday reminder. Use "Super Saturday: send me a test" to see it.', SpreadsheetApp.getUi().ButtonSet.OK);
+}
+function ssTurnOff() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'superSaturday') ScriptApp.deleteTrigger(t); });
+  PropertiesService.getScriptProperties().setProperty('SS_ON', 'no');
+  SpreadsheetApp.getUi().alert('Super Saturday reminder is OFF. Turn it on again from the menu whenever you like.');
+}
+function ssTest() {
+  var me = Session.getEffectiveUser().getEmail(), now = new Date(), id = 'SS' + Utilities.formatDate(now, SS_TZ, 'yyyyMMdd');
+  send_(me, '[TEST] ' + SUPER_SATURDAY.subjects[0], { preview: SUPER_SATURDAY.preview, title: SUPER_SATURDAY.title, firstName: 'MTG', bodyHtml: ssHtml_(id), bodyText: ssText_(now), campaign: 'test' });
+  SpreadsheetApp.getUi().alert('Super Saturday test sent to ' + me + '. (The date in it is today\'s date; on Saturdays it is that Saturday.)');
+}
+
 // ---------- the hourly check, the menu, the one-time setup ----------
 function hourly() { locked_(function () { sendWelcomes_(); continueBroadcasts_(); sendSeries_(); }); }
 function sendWelcomeNow() { var k = locked_(sendWelcomes_); SpreadsheetApp.getUi().alert(k + ' welcome emails sent. ' + Math.max(0, quota_()) + ' left for today.'); }
@@ -280,6 +373,10 @@ function onOpen() {
     .addItem('Test my broadcast draft', 'testDraft')
     .addItem('Send my broadcast draft', 'sendDraft')
     .addItem('Quick broadcast (one paragraph)', 'newBroadcast')
+    .addSeparator()
+    .addItem('Super Saturday: send me a test', 'ssTest')
+    .addItem('Super Saturday: turn on the weekly reminder (Sat 8 AM)', 'ssTurnOn')
+    .addItem('Super Saturday: turn it off', 'ssTurnOff')
     .addToUi();
 }
 function setup() {
@@ -287,6 +384,8 @@ function setup() {
   ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('onLeadSubmitted').forSpreadsheet(ss).onFormSubmit().create();
   ScriptApp.newTrigger('hourly').timeBased().everyHours(1).create();
+  if (PropertiesService.getScriptProperties().getProperty('SS_ON') === 'yes')
+    ScriptApp.newTrigger('superSaturday').timeBased().onWeekDay(ScriptApp.WeekDay.SATURDAY).atHour(8).nearMinute(0).inTimezone(SS_TZ).create();
   cols_(sheet_()); bsheet_();
   Logger.log('Ready. Emails left today: ' + MailApp.getRemainingDailyQuota());
 }

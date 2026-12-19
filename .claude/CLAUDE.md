@@ -189,6 +189,10 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
   subscriber's first name) and carry no signature or register link: the script adds the gold box, the 4 links and the full signature.
   "Meet reminder for WhatsApp" (or Zoom) means the group version: "Greetings, Crypto fam 🫂" and his full signature. If the times or links
   change, update both files, `LIVE` in `prenet/_build/guide.py` and this note.
+- **Super Saturday email reminder (MTG, 19 Dec 2026):** PRENET's global Saturday presentation (live testimonials and partner stories, every Saturday
+  3:00 PM SA, 2:00 PM West Africa, 6:30 PM India, Zoom https://us06web.zoom.us/j/7752643935) gets an automatic reminder to his whole email list every
+  Saturday at 8 AM SA (`SUPER_SATURDAY` and `superSaturday()` in `tools/prenet-emails/Code.gs`, README "Super Saturday reminder"). If the link,
+  time or name changes, change `SUPER_SATURDAY` and give MTG the new Code.gs to paste.
 - **Every broadcast and group message carries MTG's PRENET referral link (MTG, 14 Dec 2026: "always do add my referral link with a strong CTA
   for those who might have not registered ... to do so ASAP to lock-in their place right away ... always include my referral link in all of them"):**
   every broadcast email, reminder and WhatsApp or Telegram group message about PRENET ends (before the signature) with a short, strong

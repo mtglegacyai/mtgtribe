@@ -1,0 +1,294 @@
+"""The Parity video pages: mtgtribe.com/parity/videos/ and one page per video (MTG, 19 Dec 2026).
+
+MTG: "make sure that you optimize the image and the videos for search engine discoverability. For instance, if someone was searching for
+Parity Arbitrage CEO or Parity Arbitrage founder, I want them to be able to find my videos and to find his picture through my website ...
+name all the videos accordingly ... optimize my entire Parity website ... so that it can be discovered easily."
+
+Google shows a video in its video results only when the video is the main thing on its page, so every video on /parity has a page of its own
+(the /bw way, CLAUDE.md "A video gets found on its own from a page of its own"): its search name as the heading, the video in the laptop (a
+vertical one opens the pop-up phone), one short line, its key moments with time buttons (?t=47 starts it there), the full transcript, the
+gold Join button, the other videos, and a VideoObject as the page's main entity. Each video is listed once in the sitemap, on its own page.
+The covers and social previews are drawn by tools/parity/covers.py watch (it reads ART below). Built by build.py (write_all), never by hand.
+These pages are MTG's own: the standalone copies for other builders do not get them. No em or en dashes."""
+import html, json, os
+
+SLUG = {'explainer': 'parity-arbitrage-explained', 'predict': 'what-is-a-prediction-market', 'game': 'everybody-sees-the-game',
+        'whynow': 'founder-ceo-jd-osorio', 'proof': 'proof-of-payment', 'twofa': '2fa-setup'}
+ORDER = ['explainer', 'predict', 'game', 'whynow', 'proof', 'twofa']
+HUB = 'https://mtgtribe.com/parity/videos/'
+
+# per video: the page heading, its one line, its title tag, the cover and preview words (covers.py), the section of the main page it belongs to
+PAGES = {
+ 'explainer': dict(h1='Parity Arbitrage Explained: How Prediction Market Arbitrage Works',
+                   title='Parity Arbitrage Explained (Video): How It Works In 2 Minutes',
+                   lead="Parity's own 2:18 explainer: the same event can carry two prices on two prediction markets, and Parity's technology is built to find that gap.",
+                   sec=('#how', 'How Parity Works')),
+ 'predict': dict(h1='What Is A Prediction Market? Prediction Markets Explained Simply',
+                 title='What Is A Prediction Market? Explained Simply (Video, 3 Minutes)',
+                 lead='YES and NO on real questions, a price between $0 and $1.00, the crowd\'s best guess, and why the same question can carry two prices: the gap Parity Arbitrage is built to find.',
+                 sec=('#how', 'How Parity Works')),
+ 'game': dict(h1='Everybody Sees The Game, Not Everybody Sees The Market',
+              title='Everybody Sees The Game: Prediction Market Arbitrage Explained (Parity Arbitrage Video)',
+              lead="Parity Arbitrage's own story, told as one basketball shot: the opportunity is the gap between the prices, not the outcome of the game.",
+              sec=('#v-game', 'Everybody Sees The Game')),
+ 'whynow': dict(h1='Who Is The Founder And CEO Of Parity Arbitrage? Meet JD Osorio',
+                title='Parity Arbitrage Founder And CEO: JD Osorio (Video) | Why Now',
+                lead="JD Osorio is the founder and CEO of Parity Arbitrage. This 2:32 video shows who is behind Parity, the story so far, and why prediction markets are booming in 2026.",
+                sec=('#who', 'Who Is Behind Parity?'), crumb='Founder And CEO JD Osorio'),
+ 'proof': dict(h1='How To Submit Your Proof Of Payment On Parity Arbitrage',
+               title='Parity Arbitrage Deposit: How To Submit Your Proof Of Payment (Video)',
+               lead='Tap Funds, send your USDT or USDC, then fill in Amount sent / to send and paste your Transaction hash. Every tap, step by step.',
+               sec=('#proof', 'Proof Of Payment')),
+ 'twofa': dict(h1='How To Turn On 2FA On Parity Arbitrage With Google Authenticator',
+               title='Parity Arbitrage 2FA Setup With Google Authenticator (Video, 53 Seconds)',
+               lead="Parity's own 53 second tutorial: protect your withdrawals with two-factor authentication in about a minute.",
+               sec=('#start', '3 Simple Steps')),
+}
+
+# the artwork (tools/parity/covers.py watch): cover (16:9, vertical videos only), og (1200x630 preview)
+ART = {
+ 'explainer': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:18', og=['Parity Arbitrage', '<span class="g">Explained</span>', 'In 2 Minutes'],
+                   sub='Same event, two prices. How Parity finds the gap between prediction markets.', wide='parity-arbitrage-explained-cover-1280.webp'),
+ 'predict': dict(eye='PARITY ARBITRAGE VIDEO &middot; 3:02', og=['What Is A', '<span class="g">Prediction</span>', '<span class="g">Market?</span>'],
+                 sub='Explained simply: YES, NO, the price, and the gap Parity finds.', poster='what-is-a-prediction-market-parity-arbitrage-poster.webp',
+                 title='What Is A <span class="g">Prediction Market?</span>', pts=['YES or NO on real questions', 'Each side: $0 to $1.00', 'Same question, two prices'],
+                 cover='what-is-a-prediction-market-parity-arbitrage-cover', d='3:02'),
+ 'game': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:08', og=['Everybody Sees', 'The Game.', '<span class="g">Not The Market.</span>'],
+              sub="Prediction market arbitrage in one basketball shot.", wide='parity-arbitrage-everybody-sees-the-game-cover-1280.webp'),
+ 'whynow': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:32', og=['Who Is The', '<span class="g">Founder &amp; CEO</span>', 'Of Parity Arbitrage?'], os=60,
+                sub='Meet JD Osorio, and see why prediction markets are booming in 2026.', poster='parity-arbitrage-why-now-founder-ceo-jd-osorio-poster.webp',
+                title='Meet The <span class="g">Founder &amp; CEO</span>', face=True, cover='parity-arbitrage-founder-ceo-jd-osorio-why-now-cover', d='2:32'),
+ 'proof': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:11', og=['Submit Your', '<span class="g">Proof Of</span>', '<span class="g">Payment</span>'],
+               sub='Amount sent / to send and Transaction hash, every tap shown.', poster='parity-arbitrage-proof-of-payment-poster.webp',
+               title='Submit Your <span class="g">Proof Of Payment</span>', pts=['Tap Funds', 'Amount sent / to send', 'Transaction hash'],
+               cover='parity-arbitrage-proof-of-payment-cover', d='2:11'),
+ 'twofa': dict(eye='PARITY ARBITRAGE VIDEO &middot; 0:53', og=['Turn On 2FA', 'On Parity', '<span class="g">In 1 Minute</span>'],
+               sub='Google Authenticator, the QR code, your 8 backup codes.', poster='parity-arbitrage-2fa-setup-poster.webp',
+               title='Turn On <span class="g">2FA</span> In 1 Minute', pts=['Google Authenticator', 'Scan the QR code', 'Save 8 backup codes'],
+               cover='parity-arbitrage-2fa-setup-cover', d='0:53'),
+ 'hub': dict(eye='PARITY ARBITRAGE &middot; 6 VIDEOS', og=['Parity Arbitrage', '<span class="g">Videos</span>'], os=66, subtop=272,
+             sub='How it works, prediction markets, the founder and CEO, deposits and 2FA, in short videos.',
+             fan=['what-is-a-prediction-market-parity-arbitrage-poster.webp', 'parity-arbitrage-proof-of-payment-poster.webp', 'parity-arbitrage-why-now-founder-ceo-jd-osorio-poster.webp']),
+}
+for k, s in SLUG.items():
+    ART[k].update(url='mtgtribe.com/parity/videos/' + s, og_file='og-parity-video-' + s + '.jpg')
+ART['hub'].update(url='mtgtribe.com/parity/videos', og_file='og-parity-videos.jpg')
+
+def mmss(s): return f'{s // 60}:{s % 60:02d}'
+
+WCSS = """
+.wv{width:min(100% - 32px,900px);margin:0 auto;padding:8px 0 30px}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none;font-size:.8rem;color:var(--muted)}
+.crumb li+li::before{content:"\\203A";margin-right:6px;color:var(--muted)}
+.crumb a{color:var(--soft);text-decoration:none}.crumb a:hover{color:#fff}
+.wv h1{margin:12px 0 0;font-size:clamp(1.55rem,5.2vw,2.45rem);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.wv .wl{margin:12px 0 0;color:var(--soft);font-size:1.02rem;line-height:1.6;max-width:760px}
+.wv .vid{margin:18px auto 0;max-width:760px}
+.wv>h2{margin:30px 0 0;max-width:none;font-size:1.25rem;letter-spacing:-.01em;text-align:left}
+.wv .jd .jdn{margin:0;max-width:none;font-size:1.18rem;text-align:left}
+.km{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.km button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:0;border-radius:999px;cursor:pointer;font:600 .88rem/1.3 inherit;color:#fff;
+ text-align:left;background:rgba(124,197,212,.1);box-shadow:inset 0 0 0 1px rgba(124,197,212,.45)}
+.km button b{color:var(--gold);font-variant-numeric:tabular-nums}
+.km button:hover{background:rgba(124,197,212,.2)}.km button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wv .faq{margin-top:12px}
+.tx{white-space:pre-line}
+.wv .end{margin-top:26px}
+.mv{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:12px 0 0;padding:0;list-style:none}
+.mv a{display:flex;gap:12px;align-items:center;height:100%;padding:10px;border-radius:16px;text-decoration:none;color:#fff;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line)}
+.mv a:hover{background:rgba(255,255,255,.07)}
+.mv img{flex:none;width:96px;height:54px;border-radius:9px;object-fit:cover}
+.mv b{display:block;font-size:.92rem;line-height:1.3}.mv span{display:block;margin-top:3px;font-size:.78rem;color:var(--muted)}
+.wv .back{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:var(--soft);font-weight:700}
+.hubl{display:grid;gap:14px;margin:18px 0 0;padding:0;list-style:none}
+.hubl a{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:16px;align-items:center;padding:12px;border-radius:18px;text-decoration:none;color:#fff;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line)}
+.hubl a:hover{background:rgba(255,255,255,.07)}
+.hubl img{width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;object-fit:cover}
+.hubl h2{margin:0;max-width:none;font-size:1.08rem;line-height:1.3;text-align:left}.hubl p{margin:6px 0 0;font-size:.88rem;line-height:1.5;color:var(--soft)}
+.hubl .du{display:inline-block;margin-top:8px;font:800 .72rem/1 var(--mono);letter-spacing:.1em;color:var(--gold)}
+@media (max-width:620px){.hubl a{grid-template-columns:1fr}}
+"""
+
+SEEK = """(function(){var d=document,m=d.querySelector('#v-main .vplay');if(!m)return;
+function seek(at){var n=0;(function f(){var v=d.querySelector('#player video')||d.querySelector('#v-main video');if(v){var g=function(){try{v.currentTime=at}catch(e){}};
+if(v.readyState>=1)g();else v.addEventListener('loadedmetadata',g,{once:true})}else if(n++<60)setTimeout(f,100)})()}
+d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-at]');if(!b)return;m.click();seek(+b.getAttribute('data-at'))});
+var q=/[?&]t=(\\d+)/.exec(location.search);if(q)m.addEventListener('click',function(){seek(+q[1])},{once:true})})();"""
+
+
+def write_all(B):
+    """Writes parity/videos/index.html and parity/videos/<slug>/index.html; returns their sitemap <url> entries."""
+    esc, ic, a = B.esc, B.ic, B.a
+    css = open(os.path.join(B.HERE, 'parity.css')).read() + WCSS
+    css = B.re.sub(r'/\*.*?\*/', '', css, flags=B.re.S); css = B.re.sub(r'\s*\n\s*', '', css)
+    R = f'href="{B.REF}" target="_blank" rel="sponsored noopener"'
+    L = f'href="{B.LOGIN}" target="_blank" rel="noopener"'
+    NT = '<span class="sr"> (opens in a new tab)</span>'
+    tribe = {'@type': 'Organization', '@id': B.SITE + '/#tribe', 'name': 'MTG TRIBE', 'url': B.SITE + '/'}
+    mtg = {'@type': 'Person', '@id': B.SITE + '/altruva/#mtg', 'name': 'MTG', 'url': 'https://www.musathegiant.com'}
+    parity = {'@type': 'Organization', '@id': B.URL + '#parity', 'name': 'Parity Arbitrage', 'alternateName': ['Parity', 'Parity Club'], 'url': 'https://parity.club'}
+    jd = {'@type': 'Person', '@id': B.URL + '#jd-osorio', 'name': 'JD Osorio', 'jobTitle': 'Founder and CEO', 'worksFor': {'@id': B.URL + '#parity'},
+          'image': {'@type': 'ImageObject', 'url': B.SITE + '/parity/img/parity-arbitrage-founder-ceo-jd-osorio.jpg', 'width': 512, 'height': 512,
+                    'caption': 'JD Osorio, founder and CEO of Parity Arbitrage'}}
+
+    def cover_img(k, sizes='(max-width:980px) 92vw, 760px', eager=True, alt=None):
+        v = B.VIDEOS[k]
+        pat = v['cover'] if k == 'game' else B.COVER if k == 'explainer' else '/parity/img/' + ART[k]['cover'] + '-{}.webp'
+        s = [pat.format(w) for w in (640, 768, 960, 1280)]
+        return (f'<img src="{a(s[0])}" srcset="{a(s[0])} 640w, {a(s[1])} 768w, {a(s[2])} 960w, {a(s[3])} 1280w" sizes="{sizes}" width="1280" height="720" '
+                f'loading="{"eager" if eager else "lazy"}"{" fetchpriority=\"high\"" if eager else ""} decoding="async" alt="{esc(alt or B.VIDEOS[k]["name"])}">'), s[3]
+
+    def head(title, desc, url, og, og_alt, ld, preload=''):
+        return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="author" content="MTG">
+<link rel="canonical" href="{url}">
+<meta name="theme-color" content="#071821">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="{"video.other" if "/videos/" in url and url != HUB else "website"}"><meta property="og:site_name" content="MTG TRIBE"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{B.SITE}{a('/parity/img/' + og)}"><meta property="og:image:secure_url" content="{B.SITE}{a('/parity/img/' + og)}">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(og_alt)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{B.SITE}{a('/parity/img/' + og)}">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="/parity/img/app-apple-180.png">
+<link rel="preload" href="{a('/prenet/fonts/manrope-latin.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://media.mtgtribe.com">{preload}
+<style>{B.PLAYER_CSS}</style>
+<script>if(location.protocol==='http:'&&location.hostname==='mtgtribe.com')location.replace('https:'+location.href.slice(5));</script>
+<style>@font-face{{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url({a('/prenet/fonts/manrope-latin.woff2')}) format('woff2')}}{css}</style>
+<script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': ld}, ensure_ascii=False).replace('</', '<' + chr(92) + '/')}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+{B.SPRITE}
+<div class="appbar"><header class="top">
+ <a class="brand" href="/parity/" aria-label="Parity Arbitrage, MTG's Parity page">{B.mark()}<span class="bn">Parity</span><span class="bt">Arbitrage</span></a>
+ <div class="tr"><a class="login" {L}>{ic("login")}<span>Log In</span>{NT}</a></div>
+</header></div>
+<main id="main" class="wv">
+'''
+
+    join = (f'<div class="end"><span class="endmk">{B.mark("mk")}</span><h2>Ready When You Are.</h2>'
+            f'<p>Parity Arbitrage joins by personal invitation. The minimum to start is {B.MIN} today and is expected to rise to {B.RISE}.</p>'
+            f'<a class="cta" {R}>Join Parity Now{NT} {ic("arrow", "go")}</a>'
+            f'<p class="meta"><span class="min">{ic("wallet")}Minimum To Start: <b>{B.MIN}</b></span><span>{ic("lock")}2FA Protected</span></p>'
+            f'<p class="mem">Already a member? <a {L}>{ic("login")}Log In To Parity{NT}</a></p></div>')
+    foot = (f'</main>\n<footer class="foot"><p>MTG\'s own pages as an independent Parity member, not Parity\'s official website (parity.club). Invited by someone else? '
+            f'Please use their link. Trading and arbitrage involve risk, including loss of capital, and returns are not guaranteed. '
+            f'<a href="{B.PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p><p class="mtg">MTG 👑 | Your Digital Architect</p></footer>\n')
+    sheet = (f'<div class="sheet player" id="player" role="dialog" aria-modal="true" aria-label="Video player" hidden><div class="sheet-in"><div class="pl pl-h" id="pl-pop">'
+             f'<div class="pl-dev">{B.bar("", "")}<div class="pl-scr"></div></div><i class="pl-deck" aria-hidden="true"><i></i></i></div></div></div>')
+
+    def more(skip):
+        items = []
+        for k in ORDER:
+            if k == skip: continue
+            v = B.VIDEOS[k]; im, _ = cover_img(k, '96px', False, v['name'])
+            im = im.replace('width="1280" height="720"', 'width="96" height="54"')
+            items.append(f'<li><a href="/parity/videos/{SLUG[k]}/">{im}<span><b>{esc(PAGES[k]["h1"])}</b><span>{v["d"]}</span></span></a></li>')
+        return '<ul class="mv">' + ''.join(items) + '</ul>'
+
+    out, entries = {}, []
+    for k in ORDER:
+        v, P, A = B.VIDEOS[k], PAGES[k], ART[k]
+        url = HUB + SLUG[k] + '/'
+        img, c1280 = cover_img(k, alt=f'{P["h1"]}: the video cover')
+        if v['o'] == 'h':
+            btn = (f'<button type="button" class="vplay pulse" data-code="{k}" data-src="{B.MEDIA}{v["file"]}" data-src-hd="{B.MEDIA}{v["hd"]}" '
+                   f'aria-label="{esc("Play: " + v["t"] + " (" + v["d"] + ")")}"><span class="pbtn">{ic("pf")}</span></button>')
+        else:
+            btn = (f'<button type="button" class="vplay pulse" data-play="{k}" aria-label="{esc("Play: " + v["t"] + " (" + v["d"] + ")")}"><span class="pbtn">{ic("pf")}</span></button>')
+        fig = (f'<figure class="vid mtgp" id="v-main"><div class="pl pl-h"><div class="pl-dev">{B.bar(v["bar"], v["d"])}<div class="pl-scr">{img}{btn}</div></div>'
+               '<i class="pl-deck" aria-hidden="true"><i></i></i></div></figure>')
+        ms = v['moments']
+        km = ('<h2>Key Moments</h2><ul class="km">' + ''.join(f'<li><button type="button" data-at="{s}"><b>{mmss(s)}</b>{esc(t)}</button></li>' for s, t in ms) + '</ul>') if ms else ''
+        jdcard = ''
+        if k == 'whynow':
+            jdcard = ('<div class="who"><p class="wk">' + ic('user') + 'The Man Behind Parity Arbitrage</p>'
+                      '<figure class="jd"><img class="jdp" src="/parity/img/parity-arbitrage-founder-ceo-jd-osorio-96.webp" srcset="/parity/img/parity-arbitrage-founder-ceo-jd-osorio-96.webp 96w, '
+                      '/parity/img/parity-arbitrage-founder-ceo-jd-osorio-192.webp 192w" sizes="76px" width="76" height="76" loading="lazy" decoding="async" '
+                      'alt="JD Osorio, founder and CEO of Parity Arbitrage"><figcaption><h2 class="jdn">JD Osorio</h2><p class="jdr">Founder &amp; CEO, Parity Arbitrage</p></figcaption></figure>'
+                      f'<p class="wt">{esc(B.FOUNDER)}</p></div>')
+        tx = (f'<h2>Transcript</h2><div class="faq"><details class="qa"><summary><span>Read Every Word Of This Video</span>{ic("chev")}</summary>'
+              f'<p class="tx">{esc(v["transcript"])}</p></details></div>')
+        sec = f'<a class="back" href="/parity/{P["sec"][0]}">{ic("arrow")}Read more on the Parity page: {esc(P["sec"][1])}</a>'
+        crumb = (f'<ol class="crumb"><li><a href="/">MTG TRIBE</a></li><li><a href="/parity/">Parity Arbitrage</a></li><li><a href="/parity/videos/">Videos</a></li>'
+                 f'<li aria-current="page">{esc(P.get("crumb", v["t"]))}</li></ol>')
+        thumbs = [B.SITE + c1280, B.SITE + '/parity/img/' + A['og_file']] + ([B.SITE + B.poster(v)] if v['o'] == 'v' else [])
+        vid = {'@type': 'VideoObject', '@id': url + '#video', 'name': v['name'], 'description': v['desc'], 'thumbnailUrl': thumbs,
+               'uploadDate': v.get('up', B.UPLOADED), 'duration': v['iso'], 'contentUrl': 'https://media.mtgtribe.com/parity/media/' + v['file'], 'embedUrl': url,
+               'inLanguage': 'en', 'isFamilyFriendly': True, 'keywords': ', '.join(v['tags']), 'transcript': v['transcript'],
+               'author': mtg if v.get('by') == 'mtg' else {'@id': B.URL + '#parity'}, 'publisher': {'@id': B.SITE + '/#tribe'}, 'about': {'@id': B.URL + '#parity'},
+               'potentialAction': {'@type': 'SeekToAction', 'target': url + '?t={seek_to_second_number}', 'startOffset-input': 'required name=seek_to_second_number'}}
+        if ms:
+            vid['hasPart'] = [{'@type': 'Clip', 'name': t, 'startOffset': s, 'endOffset': ms[i + 1][0] if i + 1 < len(ms) else v['sec'], 'url': f'{url}?t={s}'}
+                              for i, (s, t) in enumerate(ms)]
+        if k == 'whynow': vid['mentions'] = [{'@id': B.URL + '#jd-osorio'}]
+        ld = [{'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': P['title'], 'description': P['lead'], 'inLanguage': 'en',
+               'isPartOf': {'@id': B.SITE + '/#website'}, 'breadcrumb': {'@id': url + '#breadcrumb'}, 'mainEntity': {'@id': url + '#video'},
+               'primaryImageOfPage': {'@type': 'ImageObject', 'url': B.SITE + c1280, 'width': 1280, 'height': 720}, 'about': {'@id': B.URL + '#parity'},
+               'author': {'@id': B.SITE + '/altruva/#mtg'}, 'publisher': {'@id': B.SITE + '/#tribe'}, 'dateModified': B.MODIFIED}, vid,
+              {'@type': 'BreadcrumbList', '@id': url + '#breadcrumb', 'itemListElement': [
+                  {'@type': 'ListItem', 'position': 1, 'name': 'MTG TRIBE', 'item': B.SITE + '/'},
+                  {'@type': 'ListItem', 'position': 2, 'name': 'Parity Arbitrage', 'item': B.URL},
+                  {'@type': 'ListItem', 'position': 3, 'name': 'Parity Arbitrage Videos', 'item': HUB},
+                  {'@type': 'ListItem', 'position': 4, 'name': P.get('crumb', v['t']), 'item': url}]},
+              {'@type': 'WebSite', '@id': B.SITE + '/#website', 'url': B.SITE + '/', 'name': 'MTG TRIBE'}, tribe, mtg, parity] + ([jd] if k == 'whynow' else [])
+        mtgv = {k: {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': 'v', 's': B.MEDIA + v['file'], 'h': B.MEDIA + v['hd'], 'p': a(B.poster(v))}} if v['o'] == 'v' else {}
+        pre = f'\n<link rel="preload" as="image" fetchpriority="high" href="{a(c1280.replace("1280", "640"))}">'
+        doc = (head(P['title'], P['lead'], url, A['og_file'], P['h1'], ld, pre) + crumb + f'<h1>{esc(P["h1"])}</h1><p class="wl">{esc(P["lead"])}</p>' + fig
+               + km + jdcard + join + tx + sec + '<h2>More Parity Arbitrage Videos</h2>' + more(k)
+               + f'<a class="back" href="/parity/videos/">{ic("play")}All Parity Arbitrage videos</a>' + foot + sheet
+               + f'\n<script>window.MTGV={json.dumps(mtgv, separators=(",", ":"))};</script>\n<script src="{a("/assets/tribe/mtg-player.js")}" defer></script>'
+               + f'\n<script>{SEEK}</script>\n<script src="{a("/assets/video-return.js")}" defer></script>\n</body>\n</html>\n')
+        out[SLUG[k]] = doc
+        x = lambda s: html.escape(s, quote=False)
+        entries.append(f'<url><loc>{url}</loc><lastmod>{B.MODIFIED}</lastmod><image:image><image:loc>{B.SITE}{c1280}</image:loc><image:title>{x(P["h1"])}</image:title></image:image>'
+                       + (f'<image:image><image:loc>{B.SITE}/parity/img/parity-arbitrage-founder-ceo-jd-osorio.jpg</image:loc><image:title>JD Osorio, founder and CEO of Parity Arbitrage</image:title></image:image>' if k == 'whynow' else '')
+                       + f'<video:video><video:thumbnail_loc>{B.SITE}{c1280}</video:thumbnail_loc><video:title>{x(v["name"])}</video:title>'
+                       f'<video:description>{x(v["desc"])}</video:description><video:content_loc>https://media.mtgtribe.com/parity/media/{v["file"]}</video:content_loc>'
+                       + f'<video:duration>{v["sec"]}</video:duration><video:publication_date>{v.get("up", B.UPLOADED)}</video:publication_date><video:family_friendly>yes</video:family_friendly>'
+                       + ''.join(f'<video:tag>{x(t)}</video:tag>' for t in v['tags']) + '</video:video></url>')
+
+    # the hub: every video, its cover, one line, its page
+    items = []
+    for k in ORDER:
+        v, P = B.VIDEOS[k], PAGES[k]; im, _ = cover_img(k, '(max-width:620px) 92vw, 300px', False, P['h1'])
+        items.append(f'<li><a href="/parity/videos/{SLUG[k]}/">{im}<div><h2>{esc(P["h1"])}</h2><p>{esc(P["lead"])}</p><span class="du">VIDEO &middot; {v["d"]}</span></div></a></li>')
+    hl = 'Parity Arbitrage Videos: How It Works, Prediction Markets, The Founder And CEO, Deposits And 2FA'
+    hd = ('Every Parity Arbitrage video in one place: Parity explained in 2 minutes, what a prediction market is, Everybody Sees The Game, founder and CEO '
+          'JD Osorio and why now, how to submit your proof of payment, and how to turn on 2FA.')
+    hub_ld = [{'@type': 'CollectionPage', '@id': HUB + '#webpage', 'url': HUB, 'name': hl, 'description': hd, 'inLanguage': 'en', 'isPartOf': {'@id': B.SITE + '/#website'},
+               'about': {'@id': B.URL + '#parity'}, 'breadcrumb': {'@id': HUB + '#breadcrumb'}, 'dateModified': B.MODIFIED,
+               'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': HUB + SLUG[k] + '/', 'name': PAGES[k]['h1']} for i, k in enumerate(ORDER)]}},
+              {'@type': 'BreadcrumbList', '@id': HUB + '#breadcrumb', 'itemListElement': [
+                  {'@type': 'ListItem', 'position': 1, 'name': 'MTG TRIBE', 'item': B.SITE + '/'},
+                  {'@type': 'ListItem', 'position': 2, 'name': 'Parity Arbitrage', 'item': B.URL},
+                  {'@type': 'ListItem', 'position': 3, 'name': 'Parity Arbitrage Videos', 'item': HUB}]},
+              {'@type': 'WebSite', '@id': B.SITE + '/#website', 'url': B.SITE + '/', 'name': 'MTG TRIBE'}, tribe, parity]
+    out[''] = (head('Parity Arbitrage Videos: How It Works, The Founder And CEO, Deposits And 2FA', hd, HUB, ART['hub']['og_file'], 'Parity Arbitrage videos', hub_ld)
+               + '<ol class="crumb"><li><a href="/">MTG TRIBE</a></li><li><a href="/parity/">Parity Arbitrage</a></li><li aria-current="page">Videos</li></ol>'
+               + '<h1>Parity Arbitrage Videos</h1><p class="wl">Short videos on Parity Arbitrage: how it works, what a prediction market is, who the founder and CEO is, '
+               'and every step to get started. Tap a video to watch it on its own page.</p><ul class="hubl">' + ''.join(items) + '</ul>' + join
+               + f'<a class="back" href="/parity/">{ic("arrow")}Back to the full Parity Arbitrage page</a>' + foot + '</body>\n</html>\n')
+    x = lambda s: html.escape(s, quote=False)
+    entries.insert(0, f'<url><loc>{HUB}</loc><lastmod>{B.MODIFIED}</lastmod><image:image><image:loc>{B.SITE}/parity/img/{ART["hub"]["og_file"]}</image:loc>'
+                      f'<image:title>Parity Arbitrage videos</image:title></image:image></url>')
+    for slug, doc in out.items():
+        bad = [c for c in ('\u2014', '\u2013') if c in doc]
+        if bad: raise SystemExit('em or en dash on the video page ' + slug)
+        d = os.path.join(B.REPO, 'parity', 'videos', slug); os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w').write(doc)
+    return entries

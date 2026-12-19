@@ -9,7 +9,9 @@ alpha calls background) and taken out of every half-transparent pixel (F = (I - 
 import os, subprocess, sys
 import numpy as np, cv2
 from PIL import Image
-args = [a for a in sys.argv[1:] if not a.startswith('--')]
+av = [x for x in sys.argv[1:] if x not in ('--largest', '--nored')]
+if '--size' in av: k = av.index('--size'); av = av[:k] + av[k + 2:]
+args = av
 src, out = args[0], args[1]
 mask = args[2] if len(args) > 2 else None
 SIZE = int(sys.argv[sys.argv.index('--size') + 1]) if '--size' in sys.argv else 1080
@@ -33,6 +35,16 @@ for fr in frames(src, 'rgb24', 3):
     else:
         m = np.minimum(f[..., 0], f[..., 2]) - f[..., 1]
         a = np.clip((150.0 - m) / 80.0, 0, 1)
+    if '--nored' in sys.argv:                # a red prop the model drew (confetti) touching his hand: Papi has nothing red outside his mouth
+        R_, G_, B_ = f[..., 0], f[..., 1], f[..., 2]
+        red = (R_ > 170) & (G_ < 140) & (B_ < 130) & (R_ - G_ > 70)
+        a = a * (1 - cv2.dilate(red.astype(np.uint8), np.ones((5, 5), np.uint8)))
+    if '--largest' in sys.argv:              # keep Papi only: the largest shape in the alpha (a stray prop the model drew is dropped)
+        n_, lab, st, _ = cv2.connectedComponentsWithStats((a > 0.3).astype(np.uint8), 8)
+        if n_ > 2:
+            big = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
+            keep = cv2.dilate((lab == big).astype(np.uint8), np.ones((9, 9), np.uint8))
+            a = a * keep
     # the background behind the edge: a blurred plate of the clear background pixels
     bgw = (a < 0.02).astype(np.float32)
     k = 61

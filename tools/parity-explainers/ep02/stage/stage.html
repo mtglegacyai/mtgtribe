@@ -1,0 +1,308 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Parity explainer 2, "One Question, Two Prices" (MTG, 19 Dec 2026), with Papi. 1080x1920, drawn frame by frame by render.js (window.R(t)).
+     stage.html?v=mtg (his address; every platform, TikTok too), ?v=neutral (builders' copies), ?v=site (his Parity page). Leo's voice.
+     Papi (Parity's teal mascot) pops in with a speech bubble on his cues. No em or en dashes. TikTok-safe words on screen too. -->
+<style>
+@font-face{font-family:Anton;src:url(../../../youtube-thumbnails/Anton-Regular.ttf)}
+@font-face{font-family:Manrope;font-weight:200 800;src:url(../../../../prenet/fonts/manrope-latin.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow:hidden;background:#030c13;width:1080px;height:1920px}
+body{font-family:Manrope,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(110% 70% at 50% 34%,#16405a 0%,#0a2433 48%,#041019 100%)}
+#net{position:absolute;inset:0}
+#vig{position:absolute;inset:0;background:radial-gradient(120% 85% at 50% 42%,transparent 58%,rgba(0,0,0,.5) 100%)}
+.em{font-family:'Noto Color Emoji';font-weight:400}
+.ab{position:absolute}
+.g{color:#ffd56b}.gr{color:#5be3a0}.rd{color:#ff8a8a}.t{color:#7fd3e0}
+#hdr{left:72px;top:92px;display:flex;align-items:center;gap:20px}
+#hdr .tx b{display:block;font:800 24px/1 Manrope;letter-spacing:.2em;color:#8fc9d6}
+#hdr .tx span{display:block;margin-top:9px;font:700 30px/1 Manrope;color:#eef5f9}
+#hdr .ep{margin-left:6px;padding:8px 13px;border-radius:10px;font:800 24px/1 Manrope;color:#1d1400;background:linear-gradient(180deg,#ffe08a,#e9b04a)}
+#addr{right:72px;top:104px;padding:12px 20px;border-radius:999px;font:800 26px/1 Manrope;color:#ffd56b;background:rgba(4,16,25,.7);box-shadow:inset 0 0 0 2px rgba(255,213,107,.75)}
+#prog{left:72px;right:72px;top:190px;height:5px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+#prog i{display:block;height:100%;width:100%;transform-origin:0 50%;background:linear-gradient(90deg,#5e9ba9,#e9bd66)}
+#cap{left:60px;right:60px;top:1452px;height:120px;display:flex;align-items:center;justify-content:center}
+#cap .ln{padding:16px 30px 18px;border-radius:22px;background:rgba(3,12,19,.66);box-shadow:0 10px 30px rgba(0,0,0,.35);white-space:nowrap;font:800 58px/1.1 Manrope;letter-spacing:-.01em;text-align:center}
+#cap .w{display:inline-block;margin:0 .2em;color:#f4f8fb}
+#cap .w.k{color:#ffd56b}
+.card{border-radius:34px;background:linear-gradient(180deg,rgba(16,44,62,.97),rgba(6,22,33,.98));box-shadow:inset 0 0 0 3px rgba(233,189,102,.8),0 30px 70px rgba(0,0,0,.55)}
+.cardt{border-radius:30px;background:linear-gradient(180deg,rgba(16,44,62,.95),rgba(6,22,33,.97));box-shadow:inset 0 0 0 2px rgba(127,211,224,.45),0 24px 60px rgba(0,0,0,.5)}
+.lab{font:800 25px/1 Manrope;letter-spacing:.18em;color:#8fc9d6}
+.hd{font:400 96px/1.02 Anton;text-shadow:0 8px 30px rgba(0,0,0,.5)}
+.btn{display:flex;align-items:center;justify-content:space-between;padding:0 34px;border-radius:24px;font:800 58px/1 Manrope}
+.btn.yes{background:rgba(52,199,128,.15);box-shadow:inset 0 0 0 4px #3fd18d;color:#5be3a0}
+.btn.no{background:rgba(240,84,84,.13);box-shadow:inset 0 0 0 4px #f05a5a;color:#ff8a8a}
+.btn span{color:#fff}
+.chip{display:inline-flex;align-items:center;gap:14px;padding:16px 24px;border-radius:999px;font:800 36px/1 Manrope;white-space:nowrap;background:rgba(4,16,25,.88);box-shadow:inset 0 0 0 2px rgba(255,213,107,.8);color:#fff}
+.chip .em{font-size:38px}
+.row{display:flex;align-items:center;gap:22px;padding:22px 28px;border-radius:24px;background:rgba(4,16,25,.8);box-shadow:inset 0 0 0 2px rgba(127,211,224,.35);font:700 46px/1.15 Manrope;white-space:nowrap}
+.ck{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#22b573;box-shadow:0 0 24px rgba(34,181,115,.5)}
+.ck.x{background:#d8393b;box-shadow:0 0 24px rgba(216,57,59,.45)}
+.ck svg{width:38px;height:38px}
+.dot{position:absolute;width:22px;height:22px;border-radius:50%;margin:-11px 0 0 -11px}
+/* Papi */
+#papi{left:0;top:0;transform-origin:50% 100%;will-change:transform,opacity}
+#papi img{display:block;height:100%;width:auto;filter:drop-shadow(0 18px 26px rgba(0,0,0,.45))}
+#bub{padding:18px 26px;border-radius:28px;background:#fff;color:#0b2230;font:800 40px/1.1 Manrope;white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,.4);transform-origin:20% 100%}
+#bub::after{content:'';position:absolute;left:46px;bottom:-22px;border:14px solid transparent;border-top:18px solid #fff;border-bottom:0}
+#bub.r::after{left:auto;right:46px}
+#bub .em{font-size:40px}
+/* A hook */
+#h1{left:0;right:0;top:330px;text-align:center;font:400 150px/1 Anton}
+#h2{left:0;right:0;top:500px;text-align:center;font:400 190px/1 Anton;color:#ffd56b;text-shadow:0 0 60px rgba(255,213,107,.35),0 12px 40px rgba(0,0,0,.5)}
+.tag{top:760px;width:470px;height:294px}
+#tagA{left:30px}#tagB{left:580px}
+#gaplight{left:500px;top:730px;width:80px;height:440px;border-radius:40px;background:linear-gradient(180deg,rgba(255,224,138,0),rgba(255,224,138,.95),rgba(255,224,138,0));box-shadow:0 0 80px 20px rgba(255,213,107,.55)}
+#gapq{left:60px;top:1250px}
+/* B */
+#stay{left:0;right:0;top:300px;text-align:center}
+/* C two sides */
+#sides{left:80px;top:300px;width:920px;height:620px;padding:44px 46px}
+#sides .q{margin-top:22px;display:flex;align-items:center;gap:22px;font:400 84px/1.02 Anton}
+#sides .q .em{font-size:90px}
+#syes,#sno{top:330px;width:400px;height:150px}
+#syes{left:46px}#sno{left:474px}
+#sres{left:46px;right:46px;top:510px;text-align:center}
+/* D the $1.00 rule */
+#rule{left:0;right:0;top:290px;text-align:center}
+#eq{left:0;right:0;top:450px;text-align:center;font:400 150px/1 Anton}
+#eqn{left:0;right:0;top:640px;text-align:center;font:400 120px/1 Anton}
+#beam{left:140px;top:860px;width:800px;height:420px;transform-origin:50% 30%}
+#bal{left:0;right:0;top:1300px;text-align:center}
+/* E many platforms */
+#nobody{left:0;right:0;top:290px;text-align:center}
+.pl{width:440px;height:250px;padding:26px 28px}
+.pl .pf{font:800 26px/1 Manrope;letter-spacing:.16em;color:#9fb6c8}
+.pl .cr{position:absolute;left:28px;right:28px;top:80px;height:140px}
+.pl .px{position:absolute;right:26px;top:22px;font:800 34px/1 Manrope;color:#ffd56b}
+#pa{left:80px;top:440px}#pb{left:560px;top:440px}#pc{left:80px;top:730px}#pd{left:560px;top:730px}
+#ownc{left:0;right:0;top:1030px;text-align:center}
+/* F bread */
+.shop{top:420px;width:440px;height:560px}
+#shA{left:80px}#shB{left:560px}
+.shop .aw{position:absolute;left:0;right:0;top:0;height:120px;border-radius:30px 30px 0 0;background:repeating-linear-gradient(90deg,#5e9ba9 0 55px,#eef5f9 55px 110px);box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.shop.b .aw{background:repeating-linear-gradient(90deg,#e9bd66 0 55px,#eef5f9 55px 110px)}
+.shop .bd{position:absolute;left:0;right:0;top:110px;bottom:0;border-radius:0 0 30px 30px;background:linear-gradient(180deg,rgba(16,44,62,.97),rgba(6,22,33,.98));box-shadow:inset 0 0 0 3px rgba(127,211,224,.45)}
+.shop .nm{position:absolute;left:0;right:0;top:150px;text-align:center;font:800 32px/1 Manrope;letter-spacing:.14em;color:#9fb6c8}
+.shop .it{position:absolute;left:0;right:0;top:220px;text-align:center;font-size:170px}
+.shop .itq{position:absolute;left:30px;right:30px;top:250px;text-align:center;font:400 70px/1.05 Anton;color:#fff}
+.shop .pt{position:absolute;left:0;right:0;top:450px;text-align:center}
+.shop .pt b{display:inline-block;padding:16px 30px;border-radius:18px;font:800 64px/1 Manrope;color:#1d1400;background:linear-gradient(180deg,#ffe08a,#e9b04a)}
+#sameb{left:0;right:0;top:300px;text-align:center}
+#moment{left:60px;top:1060px}
+/* G the example */
+#exq{left:80px;top:300px;width:920px;padding:30px 40px;text-align:center}
+#exq .q{margin-top:10px;font:400 74px/1.04 Anton}
+.board{top:600px;width:430px;height:300px;padding:28px 30px}
+#bA{left:80px}#bB{left:570px}
+.board .pf{font:800 26px/1 Manrope;letter-spacing:.16em;color:#9fb6c8}
+.board .ch{display:inline-block;margin-top:22px;padding:10px 18px;border-radius:12px;font:800 32px/1 Manrope;letter-spacing:.08em}
+.ch.yes{background:rgba(52,199,128,.18);color:#5be3a0;box-shadow:inset 0 0 0 2px #3fd18d}
+.ch.no{background:rgba(240,84,84,.16);color:#ff8a8a;box-shadow:inset 0 0 0 2px #f05a5a}
+.board .pr{margin-top:14px;font:800 140px/1 Manrope;letter-spacing:-.03em}
+#sumrow{left:80px;width:920px;top:950px;height:110px;border-radius:24px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:rgba(6,20,30,.96);box-shadow:inset 0 0 0 3px rgba(233,189,102,.9);font:700 40px/1 Manrope;color:#c9d7e2;white-space:nowrap}
+#sumrow b{color:#fff;font-weight:800}
+#gapbar{left:80px;width:920px;top:1100px}
+#gapbar .bar{position:relative;height:100px;border-radius:22px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 3px rgba(255,255,255,.25);overflow:hidden}
+#gapbar .fill{position:absolute;left:0;top:0;bottom:0;width:96%;background:linear-gradient(90deg,#1d5a74,#5e9ba9);display:flex;align-items:center;padding-left:26px;font:800 44px/1 Manrope}
+#gapbar .hole{position:absolute;top:0;bottom:0;right:0;width:4%;background:repeating-linear-gradient(135deg,#ffe08a 0 12px,#e9b04a 12px 24px)}
+#gapbar .chp{position:absolute;top:50%;right:70px;transform:translateY(-50%);padding:12px 18px;border-radius:14px;background:rgba(3,14,24,.92);box-shadow:inset 0 0 0 2px rgba(255,213,107,.85);font:800 36px/1 Manrope;color:#ffd56b;white-space:nowrap}
+/* H either way */
+#either{left:80px;width:920px;top:300px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.out{height:520px;padding:30px;text-align:center}
+.out .em{display:block;font-size:150px;margin-top:20px}
+.out b{display:block;margin-top:20px;font:400 64px/1.05 Anton}
+.out span{display:block;margin-top:14px;font:800 40px/1.2 Manrope}
+#hold{left:0;right:0;top:1232px;text-align:center}
+#either2{left:0;right:0;top:880px;text-align:center}
+#samew{left:110px;right:110px;top:1330px;text-align:center;font:600 28px/1.35 Manrope;color:#9fb6c8}
+/* I the catch */
+#catch{left:0;right:0;top:290px;text-align:center}
+#grid{left:80px;top:420px;width:920px;height:760px}
+.tile{position:absolute;width:212px;height:170px;border-radius:20px;padding:18px;background:rgba(4,16,25,.85);box-shadow:inset 0 0 0 2px rgba(127,211,224,.3)}
+.tile .qn{font:700 22px/1.2 Manrope;color:#9fb6c8}
+.tile .pv{margin-top:14px;font:800 50px/1 Manrope}
+#ms{left:0;right:0;top:1230px;text-align:center}
+/* J Parity, 4 steps */
+#pk{left:0;right:0;top:330px;text-align:center}
+#pk .mk{display:inline-block;width:200px;height:200px}
+#pk .wd{margin-top:14px;font:800 120px/1 Manrope;letter-spacing:-.04em}
+#pk .s{margin-top:14px;font:400 70px/1.05 Anton;color:#ffd56b}
+#steps{left:80px;top:290px;width:920px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#steps .st{height:150px;border-radius:22px;padding:18px 10px;text-align:center;background:rgba(4,16,25,.8);box-shadow:inset 0 0 0 2px rgba(127,211,224,.3)}
+#steps .st .em{display:block;font-size:56px}
+#steps .st b{display:block;margin-top:10px;font:800 32px/1 Manrope}
+#steps .st.on{background:rgba(233,189,102,.16);box-shadow:inset 0 0 0 3px #e9bd66,0 0 30px rgba(233,189,102,.35)}
+#v1,#v2,#v3,#v4{left:80px;top:500px;width:920px;height:780px}
+#v1 .tile{width:212px;height:150px}
+#scan{position:absolute;top:0;bottom:0;width:14px;background:#bff3ff;box-shadow:0 0 50px 18px rgba(120,230,255,.7)}
+.mq{position:absolute;width:430px;height:300px;padding:26px 28px}
+.mq .q{margin-top:14px;font:400 56px/1.05 Anton}
+#link{position:absolute;left:215px;top:330px;width:490px;height:10px;border-radius:5px;background:linear-gradient(90deg,#ffe08a,#e9b04a);box-shadow:0 0 30px rgba(255,213,107,.7);transform-origin:0 50%}
+#samer{position:absolute;left:0;right:0;top:400px;text-align:center}
+#v2 .mq::after{content:'';position:absolute;left:50%;bottom:-38px;width:10px;height:38px;margin-left:-5px;border-radius:5px;background:#e9b04a}
+.fg3{position:absolute;left:60px;right:60px;display:flex;align-items:center;gap:22px;padding:22px 28px;border-radius:24px;background:rgba(4,16,25,.85);box-shadow:inset 0 0 0 2px rgba(240,84,84,.6);font:700 46px/1 Manrope}
+.fg3 s{text-decoration-color:#ff6b6b;text-decoration-thickness:6px}
+#real{position:absolute;left:60px;right:60px;top:560px;display:flex;align-items:center;gap:22px;padding:24px 28px;border-radius:24px;background:rgba(34,181,115,.16);box-shadow:inset 0 0 0 3px #3fd18d;font:800 52px/1 Manrope}
+.fill2{position:absolute;width:430px;height:250px;padding:26px 28px}
+.fill2 .pr{margin-top:14px;font:800 84px/1 Manrope;white-space:nowrap}
+.fill2 .ok{margin-top:16px;font:800 34px/1 Manrope;color:#5be3a0}
+#bolt{position:absolute;left:400px;top:-20px;font-size:120px}
+#gap2{position:absolute;left:0;width:920px;top:420px}
+/* K what it is not */
+#nots{left:80px;top:420px;width:920px;display:grid;gap:26px}
+#nots .row{font-size:50px}
+/* L popcorn */
+#pop1{left:0;right:0;top:300px;text-align:center;font:400 92px/1.05 Anton}
+#pop2{left:0;right:0;top:410px;text-align:center;font:400 84px/1.05 Anton;color:#ffd56b}
+/* M the line */
+#fin{left:0;right:0;top:620px;text-align:center}
+#fin .l1{font:400 124px/1.02 Anton}
+#fin .l2{margin-top:30px;font:400 160px/1.02 Anton;color:#ffd56b;text-shadow:0 0 60px rgba(255,213,107,.4)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+/* end card */
+#end{position:absolute;inset:0;opacity:0;background:radial-gradient(90% 60% at 50% 34%,#16405a 0%,#071a26 55%,#030c13 100%)}
+#end > *{position:absolute}
+#end .halo{left:290px;top:110px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(233,189,102,.26),transparent 65%)}
+#end .mk{left:440px;top:210px;width:200px;height:200px}
+#end .word{left:0;right:0;top:440px;text-align:center;font:800 120px/1 Manrope;letter-spacing:-.04em}
+#end .ask{left:60px;right:60px;top:600px;text-align:center;font:400 92px/1.04 Anton}
+#end .ask b{color:#ffd56b;font-weight:400}
+#end .lead{left:60px;right:60px;top:820px;text-align:center;font:700 40px/1.2 Manrope;color:#dbe6ee}
+#end .cta{left:150px;right:150px;top:1000px;padding:32px 24px;border-radius:999px;text-align:center;font:800 60px/1.1 Manrope;color:#1d1400;white-space:nowrap;overflow:hidden;background:linear-gradient(180deg,#ffe08a,#e9b04a);box-shadow:0 20px 50px rgba(233,176,74,.45)}
+#end .cta .sheen{position:absolute;top:-30%;bottom:-30%;left:0;width:150px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);opacity:0}
+#end .fg{width:96px;height:96px;font:88px/96px 'Noto Color Emoji';text-align:center;filter:drop-shadow(0 0 18px rgba(255,213,107,.55)) drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+#end .fg.up{left:492px;top:886px}#end .fg.dn{left:492px;top:1152px}#end .fg.lt{left:50px;top:1020px}#end .fg.rt{left:926px;top:1020px}
+#end .who{left:60px;right:60px;top:1268px;text-align:center;font:800 40px/1.25 Manrope;color:#ffd56b}
+#end .risk{left:110px;right:110px;top:1340px;text-align:center;font:600 24px/1.4 Manrope;color:#7f97a8}
+</style></head>
+<body>
+<div id="stage">
+ <canvas id="net" width="1080" height="1920"></canvas>
+ <div id="vig"></div>
+ <div class="ab" id="hdr"><div id="hmk" style="width:58px;height:58px"></div><div class="tx"><b>PARITY EXPLAINED</b><span>One Question, Two Prices</span></div><div class="ep">02</div></div>
+ <div class="ab" id="addr">mtgtribe.com/parity</div>
+ <div class="ab" id="prog"><i></i></div>
+
+ <!-- A: the hook (frame 0 is the preview) -->
+ <div class="ab" id="h1">ONE QUESTION.</div>
+ <div class="ab" id="h2">TWO PRICES.</div>
+ <svg class="ab tag" id="tagA" viewBox="0 0 400 250"><path d="M120 50 H280 L340 110 V215 Q340 235 320 235 H80 Q60 235 60 215 V110 Z" fill="#0f3a2e" stroke="#3fd18d" stroke-width="6"/><circle cx="200" cy="88" r="13" fill="#0a2433"/>
+  <text x="200" y="150" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="34" fill="#5be3a0" letter-spacing="4">YES</text><text x="200" y="215" text-anchor="middle" font-family="Anton" font-size="72" fill="#fff">41&#162;</text></svg>
+ <svg class="ab tag" id="tagB" viewBox="0 0 400 250"><path d="M120 50 H280 L340 110 V215 Q340 235 320 235 H80 Q60 235 60 215 V110 Z" fill="#3a1416" stroke="#f05a5a" stroke-width="6"/><circle cx="200" cy="88" r="13" fill="#0a2433"/>
+  <text x="200" y="150" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="34" fill="#ff8a8a" letter-spacing="4">NO</text><text x="200" y="215" text-anchor="middle" font-family="Anton" font-size="72" fill="#fff">55&#162;</text></svg>
+ <div class="ab" id="gaplight"></div>
+ <div class="ab" id="gapq"><span class="chip"><span class="em">&#128064;</span>The gap most people never see</span></div>
+
+ <!-- B -->
+ <div class="ab" id="stay"><span class="chip"><span class="em">&#128204;</span>Stay with Papi to the end</span></div>
+
+ <!-- C: two sides -->
+ <div class="ab card" id="sides"><div class="lab">EVERY QUESTION HAS TWO SIDES</div>
+  <div class="q"><span class="em">&#127783;&#65039;</span>Will it rain tomorrow?</div>
+  <div class="ab btn yes" id="syes">YES<span id="syv">?</span></div>
+  <div class="ab btn no" id="sno">NO<span id="snv">?</span></div>
+  <div class="ab" id="sres"><span class="chip">The right side settles at <b class="g">&nbsp;$1.00</b></span></div></div>
+
+ <!-- D: the $1.00 rule -->
+ <div class="ab" id="rule"><span class="chip"><span class="em">&#9878;&#65039;</span>The rule that changes everything</span></div>
+ <div class="ab" id="eq"><span class="gr">YES</span> + <span class="rd">NO</span> = <span class="g">$1.00</span></div>
+ <div class="ab" id="eqn"><span id="e60">60&#162;</span> + <span id="e40">40&#162;</span> = <span class="g" id="e100">$1.00</span></div>
+ <svg class="ab" id="beam" viewBox="0 0 800 420"><g id="bm"><rect x="60" y="120" width="680" height="16" rx="8" fill="#e9bd66"/>
+  <line x1="120" y1="128" x2="120" y2="230" stroke="#9fb6c8" stroke-width="4"/><line x1="680" y1="128" x2="680" y2="230" stroke="#9fb6c8" stroke-width="4"/>
+  <path d="M30 230 H210 Q200 290 120 290 Q40 290 30 230 Z" fill="#0f3a2e" stroke="#3fd18d" stroke-width="5"/><text x="120" y="275" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="40" fill="#5be3a0">60&#162;</text>
+  <path d="M590 230 H770 Q760 290 680 290 Q600 290 590 230 Z" fill="#3a1416" stroke="#f05a5a" stroke-width="5"/><text x="680" y="275" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="40" fill="#ff8a8a">40&#162;</text></g>
+  <path d="M370 136 L430 136 L470 400 L330 400 Z" fill="#16405a" stroke="#7fd3e0" stroke-width="4"/><circle cx="400" cy="128" r="20" fill="#ffd56b"/></svg>
+ <div class="ab" id="bal"><span class="chip"><span class="em">&#9989;</span>Perfectly balanced: <b class="g">&nbsp;$1.00</b></span></div>
+
+ <!-- E: many platforms -->
+ <div class="ab" id="nobody"><span class="chip"><span class="em">&#129323;</span>What nobody tells you</span></div>
+ <div class="ab cardt pl" id="pa"><div class="pf">PLATFORM A</div><div class="px" id="pxa"></div><div class="cr"></div></div>
+ <div class="ab cardt pl" id="pb"><div class="pf">PLATFORM B</div><div class="px" id="pxb"></div><div class="cr"></div></div>
+ <div class="ab cardt pl" id="pc"><div class="pf">PLATFORM C</div><div class="px" id="pxc"></div><div class="cr"></div></div>
+ <div class="ab cardt pl" id="pd"><div class="pf">PLATFORM D</div><div class="px" id="pxd"></div><div class="cr"></div></div>
+ <div class="ab" id="ownc"><span class="chip"><span class="em">&#128101;</span>Each with its own buyers and sellers</span></div>
+
+ <!-- F: the bread -->
+ <div class="ab" id="sameb"><span class="chip"><span class="em">&#127838;</span>Same bread. <b class="g">&nbsp;Different price.</b></span></div>
+ <div class="ab shop a" id="shA"><div class="aw"></div><div class="bd"></div><div class="nm" id="nmA">SHOP 1</div><div class="it em" id="itA">&#127838;</div>
+  <div class="itq" id="qA">Will it rain tomorrow?</div><div class="pt"><b id="ptA">$1.10</b></div></div>
+ <div class="ab shop b" id="shB"><div class="aw"></div><div class="bd"></div><div class="nm" id="nmB">SHOP 2</div><div class="it em" id="itB">&#127838;</div>
+  <div class="itq" id="qB">Will it rain tomorrow?</div><div class="pt"><b id="ptB">$1.30</b></div></div>
+ <div class="ab" id="moment"><span class="chip"><span class="em">&#9201;&#65039;</span>Same question. Same moment. <b class="g">&nbsp;Two prices.</b></span></div>
+
+ <!-- G: the example -->
+ <div class="ab card" id="exq"><div class="lab">THE SAME QUESTION</div><div class="q">Will it rain in Cape Town tomorrow?</div></div>
+ <div class="ab cardt board" id="bA"><div class="pf">PLATFORM A</div><span class="ch yes">YES</span><div class="pr">41&#162;</div></div>
+ <div class="ab cardt board" id="bB"><div class="pf">PLATFORM B</div><span class="ch no">NO</span><div class="pr">55&#162;</div></div>
+ <div class="ab" id="sumrow"><span id="sm1">Together <b>96&#162;</b></span><span id="sm2">One side settles at <b class="g">$1.00</b></span></div>
+ <div class="ab" id="gapbar"><div class="bar"><div class="fill">96&#162;</div><div class="hole"></div><div class="chp">The gap: 4&#162;</div></div></div>
+
+ <!-- H: either way -->
+ <div class="ab" id="either">
+  <div class="cardt out" id="oR"><span class="em">&#9748;</span><b>Rain</b><span><span class="gr">YES</span> settles at <span class="g">$1.00</span></span></div>
+  <div class="cardt out" id="oS"><span class="em">&#9728;&#65039;</span><b>No rain</b><span><span class="rd">NO</span> settles at <span class="g">$1.00</span></span></div></div>
+ <div class="ab" id="hold"><span class="chip"><span class="em">&#129309;</span>Hold both sides</span></div>
+ <div class="ab" id="either2"><span class="chip">Either way, one side settles at <b class="g">&nbsp;$1.00</b></span></div>
+ <div class="ab" id="samew">An example, before costs. Both platforms must settle the question the same way.</div>
+
+ <!-- I: the catch -->
+ <div class="ab" id="catch"><span class="chip"><span class="em">&#9888;&#65039;</span>Here&#x27;s the catch</span></div>
+ <div class="ab" id="grid"></div>
+ <div class="ab" id="ms"><span class="chip"><span class="em">&#9889;</span>Gaps can close in <b class="g">&nbsp;milliseconds</b></span></div>
+
+ <!-- J: Parity, four steps -->
+ <div class="ab" id="pk"><div class="mk" id="pkm"></div><div class="wd">parity</div><div class="s">Built for this</div></div>
+ <div class="ab" id="steps">
+  <div class="st" id="s1"><span class="em">&#128064;</span><b>Watch</b></div><div class="st" id="s2"><span class="em">&#128279;</span><b>Match</b></div>
+  <div class="st" id="s3"><span class="em">&#128270;</span><b>Check</b></div><div class="st" id="s4"><span class="em">&#9889;</span><b>Act</b></div></div>
+ <div class="ab" id="v1"><div id="v1g"></div><div id="scan"></div></div>
+ <div class="ab" id="v2"><div class="cardt mq" style="left:0;top:0"><div class="lab">PLATFORM A</div><div class="q">Will it rain in Cape Town tomorrow?</div></div>
+  <div class="cardt mq" style="left:490px;top:0"><div class="lab">PLATFORM B</div><div class="q">Will it rain in Cape Town tomorrow?</div></div>
+  <div id="link"></div><div id="samer"><span class="chip"><span class="em">&#9989;</span>Same question, same rules</span></div></div>
+ <div class="ab" id="v3"><div class="fg3" id="f1" style="top:0"><div class="ck x"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div><s>Eaten by fees</s></div>
+  <div class="fg3" id="f2" style="top:140px"><div class="ck x"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div><s>Thin trading</s></div>
+  <div class="fg3" id="f3" style="top:280px"><div class="ck x"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div><s>Different rules</s></div>
+  <div id="real"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>A real gap</div></div>
+ <div class="ab" id="v4"><div class="cardt fill2" id="fa" style="left:0;top:130px"><div class="lab">PLATFORM A</div><div class="pr"><span class="gr">YES</span> 41&#162;</div><div class="ok">&#10003; Taken</div></div>
+  <div class="cardt fill2" id="fb" style="left:490px;top:130px"><div class="lab">PLATFORM B</div><div class="pr"><span class="rd">NO</span> 55&#162;</div><div class="ok">&#10003; Taken</div></div>
+  <div class="em" id="bolt">&#9889;</div>
+  <div id="gap2"><div class="bar" style="position:relative;height:100px;border-radius:22px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 3px rgba(255,255,255,.25);overflow:hidden">
+   <div class="fill" id="g2f" style="position:absolute;left:0;top:0;bottom:0;width:96%;background:linear-gradient(90deg,#1d5a74,#5e9ba9);display:flex;align-items:center;padding-left:26px;font:800 44px/1 Manrope">Both sides in</div>
+   <div class="hole" id="g2h" style="position:absolute;top:0;bottom:0;right:0;width:4%;background:repeating-linear-gradient(135deg,#ffe08a 0 12px,#e9b04a 12px 24px)"></div></div></div></div>
+
+ <!-- K -->
+ <div class="ab" id="nots">
+  <div class="row" id="n1"><div class="ck x"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>Not guessing the outcome</div>
+  <div class="row" id="n2"><div class="ck x"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></div>Not crypto trading</div>
+  <div class="row" id="n3"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>Two prices, <b class="g">&nbsp;one gap</b></div></div>
+
+ <!-- L -->
+ <div class="ab" id="pop1">Let the crowd guess.</div>
+ <div class="ab" id="pop2">Papi watches the gap.</div>
+
+ <!-- M -->
+ <div class="ab" id="fin"><div class="l1">Everybody sees<br>the question.</div><div class="l2">Now, you see<br>the gap.</div></div>
+
+ <!-- Papi and his bubble (over the scenes, under the captions) -->
+ <div class="ab" id="papi"><img id="papiimg" alt=""></div>
+ <div class="ab" id="bub"><span id="bubt"></span></div>
+
+ <div class="ab" id="cap"><div class="ln"></div></div>
+
+ <div id="end"><div class="halo"></div><div class="mk" id="emk"></div><div class="word">parity</div>
+  <div class="ask">Want to see Parity&#x27;s<br><b>full story?</b></div>
+  <div class="lead" id="elead">Step by step, at:</div>
+  <div class="cta" id="ecta"><i class="sheen"></i><span id="ectat">mtgtribe.com/parity</span></div>
+  <div class="fg up">&#128071;</div><div class="fg dn">&#128070;</div><div class="fg lt">&#128073;</div><div class="fg rt">&#128072;</div>
+  <div class="who" id="ewho">See it for yourself.</div>
+  <div class="risk">Education only, not financial advice. Arbitrage involves execution, liquidity and settlement risks.</div>
+  <div class="ab" id="epapi" style="left:330px;top:1430px;height:470px"><img src="papi/papi-wave.webp" style="height:100%" alt=""></div></div>
+ <div id="flash"></div>
+</div>
+<script src="timeline-mtg.js"></script>
+<script src="timeline-neutral.js"></script>
+<script src="timeline-site.js"></script>
+<script src="stage.js"></script>
+</body></html>

@@ -63,3 +63,32 @@ and create your account." The end card: "Keep scrolling: it's all explained righ
 FAQ "What is a prediction market?" (`VIDEOS['predict']` in `parity/_build/build.py`, poster `parity/img/parity-predict-poster.webp`, frame 0).
 Builders' copies play the neutral cut (`-story-` names in `standalone.py`; the 720p is `parity-what-is-a-prediction-market-9x16-720p.mp4`).
 Socials keep the mtg cut with the address.
+
+## Episode 2: One Question, Two Prices, with Papi (`ep02/`, 19 Dec 2026)
+
+MTG: "Let's cook the next video ... hook after hook after hook from start to finish ... educational ... empowering ... tie everything back to parity
+... a strong call to action to my page, mtgtribe.com/parity ... feature Papi ... pop up, from time to time on the video, just to make the video more
+interesting, more fun to watch ... if you like how you utilize him on this next video, we might continue using him ... teach people more about what
+parity is and how it works, and how it takes advantage of the gaps ... compliant with TikTok ... they've been deleting my videos recently."
+
+2:59 (mtg: every platform, TikTok too, under YouTube Shorts' 3 minutes), 2:57 (neutral), 3:00 (his page), 9:16. What it teaches: two sides that
+settle at $1.00 and $0, the $1.00 rule (YES + NO = $1.00), many platforms with their own crowds (the bread in two shops), the same question at
+two prices (41c + 55c = 96c), the gap and "hold both sides" (with the condition: both platforms settle the same way), the catch (gaps close in
+milliseconds, too many prices for a person), Parity's four steps (Watch, Match, Check, Act: Parity's own description, "built to"), and what it
+is not (guessing the outcome, crypto trading). Closing line: "Everybody sees the question. Now, you see the gap."
+
+**Papi** (Parity's teal mascot, from its "Everybody sees the game" picture): seven stickers drawn with gpt-image-2.6 from two crops of that picture
+(wave, think, wow, dizzy, detective, thumbs, popcorn; 2 credits each, on magenta, keyed with a white sticker outline: `stage/papi/*.webp`,
+originals in the private bucket `prenet-media/parity-explainers/ep02/`). He peeks with the magnifying glass from the first frame (the preview),
+then pops in with a speech bubble and a cartoon boing: "Hi! I'm Papi", "Same bread?", "Rain or shine!", "Too fast!" (big, over the flickering
+prices), "Watching...", "Both sides in!", "Just watching the gap" (big, with popcorn), and waves goodbye on the end card. `PAPI` in stage.js holds
+his times, places and words; reuse it for the next episodes.
+
+**TikTok-safe, every word (voice, screen, caption):** no betting words (bet, odds, wager, gamble), no earning, income or "pays" for money (a side
+"settles at one dollar"), no platform names (Platform A, B, C, D), no returns or rates, no recruiting words. The end card's risk line is
+"Education only, not financial advice. Arbitrage involves execution, liquidity and settlement risks."
+
+**Credits:** one Leo request (all three calls to action) and one short retake: the first take swallowed "Here's the catch" (HeyGen squeezed it
+into 0.4 s, nothing audible), so paragraph 10 became "Sounds easy? Well, here's the catch: ..." (`fix10`, `IN_TAKE` in gen_tl.py); 14 credits
+for Papi's seven poses. Music: HeyGen's "light upbeat playful explainer music, bouncy ukulele" (`m_b996.wav`, 136 bpm, looped on its beats).
+Build: as episode 1 (`gen_tl.py`, `mix.py`, `render.js`), with `fix10` in WORK and the Papi stickers in `stage/papi/`.

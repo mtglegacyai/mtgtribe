@@ -275,6 +275,11 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   account", no address; MTG's rule the same day: a video on his page never sends the viewer to the page they are on): the New To Prediction Markets?
   card at the top of 01 (`.pm101`, Watch This First) and the FAQ "What is a prediction market?" both open it in the pop-up phone (`VIDEOS['predict']`).
   Builders' copies play the neutral cut (`standalone.py`).
+  **Episode 2 "One Question, Two Prices", with Papi (made 19 Dec 2026, MTG: "Let's cook the next video ... hook after hook ... feature Papi ...
+  pop up, from time to time ... compliant with TikTok"; waits for his OK):** 2:59 (his cut, every platform), 9:16, `parity/media/parity-one-question-two-prices
+  {-mtg,,-site}-9x16*.mp4`. Papi (Parity's mascot) as seven stickers (gpt-image-2.6, 14 credits) popping in with a speech bubble and a boing; TikTok-safe
+  words only (no betting, earning or "pays" words, a side "settles at one dollar", no platform names). If MTG likes Papi, reuse `PAPI` and the stickers
+  (`tools/parity-explainers/README.md`, episode 2).
   **"Everybody Sees The Game" video (MTG, 18 Dec 2026: "converted into a video, no need to use my voice ... no need for my theme music ...
   make the viewer feel like they are seeing real action, live and in person!"):** 36.3 s, 9:16, neutral (no voice, no MTG), from Parity's own
   picture: AI key frames and shots (Kling 4.5 for the ball, HeyGen Video 1 for the crowd), the freeze on the music's silence, the price boards,

@@ -13,8 +13,9 @@ These pages are MTG's own: the standalone copies for other builders do not get t
 import html, json, os
 
 SLUG = {'explainer': 'parity-arbitrage-explained', 'predict': 'what-is-a-prediction-market', 'game': 'everybody-sees-the-game',
-        'whynow': 'founder-ceo-jd-osorio', 'plan': 'compensation-plan', 'proof': 'proof-of-payment', 'twofa': '2fa-setup'}
-ORDER = ['explainer', 'predict', 'game', 'whynow', 'plan', 'proof', 'twofa']
+        'diff': 'is-parity-arbitrage-crypto-trading', 'whynow': 'founder-ceo-jd-osorio', 'plan': 'compensation-plan', 'proof': 'proof-of-payment',
+        'twofa': '2fa-setup'}
+ORDER = ['explainer', 'predict', 'game', 'diff', 'whynow', 'plan', 'proof', 'twofa']
 HUB = 'https://mtgtribe.com/parity/videos/'
 
 # per video: the page heading, its one line, its title tag, the cover and preview words (covers.py), the section of the main page it belongs to
@@ -31,6 +32,10 @@ PAGES = {
               title='Everybody Sees The Game: Prediction Market Arbitrage Explained (Parity Arbitrage Video)',
               lead="Parity Arbitrage's own story, told as one basketball shot: the opportunity is the gap between the prices, not the outcome of the game.",
               sec=('#v-game', 'Everybody Sees The Game')),
+ 'diff': dict(h1='Is Parity Arbitrage Crypto Trading? Prediction Market Arbitrage vs Crypto Trading',
+              title='Is Parity Arbitrage Crypto Trading? The Difference In 3 Minutes (Video)',
+              lead="No. Crypto trading guesses whether a price goes up or down. Parity measures a price gap that is already there: the crystal ball against the measuring tape, in 2:45.",
+              sec=('#diff', 'The Difference')),
  'whynow': dict(h1='Who Is The Founder And CEO Of Parity Arbitrage? Meet JD Osorio',
                 title='Parity Arbitrage Founder And CEO: JD Osorio (Video) | Why Now',
                 lead="JD Osorio is the founder and CEO of Parity Arbitrage. This 2:32 video shows who is behind Parity, the story so far, and why prediction markets are booming in 2026.",
@@ -59,6 +64,10 @@ ART = {
                  cover='what-is-a-prediction-market-parity-arbitrage-cover', d='3:02'),
  'game': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:08', og=['Everybody Sees', 'The Game.', '<span class="g">Not The Market.</span>'],
               sub="Prediction market arbitrage in one basketball shot.", wide='parity-arbitrage-everybody-sees-the-game-cover-1280.webp'),
+ 'diff': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:45', og=['Is Parity', '<span class="g">Crypto Trading?</span>', 'No. Here Is Why.'],
+              sub='The crystal ball guesses. The measuring tape measures a price gap that is already there.', poster='is-parity-arbitrage-crypto-trading-poster.webp',
+              title='Is Parity <span class="g">Crypto Trading?</span>', pts=['Crypto trading guesses', 'Parity measures the gap', 'Maths, not opinion'],
+              cover='is-parity-arbitrage-crypto-trading-cover', d='2:45'),
  'whynow': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:32', og=['Who Is The', '<span class="g">Founder &amp; CEO</span>', 'Of Parity Arbitrage?'], os=60,
                 sub='Meet JD Osorio, and see why prediction markets are booming in 2026.', poster='parity-arbitrage-why-now-founder-ceo-jd-osorio-poster.webp',
                 title='Meet The <span class="g">Founder &amp; CEO</span>', face=True, cover='parity-arbitrage-founder-ceo-jd-osorio-why-now-cover', d='2:32'),
@@ -74,8 +83,8 @@ ART = {
                sub='Google Authenticator, the QR code, your 8 backup codes.', poster='parity-arbitrage-2fa-setup-poster.webp',
                title='Turn On <span class="g">2FA</span> In 1 Minute', pts=['Google Authenticator', 'Scan the QR code', 'Save 8 backup codes'],
                cover='parity-arbitrage-2fa-setup-cover', d='0:53'),
- 'hub': dict(eye='PARITY ARBITRAGE &middot; 7 VIDEOS', og=['Parity Arbitrage', '<span class="g">Videos</span>'], os=66, subtop=272,
-             sub='How it works, prediction markets, the founder and CEO, the compensation plan, deposits and 2FA, in short videos.',
+ 'hub': dict(eye='PARITY ARBITRAGE &middot; 8 VIDEOS', og=['Parity Arbitrage', '<span class="g">Videos</span>'], os=66, subtop=272,
+             sub='How it works, prediction markets, why it is not crypto trading, the founder and CEO, the compensation plan, deposits and 2FA.',
              fan=['what-is-a-prediction-market-parity-arbitrage-poster.webp', 'parity-arbitrage-proof-of-payment-poster.webp', 'parity-arbitrage-why-now-founder-ceo-jd-osorio-poster.webp']),
 }
 for k, s in SLUG.items():

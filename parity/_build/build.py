@@ -257,6 +257,23 @@ VIDEOS['whynow'] = dict(file='parity-arbitrage-why-now-founder-ceo-jd-osorio-9x1
    tags=['Parity Arbitrage founder', 'Parity Arbitrage CEO', 'JD Osorio', 'who is behind Parity Arbitrage', 'prediction market growth', 'prediction market volume 2026', 'Parity Arbitrage',
          'Parity Panama Leaders Summit', 'Parity minimum deposit'],
    moments=[(0, '$27 billion to $79.5 billion a month'), (20, 'What volume means: face value, not money in a pocket'), (37, 'Daily activity up 24 times'), (51, 'Traders up 10 times'), (61, 'More activity, more gaps for Parity to find'), (70, 'The $10 trillion forecast (Bernstein)'), (79, "Who's behind Parity Arbitrage: founder and CEO JD Osorio"), (105, 'Now: pre-launch, $1,000 to start'), (120, 'The Panama Leaders Summit and the launch')])
+# Parity explainer 5, "This Is Not Crypto Trading" (Leo narrating, Papi asking and acting; kit tools/parity-explainers/ep05/; MTG, 19 Dec 2026: "this
+# video is perfect for the 'Let's Be Clear: This Is Not Crypto Trading', make a version with the CTA of a video that goes to my website ... Put it live"):
+# section 02 in pictures, the crystal ball against the measuring tape. Its own cut for this page ("Keep scrolling ... tap any gold Join button", the
+# page's sections scrolling past on the end card, no address); builders' copies play the same cut (nothing of MTG in it).
+VIDEOS['diff'] = dict(file='is-parity-arbitrage-crypto-trading-9x16.mp4', hd='is-parity-arbitrage-crypto-trading-9x16-1080p.mp4', d='2:45', iso='PT2M45S', sec=165, o='v', by='mtg',
+   poster='/parity/img/is-parity-arbitrage-crypto-trading-poster.webp', up='2026-12-19T23:30:00+02:00', anchor='#diff',
+   t='Is Parity Crypto Trading?', bar='Parity · Not Crypto Trading',
+   name='Is Parity Arbitrage crypto trading? Prediction market arbitrage vs crypto trading, the crystal ball and the measuring tape (2:45)',
+   desc=("No. Crypto trading is a crystal ball: will the price go up or down? You buy and hope, one bad headline can sink it, and fear and greed take "
+         "the wheel. Prediction market arbitrage is a measuring tape: the same question priced differently on two platforms, YES at 44 cents plus NO "
+         "at 53 cents is 97 cents for a pair where one side settles at $1.00, a 3 cent gap measured, not guessed. Gaps can close in milliseconds, so "
+         "Parity's technology watches prices around the clock and checks every gap first: trading costs, liquidity, settlement rules and execution "
+         "risk. Nothing is guaranteed, and every method has its risks."),
+   transcript="Wait... isn't this just crypto trading? Short answer, Papi: no. And once you see the difference, you can't unsee it. Picture two tools: a crystal ball, and a measuring tape. One guesses. One measures. Guess which one Parity uses. Crypto trading is the crystal ball. Will the price go up, or down? You buy, and hope you guessed right. Then one bad headline, and your position is underwater. So you stay glued to the screen. Charts at breakfast. News at midnight. Hype in every group chat. And emotions take the wheel. Fear sells low. Greed buys high. Now, put the crystal ball down, and pick up the measuring tape. Take a question on a prediction market: will the new bridge open this year? Two sides, YES, or NO. When it is decided, the right side settles at $1.00. Platform A sells YES for 44 cents. Platform B sells NO for 53 cents. Together: 97 cents, for $1.00 at the end. That's a 3 cent gap. Nobody guessed. It was measured. Bridge opens or not, one side settles at a dollar. Maths, not opinion. But here's the catch: gaps like that can close in milliseconds. By the time you unlock your phone, it's gone. That's why Parity uses technology that watches prices around the clock, while you live your life. And before it acts, every gap goes through a checklist, like a pilot before take off. Trading costs? Checked. Enough liquidity? Checked. Same settlement rules on both platforms? Checked. Execution risk? Checked. One box fails? No go. So, side by side: the crystal ball guesses the future. The measuring tape measures a gap that's already there. Or, as Parity puts it: we're not trying to predict the future. We're identifying inefficiencies in how markets price it. Nothing is guaranteed, and every method has its risks. But now you know: this isn't crypto trading. So which one were you using? The crystal ball, or the tape? Want the full picture? Keep scrolling: it's all explained, step by step, right here on this page. And when you're ready, tap any gold Join button to register and create your account.",
+   tags=['is Parity crypto trading', 'Parity Arbitrage vs crypto trading', 'prediction market arbitrage vs crypto trading', 'prediction market arbitrage',
+         'what is arbitrage', 'Parity Arbitrage', 'Parity Club', 'crypto trading'],
+   moments=[[0, "Is Parity just crypto trading?"], [10, "Two tools: the crystal ball and the measuring tape"], [19, "Crypto trading: guessing up or down"], [27, "One bad headline, underwater"], [31, "Glued to the screen"], [39, "Fear sells low, greed buys high"], [50, "A prediction market question: the new bridge"], [61, "YES 44 cents + NO 53 cents = 97 cents"], [73, "The 3 cent gap, measured, not guessed"], [78, "Maths, not opinion"], [85, "Gaps close in milliseconds"], [92, "Technology watching prices around the clock"], [100, "The pre-flight checklist: costs, liquidity, settlement rules, execution risk"], [119, "Crypto trading vs prediction market arbitrage, side by side"], [127, "Parity's own words"], [137, "Now you know: this isn't crypto trading"]])
 COVER = '/parity/img/parity-arbitrage-explained-cover-{}.webp'
 POSTER = '/parity/img/parity-arbitrage-2fa-setup-poster.webp'
 poster = lambda v: v.get('poster', POSTER)
@@ -479,6 +496,7 @@ def page():
     faq = ''.join(f'<details class="qa rv"><summary><span>{esc(q)}</span>{ic("chev")}</summary>{answer(q, ans)}'
                   + (f' <button type="button" class="inl" data-play="twofa">{ic("pf")}Watch The 2FA Video (0:53)</button>' if 'every tap' in ans else '')
                   + (f' <button type="button" class="inl" data-play="predict">{ic("pf")}Watch: What Is A Prediction Market? ({VIDEOS["predict"]["d"]})</button>' if q == 'What is a prediction market?' else '')
+                  + (f' <button type="button" class="inl" data-play="diff">{ic("pf")}Watch: Is Parity Crypto Trading? ({VIDEOS["diff"]["d"]})</button>' if q == 'Is Parity crypto trading?' else '')
                   + (f' <a class="inl wa" {W}>{ic("wa")}WhatsApp MTG</a>' if q.startswith('Can I talk') else '')
                   + (f' <a class="inl" {L}>{ic("login")}Log In To Parity{NT}</a>' if q.startswith('I already') else '')
                   + '</p></details>' for q, ans in FAQ)
@@ -539,6 +557,9 @@ def page():
  <p class="eb rv"><span>02</span>The Difference</p>
  <h2 id="h-diff" class="rv">Let's Be Clear: This Is Not Crypto Trading</h2>
  <p class="sub rv">No charts to stare at, no coin to pray over, no buying the dip and hoping. Prediction market arbitrage works in a different way.</p>
+ <div class="pm101 rv"><span class="pmg" aria-hidden="true"><b>3&cent;</b></span><p class="pmt">Crystal Ball Or Measuring Tape?</p>
+  <p class="pms">The difference in pictures: crypto trading guesses up or down, Parity measures a price gap that is already there.</p>
+  <button type="button" class="mini ghost" data-play="diff">{ic('pf')}Watch The Difference ({VIDEOS['diff']['d']})</button></div>
  <div class="vs rv">
   <div class="vc vno"><p class="vh">{ic('x')}Crypto Trading</p><ul>{vs_no}</ul></div>
   <span class="vsd" aria-hidden="true">VS</span>

@@ -325,7 +325,7 @@ if ('IntersectionObserver' in window) {
  document.querySelectorAll('main > section').forEach((s) => io.observe(s));
 }
 
-fetch('/path-to-1/tokenomics.json?v=2', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
+fetch('/path-to-1/tokenomics.json?v=3', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
  if (j && j.coins) { j.coins.forEach((x) => { TOK[x.sym] = x; }); TOKD = j.updated || ''; render(); }
 }).catch(() => { /* page works without the tokenomics file */ });
 render();

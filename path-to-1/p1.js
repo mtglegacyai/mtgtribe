@@ -103,7 +103,8 @@ const OUT = [
  { id: 'stable-2', sym: 'STABLE', name: 'Stable', why: '100 billion coins', snap: { p: 0.01433, sup: 100e9 } },
  { id: 'monad', sym: 'MON', name: 'Monad', why: 'About 100 billion coins, and a big app on its chain is shutting down', snap: { p: 0.00626, sup: 102e9 } },
  { id: 'huma-finance', sym: 'HUMA', name: 'Huma Finance', why: 'Only about 1.7 billion of 10 billion coins circulate, so many are still to come', snap: { p: 0.005, sup: 10e9 } },
- { id: 'aethir', sym: 'ATH', name: 'Aethir', why: '42 billion coins', snap: { p: 0.002662, sup: 42e9 } },
+ { id: 'aethir', sym: 'ATH', name: 'Aethir', why: '42 billion coins: about 380 times needed. Its ticker ATH is its name, not an all-time high', snap: { p: 0.002629, sup: 42e9 } },
+ { id: 'ethena', sym: 'ENA', name: 'Ethena', why: 'Launched 2 Apr 2024, before the April 2024 halving, and already above 10 cents', snap: { p: 0.12, sup: 15e9 } },
  { id: 'rain', sym: 'RAIN', name: 'Rain', why: 'About 1.15 trillion coins', snap: { p: 0.001831, sup: 1.15e12 } },
  { id: 'linea', sym: 'LINEA', name: 'Linea', why: '72 billion coins', snap: { p: 0.001689, sup: 72e9 } }
 ];

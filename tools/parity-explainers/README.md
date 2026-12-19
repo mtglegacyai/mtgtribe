@@ -82,9 +82,15 @@ Let's be consistent ... It doesn't have any strong hooks." So, for every next ep
   ... exactly when he says it ... let him dance when something ... is actually making him dance"): serious and pointing at a building on "builders
   build", a calculator on the big numbers, a chalkboard on "teach", his watch on "on time", a hand on his heart for the hard lines. Plan each
   reaction from its line first, then make the clip.
-- **Papi points AT the call to action, never away from it** (MTG, 19 Dec 2026: "Papi is not pointing towards where the CTA button is ... Make
-  sure that Papi is actually pointing towards the CTA button on the video, not the other way"): look at the end card frame before rendering.
-  His `point` clip points up and left: mirror it (`flip: true` in `CUT`) when he stands left of the button, and keep him under the end card's text.
+- **Papi points AT the call to action with his LEFT hand, close to the button** (MTG, 19 Dec 2026: "He must use his left hand because his left hand
+  will be closer and points directly into the gold CTA button ... each and every single video that features Papi"): the `leftpoint` clip (key frame
+  "his LEFT arm (the arm on the right side of the image) raised high ... toward the top right corner"), placed `{x: -182, y: 1082, s: 560}` so his
+  fingertip sits just under the gold button, from the moment the button appears to the last frame (his two jabs, then the arm held out: loop 3.7 to
+  5.0 s); hide the end card's left 👉 and put the lines under the button to his right (left 340). Look at the end card frame before rendering.
+- **Papi acts every line he appears on** (MTG, the same evening: "He mustn't just show up for the sake of showing up ... He can't be sleeping while he
+  is standing"): episode 4's night is his bed clip (asleep, the alarm rings on "can", the flip, the landing; `bed`, 6.54 s, eyes open at 2.42 s), then
+  his laptop clip ("Wide awake. Time to build.", the clock at 2:48) for 3.3 s before the call to action; episode 3 got a gaze over a huge crowd
+  (`visor`, arms wide on "city") and a chef tasting (`chef`). New clips live in the work folder `pv3/` (keys, clips, masks, pf).
 - **MTG reviews a video for his page in its page cut** (MTG, 19 Dec 2026: "all the videos that I'm going to be putting live on my website mustn't
   have my mtgtribe.com/parity as a call to action"): send him the page cut ("Tap any gold Join button"), not the social cut with his address.
 - **Papi is alive and talks with Leo** (the Leo and Thandi way, `mtg-studio/projects/bitcoin-wealth/videos/cartoon-01-the-missing-piece/PRODUCTION.md`):

@@ -49,12 +49,19 @@ IX = {key: n for n, key in enumerate(ORDER)}
 GAP = {1: .3, 2: .4, 3: .45, 4: .3, 5: .4, 6: .45, 7: .4, 8: .45, 9: .45, 10: .5, 11: .45, 12: .4, 13: .45,
        14: .75, 15: .45, 16: .45, 17: .4, 18: .45, 19: .5, 20: .5, 21: .45, 22: .6, 23: .5, 24: .5, 25: .55, 26: .5,
        27: .55, 28: .8, 29: .7}
+# version 3 (MTG, 19 Dec 2026: "I want to see him sleeping in his little bed and jump off the bed and goes to work ... he must flip ... The clock is
+# ringing. And then he goes to work on his computer because he can't sleep"): his bed clip's eyes open at 2.42 s (frame 58), a quarter second after
+# "can"; the clip runs 6.54 s; then 3.3 s at his laptop before the call to action.
+BED_EYES, BED_LEN, BED_TAIL, LAPTOP_SEC = 2.42, 6.54, 0.15 - 2.42 + 6.54, 3.3
+NIGHT = {}
 voice, cw, t = [], [], LEAD
 for n, (tk, k) in enumerate(ORDER):
     p = PT[tk][k]
     if n: t += 0.2 + GAP.get(n, 0)
+    if (tk, k) == (1, CTA[VAR]): t = max(t, NIGHT['can'] + BED_TAIL + LAPTOP_SEC)   # the night plays out before the call to action
     at = t; voice.append(dict(kind='N', k=n, at=round(at, 3), src=round(p['src0'], 3), dur=round(p['src1'] - p['src0'], 3), file=p['file'], tempo=1.0))
     for w, sw in zip(p['words'], p['text'].split()): cw.append(dict(w=sw, a=round(at + w['start_time'] - p['src0'], 3), b=round(at + w['end_time'] - p['src0'], 3), p=n, who='N'))
+    if (tk, k) == (1, 15): NIGHT['can'] = [w['a'] for w in cw if w['p'] == n and norm(w['w']) == 'can'][0]
     t = at + p['src1'] - p['src0']
 VOICE_END = t; TOTAL = round(t + TAIL, 2)
 def cue(p, word, n=1):
@@ -93,7 +100,7 @@ C = dict(TEN0=cue(0, 'ten'), STARTS=cue(0, 'starts'), JUST0=cue(0, 'just'), TEN0
 H, S_, NC = IX[(1, 14)], IX[(1, 15)], IX[(1, CTA[VAR])]
 L = lambda k: IX[(2, k)]
 C.update(P14=ps(H), PROMISE=cue(H, 'promise'), PACE=cue(H, 'pace'), VARIES=cue(H, 'varies'), WHYB=cue(H, 'why'), BUILD14=cue(H, 'build'),
-         P15=ps(S_), SLEEP=cue(S_, 'sleep'), IFCAN=cue(S_, 'if'),
+         P15=ps(S_), SLEEP=cue(S_, 'sleep'), IFCAN=cue(S_, 'if'), CAN=cue(S_, 'can'),
          CTA=ps(NC), START16=cue(NC, 'starts'), THEN16=cue(NC, 'then'), SAME16=cue(NC, 'same'))
 for k in range(len(LEADP)): C[f'LP{k}'] = ps(L(k))
 # version 2: the leadership chapter
@@ -122,6 +129,7 @@ C['ACT'] = cue(NC, {'mtg': 'go', 'neutral': 'ask', 'site': 'tap'}[VAR])
 if VAR == 'mtg': C.update(URL=cue(NC, 'mtg'), CLAIM=cue(NC, 'claim'))
 if VAR == 'neutral': C.update(PERSON=cue(NC, 'person'), HELP=cue(NC, 'help'))
 if VAR == 'site': C.update(JOIN=cue(NC, 'join'), REG=cue(NC, 'register'), FUND=cue(NC, 'fund'))
+C['BTN'] = round({'mtg': C.get('URL', 0) - 0.2, 'neutral': C['ACT'] - 0.15, 'site': C.get('JOIN', 0) - 0.25}[VAR], 3)   # when the gold button appears (stage.js END[3])
 # the honest line under the math stays from the example to the end of the honest paragraph
 clips = json.load(open(os.path.join(W, 'clips.json')))
 # Papi's reactions: clip, the moment he comes in, the latest he leaves (his clip's own length at most)
@@ -135,14 +143,17 @@ SIL = [('mindblown', C['K1110'] - 0.25, C['P2'] - 0.4), ('build', C['BUILD'] - 0
        ('watch', C['ALWAYS'] - 0.25, C['LP4'] - 0.4), ('example', C['EXAMPLE2'] - 0.45, C['LP5'] - 0.4), ('golive', C['GOLIVE'] - 0.4, C['LP6'] - 0.4),
        ('shrug', C['WONT'] - 0.35, C['SOME5'] - 0.3), ('nod', C['BUILDW'] - 0.35, C['LP7'] - 0.4), ('flex', C['STRONG'] - 0.4, C['LP8'] - 0.4),
        ('heart', C['SICK'] - 0.3, C['LP9'] - 0.35, 5.6), ('run', C['RUNNING'] - 0.4, C['LP12'] - 0.4), ('pointup', C['HERE'] - 0.35, C['P14'] - 0.4),
-       ('build', C['WHYB'] - 1.0, C['P15'] - 0.45), ('yawn', C['SLEEP'] - 0.25, C['CTA'] - 0.3),
-       ('point', C['ACT'] - 0.3, C['SAME16'] - 0.45, 30), ('bye', C['SAME16'] - 0.3, TOTAL)]   # he keeps pointing at the button until he waves
+       ('build', C['WHYB'] - 1.0, C['P15'] - 0.45), ('bed', C['P15'] - 0.25, C['CAN'] + BED_TAIL - 0.05, 30),
+       ('laptop', C['CAN'] + BED_TAIL - 0.05, C['CTA'] - 0.15, 30),
+       ('leftpoint', C['BTN'] - 0.1, TOTAL, 300)]   # his LEFT hand points at the gold button from the moment it appears to the last frame
+C.update(ALARM=round(C['CAN'] + 0.15, 3), LAPTOP=round(C['CAN'] + BED_TAIL - 0.05, 3))
+SKIPS = {'bed': round(BED_EYES - (C['ALARM'] - (C['P15'] - 0.25)), 3), 'laptop': 0.3, 'leftpoint': 0.4}
 papi = []
 for n, a, b, *mx in SIL:
     if mx: o = min(b, a + mx[0])
     elif n == 'bye': o = b
     else: o = min(b, a + clips[n]['len'] - 0.05)
-    papi.append(dict(name=n, at=round(a, 3), out=round(o, 3), len=clips[n]['len'], talk=False))
+    papi.append(dict(name=n, at=round(a, 3), out=round(o, 3), len=clips[n]['len'], talk=False, **({'skip': SKIPS[n]} if n in SKIPS else {})))
 # captions: phrases of up to 24 characters, cut at punctuation; money and counts as they are written
 PHRASE = [(('one', 'thousand', 'one', 'hundred', 'and', 'ten'), '1,110'), (('two', 'thousand', 'four', 'hundred', 'and', 'ninety', 'dollars'), '$2,490'),
           (('one', 'thousand', 'times', 'one', 'hundred'), '1,000 × $100'), (('one', 'hundred', 'times', 'one', 'hundred'), '100 × $100'),

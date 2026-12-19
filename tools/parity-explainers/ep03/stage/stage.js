@@ -116,9 +116,10 @@ function apply(t) {
 
 /* ---------- Papi ---------- */
 const CARDCLIP = new Set(['find', 'execute']);
-const SKIP = { find: .55, execute: .5 };                     // these two zoom in after half a second: the card starts on the close up
+const SKIP = { find: .55, execute: .5, leftpoint: .4 };                     // these two zoom in after half a second: the card starts on the close up
 const SIDE = { x: -190, y: 700, s: 740, m: 'side' };
-const CUT = { mindblown: SIDE, filter: SIDE, wiggle: SIDE, nod: SIDE, popcorn: SIDE, dance: SIDE, watch: SIDE, shades: SIDE,
+const CUT = { mindblown: SIDE, filter: SIDE, wiggle: SIDE, nod: SIDE, popcorn: SIDE, dance: SIDE, watch: SIDE, shades: SIDE, visor: SIDE, chef: SIDE,
+  leftpoint: { x: -182, y: 1082, s: 560, m: 'scene' },          // MTG: his LEFT hand, close to the gold button: the fingertip sits just under it
   point: { x: -170, y: 1300, s: 620, m: 'scene' }, bye: { x: 300, y: 1440, s: 480, m: 'scene' } };
 const PL = TL.papi.map(d => ({ ...d, card: CARDCLIP.has(d.name), n: Math.round(d.len * 24) }));
 for (let i = 0; i < PL.length; i++) {                         // never two of him at once: a card closes as soon as his whole body arrives
@@ -136,6 +137,7 @@ function clipTime(d, t) {
     const [om, u] = d.segs[k]; return [u + Math.max(0, t - om), k]; }
   let ct = t - d.at + (SKIP[d.name] || 0);
   const L = d.len - .05;
+  if (d.name === 'leftpoint' && ct > 5.0) { const per = 2 * 1.3, r = (ct - 5.0) % per; ct = r < per / 2 ? 5.0 - r : 3.7 + (r - per / 2); return [ct, 0]; }   // two jabs, then the arm held out
   if (ct > L && (d.name === 'bye' || d.name === 'dance' || d.name === 'shades')) { const per = 2 * (L - 2.2); const r = (ct - L) % per; ct = r < per / 2 ? L - r : 2.2 + (r - per / 2); }
   return [ct, 0];
 }

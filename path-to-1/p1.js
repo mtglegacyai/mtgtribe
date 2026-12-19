@@ -92,8 +92,8 @@ const OUT = [
  { id: 'nillion', sym: 'NIL', name: 'Nillion', why: 'No max supply: up to 1% yearly inflation', snap: { p: 0.03626, sup: 1.012e9 } },
  { id: 'lagrange', sym: 'LA', name: 'Lagrange', why: 'No max supply: prover emissions of about 4% a year', snap: { p: 0.0285, sup: 1e9 } },
  { id: 'starknet', sym: 'STRK', name: 'Starknet', why: 'TGE Feb 2024, before the April 2024 halving, and no max supply', snap: { p: 0.03771, sup: 10.199e9 } },
- { id: 'sei', sym: 'SEI', name: 'Sei', why: 'TGE 2023, before the April 2024 halving', snap: { p: 0.03011, sup: 10e9 } },
- { id: 'sonic', sym: 'S', name: 'Sonic', why: 'The old Fantom (FTM, 2018) rebranded, and no max supply', snap: { p: 0.02461, sup: 4.706e9 } },
+ { id: 'sei-network', alt: 'sei', sym: 'SEI', name: 'Sei', why: 'TGE 2023, before the April 2024 halving', snap: { p: 0.03011, sup: 10e9 } },
+ { id: 'sonic-3', alt: 'sonic', sym: 'S', name: 'Sonic', why: 'The old Fantom (FTM, 2018) rebranded, and no max supply', snap: { p: 0.02461, sup: 4.706e9 } },
  { id: 'zksync', sym: 'ZK', name: 'ZKsync', why: '21 billion max supply, so $1 would mean a $21 billion FDV', snap: { p: 0.005723, sup: 21e9 } },
  { id: 'drift-protocol', sym: 'DRIFT', name: 'Drift', why: 'Stopped deposits and withdrawals during a security attack', snap: { p: 0.007138, sup: 1e9 } },
  { id: 'taiko', sym: 'TAIKO', name: 'Taiko', why: 'Hit by a $1.7 million exploit, and its chain checks were compromised', snap: { p: 0.04395, sup: 1e9 } },
@@ -150,7 +150,7 @@ function money(usd) {
  if (a > 0 && a < 0.001) return s + v.toPrecision(3);
  return s + v.toFixed(5);
 }
-function count(n) { if (n == null || !isFinite(n)) return 'not known'; return n >= 1e12 ? (n / 1e12).toFixed(2) + ' trillion' : n >= 1e9 ? (n / 1e9).toFixed(n >= 1e11 ? 0 : 1) + ' billion' : n >= 1e8 ? (n / 1e6).toFixed(0) + ' million' : (n / 1e6).toFixed(1) + ' million'; }
+function count(n) { if (n == null || !isFinite(n)) return 'not known'; return n >= 1e12 ? (n / 1e12).toFixed(2) + ' trillion' : n >= 999.5e6 ? (n / 1e9).toFixed(n >= 1e11 ? 0 : 1) + ' billion' : n >= 1e8 ? (n / 1e6).toFixed(0) + ' million' : (n / 1e6).toFixed(1) + ' million'; }
 function pct(v) { if (v == null || !isFinite(v)) return ''; return `<span class="${v >= 0 ? 'up' : 'dn'}">${v >= 0 ? '▲' : '▼'} ${Math.abs(v).toFixed(1)}%</span>`; }
 function times(p) { const x = 1 / p; return x >= 100 ? Math.round(x).toLocaleString('en-US') : x >= 10 ? Math.round(x) : x.toFixed(1); }
 
@@ -176,7 +176,7 @@ function spark(arr) {
  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Price over the last 7 days, ${up ? 'up' : 'down'}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><path d="${d}L${w} ${h}L0 ${h}Z" fill="url(#${id})" stroke="none"/><path class="ln" d="${d}" stroke="${col}"/></svg>`;
 }
 function day(iso) { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Africa/Johannesburg' }); }
-function far(p, ref) { const v = (p / ref - 1) * 100; return Math.abs(v) >= 100 ? Math.round(Math.abs(v)).toLocaleString('en-US') + '%' : Math.abs(v).toFixed(0) + '%'; }
+function far(p, ref) { const v = (p / ref - 1) * 100; if (v < 0 && Math.abs(v) >= 99.5) return 'over 99%'; return Math.abs(v) >= 100 ? Math.round(Math.abs(v)).toLocaleString('en-US') + '%' : Math.abs(v).toFixed(0) + '%'; }
 const PILL = { yes: ['Yes', 'y'], no: ['No', 'n'], proposed: ['Proposed', 'p'], paused: ['Paused', 'p'], 'one-off': ['One-off', 'p'], unknown: ['Unclear', 'n'] };
 function pill(x) { const k = PILL[x && x.status] || PILL.unknown; return `<span class="pill ${k[1]}">${k[0]}</span> ${esc(x ? x.note : '')}`; }
 function host(u) { try { return new URL(u).hostname.replace(/^www\./, '').replace(/^app\./, ''); } catch (e) { return 'source'; } }
@@ -325,7 +325,7 @@ if ('IntersectionObserver' in window) {
  document.querySelectorAll('main > section').forEach((s) => io.observe(s));
 }
 
-fetch('/path-to-1/tokenomics.json?v=1', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
+fetch('/path-to-1/tokenomics.json?v=2', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
  if (j && j.coins) { j.coins.forEach((x) => { TOK[x.sym] = x; }); TOKD = j.updated || ''; render(); }
 }).catch(() => { /* page works without the tokenomics file */ });
 render();

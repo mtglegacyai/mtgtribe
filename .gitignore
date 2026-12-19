@@ -4,3 +4,4 @@ __pycache__/
 # Papi's cut-out frames for the Parity explainer stage (a link to the private work folder; never in the repo)
 tools/parity-explainers/ep02/stage/papi-frames
 tools/parity-explainers/ep03/stage/papi-frames
+tools/parity-explainers/ep04/stage/papi-frames

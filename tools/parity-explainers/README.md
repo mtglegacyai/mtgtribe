@@ -181,3 +181,31 @@ matches its level and joins it in the silence (a 30 ms crossfade where the old t
 copy of its work folder, and ffmpeg puts the new soundtrack into every published file with the picture copied (in sync to the
 millisecond). Checked: every changed passage transcribed in the final mixes. Note: a quickly spoken "slash Parity" in an address
 line flips between "parity" and "parody" in the transcriber whatever the take; it is the approved pronunciation and the address is on screen.
+
+## Episode 4: The Compensation Plan, for the builders (`ep04/`, 19 Dec 2026)
+
+MTG: "This one is for the builders ... the leaders ... someone who doesn't settle for just okay ... let's say someone has a team of 10 direct
+referrals, and each one ... is earning $100 a day on average ... 9% ... level 2 ... 4% ... level 3 ... 2% ... put everything together ... and also the
+number of the people ... each one teach one ... we learn best when we teach others ... make it hard to go to bed after watching it."
+
+Three cuts, 9:16: MTG's (2:50, his address, every platform except TikTok: pay-plan words), neutral (2:48, "Ask the person who shared this video
+to help you start"), his page (2:51, "Tap any gold Join button, register, and fund your account with at least one thousand dollars").
+Files: `parity/media/parity-arbitrage-compensation-plan{-mtg,}-9x16*.mp4` and the page cut `parity-arbitrage-compensation-plan-explained-9x16*.mp4`.
+
+**The math, on screen as it is said** (MTG's example at Parity's own $100 example number, the same for every person): level 1, 10 people x $100 =
+$1,000 of daily income x 9% = $90 a day; level 2, 100 x $100 = $10,000 x 4% = $400; level 3, 1,000 x $100 = $100,000 x 2% = $2,000; together
+$2,490 a day from a team of 1,110, and you introduced 10. The turn: the smallest percentage gives the biggest number, because that is where the
+people are, so the work is teaching ("Each one, teach ten. Then teach them to teach. Because we learn best, when we teach others.").
+**Honest, never a promise:** EXAMPLE ONLY, NOT A PROMISE on screen from the example to the honest line; Leo says "Parity's own number", "Real
+income goes up and down", "This is an example, not a promise: real teams grow at their own pace, and daily income varies"; the rules (from daily
+earnings, never deposits; commissions need a $1,000 trading balance); no monthly or yearly totals; no Parity rates or returns.
+
+**Fresh pictures:** the team as a network of lights (you, 10 gold, 100 teal, 1,000 white, drawn in code, `#team`), a skyline of builders, the plan
+with bars sized 9/4/2, a $100 line that goes up and down, a candle lighting ten candles, "recruiting" struck through for "teaching", go fast
+alone or far together, the night clock at 2:47 AM ("Sleep on that. If you can.").
+**Papi reacts, never speaks:** two new clips (Papi sweating at a giant gold calculator; Papi teaching at a chalkboard, its circles a tree of dots),
+both in his card (they zoom in), and ten from episodes 2 and 3. A third new picture, Papi awake in bed, was refused by the image service's
+content filter: the night scene is drawn in code with his watch clip instead.
+Credits: 2 key frames, 2 clips (about 17), one Leo request. Build: `ep04/gen_tl.py WORK VARIANT`, `ep04/mix.py WORK VARIANT`, `ep04/render.js`
+(`?v=VARIANT`); WORK `pe04` (voice-raw.json, voice-take.wav, clips.json, pf/ with the new clips cut out by `ep02/papikey.py` and links to
+episode 3's, snd/).

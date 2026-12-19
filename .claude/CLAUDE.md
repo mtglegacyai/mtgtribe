@@ -275,11 +275,13 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   account", no address; MTG's rule the same day: a video on his page never sends the viewer to the page they are on): the New To Prediction Markets?
   card at the top of 01 (`.pm101`, Watch This First) and the FAQ "What is a prediction market?" both open it in the pop-up phone (`VIDEOS['predict']`).
   Builders' copies play the neutral cut (`standalone.py`).
-  **Episode 2 "One Question, Two Prices", with Papi (made 19 Dec 2026, MTG: "Let's cook the next video ... hook after hook ... feature Papi ...
-  pop up, from time to time ... compliant with TikTok"; waits for his OK):** 2:59 (his cut, every platform), 9:16, `parity/media/parity-one-question-two-prices
-  {-mtg,,-site}-9x16*.mp4`. Papi (Parity's mascot) as seven stickers (gpt-image-2.6, 14 credits) popping in with a speech bubble and a boing; TikTok-safe
-  words only (no betting, earning or "pays" words, a side "settles at one dollar", no platform names). If MTG likes Papi, reuse `PAPI` and the stickers
-  (`tools/parity-explainers/README.md`, episode 2).
+  **Episode 2, the remake: "How Parity Finds The Gap", Leo and Papi (19 Dec 2026; MTG on the first version: "the rain and the Cape Town analogy
+  ... boring ... something different on each and every single video ... Papi is not live ... I want to see him move ... dance ... Remember Leo and
+  Tandy, how they were interacting? ... stick with the background music you used in the previous video ... cook something 100 times better"):**
+  2:59 (his cut, every platform), 9:16, `parity/media/parity-how-parity-finds-the-gap{-mtg,,-site}-9x16*.mp4`; waits for his OK. Papi is alive and
+  talks with Leo: his own HeyGen Video 1 clips (lip sync, dancing, reacting), cut out, his lines in his designed voice "Papi (Parity mascot)"
+  `5a3a84cb8057485ba4e30845c663d43d`; explainer 1's music in every episode; fresh pictures every episode, never a repeat (the used ones are listed in
+  `tools/parity-explainers/README.md`, "Series rules"). 132 credits. The first version (stickers, bread, rain) is only in the history.
   **"Everybody Sees The Game" video (MTG, 18 Dec 2026: "converted into a video, no need to use my voice ... no need for my theme music ...
   make the viewer feel like they are seeing real action, live and in person!"):** 36.3 s, 9:16, neutral (no voice, no MTG), from Parity's own
   picture: AI key frames and shots (Kling 4.5 for the ball, HeyGen Video 1 for the crowd), the freeze on the music's silence, the price boards,

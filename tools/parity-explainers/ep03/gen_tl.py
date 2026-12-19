@@ -66,13 +66,15 @@ C = dict(JAN=cue(0, 'january'), SEV=cue(0, 'seventy'), SEP=cue(0, 'september'),
 clips = json.load(open(os.path.join(W, 'clips.json')))
 # Papi's reactions: clip, the moment he comes in, the latest he leaves (his clip's own length at most)
 SIL = [('mindblown', C['SEV'] - 0.1, C['P1'] + 3.2), ('filter', C['POCKET'] - 1.2, C['P3'] - 0.5), ('execute', C['TWENTY4'] - 0.2, C['PHONE'] - 0.2),
-       ('wiggle', C['STAD'] - 0.6, C['P5'] - 0.45), ('find', C['GAPS'] - 0.6, C['P6'] - 0.4), ('mindblown', C['TRIL'] - 0.3, C['P7'] - 0.45),
-       ('nod', C['MECH'] - 0.3, C['P8'] - 0.4), ('popcorn', C['CHEF'] - 0.4, C['OCTOBER'] - 0.2), ('dance', C['OPENED'] - 0.3, C['P9'] + 0.4),
-       ('watch', C['EXPECT'] - 0.4, C['P10'] - 0.4), ('shades', C['PANAMA'] - 0.5, C['P11'] - 0.3), ('point', C['TAP'] - 0.3, C['CLAIM'] - 0.2),
-       ('bye', C['CLAIM'] + 0.1, TOTAL)]
+       ('visor', C['CITY'] - 3.0, C['P5'] - 0.3), ('find', C['GAPS'] - 0.6, C['P6'] - 0.4), ('mindblown', C['TRIL'] - 0.3, C['P7'] - 0.45),
+       ('nod', C['MECH'] - 0.3, C['P8'] - 0.4), ('chef', C['CHEF'] - 0.4, C['OCTOBER'] - 0.2), ('dance', C['OPENED'] - 0.3, C['P9'] + 0.4),
+       ('watch', C['EXPECT'] - 0.4, C['P10'] - 0.4), ('shades', C['PANAMA'] - 0.5, C['P11'] - 0.3), ('leftpoint', C['JOIN'] - 0.3, TOTAL)]
+# version 2 (MTG, 19 Dec 2026: "he must be pointing with his left hand towards and closer to the CTA button ... he must play a huge role whenever he
+# shows up"): a gaze over a huge crowd for "from a few packed stadiums, to a whole city" (was a wiggle), a chef tasting for "like a chef tasting the dish"
+# (was popcorn), and his left hand on the gold button from the moment it appears to the last frame (was a point up and away, then a goodbye wave).
 papi = []
 for n, a, b in SIL:
-    papi.append(dict(name=n, at=round(a, 3), out=round(b if n == 'bye' else min(b, a + clips[n]['len'] - 0.05), 3), len=clips[n]['len'], talk=False))
+    papi.append(dict(name=n, at=round(a, 3), out=round(b if n in ('bye', 'leftpoint') else min(b, a + clips[n]['len'] - 0.05), 3), len=clips[n]['len'], talk=False))
 # captions: phrases of up to 24 characters, cut at punctuation; money as it is written
 PHRASE = [(('twenty', 'seven', 'billion', 'dollars'), '$27 billion'), (('seventy', 'nine', 'and', 'a', 'half', 'billion'), '$79.5 billion'),
           (('twenty', 'four', 'times'), '24 times'), (('ninety', 'nine', 'million'), '99 million'), (('two', 'point', 'four', 'billion'), '2.4 billion'),

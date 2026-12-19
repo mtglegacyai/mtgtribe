@@ -173,13 +173,13 @@ body{font-family:Manrope,sans-serif;color:#fff;-webkit-font-smoothing:antialiase
 #mw b{color:#ffd56b;font-weight:400}
 /* N: the night */
 #night{position:absolute;inset:0;opacity:0;background:radial-gradient(90% 60% at 60% 25%,#0f2747 0%,#060f22 60%,#02060f 100%)}
-#moon{position:absolute;left:690px;top:280px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fff9e0,#f3e3a6 60%,#d8c27a);box-shadow:0 0 80px rgba(255,236,170,.55)}
+#moon{position:absolute;left:830px;top:240px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fff9e0,#f3e3a6 60%,#d8c27a);box-shadow:0 0 80px rgba(255,236,170,.55)}
 #moon i{position:absolute;left:58px;top:40px;width:150px;height:150px;border-radius:50%;background:#0a1a33;transform:translate(36px,-26px)}
 .st{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff}
-#clock{left:480px;top:620px;padding:22px 34px;border-radius:22px;font:400 120px/1 Anton;color:#ff6b6b;background:#0a0f18;box-shadow:inset 0 0 0 4px #24324a,0 0 60px rgba(255,80,80,.25);letter-spacing:.04em}
+#clock{left:0;right:0;margin:0 auto;width:max-content;top:240px;padding:22px 34px;border-radius:22px;font:400 120px/1 Anton;color:#ff6b6b;background:#0a0f18;box-shadow:inset 0 0 0 4px #24324a,0 0 60px rgba(255,80,80,.25);letter-spacing:.04em}
 #clock small{font:800 40px/1 Manrope;color:#ff9b9b;margin-left:12px}
-#n1{left:370px;right:30px;top:850px;text-align:center;font:400 104px/1.02 Anton;white-space:nowrap}
-#n2{left:370px;right:30px;top:975px;text-align:center;font:400 104px/1.02 Anton;color:#ffd56b;white-space:nowrap}
+#n1{left:0;right:0;top:450px;text-align:center;font:400 104px/1.02 Anton;white-space:nowrap}
+#n2{left:0;right:0;top:566px;text-align:center;font:400 104px/1.02 Anton;color:#ffd56b;white-space:nowrap}
 /* O: the leadership chapter (version 2) */
 #hab{left:0;right:0;top:244px;display:flex;justify-content:center;gap:10px}
 #hab .hb{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:800 26px/1 Manrope;white-space:nowrap;color:#6f8a99;background:rgba(4,16,25,.85);box-shadow:inset 0 0 0 2px rgba(127,211,224,.25)}
@@ -283,6 +283,13 @@ body{font-family:Manrope,sans-serif;color:#fff;-webkit-font-smoothing:antialiase
 #o10b{top:1340px}
 #o10b .chip{font-size:36px}
 
+#n3{left:0;right:0;top:450px;text-align:center;font:400 104px/1.02 Anton;white-space:nowrap}
+#n4{left:0;right:0;top:566px;text-align:center;font:400 104px/1.02 Anton;color:#ffd56b;white-space:nowrap}
+/* the end card: Papi stands at the left and points at the gold button with his left hand, so the lines under the button sit to his right */
+#stage #end .fg.lt{display:none}
+#stage #end .who{left:340px;right:40px;top:1240px;font-size:32px}
+#stage #end .min{left:340px;right:40px;top:1296px;font-size:34px}
+#stage #end .risk{left:340px;right:40px;top:1352px;font-size:21px}
 /* Papi: his card when he talks, his whole body when he acts */
 #pcard{left:270px;top:860px;width:540px;height:540px;border-radius:40px;overflow:hidden;background:radial-gradient(85% 85% at 50% 30%,#2a7f8f 0%,#123c4f 55%,#071a24 100%);box-shadow:0 0 0 8px rgba(4,16,25,.6),0 30px 80px rgba(0,0,0,.6);transform-origin:50% 100%}
 #pcard .glow{position:absolute;left:-20%;right:-20%;bottom:-30%;height:70%;background:radial-gradient(closest-side,rgba(63,224,207,.35),transparent)}
@@ -456,6 +463,8 @@ body{font-family:Manrope,sans-serif;color:#fff;-webkit-font-smoothing:antialiase
  <div class="ab" id="clock"><span id="clk">2:47</span><small>AM</small></div>
  <div class="ab" id="n1">Sleep on that.</div>
  <div class="ab" id="n2">If you can.</div>
+ <div class="ab" id="n3">Wide awake.</div>
+ <div class="ab" id="n4">Time to build.</div>
  </div>
  <div class="ab" id="peek"><img id="peekimg" alt=""></div>
  <div id="pshadow"></div>

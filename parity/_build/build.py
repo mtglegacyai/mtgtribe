@@ -230,10 +230,10 @@ VIDEOS['predict'] = dict(file='what-is-a-prediction-market-parity-arbitrage-9x16
 # Parity explainer 4, "The Compensation Plan" for the builders (Leo, Papi reacting; kit tools/parity-explainers/ep04/, MTG, 19 Dec 2026): MTG's
 # example worked out on screen (10, 100, 1,000 people at Parity's own $100 example: $90 + $400 + $2,000 = $2,490 a day from a team of 1,110),
 # labelled EXAMPLE ONLY, NOT A PROMISE. Its own cut for this page ("tap any gold Join button ... fund your account with at least $1,000").
-VIDEOS['plan'] = dict(file='parity-arbitrage-compensation-plan-explained-9x16.mp4', hd='parity-arbitrage-compensation-plan-explained-9x16-1080p.mp4', d='4:40',
-   iso='PT4M40S', sec=280, o='v', by='mtg', poster='/parity/img/parity-arbitrage-compensation-plan-poster.webp', up='2026-12-19T17:00:00+02:00', anchor='#plan',
+VIDEOS['plan'] = dict(file='parity-arbitrage-compensation-plan-explained-9x16.mp4', hd='parity-arbitrage-compensation-plan-explained-9x16-1080p.mp4', d='4:46',
+   iso='PT4M46S', sec=286, o='v', by='mtg', poster='/parity/img/parity-arbitrage-compensation-plan-poster.webp', up='2026-12-19T17:00:00+02:00', anchor='#plan',
    t='The Compensation Plan', bar='Parity · The Compensation Plan',
-   name='Parity Arbitrage compensation plan explained: 9%, 4% and 2% on 3 levels, worked out with an example, and how to lead your team (4:40)',
+   name='Parity Arbitrage compensation plan explained: 9%, 4% and 2% on 3 levels, worked out with an example, and how to lead your team (4:46)',
    desc=("For builders: Parity's optional plan pays referral bonuses daily on 3 levels, 9%, 4% and 2% of the team's daily earnings, never of deposits, "
          "and commissions need a $1,000 trading balance. Worked out with Parity's own $100 example: 10 people, then 100, then 1,000; $90 + $400 + $2,000 "
          "= $2,490 a day from a team of 1,110. Then how to lead: show up to the Zoom calls and presentations with your team, never go to live events alone, "

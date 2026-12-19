@@ -53,6 +53,7 @@ add('bed', M, out_at, MG, ss=OUTRO[0], dur=OUTRO[1] - OUTRO[0], fin=0.75, fout=1
 fx = lambda name, at, g: add('fx', os.path.join(S, name), at, g)
 for d in TJ['papi']:                                          # Papi appears: a cartoon boing
     if d['name'] in ('bye',): fx('s_boing.mp3', d['at'] + 0.05, 0.22)
+    elif d['name'] == 'bed': pass                                 # he is asleep: no boing; the night has its own sounds below
     else: fx('s_boing.mp3', d['at'] + 0.05, 0.3)
 G = lambda k: C.get(k)
 POP = ['TEN0', 'OPT', 'DAILY', 'DEEP', 'NINE', 'FOUR', 'TWO', 'EARN', 'NEVER', 'HUND5', 'PNUM', 'LV1', 'TIMES6', 'LV2', 'TIMES8', 'LV3', 'TIMES9',
@@ -68,7 +69,11 @@ fx('s_sweep.mp3', C['K1110'] - 0.1, 0.16)                                       
 fx('s_swish.mp3', C['CANDLE'], 0.24)
 for i in range(10): fx('s_pop.mp3', C['LIGHT'] + 0.05 + i * 0.1, 0.07)                 # ten small flames
 fx('s_swish.mp3', C['TEACHING'] - 0.3, 0.22)                                             # recruiting is struck through
-fx('s_whoosh.mp3', C['P15'] - 0.35, 0.16); fx('s_beep.mp3', C['SLEEP'], 0.1)             # the night, the clock
+fx('s_whoosh.mp3', C['P15'] - 0.35, 0.16)                                                  # the night
+# version 3: the alarm rings on "can", he flips out of bed and lands, then types at his laptop until the call to action
+add('fx', os.path.join(S, 's_bell_raw.mp3'), C['ALARM'], 0.2, ss=0.0, dur=2.6, fin=0.02, fout=0.5)
+fx('s_whoosh.mp3', C['ALARM'] + 0.85, 0.26); fx('s_boing.mp3', C['ALARM'] + 1.8, 0.22)
+add('fx', os.path.join(S, 's_typing.mp3'), C['LAPTOP'] + 0.1, 0.22, ss=0.4, dur=C['CTA'] - 0.2 - C['LAPTOP'], fin=0.08, fout=0.3)
 # version 2: the leadership chapter
 for k in [f'LP{i}' for i in range(13)]: fx('s_whoosh.mp3', C[k] - 0.25, 0.18)
 for k in ('ZOOM', 'ALONE1', 'ALONE2', 'SIT', 'LEARNT', 'GROW', 'SUPPORT', 'TRAIN', 'ALWAYS', 'GOLIVE', 'EXPLAIN', 'HOWW', 'TEACHM', 'NOTHING', 'SOMETH',

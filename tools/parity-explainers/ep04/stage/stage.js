@@ -166,7 +166,8 @@ on('mh', C.P14 - .1, M_OUT, 'up'); on('m1', C.PACE - .45, null, 'left'); on('m2'
 on('mw', C.WHYB - .2, M_OUT, 'slam');
 // N: sleep on that
 const ECTA = C.CTA - .25;
-on('clock', C.P15 - .1, ECTA, 'pop'); on('n1', C.SLEEP - .1, ECTA, 'up'); on('n2', C.IFCAN - .1, ECTA, 'up');
+on('clock', C.P15 - .1, ECTA, 'pop'); on('n1', C.SLEEP - .1, C.LAPTOP - .15, 'up'); on('n2', C.IFCAN - .1, C.LAPTOP - .15, 'up');
+on('n3', C.LAPTOP + .1, ECTA, 'up'); on('n4', C.LAPTOP + .55, ECTA, 'slam');
 // end card: this cut's own call to action
 const HAS = k => k in TL.cue;
 const END = { mtg: ['Go to', 'mtgtribe.com/parity', 'and claim your place', HAS('URL') ? TL.cue.URL - .2 : 0, HAS('CLAIM') ? TL.cue.CLAIM : 0],
@@ -272,7 +273,9 @@ const CUT = { mindblown: SIDE, shades: SIDE, nod: SIDE, wiggle: SIDE, dance: SID
   pointup: { ...SIDE, flip: true },                            // MTG, 19 Dec 2026: Papi points AT what matters: his clip points up and left,
                                                                // so it is mirrored to point up and right, at the road and "Here it is."
   lapels: SIDE, zoomcall: SIDE, beckon: SIDE, shrug: SIDE, flex: SIDE, heart: SIDE, run: SIDE, yawn: SIDE,
-  build: { x: -30, y: 870, s: 620, m: 'side', sq: .37 },          // his building stays on screen: smaller, and the scene squeezes a little more
+  build: { x: -30, y: 870, s: 620, m: 'side', sq: .37 },
+  bed: { x: 150, y: 680, s: 780, m: 'scene' }, laptop: { x: 190, y: 690, s: 700, m: 'scene' },   // the night: asleep, the alarm, the flip, at work
+  leftpoint: { x: -182, y: 1082, s: 560, m: 'scene' },          // MTG: his LEFT hand, close to the gold button: the fingertip sits just under it          // his building stays on screen: smaller, and the scene squeezes a little more
   point: { x: -40, y: 1445, s: 520, m: 'scene', flip: true },   // mirrored: his finger points up and right, at the gold button (never off screen)
   bye: { x: 300, y: 1440, s: 480, m: 'scene' } };
 const PL = TL.papi.map(d => ({ ...d, card: CARDCLIP.has(d.name), n: Math.round(d.len * 24) }));
@@ -284,9 +287,9 @@ window.PAPI = PL;
 const pcard = $('pcard'), pcimg = $('pcimg'), pcut = $('pcut'), psimg = $('psimg'), pshadow = $('pshadow'), peek = $('peek'), peekimg = $('peekimg');
 const fpath = (n, f) => `papi-frames/${n}/${String(f).padStart(4, '0')}.webp`;
 let curC = '', curS = '';
-const LOOPR = { heart: [.15, 2.05], point: [1.2, 5.0] };   // point: he keeps pointing at the button, back and forth, until he waves;                           // his heart clip cuts to a close up of his hand at 2.1 s: its first part, back and forth
+const LOOPR = { heart: [.15, 2.05], point: [1.2, 5.0], leftpoint: [3.7, 5.0] };   // leftpoint: his two jabs at the button, then the arm held out   // point: he keeps pointing at the button, back and forth, until he waves;                           // his heart clip cuts to a close up of his hand at 2.1 s: its first part, back and forth
 function clipTime(d, t) {
-  let ct = t - d.at + (SKIP[d.name] || 0);
+  let ct = t - d.at + (d.skip != null ? d.skip : (SKIP[d.name] || 0));
   if (LOOPR[d.name]) { const [lo, hi] = LOOPR[d.name]; if (ct > hi) { const per = 2 * (hi - lo), r = (ct - hi) % per; ct = r < per / 2 ? hi - r : lo + (r - per / 2); } return ct; }
   const L = d.len - .05;
   if (ct > L && (d.name === 'bye' || d.name === 'dance' || d.name === 'shades' || d.name === 'watch')) { const per = 2 * (L - 2.2); const r = (ct - L) % per; ct = r < per / 2 ? L - r : 2.2 + (r - per / 2); }
@@ -422,7 +425,10 @@ function R(t) {
   // N: the night: stars twinkle, the clock's colon blinks
   $('night').style.opacity = nightA.toFixed(3);
   STARS.forEach(([s, ph, w]) => { s.style.opacity = (.35 + .65 * (.5 + .5 * Math.sin(t * w + ph))).toFixed(3); });
-  $('clk').textContent = Math.floor(t * 2) % 2 === 0 ? '2:47' : '2 47';
+  { const mm = t >= C.LAPTOP ? '48' : '47'; $('clk').textContent = Math.floor(t * 2) % 2 === 0 ? '2:' + mm : '2 ' + mm; }
+  const ring = t >= C.ALARM && t < C.ALARM + 2.6 ? 1 - prog(t, C.ALARM + 2.1, .5) : 0;   // the alarm rings: the clock shakes and glows
+  X.clock = ring > 0 ? `rotate(${(7 * ring * Math.sin(t * 70)).toFixed(2)}deg)` : '';
+  $('clock').style.boxShadow = `inset 0 0 0 4px #24324a,0 0 ${(60 + 80 * ring).toFixed(0)}px rgba(255,80,80,${(.25 + .5 * ring).toFixed(2)})`;
   X.n2 = `translateY(${(-4 * Math.abs(Math.sin(t * 2.2))).toFixed(1)}px)`;
   // flashes on the two big reveals
   const fl1 = t >= C.K1110 ? .22 * (1 - prog(t, C.K1110, .35)) : 0, fl2 = t >= C.THATS ? .28 * (1 - prog(t, C.THATS, .4)) : 0;

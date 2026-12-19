@@ -303,18 +303,28 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   **Episode 4, "The Compensation Plan" for builders (19 Dec 2026; MTG: "make someone sweat ... hard to even go to bed after watching it"), then
   version 2 the same day** (MTG: "teach them some few leadership skills ... Zoom calls ... live events ... do not go alone ... lead by an example ...
   go live on TikTok ... 10 strong leaders ... sick and tired of being sick and tired ... Puppy ... congruent with the script ... exactly when he says
-  it ... let him dance when something ... is actually making him dance ... If it has to be 5 minutes long, so be it"): 4:39 his cut, 4:37 neutral,
-  4:40 his page; MTG's example at Parity's own $100 number ($90 + $400 + $2,000 = $2,490 a day from a team of 1,110), always "an example, not a
+  it ... let him dance when something ... is actually making him dance ... If it has to be 5 minutes long, so be it"): 4:44 his cut, 4:43 neutral,
+  4:46 his page (version 3); MTG's example at Parity's own $100 number ($90 + $400 + $2,000 = $2,490 a day from a team of 1,110), always "an example, not a
   promise", then the leadership chapter. Not for TikTok (pay-plan words). **Papi's rule from now on, every video: each reaction answers the exact
   words it sits on** (a hard hat and a serious point at a building on "builders build", never a dance there). Files
   `parity/media/parity-arbitrage-compensation-plan{-mtg,,-explained}-9x16*.mp4`, the page card in #plan ("See It In Numbers") and
   /parity/videos/compensation-plan/ are **live since 19 Dec 2026** (MTG: "Yes, put it live"; his page plays the page cut, builders' copies the
-  neutral 4:37). Kit `tools/parity-explainers/ep04/`, README "Episode 4".
+  neutral 4:43). Kit `tools/parity-explainers/ep04/`, README "Episode 4".
   **MTG's two corrections on version 2 (19 Dec 2026, "When I tell you something, just stick to that thing and just keep doing that thing until I
   tell you to change"):** (1) **a video for his page is reviewed as his page sees it:** send him the page cut (`-explained-` here: "Tap any gold Join
   button", Join Parity Now, never his address), never the social cut with mtgtribe.com/parity; the address belongs only on the cuts for his socials.
-  (2) **Papi points AT the call to action**, never away from it or off screen: his `point` clip points up and left, so it is mirrored (`flip` in
-  stage.js `CUT`) and placed under the end card's text, finger toward the gold button; the same on "Here it is." Check every pointing moment.
+  (2) **Papi points AT the call to action with his LEFT hand, close to the button** (MTG, 19 Dec 2026, the same evening: "He must use his left hand
+  because his left hand will be closer and points directly into the gold CTA button. So each and every single video that features Papi ... when the
+  call to action line is playing, he must be pointing with his left hand towards and closer to the CTA button"): the `leftpoint` clip (his left arm
+  up toward the top right, `pv3` in the work folder), placed at the bottom left of the end card with his fingertip just under the gold button, from
+  the moment the button appears to the last frame (two jabs, then the arm held out); the end card's left 👉 is hidden and the lines under the button
+  sit to his right (`#stage #end .who/.min/.risk`, left 340). Done in the Why Now and compensation plan videos; every new Papi video does the same.
+  (3) **Papi acts every line he appears on, with absolute precision** (MTG, the same evening: "He mustn't just show up for the sake of showing up, but
+  he must play a huge role whenever he shows up ... He can't be sleeping while he is standing"): plan each reaction from its words first, make the
+  clip that shows exactly that, and look at every reaction against its line before rendering. Version 3 of the compensation plan: on "Sleep on that.
+  If you can." he sleeps in his bed, the alarm rings on "can", he flips out of bed, then works at his laptop ("Wide awake. Time to build.", 2:48 AM)
+  before the call to action (4:44 his cut, 4:43 neutral, 4:46 his page). Why Now: a gaze over a huge crowd on "from a few packed stadiums, to a whole
+  city", a chef tasting on "like a chef tasting the dish". The game video is excluded (MTG: "That one is perfect. Don't mess with that one").
   **"Everybody Sees The Game" video (MTG, 18 Dec 2026: "converted into a video, no need to use my voice ... no need for my theme music ...
   make the viewer feel like they are seeing real action, live and in person!"):** 36.3 s, 9:16, neutral (no voice, no MTG), from Parity's own
   picture: AI key frames and shots (Kling 4.5 for the ball, HeyGen Video 1 for the crowd), the freeze on the music's silence, the price boards,
@@ -369,6 +379,24 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   mtglegacyai/parity-page (placeholder copy, its link preview set for the friend's GitHub Pages address) was created and filled from the session;
   the session's GitHub proxy refuses ownership transfers, collaborator invites and settings changes, so MTG transfers it himself
   (Settings, Danger Zone, Transfer ownership). Demo of that exact copy: preview.mtgtribe.com/parity-copy-demo/ (removed by the next full preview sync).
+- **Parity roadmap watch: keep the page and the videos current as the dates pass (MTG, 19 Dec 2026: "keep all of those in your memory, so that when
+  they come and pass, you can automatically update the videos to stay green, to stay relevant, and update the content on my website ... It mustn't talk
+  about the events that already came and gone, unless ... referring to them as the moments that were exciting ... you must notify me before you put
+  anything live").** When a date passes: prepare the update on a branch and the private preview, ask MTG for news, photos or videos from the event,
+  and publish only after his OK. Scheduled reminders fire into this project's session on 25 Jan 2027 and 16 Feb 2027.
+  1. **Parity Panama Leaders Summit, Panama City, 22 to 24 Jan 2027** (for qualifying members). On the page: the #now timeline (`<li>` "22 To 24 Jan
+     2027", build.py), FAQ "When does Parity launch?", llms.txt ("Timeline: ... summit ... 22 to 24 January 2027"), the Why Now video (episode 3: "Next:
+     the Parity Panama Leaders Summit in January, for qualifying members.", its moment "The Panama Leaders Summit and the launch" and its video page
+     /parity/videos/founder-ceo-jd-osorio/, `VIDEOS['whynow']` transcript), its KEYWORDS and tags. After it: past tense or "a moment that took Parity
+     further", with MTG's material.
+  2. **End of pre-launch and the official launch, about 15 Feb 2027.** On the page: the hero tag "Pre-Launch · By Invitation", "Parity is still in
+     pre-launch" (#now), the #now timeline ("Now: Pre-Launch, $1,000 To Start", "About 15 Feb 2027: Official Launch (Expected)"), FAQ "When does Parity
+     launch?", the Organization and WebPage structured data ("in pre-launch until about 15 February 2027"), llms.txt, the Why Now video ("Which brings
+     us to now: pre-launch ... Then the official launch, expected around mid February"; a re-voice of those lines in Leo's voice, like `reparity.py`).
+  3. **The minimum to start, $1,000, "expected to rise to $5,000 to $10,000"** (`MIN`, `RISE`, `RISE_PILL`; no date): on MTG's word that it changed,
+     update every place they feed (hero tile, Why Now, step 3, FAQ, last card, social preview, the Why Now video's lines on the minimum, the
+     compensation plan video's "fund your account with at least one thousand dollars" and its end card, the eligibility card `ELIG`).
+  The game video ("Everybody Sees The Game") stays as it is (MTG: "That one is perfect. Don't mess with that one").
 - **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,

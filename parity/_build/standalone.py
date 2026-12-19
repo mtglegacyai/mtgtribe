@@ -118,6 +118,11 @@ s = sub(s, 'what-is-a-prediction-market-parity-arbitrage-9x16', 'parity-what-is-
 s = sub(s, 'Watch This First (3:02)', 'Watch This First (2:56)', 1)
 s = sub(s, 'What Is A Prediction Market? (3:02)', 'What Is A Prediction Market? (2:56)', 1)
 s = sub(s, '"d":"3:02"', '"d":"2:56"', 1)
+# explainer 2, How Parity Finds The Gap: MTG's page plays its own cut (3:01, "tap any gold Join button"); every copy plays the neutral cut (2:57,
+# "Ask the person who shared this video to show you"), the same take
+s = sub(s, 'parity-arbitrage-how-parity-finds-the-gap-9x16', 'parity-how-parity-finds-the-gap-story-9x16')
+s = sub(s, 'Then: How Parity Finds The Gap (3:01)', 'Then: How Parity Finds The Gap (2:57)', 1)
+s = sub(s, '"d":"3:01"', '"d":"2:57"', 1)
 
 # the video pages (mtgtribe.com/parity/videos/) are MTG's own: the copy is one page, so the footer's links to them go
 s = rsub(s, r'<p class="vids">.*?</p>', '', 1)
@@ -191,7 +196,7 @@ open(os.path.join(OUT, '.nojekyll'), 'w').write('')
 P = lambda *a: os.path.join(REPO, *a)
 for f in ['parity-arbitrage-explained-cover-640.webp', 'parity-arbitrage-explained-cover-768.webp', 'parity-arbitrage-explained-cover-960.webp',
           'parity-arbitrage-explained-cover-1280.webp', 'parity-arbitrage-2fa-setup-poster.webp', 'parity-arbitrage-everybody-sees-the-game-cover-640.webp', 'parity-arbitrage-everybody-sees-the-game-cover-768.webp',
-          'parity-arbitrage-everybody-sees-the-game-cover-960.webp', 'parity-arbitrage-everybody-sees-the-game-cover-1280.webp', 'parity-arbitrage-everybody-sees-the-game-poster.webp', 'what-is-a-prediction-market-parity-arbitrage-poster.webp', 'parity-arbitrage-why-now-founder-ceo-jd-osorio-poster.webp', 'parity-arbitrage-founder-ceo-jd-osorio-96.webp', 'parity-arbitrage-founder-ceo-jd-osorio-192.webp', 'app-192.png', 'app-512.png', 'app-maskable-512.png', 'app-apple-180.png']:
+          'parity-arbitrage-everybody-sees-the-game-cover-960.webp', 'parity-arbitrage-everybody-sees-the-game-cover-1280.webp', 'parity-arbitrage-everybody-sees-the-game-poster.webp', 'what-is-a-prediction-market-parity-arbitrage-poster.webp', 'parity-arbitrage-why-now-founder-ceo-jd-osorio-poster.webp', 'parity-arbitrage-how-parity-finds-the-gap-poster.webp', 'parity-arbitrage-founder-ceo-jd-osorio-96.webp', 'parity-arbitrage-founder-ceo-jd-osorio-192.webp', 'app-192.png', 'app-512.png', 'app-maskable-512.png', 'app-apple-180.png']:
     shutil.copy2(P('parity', 'img', f), os.path.join(OUT, 'img', f))
 shutil.copy2(P('parity', 'img', 'parity-proof-neutral-poster.webp'), os.path.join(OUT, 'img', 'parity-arbitrage-proof-of-payment-poster.webp'))
 for f, src in [('parity-arbitrage-explained.mp4', None), ('parity-arbitrage-explained-1080p.mp4', None), ('parity-arbitrage-2fa-setup-google-authenticator.mp4', None),
@@ -201,6 +206,8 @@ for f, src in [('parity-arbitrage-explained.mp4', None), ('parity-arbitrage-expl
                ('parity-everybody-sees-the-game-story-9x16-1080p.mp4', 'parity-everybody-sees-the-game-9x16.mp4'),
                ('parity-what-is-a-prediction-market-story-9x16.mp4', 'parity-what-is-a-prediction-market-9x16-720p.mp4'),
                ('parity-what-is-a-prediction-market-story-9x16-1080p.mp4', 'parity-what-is-a-prediction-market-9x16.mp4'),
+               ('parity-how-parity-finds-the-gap-story-9x16.mp4', 'parity-how-parity-finds-the-gap-9x16-720p.mp4'),
+               ('parity-how-parity-finds-the-gap-story-9x16-1080p.mp4', 'parity-how-parity-finds-the-gap-9x16.mp4'),
                ('parity-arbitrage-why-now-founder-ceo-jd-osorio-9x16.mp4', None), ('parity-arbitrage-why-now-founder-ceo-jd-osorio-9x16-1080p.mp4', None)]:
     shutil.copy2(P('parity', 'media', src or f), os.path.join(OUT, 'media', f))
 shutil.copy2(P('prenet', 'fonts', 'manrope-latin.woff2'), os.path.join(OUT, 'fonts', 'manrope-latin.woff2'))

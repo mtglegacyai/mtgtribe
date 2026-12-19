@@ -169,3 +169,15 @@ early-bird pricing.
 one Leo request, then a second Leo request on 19 Dec 2026 for the corrected Parity (MTG; the take is `voice-take.wav`, the first one kept as
 `v1/`). Build: `ep03/gen_tl.py WORK`, `ep03/mix.py WORK site`, `ep03/render.js`; QA: the mix against the script word by word, frames every
 2.5 s, then the page's player and sideways checks.
+
+## Parity said the new way in the older videos (19 Dec 2026, `reparity.py`)
+
+MTG: "Yes, revoice them and publish" (explainers 1 and 2 and the game video, after the Why Now fix). Re-rendering would have changed every
+cue, so only the sentences where Leo says Parity were replaced: one Leo request with each of those paragraphs, the same delivery tags,
+`<pron ipa="/ˈpærɪti/">Parity</pron>`; a second request with three takes each of the two lines first heard as "parody" (the clearest
+chosen). `reparity.py NEW_DIR OUT_DIR` cuts each old sentence from its first sound to where its last word really ends (HeyGen's delivery
+tags are timed like words: they are skipped as neighbours), fits the new one to the exact length with Rubber Band (0.92 to 1.11),
+matches its level and joins it in the silence (a 30 ms crossfade where the old take keeps sounding). Then each cut's own `mix.py` on a
+copy of its work folder, and ffmpeg puts the new soundtrack into every published file with the picture copied (in sync to the
+millisecond). Checked: every changed passage transcribed in the final mixes. Note: a quickly spoken "slash Parity" in an address
+line flips between "parity" and "parody" in the transcriber whatever the take; it is the approved pronunciation and the address is on screen.

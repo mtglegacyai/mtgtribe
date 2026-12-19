@@ -22,7 +22,6 @@ mark('hmk', 58, 'h'); mark('pmkm', 170, 'p'); mark('emk', 260, 'e');
 
 /* ---------- variant texts ---------- */
 if (VAR !== 'mtg') $('addr').style.display = 'none';
-if (VAR === 'tiktok') $('ectat').textContent = 'Link In Bio';
 if (VAR === 'neutral') {
   $('elead').textContent = 'Ask the person who shared this video:';
   $('ectat').textContent = 'Show Me, Step By Step';

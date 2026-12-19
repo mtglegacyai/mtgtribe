@@ -36,6 +36,7 @@ CTA_PARAS = [  # MTG's own page only (18 Dec 2026: "put my URL ... on the CTA bu
     'Go to MTG tribe dot com slash Parity, and claim your place today!',
 ]
 VARIANT = os.environ.get('VARIANT', '')            # '' = the neutral cut for everyone; 'mtg' = MTG's own, his address and the spoken call to action;
+if VARIANT == 'tiktok': sys.exit("retired: never 'Link in bio' (MTG, 19 Dec 2026); TikTok gets VARIANT=mtg")
                                                    # 'tiktok' = MTG's own without his address (Link In Bio), for TikTok
 
 # Where the voice really stops. HeyGen's end time for the last word before a pause runs 0.2 to 0.6 s early (it marks "mar" of

@@ -49,6 +49,8 @@ vertical video looks much better"):** `parity-everybody-sees-the-game-mtg-9x16-1
 pop-up phone from the same laptop thumbnail, `-mtg-9x16.mp4` is its 720p for phones; also for Reels, Shorts, Facebook, WhatsApp and Telegram status) and `parity-everybody-sees-the-game-tiktok-9x16.mp4` (`VARIANT=tiktok`, 1:51): TikTok's rules
 (`tools/prenet-shorts/README.md`: "links only as 'link in bio'", in the voice and on screen), so the spoken address is left out (the voice ends
 on "Your invitation is waiting!") and the button reads **Link In Bio**, the same four fingers around it. No new credits.
+**Retired 19 Dec 2026** (MTG: "Never use 'Link in bio' CTA ever again on any of my videos. Always use the given website address"): TikTok gets
+MTG's own vertical cut, and `VARIANT=tiktok` stops with a note.
 
 ## Leo's voice (MTG, 18 Dec 2026: "Swap the commentator voice with Leo voice, the voice we used for Bitcoin Wealth Leo character")
 

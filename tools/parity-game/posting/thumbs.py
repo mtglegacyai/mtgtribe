@@ -1,6 +1,6 @@
 """The six posting thumbnails for "Everybody Sees The Game" (MTG, 18 Dec 2026: "Create the posting pack for the TikTok cut"), in his order:
 python3 tools/parity-game/posting/thumbs.py WORK
-1 TikTok cover 9:16 (no address and no money words on screen: his TikTok rule), 2 Pinterest pin 2:3 (1000 x 1500), 3 Facebook Reels cover 9:16,
+1 TikTok cover 9:16 (his address, like every cover: never "link in bio", MTG 19 Dec 2026), 2 Pinterest pin 2:3 (1000 x 1500), 3 Facebook Reels cover 9:16,
 4 Telegram status 9:16, 5 Instagram Reels cover 9:16 (the 3:4 grid middle, y 240 to 1680, holds everything that matters), 6 YouTube thumbnail 16:9.
 WORK holds the key frames (khoop.png, krelax.png, kwide-a.png; private bucket prenet-media, parity-game/keys). Writes into this folder.
 No em or en dashes."""
@@ -99,7 +99,7 @@ def shoot(body, w, h, name):
         q -= 4
     print(name, w, 'x', h, os.path.getsize(out) // 1024, 'KB')
 
-shoot(tall(False), 1080, 1920, 'Parity-Game-1-TikTok-cover-9x16')
+shoot(tall(True), 1080, 1920, 'Parity-Game-1-TikTok-cover-9x16')
 shoot(pin(), 1000, 1500, 'Parity-Game-2-Pinterest-pin-2x3')
 shoot(tall(True), 1080, 1920, 'Parity-Game-3-Facebook-Reels-cover-9x16')
 shoot(tall(True), 1080, 1920, 'Parity-Game-4-Telegram-status-9x16')

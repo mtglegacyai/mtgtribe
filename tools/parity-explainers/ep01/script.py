@@ -5,7 +5,8 @@ Do not use my voice.")
 
 One Leo request plus one short retake (paragraph 3, fix3.wav/.json: in the first take "YES, and NO." was heard as
 "yes and oh", the n of "no" ran into "and"; "YES, or NO." is clear) (HeyGen "Leo deep (MTG mascot lion)", no pitch shift, word timestamps). PARAS: (tag, text). The last three paragraphs are the
-three calls to action, one per cut: MTG's own (his address), the neutral one (builders' copies), TikTok (link in bio). Each cut keeps one.
+three calls to action: MTG's own (his address; TikTok gets this cut too), the neutral one (builders' copies), and a link-in-bio line that is
+never used (MTG, 19 Dec 2026: "Never use 'Link in bio' CTA ever again on any of my videos. Always use the given website address.").
 Facts (checked 19 Dec 2026): Iowa Electronic Markets, University of Iowa, 1988, election markets that often beat the polls (Berg, Nelson and
 Rietz 2008: closer than the polls about three times in four); Kalshi, a CFTC-regulated US exchange; Polymarket, built on a blockchain (Polygon,
 USDC); Kalshi plus Polymarket traded about $50.6 billion in July 2026 alone (Artemis data, reported 3 Aug 2026), so "tens of billions every month"."""
@@ -33,7 +34,7 @@ PARAS = [
     ('warm', 'Want to see how Parity finds the gaps? Ask the person who shared this video to show you, step by step.'),            # neutral
     ('warm', "Want to see how Parity finds the gaps? It's all explained, step by step, at the link in bio."),                      # TikTok
 ]
-CTA = {'mtg': 19, 'neutral': 20, 'tiktok': 21}
+CTA = {'mtg': 19, 'neutral': 20}        # paragraph 21 (link in bio) is retired: never a cut of its own
 IPA = {'Parity': '/ˈpærɪtʰiː/', 'Kalshi': '/ˈkɑːlʃi/'}
 import re
 def tts_text():

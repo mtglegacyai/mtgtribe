@@ -267,9 +267,9 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   proposed order): `tools/parity/material/README.md`.
   **Parity explainers are in Leo's voice since 19 Dec 2026** (MTG: "use this Leo voice to make these explainer videos, educational videos about
   prediction market, about parity arbitrage ... do not use my theme music. Do not use my voice"): HeyGen Leo `4ec6a65bf38040b680767204ad759374`,
-  music from HeyGen's catalog, three cuts per episode (his address mtgtribe.com/parity; neutral for builders' copies; TikTok, Link In Bio), educational,
+  music from HeyGen's catalog, two cuts per episode (his address mtgtribe.com/parity, which TikTok gets too; neutral for builders' copies), educational,
   a calm call to action ("Learn first, then decide."). Episode 1 "What Is A Prediction Market?" (2:58, 9:16, made 19 Dec 2026, waits for his OK):
-  `parity/media/parity-what-is-a-prediction-market{-mtg,,-tiktok}-9x16.mp4`, kit and the series rules in `tools/parity-explainers/README.md`.
+  `parity/media/parity-what-is-a-prediction-market{-mtg,}-9x16.mp4`, kit and the series rules in `tools/parity-explainers/README.md`.
   **"Everybody Sees The Game" video (MTG, 18 Dec 2026: "converted into a video, no need to use my voice ... no need for my theme music ...
   make the viewer feel like they are seeing real action, live and in person!"):** 36.3 s, 9:16, neutral (no voice, no MTG), from Parity's own
   picture: AI key frames and shots (Kling 4.5 for the ball, HeyGen Video 1 for the crowd), the freeze on the music's silence, the price boards,
@@ -292,7 +292,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   horizontal video with the [vertical one], leave the thumbnail as is, the vertical video looks much better"; he attached the neutral 9:16, compressed
   by his phone: his own vertical cut at full quality went live instead, the swap offered): the laptop thumbnail stays, play opens the pop-up phone
   (`parity/media/parity-everybody-sees-the-game-mtg-9x16.mp4` 720p, `-mtg-9x16-1080p.mp4`, poster `parity/img/parity-game-poster.webp`). Also for his
-  Reels, Shorts, Facebook and statuses; `-tiktok-9x16.mp4` is the TikTok cut (no address said or shown, the button reads Link In Bio, his TikTok rule).
+  Reels, Shorts, Facebook, statuses and TikTok (the Link In Bio TikTok cut was retired on 19 Dec 2026: see "Never Link In Bio" below).
   **The commentator is Leo since 18 Dec 2026** (MTG: "Swap the commentator voice with Leo voice, the voice we used for Bitcoin Wealth Leo character",
   then "Approved, put Leo's version live"): HeyGen "Leo deep (MTG mascot lion)" `4ec6a65bf38040b680767204ad759374`, the same script; his page plays
   `parity-everybody-sees-the-game-leo-9x16*.mp4` (2:02). For this video Leo's voice replaces MTG Master Voice V3 at MTG's own request; everything
@@ -833,8 +833,13 @@ How to buy Canton Coin, step by step:
   title, description with search keywords, destination link). Reference: tools/prenet-official-posts/three-people/.
 - **TikTok must not delete his videos (MTG, 9 Dec 2026, after TikTok removed a ClickBaitPays short):** TikTok cuts and captions carry no
   earning or income words, no "paid to view ads", no recruiting or pay-plan language (referrals, downline, spillover, Matrix, Binary,
-  Unilevel), no #MLM or #NetworkMarketing, links only as "link in bio". Every video is new (no repeated angle or hook) and teases toward
+  Unilevel), no #MLM or #NetworkMarketing. Every video is new (no repeated angle or hook) and teases toward
   the website. Details: `tools/prenet-shorts/README.md`, "Standing rules".
+- **Never "Link in bio" (MTG, 19 Dec 2026: "Never use 'Link in bio' CTA ever again on any of my videos. Always use the given website
+  address. Got it?"):** every video's call to action, in the voice, on the button and on the cover, names the page's own address
+  (mtgtribe.com/parity, mtgtribe.com/prenet, ...), on every platform, TikTok and Instagram included, and so does every caption (👉 and the
+  address). There is no separate Link In Bio cut any more: TikTok gets MTG's own cut with his address. It replaces the old "links only as
+  'link in bio'" TikTok rule; the rest of that rule (no earning, income or recruiting words) stays.
 - **Hashtags are search terms real people type, never made-up mood tags (MTG, 16 Dec 2026: "the hashtags that you give me are actually stupid
   ... pre-launch, get in early, online community, Zoom live, future tech, MTG tribe ... Do you think that there are people who are searching for
   that? ... don't give me these stupid hashtags ever again"):** every hashtag must be something a person would actually search for the video's

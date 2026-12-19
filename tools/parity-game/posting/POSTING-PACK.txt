@@ -1,13 +1,12 @@
 PARITY: "EVERYBODY SEES THE GAME" (Leo's voice)  POSTING PACK, in MTG's order  (18 Dec 2026)
 Videos (parity/media/):
-- TikTok: parity-everybody-sees-the-game-tiktok-9x16.mp4 (1:58; no address said or shown, the button reads Link In Bio: his TikTok rule)
-- Pinterest, Facebook, Telegram status, Instagram, YouTube Shorts: parity-everybody-sees-the-game-leo-9x16-1080p.mp4 (2:02, ends on mtgtribe.com/parity)
+- TikTok, Pinterest, Facebook, Telegram status, Instagram, YouTube Shorts: parity-everybody-sees-the-game-leo-9x16-1080p.mp4 (2:02, ends on mtgtribe.com/parity)
 - YouTube video: parity-everybody-sees-the-game-mtg-1080p.mp4 (16:9, 2:02)
 Thumbnails: tools/parity-game/posting/Parity-Game-1 to 6 (thumbs.py). Links carry ?utm_source=<platform>&utm_medium=...&utm_campaign=everybody_sees_the_game.
-Never on any platform: Parity's returns, rates or yields, income promises. TikTok: no money or earning words, no recruiting words, links only as "link in bio".
+Never on any platform: Parity's returns, rates or yields, income promises. Never "link in bio" (MTG, 19 Dec 2026: always the website address). TikTok: no money or earning words, no recruiting words.
 
 ==================================================================
-1. TIKTOK  (thumbnail 1, "Link in bio"; the TikTok cut)
+1. TIKTOK  (thumbnail 1; the 9:16 cut with mtgtribe.com/parity)
 ==================================================================
 HOOK (first line of the caption):
 Everybody watched the ball. Nobody watched the prices. 👀🏀
@@ -26,7 +25,9 @@ But on prediction markets, the same shot can be priced differently on two platfo
 Watch to the end, then tell me: did you see the market? 👇
 
 CTA:
-The full story, and how it works: link in bio 🔗
+The full story, and how it works:
+
+👉 mtgtribe.com/parity
 
 Let's Get This Crypto! 💪
 
@@ -143,8 +144,9 @@ That's the gap, and it can close in milliseconds. ⚡
 Save this, and send it to the friend who only ever watches the score 📲
 
 CTA:
-See how Parity works: link in bio 🔗
-(mtgtribe.com/parity)
+See how Parity works, step by step:
+
+👉 mtgtribe.com/parity
 
 Let's Get This Crypto! 💪
 

@@ -7,13 +7,15 @@ being pushy or salesy ... the same Leo voice ... do not use my theme music. Do n
 
 So every Parity explainer: HeyGen **Leo deep (MTG mascot lion)** `4ec6a65bf38040b680767204ad759374` (no pitch shift, delivery tags, word
 timestamps), never MTG Master Voice V3, never his theme song, name, signature, photo or socials in the voice. Music from HeyGen's catalog.
-Three cuts from one take: **mtg** (his address, mtgtribe.com/parity, said and on the button, a small address pill in the header), **neutral**
-(builders' copies: "Ask the person who shared this video to show you, step by step"), **tiktok** (TikTok's rules: no address, Link In Bio).
+Two cuts from one take: **mtg** (his address, mtgtribe.com/parity, said and on the button, a small address pill in the header; for every
+platform, TikTok included) and **neutral** (builders' copies: "Ask the person who shared this video to show you, step by step").
+**Never "Link in bio"** (MTG, 19 Dec 2026: "Never use 'Link in bio' CTA ever again on any of my videos. Always use the given website address"):
+the TikTok cut made that morning was retired the same day.
 Honest and calm: no returns, no income, the risk line on the end card; facts checked the day they are written (sources in each `script.py`).
 
 ## Episode 1: What Is A Prediction Market? (`ep01/`, 19 Dec 2026)
 
-2:58 (mtg), 2:56 (neutral and TikTok), 9:16, 1080x1920. The picture: one focal point at a time, on the word that names it.
+2:58 (mtg, every platform), 2:56 (neutral), 9:16, 1080x1920. The picture: one focal point at a time, on the word that names it.
 
 | Narration | Picture |
 |---|---|
@@ -41,7 +43,7 @@ WORK is a folder outside the repo with `voice-raw.json` and `voice-take.wav` (th
 music `m_2143f.wav` and the effects). The takes and the music are kept privately in R2 (`prenet-media/parity-explainers/ep01/`).
 
 1. `python3 ep01/script.py tts` prints the text for the voice request (IPA for Kalshi and Parity).
-2. `python3 ep01/gen_tl.py WORK mtg|neutral|tiktok`: the timeline (cues on words, captions). Every word in full: each paragraph is cut where
+2. `python3 ep01/gen_tl.py WORK mtg|neutral`: the timeline (cues on words, captions). Every word in full: each paragraph is cut where
    the take really goes quiet, never on HeyGen's end time.
 3. `python3 ep01/mix.py WORK VARIANT` (`STEMS=1` also writes the voice and the bed alone): -15 LUFS, true peak -1; Leo 14 to 18 dB above
    the music, which ducks under him and plays to the last frame.

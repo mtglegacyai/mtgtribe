@@ -129,7 +129,7 @@
   const FG = [...ED.querySelectorAll('.fg')].map(el => ({ el, d: { up: [0, 1], dn: [0, -1], lt: [1, 0], rt: [-1, 0] }[el.classList[1]] }));   // each one's way to the button
   if (OWN) {                                        // MTG, 18 Dec 2026: "put my URL mtgtribe.com/parity ... on the CTA button"
     ED.classList.add('mtg'); if (FM.endWide) ED.classList.add('wide');   // 16:9: the landscape card (stage.html), not the tall one scaled down
-    ED.querySelector('.cta').lastChild.textContent = VARIANT === 'tiktok' ? 'Link In Bio' : 'mtgtribe.com/parity';
+    ED.querySelector('.cta').lastChild.textContent = 'mtgtribe.com/parity';   // never 'Link In Bio' (MTG, 19 Dec 2026)
     ED.querySelector('.who').textContent = 'Claim your invitation today';
   }
 

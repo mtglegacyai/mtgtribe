@@ -472,10 +472,10 @@
     "pct_circ": 6.6,
     "who": "Team, investors, ecosystem, DAO (DefiLlama shows 144.7 million)"
    },
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 0.2001,
+   "ath_date": "2025-01-17",
+   "atl": 0.00215,
+   "atl_date": "2026-08-14",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/solv-protocol",
@@ -509,10 +509,10 @@
     "pct_circ": 0.9,
     "who": "Core contributors"
    },
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 0.2782,
+   "ath_date": "2024-04-30",
+   "atl": 0.00202,
+   "atl_date": "2026-12-05",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/renzo",
@@ -546,10 +546,10 @@
     "pct_circ": 4.2,
     "who": "Strategic investors"
    },
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 1.36,
+   "ath_date": "2025-07-29",
+   "atl": 0.0177,
+   "atl_date": "2026-12-05",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/treehouse",
@@ -583,10 +583,10 @@
     "pct_circ": 1.7,
     "who": "Community, strategic participants, contributors"
    },
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 17.0,
+   "ath_date": "2024-12-10",
+   "atl": 0.0234,
+   "atl_date": "2026-12-05",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/magic-eden",
@@ -616,10 +616,10 @@
    "vesting": "About 72% unlocked. Contributors, early backers and ecosystem unlock weekly into 2028",
    "next_unlock": null,
    "next_unlock_note": "No single date: about 26 million PLUME unlock every week",
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 0.2475,
+   "ath_date": "2025-03-19",
+   "atl": 0.00731,
+   "atl_date": "2026-12-16",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/plume",
@@ -649,10 +649,10 @@
    "vesting": "Team and early backers: 25% at the Apr 2026 cliff, then linear to Apr 2028. Foundation linear to Apr 2028",
    "next_unlock": null,
    "next_unlock_note": "No single date: linear unlocks every day until Apr 2028",
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 0.6641,
+   "ath_date": "2025-07-10",
+   "atl": 0.0281,
+   "atl_date": "2026-12-05",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/hyperlane",
@@ -686,10 +686,10 @@
     "pct_circ": 4.8,
     "who": "Node staking, early investors, team"
    },
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 1.02,
+   "ath_date": "2025-10-17",
+   "atl": 0.041,
+   "atl_date": "2026-12-05",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/zerobase",
@@ -723,10 +723,10 @@
     "pct_circ": 12.9,
     "who": "Community and ecosystem, Foundation"
    },
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 3.39,
+   "ath_date": "2025-05-05",
+   "atl": 0.0282,
+   "atl_date": "2026-12-05",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/solayer",
@@ -760,10 +760,10 @@
     "pct_circ": 4.57,
     "who": "Ecosystem 88.9 million, investors 69.4 million, team 69.4 million"
    },
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 1.68,
+   "ath_date": "2025-09-27",
+   "atl": 0.0219,
+   "atl_date": "2026-12-11",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/plasma",
@@ -797,10 +797,10 @@
     "pct_circ": 3.46,
     "who": "Ecosystem, early backers, core contributors, protocol development, community"
    },
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 0.8971,
+   "ath_date": "2025-03-24",
+   "atl": 0.0274,
+   "atl_date": "2026-08-01",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/nillion",
@@ -830,10 +830,10 @@
    "vesting": "Investors and contributors vest linearly to about mid 2028, ecosystem to about end 2029. About 23.7 million LA unlock monthly",
    "next_unlock": null,
    "next_unlock_note": "No single date: about 23.7 million LA unlock every month",
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 1.72,
+   "ath_date": "2025-06-05",
+   "atl": 0.025,
+   "atl_date": "2026-12-05",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/lagrange",
@@ -867,10 +867,10 @@
     "pct_circ": 1.57,
     "who": "Early contributors 66.6 million, investors 60.4 million"
    },
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 4.41,
+   "ath_date": "2024-02-20",
+   "atl": 0.0222,
+   "atl_date": "2026-08-18",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/starknet",
@@ -880,7 +880,7 @@
   {
    "sym": "SEI",
    "name": "Sei",
-   "coingecko_id": "sei",
+   "coingecko_id": "sei-network",
    "list": "ruled_out",
    "max_supply": 10000000000,
    "total_supply": 9262000000,
@@ -911,12 +911,13 @@
    "sources": [
     "https://www.coingecko.com/en/coins/sei",
     "https://defillama.com/unlocks/sei"
-   ]
+   ],
+   "coingecko_id_alt": "sei"
   },
   {
    "sym": "S",
    "name": "Sonic",
-   "coingecko_id": "sonic",
+   "coingecko_id": "sonic-3",
    "list": "ruled_out",
    "max_supply": null,
    "total_supply": 4615000000,
@@ -943,7 +944,8 @@
    "sources": [
     "https://www.coingecko.com/en/coins/sonic",
     "https://docs.soniclabs.com/sonic/s-token"
-   ]
+   ],
+   "coingecko_id_alt": "sonic"
   },
   {
    "sym": "ZK",
@@ -971,10 +973,10 @@
     "pct_circ": 1.52,
     "who": "Investors 89.3 million, Matter Labs team 83.8 million"
    },
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 0.321,
+   "ath_date": "2024-06-17",
+   "atl": 0.00453,
+   "atl_date": "2026-12-05",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/zksync",
@@ -1003,10 +1005,10 @@
    "vesting": "About 16% of supply still locked, vesting linearly into 2029. Major investor locks ended by Nov 2025",
    "next_unlock": null,
    "next_unlock_note": "No single date: remaining tokens vest linearly",
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 2.6,
+   "ath_date": "2024-11-08",
+   "atl": 0.00574,
+   "atl_date": "2026-12-18",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/drift-protocol",
@@ -1035,10 +1037,10 @@
    "vesting": "About 72% of max supply not yet circulating. Vesting runs into 2028",
    "next_unlock": null,
    "next_unlock_note": "No dated unlock found",
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 3.8,
+   "ath_date": "2024-06-05",
+   "atl": 0.0396,
+   "atl_date": "2026-12-11",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/taiko",
@@ -1071,10 +1073,10 @@
     "pct_circ": 2.47,
     "who": "Private investors 84.7 million, team 41.7 million, advisors 9.7 million"
    },
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 0.1661,
+   "ath_date": "2025-04-12",
+   "atl": 0.00425,
+   "atl_date": "2026-12-16",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/babylon",
@@ -1108,10 +1110,10 @@
     "pct_circ": 3.5,
     "who": "Ecosystem, early backers, community, core team"
    },
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 0.1605,
+   "ath_date": "2025-07-23",
+   "atl": 0.00326,
+   "atl_date": "2026-12-05",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/sahara-ai",
@@ -1145,10 +1147,10 @@
     "pct_circ": 1.25,
     "who": "Early backers"
    },
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 1.45,
+   "ath_date": "2024-12-09",
+   "atl": 0.00331,
+   "atl_date": "2026-12-05",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/movement",
@@ -1182,10 +1184,10 @@
     "pct_circ": 22.8,
     "who": "Universal Lock stage 1 (team, investors, ecosystem), vests daily over about 180 days"
    },
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 0.0432,
+   "ath_date": "2026-05-15",
+   "atl": 0.00922,
+   "atl_date": "2025-12-23",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/stable-2",
@@ -1219,10 +1221,10 @@
     "pct_circ": 3.8,
     "who": "Team, investors, Category Labs treasury"
    },
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 0.0488,
+   "ath_date": "2025-11-26",
+   "atl": 0.00601,
+   "atl_date": "2026-12-11",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/monad",
@@ -1255,10 +1257,10 @@
     "pct_circ": 12.5,
     "who": "Investors, team and advisors, protocol treasury"
    },
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 0.1156,
+   "ath_date": "2025-05-26",
+   "atl": 0.00444,
+   "atl_date": "2026-12-16",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/huma-finance",
@@ -1287,10 +1289,10 @@
    "vesting": "Team, investors and advisors unlock weekly. Node rewards vest over 4 years. Schedule ends about 2028",
    "next_unlock": null,
    "next_unlock_note": "No single date: about 190 million ATH reach the market every week",
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 0.1185,
+   "ath_date": "2024-06-12",
+   "atl": 0.00236,
+   "atl_date": "2026-12-05",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/aethir",
@@ -1320,10 +1322,10 @@
    "vesting": "Reserve and treasury cliff about Mar 2027, then 6 months linear. Team, marketing and contributors monthly into 2027",
    "next_unlock": null,
    "next_unlock_note": "No dated unlock found",
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 0.0195,
+   "ath_date": "2026-08-25",
+   "atl": 0.00131,
+   "atl_date": "2026-12-05",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/rain",
@@ -1357,10 +1359,10 @@
     "pct_circ": 2.0,
     "who": "Linea Consortium"
    },
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 0.0467,
+   "ath_date": "2025-09-10",
+   "atl": 0.00129,
+   "atl_date": "2026-12-05",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/linea",
@@ -1394,10 +1396,10 @@
     "pct_circ": 0.3,
     "who": "Foundation"
    },
-   "ath": null,
-   "ath_date": null,
-   "atl": null,
-   "atl_date": null,
+   "ath": 1.52,
+   "ath_date": "2024-04-11",
+   "atl": 0.0702,
+   "atl_date": "2026-06-30",
    "checked": "2026-12-19",
    "sources": [
     "https://www.coingecko.com/en/coins/ethena",

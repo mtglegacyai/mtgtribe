@@ -285,14 +285,21 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   **Episode 2, the remake: "How Parity Finds The Gap", Leo and Papi (19 Dec 2026; MTG on the first version: "the rain and the Cape Town analogy
   ... boring ... something different on each and every single video ... Papi is not live ... I want to see him move ... dance ... Remember Leo and
   Tandy, how they were interacting? ... stick with the background music you used in the previous video ... cook something 100 times better"):**
-  2:59 (his cut, every platform), 9:16, `parity/media/parity-how-parity-finds-the-gap{-mtg,,-site}-9x16*.mp4`; waits for his OK. Papi is alive and
+  2:59 (his cut, every platform), 9:16, `parity/media/parity-how-parity-finds-the-gap{-mtg,}-9x16.mp4` (his and neutral); **on his page since 19 Dec 2026**
+  (MTG: "revoice them and publish"): the second button of the New To Prediction Markets? card, "Then: How Parity Finds The Gap (3:01)"
+  (`VIDEOS['gap']`, `parity/media/parity-arbitrage-how-parity-finds-the-gap-9x16*.mp4`), and its page mtgtribe.com/parity/videos/how-parity-finds-the-gap/;
+  builders' copies play the neutral cut (2:57). Papi is alive and
   talks with Leo: his own HeyGen Video 1 clips (lip sync, dancing, reacting), cut out, his lines in his designed voice "Papi (Parity mascot)"
   `5a3a84cb8057485ba4e30845c663d43d`; explainer 1's music in every episode; fresh pictures every episode, never a repeat (the used ones are listed in
   `tools/parity-explainers/README.md`, "Series rules"). 132 credits. The first version (stickers, bread, rain) is only in the history.
   **Episode 3, "Why Now" (19 Dec 2026):** the first section video (Papi reacts, never speaks; card at the top of 03 Why Now, pop-up phone; one cut for
   his page and copies), `parity/media/parity-arbitrage-why-now-founder-ceo-jd-osorio-9x16*.mp4`; **live since 19 Dec 2026** (MTG: "Yes, put them live", with JD's face and the video pages). **How Leo says Parity (MTG, 19 Dec 2026: "I do not like
   the way that Parity is pronounced by Leo ... Fix that"): `<pron ipa="/ˈpærɪti/">Parity</pron>`, PAIR-ih-tee, the stress on the first part, in every
-  new Leo request.** The older `/ˈpærɪtʰiː/` (explainers 1 and 2, the game video) drew out the end; those still carry it until MTG asks for them redone.
+  new Leo request.** **Explainers 1 and 2 and the game video were re-voiced the same day** (MTG: "Yes, revoice them and publish"): only the 11
+  sentences where Leo says Parity, from one Leo request (and one retake request for two lines first heard as "parody"), each fitted into the old
+  take at its exact length (`tools/parity-explainers/reparity.py`, Rubber Band, joins in the silence), so every picture, caption and cue stayed;
+  every cut's soundtrack rebuilt and swapped into all 21 published files (picture copied, sound in sync to the millisecond). The V3 `-mtg-9x16`
+  game files are MTG's own voice and were left as they are.
   **"Everybody Sees The Game" video (MTG, 18 Dec 2026: "converted into a video, no need to use my voice ... no need for my theme music ...
   make the viewer feel like they are seeing real action, live and in person!"):** 36.3 s, 9:16, neutral (no voice, no MTG), from Parity's own
   picture: AI key frames and shots (Kling 4.5 for the ball, HeyGen Video 1 for the crowd), the freeze on the music's silence, the price boards,
@@ -336,7 +343,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
 - **Standalone copies for other people (MTG, 18 Dec 2026: a friend asked for the page's HTML files via GitHub; "Yes, make the standalone copy with
   his invitation link"):** `python3 parity/_build/standalone.py <slug> [out_dir]` with `parity/_build/copies/<slug>.json` (name, 12 letters or less;
   ref, their parity.club/join?ref= link; whatsapp, digits with country code; optional photo and site) writes a folder that works on any host on its
-  own (default `/home/user/parity-<slug>`, about 212 MB with the videos since explainer 1's neutral cut was added on 19 Dec 2026; it becomes its own repository, never part of this one): their link on every
+  own (default `/home/user/parity-<slug>`, about 313 MB with the videos since Why Now and explainer 2 were added on 19 Dec 2026; it becomes its own repository, never part of this one): their link on every
   Join button, their name and initial or photo, their WhatsApp on every help button, the neutral proof of payment video, a link preview with their
   name, noindex and no structured data, canonical, keywords or sitemap, MTG's code notes removed (terser), a README with the GitHub Pages steps.
   It stops if anything of MTG is left. On phones the top bar shows only their initial or photo where the name would cover the word Parity
@@ -362,8 +369,8 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   Parity website"):** every video and picture on the page has a search name starting with what people type (`parity-arbitrage-...`,
   `what-is-a-prediction-market-...`): the old names stay on R2 (r2media never deletes), so old links keep playing. Standalone copies keep their own
   file names for the swapped cuts (`standalone.py`). **Every video has a page of its own** (`parity/_build/watch.py`, built by build.py):
-  mtgtribe.com/parity/videos/ (the hub) and /parity/videos/<slug>/ (parity-arbitrage-explained, what-is-a-prediction-market, everybody-sees-the-game,
-  founder-ceo-jd-osorio, proof-of-payment, 2fa-setup): the search name as the heading, the video in the laptop (a 16:9 cover, the vertical ones open
+  mtgtribe.com/parity/videos/ (the hub) and /parity/videos/<slug>/ (parity-arbitrage-explained, what-is-a-prediction-market, how-parity-finds-the-gap,
+  everybody-sees-the-game, founder-ceo-jd-osorio, proof-of-payment, 2fa-setup): the search name as the heading, the video in the laptop (a 16:9 cover, the vertical ones open
   the pop-up phone), key moments with time buttons (?t=79 starts it there), the gold Join card, the full transcript, the other videos, a VideoObject as
   the page's main entity with a SeekToAction; the founder page also has JD's photo card and his Person. Each video is listed once in the sitemap, on
   its own page; the main page's sitemap entry keeps its pictures (JD's too). Their covers and social previews: `python3 tools/parity/covers.py watch`

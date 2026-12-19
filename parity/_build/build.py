@@ -184,10 +184,12 @@ VIDEOS = {
 # thumbnail as is, the vertical video looks much better": the 9:16 cut plays in the pop-up phone from the laptop cover of the game card (#v-game).
 # Leo's voice (MTG, 18 Dec 2026: "Swap the commentator voice with Leo voice ... Approved, put Leo's version live"): HeyGen "Leo deep (MTG mascot lion)",
 # the Bitcoin Wealth presentation's voice; tools/parity-game/README.md, "Leo's voice". 2:02, the same script.
-VIDEOS['game'] = dict(file='parity-everybody-sees-the-game-leo-9x16.mp4', hd='parity-everybody-sees-the-game-leo-9x16-1080p.mp4', d='2:02', iso='PT2M2S', sec=122,
+# the cut for this page (MTG, 19 Dec 2026: "tell the person who is already on my website ... click the button ... register and create their account"):
+# no address, the page's own Join button, register, the $1,000 minimum (tools/parity-game/README.md, "The cut on his page")
+VIDEOS['game'] = dict(file='parity-everybody-sees-the-game-site-9x16.mp4', hd='parity-everybody-sees-the-game-site-9x16-1080p.mp4', d='2:08', iso='PT2M8S', sec=128,
    o='v', by='mtg', cover='/parity/img/parity-game-cover-{}.webp', poster='/parity/img/parity-game-poster.webp', up='2026-12-18T18:00:00+02:00', anchor='#v-game',
    t='Everybody Sees The Game', bar='Parity · Everybody Sees The Game',
-   name='Everybody sees the game, not everybody sees the market: prediction market arbitrage in one basketball shot (1:54)',
+   name='Everybody sees the game, not everybody sees the market: prediction market arbitrage in one basketball shot (2:08)',
    desc=("Parity's own story, told as one basketball shot: everybody sees the game, not everybody sees the market. What a prediction market is, "
          "how the same event can be priced differently (YES at 41 cents on one platform, NO at 55 cents on another, 96 cents together for a "
          "contract that pays $1), why the opportunity is the gap between the prices and not the outcome of the game, and Parity's technology: "
@@ -201,8 +203,8 @@ VIDEOS['game'] = dict(file='parity-everybody-sees-the-game-leo-9x16.mp4', hd='pa
      "doesn't matter whether the shot goes in, or misses. The opportunity lies in the difference between the prices. Not in the outcome of the game. "
      "But gaps like this can close in milliseconds. Finding them, filtering out the false ones, and executing with speed and precision. That's where "
      "Parity's technology comes into play. So let the fans predict the outcome. Let the AI find the inefficiencies. And Papi? Papi can enjoy the "
-     "game. Same event. Two prices. Parity finds the gap. Everybody sees the game. Now, you see the market. Your invitation is waiting! Go to "
-     "mtgtribe.com/parity, and claim your place today!"),
+     "game. Same event. Two prices. Parity finds the gap. Everybody sees the game. Now, you see the market. Your invitation is right here, on this "
+     "page! Tap any gold Join button, register, and create your account. Then fund it with a minimum of $1,000, and claim your place today!"),
    tags=['Parity Arbitrage', 'Parity Club', 'prediction market arbitrage', 'what is a prediction market', 'prediction markets explained',
          'arbitrage explained', 'Everybody sees the game'],
    moments=[(0, 'Panama City: the final shot'), (5, 'The clock hits zero'), (12, 'Papi cheers for Panama'),

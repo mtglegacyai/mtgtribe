@@ -128,3 +128,17 @@ their word timings (`voice/2026-12-18-narration-v1.*` and `-v2.*`; the patched t
 
 **Credits:** 115 for the first cut (12 key frames, 87 for the three Kling shots, the rest HeyGen Video 1), then two V3 voice requests for
 the narration (the first was replaced the same day by the richer script).
+
+## The cut on his page (`VARIANT=site`, MTG, 19 Dec 2026)
+
+MTG: "change the call to action to tell the person who is already on my website ... there is no point in telling them to go to mtgtribe.com/parity
+because they are already there ... a strong call to action that tells them to click the button and register and create their account ... [not] for
+free ... to get started with Parity, they need to fund their account with a minimum of $1,000 ... put it onto my website, replacing the one that's
+already there." So his page plays `parity/media/parity-everybody-sees-the-game-site-9x16.mp4` (720p) and `-site-9x16-1080p.mp4` (2:08, 9:16, in the
+pop-up phone from the same laptop thumbnail). The video is Leo's MTG cut until the end card; then a new Leo request (`voice-cta-site.wav`/`.json` in
+WORK, `CTA_SITE` in timeline.py, the same delivery tags, about 1 credit): "Your invitation is right here, on this page! Tap any gold Join button,
+register, and create your account. Then fund it with a minimum of one thousand dollars, and claim your place today!" (every Join button on his page
+is gold: "Join Parity Now" and the bottom bar's Join). On screen: YOUR INVITATION IS RIGHT HERE stamps in on "invitation", the four fingers fly in on
+"Tap", the button reads **Join Parity Now** (no address) and punches on "Join", "Register and create your account" on "register", the gold pill
+**Minimum To Start: $1,000** on "minimum", all of it held 3.6 s to the last frame. Build: `VARIANT=site timeline.py`, `VARIANT=site mix.py`,
+`VARIANT=site FMT=916 node render.js ...`. Every other platform keeps his own cut with the address (`VARIANT=mtg`): this one only makes sense on his page.

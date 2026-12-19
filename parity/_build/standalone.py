@@ -108,10 +108,10 @@ s = sub(s, 'Watch How (2:11)', 'Watch How (2:06)')
 s = sub(s, '"d":"2:11"', '"d":"2:06"', 1)
 # Everybody Sees The Game: MTG's page plays his own cut (his address on the end card); every copy plays the neutral cut (1:50, "Ask the
 # person who shared this video for your invitation", Leo's voice, 1:57; MTG, 18 Dec 2026: "I will use the rest of the videos for other people")
-s = sub(s, 'parity-everybody-sees-the-game-leo', 'parity-everybody-sees-the-game-story')   # the vertical cut, in the pop-up phone
-s = sub(s, '<span class="pl-tx">2:02</span>', '<span class="pl-tx">1:57</span>', 1)
-s = sub(s, '"d":"2:02"', '"d":"1:57"', 1)
-s = sub(s, 'Everybody Sees The Game (2:02)', 'Everybody Sees The Game (1:57)', 1)
+s = sub(s, 'parity-everybody-sees-the-game-site', 'parity-everybody-sees-the-game-story')   # the vertical cut, in the pop-up phone
+s = sub(s, '<span class="pl-tx">2:08</span>', '<span class="pl-tx">1:57</span>', 1)
+s = sub(s, '"d":"2:08"', '"d":"1:57"', 1)
+s = sub(s, 'Everybody Sees The Game (2:08)', 'Everybody Sees The Game (1:57)', 1)
 
 # ---- their name, photo or initial, and WhatsApp
 face = (f'<img src="img/inviter-96.webp" width="28" height="28" alt="">' if photo

@@ -58,7 +58,15 @@ while t < calm_at:
     t += LOOP[1] - LOOP[0]
 add('bed', m, calm_at, 0.95, ss=28.2, dur=T['END'] - calm_at + 0.6, fin=0.8, fout=0.6)
 X = 22.43 - (T['NOW'] - T['END'])                                               # the finale: its hit on "Now"
-add('bed', m, T['END'], 0.85, ss=X, dur=TOTAL - T['END'], fin=0.4, fout=1.6)
+if X + (TOTAL - T['END']) <= 37.6:
+    add('bed', m, T['END'], 0.85, ss=X, dur=TOTAL - T['END'], fin=0.4, fout=1.6)
+else:                                              # a longer ending (the cut on his page, 19 Dec 2026): the track fades out by itself at 38 s,
+    a_len = 37.0 - X                                # so the finale runs to 37.0 s and its calm bars (29.2 to 37.0 s, 12 beats) carry on, crossfaded,
+    add('bed', m, T['END'], 0.85, ss=X, dur=a_len + 0.6, fin=0.4, fout=0.6)   # to the last frame
+    t_ = T['END'] + a_len
+    while t_ < TOTAL - 0.05:
+        last = t_ + 7.8 >= TOTAL
+        add('bed', m, t_, 0.85, ss=29.2, dur=(TOTAL - t_) if last else 8.4, fin=0.6, fout=1.6 if last else 0.6); t_ += 7.8
 
 # the crowd and the shots' own sound
 add('bed', os.path.join(W, 'a.mp4'), 0.0, 1.0, dur=4.83, tempo=T['A_RATE'], fout=0.3)
@@ -93,6 +101,7 @@ if 'GO' in T:                                       # MTG's cut: the four finger
     fx('s_swish.mp3', T['GO'] - 0.05, 0.4)
     for i in range(4): fx('s_pop.mp3', T['GO'] + 0.3 + i * 0.07, 0.2)
 if 'INV' in T: fx('s_pop.mp3', T['INV'] + 0.05, 0.3)                          # BY INVITATION ONLY stamps in on "invitation"
+if 'MIN' in T: fx('s_pop.mp3', T['MIN'] + 0.05, 0.3)                          # the cut on his page: the minimum pops in on "minimum"
 fx('s_boom.mp3', T['NOW'], 0.42)
 
 def busmix(name, extra=''):

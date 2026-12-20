@@ -5,7 +5,8 @@
 (function () {
 'use strict';
 const TL = window.TL, CH = window.CH, TOTAL = TL.total;
-// NEUTRAL (MTG, 18 Dec 2026): his voice, but not his name, music, signature, address or socials, so builders' copies can use it
+// NEUTRAL (MTG, 18 Dec 2026; the client cut of 20 Dec 2026, tools/parity-copies/client_cut.py): his voice, but not his name, music,
+// signature, address or socials; the questions go to the person who shared Parity; We learn best, It pays and the pops stay
 const N = !!window.NEUTRAL;
 const P = {}; TL.paras.forEach(p => P[p.id] = p);
 const norm = w => w.toLowerCase().replace(/[^\w']/g, '');
@@ -64,14 +65,14 @@ scene('hi', 0, T('welcome', -.12), root => {
   const thx = chipAt(root, '❤️ Thank you for watching', 1190);
   return { logo, hook, hookc, name, thx };
 }, (s, t) => {
-  const u = s.ui, tn = cue('hi', 'mtg', 1, -.15);
+  const u = s.ui, tn = (N || !P.hi) ? 1e9 : cue('hi', 'mtg', 1, -.15);
   put(u.logo, { o: 1, s: .96 + .04 * Math.sin(t * 1.6) });
   const ho = t < tn ? 1 : 1 - eo((t - tn) / .35);
   put(u.hook, { o: ho, y: (1 - ho) * -30 }); put(u.hookc, { o: ho });
   const pn = pop(t, tn + .1, .5); put(u.name, { o: pn.o, s: pn.s });
-  const pt = pop(t, cue('hi', 'thank'), .45); put(u.thx, { o: pt.o, s: pt.s });
+  const pt = P.hi ? pop(t, cue('hi', 'thank'), .45) : { o: 0, s: 1 }; put(u.thx, { o: pt.o, s: pt.s });
 });
-snd('whoosh', cue('hi', 'mtg', 1, -.05)); snd('pop', cue('hi', 'thank'), .7);
+if (P.hi) { if (!N) snd('whoosh', cue('hi', 'mtg', 1, -.05)); snd('pop', cue('hi', 'thank'), .7); }
 
 scene('welcome', T('welcome', -.18), T('lock', -.12), root => {
   const logo = el(root, disc(210), 'left:435px;top:380px');
@@ -240,7 +241,7 @@ const okb = burst(ANN, 540, 760, 36, 31, ['#46e0a8', '#c9ff4d', '#ffd98e', '#fff
 snd('pop', cue('done', 'done'), 1.1);
 // ------------------------------------------------------------------ after the steps: recap, questions, sharing, the ending
 const RECAP = [['📲', 'Connect Google Authenticator', ['recap', 'connect']], ['🔢', 'Enter your six-digit code', ['recap', 'enter']], ['🗝️', 'Save your backup codes', ['recap', 'save']]];
-scene('recap', tOut - .15, T(N ? 'share' : 'cta', -.12), root => {
+scene('recap', tOut - .15, T('cta', -.12), root => {
   const k = el(root, '<div class="mono" style="font-size:24px;color:var(--gold-hi);text-align:center">In this video</div><div class="mid st" style="text-align:center;margin-top:16px">You learned</div>', 'left:0;top:460px;width:1080px');
   const lst = el(root, '', 'left:70px;top:700px;width:940px'); lst.className = 'abs list'; lst.style.position = 'absolute';
   const rows = RECAP.map((r, i) => { const d = document.createElement('div'); d.className = 'row'; d.innerHTML = `<span class="em">${r[0]}</span><span>${r[1]}</span><span class="tk">${ic('check')}</span>`; lst.appendChild(d); return d; });
@@ -266,7 +267,26 @@ if (!N) scene('cta', T('cta', -.16), T('share', -.12), root => {
 });
 if (!N) { snd('whoosh', T('cta', -.12)); snd('pop', cue('cta', 'whatsapp'), .9); snd('pop', cue('cta', 'mtg'), 1); }
 
-scene('share', T('share', -.16), T(N ? 'nfa' : 'teach', -.12), root => {
+// the client cut (MTG, 20 Dec 2026): questions go to the person who shared Parity, whose WhatsApp is on their own copy of the page
+if (N) scene('cta', T('cta', -.16), T('share', -.12), root => {
+  const q = bigline(root, 'Questions?', 440, 'big st');
+  const wa = el(root, `<div style="width:220px;height:220px;border-radius:50%;display:grid;place-items:center;background:#25d366;box-shadow:0 0 0 10px rgba(37,211,102,.2),0 0 70px rgba(37,211,102,.55);color:#fff">${ic('whatsapp', 'ic" style="width:120px;height:120px')}</div>`, 'left:430px;top:620px');
+  const m1 = bigline(root, 'Message the person', 900, 'mid st');
+  const m2 = bigline(root, 'who shared Parity', 1000, 'mid gt', 'font-size:104px');
+  const m3 = bigline(root, 'with you', 1120, 'mid st');
+  const c = chipAt(root, '🤝 They\'ll help you, step by step', 1290);
+  const b = burst(root, 540, 730, 34, 13);
+  return { q, wa, m1, m2, m3, c, b };
+}, (s, t) => {
+  const u = s.ui, a = pop(t, T('cta', -.1), .45), w = pop(t, cue('cta', 'message'), .5), p = pop(t, cue('cta', 'shared'), .5),
+    y = pop(t, cue('cta', 'with'), .45), h = pop(t, cue('cta', 'help'), .45);
+  put(u.q, { o: a.o, s: a.s }); put(u.wa, { o: w.o, s: w.s }); put(u.m1, { o: w.o, s: w.s });
+  put(u.m2, { o: p.o, s: p.s * (1 + .02 * Math.sin((t - T('cta')) * 4)) }); put(u.m3, { o: y.o, s: y.s }); put(u.c, { o: h.o, s: h.s });
+  u.b(t, cue('cta', 'whatsapp'));
+});
+if (N) { snd('whoosh', T('cta', -.12)); snd('pop', cue('cta', 'message'), .9); snd('pop', cue('cta', 'shared'), 1); snd('pop', cue('cta', 'help'), .8); }
+
+scene('share', T('share', -.16), T('teach', -.12), root => {
   const l1 = bigline(root, 'This video is for', 560, 'mid st');
   const l2 = bigline(root, 'every team', 670, 'big gt', 'font-size:150px');
   const sh = el(root, `<div style="width:190px;height:190px;border-radius:50%;display:grid;place-items:center;color:#1a1002;background:linear-gradient(180deg,#ffe3a3,#f2ad3c);box-shadow:0 0 60px rgba(242,173,60,.6)">${ic('share-2', 'ic" style="width:96px;height:96px')}</div>`, 'left:445px;top:900px');
@@ -279,7 +299,7 @@ scene('share', T('share', -.16), T(N ? 'nfa' : 'teach', -.12), root => {
 });
 snd('whoosh', T('share', -.12)); snd('pop', cue('share', 'every'), .8); snd('pop', cue('share', 'share'), 1);
 
-if (!N) scene('teach', T('teach', -.16), T('pays', -.1), root => {
+scene('teach', T('teach', -.16), T('pays', -.1), root => {
   const l1 = bigline(root, 'We learn best', 600, 'big st');
   const l2 = bigline(root, 'when we teach', 730, 'big gt');
   const l3 = bigline(root, 'others', 860, 'big gt');
@@ -289,9 +309,9 @@ if (!N) scene('teach', T('teach', -.16), T('pays', -.1), root => {
   const u = s.ui; const a = pop(t, cue('teach', 'we'), .45), b = pop(t, cue('teach', 'teach'), .5);
   put(u.l1, { o: a.o, s: a.s }); put(u.l2, { o: b.o, s: b.s }); put(u.l3, { o: b.o, s: b.s }); u.b(t, cue('teach', 'teach'));
 });
-if (!N) { snd('whoosh', T('teach', -.12)); snd('pop', cue('teach', 'teach'), 1); }
+{ snd('whoosh', T('teach', -.12)); snd('pop', cue('teach', 'teach'), 1); }
 
-if (!N) scene('pays', T('pays', -.12), T('nfa', -.1), root => {
+scene('pays', T('pays', -.12), T('nfa', -.1), root => {
   const l1 = bigline(root, 'It pays to', 580, 'mid st');
   const l2 = bigline(root, 'Pay attention', 700, 'big gt');
   const l3 = bigline(root, '& take', 860, 'mid st');
@@ -302,7 +322,7 @@ if (!N) scene('pays', T('pays', -.12), T('nfa', -.1), root => {
   const u = s.ui; const q = [pop(t, cue('pays', 'it')), pop(t, cue('pays', 'pay', 2)), pop(t, cue('pays', 'take')), pop(t, cue('pays', 'action'), .5)];
   [u.l1, u.l2, u.l3, u.l4].forEach((e, i) => put(e, { o: q[i].o, s: q[i].s })); u.b(t, cue('pays', 'action'));
 });
-if (!N) { snd('whoosh', T('pays', -.1)); snd('pop', cue('pays', 'action'), 1.1); }
+{ snd('whoosh', T('pays', -.1)); snd('pop', cue('pays', 'action'), 1.1); }
 
 scene('nfa', T('nfa', -.16), T('bye', -.12), root => {
   const sh = el(root, `<div style="width:230px;height:230px;border-radius:50%;display:grid;place-items:center;color:#1a1002;background:linear-gradient(180deg,#ffe3a3,#f2ad3c);box-shadow:0 0 60px rgba(242,173,60,.5)">${ic('shield-check', 'ic" style="width:120px;height:120px')}</div>`, 'left:425px;top:580px');
@@ -319,21 +339,36 @@ scene('bye', T('bye', -.16), tEnd, root => {
   const ty = bigline(root, 'Thank you <span class="ej">❤️</span>', 420, 'big st');
   const best = el(root, '<div class="big gt" style="text-align:center;font-size:150px">You are</div><div class="big gt" style="text-align:center;font-size:150px">the best <span class="ej">✨</span></div>', 'left:0;top:620px;width:1080px');
   const sig = el(root, '<div style="font:400 92px/1 var(--f-s);color:var(--gold-hi);text-align:center">Crypto-Regards,</div><div style="font:400 72px/1 var(--f-d);letter-spacing:.06em;text-align:center;margin-top:18px">MTG 👑</div><div class="mono" style="text-align:center;font-size:26px;color:var(--gold-hi);margin-top:14px">Your Digital Architect</div>', 'left:0;top:960px;width:1080px');
-  const see = chipAt(root, N ? '🤝 Thank you for watching' : '🤝 See you in the next one', N ? 700 : 1290);
+  const see = chipAt(root, '🤝 See you in the next one', N ? 1060 : 1290);
   const hearts = []; const r = rnd(5); for (let i = 0; i < 16; i++) hearts.push({ d: el(root, '❤️', `left:${120 + r() * 840}px;top:1500px;font-size:${40 + r() * 40}px`), dl: r() * 1.2, sp: 300 + r() * 300, sw: r() * 60 - 30 });
   return { ty, best, sig, see, hearts };
 }, (s, t) => {
   const u = s.ui, a = pop(t, T('bye', -.1), .45);
   put(u.ty, { o: a.o, s: a.s });
-  if (N) { const e = pop(t, cue('bye', 'end'), .5); put(u.best, { o: 0 }); put(u.sig, { o: 0 }); put(u.see, { o: e.o, s: e.s }); }
+  if (N) { const b = pop(t, cue('bye', 'you', 2), .5), d = pop(t, cue('bye', 'see'), .45); put(u.best, { o: b.o, s: b.s }); put(u.sig, { o: 0 }); put(u.see, { o: d.o, s: d.s }); }
   else { const b = pop(t, cue('bye', 'you', 2), .5), c = pop(t, cue('bye', "i'm"), .5), d = pop(t, cue('bye', 'see'), .45);
     put(u.best, { o: b.o, s: b.s }); put(u.sig, { o: c.o, y: (1 - c.o) * 40 }); put(u.see, { o: d.o, s: d.s }); }
   u.hearts.forEach(h => { const q = t - T('bye') - h.dl; put(h.d, { o: q < 0 ? 0 : Math.min(1, q * 3) * (1 - cl((q - 1.6) / .6)), y: -h.sp * q, x: Math.sin(q * 3) * h.sw }); });
 });
-snd('whoosh', T('bye', -.12)); if (N) snd('pop', cue('bye', 'end'), .8); else { snd('pop', cue('bye', 'you', 2), 1); snd('pop', cue('bye', 'see'), .7); }
+snd('whoosh', T('bye', -.12)); snd('pop', cue('bye', 'you', 2), 1); snd('pop', cue('bye', 'see'), .7);
 
 const BADGES = [['tiktok', '#000'], ['youtube', '#ff0033'], ['facebook', '#1877f2'], ['telegram', '#26a5e4'], ['whatsapp', '#25d366']];
-scene('end', tEnd - .1, TOTAL + 1, root => {
+if (N) scene('end', tEnd - .1, TOTAL + 1, root => {
+  const ph = el(root, disc(300), 'left:390px;top:300px');
+  const l1 = bigline(root, 'Your account', 690, 'mid st'); const l2 = bigline(root, 'Protected', 795, 'big gt');
+  const row = el(root, ['🔐', '📲', '✅', '🎉', '💪'].map(e => `<span class="ej" style="display:inline-block;font-size:104px">${e}</span>`).join(''), 'left:0;top:1030px;width:1080px;display:flex;justify-content:center;gap:36px');
+  const b = burst(root, 540, 1090, 46, 23);
+  const q = el(root, '<div style="text-align:center;font:800 44px/1.3 var(--f-b);color:var(--gold-hi)">Questions? Ask the person<br>who shared Parity with you <span class="ej">🤝</span></div>', 'left:0;top:1250px;width:1080px');
+  const risk = el(root, '<div style="text-align:center;font:600 26px/1.4 var(--f-b);color:var(--muted)">Education only, not financial advice. Always do your own research.</div>', 'left:90px;top:1760px;width:900px');
+  return { ph, l1, l2, row, b, q, risk };
+}, (s, t) => {
+  const u = s.ui, a = pop(t, tEnd, .5), b = pop(t, tEnd + .25, .45), c = pop(t, tEnd + 1.7, .45);
+  put(u.ph, { o: a.o, s: a.s * (1 + .02 * Math.sin((t - tEnd) * 3)) }); put(u.l1, { o: b.o, s: b.s }); put(u.l2, { o: b.o, s: b.s });
+  [...u.row.children].forEach((e, i) => { const q = pop(t, tEnd + .6 + i * .2, .4); e.style.opacity = q.o; e.style.transform = `scale(${q.s}) translateY(${(10 * Math.sin((t - tEnd) * 3 + i)).toFixed(1)}px)`; });
+  u.b(t, tEnd + .6); put(u.q, { o: c.o, s: c.s }); put(u.risk, { o: c.o });
+});
+if (N) { ['🔐', '📲', '✅', '🎉', '💪'].forEach((e, i) => snd('pop', tEnd + .6 + i * .2, .6)); snd('pop', tEnd + 1.7, .8); }
+else scene('end', tEnd - .1, TOTAL + 1, root => {
   const ph = el(root, disc(340), 'left:370px;top:360px');
   const l = bigline(root, 'Let\'s Get This Crypto! <span class="ej">💪</span>', 790, 'mid gt', 'font-size:92px');
   const sig = el(root, '<div style="font:800 40px/1 var(--f-b);text-align:center">MTG 👑 | Your Digital Architect</div>', 'left:0;top:920px;width:1080px');

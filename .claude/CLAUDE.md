@@ -245,7 +245,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   place like the ... Submit Your Proof Of Payment tutorial"; "Put it live"):** 2:35, 9:16, Parity's own 0:53 screens (masked: name, emails, QR,
   setup key, backup codes; the demo balance never shown) in the proof video's stage, his V3 voice (one request of new lines, the greeting and
   ending from the proof take), the signature ending. `VIDEOS['twofa']`, files `parity-arbitrage-2fa-setup-tutorial*`, kit `tools/parity-2fa/`
-  (README). Builders' copies keep Parity's own 0:53 video (`standalone.py`). Parity explainers keep Leo's voice; this is a tutorial, in his.
+  (README). Client copies play its client cut (2:28, no name, music or signature: the template below). Parity explainers keep Leo's voice; this is a tutorial, in his.
 - **Commission eligibility (MTG, 17 Dec 2026, Parity's notice "PARITY | READY WHEN YOU ARE.": "add it where it fits in"):** commissions from your
   personal referral link need a minimum **trading balance** of $1,000 in your own Parity account (`ELIG`); registering and sharing alone does not qualify.
   The card "Ready When You Are." (`#eligible`) under the comp plan (the rule, Funded vs Registered And Sharing Only, go to Funds, Watch How To Deposit),
@@ -395,7 +395,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
 - **Standalone copies for other people (MTG, 18 Dec 2026: a friend asked for the page's HTML files via GitHub; "Yes, make the standalone copy with
   his invitation link"):** `python3 parity/_build/standalone.py <slug> [out_dir]` with `parity/_build/copies/<slug>.json` (name, 12 letters or less;
   ref, their parity.club/join?ref= link; whatsapp, digits with country code; optional photo and site) writes a folder that works on any host on its
-  own (default `/home/user/parity-<slug>`, about 437 MB with the Why Now, compensation plan, not crypto trading and first week videos (20 Dec 2026); it becomes its own repository, never part of this one): their link on every
+  own (default `/home/user/parity-<slug>`, about 457 MB with every video of the page (20 Dec 2026); it becomes its own repository, never part of this one): their link on every
   Join button, their name and initial or photo, their WhatsApp on every help button, the neutral proof of payment video, a link preview with their
   name, noindex and no structured data, canonical, keywords or sitemap, MTG's code notes removed (terser), a README with the GitHub Pages steps.
   It stops if anything of MTG is left. On phones the top bar shows only their initial or photo where the name would cover the word Parity
@@ -412,8 +412,20 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   Parity's slate-teal and gold, "See The Page You'll Get" (his page), the form (first name up to 12 letters, Parity invitation link or code, WhatsApp
   number, photo: send it on WhatsApp or use the initial, who sent the form) opens WhatsApp to MTG (27721714626) with every answer filled in; nothing is
   stored. `?team=Anne` fills in who sent it (Anne's team gets mtgtribe.com/paritycopy/?team=Anne). No price on it and no mtgtribe.com address promised:
-  the copies are white-label (`standalone.py`: nothing of MTG on them), each order becomes `parity/_build/copies/<slug>.json`. Where each copy is
-  hosted is decided per order with MTG.
+  the copies are white-label (nothing of MTG on them). Each order becomes a hosted copy (the template below).
+- **The template for client copies (MTG, 20 Dec 2026: "create a template for the copies of my clients ... all the videos, and get updated accordingly
+  when I update my original page ... on my step-by-step tutorial videos, which are using my voice ... remove my theme music ... my branding ...
+  introducing myself ... my signature ... They must contact the person who shared Parity with them"):** `parity/_build/copykit.py`, how-to in
+  `tools/parity-copies/README.md`. A client is `parity/_build/clients/<slug>.json` (name, ref, whatsapp, optional photo in `clients/photos/`, team)
+  and lives at mtgtribe.com/parity/<slug>/; **every run of build.py rebuilds MTG's page and then every client copy from it**, so each publish
+  of his page reaches every client. Their link on every Join button, their WhatsApp on every help button, their name and photo or initial,
+  nothing of MTG (the build stops if anything is left), noindex, no sitemap. **Every video on his page is in `CLEAN` (nothing of MTG in it) or
+  `COPY` (the cut the clients play) in build.py; a new video in neither stops the copies until its copy cut exists.** His two voice tutorials have
+  client cuts (`tools/parity-copies/client_cut.py`): no greeting with his name, no theme song (no music at all), "Questions? Message the person
+  who shared Parity with you, on WhatsApp. They'll help you, step by step." (V3, one line), "You are the best, and I'll see you in the next one"
+  without his name, We learn best, It pays and the pops kept, a popping end card with no signature, address or socials: proof of payment 2:04,
+  2FA 2:28 (`parity-arbitrage-{proof-of-payment,2fa-setup}-client*.mp4`). Leo's explainers keep their neutral cuts. `standalone.py` is the same
+  template as a folder for any host (a snapshot). Demo `clients/_thandi.json` builds only with `PARITY_COPY_DEMO=1` (private preview, never live).
 - **Parity roadmap watch: keep the page and the videos current as the dates pass (MTG, 19 Dec 2026: "keep all of those in your memory, so that when
   they come and pass, you can automatically update the videos to stay green, to stay relevant, and update the content on my website ... It mustn't talk
   about the events that already came and gone, unless ... referring to them as the moments that were exciting ... you must notify me before you put

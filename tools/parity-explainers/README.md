@@ -354,3 +354,11 @@ the envelope and phone code clips changed their background and were cut out with
 loops 2.5 to 3.3 s), four reused (watch, nod, execute, leftpoint).
 Credits: 69 (568 before, 499 after): 7 key frames, 7 clips, 2 masks, one Leo request, one voice conversion.
 Build: `ep06/gen_tl.py WORK VARIANT`, `ep06/mix.py WORK VARIANT`, `ep06/render.js` (WORK `pe06`).
+
+### Episode 6 for his page (20 Dec 2026, MTG: "create the version that goes onto my website with the normal call to action as the other videos that are already on the page ... the only thing that needs to change ... is the call to action")
+
+`VAR site`, no new credits, the same picture to the call to action. No address pill. The end card: "Ready for day one?", "Every step is right here on this
+page.", and while Leo says it the page's own sections (01 to 07, 04 Start In 3 Simple Steps and 05 Timing Is Everything in gold) scroll past with a
+bouncing arrow; then the gold Join Parity Now button with the fingers and Papi's left hand, "Register and create your account", "Learn first, then decide.",
+the risk line. Leo: "Ready for day one? Every step is right here on this page, with videos to help. When you're ready, tap any gold Join button to register
+and create your account." Waiting for MTG to watch it before it goes on the page.

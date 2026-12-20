@@ -248,12 +248,15 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   (README). Client copies play its client cut (2:28, no name, music or signature: the template below). Parity explainers keep Leo's voice; this is a tutorial, in his.
 - **The deposit tutorial from MTG's real $1,000 deposit (MTG, 20 Dec 2026: his 15:50 narrated screen recording, "make it so that it's not this
   long ... just goes through to the point ... be very very careful because the transactions are not reversible ... be very patient"; then his two
-  screenshots of the credited $1,000: "add that bit ... remind them what happens after making a deposit"):** 4:02, 9:16, his V3 voice (one request
+  screenshots of the credited $1,000: "add that bit ... remind them what happens after making a deposit"):** 4:01, 9:16, his V3 voice (one request
   of new lines, the rest banked from the proof take), the tutorial look: 10 steps (Parity: Funds, coin and network, the conditions, copy the
   address; Binance: Send, Withdraw Asset, the same network, $1,001 because Binance takes its fee out, confirm; the TxID; the proof of payment),
   his credited $1,000, what happens next (posted, trades, results, the 7 PM Panama cutoff). His real screens as masked stills (name, Member ID,
-  Binance balances, recent addresses, QR, full address and hash hidden). Kit `tools/parity-deposit/` (README), files privately on R2
-  (`prenet-media/parity-deposit/`). **Waits for MTG's review; not on the page yet.**
+  Binance balances, recent addresses, QR, full address and hash hidden). Kit `tools/parity-deposit/` (README), work files privately on R2
+  (`prenet-media/parity-deposit/`). **Live on his page since 20 Dec 2026** (MTG: "Put it live on my Parity page"): `VIDEOS['deposit']`,
+  `parity/media/how-to-deposit-on-parity-arbitrage-from-binance{,-1080p}.mp4`, in the pop-up phone from step 3 ("Watch My Real Deposit (4:01)"), the
+  eligibility card ("Watch How To Deposit") and the FAQ "How do deposits and withdrawals work?"; its own page /parity/videos/how-to-deposit-on-parity-arbitrage/
+  (10 videos on the hub). Client copies play its client cut (3:55, `parity-arbitrage-deposit-tutorial-client*.mp4`, no name, music or signature).
 - **Commission eligibility (MTG, 17 Dec 2026, Parity's notice "PARITY | READY WHEN YOU ARE.": "add it where it fits in"):** commissions from your
   personal referral link need a minimum **trading balance** of $1,000 in your own Parity account (`ELIG`); registering and sharing alone does not qualify.
   The card "Ready When You Are." (`#eligible`) under the comp plan (the rule, Funded vs Registered And Sharing Only, go to Funds, Watch How To Deposit),
@@ -403,7 +406,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
 - **Standalone copies for other people (MTG, 18 Dec 2026: a friend asked for the page's HTML files via GitHub; "Yes, make the standalone copy with
   his invitation link"):** `python3 parity/_build/standalone.py <slug> [out_dir]` with `parity/_build/copies/<slug>.json` (name, 12 letters or less;
   ref, their parity.club/join?ref= link; whatsapp, digits with country code; optional photo and site) writes a folder that works on any host on its
-  own (default `/home/user/parity-<slug>`, about 457 MB with every video of the page (20 Dec 2026); it becomes its own repository, never part of this one): their link on every
+  own (default `/home/user/parity-<slug>`, about 503 MB with every video of the page (20 Dec 2026); it becomes its own repository, never part of this one): their link on every
   Join button, their name and initial or photo, their WhatsApp on every help button, the neutral proof of payment video, a link preview with their
   name, noindex and no structured data, canonical, keywords or sitemap, MTG's code notes removed (terser), a README with the GitHub Pages steps.
   It stops if anything of MTG is left. On phones the top bar shows only their initial or photo where the name would cover the word Parity
@@ -468,7 +471,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   `what-is-a-prediction-market-...`): the old names stay on R2 (r2media never deletes), so old links keep playing. Standalone copies keep their own
   file names for the swapped cuts (`standalone.py`). **Every video has a page of its own** (`parity/_build/watch.py`, built by build.py):
   mtgtribe.com/parity/videos/ (the hub) and /parity/videos/<slug>/ (parity-arbitrage-explained, what-is-a-prediction-market,
-  everybody-sees-the-game, is-parity-arbitrage-crypto-trading, founder-ceo-jd-osorio, how-to-start-parity-arbitrage, compensation-plan, proof-of-payment, 2fa-setup): the search name as the heading, the video in the laptop (a 16:9 cover, the vertical ones open
+  everybody-sees-the-game, is-parity-arbitrage-crypto-trading, founder-ceo-jd-osorio, how-to-start-parity-arbitrage, compensation-plan, how-to-deposit-on-parity-arbitrage, proof-of-payment, 2fa-setup): the search name as the heading, the video in the laptop (a 16:9 cover, the vertical ones open
   the pop-up phone), key moments with time buttons (?t=79 starts it there), the gold Join card, the full transcript, the other videos, a VideoObject as
   the page's main entity with a SeekToAction; the founder page also has JD's photo card and his Person. Each video is listed once in the sitemap, on
   its own page; the main page's sitemap entry keeps its pictures (JD's too). Their covers and social previews: `python3 tools/parity/covers.py watch`

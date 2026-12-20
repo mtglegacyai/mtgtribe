@@ -8,7 +8,7 @@ what doesn't need to be visible". The same day he sent two screenshots of the de
 Recent activity): "add that bit onto this video and just remind them what happens after making a deposit ... based on the video we did
 about what happens next".
 
-9:16, 4:02, MTG Master Voice V3, the tutorial look and formula of `tools/parity-proof/` and `tools/parity-2fa/`: the Parity disc cover
+9:16, 4:01, MTG Master Voice V3, the tutorial look and formula of `tools/parity-proof/` and `tools/parity-2fa/`: the Parity disc cover
 ("How to Deposit on Parity", "My real $1,000 deposit, step by step"), greeting, Well done, the letter with no return address (crypto
 can't be called back, so we check everything twice), "In this video" (3 moves), the pause line, 10 steps (1 to 4 on Parity, 5 to 9 in
 Binance, 10 back on Parity), the two habits, his credited $1,000, what happens next (Day 1 posted, Day 2 trades, Day 3 results, the 7 PM
@@ -53,7 +53,14 @@ ffmpeg -i OUT-1080p.mp4 -vf scale=720:1280:flags=lanczos -c:v libx264 -crf 24 -p
 His recording and screenshots are not in the repository (the recording is on his Google Drive). The masked stills and the finished
 files are kept privately on R2 (`prenet-media/parity-deposit/`).
 
-## Next
-- Waits for MTG's review. Nothing is published without his OK.
-- If it goes on his Parity page: step 3 and the deposits FAQ, a video page (`watch.py`), and a client cut for the copies
-  (`tools/parity-copies/client_cut.py`, then `COPY` in `parity/_build/build.py`), like the proof of payment and 2FA tutorials.
+## On his page (MTG, 20 Dec 2026: "Put it live on my Parity page")
+`VIDEOS['deposit']` in `parity/_build/build.py`: `parity/media/how-to-deposit-on-parity-arbitrage-from-binance{,-1080p}.mp4`, poster
+`parity/img/how-to-deposit-on-parity-arbitrage-from-binance-poster.webp` (the cover frame). It plays in the pop-up phone from step 3 ("Watch My Real
+Deposit"), the eligibility card ("Watch How To Deposit") and the FAQ "How do deposits and withdrawals work?". Its own page:
+/parity/videos/how-to-deposit-on-parity-arbitrage/ (`SLUG`, `ORDER`, `PAGES`, `ART` in `watch.py`; covers by `tools/parity/covers.py watch deposit hub`).
+
+**The client cut** (the copies of his page, `COPY['deposit']`): 3:55, `parity/media/parity-arbitrage-deposit-tutorial-client{,-1080p}.mp4`, poster
+`parity-arbitrage-deposit-tutorial-client-poster.webp`: no greeting with his name, no theme song, "Questions? Message the person who shared Parity with
+you, on WhatsApp", no signature, the popping end card ("Your deposit / Done right"). Made with `tools/parity-copies/client_cut.py tools/parity-deposit
+BUILD` (BUILD holds proof.wav, proof.json, cta.wav, cta.json and this kit's new.wav), then the stage with `NEUTRAL=1 make_data.py`, `render.js`,
+`mix.py ... none`, the limiter and the encodes above. Speech to text hears every word and no MTG.

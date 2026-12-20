@@ -38,6 +38,7 @@ Protected, five emojis popping, "Questions? Ask the person who shared Parity wit
 |---|---|---|
 | Proof of payment | `parity-arbitrage-proof-of-payment-deposit-tutorial*.mp4`, 2:11 | `parity-arbitrage-proof-of-payment-client*.mp4`, 2:04 |
 | 2FA setup | `parity-arbitrage-2fa-setup-tutorial*.mp4`, 2:35 | `parity-arbitrage-2fa-setup-client*.mp4`, 2:28 |
+| Deposit from Binance | `how-to-deposit-on-parity-arbitrage-from-binance*.mp4`, 4:01 | `parity-arbitrage-deposit-tutorial-client*.mp4`, 3:55 |
 | What is a prediction market? | the page cut, 3:02 | the neutral cut, 2:56 |
 | Everybody Sees The Game | the page cut, 2:08 | the neutral cut, 1:57 |
 | The compensation plan | the page cut, 4:46 | the neutral cut, 4:43 |

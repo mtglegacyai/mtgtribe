@@ -14,8 +14,8 @@ import html, json, os
 
 SLUG = {'explainer': 'parity-arbitrage-explained', 'predict': 'what-is-a-prediction-market', 'game': 'everybody-sees-the-game',
         'diff': 'is-parity-arbitrage-crypto-trading', 'whynow': 'founder-ceo-jd-osorio', 'week': 'how-to-start-parity-arbitrage', 'plan': 'compensation-plan',
-        'proof': 'proof-of-payment', 'twofa': '2fa-setup'}
-ORDER = ['explainer', 'predict', 'game', 'diff', 'whynow', 'week', 'plan', 'proof', 'twofa']
+        'deposit': 'how-to-deposit-on-parity-arbitrage', 'proof': 'proof-of-payment', 'twofa': '2fa-setup'}
+ORDER = ['explainer', 'predict', 'game', 'diff', 'whynow', 'week', 'plan', 'deposit', 'proof', 'twofa']
 HUB = 'https://mtgtribe.com/parity/videos/'
 
 # per video: the page heading, its one line, its title tag, the cover and preview words (covers.py), the section of the main page it belongs to
@@ -48,6 +48,10 @@ PAGES = {
               title='Parity Arbitrage Compensation Plan Explained (Video): 3 Levels, Worked Out With An Example',
               lead="For builders: how Parity's optional 3-level plan adds up, worked out with Parity's own $100 example: you, 10, 100, 1,000. An example, not a promise.",
               sec=('#plan', 'For Builders')),
+ 'deposit': dict(h1='How To Deposit On Parity Arbitrage From Binance, Step By Step',
+                 title='How To Deposit On Parity Arbitrage From Binance (Video): A Real $1,000 Deposit, Step By Step',
+                 lead="A real $1,000 deposit, every tap shown: your Parity deposit address, USDT on BEP20 from Binance, why you send $1,001, your proof of payment, and what happens next.",
+                 sec=('#start', 'Start In 3 Simple Steps')),
  'proof': dict(h1='How To Submit Your Proof Of Payment On Parity Arbitrage',
                title='Parity Arbitrage Deposit: How To Submit Your Proof Of Payment (Video)',
                lead='Tap Funds, send your USDT or USDC, then fill in Amount sent / to send and paste your Transaction hash. Every tap, step by step.',
@@ -83,6 +87,10 @@ ART = {
               sub='You, 10, 100, 1,000: the 3 levels worked out, and how to lead your 10. An example, not a promise.', poster='parity-arbitrage-compensation-plan-poster.webp',
               title='The <span class="g">Compensation Plan</span>', pts=['9%, 4% and 2%, paid daily', 'You, 10, 100, 1,000', 'How to lead your 10'],
               cover='parity-arbitrage-compensation-plan-cover', d='4:46'),
+ 'deposit': dict(eye='PARITY ARBITRAGE VIDEO &middot; 4:01', og=['How To', '<span class="g">Deposit</span>', 'On Parity'],
+                 sub='A real $1,000 deposit from Binance, every tap shown. Then the proof of payment.', poster='how-to-deposit-on-parity-arbitrage-from-binance-poster.webp',
+                 title='How To <span class="g">Deposit</span> On Parity', pts=['Your own deposit address', 'USDT on BEP20 from Binance', 'Proof of payment'],
+                 cover='how-to-deposit-on-parity-arbitrage-from-binance-cover', d='4:01'),
  'proof': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:11', og=['Submit Your', '<span class="g">Proof Of</span>', '<span class="g">Payment</span>'],
                sub='Amount sent / to send and Transaction hash, every tap shown.', poster='parity-arbitrage-proof-of-payment-poster.webp',
                title='Submit Your <span class="g">Proof Of Payment</span>', pts=['Tap Funds', 'Amount sent / to send', 'Transaction hash'],
@@ -91,7 +99,7 @@ ART = {
                sub='Google Authenticator, the QR code, your 8 backup codes. Every tap shown.', poster='parity-arbitrage-2fa-setup-tutorial-poster.webp',
                title='Turn On <span class="g">2FA</span> Step By Step', pts=['Google Authenticator', 'Scan the QR code', 'Save 8 backup codes'],
                cover='parity-arbitrage-2fa-setup-tutorial-cover', d='2:35'),
- 'hub': dict(eye='PARITY ARBITRAGE &middot; 9 VIDEOS', og=['Parity Arbitrage', '<span class="g">Videos</span>'], os=66, subtop=272,
+ 'hub': dict(eye='PARITY ARBITRAGE &middot; 10 VIDEOS', og=['Parity Arbitrage', '<span class="g">Videos</span>'], os=66, subtop=272,
              sub='How it works, prediction markets, not crypto trading, the founder and CEO, your first week, the plan, deposits and 2FA.',
              fan=['what-is-a-prediction-market-parity-arbitrage-poster.webp', 'parity-arbitrage-proof-of-payment-poster.webp', 'parity-arbitrage-why-now-founder-ceo-jd-osorio-poster.webp']),
 }

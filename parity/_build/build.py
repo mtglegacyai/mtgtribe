@@ -291,6 +291,23 @@ VIDEOS['week'] = dict(file='how-to-start-parity-arbitrage-first-week-9x16.mp4', 
    tags=['how to start Parity Arbitrage', 'how to join Parity Arbitrage', 'Parity Arbitrage deposit', 'Parity Arbitrage minimum deposit', 'Parity Arbitrage proof of payment',
          'Parity Arbitrage withdrawal', 'Parity Arbitrage 90 day hold', 'when does Parity start trading', 'Parity Arbitrage', 'Parity Club'],
    moments=[[0, "Okay, I'm in! What happens next?"], [5, "Your first week, step by step"], [12, "Step 1: your invitation, free to join"], [26, "Step 2: a second lock, two-factor authentication"], [36, "Step 3: add funds, USDT or USDC on ERC20 or BEP20"], [50, "$1,000 to start, expected to rise to $5,000 to $10,000"], [58, "The step people forget: your proof of payment"], [75, "When does my deposit start trading?"], [78, "Posted, trades, results: like a parcel"], [96, "The daily cutoff: 7 PM Panama time"], [108, "Example: sent on Monday afternoon"], [115, "Profits added back automatically"], [121, "Withdrawals: up to 48 hours, 1% fee"], [126, "The 90-day hold"], [139, "Recap: 7 stops, no surprises"], [150, "Now you know exactly how it works"]])
+# The copies of this page for other builders (MTG, 20 Dec 2026: "create a template for the copies of my clients ... all the videos, and get updated
+# accordingly when I update my original page ... on my step-by-step tutorial videos, which are using my voice ... remove my theme music ... my
+# branding ... my signature ... They must contact the person who shared Parity with them"). parity/_build/copykit.py builds every copy from this
+# page with each video below swapped for its copy cut; build.py rebuilds the hosted copies (parity/_build/clients/) every time it runs.
+# Every video on this page is in CLEAN (nothing of MTG in it: it plays on the copies as it is) or in COPY (the cut the copies play: no MTG name,
+# voice introduction, theme song, signature, address or socials; questions go to the person who shared Parity). A new video in neither stops the
+# copies from building until its copy cut exists (MTG's voice tutorials: tools/parity-copies/client_cut.py; Leo's explainers: the neutral cut).
+CLEAN = {'explainer', 'whynow', 'diff', 'week'}
+COPY = {
+ 'twofa': dict(file='parity-arbitrage-2fa-setup-client.mp4', hd='parity-arbitrage-2fa-setup-client-1080p.mp4', d='2:28', iso='PT2M28S', sec=148,
+               poster='/parity/img/parity-arbitrage-2fa-setup-client-poster.webp'),
+ 'proof': dict(file='parity-arbitrage-proof-of-payment-client.mp4', hd='parity-arbitrage-proof-of-payment-client-1080p.mp4', d='2:04', iso='PT2M4S', sec=124,
+               poster='/parity/img/parity-arbitrage-proof-of-payment-client-poster.webp'),
+ 'game': dict(file='parity-everybody-sees-the-game-9x16-720p.mp4', hd='parity-everybody-sees-the-game-9x16.mp4', d='1:57', iso='PT1M57S', sec=117),
+ 'predict': dict(file='parity-what-is-a-prediction-market-9x16-720p.mp4', hd='parity-what-is-a-prediction-market-9x16.mp4', d='2:56', iso='PT2M56S', sec=176),
+ 'plan': dict(file='parity-arbitrage-compensation-plan-9x16-720p.mp4', hd='parity-arbitrage-compensation-plan-9x16.mp4', d='4:43', iso='PT4M43S', sec=283),
+}
 COVER = '/parity/img/parity-arbitrage-explained-cover-{}.webp'
 POSTER = '/parity/img/parity-arbitrage-2fa-setup-poster.webp'
 poster = lambda v: v.get('poster', POSTER)
@@ -880,3 +897,7 @@ if __name__ == '__main__':
     entries = watch.write_all(sys.modules[__name__])
     if not LOCAL: update_sitemap(entries)
     print('parity/index.html', len(out) // 1024, 'KB' + ('' if LOCAL else '; sitemap-home.xml updated'), '(LOCAL videos)' if LOCAL else '')
+    # the hosted copies for other builders (parity/_build/clients/<slug>.json -> mtgtribe.com/parity/<slug>/): rebuilt from this page every time
+    if not LOCAL and os.environ.get('PARITY_COPIES') != '0':
+        import copykit
+        copykit.build_clients(sys.modules[__name__])

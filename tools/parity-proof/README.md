@@ -60,3 +60,9 @@ NEUTRAL=1 python3 place_voice.py $B/timeline_n.json $B/voice_n.wav $B/n/voice_pl
 python3 ../movemint-neutral/compose_soft.py $B/n/soft_raw.wav   # then 2 dB under the theme's loudness: soft.wav
 python3 mix.py $B/timeline_n.json $B/n/frames/sfx.json $B/n/soft.wav $B/n/mix.wav $B/n/voice_placed.wav
 ```
+
+## The client cut (MTG, 20 Dec 2026)
+The copies of his Parity page now play the client cut, made by `tools/parity-copies/client_cut.py` from this video's own timeline (README there):
+no greeting with his name, no theme song, "Questions? Message the person who shared Parity with you, on WhatsApp. They'll help you, step by
+step.", We learn best and It pays kept, a popping end card with no signature. 2:04, `parity/media/parity-arbitrage-proof-of-payment-client*.mp4`.
+The 18 Dec neutral cut above stays in parity/media but no copy plays it any more.

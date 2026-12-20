@@ -51,3 +51,7 @@ ffmpeg -framerate 30 -i $B/frames/f%05d.jpg -i $B/mix_lim.wav -c:v libx264 -crf 
 ffmpeg -i parity/media/parity-arbitrage-2fa-setup-tutorial-1080p.mp4 -vf scale=720:1280:flags=lanczos -c:v libx264 -crf 24 -preset slow -c:a aac -b:a 128k -movflags +faststart parity/media/parity-arbitrage-2fa-setup-tutorial.mp4
 ```
 `stage/scr/` is not kept in the repository (109 MB): `screens.py` makes it again in about a minute.
+
+## The client cut (MTG, 20 Dec 2026)
+The copies of his Parity page play the client cut of this video (2:28, `parity/media/parity-arbitrage-2fa-setup-client*.mp4`): no greeting with
+his name, no theme song, the questions go to the person who shared Parity, a popping end card with no signature. How: `tools/parity-copies/README.md`.

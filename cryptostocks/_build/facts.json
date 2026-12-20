@@ -1518,14 +1518,15 @@
   },
   "atl": null,
   "fin": {
-   "q": null,
-   "cash": 1620000,
-   "debt": 30320000,
+   "q": "2026-12-07",
+   "cash": 10400000,
+   "debt": 0,
    "rev": 596000,
    "revG": null,
    "ni": -88750000,
-   "src": "Stock Analysis (London statistics, updated 19 Dec 2026), converted from GBP",
-   "u": "https://stockanalysis.com/quote/lon/SWC/statistics/"
+   "src": "The Block (7 Dec 2026, Coinbase loan repaid) and Stock Analysis (revenue, loss)",
+   "u": "https://theblock.co/news/business/2026-12-07-smarter-web-sells-805-btc-cutting-bitcoin-treasury-by-28-to-clear-coinbase-debt-450886",
+   "note": "Debt after the Coinbase loan was repaid in full; the latest filing showed about £23.8m before that"
   },
   "nx": {
    "d": "2027-02-19",
@@ -1877,13 +1878,13 @@
   },
   "fin": {
    "q": "2026-09-30",
-   "cash": 8820000000,
-   "debt": 6890000000,
+   "cash": 8603791000,
+   "debt": 5947844000,
    "rev": 5363000000,
    "revG": -26.5,
-   "ni": -701620000,
-   "src": "Stock Analysis (statistics + quarterly income statement)",
-   "u": "https://stockanalysis.com/stocks/coin/financials/?p=quarterly"
+   "ni": -701585000,
+   "src": "Q3 2026 10-Q (SEC) for cash, debt and nine-month loss, plus the Q4 2025 loss; Stock Analysis for revenue",
+   "u": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/coin-20260930.htm"
   }
  },
  "HOOD": {

@@ -311,3 +311,46 @@ scrolling: it's all explained right here.", and while Leo says "it's all explain
 fingers and Papi's left hand, "Register and create your account", "Learn first, then decide.", the risk line. Files `parity/media/is-parity-arbitrage-crypto-trading-9x16.mp4`
 (720p) and `-1080p.mp4`, poster frame 0. On the page: the card at the top of #diff, the FAQ "Is Parity crypto trading?" and its own page
 /parity/videos/is-parity-arbitrage-crypto-trading/ (`VIDEOS['diff']` in build.py, `SLUG`, `ORDER`, `PAGES`, `ART` in watch.py, covers by `tools/parity/covers.py watch diff hub`).
+
+## Episode 6: Your First Week With Parity, for the socials (`ep06/`, 20 Dec 2026)
+
+MTG: "Cook the next Parity explainer for the socials." The page's 04 Start In 3 Simple Steps, The Terms, Up Front and 05 Timing Is Everything as one
+week, in the order a new member lives it: the invitation, a second lock (2FA), funds, the proof of payment, then posted, trades, results, the 7 PM cutoff,
+compounding, withdrawals and the 90-day hold. Every fact is the page's own (`TERMS`, `TIMING`, `PROOF_*`, `MIN`, `RISE` in `parity/_build/build.py`):
+free account, USDT or USDC on ERC20 or BEP20 with no deposit fee, $1,000 to start (expected to rise to $5,000 to $10,000), Parity's Funds form with
+its exact labels, posted, trades the day after, results the day after that, 7 PM Panama time, withdrawals in up to 48 hours with a 1% fee, a 90-day
+hold with an extra 5% early. Never a rate, a return or an income line.
+
+2:52 (mtg: "Go to MTG tribe dot com slash Parity. Every step is there, with videos to help. Learn first, then decide."), 2:51
+(neutral: "Ask the person who shared this video for your invitation. They'll walk you through every step."), 9:16. A page cut (`site`, "Every step is
+right here on this page ... tap any gold Join button") is in the same Leo take, not rendered yet. **Not for TikTok** (the rule of 20 Dec 2026).
+
+| Leo (narrator) / Papi | Picture |
+|---|---|
+| Papi: "Okay, I'm in! So... what happens next?" / Great question, Papi. Let's walk through your first week with Parity, step by step. No surprises. | PARITY, DAY BY DAY, YOUR FIRST WEEK, the seven stops of the week (Invitation to Results) and Papi peeking (frame 0 is the preview); his card; the week fills up on "week", "Step by step. No surprises." |
+| Step one: your invitation ... personal invitation only. Tap the link ... It's free: no joining fee, no monthly fee. | the YOU'RE INVITED card with its wax seal, BY INVITATION ONLY, "Tap their link, create your account", FREE, the two fee lines; Papi opens his invitation |
+| Step two: a second lock. Turn on two-factor authentication, with Google Authenticator. Parity needs it before any withdrawal. | a door with its key lock, then a 2FA code pad mounted beside it, the code typed digit by digit, glowing green; Papi types his code on his phone |
+| Step three: add funds. ... tap Funds, and send USDT or USDC ... E R C 20, or B E P 20. No deposit fee. ... one thousand dollars ... five and ten thousand. | the Funds tab tapped (the unknown tabs are grey bars), the two coins turning, "1 USDT is worth about $1", ERC20, BEP20, No deposit fee, $1,000 TO START, the rise pill |
+| Then, the step people forget: your proof of payment. ... amount ... transaction hash ... Submit payment for verification. Keep that receipt, and never pay twice ... | Parity's Funds form (Amount sent / to send, Transaction hash, Submit payment for verification) filled in as it is said, the button pressed and green, the two notes; Papi reads his long receipt |
+| Papi: "Wait... so when does my deposit start trading?" | WHEN DOES IT START TRADING?; his card |
+| Think of it like a parcel: dispatched, in transit, delivered. Parity has three stages too: posted, trades, and results. | a parcel tracker lighting stop by stop, Parity's three words appearing under the courier's; Papi the courier delivers his parcel |
+| Your deposit is posted ... trades the day after ... results ... the day after that. | DAY 1, DAY 2, DAY 3 cards lighting as they are said, "3 stages, one day apart" |
+| a daily cutoff: seven PM, Panama time. Before seven ... same day. After seven, usually the next day. | THE DAILY CUTOFF, "Like a courier's same-day cutoff", the clock running to 7, 7 PM · PANAMA TIME, the green and amber lanes; Papi checks his watch |
+| Sent on Monday afternoon? Posted Monday. Trading Tuesday. Results on Wednesday. | a Mon to Thu strip, the chips landing on each day |
+| any profits that are posted are added back automatically, to trade the next day. | a loop closing round ADDED BACK AUTOMATICALLY, "To trade the next day" |
+| Withdrawals ... up to forty eight hours, with a one percent fee. | TAKING FUNDS OUT, the hourglass running, UP TO 48 HOURS, 1% withdrawal fee |
+| Each deposit has a ninety day hold ... earlier ... an extra five percent. After ninety days, no early charge. | A 90 DAY HOLD: 90 cells filling gold, turning amber on "earlier", then all 90 green, the lock opens, the two lanes; Papi crosses off the days at his easel |
+| Clear rules, up front. | the stamp; Papi winks, thumbs up |
+| So, your first week: invitation, second lock, funds, proof. Then posted, trades, results. Seven stops, and no surprises. | a metro line, each station lighting on its word, NO SURPRISES |
+| Nothing is guaranteed, and results go up and down. But now you know exactly how it works. | the line drawn up and down, NOW YOU KNOW, EXACTLY HOW IT WORKS.; Papi claps and pumps his fist (card) |
+| the call to action | the end card: "Ready for day one?", the gold button with three fingers and Papi's LEFT hand pointing at it, the lines under it, the risk line, held to the last frame |
+
+Leo skipped "Taking funds out?" in the take (HeyGen gave those three words 0.3 s): `DROPHEAD` in gen_tl.py starts that paragraph at "Withdrawals", and
+the title TAKING FUNDS OUT carries the question. The take splits "two-factor" in two: the loader joins split words.
+**Fresh pictures:** the seven stops, the invitation and its seal, the door and the second lock, the two coins, the form, the parcel tracker, the
+three day cards, the 7 PM clock, the Monday strip, the loop, the hourglass, the 90 cells, the metro line.
+**Papi:** two talking lines (one `convert_speech` for both), five new silent clips (envelope, phone code, receipt, parcel, calendar at his easel;
+the envelope and phone code clips changed their background and were cut out with HeyGen masks; the envelope cuts to a close up after 3.4 s, so it
+loops 2.5 to 3.3 s), four reused (watch, nod, execute, leftpoint).
+Credits: 69 (568 before, 499 after): 7 key frames, 7 clips, 2 masks, one Leo request, one voice conversion.
+Build: `ep06/gen_tl.py WORK VARIANT`, `ep06/mix.py WORK VARIANT`, `ep06/render.js` (WORK `pe06`).

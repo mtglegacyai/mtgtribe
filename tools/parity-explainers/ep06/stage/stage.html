@@ -1,0 +1,346 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Parity explainer 6: Your First Week With Parity, for the socials (MTG, 20 Dec 2026). Leo narrates; Papi asks two questions in his own voice
+     and acts every line he appears on (papi-frames/<clip>/NNNN.webp, cut out). 1080x1920, drawn frame by frame by render.js (window.R(t)),
+     ?v=mtg|neutral|site. The page's 3 steps, terms and timing as one week: the invitation, a second lock, funds, the proof, then posted,
+     trades, results, the 7 PM cutoff, withdrawals and the 90-day hold. No em or en dashes. -->
+<style>
+
+@font-face{font-family:Anton;src:url(../../../youtube-thumbnails/Anton-Regular.ttf)}
+@font-face{font-family:Manrope;font-weight:200 800;src:url(../../../../prenet/fonts/manrope-latin.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow:hidden;background:#030c13;width:1080px;height:1920px}
+body{font-family:Manrope,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(110% 70% at 50% 34%,#16405a 0%,#0a2433 48%,#041019 100%)}
+#net{position:absolute;inset:0}
+#vig{position:absolute;inset:0;background:radial-gradient(120% 85% at 50% 42%,transparent 58%,rgba(0,0,0,.5) 100%)}
+#W{position:absolute;inset:0;transform-origin:540px 250px;will-change:transform}
+.ab{position:absolute}
+.cx{left:0;right:0;text-align:center}
+.g{color:#ffd56b}.gr{color:#5be3a0}.rd{color:#ff8a8a}.t{color:#7fd3e0}
+.em{font-family:'Noto Color Emoji';font-weight:400}
+#hdr{left:72px;top:92px;display:flex;align-items:center;gap:20px}
+#hdr .tx b{display:block;font:800 24px/1 Manrope;letter-spacing:.2em;color:#8fc9d6}
+#hdr .tx span{display:block;margin-top:9px;font:700 30px/1 Manrope;color:#eef5f9}
+#hdr .ep{margin-left:6px;padding:8px 13px;border-radius:10px;font:800 24px/1 Manrope;color:#1d1400;background:linear-gradient(180deg,#ffe08a,#e9b04a)}
+#addr{right:72px;top:104px;padding:12px 20px;border-radius:999px;font:800 26px/1 Manrope;color:#ffd56b;background:rgba(4,16,25,.7);box-shadow:inset 0 0 0 2px rgba(255,213,107,.75)}
+#prog{left:72px;right:72px;top:190px;height:5px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+#prog i{display:block;height:100%;width:100%;transform-origin:0 50%;background:linear-gradient(90deg,#5e9ba9,#e9bd66)}
+#cap{z-index:7;left:40px;right:40px;top:1452px;height:120px;display:flex;align-items:center;justify-content:center}
+#cap .ln{padding:16px 30px 18px;border-radius:22px;background:rgba(3,12,19,.7);box-shadow:0 10px 30px rgba(0,0,0,.35);white-space:nowrap;font:800 58px/1.1 Manrope;letter-spacing:-.01em;text-align:center}
+#cap .ln.p{background:rgba(6,44,48,.88);box-shadow:inset 0 0 0 3px #3fe0cf,0 10px 30px rgba(0,0,0,.35)}
+#cap .w{display:inline-block;margin:0 .2em;color:#f4f8fb}
+#cap .w.k{color:#ffd56b}
+#cap .ln.p .w{color:#b9fff6}#cap .ln.p .w.k{color:#ffd56b}
+.card{border-radius:34px;background:linear-gradient(180deg,rgba(16,44,62,.97),rgba(6,22,33,.98));box-shadow:inset 0 0 0 3px rgba(233,189,102,.8),0 30px 70px rgba(0,0,0,.55)}
+.cardt{border-radius:30px;background:linear-gradient(180deg,rgba(16,44,62,.95),rgba(6,22,33,.97));box-shadow:inset 0 0 0 2px rgba(127,211,224,.45),0 24px 60px rgba(0,0,0,.5)}
+.lab{font:800 28px/1 Manrope;letter-spacing:.22em;color:#8fc9d6}
+.big{font:400 110px/1 Anton;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:14px;padding:16px 28px;border-radius:999px;font:800 40px/1 Manrope;white-space:nowrap;background:rgba(4,16,25,.88);box-shadow:inset 0 0 0 2px rgba(255,213,107,.8);color:#fff}
+.chip .em{font-size:42px}
+.stamp{display:inline-block;padding:14px 34px 10px;border-radius:18px;font:400 110px/1 Anton;letter-spacing:.02em;white-space:nowrap;border:8px solid currentColor;background:rgba(4,16,25,.55)}
+.ok{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#22b573;box-shadow:0 0 22px rgba(34,181,115,.5);font:800 36px/1 Manrope;color:#fff}
+.no{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#d8393b;box-shadow:0 0 22px rgba(216,57,59,.45);font:800 36px/1 Manrope;color:#fff}
+.ok svg,.no svg{width:34px;height:34px}
+
+
+.lbl{display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:999px;font:800 30px/1 Manrope;letter-spacing:.14em;color:#1d1400;background:linear-gradient(180deg,#ffe08a,#e9b04a)}
+.lbl.am{background:linear-gradient(180deg,#ffb36b,#e9874a)}
+.row6{display:flex;align-items:center;gap:20px;padding:20px 28px;border-radius:24px;background:rgba(4,16,25,.85);box-shadow:inset 0 0 0 2px rgba(127,211,224,.35);font:800 44px/1.15 Manrope;white-space:nowrap}
+.row6 .em{font-size:50px}
+/* A: the hook (frame 0 is the preview) */
+#a0{top:292px;font:800 46px/1 Manrope;letter-spacing:.3em;color:#8fc9d6}
+#a1{top:350px;font:400 196px/1 Anton;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.4)}
+#a2{top:540px;font:400 300px/1 Anton;color:#ffd56b;text-shadow:0 0 60px rgba(255,213,107,.35)}
+#atrk{left:90px;right:90px;top:900px;height:150px}
+#atrk .ln{position:absolute;left:40px;right:40px;top:40px;height:8px;border-radius:4px;background:rgba(127,211,224,.25)}
+#atrk .fl{position:absolute;left:40px;top:40px;height:8px;border-radius:4px;background:linear-gradient(90deg,#e9bd66,#ffd56b);transform-origin:0 50%}
+#atrk .dt{position:absolute;top:24px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:#0a2231;box-shadow:inset 0 0 0 6px #7fd3e0}
+#atrk .dt.on{box-shadow:inset 0 0 0 20px #ffd56b,0 0 20px rgba(255,213,107,.7)}
+#atrk .tx{position:absolute;top:82px;width:140px;margin-left:-70px;text-align:center;font:800 24px/1.1 Manrope;color:#cfe3ec}
+#a3{top:1150px}
+/* B: step 1, the invitation */
+#b0,#c0,#d0,#e0,#g0,#h0,#j0,#k0{top:270px}
+#inv{left:200px;top:360px;width:680px;height:420px;border-radius:26px;background:linear-gradient(160deg,#fff7e3,#f1dfb6);box-shadow:inset 0 0 0 10px #e3c47e,inset 0 0 0 14px #b98a3e,0 30px 70px rgba(0,0,0,.55);text-align:center;color:#5a3d12}
+#inv .k{position:absolute;left:0;right:0;top:56px;font:800 26px/1 Manrope;letter-spacing:.3em;color:#9b7432}
+#inv .t{position:absolute;left:0;right:0;top:100px;font:400 96px/1 Anton;color:#7a5313}
+#inv .s{position:absolute;left:60px;right:60px;top:228px;font:800 34px/1.25 Manrope;color:#6b4b19}
+#inv .seal{position:absolute;left:290px;top:318px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e0444a,#9e1d22);box-shadow:0 8px 20px rgba(0,0,0,.35);display:grid;place-items:center}
+#b1{top:820px}#b1 .stamp{color:#ffd56b;font-size:84px;transform:rotate(-4deg)}
+#b2{top:980px}
+#b3{left:130px;top:1110px}
+#b4{left:130px;top:1230px}
+#b5{right:130px;top:1120px;font:400 150px/1 Anton;color:#5be3a0;transform-origin:50% 50%}
+/* C: step 2, a second lock */
+#door{left:200px;top:350px;width:440px;height:720px;border-radius:20px 20px 6px 6px;background:linear-gradient(90deg,#6b4423,#8a5a31 50%,#6b4423);box-shadow:inset 0 0 0 14px #4a2d14,0 30px 70px rgba(0,0,0,.55)}
+#door i{position:absolute;left:50px;right:50px;border-radius:10px;box-shadow:inset 0 0 0 6px rgba(0,0,0,.22)}
+#door .p1{top:50px;height:250px}#door .p2{top:340px;height:330px}
+#door .kn{position:absolute;right:46px;top:380px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a8,#b98a3e)}
+#lk1{left:500px;top:560px;width:120px;height:120px;border-radius:22px;background:#1d2a33;box-shadow:inset 0 0 0 4px #9aa3ab;display:grid;place-items:center;font:66px/1 'Noto Color Emoji'}
+#lk2{left:600px;top:610px;width:330px;height:220px;border-radius:26px;background:#0b1620;box-shadow:inset 0 0 0 6px #7fd3e0,0 0 40px rgba(127,211,224,.45);text-align:center}
+#lk2 .h{margin-top:22px;font:800 22px/1 Manrope;letter-spacing:.16em;color:#8fc9d6}
+#lk2 .c{margin-top:22px;font:400 58px/1 Anton;letter-spacing:.04em;white-space:nowrap;color:#ffd56b}
+#lk2 .r{position:absolute;left:0;right:0;bottom:18px;font:800 22px/1 Manrope;color:#7fd3e0}
+#c1{top:1110px}#c2{top:1230px}
+/* D: step 3, funds */
+#d1{left:300px;top:360px;width:480px;height:96px;border-radius:24px;background:rgba(4,16,25,.85);box-shadow:inset 0 0 0 2px rgba(127,211,224,.35);display:flex;align-items:center;justify-content:space-around;font:800 34px/1 Manrope;color:#8fc9d6}
+#d1 i{width:110px;height:22px;border-radius:11px;background:rgba(143,201,214,.3)}
+#d1 b{padding:12px 26px;border-radius:16px;color:#1d1400;background:linear-gradient(180deg,#ffe08a,#e9b04a)}
+.coin{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;font:400 62px/1 Anton;color:#fff;box-shadow:inset 0 -10px 0 rgba(0,0,0,.18),0 20px 40px rgba(0,0,0,.45)}
+#d2{left:250px;top:500px;background:radial-gradient(circle at 35% 30%,#4fe0b6,#159a74)}
+#d3{left:640px;top:500px;background:radial-gradient(circle at 35% 30%,#6fb6ff,#2167c9)}
+#d4{top:712px;font:800 36px/1.2 Manrope;color:#cfe3ec}
+#d4 b{color:#ffd56b}
+#d5{left:250px;top:790px}#d6{left:600px;top:790px}
+.net{display:inline-block;padding:14px 30px;border-radius:16px;font:400 56px/1 Anton;color:#eef5f9;background:rgba(4,16,25,.85);box-shadow:inset 0 0 0 3px #7fd3e0}
+#d7{top:900px}
+#d8{top:1000px;font:400 150px/1 Anton;color:#ffd56b;text-shadow:0 0 50px rgba(255,213,107,.4)}
+#d9{top:1175px}
+.pillg{display:inline-block;padding:16px 30px;border-radius:999px;font:800 36px/1 Manrope;color:#1d1400;background:linear-gradient(180deg,#ffe08a,#e9b04a);box-shadow:0 12px 30px rgba(233,176,74,.4)}
+/* E: proof of payment */
+#form{left:110px;top:360px;width:860px;height:620px;border-radius:30px;background:linear-gradient(180deg,#f5f8fa,#e3eaef);box-shadow:0 30px 70px rgba(0,0,0,.55);color:#14232e;padding:40px 46px}
+#form .t{font:800 40px/1 Manrope}
+#form .lab2{margin-top:36px;font:800 26px/1 Manrope;color:#4a6070}
+#form .fld{margin-top:12px;height:84px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 3px #b9c7d1;display:flex;align-items:center;padding:0 26px;font:800 40px/1 Manrope;color:#14232e;overflow:hidden;white-space:nowrap}
+#form .fld.on{box-shadow:inset 0 0 0 4px #e9b04a}
+#form .bt{margin-top:34px;height:92px;border-radius:18px;background:#14232e;color:#fff;display:flex;align-items:center;justify-content:center;font:800 34px/1 Manrope}
+#form .bt.on{background:#1e9e5e}
+#e1{top:1030px}#e2{top:1150px}
+/* F: Papi's question */
+#f0{top:300px;font:400 96px/1.05 Anton}
+/* G: the parcel tracker */
+#trk{left:80px;top:360px;width:920px;height:560px;border-radius:32px;background:linear-gradient(180deg,rgba(16,44,62,.97),rgba(6,22,33,.98));box-shadow:inset 0 0 0 2px rgba(127,211,224,.45),0 24px 60px rgba(0,0,0,.5)}
+#trk .hd{position:absolute;left:40px;top:34px;font:800 26px/1 Manrope;letter-spacing:.16em;color:#8fc9d6}
+#trk .ln{position:absolute;left:150px;right:150px;top:200px;height:10px;border-radius:5px;background:rgba(127,211,224,.2)}
+#trk .fl{position:absolute;left:150px;top:200px;width:620px;height:10px;border-radius:5px;background:linear-gradient(90deg,#7fd3e0,#ffd56b);transform-origin:0 50%}
+#trk .st{position:absolute;top:120px;width:170px;margin-left:-85px;text-align:center}
+#trk .st i{display:grid;place-items:center;width:170px;height:170px;border-radius:50%;font:86px/1 'Noto Color Emoji';background:#0a2231;box-shadow:inset 0 0 0 6px rgba(127,211,224,.4)}
+#trk .st.on i{box-shadow:inset 0 0 0 6px #ffd56b,0 0 30px rgba(255,213,107,.5)}
+#trk .st b{display:block;margin-top:22px;font:800 34px/1 Manrope;color:#eef5f9;white-space:nowrap}
+#trk .st span{display:block;margin-top:14px;font:400 52px/1 Anton;color:#ffd56b;white-space:nowrap}
+/* H: one day after the other */
+.dayc{top:390px;width:290px;height:480px;border-radius:28px;text-align:center;padding-top:40px}
+#h1{left:60px}#h2{left:395px}#h3{left:730px}
+.dayc .dn{font:800 30px/1 Manrope;letter-spacing:.2em;color:#8fc9d6}
+.dayc .ic{margin-top:34px;font:130px/1 'Noto Color Emoji'}
+.dayc .w{margin-top:30px;font:400 60px/1 Anton;color:#ffd56b}
+.dayc .s{margin-top:14px;font:800 26px/1.2 Manrope;color:#cfe3ec;padding:0 18px}
+#h4{top:930px}
+#g2{top:970px}
+/* I: the 7 PM cutoff */
+#i0{top:280px;font:400 104px/1 Anton}
+#i3{top:420px}
+#clk{left:350px;top:500px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#1d4c66,#0a2231 70%);box-shadow:inset 0 0 0 12px #e9bd66,0 20px 50px rgba(0,0,0,.5)}
+#clk .hh{position:absolute;left:184px;top:104px;width:12px;height:90px;border-radius:6px;background:#eef5f9;transform-origin:50% 86px}
+#clk .mm{position:absolute;left:186px;top:54px;width:8px;height:140px;border-radius:4px;background:#ffd56b;transform-origin:50% 136px}
+#clk .hub{position:absolute;left:174px;top:174px;width:32px;height:32px;border-radius:50%;background:#ffd56b}
+#clk .tk{position:absolute;left:186px;top:22px;width:8px;height:22px;border-radius:4px;background:rgba(255,255,255,.5);transform-origin:50% 168px}
+#i4{top:910px;font:400 72px/1 Anton;color:#ffd56b}
+#i1{top:1020px}#i2{top:1160px}
+.lane{display:inline-flex;align-items:center;gap:18px;padding:18px 26px;border-radius:22px;font:800 38px/1.15 Manrope;white-space:nowrap}
+.lane .lt{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;font:700 32px/1.1 Manrope}
+.lane .lt b{font:400 50px/1 Anton;letter-spacing:.01em}
+.lane.g{background:rgba(10,60,40,.85);box-shadow:inset 0 0 0 3px #3fd18d;color:#c9ffe6}
+.lane.a{background:rgba(70,44,10,.85);box-shadow:inset 0 0 0 3px #e9a24a;color:#ffe2bf}
+/* J: Monday example */
+#wk{left:60px;top:370px;width:960px;height:520px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.wd{border-radius:24px;background:rgba(4,16,25,.85);box-shadow:inset 0 0 0 2px rgba(127,211,224,.3);text-align:center;padding-top:34px}
+.wd .dn{font:400 56px/1 Anton;color:#eef5f9}
+.wd .ch2{margin:40px 14px 0;padding:18px 6px;border-radius:18px;font:800 30px/1.1 Manrope;color:#1d1400;opacity:0}
+.wd .ch2.p{background:#7fd3e0}.wd .ch2.t{background:#ffd56b}.wd .ch2.r{background:#5be3a0}
+/* K: compounding */
+#loop{left:290px;top:380px;width:500px;height:500px}
+#k1{top:910px}#k2{top:1030px}
+/* L: withdrawals */
+#l0{top:280px;font:400 104px/1 Anton}
+#hg{left:400px;top:420px;width:280px;height:460px}
+#l1{top:910px;font:400 90px/1 Anton;color:#ffd56b}
+#l2{top:1040px}
+/* M: the 90-day hold */
+#m0{top:280px;font:400 104px/1 Anton}
+#grid{left:165px;top:400px;width:750px;height:204px;display:grid;grid-template-columns:repeat(18,1fr);gap:6px}
+#grid i{border-radius:8px;background:rgba(127,211,224,.14)}
+#m3{left:0;right:0;top:640px;text-align:center;font:150px/1 'Noto Color Emoji'}
+#m2{top:840px}#m1{top:980px}
+#mday{left:0;right:0;top:300px;text-align:center}
+/* N: clear rules */
+#n1{top:520px}#n1 .stamp{color:#ffd56b;font-size:110px;transform:rotate(-4deg)}
+/* O: seven stops */
+#o0{top:270px;font:400 84px/1 Anton}
+#metro{left:150px;top:390px;width:780px;height:960px}
+#metro .ln{position:absolute;left:56px;top:30px;width:14px;height:860px;border-radius:7px;background:rgba(127,211,224,.25)}
+#metro .fl{position:absolute;left:56px;top:30px;width:14px;height:860px;border-radius:7px;background:linear-gradient(180deg,#7fd3e0,#ffd56b);transform-origin:50% 0}
+.stn{position:absolute;left:30px;display:flex;align-items:center;gap:30px;font:800 46px/1 Manrope;color:#cfe3ec;white-space:nowrap}
+.stn i{flex:none;width:66px;height:66px;border-radius:50%;background:#0a2231;box-shadow:inset 0 0 0 8px #7fd3e0}
+.stn.on{color:#fff}.stn.on i{box-shadow:inset 0 0 0 33px #ffd56b,0 0 24px rgba(255,213,107,.7)}
+#o2{top:1250px}#o2 .stamp{color:#5be3a0;font-size:70px}
+/* P: now you know */
+#q1{top:300px;font:800 60px/1.25 Manrope;color:#cfe3ec}
+#qwave{left:90px;top:470px;width:900px;height:200px}
+#q2{top:700px;font:400 150px/1 Anton}
+#q3{top:860px;font:400 120px/1 Anton;color:#ffd56b;text-shadow:0 0 50px rgba(255,213,107,.35)}
+#peek{left:290px;top:1395px;width:500px;height:500px}
+#peek img{width:100%;height:100%}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:8;pointer-events:none}
+/* his page only: while Leo says "it's all explained, step by step, right here on this page", the page's own sections scroll past */
+#end #escroll{left:150px;right:150px;top:880px;height:300px;overflow:hidden;border-radius:26px;background:rgba(6,26,38,.75);box-shadow:inset 0 0 0 2px rgba(127,211,224,.35);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
+#escroll .ls{position:absolute;left:0;right:0;top:0}
+#escroll .it{height:76px;display:flex;align-items:center;gap:22px;padding:0 34px;font:800 38px/1 Manrope;color:#eef5f9;white-space:nowrap}
+#escroll .it b{font:400 40px/1 Anton;color:#ffd56b;width:52px}
+#escroll .it.me{color:#ffd56b}
+#end #earrow{left:0;right:0;top:1206px;text-align:center}
+#earrow i{display:inline-block;width:64px;height:64px;border-right:12px solid #ffd56b;border-bottom:12px solid #ffd56b;transform:rotate(45deg);border-radius:6px;filter:drop-shadow(0 0 16px rgba(255,213,107,.6))}
+/* Papi: his card when he talks, his whole body when he acts */
+#pcard{left:270px;top:860px;width:540px;height:540px;border-radius:40px;overflow:hidden;background:radial-gradient(85% 85% at 50% 30%,#2a7f8f 0%,#123c4f 55%,#071a24 100%);box-shadow:0 0 0 8px rgba(4,16,25,.6),0 30px 80px rgba(0,0,0,.6);transform-origin:50% 100%}
+#pcard .glow{position:absolute;left:-20%;right:-20%;bottom:-30%;height:70%;background:radial-gradient(closest-side,rgba(63,224,207,.35),transparent)}
+#pcimg{position:absolute;left:0;top:0;width:540px;height:540px;transform-origin:50% 40%}
+#pcname{position:absolute;left:22px;top:20px;padding:8px 14px;border-radius:12px;font:800 24px/1 Manrope;letter-spacing:.16em;color:#062a2c;background:#3fe0cf;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+#pcard .rim{position:absolute;inset:0;border-radius:40px;box-shadow:inset 0 0 0 5px #e9bd66}
+#pcut{left:0;top:0;width:640px;height:640px;transform-origin:50% 100%;z-index:6}
+#pcut img{width:100%;height:100%;filter:drop-shadow(0 26px 26px rgba(0,0,0,.45))}
+#pshadow{position:absolute;z-index:6;height:44px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent)}
+/* end card: Papi stands at the left and points at the gold button with his left hand, so the lines under the button sit to his right */
+#end{position:absolute;inset:0;opacity:0;z-index:5;background:radial-gradient(90% 60% at 50% 34%,#16405a 0%,#071a26 55%,#030c13 100%)}
+#end > *{position:absolute}
+#end .halo{left:290px;top:110px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(233,189,102,.26),transparent 65%)}
+#end .mk{left:440px;top:190px;width:200px;height:200px}
+#end .word{left:0;right:0;top:420px;text-align:center;font:800 120px/1 Manrope;letter-spacing:-.04em}
+#end .ask{left:60px;right:60px;top:580px;text-align:center;font:400 92px/1.04 Anton}
+#end .ask b{color:#ffd56b;font-weight:400}
+#end .lead{left:60px;right:60px;top:800px;text-align:center;font:700 40px/1.2 Manrope;color:#dbe6ee}
+#end .cta{left:150px;right:150px;top:980px;padding:32px 24px;border-radius:999px;text-align:center;font:800 60px/1.1 Manrope;color:#1d1400;white-space:nowrap;overflow:hidden;background:linear-gradient(180deg,#ffe08a,#e9b04a);box-shadow:0 20px 50px rgba(233,176,74,.45)}
+#end .cta .sheen{position:absolute;top:-30%;bottom:-30%;left:0;width:150px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);opacity:0}
+#end .fg{width:96px;height:96px;font:88px/96px 'Noto Color Emoji';text-align:center;filter:drop-shadow(0 0 18px rgba(255,213,107,.55)) drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+#end .fg.up{left:492px;top:866px}#end .fg.dn{left:492px;top:1132px}#end .fg.rt{left:926px;top:1000px}
+#end .who{left:340px;right:40px;top:1240px;text-align:center;font:800 34px/1.25 Manrope;color:#ffd56b}
+#end .min{left:340px;right:40px;top:1300px;text-align:center;font:800 36px/1.2 Manrope;color:#dbe6ee}
+#end .min b{color:#ffd56b}
+#end .risk{left:340px;right:40px;top:1360px;text-align:center;font:600 21px/1.4 Manrope;color:#7f97a8}
+</style></head>
+<body>
+<div id="stage">
+ <canvas id="net" width="1080" height="1920"></canvas>
+ <div id="vig"></div>
+ <div class="ab" id="hdr"><div id="hmk" style="width:58px;height:58px"></div><div class="tx"><b>PARITY EXPLAINED</b><span>Your First Week</span></div><div class="ep">06</div></div>
+ <div class="ab" id="addr">mtgtribe.com/parity</div>
+ <div class="ab" id="prog"><i></i></div>
+ <div id="W">
+  <!-- A: the hook -->
+  <div class="ab cx" id="a0">PARITY, DAY BY DAY</div>
+  <div class="ab cx" id="a1">YOUR FIRST</div>
+  <div class="ab cx" id="a2">WEEK</div>
+  <div class="ab" id="atrk"><div class="ln"></div><div class="fl" id="atfl"></div></div>
+  <div class="ab cx" id="a3"><span class="chip">Step by step. <span style="color:#ffd56b">No surprises.</span></span></div>
+  <!-- B: step 1 -->
+  <div class="ab cx" id="b0"><span class="lbl">STEP 1 &#183; YOUR INVITATION</span></div>
+  <div class="ab" id="inv"><div class="k">PARITY ARBITRAGE</div><div class="t">YOU'RE INVITED</div><div class="s">Parity joins by personal invitation only.</div><div class="seal" id="seal"></div></div>
+  <div class="ab cx" id="b1"><span class="stamp">BY INVITATION ONLY</span></div>
+  <div class="ab cx" id="b2"><span class="row6" style="display:inline-flex"><span class="em">&#128279;</span>Tap their link, create your account</span></div>
+  <div class="ab row6" id="b3"><span class="ok">&#10003;</span>No joining fee</div>
+  <div class="ab row6" id="b4"><span class="ok">&#10003;</span>No monthly fee</div>
+  <div class="ab" id="b5">FREE</div>
+  <!-- C: step 2 -->
+  <div class="ab cx" id="c0"><span class="lbl">STEP 2 &#183; A SECOND LOCK</span></div>
+  <div class="ab" id="door"><i class="p1"></i><i class="p2"></i><div class="kn"></div></div>
+  <div class="ab" id="lk1">&#128273;</div>
+  <div class="ab" id="lk2"><div class="h">2FA CODE</div><div class="c" id="code">&#8226; &#8226; &#8226; &#8226; &#8226; &#8226;</div><div class="r">Google Authenticator</div></div>
+  <div class="ab cx" id="c1"><span class="chip"><span class="em">&#128241;</span>Google Authenticator</span></div>
+  <div class="ab cx" id="c2"><span class="chip"><span class="ok" style="width:44px;height:44px;font-size:28px">&#10003;</span>Needed before any withdrawal</span></div>
+  <!-- D: step 3 -->
+  <div class="ab cx" id="d0"><span class="lbl">STEP 3 &#183; ADD FUNDS</span></div>
+  <div class="ab" id="d1"><i></i><b id="dfund">Funds</b><i></i></div>
+  <div class="ab coin" id="d2">USDT</div>
+  <div class="ab coin" id="d3">USDC</div>
+  <div class="ab cx" id="d4">Digital dollars: <b>1 USDT is worth about $1</b></div>
+  <div class="ab" id="d5"><span class="net">ERC20</span></div>
+  <div class="ab" id="d6"><span class="net">BEP20</span></div>
+  <div class="ab cx" id="d7"><span class="chip"><span class="ok" style="width:44px;height:44px;font-size:28px">&#10003;</span>No deposit fee</span></div>
+  <div class="ab cx" id="d8">$1,000 TO START</div>
+  <div class="ab cx" id="d9"><span class="pillg">Expected to rise to $5,000 To $10,000</span></div>
+  <!-- E: proof of payment -->
+  <div class="ab cx" id="e0"><span class="lbl am">THE STEP PEOPLE FORGET</span></div>
+  <div class="ab" id="form"><div class="t">Funds</div>
+   <div class="lab2">Amount sent / to send</div><div class="fld" id="famt"></div>
+   <div class="lab2">Transaction hash</div><div class="fld" id="fhash"></div>
+   <div class="bt" id="fbt">Submit payment for verification</div></div>
+  <div class="ab cx" id="e1"><span class="row6" style="display:inline-flex"><span class="em">&#129534;</span>Keep your payment receipt</span></div>
+  <div class="ab cx" id="e2"><span class="row6" style="display:inline-flex"><span class="no">&#10005;</span>Never pay twice while it's checked</span></div>
+  <!-- F: Papi's question -->
+  <div class="ab cx" id="f0">WHEN DOES IT<br><span style="color:#ffd56b">START TRADING?</span></div>
+  <!-- G: the parcel -->
+  <div class="ab cx" id="g0"><span class="lbl">THINK OF A PARCEL</span></div>
+  <div class="ab" id="trk"><div class="hd">TRACKING</div><div class="ln"></div><div class="fl" id="gfl"></div>
+   <div class="st" id="gs1" style="left:150px"><i>&#128230;</i><b>Dispatched</b><span>Posted</span></div>
+   <div class="st" id="gs2" style="left:460px"><i>&#128666;</i><b>In transit</b><span>Trades</span></div>
+   <div class="st" id="gs3" style="left:770px"><i>&#127968;</i><b>Delivered</b><span>Results</span></div></div>
+  <!-- H: one day after the other -->
+  <div class="ab cx" id="h0"><span class="lbl">EACH STAGE, THE DAY AFTER</span></div>
+  <div class="ab cardt dayc" id="h1"><div class="dn">DAY 1</div><div class="ic">&#128229;</div><div class="w">POSTED</div><div class="s">to your dashboard</div></div>
+  <div class="ab cardt dayc" id="h2"><div class="dn">DAY 2</div><div class="ic">&#128200;</div><div class="w">TRADES</div><div class="s">the day after</div></div>
+  <div class="ab cardt dayc" id="h3"><div class="dn">DAY 3</div><div class="ic">&#128203;</div><div class="w">RESULTS</div><div class="s">reported the day after that</div></div>
+  <div class="ab cx" id="h4"><span class="chip">3 stages, <span style="color:#ffd56b">one day apart</span></span></div>
+  <div class="ab cx" id="g2"><span class="chip">Parity has <span style="color:#ffd56b">3 stages</span> too</span></div>
+  <!-- I: the cutoff -->
+  <div class="ab cx" id="i0">THE DAILY CUTOFF</div>
+  <div class="ab cx" id="i3"><span class="chip"><span class="em">&#128666;</span>Like a courier's same-day cutoff</span></div>
+  <div class="ab" id="clk"><i class="hh" id="chh"></i><i class="mm" id="cmm"></i><div class="hub"></div></div>
+  <div class="ab cx" id="i4">7 PM &#183; PANAMA TIME</div>
+  <div class="ab cx" id="i1"><span class="lane g"><span class="em" style="font-size:52px">&#9989;</span><span class="lt"><b>Before 7 PM</b>generally posted the same day</span></span></div>
+  <div class="ab cx" id="i2"><span class="lane a"><span class="em" style="font-size:52px">&#9203;</span><span class="lt"><b>After 7 PM</b>usually the next day</span></span></div>
+  <!-- J: the Monday example -->
+  <div class="ab cx" id="j0"><span class="lbl">SENT ON MONDAY AFTERNOON</span></div>
+  <div class="ab" id="wk"><div class="wd"><div class="dn">MON</div><div class="ch2 p" id="w1">Posted</div></div><div class="wd"><div class="dn">TUE</div><div class="ch2 t" id="w2">Trading</div></div>
+   <div class="wd"><div class="dn">WED</div><div class="ch2 r" id="w3">Results</div></div><div class="wd"><div class="dn">THU</div></div></div>
+  <!-- K: compounding -->
+  <div class="ab cx" id="k0"><span class="lbl">PROFITS POSTED?</span></div>
+  <svg class="ab" id="loop" viewBox="0 0 500 500"><circle cx="250" cy="250" r="190" fill="none" stroke="rgba(127,211,224,.2)" stroke-width="26"/>
+   <circle id="lpc" cx="250" cy="250" r="190" fill="none" stroke="#ffd56b" stroke-width="26" stroke-linecap="round" transform="rotate(-90 250 250)" stroke-dasharray="0 1200"/>
+   <text x="250" y="232" text-anchor="middle" font-family="Anton" font-size="58" fill="#eef5f9">ADDED BACK</text>
+   <text x="250" y="304" text-anchor="middle" font-family="Anton" font-size="50" fill="#ffd56b">AUTOMATICALLY</text></svg>
+  <div class="ab cx" id="k1"><span class="chip"><span class="em">&#128260;</span>To trade the next day</span></div>
+  <!-- L: withdrawals -->
+  <div class="ab cx" id="l0">TAKING FUNDS OUT</div>
+  <svg class="ab" id="hg" viewBox="0 0 280 460"><rect x="20" y="10" width="240" height="26" rx="10" fill="#e9bd66"/><rect x="20" y="424" width="240" height="26" rx="10" fill="#e9bd66"/>
+   <path d="M50 36 L230 36 Q230 160 150 230 Q230 300 230 424 L50 424 Q50 300 130 230 Q50 160 50 36Z" fill="rgba(180,225,255,.12)" stroke="#cfe3ec" stroke-width="6"/>
+   <path id="hgt" fill="#ffd56b"/><path id="hgb" fill="#ffd56b"/><rect id="hgs" x="137" y="226" width="6" height="190" fill="#ffd56b"/></svg>
+  <div class="ab cx" id="l1">UP TO 48 HOURS</div>
+  <div class="ab cx" id="l2"><span class="pillg">1% withdrawal fee</span></div>
+  <!-- M: the 90-day hold -->
+  <div class="ab cx" id="m0">A 90 DAY HOLD</div>
+  <div class="ab" id="grid"></div>
+  <div class="ab" id="m3">&#128275;</div>
+  <div class="ab cx" id="m1"><span class="lane a"><span class="em" style="font-size:46px">&#9888;&#65039;</span>Out early: an extra 5%</span></div>
+  <div class="ab cx" id="m2"><span class="lane g"><span class="em" style="font-size:46px">&#9989;</span>After 90 days: no early charge</span></div>
+  <!-- N: clear rules -->
+  <div class="ab cx" id="n1"><span class="stamp" style="line-height:1.02">CLEAR RULES.<br>UP FRONT.</span></div>
+  <!-- O: seven stops -->
+  <div class="ab cx" id="o0">YOUR FIRST WEEK: 7 STOPS</div>
+  <div class="ab" id="metro"><div class="ln"></div><div class="fl" id="mfl"></div></div>
+  <div class="ab cx" id="o2"><span class="stamp">NO SURPRISES</span></div>
+  <!-- P: now you know -->
+  <div class="ab cx" id="q1">Nothing is guaranteed.<br>Results go up and down.</div>
+  <svg class="ab" id="qwave" viewBox="0 0 900 200"><polyline id="qwl" fill="none" stroke="#7fd3e0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" points=""/><circle id="qwd" r="16" fill="#ffd56b"/></svg>
+  <div class="ab cx" id="q2">NOW YOU KNOW</div>
+  <div class="ab cx" id="q3">EXACTLY HOW IT WORKS.</div>
+ </div>
+ <div class="ab" id="peek"><img id="peekimg" alt=""></div>
+ <div id="pshadow"></div>
+ <div class="ab" id="pcut"><img id="psimg" alt=""></div>
+ <div class="ab" id="pcard"><div class="glow"></div><img id="pcimg" alt=""><div id="pcname">PAPI</div><div class="rim"></div></div>
+ <div class="ab" id="cap"><div class="ln"></div></div>
+ <div id="end"><div class="halo"></div><div class="mk" id="emk"></div><div class="word">parity</div>
+  <div class="ask">Ready for<br><b>day one?</b></div>
+  <div class="lead" id="elead"></div>
+  <div id="escroll"><div class="ls" id="els"><div class="it"><b>01</b>How Parity Finds The Gap</div><div class="it"><b>02</b>Not Crypto Trading</div><div class="it"><b>03</b>Why Now</div><div class="it me"><b>04</b>Start In 3 Simple Steps</div><div class="it me"><b>05</b>Timing Is Everything</div><div class="it"><b>06</b>The Compensation Plan</div><div class="it"><b>07</b>Quick Answers</div><div class="it"><b>01</b>How Parity Finds The Gap</div><div class="it"><b>02</b>Not Crypto Trading</div><div class="it"><b>03</b>Why Now</div><div class="it me"><b>04</b>Start In 3 Simple Steps</div><div class="it me"><b>05</b>Timing Is Everything</div><div class="it"><b>06</b>The Compensation Plan</div><div class="it"><b>07</b>Quick Answers</div></div></div>
+  <div id="earrow"><i></i></div>
+  <div class="cta" id="ecta"><i class="sheen"></i><span id="ectat"></span></div>
+  <div class="fg up">&#128071;</div><div class="fg dn">&#128070;</div><div class="fg rt">&#128072;</div>
+  <div class="who" id="ewho"></div>
+  <div class="min" id="emin">Learn first, <b>then decide.</b></div>
+  <div class="risk">Education only, not financial advice. Trading and arbitrage involve risk. Results vary and are not guaranteed.</div></div>
+ <div id="flash"></div>
+</div>
+<script>window.VAR=new URLSearchParams(location.search).get('v')||'mtg';document.write('<script src="timeline-'+window.VAR+'.js"><\/script>');</script>
+<script src="stage.js"></script>
+</body></html>

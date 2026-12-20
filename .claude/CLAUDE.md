@@ -336,6 +336,11 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   ... tap any gold Join button", and while Leo says "it's all explained, step by step, right here on this page" the page's own sections (01 to 07) scroll
   past on the end card. The card "Crystal Ball Or Measuring Tape?" at the top of #diff and the FAQ "Is Parity crypto trading?" open it in the pop-up phone
   (`VIDEOS['diff']`); its own page /parity/videos/is-parity-arbitrage-crypto-trading/ (8 videos on the hub); builders' copies play the same cut.
+  **Episode 6, "Your First Week With Parity", for the socials (MTG, 20 Dec 2026: "Cook the next Parity explainer for the socials"):** the page's 3 steps,
+  terms and timing as one week (invitation, 2FA, funds, proof of payment, then posted, trades, results, the 7 PM Panama cutoff, compounding, withdrawals
+  in up to 48 hours with a 1% fee, the 90-day hold with an extra 5% early), every fact from build.py, no rates or returns; Papi asks "Okay, I'm in! So...
+  what happens next?" and "Wait... so when does my deposit start trading?" and acts every scene, his LEFT hand on the button. 2:52 his cut, 2:51 neutral, 9:16, not for
+  TikTok; the finished cuts are kept privately on R2 (`prenet-media/parity-explainers/ep06/`); kit `tools/parity-explainers/ep06/`, README "Episode 6". 69 credits (499 left on 20 Dec 2026).
   **"Everybody Sees The Game" video (MTG, 18 Dec 2026: "converted into a video, no need to use my voice ... no need for my theme music ...
   make the viewer feel like they are seeing real action, live and in person!"):** 36.3 s, 9:16, neutral (no voice, no MTG), from Parity's own
   picture: AI key frames and shots (Kling 4.5 for the ball, HeyGen Video 1 for the crowd), the freeze on the music's silence, the price boards,

@@ -274,6 +274,24 @@ VIDEOS['diff'] = dict(file='is-parity-arbitrage-crypto-trading-9x16.mp4', hd='is
    tags=['is Parity crypto trading', 'Parity Arbitrage vs crypto trading', 'prediction market arbitrage vs crypto trading', 'prediction market arbitrage',
          'what is arbitrage', 'Parity Arbitrage', 'Parity Club', 'crypto trading'],
    moments=[[0, "Is Parity just crypto trading?"], [10, "Two tools: the crystal ball and the measuring tape"], [19, "Crypto trading: guessing up or down"], [27, "One bad headline, underwater"], [31, "Glued to the screen"], [39, "Fear sells low, greed buys high"], [50, "A prediction market question: the new bridge"], [61, "YES 44 cents + NO 53 cents = 97 cents"], [73, "The 3 cent gap, measured, not guessed"], [78, "Maths, not opinion"], [85, "Gaps close in milliseconds"], [92, "Technology watching prices around the clock"], [100, "The pre-flight checklist: costs, liquidity, settlement rules, execution risk"], [119, "Crypto trading vs prediction market arbitrage, side by side"], [127, "Parity's own words"], [137, "Now you know: this isn't crypto trading"]])
+# Parity explainer 6, "Your First Week With Parity" (Leo narrating, Papi asking and acting; kit tools/parity-explainers/ep06/; MTG, 20 Dec 2026: "I like this
+# video so much, and I want it to be on my website ... the only thing that needs to change ... is the call to action", then "Put it live on my Parity page"):
+# the 3 steps, the terms and the timing as one week. Its own cut for this page ("Every step is right here on this page ... tap any gold Join button", the
+# page's sections scrolling past on the end card, no address); builders' copies play the same cut (nothing of MTG in it).
+VIDEOS['week'] = dict(file='how-to-start-parity-arbitrage-first-week-9x16.mp4', hd='how-to-start-parity-arbitrage-first-week-9x16-1080p.mp4', d='2:52', iso='PT2M52S', sec=172, o='v', by='mtg',
+   poster='/parity/img/how-to-start-parity-arbitrage-first-week-poster.webp', up='2026-12-20T16:00:00+02:00', anchor='#start',
+   t='Your First Week With Parity', bar='Parity · Your First Week',
+   name='How to start with Parity Arbitrage: your first week step by step, deposits, proof of payment, when trading starts, withdrawals and the 90-day hold (2:52)',
+   desc=("Your first week with Parity Arbitrage, step by step. Your invitation: a free account, no joining fee, no monthly fee. A second lock: two-factor "
+         "authentication with Google Authenticator, needed before any withdrawal. Add funds under Funds: USDT or USDC on ERC20 or BEP20, no deposit fee, "
+         "$1,000 to start, expected to rise to $5,000 to $10,000. Then your proof of payment: Amount sent / to send, the Transaction hash, Submit payment for "
+         "verification. When your deposit starts trading: posted to your dashboard, trades the day after, results the day after that, with a 7 PM Panama time "
+         "cutoff. Posted profits are added back automatically. Withdrawals in up to 48 hours with a 1% fee, and a 90-day hold with an extra 5% early. "
+         "Nothing is guaranteed."),
+   transcript="Okay, I'm in! So... what happens next? Great question, Papi. Let's walk through your first week with Parity, step by step. No surprises. Step one: your invitation. Parity joins by personal invitation only. Tap the link of the person who invited you, and create your account. It's free: no joining fee, no monthly fee. Step two: a second lock. Turn on two-factor authentication, with Google Authenticator. Parity needs it before any withdrawal. Step three: add funds. In your dashboard, tap Funds, and send USDT or USDC, both digital dollars, on ERC20, or BEP20. There's no deposit fee. The minimum to start is $1,000, and it's expected to rise to between $5,000 and $10,000. Then, the step people forget: your proof of payment. Fill in the amount you sent, paste your transaction hash, the receipt number from your wallet, and tap Submit payment for verification. Keep that receipt, and never pay twice while it's being checked. Wait... so when does my deposit start trading? Think of it like a parcel: dispatched, in transit, delivered. Parity has three stages too: posted, trades, and results. Your deposit is posted to your dashboard. It trades the day after. And the results are reported the day after that. And like a courier, there's a daily cutoff: 7 PM, Panama time. Send before 7, and it's generally posted the same day. After 7, usually the next day. Sent on Monday afternoon? Posted Monday. Trading Tuesday. Results on Wednesday. And any profits that are posted are added back automatically, to trade the next day. Withdrawals are processed in up to 48 hours, with a 1% fee. Each deposit has a 90-day hold. Take trading funds out earlier, and there's an extra 5%. After 90 days, no early charge. Clear rules, up front. So, your first week: invitation, second lock, funds, proof. Then posted, trades, results. 7 stops, and no surprises. Nothing is guaranteed, and results go up and down. But now you know exactly how it works. Ready for day one? Every step is right here on this page, with videos to help. When you're ready, tap any gold Join button to register and create your account.",
+   tags=['how to start Parity Arbitrage', 'how to join Parity Arbitrage', 'Parity Arbitrage deposit', 'Parity Arbitrage minimum deposit', 'Parity Arbitrage proof of payment',
+         'Parity Arbitrage withdrawal', 'Parity Arbitrage 90 day hold', 'when does Parity start trading', 'Parity Arbitrage', 'Parity Club'],
+   moments=[[0, "Okay, I'm in! What happens next?"], [5, "Your first week, step by step"], [12, "Step 1: your invitation, free to join"], [26, "Step 2: a second lock, two-factor authentication"], [36, "Step 3: add funds, USDT or USDC on ERC20 or BEP20"], [50, "$1,000 to start, expected to rise to $5,000 to $10,000"], [58, "The step people forget: your proof of payment"], [75, "When does my deposit start trading?"], [78, "Posted, trades, results: like a parcel"], [96, "The daily cutoff: 7 PM Panama time"], [108, "Example: sent on Monday afternoon"], [115, "Profits added back automatically"], [121, "Withdrawals: up to 48 hours, 1% fee"], [126, "The 90-day hold"], [139, "Recap: 7 stops, no surprises"], [150, "Now you know exactly how it works"]])
 COVER = '/parity/img/parity-arbitrage-explained-cover-{}.webp'
 POSTER = '/parity/img/parity-arbitrage-2fa-setup-poster.webp'
 poster = lambda v: v.get('poster', POSTER)
@@ -497,6 +515,7 @@ def page():
                   + (f' <button type="button" class="inl" data-play="twofa">{ic("pf")}Watch The 2FA Video (0:53)</button>' if 'every tap' in ans else '')
                   + (f' <button type="button" class="inl" data-play="predict">{ic("pf")}Watch: What Is A Prediction Market? ({VIDEOS["predict"]["d"]})</button>' if q == 'What is a prediction market?' else '')
                   + (f' <button type="button" class="inl" data-play="diff">{ic("pf")}Watch: Is Parity Crypto Trading? ({VIDEOS["diff"]["d"]})</button>' if q == 'Is Parity crypto trading?' else '')
+                  + (f' <button type="button" class="inl" data-play="week">{ic("pf")}Watch: Your First Week With Parity ({VIDEOS["week"]["d"]})</button>' if q.startswith('When will my deposit show') else '')
                   + (f' <a class="inl wa" {W}>{ic("wa")}WhatsApp MTG</a>' if q.startswith('Can I talk') else '')
                   + (f' <a class="inl" {L}>{ic("login")}Log In To Parity{NT}</a>' if q.startswith('I already') else '')
                   + '</p></details>' for q, ans in FAQ)
@@ -615,6 +634,9 @@ def page():
 <section class="sec" id="start" aria-labelledby="h-start">
  <p class="eb rv"><span>04</span>Get Started</p>
  <h2 id="h-start" class="rv">Start In 3 Simple Steps</h2>
+ <div class="pm101 rv"><span class="pmg" aria-hidden="true"><b>7</b></span><p class="pmt">Your First Week, Step By Step</p>
+  <p class="pms">From your invitation to your first results: the 3 steps, when your deposit starts trading, withdrawals and the 90-day hold.</p>
+  <button type="button" class="mini ghost" data-play="week">{ic('pf')}Watch Your First Week ({VIDEOS['week']['d']})</button></div>
  <ol class="steps">
   <li class="rv"><span class="n">1</span><div><p class="t">Tap Join Parity Now</p><p>Parity joins by personal invitation. MTG's link is your invitation: create your account in a few minutes.</p>
    <a class="mini" {R}>Join Parity Now{NT} {ic('arrow')}</a></div></li>

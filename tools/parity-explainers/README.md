@@ -361,4 +361,7 @@ Build: `ep06/gen_tl.py WORK VARIANT`, `ep06/mix.py WORK VARIANT`, `ep06/render.j
 page.", and while Leo says it the page's own sections (01 to 07, 04 Start In 3 Simple Steps and 05 Timing Is Everything in gold) scroll past with a
 bouncing arrow; then the gold Join Parity Now button with the fingers and Papi's left hand, "Register and create your account", "Learn first, then decide.",
 the risk line. Leo: "Ready for day one? Every step is right here on this page, with videos to help. When you're ready, tap any gold Join button to register
-and create your account." Waiting for MTG to watch it before it goes on the page.
+and create your account." **Live in 04 Get Started since 20 Dec 2026** (MTG: "Put it live on my Parity page"): 2:52 (172.5 s), files
+`parity/media/how-to-start-parity-arbitrage-first-week-9x16.mp4` (720p) and `-1080p.mp4`, poster frame 0; the card at the top of #start, the FAQ "When will my
+deposit show, and when does it start trading?" and its own page /parity/videos/how-to-start-parity-arbitrage/ (`VIDEOS['week']` in build.py, `SLUG`,
+`ORDER`, `PAGES`, `ART` in watch.py, covers by `tools/parity/covers.py watch week hub`).

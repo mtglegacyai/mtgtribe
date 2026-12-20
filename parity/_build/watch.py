@@ -13,9 +13,9 @@ These pages are MTG's own: the standalone copies for other builders do not get t
 import html, json, os
 
 SLUG = {'explainer': 'parity-arbitrage-explained', 'predict': 'what-is-a-prediction-market', 'game': 'everybody-sees-the-game',
-        'diff': 'is-parity-arbitrage-crypto-trading', 'whynow': 'founder-ceo-jd-osorio', 'plan': 'compensation-plan', 'proof': 'proof-of-payment',
-        'twofa': '2fa-setup'}
-ORDER = ['explainer', 'predict', 'game', 'diff', 'whynow', 'plan', 'proof', 'twofa']
+        'diff': 'is-parity-arbitrage-crypto-trading', 'whynow': 'founder-ceo-jd-osorio', 'week': 'how-to-start-parity-arbitrage', 'plan': 'compensation-plan',
+        'proof': 'proof-of-payment', 'twofa': '2fa-setup'}
+ORDER = ['explainer', 'predict', 'game', 'diff', 'whynow', 'week', 'plan', 'proof', 'twofa']
 HUB = 'https://mtgtribe.com/parity/videos/'
 
 # per video: the page heading, its one line, its title tag, the cover and preview words (covers.py), the section of the main page it belongs to
@@ -40,6 +40,10 @@ PAGES = {
                 title='Parity Arbitrage Founder And CEO: JD Osorio (Video) | Why Now',
                 lead="JD Osorio is the founder and CEO of Parity Arbitrage. This 2:32 video shows who is behind Parity, the story so far, and why prediction markets are booming in 2026.",
                 sec=('#who', 'Who Is Behind Parity?'), crumb='Founder And CEO JD Osorio'),
+ 'week': dict(h1='How To Start With Parity Arbitrage: Your First Week, Step By Step',
+              title='How To Start With Parity Arbitrage: Your First Week, Step By Step (Video)',
+              lead="From your invitation to your first results: the 3 steps, when your deposit starts trading, the 7 PM cutoff, withdrawals and the 90-day hold, in 2:52.",
+              sec=('#start', 'Start In 3 Simple Steps')),
  'plan': dict(h1='Parity Arbitrage Compensation Plan Explained: 9%, 4% And 2% On 3 Levels',
               title='Parity Arbitrage Compensation Plan Explained (Video): 3 Levels, Worked Out With An Example',
               lead="For builders: how Parity's optional 3-level plan adds up, worked out with Parity's own $100 example: you, 10, 100, 1,000. An example, not a promise.",
@@ -71,6 +75,10 @@ ART = {
  'whynow': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:32', og=['Who Is The', '<span class="g">Founder &amp; CEO</span>', 'Of Parity Arbitrage?'], os=60,
                 sub='Meet JD Osorio, and see why prediction markets are booming in 2026.', poster='parity-arbitrage-why-now-founder-ceo-jd-osorio-poster.webp',
                 title='Meet The <span class="g">Founder &amp; CEO</span>', face=True, cover='parity-arbitrage-founder-ceo-jd-osorio-why-now-cover', d='2:32'),
+ 'week': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:52', og=['Your First Week', '<span class="g">With Parity</span>', 'Step By Step'],
+              sub='Invitation, 2FA, funds and proof. Then posted, trades, results.', poster='how-to-start-parity-arbitrage-first-week-poster.webp',
+              title='Your First Week <span class="g">With Parity</span>', pts=['Join, 2FA, funds, proof', 'Posted, trades, results', 'Withdrawals, 90 days'],
+              cover='how-to-start-parity-arbitrage-first-week-cover', d='2:52'),
  'plan': dict(eye='PARITY ARBITRAGE VIDEO &middot; 4:46', og=['The Parity', '<span class="g">Compensation</span>', '<span class="g">Plan</span>'],
               sub='You, 10, 100, 1,000: the 3 levels worked out, and how to lead your 10. An example, not a promise.', poster='parity-arbitrage-compensation-plan-poster.webp',
               title='The <span class="g">Compensation Plan</span>', pts=['9%, 4% and 2%, paid daily', 'You, 10, 100, 1,000', 'How to lead your 10'],
@@ -83,8 +91,8 @@ ART = {
                sub='Google Authenticator, the QR code, your 8 backup codes.', poster='parity-arbitrage-2fa-setup-poster.webp',
                title='Turn On <span class="g">2FA</span> In 1 Minute', pts=['Google Authenticator', 'Scan the QR code', 'Save 8 backup codes'],
                cover='parity-arbitrage-2fa-setup-cover', d='0:53'),
- 'hub': dict(eye='PARITY ARBITRAGE &middot; 8 VIDEOS', og=['Parity Arbitrage', '<span class="g">Videos</span>'], os=66, subtop=272,
-             sub='How it works, prediction markets, why it is not crypto trading, the founder and CEO, the compensation plan, deposits and 2FA.',
+ 'hub': dict(eye='PARITY ARBITRAGE &middot; 9 VIDEOS', og=['Parity Arbitrage', '<span class="g">Videos</span>'], os=66, subtop=272,
+             sub='How it works, prediction markets, not crypto trading, the founder and CEO, your first week, the plan, deposits and 2FA.',
              fan=['what-is-a-prediction-market-parity-arbitrage-poster.webp', 'parity-arbitrage-proof-of-payment-poster.webp', 'parity-arbitrage-why-now-founder-ceo-jd-osorio-poster.webp']),
 }
 for k, s in SLUG.items():
@@ -284,7 +292,7 @@ def write_all(B):
     for k in ORDER:
         v, P = B.VIDEOS[k], PAGES[k]; im, _ = cover_img(k, '(max-width:620px) 92vw, 300px', False, P['h1'])
         items.append(f'<li><a href="/parity/videos/{SLUG[k]}/">{im}<div><h2>{esc(P["h1"])}</h2><p>{esc(P["lead"])}</p><span class="du">VIDEO &middot; {v["d"]}</span></div></a></li>')
-    hl = 'Parity Arbitrage Videos: How It Works, Prediction Markets, The Founder And CEO, Deposits And 2FA'
+    hl = 'Parity Arbitrage Videos: How It Works, Prediction Markets, The Founder And CEO, How To Start, Deposits And 2FA'
     hd = ('Every Parity Arbitrage video in one place: Parity explained in 2 minutes, what a prediction market is, Everybody Sees The Game, founder and CEO '
           'JD Osorio and why now, how to submit your proof of payment, and how to turn on 2FA.')
     hub_ld = [{'@type': 'CollectionPage', '@id': HUB + '#webpage', 'url': HUB, 'name': hl, 'description': hd, 'inLanguage': 'en', 'isPartOf': {'@id': B.SITE + '/#website'},
@@ -295,7 +303,7 @@ def write_all(B):
                   {'@type': 'ListItem', 'position': 2, 'name': 'Parity Arbitrage', 'item': B.URL},
                   {'@type': 'ListItem', 'position': 3, 'name': 'Parity Arbitrage Videos', 'item': HUB}]},
               {'@type': 'WebSite', '@id': B.SITE + '/#website', 'url': B.SITE + '/', 'name': 'MTG TRIBE'}, tribe, parity]
-    out[''] = (head('Parity Arbitrage Videos: How It Works, The Founder And CEO, Deposits And 2FA', hd, HUB, ART['hub']['og_file'], 'Parity Arbitrage videos', hub_ld)
+    out[''] = (head('Parity Arbitrage Videos: How It Works, How To Start, The Founder And CEO, Deposits And 2FA', hd, HUB, ART['hub']['og_file'], 'Parity Arbitrage videos', hub_ld)
                + '<ol class="crumb"><li><a href="/">MTG TRIBE</a></li><li><a href="/parity/">Parity Arbitrage</a></li><li aria-current="page">Videos</li></ol>'
                + '<h1>Parity Arbitrage Videos</h1><p class="wl">Short videos on Parity Arbitrage: how it works, what a prediction market is, who the founder and CEO is, '
                'and every step to get started. Tap a video to watch it on its own page.</p><ul class="hubl">' + ''.join(items) + '</ul>' + join

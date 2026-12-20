@@ -341,6 +341,12 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   in up to 48 hours with a 1% fee, the 90-day hold with an extra 5% early), every fact from build.py, no rates or returns; Papi asks "Okay, I'm in! So...
   what happens next?" and "Wait... so when does my deposit start trading?" and acts every scene, his LEFT hand on the button. 2:52 his cut, 2:51 neutral, 9:16, not for
   TikTok; the finished cuts are kept privately on R2 (`prenet-media/parity-explainers/ep06/`); kit `tools/parity-explainers/ep06/`, README "Episode 6". 69 credits (499 left on 20 Dec 2026).
+  **Its page cut is live in 04 Get Started since 20 Dec 2026** (MTG: "I like this video so much ... the only thing that needs to change ... is the
+  call to action", then "Put it live on my Parity page"): 2:52, `parity/media/how-to-start-parity-arbitrage-first-week-9x16{,-1080p}.mp4`, poster
+  `parity/img/how-to-start-parity-arbitrage-first-week-poster.webp`: "Every step is right here on this page ... tap any gold Join button", the page's sections
+  scrolling past on the end card, no address. The card "Your First Week, Step By Step" at the top of #start and the FAQ "When will my deposit show, and when
+  does it start trading?" open it in the pop-up phone (`VIDEOS['week']`); its own page /parity/videos/how-to-start-parity-arbitrage/ (9 videos on the hub);
+  builders' copies play the same cut.
   **"Everybody Sees The Game" video (MTG, 18 Dec 2026: "converted into a video, no need to use my voice ... no need for my theme music ...
   make the viewer feel like they are seeing real action, live and in person!"):** 36.3 s, 9:16, neutral (no voice, no MTG), from Parity's own
   picture: AI key frames and shots (Kling 4.5 for the ball, HeyGen Video 1 for the crowd), the freeze on the music's silence, the price boards,
@@ -384,7 +390,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
 - **Standalone copies for other people (MTG, 18 Dec 2026: a friend asked for the page's HTML files via GitHub; "Yes, make the standalone copy with
   his invitation link"):** `python3 parity/_build/standalone.py <slug> [out_dir]` with `parity/_build/copies/<slug>.json` (name, 12 letters or less;
   ref, their parity.club/join?ref= link; whatsapp, digits with country code; optional photo and site) writes a folder that works on any host on its
-  own (default `/home/user/parity-<slug>`, about 393 MB with the Why Now, compensation plan and not crypto trading videos (19 Dec 2026); it becomes its own repository, never part of this one): their link on every
+  own (default `/home/user/parity-<slug>`, about 437 MB with the Why Now, compensation plan, not crypto trading and first week videos (20 Dec 2026); it becomes its own repository, never part of this one): their link on every
   Join button, their name and initial or photo, their WhatsApp on every help button, the neutral proof of payment video, a link preview with their
   name, noindex and no structured data, canonical, keywords or sitemap, MTG's code notes removed (terser), a README with the GitHub Pages steps.
   It stops if anything of MTG is left. On phones the top bar shows only their initial or photo where the name would cover the word Parity
@@ -429,7 +435,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   `what-is-a-prediction-market-...`): the old names stay on R2 (r2media never deletes), so old links keep playing. Standalone copies keep their own
   file names for the swapped cuts (`standalone.py`). **Every video has a page of its own** (`parity/_build/watch.py`, built by build.py):
   mtgtribe.com/parity/videos/ (the hub) and /parity/videos/<slug>/ (parity-arbitrage-explained, what-is-a-prediction-market,
-  everybody-sees-the-game, is-parity-arbitrage-crypto-trading, founder-ceo-jd-osorio, compensation-plan, proof-of-payment, 2fa-setup): the search name as the heading, the video in the laptop (a 16:9 cover, the vertical ones open
+  everybody-sees-the-game, is-parity-arbitrage-crypto-trading, founder-ceo-jd-osorio, how-to-start-parity-arbitrage, compensation-plan, proof-of-payment, 2fa-setup): the search name as the heading, the video in the laptop (a 16:9 cover, the vertical ones open
   the pop-up phone), key moments with time buttons (?t=79 starts it there), the gold Join card, the full transcript, the other videos, a VideoObject as
   the page's main entity with a SeekToAction; the founder page also has JD's photo card and his Person. Each video is listed once in the sitemap, on
   its own page; the main page's sitemap entry keeps its pictures (JD's too). Their covers and social previews: `python3 tools/parity/covers.py watch`

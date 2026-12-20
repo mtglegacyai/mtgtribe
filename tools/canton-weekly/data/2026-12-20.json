@@ -1,0 +1,1241 @@
+{
+ "date": "2026-12-20",
+ "date_h": "20 December 2026",
+ "headline": "breaks out of its box with a 10% week while Goldman Sachs clears a second vote and post-quantum signing goes live",
+ "price_short": "$0.0772",
+ "lede": "Canton Coin (CC) price, chart levels and three scenarios for the week ahead, plus what's happening with CNTN stock. Plain English, no hype.",
+ "summary": "Canton Coin is at <b>$0.0772</b> (about R1.37), up about <b>10%</b> this week and down about <b>3%</b> this month. It broke out of last week's $0.066 to $0.074 box, with its first daily close above $0.074 on 18 December, and touched $0.0795 on 19 December, even while Bitcoin slipped about 3% to $46,400 and the Fear and Greed index stayed in extreme fear (13). On the network: post-quantum signing went live on MainNet on 19 December, all 13 Super Validators backed the second step of the Goldman Sachs plan, Circle Mint added native USDC on Canton, tZERO named Marex for a planned US Treasury trade, and the 15 million CC universal burn build grant was merged into the Foundation's dev fund record. CNTN stock rose about <b>2%</b> to <b>$1.18</b>, and its CEO and COO bought shares.",
+ "summary_plain": "Canton Coin at $0.0772, up about 10% this week while Bitcoin slipped 3%. Broke out of the $0.066 to $0.074 box. Post-quantum signing live 19 Dec, Goldman Sachs plan clears second vote, native USDC via Circle Mint. Levels, scenarios and CNTN stock for 20 December 2026.",
+ "meta_chips": [
+  [
+   "list",
+   "CC $0.0772"
+  ],
+  [
+   "clock",
+   "7 days: +10%"
+  ],
+  [
+   "wallet",
+   "CNTN $1.18"
+  ],
+  [
+   "calendar",
+   "Updated 20 Dec 2026"
+  ]
+ ],
+ "snapshot": [
+  [
+   "Price",
+   "<b>$0.0772</b> (about R1.37)"
+  ],
+  [
+   "24 hours",
+   "<span class=\"dn\">About -1.3%</span>"
+  ],
+  [
+   "7 days / 30 days",
+   "<span class=\"up\">About +10%</span> / <span class=\"dn\">about -3%</span>"
+  ],
+  [
+   "Market cap",
+   "$3.11 billion (rank #25)"
+  ],
+  [
+   "24h volume",
+   "About $4.7 million (Sunday morning; about $8 to $14 million a day during the week)"
+  ],
+  [
+   "Supply",
+   "40.25 billion CC, no maximum, still growing"
+  ],
+  [
+   "All-time high",
+   "$0.1942 (3 Feb 2026), about 60% below it"
+  ],
+  [
+   "All-time low",
+   "$0.0590 (6 Dec 2025)"
+  ]
+ ],
+ "snapshot_note": "Snapshot 20 December 2026 from CoinGecko, cross checked with the Kraken CC/USD price ($0.0771).",
+ "closes": [
+  [
+   "21 Nov",
+   0.074651
+  ],
+  [
+   "22 Nov",
+   0.076219
+  ],
+  [
+   "23 Nov",
+   0.073129
+  ],
+  [
+   "24 Nov",
+   0.078601
+  ],
+  [
+   "25 Nov",
+   0.075034
+  ],
+  [
+   "26 Nov",
+   0.077465
+  ],
+  [
+   "27 Nov",
+   0.075311
+  ],
+  [
+   "28 Nov",
+   0.074209
+  ],
+  [
+   "29 Nov",
+   0.0742
+  ],
+  [
+   "30 Nov",
+   0.074356
+  ],
+  [
+   "1 Dec",
+   0.074921
+  ],
+  [
+   "2 Dec",
+   0.074998
+  ],
+  [
+   "3 Dec",
+   0.075495
+  ],
+  [
+   "4 Dec",
+   0.072877
+  ],
+  [
+   "5 Dec",
+   0.06454
+  ],
+  [
+   "6 Dec",
+   0.06915
+  ],
+  [
+   "7 Dec",
+   0.072897
+  ],
+  [
+   "8 Dec",
+   0.070275
+  ],
+  [
+   "9 Dec",
+   0.067814
+  ],
+  [
+   "10 Dec",
+   0.070212
+  ],
+  [
+   "11 Dec",
+   0.068504
+  ],
+  [
+   "12 Dec",
+   0.069466
+  ],
+  [
+   "13 Dec",
+   0.069803
+  ],
+  [
+   "14 Dec",
+   0.070057
+  ],
+  [
+   "15 Dec",
+   0.069971
+  ],
+  [
+   "16 Dec",
+   0.072846
+  ],
+  [
+   "17 Dec",
+   0.072306
+  ],
+  [
+   "18 Dec",
+   0.07315
+  ],
+  [
+   "19 Dec",
+   0.076337
+  ],
+  [
+   "20 Dec",
+   0.077158
+  ]
+ ],
+ "chart_lines": [
+  {
+   "v": 0.085,
+   "kind": "resistance"
+  },
+  {
+   "v": 0.0795,
+   "kind": "resistance"
+  },
+  {
+   "v": 0.074,
+   "kind": "support"
+  },
+  {
+   "v": 0.069,
+   "kind": "support"
+  }
+ ],
+ "chart_alt": "Canton Coin daily closes from 21 November to 20 December 2026: a slide from about $0.075 to a dip near $0.065 on 5 December, a flat box between about $0.068 and $0.073, then a climb from 15 December to about $0.077, with resistance at $0.0795 and $0.085 and support at $0.074 and $0.069",
+ "chart_live_label": "20 Dec $0.0772",
+ "changed": [
+  "🚀 Price went from $0.0696 to $0.0772, about +10%, while Bitcoin slipped about 3%. Last week CC lagged the market; this week it moved on its own.",
+  "📦 The box broke: CC closed above $0.074 on 18 December and touched $0.0795 on 19 December, its highest since 1 December. The week's low was $0.0690 on 15 December. Volume picked up to about $11 to $14 million a day midweek.",
+  "🛡️ Post-quantum signing (ML-DSA-65) went live on MainNet on 19 December, the open question from last week. About 691 of 731 active validators were on the new version that day.",
+  "🏦 All 13 Super Validators backed the second step of the Goldman Sachs plan (CIP-0134), and Circle Mint now supports native USDC on Canton.",
+  "📈 CNTN stock rose from $1.16 to $1.18 (about +2%), and the CEO and COO bought shares near $1.20."
+ ],
+ "technicals": [
+  [
+   "Trend",
+   "Turning up: a breakout from the $0.066 to $0.074 box with a higher low, the first since November. The bigger trend is still down"
+  ],
+  [
+   "20 day average",
+   "About $0.072 (price about 7% above it, the first time since early November)"
+  ],
+  [
+   "50 day average",
+   "About $0.079 (price just below, the next test)"
+  ],
+  [
+   "200 day average",
+   "About $0.111 (price far below)"
+  ],
+  [
+   "RSI (14)",
+   "About 55, up from 41: momentum turned positive, not overbought"
+  ],
+  [
+   "MACD",
+   "Still just below zero, but above its signal line and rising for a second week: buyers are in control of the short term"
+  ],
+  [
+   "Volume",
+   "Higher on the up days: about $11 to $14 million a day on 16 to 19 December, up from $8 to $11 million last week"
+  ],
+  [
+   "Futures",
+   "About $21.4 million open interest across the five biggest venues checked (Binance about $11.5 million, Bybit about $5.1 million, OKX about $2.7 million, Hyperliquid about $1.9 million), up from about $18.9 million. Funding still slightly negative on all five: many traders still lean short into the rise"
+  ]
+ ],
+ "levels": [
+  [
+   "🔴 Resistance 2",
+   "$0.085",
+   "Mid November closes and the area where the November slide picked up speed"
+  ],
+  [
+   "🔴 Resistance 1",
+   "$0.0795",
+   "19 December high, the 1 December high and the 50 day average, all in one spot"
+  ],
+  [
+   "🟢 Support 1",
+   "$0.074",
+   "Old lid of the box, now the floor to hold, with the 20 day average near $0.072"
+  ],
+  [
+   "🟢 Support 2",
+   "$0.069",
+   "15 December low, where this week's climb started"
+  ],
+  [
+   "🟢 Support 3",
+   "$0.061",
+   "5 December wick low, the lowest since December 2025"
+  ]
+ ],
+ "scenarios": [
+  [
+   "🟢 Bullish",
+   "Daily close above $0.0795",
+   "Clears the 50 day average, room toward $0.085"
+  ],
+  [
+   "🟡 Base",
+   "Holds $0.072 to $0.0795",
+   "Cools off above the old box and the 20 day average"
+  ],
+  [
+   "🔴 Bearish",
+   "Daily close below $0.072",
+   "Back into the old box, retest of $0.069, then $0.066"
+  ]
+ ],
+ "fund_score": "Mixed",
+ "fundamentals": [
+  "🛡️ <b>Post-quantum:</b> Super Validators approved the switch 13 to 0, and on 19 December MainNet moved to a new synchronizer with ML-DSA-65 signing (Splice 0.10.6). About 691 of 731 recently active validators were on the new version that day. Wallets and custodians still have to add support and move their keys, so it is a first step. Digital Asset's dev fund grant for the full migration (by July 2027) was merged on 16 December at 15.25 million CC, about half the 30.35 million first asked.",
+  "🏦 <b>Institutions:</b> All 13 Super Validators backed the second step of the Goldman Sachs plan (CIP-0134, in effect 17 December); rewards stay in escrow until real capital markets use is shown. Circle Mint now lists Canton, so businesses can deposit and withdraw native USDC (18 December). tZERO named Marex as clearing broker for a planned US Treasury trade on Canton, late December or early January, through Temple Digital Group's trading venue. Fairmint and Lombard Systems plan a pilot for loans against tokenized shares from early 2027. Fujitsu was among nine firms approved to run a validator, and a Featured Asset vote for World Liberty Financial's USD1 closes on 23 December.",
+  "🔥 <b>Burn vs mint:</b> Total CC burned rose to about 6.60 billion (from about 6.49 billion), about 110 million CC this week, close to the roughly 15.5 million CC a day minted as rewards. Supply still rose from 40.21 to 40.25 billion CC, so minting is still a little ahead. The 15 million CC universal burn Phase 1 build grant (Outer Sunset and Digital Asset) was merged into the dev fund record on 15 December, the step that follows the vote. A new proposal, CIP-0135 (14 December), would cut each validator's free network traffic to about $10 a month, so more traffic is paid for by burning CC. It is proposed, not approved.",
+  "📄 <b>ETF and listings:</b> No change: the REX-Osprey Canton Coin ETF amendment still points to 8 January 2027, a filing date, not an approval. No new spot listing (CoinGecko shows no Binance or VALR spot market for CC), no unlocks and no Digital Asset IPO news. The Super Validator lock deadline may move from 31 December to 15 January (a committee recommendation)."
+ ],
+ "cntn_table": [
+  [
+   "Price (18 Dec close)",
+   "<b>$1.18</b>"
+  ],
+  [
+   "Week",
+   "<span class=\"up\">About +2%</span>"
+  ],
+  [
+   "Market cap",
+   "About $96 million"
+  ],
+  [
+   "52 week range",
+   "$1.055 to $5.83"
+  ]
+ ],
+ "cntn_notes": [
+  "CNTN is Canton Strategic Holdings, a Nasdaq company that holds Canton Coin. It is <b>not</b> Digital Asset, the private company that built Canton Network.",
+  "A choppy week: up to $1.29 on 15 December, a dip to $1.06 on 16 December, then a close at $1.18 on Friday on the week's highest volume (about 1.75 million shares). The 52 week low of $1.055 (8 December) held.",
+  "Insider buying: the COO bought 20,000 shares on 14 December and the Chairman and CEO bought 74,806 shares on 15 December, both near $1.20 (SEC Form 4 filings).",
+  "Tokenized CNTN: shares have traded on TSV LLC since 4 November, for verified participants only. Nothing new this week, and South African access has not been announced.",
+  "You can buy CNTN through Interactive Brokers from most countries, or any US broker. <a class=\"tx\" href=\"/cntn/\">See the step-by-step guide</a>."
+ ],
+ "bottom_line": [
+  "🚀 CC broke out of its box and rose about 10% while Bitcoin fell, its best week since the November slide began.",
+  "🏦 Real progress (post-quantum live, Goldman Sachs second vote, native USDC, burn grant merged), while supply still grows a little each week, so the score stays mixed.",
+  "👀 The test is $0.0795, the 50 day average. A daily close above it opens $0.085; back below $0.072 puts CC in the old box again."
+ ],
+ "sources": [
+  [
+   "CoinGecko: Canton Coin",
+   "https://www.coingecko.com/en/coins/canton-network"
+  ],
+  [
+   "CoinGecko: historical data",
+   "https://www.coingecko.com/en/coins/canton-network/historical_data"
+  ],
+  [
+   "CoinGecko: derivatives (open interest, funding)",
+   "https://www.coingecko.com/en/coins/canton-network#markets"
+  ],
+  [
+   "Kraken: CC/USD ticker",
+   "https://www.kraken.com/prices/canton"
+  ],
+  [
+   "Alternative.me: Crypto Fear and Greed Index",
+   "https://alternative.me/crypto/fear-and-greed-index/"
+  ],
+  [
+   "Canton Foundation: post-quantum upgrade fast-tracked (18 Dec)",
+   "https://canton.foundation/canton-network-fast-tracks-its-first-post-quantum-upgrade-for-onchain-finance/"
+  ],
+  [
+   "Canton Network blog: What if elliptic curves fell tomorrow? (17 Dec)",
+   "https://www.canton.network/insights-and-resources/what-if-elliptic-curves-fell-tomorrow"
+  ],
+  [
+   "Canton Foundation GitHub: CIP-0135 Lower the Free Traffic Rate (proposed 14 Dec)",
+   "https://github.com/canton-foundation/cips/blob/main/cip-0135/cip-0135.md"
+  ],
+  [
+   "Canton Foundation GitHub: CIP-0134 Goldman Sachs",
+   "https://github.com/canton-foundation/cips/blob/main/cip-0134/cip-0134.md"
+  ],
+  [
+   "Canton Foundation GitHub: Universal Burn Phase 1 grant (merged 15 Dec)",
+   "https://github.com/canton-foundation/canton-dev-fund/blob/main/proposals/2026-11-OuterSunset-DA-universal-burn-phase-1.md"
+  ],
+  [
+   "Canton Foundation GitHub: protocol level post-quantum grant (merged 16 Dec)",
+   "https://github.com/canton-foundation/canton-dev-fund/blob/main/proposals/2026-12-DA-protocol-level-pqc-for-canton.md"
+  ],
+  [
+   "CantonNews: post-quantum signing goes live on MainNet (19 Dec)",
+   "https://cantonnews.org/post-quantum-signing-goes-live-on-canton-mainnet"
+  ],
+  [
+   "CantonNews: Goldman Sachs plan clears second vote (19 Dec)",
+   "https://cantonnews.org/canton-roundup-goldman-sachs-plan-clears-second-vote-and-kora-adds-three-trusd-markets"
+  ],
+  [
+   "CantonNews: Fujitsu validator approval, USD1 vote (18 Dec)",
+   "https://cantonnews.org/canton-roundup-fujitsu-wins-validator-approval-and-usd1-goes-to-a-vote"
+  ],
+  [
+   "CantonNews: Circle Mint adds native USDC on Canton (18 Dec)",
+   "https://cantonnews.org/circle-mint-adds-support-for-native-usdc-on-canton"
+  ],
+  [
+   "CantonNews: tZERO names Marex for planned Treasury trade (19 Dec)",
+   "https://cantonnews.org/tzero-names-marex-for-planned-us-treasury-trade-on-canton"
+  ],
+  [
+   "CantonNews: Fairmint and Lombard Systems pilot (19 Dec)",
+   "https://cantonnews.org/fairmint-and-lombard-systems-plan-a-canton-pilot-for-loans-against-tokenized-shares"
+  ],
+  [
+   "CantonNews: network stats (burn, rewards, supply)",
+   "https://cantonnews.org/network"
+  ],
+  [
+   "Circle: Circle Mint supported networks",
+   "https://developers.circle.com/circle-mint/supported-chains-and-currencies"
+  ],
+  [
+   "GlobeNewswire: Fairmint and Lombard Systems (17 Dec)",
+   "https://www.globenewswire.com/news-release/2026/12/17/3424012/0/en/fairmint-an-sec-registered-transfer-agent-operating-onchain-partners-with-lombard-systems-to-unlock-shares-as-collateral-on-canton.html"
+  ],
+  [
+   "GuruFocus: CNTN CEO buys 74,806 shares",
+   "https://www.gurufocus.com/news/9258436/chairman-and-ceo-mark-wendland-buys-74806-shares-of-canton-strategic-holdings-inc-cntn"
+  ],
+  [
+   "Investing.com: CNTN COO buys shares",
+   "https://www.investing.com/news/insider-trading-news/canton-strategic-holdings-coo-buys-23966-in-common-stock-93CH-5088773"
+  ],
+  [
+   "Yahoo Finance: CNTN price history",
+   "https://finance.yahoo.com/quote/CNTN/history/"
+  ],
+  [
+   "SEC EDGAR: ETF Opportunities Trust filings (REX-Osprey)",
+   "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001771146&type=485&dateb=&owner=include&count=40"
+  ]
+ ],
+ "video_script": [
+  {
+   "scene": "intro",
+   "text": "Hi, my name is MTG, Your Digital Architect. Thank you for taking the time to watch this weekly market report. Here is your Canton Coin update for the twentieth of December, twenty twenty six.",
+   "caption": "Hi, my name is MTG, Your Digital Architect. Thank you for taking the time to watch this weekly market report. Here is your Canton Coin update for 20 December 2026."
+  },
+  {
+   "scene": "price",
+   "text": "Canton Coin is at about seven point seven cents, roughly one rand thirty seven. That is up about ten percent for the week, while Bitcoin slipped about three percent.",
+   "caption": "Canton Coin is at about $0.077, roughly R1.37. That is up about 10% for the week, while Bitcoin slipped about 3%."
+  },
+  {
+   "scene": "trend",
+   "text": "On the chart, C C broke out of last week's box and climbed back above its twenty day average. Momentum has turned positive, but the bigger trend is still down.",
+   "caption": "On the chart, CC broke out of last week's box and climbed back above its 20 day average. Momentum has turned positive, but the bigger trend is still down."
+  },
+  {
+   "scene": "levels",
+   "text": "Support sits at seven point four cents, then six point nine. Resistance sits at seven point nine five cents, then eight point five.",
+   "caption": "Support sits at $0.074, then $0.069. Resistance sits at $0.0795, then $0.085."
+  },
+  {
+   "scene": "scenarios",
+   "text": "A daily close above seven point nine five cents clears the fifty day average, with room toward eight point five. Holding above seven point two means a calm cool off. A close below seven point two puts C C back in the old box.",
+   "caption": "A daily close above $0.0795 clears the 50 day average, with room toward $0.085. Holding above $0.072 means a calm cool off. A close below $0.072 puts CC back in the old box."
+  },
+  {
+   "scene": "fundamentals",
+   "text": "On the fundamentals, post-quantum signing went live on MainNet, the Goldman Sachs plan cleared a second vote, and native U S D C arrived through Circle. Supply still grows a little, so the score stays mixed.",
+   "caption": "On the fundamentals, post-quantum signing went live on MainNet, the Goldman Sachs plan cleared a second vote, and native USDC arrived through Circle. Supply still grows a little, so the score stays mixed."
+  },
+  {
+   "scene": "burn",
+   "text": "Now, the universal burn. Canton's Super Validators approved it in October. Soon every Canton synchronizer running real business, not only the Global Synchronizer, will burn C C for its traffic. The first phase is expected in early twenty twenty seven. More use, more C C burned, fewer coins in circulation. If demand keeps growing, that is a real positive for the price.",
+   "caption": "Now, the universal burn. Canton's Super Validators approved it in October (CIP-0129). Soon every Canton synchronizer running real business, not only the Global Synchronizer, will burn CC for its traffic. The first phase is expected in early 2027 (an estimate). More use, more CC burned, fewer coins in circulation. If demand keeps growing, that is a real positive for the price."
+  },
+  {
+   "scene": "halving",
+   "text": "And the Canton halving. New C C supply steps down over time, and it has already been cut from forty billion to ten billion coins a year. The next halving, to five billion, is forecast for late summer twenty twenty nine. The one after, around twenty thirty four, takes it to two and a half billion a year, for good. The burn takes coins out, the halving slows new coins in. With growing demand, that is a positive for the price, and that is why I keep accumulating.",
+   "caption": "And the Canton halving. New CC supply steps down over time, and it has already been cut from 40 billion to 10 billion coins a year. The next halving, to 5 billion, is forecast for late summer 2029. The one after, around 2034, takes it to 2.5 billion a year, for good. The burn takes coins out, the halving slows new coins in. With growing demand, that is a positive for the price, and that is why I keep accumulating."
+  },
+  {
+   "scene": "guides",
+   "text": "Want to learn how to buy Canton Coin, or C N T N stock? Both step by step guides are waiting for you. Go to M T G tribe dot com slash C C, and M T G tribe dot com slash C N T N.",
+   "caption": "Want to learn how to buy Canton Coin, or CNTN stock? Both step-by-step guides are waiting for you: mtgtribe.com/cc and mtgtribe.com/cntn."
+  },
+  {
+   "scene": "tribe",
+   "text": "A big thank you to everyone in my M T G TRIBE WhatsApp group. You are the best. Not in the group yet? That is where I post my updates first. Join us at M T G tribe dot com slash group.",
+   "caption": "A big thank you to everyone in my MTG TRIBE WhatsApp group. You are the best. Not in the group yet? That is where I post my updates first. Join us at mtgtribe.com/group."
+  },
+  {
+   "scene": "streams",
+   "streams": [
+    "PRENET",
+    "Parity Arbitrage",
+    "Bellver Cards",
+    "ClickBaitPays",
+    "MoveMint",
+    "JetUp · TAG Markets",
+    "Aureus Alliance"
+   ],
+   "text": "Where does my money come from? I buy C C and C N T N with cash flow from my multiple streams of income. Go to M T G tribe dot com, tap Dashboard, then Menu, and look under Income streams. One, Prenet. Two, Parity Arbitrage. Three, Bellver Cards. Four, ClickBaitPays. Five, MoveMint. Six, JetUp and TAG Markets. Seven, Aureus Alliance. That is how I generate my cash flow. See one you like? Join, test drive it, and let's keep stacking C C and C N T N together.",
+   "caption": "Where does my money come from? I buy CC and CNTN with cash flow from my multiple streams of income. Go to mtgtribe.com, tap Dashboard, then Menu, and look under Income streams. One, PRENET. Two, Parity Arbitrage. Three, Bellver Cards. Four, ClickBaitPays. Five, MoveMint. Six, JetUp and TAG Markets. Seven, Aureus Alliance. That is how I generate my cash flow. See one you like? Join, test drive it, and let's keep stacking CC and CNTN together."
+  },
+  {
+   "scene": "bellver",
+   "text": "Before you go. Want to spend your crypto like cash? Get the Bellver crypto debit card, the card that can pay your bills. Fund it with crypto and spend in any currency, anywhere in the world. Then share it, and you can earn from ten to five hundred dollars for every card ordered through your link, plus monthly rewards as your team grows. Order yours, or become a partner, at Bellver affiliates dot com. Earnings are not guaranteed.",
+   "caption": "Before you go. Want to spend your crypto like cash? Get the Bellver crypto debit card, the card that can pay your bills. Fund it with crypto and spend in any currency, anywhere in the world. Then share it, and earn $10 to $500 for every card ordered through your link, plus monthly rewards as your team grows. Order yours, or become a partner, at bellveraffiliates.com. Earnings are not guaranteed."
+  },
+  {
+   "scene": "outro",
+   "text": "Quick reminder: none of this is financial advice. Always do your own research. Thank you for tuning in, and for every like, share, and comment. Your support means everything. And thank yourself for taking massive action today to change your future! I wish you nothing but the best, because YOU are the best. I'm MTG, Your Digital Architect. See you on the next one."
+  }
+ ],
+ "video_vis": {
+  "price": 0.0772,
+  "tiles": [
+   [
+    "7 days",
+    "+10%",
+    "up"
+   ],
+   [
+    "30 days",
+    "-3%",
+    "dn"
+   ],
+   [
+    "Bitcoin 7 days",
+    "-3%",
+    "dn"
+   ],
+   [
+    "In rand",
+    "R1.37",
+    ""
+   ]
+  ],
+  "trend_h": "A breakout from the $0.066 to $0.074 box",
+  "scenarios": [
+   [
+    "🟢 Bullish",
+    "Close above",
+    "$0.0795"
+   ],
+   [
+    "🟡 Base",
+    "Holds",
+    "$0.072 to $0.0795"
+   ],
+   [
+    "🔴 Bearish",
+    "Close below",
+    "$0.072"
+   ]
+  ],
+  "fundamentals": [
+   "🛡️ Post-quantum signing live on MainNet",
+   "🏦 Goldman Sachs plan clears a second vote",
+   "💵 Native USDC on Canton via Circle Mint"
+  ]
+ },
+ "guides": {
+  "cc": {
+   "date": "2026-12-20",
+   "date_h": "20 December 2026",
+   "price": "<b>$0.0772</b>",
+   "chg": "About +10% / about -3%",
+   "mcap": "About $3.11 billion (top 30)",
+   "ath": "$0.1942 on 3 February 2026, about two and a half times today's price",
+   "supply": "40.25 billion CC, no maximum, still growing"
+  },
+  "cntn": {
+   "date": "2026-12-18",
+   "price": "$1.18",
+   "price_date": "18 December 2026",
+   "range": "$1.055 to $5.83"
+  }
+ },
+ "thumb": {
+  "hook": "Breaks out of the box while Bitcoin dips",
+  "move": "+10%",
+  "move_label": "this week"
+ },
+ "candles": {
+  "source": "Kraken CC/USD, daily candles",
+  "asof": "2026-12-20",
+  "rows": [
+   {
+    "d": "2026-10-22",
+    "o": 0.11176,
+    "h": 0.1119,
+    "l": 0.10125,
+    "c": 0.10253,
+    "v": 8903269.25,
+    "ma20": 0.115556,
+    "ma50": 0.113137,
+    "rsi": 41.33
+   },
+   {
+    "d": "2026-10-23",
+    "o": 0.10251,
+    "h": 0.10545,
+    "l": 0.09992,
+    "c": 0.10124,
+    "v": 7932633.13,
+    "ma20": 0.114395,
+    "ma50": 0.112903,
+    "rsi": 40.47
+   },
+   {
+    "d": "2026-10-24",
+    "o": 0.10125,
+    "h": 0.10425,
+    "l": 0.09783,
+    "c": 0.10153,
+    "v": 9356816.24,
+    "ma20": 0.11299,
+    "ma50": 0.112787,
+    "rsi": 40.77
+   },
+   {
+    "d": "2026-10-25",
+    "o": 0.10151,
+    "h": 0.10305,
+    "l": 0.0991,
+    "c": 0.10104,
+    "v": 5942760.94,
+    "ma20": 0.111715,
+    "ma50": 0.112625,
+    "rsi": 40.4
+   },
+   {
+    "d": "2026-10-26",
+    "o": 0.10114,
+    "h": 0.10196,
+    "l": 0.09793,
+    "c": 0.09939,
+    "v": 11354004.34,
+    "ma20": 0.110322,
+    "ma50": 0.1124,
+    "rsi": 39.13
+   },
+   {
+    "d": "2026-10-27",
+    "o": 0.09939,
+    "h": 0.09995,
+    "l": 0.09575,
+    "c": 0.09922,
+    "v": 13482635.76,
+    "ma20": 0.109323,
+    "ma50": 0.112274,
+    "rsi": 38.99
+   },
+   {
+    "d": "2026-10-28",
+    "o": 0.09926,
+    "h": 0.10467,
+    "l": 0.09527,
+    "c": 0.10054,
+    "v": 20373033.1,
+    "ma20": 0.108413,
+    "ma50": 0.112141,
+    "rsi": 40.72
+   },
+   {
+    "d": "2026-10-29",
+    "o": 0.10056,
+    "h": 0.105,
+    "l": 0.0941,
+    "c": 0.09421,
+    "v": 20820217.84,
+    "ma20": 0.106982,
+    "ma50": 0.111928,
+    "rsi": 35.52
+   },
+   {
+    "d": "2026-10-30",
+    "o": 0.09427,
+    "h": 0.09882,
+    "l": 0.09035,
+    "c": 0.09852,
+    "v": 16099063.52,
+    "ma20": 0.105973,
+    "ma50": 0.11194,
+    "rsi": 41.04
+   },
+   {
+    "d": "2026-10-31",
+    "o": 0.09859,
+    "h": 0.09909,
+    "l": 0.09555,
+    "c": 0.09783,
+    "v": 7976366.86,
+    "ma20": 0.104574,
+    "ma50": 0.111942,
+    "rsi": 40.44
+   },
+   {
+    "d": "2026-11-01",
+    "o": 0.09782,
+    "h": 0.09893,
+    "l": 0.09641,
+    "c": 0.09771,
+    "v": 4887629.49,
+    "ma20": 0.10348,
+    "ma50": 0.11193,
+    "rsi": 40.33
+   },
+   {
+    "d": "2026-11-02",
+    "o": 0.09778,
+    "h": 0.09793,
+    "l": 0.09255,
+    "c": 0.09417,
+    "v": 8698670.41,
+    "ma20": 0.101933,
+    "ma50": 0.11192,
+    "rsi": 37.13
+   },
+   {
+    "d": "2026-11-03",
+    "o": 0.09416,
+    "h": 0.09784,
+    "l": 0.09296,
+    "c": 0.09636,
+    "v": 15417989.07,
+    "ma20": 0.101,
+    "ma50": 0.111917,
+    "rsi": 40.29
+   },
+   {
+    "d": "2026-11-04",
+    "o": 0.09635,
+    "h": 0.101,
+    "l": 0.09477,
+    "c": 0.09941,
+    "v": 12643124.3,
+    "ma20": 0.100692,
+    "ma50": 0.112088,
+    "rsi": 44.48
+   },
+   {
+    "d": "2026-11-05",
+    "o": 0.09954,
+    "h": 0.10494,
+    "l": 0.0925,
+    "c": 0.09626,
+    "v": 16627675.99,
+    "ma20": 0.100325,
+    "ma50": 0.112006,
+    "rsi": 41.26
+   },
+   {
+    "d": "2026-11-06",
+    "o": 0.09626,
+    "h": 0.10477,
+    "l": 0.09378,
+    "c": 0.09421,
+    "v": 19318630.56,
+    "ma20": 0.099876,
+    "ma50": 0.111861,
+    "rsi": 39.27
+   },
+   {
+    "d": "2026-11-07",
+    "o": 0.0942,
+    "h": 0.09549,
+    "l": 0.09261,
+    "c": 0.09398,
+    "v": 4745893.68,
+    "ma20": 0.099512,
+    "ma50": 0.111521,
+    "rsi": 39.04
+   },
+   {
+    "d": "2026-11-08",
+    "o": 0.09402,
+    "h": 0.09414,
+    "l": 0.08896,
+    "c": 0.09016,
+    "v": 8788979.03,
+    "ma20": 0.098759,
+    "ma50": 0.111135,
+    "rsi": 35.37
+   },
+   {
+    "d": "2026-11-09",
+    "o": 0.09039,
+    "h": 0.09274,
+    "l": 0.08721,
+    "c": 0.09139,
+    "v": 10032224.57,
+    "ma20": 0.098063,
+    "ma50": 0.110781,
+    "rsi": 37.41
+   },
+   {
+    "d": "2026-11-10",
+    "o": 0.09147,
+    "h": 0.09262,
+    "l": 0.08732,
+    "c": 0.0894,
+    "v": 9777106.22,
+    "ma20": 0.096955,
+    "ma50": 0.110194,
+    "rsi": 35.46
+   },
+   {
+    "d": "2026-11-11",
+    "o": 0.08948,
+    "h": 0.09458,
+    "l": 0.08925,
+    "c": 0.09065,
+    "v": 12660242.3,
+    "ma20": 0.096361,
+    "ma50": 0.109709,
+    "rsi": 37.66
+   },
+   {
+    "d": "2026-11-12",
+    "o": 0.09061,
+    "h": 0.09168,
+    "l": 0.08649,
+    "c": 0.08879,
+    "v": 10589465.84,
+    "ma20": 0.095739,
+    "ma50": 0.109285,
+    "rsi": 35.71
+   },
+   {
+    "d": "2026-11-13",
+    "o": 0.08873,
+    "h": 0.08923,
+    "l": 0.085,
+    "c": 0.08552,
+    "v": 11915699.31,
+    "ma20": 0.094938,
+    "ma50": 0.108719,
+    "rsi": 32.53
+   },
+   {
+    "d": "2026-11-14",
+    "o": 0.08552,
+    "h": 0.08595,
+    "l": 0.07501,
+    "c": 0.07766,
+    "v": 21306752.76,
+    "ma20": 0.093769,
+    "ma50": 0.107685,
+    "rsi": 26.43
+   },
+   {
+    "d": "2026-11-15",
+    "o": 0.07761,
+    "h": 0.08576,
+    "l": 0.07499,
+    "c": 0.0857,
+    "v": 19363102.99,
+    "ma20": 0.093085,
+    "ma50": 0.106683,
+    "rsi": 39.02
+   },
+   {
+    "d": "2026-11-16",
+    "o": 0.0857,
+    "h": 0.08676,
+    "l": 0.08046,
+    "c": 0.08233,
+    "v": 14603637.0,
+    "ma20": 0.09224,
+    "ma50": 0.105585,
+    "rsi": 36.22
+   },
+   {
+    "d": "2026-11-17",
+    "o": 0.08223,
+    "h": 0.08405,
+    "l": 0.07855,
+    "c": 0.08228,
+    "v": 9322915.55,
+    "ma20": 0.091327,
+    "ma50": 0.104608,
+    "rsi": 36.18
+   },
+   {
+    "d": "2026-11-18",
+    "o": 0.08213,
+    "h": 0.08556,
+    "l": 0.08102,
+    "c": 0.08179,
+    "v": 9803435.05,
+    "ma20": 0.090706,
+    "ma50": 0.103775,
+    "rsi": 35.75
+   },
+   {
+    "d": "2026-11-19",
+    "o": 0.08188,
+    "h": 0.08364,
+    "l": 0.07955,
+    "c": 0.08044,
+    "v": 7277215.97,
+    "ma20": 0.089802,
+    "ma50": 0.102854,
+    "rsi": 34.53
+   },
+   {
+    "d": "2026-11-20",
+    "o": 0.0804,
+    "h": 0.08108,
+    "l": 0.07314,
+    "c": 0.07464,
+    "v": 13047585.63,
+    "ma20": 0.088642,
+    "ma50": 0.101946,
+    "rsi": 29.81
+   },
+   {
+    "d": "2026-11-21",
+    "o": 0.07455,
+    "h": 0.07687,
+    "l": 0.07091,
+    "c": 0.07623,
+    "v": 14225669.06,
+    "ma20": 0.087569,
+    "ma50": 0.101075,
+    "rsi": 32.53
+   },
+   {
+    "d": "2026-11-22",
+    "o": 0.07619,
+    "h": 0.07619,
+    "l": 0.07155,
+    "c": 0.07314,
+    "v": 10718468.13,
+    "ma20": 0.086517,
+    "ma50": 0.100048,
+    "rsi": 30.09
+   },
+   {
+    "d": "2026-11-23",
+    "o": 0.07327,
+    "h": 0.08131,
+    "l": 0.07319,
+    "c": 0.07857,
+    "v": 12354848.39,
+    "ma20": 0.085627,
+    "ma50": 0.099027,
+    "rsi": 38.79
+   },
+   {
+    "d": "2026-11-24",
+    "o": 0.07856,
+    "h": 0.07994,
+    "l": 0.07367,
+    "c": 0.07502,
+    "v": 9104255.12,
+    "ma20": 0.084408,
+    "ma50": 0.097997,
+    "rsi": 35.66
+   },
+   {
+    "d": "2026-11-25",
+    "o": 0.07505,
+    "h": 0.07835,
+    "l": 0.0725,
+    "c": 0.0775,
+    "v": 10533072.73,
+    "ma20": 0.08347,
+    "ma50": 0.097001,
+    "rsi": 39.34
+   },
+   {
+    "d": "2026-11-26",
+    "o": 0.07745,
+    "h": 0.08005,
+    "l": 0.07519,
+    "c": 0.07527,
+    "v": 6654480.02,
+    "ma20": 0.082523,
+    "ma50": 0.096123,
+    "rsi": 37.28
+   },
+   {
+    "d": "2026-11-27",
+    "o": 0.07519,
+    "h": 0.07688,
+    "l": 0.0727,
+    "c": 0.07418,
+    "v": 8977214.91,
+    "ma20": 0.081533,
+    "ma50": 0.095232,
+    "rsi": 36.27
+   },
+   {
+    "d": "2026-11-28",
+    "o": 0.07415,
+    "h": 0.07609,
+    "l": 0.0727,
+    "c": 0.07418,
+    "v": 9306719.37,
+    "ma20": 0.080734,
+    "ma50": 0.094259,
+    "rsi": 36.27
+   },
+   {
+    "d": "2026-11-29",
+    "o": 0.07426,
+    "h": 0.07538,
+    "l": 0.07059,
+    "c": 0.07431,
+    "v": 8874356.08,
+    "ma20": 0.07988,
+    "ma50": 0.093371,
+    "rsi": 36.51
+   },
+   {
+    "d": "2026-11-30",
+    "o": 0.07435,
+    "h": 0.07534,
+    "l": 0.0729,
+    "c": 0.07489,
+    "v": 8936659.19,
+    "ma20": 0.079154,
+    "ma50": 0.092352,
+    "rsi": 37.62
+   },
+   {
+    "d": "2026-12-01",
+    "o": 0.07475,
+    "h": 0.079,
+    "l": 0.07428,
+    "c": 0.07489,
+    "v": 6999771.38,
+    "ma20": 0.078367,
+    "ma50": 0.091458,
+    "rsi": 37.62
+   },
+   {
+    "d": "2026-12-02",
+    "o": 0.07501,
+    "h": 0.07857,
+    "l": 0.07269,
+    "c": 0.07547,
+    "v": 11399405.28,
+    "ma20": 0.0777,
+    "ma50": 0.090466,
+    "rsi": 38.86
+   },
+   {
+    "d": "2026-12-03",
+    "o": 0.07547,
+    "h": 0.07611,
+    "l": 0.06746,
+    "c": 0.07283,
+    "v": 21338841.69,
+    "ma20": 0.077066,
+    "ma50": 0.089622,
+    "rsi": 35.41
+   },
+   {
+    "d": "2026-12-04",
+    "o": 0.07289,
+    "h": 0.07367,
+    "l": 0.06419,
+    "c": 0.06455,
+    "v": 21071545.6,
+    "ma20": 0.076411,
+    "ma50": 0.088801,
+    "rsi": 27.25
+   },
+   {
+    "d": "2026-12-05",
+    "o": 0.06455,
+    "h": 0.07,
+    "l": 0.06115,
+    "c": 0.06901,
+    "v": 38351563.95,
+    "ma20": 0.075576,
+    "ma50": 0.08811,
+    "rsi": 35.83
+   },
+   {
+    "d": "2026-12-06",
+    "o": 0.06925,
+    "h": 0.07402,
+    "l": 0.06907,
+    "c": 0.07286,
+    "v": 20903263.54,
+    "ma20": 0.075103,
+    "ma50": 0.087503,
+    "rsi": 42.17
+   },
+   {
+    "d": "2026-12-07",
+    "o": 0.07285,
+    "h": 0.07437,
+    "l": 0.06931,
+    "c": 0.07028,
+    "v": 19649742.61,
+    "ma20": 0.074502,
+    "ma50": 0.086883,
+    "rsi": 39.36
+   },
+   {
+    "d": "2026-12-08",
+    "o": 0.0703,
+    "h": 0.0703,
+    "l": 0.06613,
+    "c": 0.0678,
+    "v": 10170427.03,
+    "ma20": 0.073803,
+    "ma50": 0.086135,
+    "rsi": 36.83
+   },
+   {
+    "d": "2026-12-09",
+    "o": 0.06785,
+    "h": 0.07363,
+    "l": 0.06683,
+    "c": 0.0702,
+    "v": 11504255.75,
+    "ma20": 0.073291,
+    "ma50": 0.085433,
+    "rsi": 40.8
+   },
+   {
+    "d": "2026-12-10",
+    "o": 0.07017,
+    "h": 0.07358,
+    "l": 0.06778,
+    "c": 0.06852,
+    "v": 10926374.61,
+    "ma20": 0.072985,
+    "ma50": 0.084572,
+    "rsi": 38.95
+   },
+   {
+    "d": "2026-12-11",
+    "o": 0.06853,
+    "h": 0.07099,
+    "l": 0.0677,
+    "c": 0.06943,
+    "v": 7025608.7,
+    "ma20": 0.072645,
+    "ma50": 0.08391,
+    "rsi": 40.53
+   },
+   {
+    "d": "2026-12-12",
+    "o": 0.06942,
+    "h": 0.07113,
+    "l": 0.06907,
+    "c": 0.06972,
+    "v": 6057188.28,
+    "ma20": 0.072474,
+    "ma50": 0.08328,
+    "rsi": 41.05
+   },
+   {
+    "d": "2026-12-13",
+    "o": 0.06978,
+    "h": 0.07232,
+    "l": 0.06918,
+    "c": 0.07014,
+    "v": 9078943.69,
+    "ma20": 0.072052,
+    "ma50": 0.082652,
+    "rsi": 41.84
+   },
+   {
+    "d": "2026-12-14",
+    "o": 0.07013,
+    "h": 0.07277,
+    "l": 0.06944,
+    "c": 0.06995,
+    "v": 12186341.8,
+    "ma20": 0.071799,
+    "ma50": 0.08203,
+    "rsi": 41.57
+   },
+   {
+    "d": "2026-12-15",
+    "o": 0.06995,
+    "h": 0.07499,
+    "l": 0.06901,
+    "c": 0.07278,
+    "v": 19978942.7,
+    "ma20": 0.071563,
+    "ma50": 0.081498,
+    "rsi": 47.1
+   },
+   {
+    "d": "2026-12-16",
+    "o": 0.07288,
+    "h": 0.07742,
+    "l": 0.06974,
+    "c": 0.07234,
+    "v": 15329420.63,
+    "ma20": 0.071416,
+    "ma50": 0.08096,
+    "rsi": 46.37
+   },
+   {
+    "d": "2026-12-17",
+    "o": 0.07224,
+    "h": 0.07719,
+    "l": 0.07127,
+    "c": 0.07315,
+    "v": 19373835.8,
+    "ma20": 0.071365,
+    "ma50": 0.080412,
+    "rsi": 47.98
+   },
+   {
+    "d": "2026-12-18",
+    "o": 0.07319,
+    "h": 0.07682,
+    "l": 0.07232,
+    "c": 0.07643,
+    "v": 13926405.61,
+    "ma20": 0.071477,
+    "ma50": 0.080057,
+    "rsi": 54.0
+   },
+   {
+    "d": "2026-12-19",
+    "o": 0.07632,
+    "h": 0.07945,
+    "l": 0.07632,
+    "c": 0.07849,
+    "v": 4683311.3,
+    "ma20": 0.071687,
+    "ma50": 0.079656,
+    "rsi": 57.34
+   },
+   {
+    "d": "2026-12-20",
+    "o": 0.07859,
+    "h": 0.07859,
+    "l": 0.07694,
+    "c": 0.07713,
+    "v": 563258.57,
+    "ma20": 0.071799,
+    "ma50": 0.079242,
+    "rsi": 54.53
+   }
+  ]
+ },
+ "video": {
+  "src": "video.mp4",
+  "poster": "poster.jpg",
+  "title": "Canton Coin weekly analysis, 20 December 2026",
+  "duration_iso": "PT3M42S"
+ }
+}

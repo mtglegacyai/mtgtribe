@@ -1,0 +1,2546 @@
+{
+ "WYFI": {
+  "ath": {
+   "p": 44.77,
+   "d": "2026-06-22",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/wyfi-all-time-high"
+  },
+  "atl": {
+   "p": 6.35,
+   "d": "2026-11-20",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/wyfi-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 138540000,
+   "debt": 471890000,
+   "rev": 96930000,
+   "revG": 41.35,
+   "ni": -129980000,
+   "src": "Stock Analysis (statistics + annual financials TTM column)",
+   "u": "https://stockanalysis.com/stocks/WYFI/statistics/"
+  }
+ },
+ "DGXX": {
+  "ath": {
+   "p": 8.46,
+   "d": "2026-05-13",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/dgxx-highest-closing-price-since-november-15-2021"
+  },
+  "atl": {
+   "p": 0.35,
+   "d": "2022-12-28",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/dgxx-lowest-closing-price-since-november-15-2021"
+  },
+  "spl": [
+   [
+    "2021-10-28",
+    "1 for 3 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 95180000,
+   "debt": 746355,
+   "rev": 35500000,
+   "revG": 13.88,
+   "ni": -35050000,
+   "src": "Stock Analysis (statistics + annual financials TTM column)",
+   "u": "https://stockanalysis.com/stocks/DGXX/statistics/"
+  },
+  "era": {
+   "d": "2021-11-15",
+   "w": "Digihost started trading on Nasdaq (renamed Digi Power X in 2025)"
+  },
+  "all": {
+   "ath": {
+    "p": 165.56,
+    "d": "2017-12-21"
+   },
+   "atl": {
+    "p": 0.06,
+    "d": "2020-07-24"
+   },
+   "w": "the earlier shell company, before Digihost"
+  }
+ },
+ "HIVE": {
+  "ath": {
+   "p": 26.85,
+   "d": "2021-02-19",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/hive-all-time-high"
+  },
+  "atl": {
+   "p": 0.3,
+   "d": "2019-12-17",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/hive-lowest-closing-price-since-september-18-2017"
+  },
+  "spl": [
+   [
+    "2022-05-24",
+    "1 for 5 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 139000000,
+   "debt": 374060000,
+   "rev": 328930000,
+   "revG": 70.2,
+   "ni": -389280000,
+   "src": "Stock Analysis statistics (debt, TTM revenue and net income); company Q2 FY2027 release via The Block (cash)",
+   "u": "https://stockanalysis.com/stocks/HIVE/statistics/"
+  },
+  "era": {
+   "d": "2017-09-18",
+   "w": "became HIVE Blockchain (Sept 2017)"
+  },
+  "all": {
+   "atl": {
+    "p": 0.1,
+    "d": "2016-11-14"
+   },
+   "w": "the earlier shell company (Leeta Gold)"
+  }
+ },
+ "BTDR": {
+  "ath": {
+   "p": 26.1,
+   "d": "2025-01-03",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/btdr-all-time-high"
+  },
+  "atl": {
+   "p": 2.78,
+   "d": "2026-12-14",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/btdr-closing-price-december-14-2026"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 167500000,
+   "debt": 2080000000,
+   "rev": 963300000,
+   "revG": 107.41,
+   "ni": -323990000,
+   "src": "Stock Analysis (statistics + annual financials TTM column)",
+   "u": "https://stockanalysis.com/stocks/BTDR/financials/"
+  }
+ },
+ "KEEL": {
+  "ath": {
+   "p": 8.87,
+   "d": "2021-11-09",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/keel-all-time-high"
+  },
+  "atl": {
+   "p": 0.22,
+   "d": "2020-10-12",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/keel-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 815830000,
+   "debt": 1030000000,
+   "rev": 147770000,
+   "revG": -31.04,
+   "ni": -457780000,
+   "src": "Stock Analysis (statistics + annual financials TTM column)",
+   "u": "https://stockanalysis.com/stocks/KEEL/statistics/"
+  }
+ },
+ "BTBT": {
+  "ath": {
+   "p": 29.27,
+   "d": "2021-01-04",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/btbt-all-time-high"
+  },
+  "atl": {
+   "p": 0.33,
+   "d": "2020-03-25",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/btbt-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 143470000,
+   "debt": 587360000,
+   "rev": 118040000,
+   "revG": 11.67,
+   "ni": -414540000,
+   "src": "Stock Analysis (statistics + annual financials TTM column)",
+   "u": "https://stockanalysis.com/stocks/BTBT/statistics/",
+   "note": "Includes WhiteFiber, which Bit Digital controls"
+  }
+ },
+ "ABTC": {
+  "ath": {
+   "p": 139.65,
+   "d": "2025-09-09",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/abtc-highest-closing-price-2025"
+  },
+  "atl": {
+   "p": 3.5,
+   "d": "2026-11-20",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/abtc-all-time-low"
+  },
+  "spl": [
+   [
+    "2026-07-06",
+    "1 for 15 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 8330000,
+   "debt": 155510000,
+   "rev": 270810000,
+   "revG": 121.07,
+   "ni": -72410000,
+   "src": "Stock Analysis (statistics + annual financials TTM column)",
+   "u": "https://stockanalysis.com/stocks/ABTC/statistics/"
+  },
+  "era": {
+   "d": "2025-09",
+   "w": "started trading as American Bitcoin (merger with Gryphon)"
+  },
+  "all": {
+   "ath": {
+    "p": 1000000,
+    "d": "2019-06-20"
+   },
+   "w": "Gryphon and Akerna, after many reverse splits"
+  }
+ },
+ "FUFU": {
+  "ath": {
+   "p": 13.13,
+   "d": "2024-03-04",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/fufu-all-time-high"
+  },
+  "atl": {
+   "p": 0.75,
+   "d": "2026-12-07",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/fufu-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 28100000,
+   "debt": 95620000,
+   "rev": 256570000,
+   "revG": -45.79,
+   "ni": -103670000,
+   "src": "Stock Analysis (statistics + annual financials TTM column)",
+   "u": "https://stockanalysis.com/stocks/FUFU/statistics/"
+  }
+ },
+ "SLNH": {
+  "ath": {
+   "p": 415.25,
+   "d": "2021-11-15",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/slnh-highest-closing-price-since-november-4-2021"
+  },
+  "atl": {
+   "p": 0.29,
+   "d": "2026-12-11",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/slnh-lowest-closing-price-since-november-4-2021"
+  },
+  "spl": [
+   [
+    "2023-10-16",
+    "1 for 25 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 109290000,
+   "debt": 23010000,
+   "rev": 48810000,
+   "revG": 69.58,
+   "ni": -93050000,
+   "src": "Stock Analysis (statistics + annual financials TTM column)",
+   "u": "https://stockanalysis.com/stocks/SLNH/statistics/"
+  },
+  "era": {
+   "d": "2021-11-04",
+   "w": "Mechanical Technology renamed Soluna"
+  },
+  "all": {
+   "ath": {
+    "p": 4670.7,
+    "d": "2000-03-13"
+   },
+   "w": "Mechanical Technology in the dot-com years"
+  }
+ },
+ "CANG": {
+  "ath": {
+   "p": 98.0,
+   "d": "2021-01-28",
+   "b": "x",
+   "src": "Stockscan, our split adjustment",
+   "u": "https://stockscan.io/stocks/CANG/price-history"
+  },
+  "atl": {
+   "p": 0.91,
+   "d": "2026-11-05",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/cang-all-time-low"
+  },
+  "spl": [
+   [
+    "2025-11-17",
+    "ADR program ended: each ADS became 2 Class A shares, which now trade directly (price per share = ADS price / 2)"
+   ],
+   [
+    "2026-07-21",
+    "1 for 10 share consolidation (reverse split)"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 15380000,
+   "debt": 54820000,
+   "rev": 359350000,
+   "revG": -42.19,
+   "ni": -633100000,
+   "src": "Stock Analysis (statistics + annual financials TTM column)",
+   "u": "https://stockanalysis.com/stocks/CANG/statistics/"
+  },
+  "athNote": "About $98: the old ADS price adjusted for the ADS change (1 ADS became 2 shares) and the 1 for 10 consolidation. Some sites show $40 because they also adjust for dividends."
+ },
+ "CAN": {
+  "ath": {
+   "p": 908.66,
+   "d": "2021-03-11",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/canaan-all-time-high"
+  },
+  "atl": {
+   "p": 1.19,
+   "d": "2026-12-10",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/canaan-closing-price-december-10-2026"
+  },
+  "spl": [
+   [
+    "2026-12-04",
+    "1 for 25 reverse split (ADS ratio change)"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 22810000,
+   "debt": 69730000,
+   "rev": 305370000,
+   "revG": -27.68,
+   "ni": -263430000,
+   "src": "Stock Analysis (statistics + annual financials TTM column)",
+   "u": "https://stockanalysis.com/stocks/CAN/statistics/"
+  },
+  "nx": {
+   "d": "2027-02-09",
+   "w": "Q4 2026 results (estimated, Stock Analysis)"
+  }
+ },
+ "VIP": {
+  "ath": {
+   "p": 435,
+   "d": "2021-09-16",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/vip-highest-closing-price-since-september-15-2021"
+  },
+  "atl": {
+   "p": 0.49,
+   "d": "2026-12-10",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/vip-closing-price-december-10-2026"
+  },
+  "spl": [
+   [
+    "2023-05-16",
+    "1 for 10 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 43710000,
+   "debt": 46680000,
+   "rev": 44720000,
+   "revG": -28.0,
+   "ni": -13650000,
+   "src": "Stock Analysis (statistics + annual financials TTM column)",
+   "u": "https://stockanalysis.com/stocks/VIP/statistics/"
+  },
+  "era": {
+   "d": "2021-09-15",
+   "w": "Greenidge started trading (merger with Support.com; renamed in Jul 2026)"
+  },
+  "all": {
+   "ath": {
+    "p": 2668.82,
+    "d": "2000-07-20"
+   },
+   "w": "Support.com in the dot-com years"
+  }
+ },
+ "DMGI": {
+  "ath": {
+   "p": 5.34,
+   "d": "2021-02-22",
+   "b": "i",
+   "src": "TradingView TSXV:DMGI",
+   "u": "https://in.tradingview.com/symbols/TSXV-DMGI"
+  },
+  "atl": {
+   "p": 0.01,
+   "d": "2016-08-22",
+   "b": "i",
+   "src": "TradingView TSXV:DMGI",
+   "u": "https://in.tradingview.com/symbols/TSXV-DMGI"
+  },
+  "fin": {
+   "q": "2026-06-30",
+   "cash": 1934008,
+   "debt": 13662831,
+   "rev": 25155968,
+   "revG": -13.15,
+   "ni": -9066962,
+   "src": "DMG Q3 FY2026 release (cash, loans) + Stock Analysis TTM (revenue, net income, growth)",
+   "u": "https://investingnews.com/dmg-blockchain-solutions-reports-third-quarter-2026-financial-results/"
+  },
+  "athNote": "Intraday high on TSX Venture, in Canadian dollars."
+ },
+ "CORZ": {
+  "ath": {
+   "p": 29.16,
+   "d": "2026-06-18",
+   "b": "c",
+   "src": "companiesmarketcap",
+   "u": "https://companiesmarketcap.com/core-scientific/stock-price-history/"
+  },
+  "atl": {
+   "p": 2.67,
+   "d": "2024-02-01",
+   "b": "c",
+   "src": "companiesmarketcap",
+   "u": "https://companiesmarketcap.com/core-scientific/stock-price-history/"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 803940000,
+   "debt": 4435000000,
+   "rev": 592070000,
+   "revG": 77.2,
+   "ni": -112720000,
+   "src": "Stock Analysis",
+   "u": "https://stockanalysis.com/stocks/corz/financials/balance-sheet/?p=quarterly"
+  },
+  "atlNote": "Low of the new shares after the bankruptcy (old shares fell to about $0.05)."
+ },
+ "GLXY": {
+  "ath": {
+   "p": 45.92,
+   "d": "2025-10-21",
+   "b": "i",
+   "src": "stockscan",
+   "u": "https://stockscan.io/stocks/GLXY/price-history"
+  },
+  "atl": {
+   "p": 8.52,
+   "d": "2026-12-16",
+   "b": "i",
+   "src": "stockscan",
+   "u": "https://stockscan.io/stocks/GLXY/price-history"
+  },
+  "spl": [
+   [
+    "2018-08-01",
+    "1 for 126.38 reverse split (share consolidation when listed on TSX)"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 1325000000,
+   "debt": 9322000000,
+   "rev": 37840000000,
+   "revG": -43.9,
+   "ni": -154120000,
+   "src": "Stock Analysis",
+   "u": "https://stockanalysis.com/stocks/glxy/statistics/",
+   "gross": true
+  },
+  "athNote": "Nasdaq listing only (since May 2025). Before that it traded on the TSX in Canadian dollars."
+ },
+ "WULF": {
+  "ath": {
+   "p": 29.84,
+   "d": "2026-06-22",
+   "b": "i",
+   "src": "stockscan",
+   "u": "https://stockscan.io/stocks/WULF/price-history"
+  },
+  "atl": {
+   "p": 0.54,
+   "d": "2023-03-16",
+   "b": "c",
+   "src": "companiesmarketcap",
+   "u": "https://companiesmarketcap.com/terawulf/stock-price-history/"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 1600000000,
+   "debt": 5260000000,
+   "rev": 190850000,
+   "revG": 13.9,
+   "ni": -784220000,
+   "src": "Stock Analysis",
+   "u": "https://stockanalysis.com/stocks/wulf/statistics/"
+  },
+  "athNote": "Since TeraWulf took over the listing (IKONICS, the earlier company, closed at $36.07 in Nov 2021)."
+ },
+ "CIFR": {
+  "ath": {
+   "p": 29.18,
+   "d": "2026-06-18",
+   "b": "c",
+   "src": "companiesmarketcap",
+   "u": "https://companiesmarketcap.com/cipher-mining/stock-price-history/"
+  },
+  "atl": {
+   "p": 0.41,
+   "d": "2022-12-28",
+   "b": "c",
+   "src": "companiesmarketcap",
+   "u": "https://companiesmarketcap.com/cipher-mining/stock-price-history/"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 656010000,
+   "debt": 5620000000,
+   "rev": 146090000,
+   "revG": -29.2,
+   "ni": -1084450000,
+   "src": "Stock Analysis",
+   "u": "https://stockanalysis.com/stocks/cifr/statistics/"
+  }
+ },
+ "APLD": {
+  "ath": {
+   "p": 50.73,
+   "d": "2026-05-28",
+   "b": "i",
+   "src": "stockscan",
+   "u": "https://stockscan.io/stocks/APLD/price-history"
+  },
+  "atl": {
+   "p": 0.85,
+   "d": "2022-07-13",
+   "b": "i",
+   "src": "stockscan",
+   "u": "https://stockscan.io/stocks/APLD/price-history"
+  },
+  "spl": [
+   [
+    "2022-04-13",
+    "1 for 6 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-08-31",
+   "cash": 2950000000,
+   "debt": 6480000000,
+   "rev": 872250000,
+   "revG": null,
+   "ni": -468840000,
+   "src": "Stock Analysis",
+   "u": "https://stockanalysis.com/stocks/apld/statistics/"
+  },
+  "nx": {
+   "d": "2027-01-06",
+   "w": "FQ2 2027 results (quarter to 30 Nov 2026), after market close"
+  }
+ },
+ "TSSI": {
+  "ath": {
+   "p": 31.94,
+   "d": "2025-06-26",
+   "b": "i",
+   "src": "stockscan",
+   "u": "https://stockscan.io/stocks/TSSI/price-history"
+  },
+  "atl": {
+   "p": 0.04,
+   "d": "2016-12",
+   "b": "m",
+   "src": "Digrin (monthly closes)",
+   "u": "https://www.digrin.com/stocks/detail/TSSI/price"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 53965000,
+   "debt": 15098000,
+   "rev": 201460000,
+   "revG": -14.2,
+   "ni": 17020000,
+   "src": "TSS Q3 2026 results (SEC 8-K) and Stock Analysis",
+   "u": "https://www.sec.gov/Archives/edgar/data/0001320760/000165495426009565/tssi_ex991.htm"
+  }
+ },
+ "HUT": {
+  "ath": {
+   "p": 140.8,
+   "d": "2026-06-02",
+   "b": "i",
+   "src": "stockscan",
+   "u": "https://stockscan.io/stocks/HUT/price-history"
+  },
+  "atl": {
+   "p": 3.9,
+   "d": "2022-12-27",
+   "b": "i",
+   "src": "stockscan",
+   "u": "https://stockscan.io/stocks/HUT/price-history"
+  },
+  "spl": [
+   [
+    "2023-11-30",
+    "1 for 5 share consolidation (old Hut 8 Mining holders got 0.2 new Hut 8 Corp shares in the USBTC merger)"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 156870000,
+   "debt": 7661000000,
+   "rev": 305510000,
+   "revG": 71.3,
+   "ni": -518460000,
+   "src": "Stock Analysis and Hut 8 Q3 2026 release",
+   "u": "https://www.morningstar.com/news/pr-newswire/20261104fl88378/hut-8-reports-third-quarter-2026-results"
+  }
+ },
+ "NBIS": {
+  "ath": {
+   "p": 299.86,
+   "d": "2026-06-22",
+   "b": "i",
+   "src": "stockscan",
+   "u": "https://stockscan.io/stocks/NBIS/price-history"
+  },
+  "atl": {
+   "p": 14.09,
+   "d": "2024-10-21",
+   "b": "i",
+   "src": "stockscan",
+   "u": "https://stockscan.io/stocks/NBIS/price-history"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 7430000000,
+   "debt": 16100000000,
+   "rev": 2189800000,
+   "revG": 549.2,
+   "ni": 122900000,
+   "src": "Stock Analysis",
+   "u": "https://stockanalysis.com/stocks/nbis/statistics/"
+  },
+  "atlNote": "Since trading restarted in Oct 2024 (the company was Yandex before)."
+ },
+ "ETOR": {
+  "ath": {
+   "p": 79.96,
+   "d": "2025-06-10",
+   "b": "i",
+   "src": "stockscan",
+   "u": "https://stockscan.io/stocks/ETOR/price-history"
+  },
+  "atl": {
+   "p": 16.8,
+   "d": "2026-12-16",
+   "b": "i",
+   "src": "stockscan",
+   "u": "https://stockscan.io/stocks/ETOR/price-history"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 881300000,
+   "debt": 0,
+   "rev": 9346000000,
+   "revG": -40.7,
+   "ni": 219650000,
+   "src": "eToro Q3 2026 release and Stock Analysis",
+   "u": "https://globenewswire.com/news-release/2026/11/10/3399315/0/en/etoro-reports-third-quarter-2026-results.html",
+   "gross": true
+  }
+ },
+ "0863": {
+  "ath": {
+   "p": 19.76,
+   "d": "2021-04",
+   "b": "m",
+   "src": "Digrin (monthly closes)",
+   "u": "https://www.digrin.com/stocks/detail/0863.HK/price"
+  },
+  "atl": {
+   "p": 1.61,
+   "d": "2023-07",
+   "b": "m",
+   "src": "Digrin (monthly closes)",
+   "u": "https://www.digrin.com/stocks/detail/0863.HK/price"
+  },
+  "fin": {
+   "q": "2026-06-30",
+   "cash": 179900000,
+   "debt": 5876305,
+   "rev": 2907955000,
+   "revG": null,
+   "ni": -155485000,
+   "src": "Stock Analysis",
+   "u": "https://stockanalysis.com/quote/hkg/0863/statistics/",
+   "gross": true
+  },
+  "nx": {
+   "d": "2027-03-25",
+   "w": "FY2026 annual results (estimated)"
+  }
+ },
+ "3887": {
+  "ath": {
+   "p": 7.98,
+   "d": null,
+   "b": "i",
+   "src": "MarketScreener",
+   "u": "https://uk.marketscreener.com/quote/stock/HASHKEY-HOLDINGS-LIMITED-200475632/quotes/"
+  },
+  "atl": {
+   "p": 1.2,
+   "d": "2026-12",
+   "b": "m",
+   "src": "Digrin (monthly closes)",
+   "u": "https://www.digrin.com/stocks/detail/3887.HK/price"
+  },
+  "fin": {
+   "q": "2026-06-30",
+   "cash": 276275000,
+   "debt": 52481970,
+   "rev": 100442025,
+   "revG": null,
+   "ni": -163195000,
+   "src": "Stock Analysis",
+   "u": "https://stockanalysis.com/quote/hkg/3887/statistics/"
+  },
+  "athNote": "Soon after its Dec 2025 listing at HK$6.68 (exact day not confirmed)."
+ },
+ "CSHR": {
+  "ath": {
+   "p": 10.43,
+   "d": "2026-04-01",
+   "b": "i",
+   "src": "stockscan",
+   "u": "https://stockscan.io/stocks/CSHR/price-history"
+  },
+  "atl": {
+   "p": 2.91,
+   "d": "2026-12-11",
+   "b": "i",
+   "src": "stockscan",
+   "u": "https://stockscan.io/stocks/CSHR/price-history"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 77260000,
+   "debt": 239520000,
+   "rev": 114560000,
+   "revG": null,
+   "ni": 21150000,
+   "src": "Stock Analysis",
+   "u": "https://stockanalysis.com/stocks/cshr/statistics/"
+  },
+  "nx": {
+   "d": "2027-02-03",
+   "w": "Q4 2026 results, before market open"
+  }
+ },
+ "BTGO": {
+  "ath": {
+   "p": 24.5,
+   "d": "2026-01-22",
+   "b": "i",
+   "src": "stockscan",
+   "u": "https://stockscan.io/stocks/BTGO/price-history"
+  },
+  "atl": {
+   "p": 3.1,
+   "d": "2026-12-15",
+   "b": "c",
+   "src": "Clearank",
+   "u": "https://clearank.com/stock/bitgo-btgo/"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 143200000,
+   "debt": 188000000,
+   "rev": 17111800000,
+   "revG": 53.7,
+   "ni": -58490000,
+   "src": "BitGo Q3 2026 results (SEC 8-K) and Stock Analysis",
+   "u": "https://www.sec.gov/Archives/edgar/data/0001740604/000174060426000068/btgo-exhibit991_2026xq3.htm",
+   "gross": true
+  }
+ },
+ "CNCK": {
+  "ath": {
+   "p": 13.88,
+   "d": "2024-12-06",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/cnck-all-time-high"
+  },
+  "atl": {
+   "p": 0.68,
+   "d": "2026-11-24",
+   "b": "c",
+   "src": "StatMuse (confirmed by Stock Analysis daily history)",
+   "u": "https://www.statmuse.com/money/ask/cnck-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 89000000,
+   "debt": null,
+   "rev": 2880700000,
+   "revG": -0.4,
+   "ni": -38900000,
+   "src": "Coincheck Q2 FY2027 results release (Business Wire, 9 Nov 2026) + Stock Analysis quarterly table",
+   "u": "https://www.webull.com/news/15893888485540864",
+   "gross": true
+  }
+ },
+ "GEMI": {
+  "ath": {
+   "p": 32.52,
+   "d": "2025-09-15",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/gemi-all-time-high"
+  },
+  "atl": {
+   "p": 1.0,
+   "d": "2026-12-16",
+   "b": "c",
+   "src": "StatMuse (says 'on Wednesday'; page shows last close 18 Dec 2026, so Wednesday = 16 Dec 2026)",
+   "u": "https://www.statmuse.com/money/ask/gemi-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 194100000,
+   "debt": 595900000,
+   "rev": 196970000,
+   "revG": 21.2,
+   "ni": -416150000,
+   "src": "Stock Analysis quarterly financials + Gemini Q3 2026 results release (12 Nov 2026)",
+   "u": "https://stockanalysis.com/stocks/gemi/financials/?p=quarterly"
+  }
+ },
+ "DEFT": {
+  "ath": {
+   "p": 4.25,
+   "d": "2025-05-13",
+   "b": "c",
+   "src": "StatMuse (Nasdaq listing began 12 May 2025)",
+   "u": "https://www.statmuse.com/money/ask/deft-all-time-high"
+  },
+  "atl": {
+   "p": 0.23,
+   "d": "2026-12-16",
+   "b": "c",
+   "src": "StatMuse ('lowest close since 2024 ... on Wednesday'; Wednesday = 16 Dec 2026)",
+   "u": "https://www.statmuse.com/money/ask/deft-lowest-closing-price-since-2024"
+  },
+  "spl": [
+   [
+    "2016-09-20",
+    "1 for 10 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 86630000,
+   "debt": 0,
+   "rev": 56370000,
+   "revG": -52.9,
+   "ni": 41860000,
+   "src": "Stock Analysis (quarterly financials checked 19 Dec 2026; cash and debt from statistics page, 24 Oct 2026)",
+   "u": "https://stockanalysis.com/stocks/deft/financials/?p=quarterly"
+  },
+  "nx": {
+   "d": "2027-03-01",
+   "w": "Nasdaq $1 minimum price deadline (from the Radar page); Q4 2026 results date not announced"
+  }
+ },
+ "EXOD": {
+  "ath": {
+   "p": 89.3,
+   "d": "2025-01-29",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/exod-all-time-high"
+  },
+  "atl": {
+   "p": 1.0,
+   "d": "2022-12-09",
+   "b": "c",
+   "src": "StatMuse (OTC trading before the Dec 2024 NYSE American uplisting)",
+   "u": "https://www.statmuse.com/money/ask/exod-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 10190000,
+   "debt": 0,
+   "rev": 110870000,
+   "revG": -19.1,
+   "ni": -112240000,
+   "src": "Exodus Q3 2026 results release (9 Nov 2026) + Stock Analysis quarterly financials and balance sheet",
+   "u": "https://stockanalysis.com/news/pr/1853-exodus-reports-third-quarter-2026-results/"
+  }
+ },
+ "BKKT": {
+  "ath": {
+   "p": 1063.0,
+   "d": "2021-10-29",
+   "b": "c",
+   "src": "StatMuse (adjusted for the 1 for 25 reverse split; about $42.5 before adjustment)",
+   "u": "https://www.statmuse.com/money/ask/bkkt-all-time-high"
+  },
+  "atl": {
+   "p": 1.57,
+   "d": "2026-12-16",
+   "b": "c",
+   "src": "StatMuse ('on Wednesday'; Wednesday = 16 Dec 2026)",
+   "u": "https://www.statmuse.com/money/ask/bkkt-all-time-low"
+  },
+  "spl": [
+   [
+    "2024-04-29",
+    "1 for 25 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 36570000,
+   "debt": 60000,
+   "rev": 862110000,
+   "revG": -62.9,
+   "ni": -1850000,
+   "src": "Stock Analysis quarterly financials and balance sheet (updated 9 Nov 2026)",
+   "u": "https://stockanalysis.com/stocks/bkkt/financials/?p=quarterly",
+   "gross": true
+  }
+ },
+ "BTCS": {
+  "ath": null,
+  "atl": {
+   "p": 0.48,
+   "d": "2026-12-16",
+   "b": "c",
+   "src": "FinancialContent daily history (from earlier research; it is below every yearly low on Macrotrends since 2020, so it is also the low since Sep 2021)",
+   "u": "https://www.financialcontent.com/quote/NQ:BTCS/historical"
+  },
+  "spl": [
+   [
+    "2021-08-17",
+    "1 for 10 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 463250,
+   "debt": 77512871,
+   "rev": 15780000,
+   "revG": 34.5,
+   "ni": -135090000,
+   "src": "BTCS Q3 2026 results (SEC 8-K ex99-1, 12 Nov 2026) + Stock Analysis",
+   "u": "https://www.sec.gov/Archives/edgar/data/0001436229/000149315226051205/ex99-1.htm"
+  },
+  "era": {
+   "d": "2021-09-14",
+   "w": "moved up to Nasdaq"
+  },
+  "athNote": "Not confirmed: price sites mix BTCS up with bitcoin. The older split-adjusted record (2010 shell company) is not meaningful."
+ },
+ "FLD": {
+  "ath": {
+   "p": 11.38,
+   "d": "2024-11-25",
+   "b": "c",
+   "src": "StatMuse (before the Feb 2025 merger, ticker was the SPAC FTAC Emerald)",
+   "u": "https://www.statmuse.com/money/ask/fld-all-time-high"
+  },
+  "atl": {
+   "p": 0.15,
+   "d": "2026-12-18",
+   "b": "c",
+   "src": "StatMuse + FinancialContent daily history",
+   "u": "https://www.statmuse.com/money/ask/fld-all-time-low"
+  },
+  "spl": [
+   [
+    "2026-12-23",
+    "1 for 25 reverse split (announced 18 Dec 2026, effective at market open 23 Dec 2026)"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 21678045,
+   "debt": 12658196,
+   "rev": 24970000,
+   "revG": -19.7,
+   "ni": -76160000,
+   "src": "Fold Q3 2026 results (SEC 8-K ex99-1, 10 Nov 2026) + Stock Analysis quarterly financials",
+   "u": "https://www.sec.gov/Archives/edgar/data/0001889123/000119312526455432/fld-ex99_1.htm"
+  },
+  "nx": {
+   "d": "2026-12-23",
+   "w": "1 for 25 reverse split takes effect; Nasdaq $1 compliance deadline 11 Jan 2027"
+  },
+  "rs": {
+   "d": "2026-12-23",
+   "r": 25
+  }
+ },
+ "BLSH": {
+  "ath": {
+   "p": 74.63,
+   "d": "2025-08-14",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/blsh-all-time-high"
+  },
+  "atl": {
+   "p": 17.38,
+   "d": "2026-12-03",
+   "b": "c",
+   "src": "StatMuse (year confirmed: 2025 low was 36.39)",
+   "u": "https://www.statmuse.com/money/ask/blsh-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 92400000,
+   "debt": 492100000,
+   "rev": null,
+   "revG": 10.3,
+   "ni": -822200000,
+   "src": "Bullish Q3 2026 results release (18 Nov 2026) + Stock Analysis quarterly financials",
+   "u": "https://finviz.com/news/424468/bullish-reports-third-quarter-2026-results"
+  }
+ },
+ "FIGR": {
+  "ath": {
+   "p": 73.91,
+   "d": "2026-01-16",
+   "b": "c",
+   "src": "StatMuse (year inferred: IPO was Sep 2025)",
+   "u": "https://www.statmuse.com/money/ask/figr-all-time-high"
+  },
+  "atl": {
+   "p": 20.9,
+   "d": "2026-11-05",
+   "b": "c",
+   "src": "StatMuse (year confirmed: 2025 low was 31.11 on 11 Sep 2025)",
+   "u": "https://www.statmuse.com/money/ask/figr-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 1590000000,
+   "debt": 2472000000,
+   "rev": 733670000,
+   "revG": 103.0,
+   "ni": 244750000,
+   "src": "Stock Analysis quarterly financials and balance sheet (updated 16 Nov 2026)",
+   "u": "https://stockanalysis.com/stocks/figr/financials/?p=quarterly"
+  }
+ },
+ "CRCL": {
+  "ath": {
+   "p": 263.45,
+   "d": "2025-06-23",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/crcl-all-time-high"
+  },
+  "atl": {
+   "p": 40.71,
+   "d": "2026-12-16",
+   "b": "c",
+   "src": "StatMuse ('on Wednesday'; Wednesday = 16 Dec 2026)",
+   "u": "https://www.statmuse.com/money/ask/crcl-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 1700000000,
+   "debt": 0,
+   "rev": 3030600000,
+   "revG": 25.7,
+   "ni": 462900000,
+   "src": "Circle Q3 2026 results release (4 Nov 2026) + Stock Analysis quarterly financials",
+   "u": "https://www.morningstar.com/news/business-wire/20261104960710/circle-reports-third-quarter-2026-results"
+  }
+ },
+ "CNTN": {
+  "ath": {
+   "p": 5.48,
+   "d": "2026-02-02",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/cntn-highest-closing-price-since-november-3-2025"
+  },
+  "atl": {
+   "p": 1.1,
+   "d": "2026-12",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/cntn-lowest-closing-price-since-november-3-2025"
+  },
+  "spl": [
+   [
+    "2024-05-28",
+    "1 for 15 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 26917436,
+   "debt": 0,
+   "rev": 4547091,
+   "revG": null,
+   "ni": -131096320,
+   "src": "Canton Strategic Q3 2026 results (SEC 8-K ex99-1, 16 Nov 2026) + Stock Analysis quarterly financials",
+   "u": "https://www.sec.gov/Archives/edgar/data/0001861657/000149315226052058/ex99-1.htm"
+  },
+  "era": {
+   "d": "2025-11-03",
+   "w": "started its Canton Coin treasury (renamed Canton Strategic Holdings 18 Feb 2026)"
+  },
+  "all": {
+   "ath": {
+    "p": 1537.5,
+    "d": "2022-02-02"
+   },
+   "atl": {
+    "p": 1.05,
+    "d": "2025-04-09"
+   },
+   "w": "Tharimmune, the biotech company before the treasury"
+  }
+ },
+ "PURR": {
+  "ath": {
+   "p": 14.09,
+   "d": "2026-09-24",
+   "b": "c",
+   "src": "StatMuse (year inferred: PURR began trading Dec 2025)",
+   "u": "https://www.statmuse.com/money/ask/purr-all-time-high"
+  },
+  "atl": {
+   "p": 3.1,
+   "d": "2025-12-29",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/purr-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 254600000,
+   "debt": 0,
+   "rev": 21710000,
+   "revG": null,
+   "ni": 822320000,
+   "src": "Hyperliquid Strategies results for quarter ended 30 Sep 2026 (5 Nov 2026) + Stock Analysis quarterly financials",
+   "u": "https://finviz.com/news/417885/hyperliquid-strategies-inc-reports-financial-results-for-the-quarter-ended-september-30-2026"
+  }
+ },
+ "3350": {
+  "ath": {
+   "p": 1859,
+   "d": "2025-06-16",
+   "b": "i",
+   "src": "Tiger Brokers news (16 Jun 2025), intraday record that day",
+   "u": "https://www.itiger.com/news/2543764066"
+  },
+  "atl": null,
+  "spl": [
+   [
+    "2025-03-28",
+    "10 for 1 forward split (Stock Analysis date; shares traded split-adjusted from about 1 Apr 2025)"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": null,
+   "debt": 691000000,
+   "rev": 90600000,
+   "revG": 30.5,
+   "ni": -848300000,
+   "src": "Cointelegraph report on Metaplanet Q3 2026 results (13 Nov 2026) + Stock Analysis TYO:3350 overview (26 Nov 2026)",
+   "u": "https://cointelegraph.com/news/metaplanet-swings-170m-loss-bitcoin-sale-earnings"
+  },
+  "atlNote": "Not confirmed: the old Red Planet Japan prices (before bitcoin, 2024) were far lower. It fell below its 52-week low of ¥166 in Dec 2026."
+ },
+ "XXI": {
+  "ath": {
+   "p": 50.0,
+   "d": "2025-05-01",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/xxi-all-time-high"
+  },
+  "atl": {
+   "p": 3.42,
+   "d": "2026-12-04",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/xxi-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 102800000,
+   "debt": 486500000,
+   "rev": null,
+   "revG": null,
+   "ni": -445970000,
+   "src": "Company Q3 2026 shareholder letter (SEC 8-K) for cash and debt; Stock Analysis quarterly net income for TTM",
+   "u": "https://www.sec.gov/Archives/edgar/data/0002070457/000162828026073571/twentyone-q3earningsshareh.htm"
+  },
+  "athNote": "The $50 high came from the SPAC shares (Cantor Equity Partners) before the merger in Dec 2025."
+ },
+ "ASST": {
+  "ath": {
+   "p": 169.8,
+   "d": "2025-09-12",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/asst-highest-closing-price-since-september-12-2025"
+  },
+  "atl": {
+   "p": 7.17,
+   "d": "2026-02-24",
+   "b": "c",
+   "src": "StatMuse (from earlier research; listed as the all-time low)",
+   "u": "https://www.statmuse.com/money/ask/asst-lowest-closing-price-2026"
+  },
+  "spl": [
+   [
+    "2026-02-06",
+    "1 for 20 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 490400000,
+   "debt": 3320000,
+   "rev": 9660000,
+   "revG": 75.3,
+   "ni": -220100000,
+   "src": "The Block and Crypto Briefing on Q3 2026 results; Stock Analysis quarterly figures for Q4 2025",
+   "u": "https://theblock.co/news/business/2026-11-06-strives-bitcoin-gains-509-million-q3-profit-btc-buying-ramps-up-435907"
+  },
+  "era": {
+   "d": "2025-09-12",
+   "w": "Strive merged with Asset Entities"
+  },
+  "all": {
+   "ath": {
+    "p": 355,
+    "d": "2023-02-03"
+   },
+   "w": "Asset Entities before the merger"
+  }
+ },
+ "SBET": {
+  "ath": {
+   "p": 79.21,
+   "d": "2025-05-29",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/sbet-highest-closing-price-since-may-27-2025"
+  },
+  "atl": {
+   "p": 3.81,
+   "d": "2026-12-16",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/sbet-lowest-closing-price-since-may-27-2025"
+  },
+  "spl": [
+   [
+    "2025-05-06",
+    "1 for 12 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 47902000,
+   "debt": 170000,
+   "rev": 52820000,
+   "revG": 303.2,
+   "ni": -1062850000,
+   "src": "Company Q3 2026 release (via Finviz) and Stock Analysis quarterly",
+   "u": "https://finviz.com/news/419035/sharplink-reports-third-quarter-2026-financial-and-operating-results"
+  },
+  "era": {
+   "d": "2025-05-27",
+   "w": "started its ETH treasury"
+  },
+  "all": {
+   "ath": {
+    "p": 24480,
+    "d": "2000-03-06"
+   },
+   "w": "earlier companies on the same listing"
+  }
+ },
+ "FWDI": {
+  "ath": {
+   "p": 39.0,
+   "d": "2025-09-15",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/fwdi-highest-closing-price-since-september-8-2025"
+  },
+  "atl": {
+   "p": 2.38,
+   "d": "2026-12-16",
+   "b": "c",
+   "src": "StatMuse (all-time low from earlier research, inside the era)",
+   "u": "https://www.statmuse.com/money/ask/fwdi-closing-price-december-16-2026"
+  },
+  "spl": [
+   [
+    "2024-06-18",
+    "1 for 10 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 7290000,
+   "debt": 167500000,
+   "rev": 53580000,
+   "revG": 194.6,
+   "ni": -548000000,
+   "src": "Stock Analysis quarterly balance sheet (fiscal Q4 2026)",
+   "u": "https://stockanalysis.com/stocks/FWDI/financials/balance-sheet/?p=quarterly"
+  },
+  "era": {
+   "d": "2025-09-08",
+   "w": "started its SOL treasury"
+  },
+  "all": {
+   "ath": {
+    "p": 287.2,
+    "d": "2005-09-08"
+   },
+   "w": "its old phone-case business"
+  }
+ },
+ "TONX": {
+  "ath": {
+   "p": 22.45,
+   "d": "2025-08-15",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/tonx-highest-closing-price-since-august-4-2025"
+  },
+  "atl": {
+   "p": 1.8,
+   "d": "2026-02-05",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/tonx-lowest-closing-price-since-august-4-2025"
+  },
+  "spl": [
+   [
+    "2024-10-09",
+    "1 for 200 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 25300000,
+   "debt": 0,
+   "rev": 36830000,
+   "revG": 1244.2,
+   "ni": -266140000,
+   "src": "Stock Analysis quarterly; company Q3 2026 results (Finviz)",
+   "u": "https://stockanalysis.com/stocks/tonx/financials/?p=quarterly"
+  },
+  "era": {
+   "d": "2025-08-04",
+   "w": "Verb Technology started its TON treasury"
+  },
+  "all": {
+   "ath": {
+    "p": 360000,
+    "d": "2015-09-16"
+   },
+   "w": "Verb Technology, after many reverse splits"
+  }
+ },
+ "BNC": {
+  "ath": {
+   "p": 57.59,
+   "d": "2025-07-28",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/bnc-highest-closing-price-since-july-28-2025"
+  },
+  "atl": {
+   "p": 1.99,
+   "d": "2026-06-10",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/bnc-lowest-closing-price-since-july-28-2025"
+  },
+  "spl": [
+   [
+    "2024-06-07",
+    "1 for 12 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-10-31",
+   "cash": 7626000,
+   "debt": 21823000,
+   "rev": 28850000,
+   "revG": -2.0,
+   "ni": -156550000,
+   "src": "Company 10-Q for quarter ended 31 Oct 2026 (SEC); Stock Analysis TTM to 31 Jul 2026",
+   "u": "https://www.sec.gov/Archives/edgar/data/0001482541/000148254126000094/bncww-20261031.htm"
+  },
+  "era": {
+   "d": "2025-07-28",
+   "w": "CEA Industries started its BNB treasury"
+  },
+  "all": {
+   "ath": {
+    "p": 14130,
+    "d": "2014-03-31"
+   },
+   "w": "CEA Industries and Surna, after reverse splits"
+  }
+ },
+ "DFDV": {
+  "ath": {
+   "p": 42.5,
+   "d": "2025-05-22",
+   "b": "c",
+   "src": "StatMuse (all-time high from earlier research, inside the era)",
+   "u": "https://www.statmuse.com/money/ask/dfdv-all-time-high"
+  },
+  "atl": {
+   "p": 1.69,
+   "d": "2026-12-16",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/dfdv-lowest-closing-price-since-april-7-2025"
+  },
+  "spl": [
+   [
+    "2025-05-21",
+    "7 for 1 forward split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 13110000,
+   "debt": 121000000,
+   "rev": 12890000,
+   "revG": 71.0,
+   "ni": -188680000,
+   "src": "Stock Analysis quarterly; company Q3 2026 release (Finviz)",
+   "u": "https://stockanalysis.com/stocks/dfdv/financials/?p=quarterly"
+  },
+  "era": {
+   "d": "2025-04-07",
+   "w": "Janover started its SOL treasury (renamed DeFi Development)"
+  },
+  "all": {
+   "atl": {
+    "p": 0.49,
+    "d": "2024-09-04"
+   },
+   "w": "Janover before the treasury"
+  }
+ },
+ "SWC": {
+  "ath": {
+   "p": 630.0,
+   "d": "2025-06-20",
+   "b": "i",
+   "src": "IG",
+   "u": "https://www.ig.com/uk/news-and-trade-ideas/_the-smarter-web-company--a-meteoric-rise-captivates-investors-250626"
+  },
+  "atl": null,
+  "fin": {
+   "q": null,
+   "cash": 1620000,
+   "debt": 30320000,
+   "rev": 596000,
+   "revG": null,
+   "ni": -88750000,
+   "src": "Stock Analysis (London statistics, updated 19 Dec 2026), converted from GBP",
+   "u": "https://stockanalysis.com/quote/lon/SWC/statistics/"
+  },
+  "nx": {
+   "d": "2027-02-19",
+   "w": "Next results (Stock Analysis estimate)"
+  },
+  "atlNote": "Not confirmed: a few pence in April 2025, before the bitcoin strategy (the shares opened at 2.90p on 25 Apr 2025, IG)."
+ },
+ "NAKA": {
+  "ath": {
+   "p": 1001.2,
+   "d": "2025-05-27",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/naka-all-time-high"
+  },
+  "atl": {
+   "p": 2.56,
+   "d": "2026-12-15",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/naka-closing-price-december-15-2026"
+  },
+  "spl": [
+   [
+    "2026-05-22",
+    "1 for 40 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 19400000,
+   "debt": 164900000,
+   "rev": 36540000,
+   "revG": null,
+   "ni": -248940000,
+   "src": "Company Q3 2026 release (SEC 8-K exhibit 99.1); Stock Analysis for Q4 2025",
+   "u": "https://www.sec.gov/Archives/edgar/data/0001946573/000149315226051510/ex99-1.htm"
+  },
+  "athNote": "From May 2025, when KindlyMD announced the Nakamoto merger, adjusted for the 1 for 40 reverse split of May 2026."
+ },
+ "UPXI": {
+  "ath": {
+   "p": 15.51,
+   "d": "2025-04-25",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/upxi-highest-closing-price-since-april-21-2025"
+  },
+  "atl": {
+   "p": 0.26,
+   "d": "2026-12-16",
+   "b": "c",
+   "src": "StatMuse (all-time low from earlier research, inside the era)",
+   "u": "https://www.statmuse.com/money/ask/upxi-closing-price-december-16-2026"
+  },
+  "spl": [
+   [
+    "2024-10-03",
+    "1 for 20 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 6428420,
+   "debt": 220700000,
+   "rev": 19240000,
+   "revG": -7.1,
+   "ni": -223680000,
+   "src": "Company fiscal Q1 2027 release (Finviz); Stock Analysis quarterly",
+   "u": "https://finviz.com/news/420674/upexi-reports-fiscal-first-quarter-2027-financial-results"
+  },
+  "era": {
+   "d": "2025-04-21",
+   "w": "started its SOL treasury"
+  },
+  "all": {
+   "ath": {
+    "p": 157.2,
+    "d": "2021-06-25"
+   },
+   "w": "its old consumer brands business"
+  }
+ },
+ "STKE": {
+  "ath": {
+   "p": 33.98,
+   "d": "2025-01-22",
+   "b": "c",
+   "src": "StatMuse (all-time high from earlier research, inside the era)",
+   "u": "https://www.statmuse.com/money/ask/stke-all-time-high"
+  },
+  "atl": {
+   "p": 0.53,
+   "d": "2026-12-16",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/stke-lowest-closing-price-since-september-1-2024"
+  },
+  "spl": [
+   [
+    "2025-08-05",
+    "1 for 8 reverse split (share consolidation)"
+   ]
+  ],
+  "fin": {
+   "q": null,
+   "cash": 1310000,
+   "debt": 38650000,
+   "rev": 9010000,
+   "revG": null,
+   "ni": -101830000,
+   "src": "Stock Analysis statistics (stored copy 27 Nov 2026)",
+   "u": "https://stockanalysis.com/stocks/stke/statistics/"
+  },
+  "nx": {
+   "d": "2026-12-29",
+   "w": "Audited fiscal 2026 annual results due on or before this date"
+  },
+  "era": {
+   "d": "2024-09",
+   "w": "Cypherpunk Holdings became SOL Strategies"
+  },
+  "all": {
+   "atl": {
+    "p": 0.21,
+    "d": "2022-10-06"
+   },
+   "w": "Cypherpunk Holdings before the Solana strategy"
+  }
+ },
+ "BAC": {
+  "ath": null,
+  "atl": null,
+  "fin": {
+   "q": "2026-08-31",
+   "cash": 3383,
+   "debt": 9446803,
+   "rev": 927539,
+   "revG": 114.4,
+   "ni": 951221,
+   "src": "Stock Analysis JSE:BAC balance sheet (31 Aug 2026) and income statement (FY to 28 Feb 2026)",
+   "u": "https://stockanalysis.com/quote/jse/BAC/financials/balance-sheet/"
+  },
+  "athNote": "Not confirmed: price sites do not cover its full JSE history. Its 52-week range was R2.50 to R11.00 (Stock Analysis, Oct 2026).",
+  "atlNote": "Not confirmed (see the 52-week range above)."
+ },
+ "QNT": {
+  "ath": {
+   "p": 83.17,
+   "d": "2026-07-06",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/qnt-all-time-high"
+  },
+  "atl": {
+   "p": 27.74,
+   "d": "2026-11-20",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/qnt-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 1936114000,
+   "debt": 0,
+   "rev": 29310000,
+   "revG": null,
+   "ni": null,
+   "src": "Company Q3 2026 earnings release (SEC 8-K); Stock Analysis TTM to 30 Jun 2026",
+   "u": "https://www.sec.gov/Archives/edgar/data/0002110105/000162828026071000/q32026earningspressrelease.htm"
+  }
+ },
+ "CRWV": {
+  "ath": {
+   "p": 183.58,
+   "d": "2025-06-20",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/crwv-all-time-high"
+  },
+  "atl": {
+   "p": 35.42,
+   "d": "2025-04-21",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/crwv-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 4230000000,
+   "debt": 66220000000,
+   "rev": 9886000000,
+   "revG": 129.6,
+   "ni": -2527000000,
+   "src": "Stock Analysis (statistics + quarterly income statement, TTM summed from 4 quarters)",
+   "u": "https://stockanalysis.com/stocks/crwv/financials/?p=quarterly"
+  }
+ },
+ "MU": {
+  "ath": {
+   "p": 1213.18,
+   "d": "2026-06-25",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/mu-all-time-high"
+  },
+  "atl": {
+   "p": 0.33,
+   "d": "1986-12-08",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/mu-all-time-low"
+  },
+  "spl": [
+   [
+    "2000-05-02",
+    "2 for 1 split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-12-03",
+   "cash": 62493000000,
+   "debt": 4744000000,
+   "rev": 183158000000,
+   "revG": 332.9,
+   "ni": 126940000000,
+   "src": "Stock Analysis (quarterly income statement and balance sheet)",
+   "u": "https://stockanalysis.com/stocks/mu/financials/?p=quarterly"
+  }
+ },
+ "SNDK": {
+  "ath": {
+   "p": 291.88,
+   "d": "2026-06-25",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/sndk-all-time-high"
+  },
+  "atl": {
+   "p": 3.7,
+   "d": "2025-04-22",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/sndk-all-time-low"
+  },
+  "spl": [
+   [
+    "2026-11-20",
+    "8 for 1 split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-10-02",
+   "cash": 5136000000,
+   "debt": 201000000,
+   "rev": 28971000000,
+   "revG": 272.4,
+   "ni": 19422000000,
+   "src": "Stock Analysis (quarterly income statement and balance sheet)",
+   "u": "https://stockanalysis.com/stocks/sndk/financials/?p=quarterly"
+  },
+  "nx": {
+   "d": "2027-01-28",
+   "w": "Fiscal Q2 2027 results (estimated, Stock Analysis)"
+  }
+ },
+ "MSTR": {
+  "ath": {
+   "p": 473.83,
+   "d": "2024-11-20",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/mstr-all-time-high"
+  },
+  "atl": {
+   "p": 0.45,
+   "d": "2002-07-26",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/mstr-all-time-low"
+  },
+  "spl": [
+   [
+    "2024-08-08",
+    "10 for 1 split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 5910000000,
+   "debt": 6780000000,
+   "rev": 495080000,
+   "revG": 4.2,
+   "ni": -14890000000,
+   "src": "Stock Analysis statistics (TTM) and quarterly income statement",
+   "u": "https://stockanalysis.com/stocks/mstr/statistics/"
+  }
+ },
+ "BMNR": {
+  "ath": {
+   "p": 135.0,
+   "d": "2025-07-03",
+   "b": "c",
+   "src": "News reports (session up 130.8%)",
+   "u": "https://finviz.com/news/95659/why-bitmine-immersion-technologies-stock-skyrocketed-today"
+  },
+  "atl": {
+   "p": 10.66,
+   "d": "2026-12-16",
+   "b": "c",
+   "src": "Investing.com daily history",
+   "u": "https://stockscan.io/stocks/BMNR/price-history"
+  },
+  "spl": [
+   [
+    "2025-05-16",
+    "1 for 20 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-08-31",
+   "cash": 545100000,
+   "debt": 1320000,
+   "rev": 124810000,
+   "revG": 1946.1,
+   "ni": -6320580000,
+   "src": "Stock Analysis quarterly income statement; cash from Panabee summary of the FY2026 10-K",
+   "u": "https://stockanalysis.com/stocks/bmnr/financials/?p=quarterly"
+  },
+  "era": {
+   "d": "2025-06-30",
+   "w": "started its ETH treasury"
+  }
+ },
+ "COIN": {
+  "ath": {
+   "p": 419.78,
+   "d": "2025-07-18",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/coin-all-time-high"
+  },
+  "atl": {
+   "p": 32.53,
+   "d": "2022-12-28",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/coin-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 8820000000,
+   "debt": 6890000000,
+   "rev": 5363000000,
+   "revG": -26.5,
+   "ni": -701620000,
+   "src": "Stock Analysis (statistics + quarterly income statement)",
+   "u": "https://stockanalysis.com/stocks/coin/financials/?p=quarterly"
+  }
+ },
+ "HOOD": {
+  "ath": {
+   "p": 152.46,
+   "d": "2025-10-09",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/hood-all-time-high"
+  },
+  "atl": {
+   "p": 6.89,
+   "d": "2022-06-16",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/hood-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 24830000000,
+   "debt": 22550000000,
+   "rev": 5082000000,
+   "revG": 20.9,
+   "ni": 1984000000,
+   "src": "Stock Analysis (statistics + quarterly income statement)",
+   "u": "https://stockanalysis.com/stocks/hood/financials/?p=quarterly"
+  }
+ },
+ "WEN": {
+  "ath": {
+   "p": 22.44,
+   "d": "2021-06-08",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/wen-all-time-high"
+  },
+  "atl": {
+   "p": 0.76,
+   "d": "1986-03-18",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/wen-all-time-low"
+  },
+  "spl": [
+   [
+    "2003-09-05",
+    "3 for 1 split (as listed by Stock Analysis)"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-27",
+   "cash": 373704000,
+   "debt": 2742477000,
+   "rev": 2201170000,
+   "revG": -0.3,
+   "ni": 96900000,
+   "src": "Wendy's Q3 2026 results release, 5 Nov 2026 (balance sheet)",
+   "u": "https://finviz.com/news/416701/the-wendys-company-reports-third-quarter-2026-results"
+  }
+ },
+ "SECZ": {
+  "ath": {
+   "p": 16.63,
+   "d": "2026-09-28",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/secz-all-time-high"
+  },
+  "atl": {
+   "p": 4.58,
+   "d": "2026-12-16",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/secz-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 298870517,
+   "debt": 0,
+   "rev": 59100000,
+   "revG": 1.0,
+   "ni": -145880000,
+   "src": "Securitize Q3 2026 earnings release (SEC 8-K/A exhibit 99.1) plus Stock Analysis Q4 2025 and Q4 2024 quarters",
+   "u": "https://www.sec.gov/Archives/edgar/data/0002094496/000162828026072463/exhibit991-secz3q26earning.htm"
+  }
+ },
+ "NU": {
+  "ath": {
+   "p": 18.76,
+   "d": "2026-01-29",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/nu-highest-closing-price-2026"
+  },
+  "atl": {
+   "p": 3.31,
+   "d": "2022-06-16",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/nu-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 15450000000,
+   "debt": 6120000000,
+   "rev": 9102000000,
+   "revG": 43.1,
+   "ni": 3915000000,
+   "src": "Stock Analysis (statistics + quarterly income statement)",
+   "u": "https://stockanalysis.com/stocks/NU/statistics/"
+  }
+ },
+ "SHAZ": {
+  "ath": {
+   "p": 92.7,
+   "d": "2026-06-18",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/shaz-highest-closing-price-since-february-18-2026"
+  },
+  "atl": {
+   "p": 16.71,
+   "d": "2026-11-25",
+   "b": "c",
+   "src": "StatMuse; confirmed in Stock Analysis daily history",
+   "u": "https://stockanalysis.com/stocks/SHAZ/history/"
+  },
+  "spl": [
+   [
+    "2025-12-24",
+    "1 for 50 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 1340000000,
+   "debt": 1120000000,
+   "rev": 12510000,
+   "revG": 739.6,
+   "ni": -528130000,
+   "src": "Stock Analysis (statistics + quarterly income statement)",
+   "u": "https://stockanalysis.com/stocks/SHAZ/statistics/"
+  },
+  "era": {
+   "d": "2026-02-18",
+   "w": "listed on Nasdaq at $30 a share (traded over the counter before)"
+  }
+ },
+ "RIOT": {
+  "ath": {
+   "p": 77.9,
+   "d": "2021-02-17",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/riot-highest-closing-price-since-october-4-2017"
+  },
+  "atl": {
+   "p": 0.65,
+   "d": "2020-03-18",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/riot-lowest-closing-price-since-october-4-2017"
+  },
+  "spl": [
+   [
+    "2016-03-31",
+    "1 for 8 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 669050000,
+   "debt": 689660000,
+   "rev": 675710000,
+   "revG": 6.1,
+   "ni": -1420000000,
+   "src": "Stock Analysis (statistics + quarterly income statement)",
+   "u": "https://stockanalysis.com/stocks/RIOT/statistics/"
+  },
+  "era": {
+   "d": "2017-10-04",
+   "w": "Bioptix renamed Riot Blockchain (now Riot Platforms)"
+  },
+  "all": {
+   "ath": {
+    "p": 3198.83,
+    "d": "2007-10-26"
+   },
+   "w": "Bioptix and earlier companies, after reverse splits"
+  }
+ },
+ "IOND": {
+  "ath": {
+   "p": 86.64,
+   "d": "2026-09-23",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/iond-all-time-high"
+  },
+  "atl": {
+   "p": 51.73,
+   "d": "2026-12-11",
+   "b": "c",
+   "src": "Stock Analysis daily history (StatMuse agrees: $51.73)",
+   "u": "https://stockanalysis.com/stocks/IOND/history/"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 381420000,
+   "debt": 284000,
+   "rev": 175110000,
+   "revG": 29.2,
+   "ni": -277950000,
+   "src": "Stock Analysis (statistics + quarterly income statement)",
+   "u": "https://stockanalysis.com/stocks/IOND/statistics/"
+  },
+  "nx": {
+   "d": "2027-02-05",
+   "w": "Q4 2026 results (estimated, Stock Analysis)"
+  }
+ },
+ "IREN": {
+  "ath": {
+   "p": 76.41,
+   "d": "2025-11-05",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/iren-all-time-high"
+  },
+  "atl": {
+   "p": 1.06,
+   "d": "2022-12-28",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/iren-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 3522000000,
+   "debt": 10215000000,
+   "rev": 694720000,
+   "revG": 0.9,
+   "ni": -1350240000,
+   "src": "Stock Analysis",
+   "u": "https://stockanalysis.com/stocks/iren/financials/?p=quarterly"
+  }
+ },
+ "CLSK": {
+  "ath": {
+   "p": 72.53,
+   "d": "2018-09-19",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/clsk-all-time-high"
+  },
+  "atl": {
+   "p": 1.04,
+   "d": "2020-04-03",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/clsk-all-time-low"
+  },
+  "spl": [
+   [
+    "2019-12-11",
+    "1 for 10 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 204800000,
+   "debt": 4081100000,
+   "rev": 576500000,
+   "revG": -24.8,
+   "ni": -987100000,
+   "src": "CleanSpark FY2026 results release (via Finviz)",
+   "u": "https://finviz.com/news/427050/cleanspark-reports-fiscal-fourth-quarter-and-full-year-2026-financial-and-operating-results"
+  },
+  "athNote": "From Sep 2018, when CleanSpark traded over the counter, adjusted for the 1 for 10 reverse split of Dec 2019."
+ },
+ "ZONE": {
+  "ath": {
+   "p": 411.6,
+   "d": "2025-08-29",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/zone-all-time-high"
+  },
+  "atl": {
+   "p": 2.17,
+   "d": "2026-12-07",
+   "b": "c",
+   "src": "StatMuse + Stock Analysis daily history (date)",
+   "u": "https://stockanalysis.com/stocks/zone/history/?period=weekly"
+  },
+  "spl": [
+   [
+    "2026-10-30",
+    "1 for 60 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 72900000,
+   "debt": 2700000,
+   "rev": 3880000,
+   "revG": null,
+   "ni": -171200000,
+   "src": "Stock Analysis (revenue, net income) + Panabee summary of 10-Q (cash, debt, going concern)",
+   "u": "https://stockanalysis.com/stocks/zone/financials/?p=quarterly"
+  },
+  "gc": true,
+  "nx": {
+   "d": "2027-04-02",
+   "w": "$100m initial Texas project contribution due; Minnesota (Cerebras) revenue expected to start Q1 2027, full 40 MW in Q2 2027"
+  },
+  "athNote": "From Aug 2025 as CleanCore (Dogecoin treasury), adjusted for the 1 for 60 reverse split of 30 Oct 2026."
+ },
+ "BULL": {
+  "ath": {
+   "p": 62.9,
+   "d": "2025-04-14",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/bull-all-time-high"
+  },
+  "atl": {
+   "p": 3.59,
+   "d": "2026-12-15",
+   "b": "c",
+   "src": "StatMuse + Stock Analysis daily history (date)",
+   "u": "https://stockanalysis.com/stocks/bull/history/?period=monthly"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 756900000,
+   "debt": 88700000,
+   "rev": 742680000,
+   "revG": 43.9,
+   "ni": 36830000,
+   "src": "Webull Q3 2026 and Q4/FY2025 results releases (SEC 6-K, Finviz)",
+   "u": "https://www.sec.gov/Archives/edgar/data/0001866364/000121390026122261/ea031291401ex99-1.htm"
+  }
+ },
+ "SOFI": {
+  "ath": {
+   "p": 32.21,
+   "d": "2025-11-12",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/sofi-all-time-high"
+  },
+  "atl": {
+   "p": 4.3,
+   "d": "2022-12-07",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/sofi-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 2810000000,
+   "debt": 3982000000,
+   "rev": 4686000000,
+   "revG": 42.4,
+   "ni": 737860000,
+   "src": "Stock Analysis",
+   "u": "https://stockanalysis.com/stocks/sofi/statistics/"
+  },
+  "nx": {
+   "d": "2027-01-29",
+   "w": "Q4 2026 results (Stock Analysis listing, before market open)"
+  }
+ },
+ "KLAR": {
+  "ath": {
+   "p": 45.82,
+   "d": "2025-09-10",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/klar-all-time-high"
+  },
+  "atl": {
+   "p": 12.01,
+   "d": "2026-11-20",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/klar-lowest-closing-price-2026"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 3536000000,
+   "debt": 1786000000,
+   "rev": 4145000000,
+   "revG": 29.2,
+   "ni": -119000000,
+   "src": "Stock Analysis",
+   "u": "https://stockanalysis.com/stocks/klar/financials/?p=quarterly"
+  }
+ },
+ "SVIA": {
+  "ath": {
+   "p": 15.76,
+   "d": "2025-06-20",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/svia-all-time-high"
+  },
+  "atl": {
+   "p": 1.31,
+   "d": "2026-12-16",
+   "b": "c",
+   "src": "StatMuse + Stock Analysis daily history (date)",
+   "u": "https://stockanalysis.com/stocks/svia/history/?period=weekly"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 7000000,
+   "debt": 99600000,
+   "rev": 263000,
+   "revG": null,
+   "ni": -78560000,
+   "src": "Panabee summary of Q3 2026 results + Stock Analysis quarters",
+   "u": "https://www.panabee.com/news/silvia-earnings-q3-2026"
+  }
+ },
+ "AVX": {
+  "ath": {
+   "p": 31.8,
+   "d": "2025-11-13",
+   "b": "i",
+   "src": "Stockscan",
+   "u": "https://stockscan.io/stocks/AVX/price-history"
+  },
+  "atl": {
+   "p": 2.7,
+   "d": "2026-11-24",
+   "b": "c",
+   "src": "Stock Analysis",
+   "u": "https://stockanalysis.com/stocks/avx/history/?period=quarterly"
+  },
+  "spl": [
+   [
+    "2026-06-15",
+    "1 for 12 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 8480000,
+   "debt": 930000,
+   "rev": 8870000,
+   "revG": 592,
+   "ni": -48270000,
+   "src": "Stock Analysis quarterly balance sheet",
+   "u": "https://stockanalysis.com/stocks/AVX/financials/balance-sheet/?p=quarterly"
+  },
+  "era": {
+   "d": "2025-11-13",
+   "w": "AgriFORCE renamed AVAX One"
+  }
+ },
+ "CYPH": {
+  "ath": {
+   "p": 41.2,
+   "d": "2026-09-25",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/cyph-highest-closing-price-since-october-6-2025"
+  },
+  "atl": {
+   "p": 4.08,
+   "d": "2025-11-06",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/cyph-lowest-closing-price-since-october-6-2025"
+  },
+  "spl": [
+   [
+    "2023-06-21",
+    "1 for 10 reverse split"
+   ],
+   [
+    "2026-12-11",
+    "1 for 10 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 56000000,
+   "debt": 0,
+   "rev": 9900000,
+   "revG": null,
+   "ni": 308400000,
+   "src": "Cypherpunk Q3 2026 results (SEC 8-K) + Stock Analysis Q4 2025",
+   "u": "https://www.sec.gov/Archives/edgar/data/0001509745/000110465926127625/tm2629799d1_ex99-1.htm"
+  },
+  "era": {
+   "d": "2025-10-06",
+   "w": "Leap Therapeutics started its Zcash treasury (renamed Cypherpunk in Nov 2025)"
+  },
+  "all": {
+   "ath": {
+    "p": 1001,
+    "d": "2018-04-12"
+   },
+   "atl": {
+    "p": 2.44,
+    "d": "2025-08-14"
+   },
+   "w": "Leap Therapeutics, the biotech company"
+  }
+ },
+ "HYPD": {
+  "ath": {
+   "p": 15.97,
+   "d": "2025-07-16",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/hypd-highest-closing-price-since-june-17-2025"
+  },
+  "atl": {
+   "p": 1.81,
+   "d": "2026-12-15",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/hypd-lowest-closing-price-since-june-17-2025"
+  },
+  "spl": [
+   [
+    "2025-02-03",
+    "1 for 80 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 6624503,
+   "debt": 182637,
+   "rev": 1912379,
+   "revG": 454,
+   "ni": 38820000,
+   "src": "Hyperion DeFi Q3 2026 results (SEC 8-K) + Stock Analysis Q4 2025",
+   "u": "https://www.sec.gov/Archives/edgar/data/0001682639/000110465926125794/tm2624461d2_ex99-1.htm"
+  },
+  "era": {
+   "d": "2025-06-17",
+   "w": "Eyenovia started its HYPE treasury"
+  },
+  "all": {
+   "ath": {
+    "p": 796,
+    "d": "2018-01-26"
+   },
+   "atl": {
+    "p": 0.92,
+    "d": "2025-04-08"
+   },
+   "w": "Eyenovia, the eye-care biotech"
+  }
+ },
+ "XRPN": {
+  "ath": {
+   "p": 39.42,
+   "d": "2026-10-02",
+   "b": "c",
+   "src": "StatMuse + Stock Analysis history",
+   "u": "https://stockanalysis.com/stocks/xrpn/history/"
+  },
+  "atl": {
+   "p": 6.54,
+   "d": "2026-12-11",
+   "b": "c",
+   "src": "StatMuse + Stock Analysis daily history (date)",
+   "u": "https://stockanalysis.com/stocks/xrpn/history/?period=monthly"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 91397,
+   "debt": 0,
+   "rev": 0,
+   "revG": null,
+   "ni": null,
+   "src": "Evernorth 10-Q for quarter to 30 Sep 2026 (SEC)",
+   "u": "https://www.sec.gov/Archives/edgar/data/0002092592/000162828026073871/xrpn-20260930.htm"
+  }
+ },
+ "AGPU": {
+  "ath": {
+   "p": 12.99,
+   "d": "2026-10-05",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/agpu-highest-closing-price-since-december-12-2025"
+  },
+  "atl": {
+   "p": 1.41,
+   "d": "2026-03-18",
+   "b": "c",
+   "src": "StatMuse (2026 low, from earlier research)",
+   "u": "https://www.statmuse.com/money/ask/agpu-lowest-closing-price-2026"
+  },
+  "spl": [
+   [
+    "2025-09-30",
+    "1 for 15 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 147710000,
+   "debt": 36600000,
+   "rev": 10470000,
+   "revG": null,
+   "ni": -164340000,
+   "src": "Axe Compute Q3 2026 results release (StreetInsider) + Stock Analysis Q4 2025",
+   "u": "https://www.streetinsider.com/dr/news.php?id=27360179"
+  },
+  "nx": {
+   "d": "2027-09-30",
+   "w": "Latest date to pay the ~$42.9m (face) owed to Duos for the Georgia cluster, unless refinanced earlier; Q4 2026 results expected around March 2027 (not confirmed)"
+  },
+  "era": {
+   "d": "2025-12-12",
+   "w": "Predictive Oncology renamed Axe Compute"
+  },
+  "all": {
+   "ath": {
+    "p": 1000000,
+    "d": "2014-06-09"
+   },
+   "w": "Skyline Medical and Predictive Oncology, after many reverse splits"
+  }
+ },
+ "USDE": {
+  "ath": {
+   "p": 17.25,
+   "d": "2026-09-25",
+   "b": "c",
+   "src": "StatMuse + Stock Analysis history",
+   "u": "https://www.statmuse.com/money/ask/usde-all-time-high"
+  },
+  "atl": {
+   "p": 1.43,
+   "d": "2026-07-24",
+   "b": "c",
+   "src": "StatMuse + Stock Analysis history",
+   "u": "https://www.statmuse.com/money/ask/usde-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 10400000,
+   "debt": 0,
+   "rev": null,
+   "revG": null,
+   "ni": null,
+   "src": "Panabee summary of Q3 2026 results",
+   "u": "https://www.panabee.com/news/stablecoinx-earnings-q3-2026"
+  }
+ }
+}

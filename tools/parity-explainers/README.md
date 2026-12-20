@@ -8,7 +8,7 @@ being pushy or salesy ... the same Leo voice ... do not use my theme music. Do n
 So every Parity explainer: HeyGen **Leo deep (MTG mascot lion)** `4ec6a65bf38040b680767204ad759374` (no pitch shift, delivery tags, word
 timestamps), never MTG Master Voice V3, never his theme song, name, signature, photo or socials in the voice. Music from HeyGen's catalog.
 Two cuts from one take: **mtg** (his address, mtgtribe.com/parity, said and on the button, a small address pill in the header; for every
-platform, TikTok included) and **neutral** (builders' copies: "Ask the person who shared this video to show you, step by step").
+platform except TikTok: TikTok removed explainer 1 on 20 Dec 2026 for Regulated Goods and Services, so no Parity video goes there) and **neutral** (builders' copies: "Ask the person who shared this video to show you, step by step").
 **Never "Link in bio"** (MTG, 19 Dec 2026: "Never use 'Link in bio' CTA ever again on any of my videos. Always use the given website address"):
 the TikTok cut made that morning was retired the same day.
 Honest and calm: no returns, no income, the risk line on the end card; facts checked the day they are written (sources in each `script.py`).

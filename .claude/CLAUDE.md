@@ -328,7 +328,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   **Episode 5, "This Is Not Crypto Trading", for the socials (MTG, 19 Dec 2026: "the next explainer video for the socials, which means the CTA must
   be a full mtgtribe.com/parity URL because it doesn't go to Parity, but drives traffic to the mtgtribe.com/parity page"):** the page's section 02 in
   pictures (the crystal ball guesses, the measuring tape measures a gap that is already there), 2:48 his cut (the address said, in the header pill and on
-  the gold button; every platform, TikTok included: no pay-plan or income words), 2:46 neutral; Papi asks the first and last question in his own voice and
+  the gold button; every platform except TikTok: see "No Parity or prediction market videos on TikTok"), 2:46 neutral; Papi asks the first and last question in his own voice and
   points with his LEFT hand at the button. Kit `tools/parity-explainers/ep05/`, README "Episode 5"; posting pack `ep05/posting/`. **Its page cut is live in
   02 The Difference since 19 Dec 2026** (MTG: "this video is perfect for the 'Let's Be Clear: This Is Not Crypto Trading', make a version with the CTA of a
   video that goes to my website, just the CTA part ... Put it live"): 2:45, `parity/media/is-parity-arbitrage-crypto-trading-9x16{,-1080p}.mp4`, poster
@@ -944,6 +944,12 @@ How to buy Canton Coin, step by step:
   earning or income words, no "paid to view ads", no recruiting or pay-plan language (referrals, downline, spillover, Matrix, Binary,
   Unilevel), no #MLM or #NetworkMarketing. Every video is new (no repeated angle or hook) and teases toward
   the website. Details: `tools/prenet-shorts/README.md`, "Standing rules".
+  **No Parity or prediction market videos on TikTok (20 Dec 2026):** TikTok removed Parity explainer 1 ("What if you could put a price on
+  tomorrow?", posted 19 Dec 2026 with #polymarket #kalshi) for **Regulated Goods and Services** ("We don't allow trading, marketing or providing
+  access to regulated, prohibited or high-risk goods and services"). The words were clean: the topic itself (trading on outcomes, Kalshi,
+  Polymarket, an invitation page with Join buttons) is what TikTok moderates. So every Parity video, the game video and explainers 2 to 5 too, goes
+  to YouTube, Facebook, Instagram, Pinterest, Telegram and X, never TikTok, unless MTG decides otherwise. His TikTok strikes add up (a ClickBaitPays
+  short was removed on 9 Dec 2026): protect the account first. Posting packs for Parity leave TikTok out.
 - **Never "Link in bio" (MTG, 19 Dec 2026: "Never use 'Link in bio' CTA ever again on any of my videos. Always use the given website
   address. Got it?"):** every video's call to action, in the voice, on the button and on the cover, names the page's own address
   (mtgtribe.com/parity, mtgtribe.com/prenet, ...), on every platform, TikTok and Instagram included, and so does every caption (👉 and the

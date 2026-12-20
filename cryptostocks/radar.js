@@ -209,6 +209,20 @@ const PLAT = {
 };
 const out = (u, n, cls = 'btn gh', spons = false) => `<a class="${cls}" href="${esc(u)}" target="_blank" rel="${spons ? 'sponsored noopener' : 'noopener'}">${esc(n)}<span class="ar" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>`;
 const linkBtn = ([n, u, sp], cls) => /^https?:/.test(u) ? out(u, n, cls, sp) : `<a class="${cls}" href="${esc(u)}">${esc(n)}</a>`;
+/* the REAL share, on platforms whose own page shows that company (MTG, 20 Dec 2026: "include the buy button or buttons for where real
+   stocks can be purchased, besides on Binance ... on 2 or up to 3 platforms"). data.json "real" comes from _build/platforms.json via
+   _build/platforms.py: never add a platform without checking its own page. Plain links, no referral codes. */
+const RP = { ee: 'EasyEquities', etoro: 'eToro', xtb: 'XTB' };
+const realOf = (s) => (s.real || []).filter(([k]) => RP[k]);
+const realBtn = (s, [k, u, lab], cls) => `<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener"><span class="sr">Buy ${esc(s.t)} on </span>${esc(RP[k])}${lab ? `<small class="rl2">${esc(lab)}</small>` : ''}<span class="ar" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>`;
+const realBtns = (s, first = 'btn') => realOf(s).map((r, i) => realBtn(s, r, i ? 'btn gh' : first)).join('');
+const realChk = () => (D && D.realChecked ? dLong(D.realChecked) : '');
+const REALNOTE = 'Links to third-party platforms. Availability depends on your country, so check on the platform that you are buying the share itself, not a CFD. Not financial advice.';
+/* under every company card (the card itself is a button, so the links sit just below it) */
+function realRow(s) {
+  const r = realOf(s);
+  return `<div class="pbuy">${r.length ? `<span class="pbl">🛒 Buy the real share on</span><div class="gl">${realBtns(s, 'btn gh')}</div>` : `<span class="pbl">🛒 No platform we checked lists the real share yet: <a href="#s-${esc(s.t)}">other routes in the profile</a></span>`}</div>`;
+}
 function plats(s) {
   if (s.g === 'jse') return [PLAT.ee, PLAT.absa];
   if (/Hong Kong|TSX Venture|Tokyo|London/.test(s.x)) return [PLAT.ib];
@@ -374,7 +388,7 @@ function chipsInit() {
 
 function pcard(s, extra = '') {
   const m = metric(s);
-  return `<button type="button" class="pc${s.feature ? ' feat' : ''}" data-s="${s.t}">${s.feature ? '<span class="fx">In focus</span>' : ''}<div class="t"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)}${s.since ? ' · ' + esc(s.since) : ''}</small></span><span class="pr"><b>${px(s)}</b><br>${pctPill(day(s))}${usdNote(s)}</span></div><div class="rkl">${rkBadge(s)}</div><p>${esc(s.what)}</p>${extra}<div class="ext">${extTiles(s)}</div><div>${tags(s)}</div><div class="st"><div><span>Market value</span><b>${big(mcUSD(s))}</b></div><div><span>Since ${esc(base(s))}</span>${pctTxt(since(s))}</div><div><span>${esc(m.l)}</span><b>${esc(m.h)}</b></div></div>${soLine(s)}<span class="more">Full profile</span></button>`;
+  return `<div class="pcw"><button type="button" class="pc${s.feature ? ' feat' : ''}" data-s="${s.t}">${s.feature ? '<span class="fx">In focus</span>' : ''}<div class="t"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)}${s.since ? ' · ' + esc(s.since) : ''}</small></span><span class="pr"><b>${px(s)}</b><br>${pctPill(day(s))}${usdNote(s)}</span></div><div class="rkl">${rkBadge(s)}</div><p>${esc(s.what)}</p>${extra}<div class="ext">${extTiles(s)}</div><div>${tags(s)}</div><div class="st"><div><span>Market value</span><b>${big(mcUSD(s))}</b></div><div><span>Since ${esc(base(s))}</span>${pctTxt(since(s))}</div><div><span>${esc(m.l)}</span><b>${esc(m.h)}</b></div></div>${soLine(s)}<span class="more">Full profile</span></button>${realRow(s)}</div>`;
 }
 
 /* tokenized stocks: the real share and its token side by side, live (MTG, 16 Dec 2026) */
@@ -398,7 +412,7 @@ function tokenized() {
 <div class="gap"><span>Token vs share<b>${s.tok.y ? gapTxt(k.gap) : 'on Binance'}</b>1 token = 1 share</span></div>
 <div class="tk"><small>The token, ${esc(s.tok.t)} (${esc(s.tok.on)}, 24/7)</small>${s.tok.y ? `<div class="pz">${k.p == null ? 'n/a' : money(k.p, S.ccy, 2)}</div>${pctPill(k.ch)} <small style="display:inline">on ${esc(s.tok.on)} since ${esc(s.tok.since)}</small>` : `<div class="pz" style="font-size:22px">Price on ${esc(s.tok.on)}</div><small>No reliable live feed for this token: check its price on ${esc(s.tok.on)}. 1 token follows 1 share.</small>`}</div></div>
 <div class="kv"><div><span>Market value, live</span><b>${big(mcUSD(s))}</b></div>${s.ipo ? `<div><span>Vs $${s.ipo} IPO price</span><b>${sign((price(s) / s.ipo - 1) * 100)}%</b></div>` : `<div><span>Vs $${s.hi52.toLocaleString('en-US', { minimumFractionDigits: s.hi52 % 1 ? 2 : 0, maximumFractionDigits: 2 })} 52-week high</span><b>${sign((price(s) / s.hi52 - 1) * 100)}%</b></div>`}${s.cash ? `<div><span>${s.debtUsd === undefined ? 'Cash' : 'Cash and debt'}</span><b>${esc(s.cashShort || s.cash)} cash${s.debtUsd > 0 ? ', ' + big(s.debtUsd) + ' debt' : s.debtUsd === 0 ? ', no borrowing' : ''}</b></div>` : ''}<div><span>Since 11 Dec</span>${pctTxt(since(s))}</div>${s.coin ? `<div><span>Its ${s.held >= 1e6 ? (s.held / 1e6).toFixed(2) + 'm' : (s.held / 1e3).toFixed(1) + 'k'} ${esc(s.coin)}, live</span><b>${big(coinUSD(s))}</b></div><div><span>mNAV (value ÷ coins)</span><b>${esc(metric(s).h)}</b></div>` : ''}<div class="w"><span>${s.coin ? 'Latest holdings' : 'Latest results'}</span><b>${esc(s.res)}</b></div></div>
-<div class="gl">${tokBtns(s)}<button type="button" class="btn gh" data-s="${s.t}">Full profile and chart</button>${s.web ? out(s.web, 'Official website') : ''}</div>${caBox(s)}</div>`; }).join('');
+<div class="gl">${tokBtns(s)}<button type="button" class="btn gh" data-s="${s.t}">Full profile and chart</button>${s.web ? out(s.web, 'Official website') : ''}</div>${realOf(s).length ? `<div class="pbuy in"><span class="pbl">🛒 Prefer the real ${esc(s.t)} share, not the token? Buy it on</span><div class="gl">${realBtns(s, 'btn gh')}</div><p class="rnote">${esc(REALNOTE)}</p></div>` : ''}${caBox(s)}</div>`; }).join('');
 }
 
 function miners() {
@@ -447,6 +461,7 @@ const ROUTES = [
   ['Absa World Trader', 'Larger amounts', '$1,000 per market', 'Varies by market', 'South African bank', false, [['Open Absa World Trader', 'https://www.absa.co.za/personal/save-invest/stockbroker-and-portfolio-management/world-trader-account/']]],
   ['Investec offshore', 'Wealthy investors', '$300,000', 'Not checked', 'South African bank', false, [['Open Investec', 'https://www.investec.com/en_za/investment/investment-management/invest-offshore/offshore-stockbroking.html']]],
   ['eToro', 'Shares and crypto in one app', '$50 to $2,000, by country (conflicting figures)', 'About 0.5% currency conversion', 'UK FCA, not the FSCA', false, [['Open eToro', 'https://www.etoro.com/']]],
+  ['XTB International', 'Real US shares in one app', 'No minimum deposit', '0% commission up to €100,000 of trades a month, then 0.2%; 0.5% currency conversion (XTB, Dec 2026)', 'Belize FSC, not the FSCA', false, [['Open XTB', 'https://www.xtb.com/int']]],
   ['VALR or Luno tokenized stocks', 'Large US shares as tokens, in rand', 'Small, fractional', 'Luno charged 1% a trade in 2025', 'FSCA-licensed', false, [['Open VALR', 'https://www.valr.com/invite/VAKM6VZY', true], ['Open Luno', 'https://www.luno.com/']]],
   ['Any JSE broker', 'Africa Bitcoin Corporation in rand', 'Depends on broker', 'Example: Absa Smart Account R75 a month and 0.40% brokerage, minimum R120 a trade', 'FSCA', false, [['Open EasyEquities (ZAR)', 'https://www.easyequities.co.za/'], ['Open Absa Smart Account', 'https://www.absa.co.za/personal/save-invest/stockbroker-and-portfolio-management/smart-account/']]],
 ];
@@ -535,7 +550,8 @@ ${s.sc ? `<div class="ds"><h3>🏁 Radar score: ${s.sc.s}/100, ${esc(s.sc.l)} ${
 <div class="ds"><h3>What it does</h3><p>${esc(s.what)}</p></div>
 <div class="ds up2"><h3>What could lift it</h3><ul>${s.up.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
 <div class="ds dn2"><h3>What could sink it</h3><ul>${s.down.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-<div class="ds" id="dbuy"><h3>Buy ${esc(s.t)} from South Africa</h3><p>${esc(buyHow(s))}</p><div class="gl">${s.tok ? tokBtns(s) : ''}${(s.guide || []).map((g, i) => linkBtn(g, i ? 'btn gh' : 'btn')).join('')}${plats(s).map(([n, u], i) => out(u, 'Open ' + n, i || s.guide || s.tok ? 'btn gh' : 'btn')).join('')}<button type="button" class="btn gh" data-copy="${esc(s.t)}">Copy ticker ${esc(s.t)}</button><a class="btn gh" href="#buy">Costs, tax and every step</a></div>${s.tok ? caBox(s) : ''}</div>
+<div class="ds" id="dbuy"><h3>🛒 Buy the real ${esc(s.t)} share</h3>${realOf(s).length ? `<p class="cap">${realOf(s).length === 1 ? 'This platform lists' : `These ${realOf(s).length} platforms list`} the real share (checked ${esc(realChk())} on each platform's own page):</p><div class="gl">${realBtns(s)}</div>` : `<p class="cap">None of the platforms we checked (EasyEquities, eToro, XTB) lists this share yet. The route below is the one to check.</p>`}<p class="rnote">${esc(REALNOTE)}</p>
+<h3 class="dbh">${s.tok ? `Or the ${esc(s.tok.t)} token, and every route from South Africa` : `Every route from South Africa`}</h3><p>${esc(buyHow(s))}</p><div class="gl">${s.tok ? tokBtns(s) : ''}${(s.guide || []).map((g, i) => linkBtn(g, i ? 'btn gh' : 'btn')).join('')}${plats(s).filter(([n]) => !realOf(s).some(([k]) => RP[k] === n)).map(([n, u], i) => out(u, 'Open ' + n, i || s.guide || s.tok || realOf(s).length ? 'btn gh' : 'btn')).join('')}<button type="button" class="btn gh" data-copy="${esc(s.t)}">Copy ticker ${esc(s.t)}</button><a class="btn gh" href="#buy">Costs, tax and every step</a></div>${s.tok ? caBox(s) : ''}</div>
 <div class="ds"><h3>Sources</h3><div class="srcs">${s.web ? `<a href="${esc(s.web)}" target="_blank" rel="noopener">Official website</a>` : ''}${s.src.map(([n, u]) => `<a href="${esc(u)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${esc(n)}</a>`).join('')}${s.so && s.so.u ? `<a href="${esc(s.so.u)}" target="_blank" rel="noopener">Share count: ${esc(s.so.src)}</a>` : ''}<a href="https://finance.yahoo.com/quote/${encodeURIComponent(s.y)}/" target="_blank" rel="noopener">Live quote</a></div></div>
 <p class="cap">General information, not a recommendation. Market value uses the ${esc(base(s))} 2026 share count.</p>`;
 }

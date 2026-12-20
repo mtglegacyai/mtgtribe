@@ -506,3 +506,16 @@ button.cacode small{display:block;margin-top:4px;font:700 12px/1.3 var(--b, inhe
 .kf b{font-size:15px;color:var(--ink);overflow-wrap:anywhere}
 .kf small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 @media (max-width:380px){.ext,.kf{grid-template-columns:minmax(0,1fr)}}
+/* buy the real share (MTG, 20 Dec 2026): a row of platform buttons under every company card, on the tokenized cards and in the profile */
+.pcw{display:flex;flex-direction:column;min-width:0}
+.pcw .pc{flex:1;border-radius:18px 18px 0 0}
+.pcw .pc:hover{transform:none}
+.pbuy{display:flex;flex-direction:column;gap:6px;padding:10px 16px 14px;border:1px solid var(--line);border-top:1px dashed var(--line);border-radius:0 0 18px 18px;background:var(--panel)}
+.pbuy .pbl{font-size:12.5px;font-weight:800;color:var(--muted)}
+.pbuy .pbl a{color:var(--gold)}
+.pbuy .gl{display:flex;flex-wrap:wrap;gap:8px}
+.pbuy .btn{margin:0;flex:1 1 auto;min-width:96px;padding:10px 14px}
+.pbuy.in{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02)}
+.btn .rl2{font-size:11px;font-weight:700;opacity:.8;margin-left:6px}
+.rnote{font-size:12px;color:var(--muted);margin:8px 0 0}
+.ds .dbh{margin-top:16px;font-size:15px}

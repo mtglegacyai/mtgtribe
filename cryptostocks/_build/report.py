@@ -126,6 +126,18 @@ for g in GN:
         guide = "".join(f" · [{n}]({'https://mtgtribe.com' + u if u.startswith('/') else u})" for n, u in x.get("guide", []))
         W.append(f"| {x['n']} | {x['t']} · {x['x']} | {web} | {where(x)}{guide} |")
     W.append("")
+# the real share on platforms whose own page shows that company, checked 20 Dec 2026 (MTG: "include the buy button or buttons for where
+# real stocks can be purchased, besides on Binance"); the same "real" field draws the dashboard's buttons (see platforms.py)
+RPN = {"ee": "EasyEquities", "etoro": "eToro", "xtb": "XTB"}
+W += ["### Buy the real share: platforms checked " + dd(D["realChecked"]), "",
+      "Each company's real share (not a token or CFD) on the platforms whose own page lists it, checked on " + dd(D["realChecked"]) + ". "
+      "EasyEquities has no public page per share, so it is named only where its own posts name the share. These are third-party "
+      "platforms: availability depends on your country, and this is not financial advice.", "",
+      "| # | Company | Ticker and exchange | Buy the real share on |", "|---|---|---|---|"]
+for x in sorted(D["stocks"], key=lambda x: x["sc"]["n"] if x.get("sc") else 999):
+    r = " · ".join(f"[{RPN[k]}{' (' + rest[0] + ')' if rest else ''}]({u})" for k, u, *rest in x.get("real", []))
+    W.append(f"| {x['sc']['n'] if x.get('sc') else ''} | {x['n']} | {x['t']} · {x['x']} | {r or 'None we checked yet (see the dashboard profile for other routes)'} |")
+W.append("")
 W += ["### The coins", "", "| Coin | Where to buy |", "|---|---|"]
 for c in sorted(D["coins"], key=lambda c: c["k"] != "CC"):
     if c.get("buy"):

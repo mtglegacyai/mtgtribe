@@ -136,7 +136,7 @@ const farTxt = (p, ref) => { const v = Math.abs((p / ref - 1) * 100); return v >
 const athOf = (s) => { if (!s.ath) return null; const p = price(s); return { v: Math.max(s.ath.p, p), isNew: p > s.ath.p, p, r: s.ath }; };
 const atlOf = (s) => { if (!s.atl) return null; const p = price(s); return { v: Math.min(s.atl.p, p), isNew: p < s.atl.p, p, r: s.atl }; };
 const fromAth = (s) => { const a = athOf(s); return a ? (a.p / a.v - 1) * 100 : null; };
-const BASIS = { i: 'intraday', m: 'monthly close', x: 'approximate' };
+const BASIS = { c: 'close', i: 'intraday', m: 'monthly close', x: 'approximate' };   /* said on every tile: the chart's 52-week range uses intraday prices */
 function extTiles(s, full) {
   const a = athOf(s), l = atlOf(s);
   const when = (r) => [dOf(r.d) || 'date not confirmed', BASIS[r.b]].filter(Boolean).join(', ');

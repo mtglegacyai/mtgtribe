@@ -560,6 +560,10 @@ the same order at the 11 Dec prices (`report.md` by hand, `report.py` sorts the 
 **Shares outstanding on every stock (MTG, 17 Dec 2026: "Include shares outstanding on all the radar stocks, and put it live"):** `so` in
 data.json (count, date, source, the count about a year earlier and the change), shown in the Screener, on every card, in the drawer and in the
 report's Shares section, so heavy dilution stands out. Details in `tools/quotes/README.md`; update `so` after each quarterly filing.
+**Buy buttons for the real share (MTG, 20 Dec 2026: "include the buy button or buttons for where real stocks can be purchased, besides on
+Binance ... on 2 or up to 3 platforms ... just do that and publish"):** `real` in data.json from `cryptostocks/_build/platforms.json` via
+`_build/platforms.py`: EasyEquities, eToro, XTB, at most 3, only where the platform's own page shows that company (checked 20 Dec 2026).
+Under every card, on the tokenized cards, in the profile and in the report. Never add a platform without checking; details in `tools/quotes/README.md`.
 **musathegiant.com carries the same radar (MTG, 12 Dec 2026: "Update musathegiant.com accordingly as well"):** its hourly sync
 (step 3b in musathegiant's `.github/sync/sync.py`) copies /cryptostocks/ and its report to musathegiant.com/cryptostocks with musathegiant.com
 links, canonical kept on mtgtribe.com, no sitemap entry; it is in its dashboard menu (Tools), /tools/ (#5), the home page Free Tools and

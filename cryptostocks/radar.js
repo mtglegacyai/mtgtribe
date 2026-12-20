@@ -1,7 +1,9 @@
 /* Crypto Stocks Radar (mtgtribe.com/cryptostocks), 12 Dec 2026.
    Research facts come from /cryptostocks/data.json; live prices from MTG's own price service (quotes.mtgtribe.com, tools/quotes/).
    Everything live is worked out here: market value (live price x the 11 Dec share count), day and since-research moves,
-   contract multiples, mNAV, the movers and the group totals. Refreshes every 60 seconds while the page is open. */
+   contract multiples, mNAV, the movers and the group totals. Refreshes every 60 seconds while the page is open.
+   20 Dec 2026: every stock shows its ATH and ATL, key facts and the Radar score; every list runs strongest to riskiest (data.json sc,
+   worked out by _build/rank.py from _build/facts.json). */
 (() => {
 'use strict';
 const API = 'https://quotes.mtgtribe.com';
@@ -41,7 +43,7 @@ const WARN = [
 ];
 
 let D = null;
-const S = { q: {}, asOf: null, ok: null, ccy: store.get('ccy', 'USD'), view: 'overview', search: '', grp: 'all', flt: '', sort: 'p', dir: 1, last: null, range: '1y', open: null, timer: null, busy: false, spark: {}, hist: {} };
+const S = { q: {}, asOf: null, ok: null, ccy: store.get('ccy', 'USD'), view: 'overview', search: '', grp: 'all', flt: '', sort: 'rk', dir: 1, rkAll: false, last: null, range: '1y', open: null, timer: null, busy: false, spark: {}, hist: {} };
 
 /* ---------- live numbers ---------- */
 const live = (y) => (S.q[y] && typeof S.q[y].p === 'number' ? S.q[y] : null);
@@ -60,7 +62,7 @@ const base = (s) => s.pxd || '11 Dec';
 const mcLocal = (s) => (s.mc / (s.px / unit(s))) * (price(s) / unit(s));
 const mcUSD = (s) => toUSD(mcLocal(s), s.cur);
 /* price of one share in US dollars, so shares in rand, yen, pence or HK$ compare fairly.
-   Every list on the page runs cheapest first (MTG, 17 Dec 2026: "from the cheapest ... to the most expensive one"). */
+   Since 20 Dec 2026 every list runs strongest to riskiest by the Radar score (byRank); cheapest first is still a sort option. */
 const usdPx = (s) => toUSD(price(s) / unit(s), s.cur);
 const cheapFirst = (a, b) => usdPx(a) - usdPx(b);
 /* shares priced in HK$, yen, pence, C$ or rand also show their dollar price, so the cheapest-first order is easy to follow */
@@ -122,6 +124,59 @@ const soPct = (g) => (g == null ? '' : `<b class="${soCls(g)}">${g > 0 ? '+' : g
 const soNow = (s) => (s.so && s.so.n ? cnt(s.so.n) : 'n/a');
 const soSince = (s) => (soG(s) == null ? (s.so && s.so.n ? 'no count a year earlier' : '') : `${soPct(soG(s))} since ${mShort(s.so.pd)}`);
 const soLine = (s) => `<p class="shl"><span>Shares outstanding</span> <b>${soNow(s)}</b>${soSince(s) ? ' · ' + soSince(s) : ''}</p>`;
+/* ATH and ATL (MTG, 20 Dec 2026: "I want to clearly and easily see all stocks ALL TIME HIGHS and ALL TIME LOWS prices, just like how
+   we did the tokens and coins"). The researched record (split-adjusted daily closes unless marked) is checked against the live price,
+   so a new high or low shows the moment it happens. Companies that changed business count from the change (s.era); the older record
+   of the same listing (s.all) came from the earlier business and is shown as a note. */
+/* a researched price in the share's own money, with thousands separators (old records can run to $24,480) */
+const pxR = (s, v) => (['USD', 'HKD', 'CAD'].includes(s.cur) && v >= 1000 ? SYM[s.cur] + v.toLocaleString('en-US', { maximumFractionDigits: v >= 10000 ? 0 : 2 }) : px(s, v));
+const dOf = (d) => (!d ? '' : d.length === 7 ? mShort(d + '-01') : d.length === 4 ? d : dLong(d));
+const yOf = (d) => (d ? d.slice(0, 4) : '');
+const farTxt = (p, ref) => { const v = Math.abs((p / ref - 1) * 100); return v >= 99.5 && p < ref ? 'over 99%' : (v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(v < 10 ? 1 : 0)) + '%'; };
+const athOf = (s) => { if (!s.ath) return null; const p = price(s); return { v: Math.max(s.ath.p, p), isNew: p > s.ath.p, p, r: s.ath }; };
+const atlOf = (s) => { if (!s.atl) return null; const p = price(s); return { v: Math.min(s.atl.p, p), isNew: p < s.atl.p, p, r: s.atl }; };
+const fromAth = (s) => { const a = athOf(s); return a ? (a.p / a.v - 1) * 100 : null; };
+const BASIS = { c: 'close', i: 'intraday', m: 'monthly close', x: 'approximate' };   /* said on every tile: the chart's 52-week range uses intraday prices */
+function extTiles(s, full) {
+  const a = athOf(s), l = atlOf(s);
+  const when = (r) => [dOf(r.d) || 'date not confirmed', BASIS[r.b]].filter(Boolean).join(', ');
+  const line = (o, hi) => !o ? `<small class="mu">Not confirmed yet</small>` : `${pxR(s, o.v)}<small class="mu ext-s">${o.isNew ? `<b class="${hi ? 'up' : 'dn'}">New ${hi ? 'ATH' : 'ATL'} now</b>` : `${farTxt(o.p, o.v)} ${hi ? 'below' : 'above'} it now`} · ${o.isNew ? 'live price' : when(o.r)}</small>`;
+  const src = (o) => (full && o && !o.isNew && o.r.u ? `<a class="ext-s" href="${esc(o.r.u)}" target="_blank" rel="noopener">${esc(o.r.src)}</a>` : '');
+  const note = (n) => (full && n ? `<small class="ext-s mu">${esc(n)}</small>` : '');
+  return `<div class="xt"><div class="l">ATH · All-time high</div><div class="v">${line(a, true)}${src(a)}${note(s.athNote)}</div></div><div class="xt"><div class="l">ATL · All-time low</div><div class="v">${line(l, false)}${src(l)}${note(s.atlNote)}</div></div>`;
+}
+function eraNote(s) {
+  if (!s.era) return '';
+  const al = s.all || {}, old = [al.ath ? `ATH ${pxR(s, al.ath.p)} (${yOf(al.ath.d)})` : '', al.atl ? `ATL ${pxR(s, al.atl.p)} (${yOf(al.atl.d)})` : ''].filter(Boolean).join(' and ');
+  return `<p class="cap" style="margin:8px 0 0">Counted from ${esc(dOf(s.era.d) || 'the change')}, when it ${esc(s.era.w)}.${old ? ` The older record of the same listing, ${old}, came from ${esc(al.w || 'the earlier business')}, so it says nothing about today's company.` : ''}</p>`;
+}
+/* the Radar score (MTG, 20 Dec 2026: "sort all the stocks in descending order from the best stocks/companies with great potential ... to
+   the most risky ones at the bottom"). Five parts of up to 20 points, minus warning points: plain arithmetic, explained on the page. */
+const TIER = { Strongest: 'g', Solid: 'g', Mixed: 'a', Risky: 'o', 'Highest risk': 'r' };
+const TEMO = { Strongest: '🟢', Solid: '🟢', Mixed: '🟡', Risky: '🟠', 'Highest risk': '🔴' };
+const byRank = (a, b) => (a.sc ? a.sc.n : 999) - (b.sc ? b.sc.n : 999);
+const rkBadge = (s, short) => (s.sc ? `<span class="rk ${TIER[s.sc.l]}"><b>${s.sc.s}</b>/100${short ? '' : ` · ${esc(s.sc.l)}`}</span>${short ? '' : `<small class="mu rkn">Rank ${s.sc.n} of ${D.stocks.length}</small>`}` : '');
+const PARTS = [['b', '💰 Money and debt'], ['r', '📈 Business results'], ['z', '🏢 Size'], ['d', '🧾 Share count'], ['c', '🚀 Catalysts']];
+function scoreBox(s) {
+  if (!s.sc) return '';
+  const k = s.sc;
+  return `<div class="scb">${PARTS.map(([p, n]) => `<div class="sp"><div class="lb"><span>${n}</span><b>${k.p[p]}/20</b></div><div class="hb"><i style="width:${k.p[p] * 5}%"></i></div><small>${esc(k.w[p])}</small></div>`).join('')}${k.pen.length ? `<div class="sp pen"><div class="lb"><span>⚠️ Warning points</span><b class="dn">−${k.pen.reduce((a, x) => a + x[1], 0)}</b></div><small>${k.pen.map((x) => `${esc(x[0])} (−${x[1]})`).join(', ')}</small></div>` : ''}</div>`;
+}
+/* key facts from the latest filing (fin in data.json): cash, debt, revenue and profit, each with its date and source */
+function facts(s) {
+  const f = s.fin || {}, rows = [];
+  const has = (v) => v != null && isFinite(v);
+  if (has(f.cash)) rows.push(['Cash', big(f.cash), s.coin ? 'Not counting its coins' : '']);
+  if (has(f.debt)) rows.push(['Debt', f.debt ? big(f.debt) : 'None', 'Loans and convertible notes']);
+  if (has(f.cash) && has(f.debt)) { const n = f.cash - f.debt; rows.push(['Cash minus debt', `<b class="${n >= 0 ? 'up' : 'dn'}">${n < 0 ? '−' : ''}${big(Math.abs(n))}</b>`, n >= 0 ? 'More cash than debt' : 'Owes more than its cash', true]); }
+  if (has(f.rev)) rows.push(['Revenue, last 12 months', big(f.rev) + (has(f.revG) ? ` <b class="${f.revG >= 0 ? 'up' : 'dn'}">${f.revG >= 0 ? '+' : '−'}${Math.abs(f.revG).toFixed(Math.abs(f.revG) >= 10 ? 0 : 1)}%</b>` : ''), (has(f.revG) ? 'Change in a year. ' : '') + (f.gross ? 'Counts the full value of crypto sold, so it looks large' : ''), true]);
+  else if (has(f.revG)) rows.push(['Revenue growth', `<b class="${f.revG >= 0 ? 'up' : 'dn'}">${f.revG >= 0 ? '+' : '−'}${Math.abs(f.revG).toFixed(0)}%</b>`, 'Latest comparable period', true]);
+  if (has(f.ni)) rows.push(['Profit or loss, last 12 months', `<b class="${f.ni >= 0 ? 'up' : 'dn'}">${f.ni >= 0 ? 'Profit ' : 'Loss '}${big(Math.abs(f.ni))}</b>`, s.coin ? 'Moves with coin prices' : '', true]);
+  if (s.gc) rows.push(['⚠️ Going concern', '<b class="dn">Warning in its latest filing</b>', 'It may not keep going for a year without new money', true]);
+  if (s.spl && s.spl.length) rows.push(['Splits', s.spl.map(([d, r]) => `${esc(r)} (${esc(dOf(d))})`).join('; '), 'Prices on this page are adjusted for them', true]);
+  if (s.nx) rows.push(['Next date', `${esc(dOf(s.nx.d))}`, esc(s.nx.w || ''), true]);
+  return `<div class="kf">${rows.map(([a, b, c, raw]) => `<div><span>${esc(a)}</span><b>${raw ? b : esc(b)}</b>${c ? `<small>${raw ? c : esc(c)}</small>` : ''}</div>`).join('')}</div>${f.src ? `<p class="cap" style="margin:8px 0 0">Figures for the quarter to ${f.q ? esc(dLong(f.q)) : 'the latest report'}, from ${f.u ? `<a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.src)}</a>` : esc(f.src)}${f.note ? '. ' + esc(f.note) : ''}. In US dollars${S.ccy === 'ZAR' ? ', shown in rand' : ''}.</p>` : ''}`;
+}
 const pctTxt = (v) => (v == null || !isFinite(v) ? 'n/a' : `<b class="${v > 0 ? 'up' : v < 0 ? 'dn' : ''}">${sign(v)}%</b>`);
 function big(usd, c = S.ccy) {
   if (usd == null || !isFinite(usd)) return 'n/a';
@@ -154,6 +209,20 @@ const PLAT = {
 };
 const out = (u, n, cls = 'btn gh', spons = false) => `<a class="${cls}" href="${esc(u)}" target="_blank" rel="${spons ? 'sponsored noopener' : 'noopener'}">${esc(n)}<span class="ar" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>`;
 const linkBtn = ([n, u, sp], cls) => /^https?:/.test(u) ? out(u, n, cls, sp) : `<a class="${cls}" href="${esc(u)}">${esc(n)}</a>`;
+/* the REAL share, on platforms whose own page shows that company (MTG, 20 Dec 2026: "include the buy button or buttons for where real
+   stocks can be purchased, besides on Binance ... on 2 or up to 3 platforms"). data.json "real" comes from _build/platforms.json via
+   _build/platforms.py: never add a platform without checking its own page. Plain links, no referral codes. */
+const RP = { ee: 'EasyEquities', etoro: 'eToro', xtb: 'XTB' };
+const realOf = (s) => (s.real || []).filter(([k]) => RP[k]);
+const realBtn = (s, [k, u, lab], cls) => `<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener"><span class="sr">Buy ${esc(s.t)} on </span>${esc(RP[k])}${lab ? `<small class="rl2">${esc(lab)}</small>` : ''}<span class="ar" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>`;
+const realBtns = (s, first = 'btn') => realOf(s).map((r, i) => realBtn(s, r, i ? 'btn gh' : first)).join('');
+const realChk = () => (D && D.realChecked ? dLong(D.realChecked) : '');
+const REALNOTE = 'Links to third-party platforms. Availability depends on your country, so check on the platform that you are buying the share itself, not a CFD. Not financial advice.';
+/* under every company card (the card itself is a button, so the links sit just below it) */
+function realRow(s) {
+  const r = realOf(s);
+  return `<div class="pbuy">${r.length ? `<span class="pbl">🛒 Buy the real share on</span><div class="gl">${realBtns(s, 'btn gh')}</div>` : `<span class="pbl">🛒 No platform we checked lists the real share yet: <a href="#s-${esc(s.t)}">other routes in the profile</a></span>`}</div>`;
+}
 function plats(s) {
   if (s.g === 'jse') return [PLAT.ee, PLAT.absa];
   if (/Hong Kong|TSX Venture|Tokyo|London/.test(s.x)) return [PLAT.ib];
@@ -186,7 +255,7 @@ function route() {
 /* ---------- renderers ---------- */
 function renderAll() {
   if (!D) return;
-  focus(); overview(); screener(); miners(); exchanges(); treasury(); tokenized(); etfs(); buy(); risk(); research();
+  focus(); overview(); ranking(); screener(); miners(); exchanges(); treasury(); tokenized(); etfs(); buy(); risk(); research();
   if (S.open) fillStock(S.open, true);
   ['USD', 'ZAR'].forEach((c) => $('#c-' + c.toLowerCase()).setAttribute('aria-pressed', S.ccy === c));
 }
@@ -278,6 +347,16 @@ function overview() {
     return `<li class="${done ? 'done' : next ? 'next' : ''}"><span class="d">${when}<small>${cd}</small></span><span>${esc(e.t)}${e.s ? ` <button type="button" class="tag n" data-s="${e.s}" style="border:0">${e.s}</button>` : ''}</span></li>`;
   }).join('');
 }
+/* the main page ranking: every stock, strongest to riskiest (MTG, 20 Dec 2026) */
+function ranking() {
+  const el = $('#ranklist'); if (!el) return;
+  const all = D.stocks.slice().sort(byRank), rows = S.rkAll ? all : all.slice(0, 10);
+  el.innerHTML = rows.map((s) => { const a = athOf(s), l = atlOf(s);
+    return `<li><button type="button" class="rr" data-s="${s.t}"><span class="no">${s.sc.n}</span><span class="nm"><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(D.groups[s.g].n)}</small></span><span class="rk ${TIER[s.sc.l]}" title="${esc(s.sc.l)}">${TEMO[s.sc.l]} <b>${s.sc.s}</b></span><span class="pq"><b>${px(s)}</b>${pctPill(day(s))}</span><span class="ea">${a ? (a.isNew ? '<b class="up">New ATH</b>' : `ATH <b>−${farTxt(a.p, a.v)}</b>`) : 'ATH n/a'} · ${l ? (l.isNew ? '<b class="dn">New ATL</b>' : `ATL <b>+${farTxt(l.p, l.v)}</b>`) : 'ATL n/a'}</span></button></li>`; }).join('');
+  const b = $('#rkmore'); b.textContent = S.rkAll ? 'Show the top 10 only' : `Show all ${all.length} stocks`; b.setAttribute('aria-expanded', String(S.rkAll));
+  const cnt = {}; all.forEach((s) => { cnt[s.sc.l] = (cnt[s.sc.l] || 0) + 1; });
+  $('#rksum').innerHTML = Object.keys(TIER).map((k) => `<span class="rk ${TIER[k]}">${TEMO[k]} ${esc(k)} <b>${cnt[k] || 0}</b></span>`).join('');
+}
 function kpi(k, v, p, f, gold, raw) {
   return `<div class="kpi${gold ? ' gold' : ''}"><div class="k">${k}</div><div class="v">${v}</div>${p}${raw ? f : `<div class="f">${f}</div>`}</div>`;
 }
@@ -289,12 +368,16 @@ function divBar(n, v, mx, btc) {
 function screener() {
   const q = S.search.trim().toLowerCase();
   let rows = list().filter((s) => (S.grp === 'all' || (S.grp === 'tokenized' ? !!s.tok : s.g === S.grp)) && (!S.flt || s.flags.includes(S.flt)) && (!q || (s.n + ' ' + s.t + ' ' + s.y + ' ' + s.x + (s.tok ? ' ' + s.tok.t + ' ' + s.tok.n : '')).toLowerCase().includes(q)));
-  const key = { n: (s) => s.n.toLowerCase(), p: usdPx, ch: (s) => day(s) ?? -1e9, si: since, mc: mcUSD, sh: (s) => soG(s) ?? -1e9, m: (s) => metric(s).v ?? -1e9 }[S.sort];
+  const key = { rk: (s) => (s.sc ? s.sc.n : 999), ath: (s) => fromAth(s) ?? 1e9, n: (s) => s.n.toLowerCase(), p: usdPx, ch: (s) => day(s) ?? -1e9, si: since, mc: mcUSD, sh: (s) => soG(s) ?? -1e9, m: (s) => metric(s).v ?? -1e9 }[S.sort];
   rows.sort((a, b) => { const x = key(a), y = key(b); return (x > y ? 1 : x < y ? -1 : 0) * (S.sort === 'n' ? -S.dir : S.dir); });
   $('#count').textContent = `${rows.length} of ${list().length} companies` + (S.ok ? '' : ' (research prices)');
   document.querySelectorAll('#tbl th').forEach((th) => { const b = th.querySelector('button'); if (b && b.dataset.k === S.sort) th.setAttribute('aria-sort', (S.sort === 'n' ? -S.dir : S.dir) > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); });
-  $('#rows').innerHTML = rows.map((s) => { const m = metric(s); return `<tr data-s="${s.t}" tabindex="0"><td class="co"><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)} · ${esc(D.groups[s.g].n)}</small></td><td class="r"><b>${px(s)}</b>${usdNote(s)}${isLive(s) ? '' : '<br><small class="mu">research</small>'}</td><td class="r">${pctPill(day(s))}</td><td class="r">${pctTxt(since(s))}${s.pxd ? `<br><small class="mu">since ${esc(s.pxd)}</small>` : ''}</td><td class="r"><b>${big(mcUSD(s))}</b></td><td class="r"><b>${soNow(s)}</b>${soSince(s) ? `<br><small class="mu">${soSince(s)}</small>` : ''}</td><td class="km"><b>${esc(m.h)}</b><small>${esc(m.l)}</small></td><td>${tags(s)}</td></tr>`; }).join('') || '<tr><td colspan="8" class="mu">No company matches. Clear the search or the filters.</td></tr>';
-  $('#mcards').innerHTML = rows.map((s) => { const m = metric(s); return `<button type="button" class="sc" data-s="${s.t}"><div class="t"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)}</small></span><span class="pr"><b>${px(s)}</b><br>${pctPill(day(s))}${usdNote(s)}</span></div><div class="st"><div><span>Market value</span><b>${big(mcUSD(s))}</b></div><div><span>Since ${esc(base(s))}</span>${pctTxt(since(s))}</div><div><span>${esc(m.l)}</span><b>${esc(m.h)}</b></div></div>${soLine(s)}<div>${tags(s)}</div></button>`; }).join('') || '<p class="cap">No company matches. Clear the search or the filters.</p>';
+  $('#rows').innerHTML = rows.map((s) => { const m = metric(s); return `<tr data-s="${s.t}" tabindex="0"><td class="co"><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)} · ${esc(D.groups[s.g].n)}</small></td><td class="r">${rkBadge(s, true)}<br><small class="mu">#${s.sc ? s.sc.n : ''} ${s.sc ? esc(s.sc.l) : ''}</small></td><td class="r"><b>${px(s)}</b>${usdNote(s)}${isLive(s) ? '' : '<br><small class="mu">research</small>'}</td><td class="r">${pctPill(day(s))}</td><td class="r">${pctTxt(since(s))}${s.pxd ? `<br><small class="mu">since ${esc(s.pxd)}</small>` : ''}</td><td class="r"><b>${big(mcUSD(s))}</b></td><td class="r">${athAtlCell(s)}</td><td class="r"><b>${soNow(s)}</b>${soSince(s) ? `<br><small class="mu">${soSince(s)}</small>` : ''}</td><td class="km"><b>${esc(m.h)}</b><small>${esc(m.l)}</small></td><td>${tags(s)}</td></tr>`; }).join('') || '<tr><td colspan="10" class="mu">No company matches. Clear the search or the filters.</td></tr>';
+  $('#mcards').innerHTML = rows.map((s) => { const m = metric(s); return `<button type="button" class="sc" data-s="${s.t}"><div class="t"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)}</small></span><span class="pr"><b>${px(s)}</b><br>${pctPill(day(s))}${usdNote(s)}</span></div><div class="rkl">${rkBadge(s)}</div><div class="st"><div><span>Market value</span><b>${big(mcUSD(s))}</b></div><div><span>Since ${esc(base(s))}</span>${pctTxt(since(s))}</div><div><span>${esc(m.l)}</span><b>${esc(m.h)}</b></div></div><div class="ext">${extTiles(s)}</div>${soLine(s)}<div>${tags(s)}</div></button>`; }).join('') || '<p class="cap">No company matches. Clear the search or the filters.</p>';
+}
+function athAtlCell(s) {
+  const a = athOf(s), l = atlOf(s);
+  return `${a ? `<small class="mu">ATH</small> <b>${a.isNew ? '<span class="up">New</span>' : '−' + farTxt(a.p, a.v)}</b>` : '<small class="mu">ATH n/a</small>'}<br>${l ? `<small class="mu">ATL</small> <b>${l.isNew ? '<span class="dn">New</span>' : '+' + farTxt(l.p, l.v)}</b>` : '<small class="mu">ATL n/a</small>'}`;
 }
 function chipsInit() {
   const g = [['all', 'All']].concat(Object.entries(D.groups).map(([k, v]) => [k, v.n]));
@@ -305,7 +388,7 @@ function chipsInit() {
 
 function pcard(s, extra = '') {
   const m = metric(s);
-  return `<button type="button" class="pc${s.feature ? ' feat' : ''}" data-s="${s.t}">${s.feature ? '<span class="fx">In focus</span>' : ''}<div class="t"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)}${s.since ? ' · ' + esc(s.since) : ''}</small></span><span class="pr"><b>${px(s)}</b><br>${pctPill(day(s))}${usdNote(s)}</span></div><p>${esc(s.what)}</p>${extra}<div>${tags(s)}</div><div class="st"><div><span>Market value</span><b>${big(mcUSD(s))}</b></div><div><span>Since ${esc(base(s))}</span>${pctTxt(since(s))}</div><div><span>${esc(m.l)}</span><b>${esc(m.h)}</b></div></div>${soLine(s)}<span class="more">Full profile</span></button>`;
+  return `<div class="pcw"><button type="button" class="pc${s.feature ? ' feat' : ''}" data-s="${s.t}">${s.feature ? '<span class="fx">In focus</span>' : ''}<div class="t"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)}${s.since ? ' · ' + esc(s.since) : ''}</small></span><span class="pr"><b>${px(s)}</b><br>${pctPill(day(s))}${usdNote(s)}</span></div><div class="rkl">${rkBadge(s)}</div><p>${esc(s.what)}</p>${extra}<div class="ext">${extTiles(s)}</div><div>${tags(s)}</div><div class="st"><div><span>Market value</span><b>${big(mcUSD(s))}</b></div><div><span>Since ${esc(base(s))}</span>${pctTxt(since(s))}</div><div><span>${esc(m.l)}</span><b>${esc(m.h)}</b></div></div>${soLine(s)}<span class="more">Full profile</span></button>${realRow(s)}</div>`;
 }
 
 /* tokenized stocks: the real share and its token side by side, live (MTG, 16 Dec 2026) */
@@ -317,19 +400,19 @@ const gapTxt = (g) => (g == null ? 'n/a' : Math.abs(g) < 0.05 ? '0.0%' : (g > 0 
 const caBtn = (ca) => `<button type="button" class="cacode" data-copy="${esc(ca)}" data-label="${esc(ca)}" data-done="Copied ✔️" aria-label="Copy contract ${esc(ca)}">${esc(ca)}</button>`;
 const caBox = (s) => s.tok.ca ? `<div class="ca"><span>Official ${esc(s.tok.t)} contract (BNB Chain)</span>${caBtn(s.tok.ca)}<div class="gl"><button type="button" class="btn gh" data-copy="${esc(s.tok.ca)}" data-label="Copy contract" data-done="Copied">Copy contract</button>${out('https://bscscan.com/token/' + s.tok.ca, 'Check on BscScan')}</div><p>Tokens with the same name made by others exist. Buy on Binance, or check this address before you buy anywhere else.</p></div>` : '';
 const tokBtns = (s) => out(s.tok.trade, `Trade ${s.tok.t} on ${s.tok.on}`, 'btn') + out(s.tok.join, `Open a ${s.tok.on} account`, 'btn gh', true);
-/* coin holders first, then crypto businesses, then the rest */
-const tokOrder = () => D.stocks.filter((s) => s.tok).map((s, i) => [s.coin ? 0 : s.cryptoBiz ? 1 : 2, i, s]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
+/* strongest to riskiest, like every other list (20 Dec 2026) */
+const tokOrder = () => D.stocks.filter((s) => s.tok).sort(byRank);
 function tokenized() {
   const el = $('#tokcards'); if (!el) return;
   const ts = tokOrder().filter((s) => s.tok.ca);
   $('#catable').innerHTML = `<h2>All official contracts (BNB Chain)</h2><p class="cap">Tap an address to copy it. Each one was checked on the blockchain: it belongs to Binance's official bStocks family. Tokens with the same name made by others exist, so paste the address in your wallet rather than searching by name.</p><div class="calist">${ts.map((s) => `<div><b>${esc(s.tok.t)}<small>${esc(s.n)}</small></b>${caBtn(s.tok.ca)}<div class="gl">${out('https://bscscan.com/token/' + s.tok.ca, 'BscScan')}</div></div>`).join('')}</div>`;
   el.innerHTML = tokOrder().map((s) => { const k = tokNow(s), sl = live(s.y);
-    return `<div class="card"><h2>${esc(s.n)}: ${esc(s.tok.t)} on ${esc(s.tok.on)}</h2><p class="cap">${esc(s.focus || s.what)}</p>
+    return `<div class="card"><h2>${esc(s.n)}: ${esc(s.tok.t)} on ${esc(s.tok.on)}</h2><div class="rkl">${rkBadge(s)}</div><p class="cap">${esc(s.focus || s.what)}</p><div class="ext" style="margin-bottom:12px">${extTiles(s)}</div>
 <div class="tw"><div><small>The real share, ${esc(s.t)} (${esc(s.x)})</small><div class="pz">${money(price(s), S.ccy, 2)}</div>${pctPill(day(s))} <small style="display:inline">${sl ? 'last trade ' + new Date(sl.t * 1000).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }) : 'research price'}</small></div>
 <div class="gap"><span>Token vs share<b>${s.tok.y ? gapTxt(k.gap) : 'on Binance'}</b>1 token = 1 share</span></div>
 <div class="tk"><small>The token, ${esc(s.tok.t)} (${esc(s.tok.on)}, 24/7)</small>${s.tok.y ? `<div class="pz">${k.p == null ? 'n/a' : money(k.p, S.ccy, 2)}</div>${pctPill(k.ch)} <small style="display:inline">on ${esc(s.tok.on)} since ${esc(s.tok.since)}</small>` : `<div class="pz" style="font-size:22px">Price on ${esc(s.tok.on)}</div><small>No reliable live feed for this token: check its price on ${esc(s.tok.on)}. 1 token follows 1 share.</small>`}</div></div>
 <div class="kv"><div><span>Market value, live</span><b>${big(mcUSD(s))}</b></div>${s.ipo ? `<div><span>Vs $${s.ipo} IPO price</span><b>${sign((price(s) / s.ipo - 1) * 100)}%</b></div>` : `<div><span>Vs $${s.hi52.toLocaleString('en-US', { minimumFractionDigits: s.hi52 % 1 ? 2 : 0, maximumFractionDigits: 2 })} 52-week high</span><b>${sign((price(s) / s.hi52 - 1) * 100)}%</b></div>`}${s.cash ? `<div><span>${s.debtUsd === undefined ? 'Cash' : 'Cash and debt'}</span><b>${esc(s.cashShort || s.cash)} cash${s.debtUsd > 0 ? ', ' + big(s.debtUsd) + ' debt' : s.debtUsd === 0 ? ', no borrowing' : ''}</b></div>` : ''}<div><span>Since 11 Dec</span>${pctTxt(since(s))}</div>${s.coin ? `<div><span>Its ${s.held >= 1e6 ? (s.held / 1e6).toFixed(2) + 'm' : (s.held / 1e3).toFixed(1) + 'k'} ${esc(s.coin)}, live</span><b>${big(coinUSD(s))}</b></div><div><span>mNAV (value ÷ coins)</span><b>${esc(metric(s).h)}</b></div>` : ''}<div class="w"><span>${s.coin ? 'Latest holdings' : 'Latest results'}</span><b>${esc(s.res)}</b></div></div>
-<div class="gl">${tokBtns(s)}<button type="button" class="btn gh" data-s="${s.t}">Full profile and chart</button>${s.web ? out(s.web, 'Official website') : ''}</div>${caBox(s)}</div>`; }).join('');
+<div class="gl">${tokBtns(s)}<button type="button" class="btn gh" data-s="${s.t}">Full profile and chart</button>${s.web ? out(s.web, 'Official website') : ''}</div>${realOf(s).length ? `<div class="pbuy in"><span class="pbl">🛒 Prefer the real ${esc(s.t)} share, not the token? Buy it on</span><div class="gl">${realBtns(s, 'btn gh')}</div><p class="rnote">${esc(REALNOTE)}</p></div>` : ''}${caBox(s)}</div>`; }).join('');
 }
 
 function miners() {
@@ -341,7 +424,7 @@ function miners() {
   const marks = [[42100, 'American Bitcoin', 'b'], [59204, 'Cango cash cost', 't'], [75500, 'Listed miners avg', 'b'], [90681, 'Cango all-in', 't']];
   $('#costcap').innerHTML = `Bitcoin at <b>${money(b, 'USD')}</b> is <b class="${b < avg ? 'dn' : 'up'}">${Math.abs((b / avg - 1) * 100).toFixed(0)}% ${b < avg ? 'below' : 'above'}</b> the average cash cost of listed miners (about $75,500 in Q2 2026). That is why plain mining loses money and AI rent matters.`;
   $('#costchart').innerHTML = `<div class="scale"><div class="ax"></div>${marks.map(([v, n, p]) => `<div class="mk ${p}" style="left:${pos(v)}%"><span><b>$${(v / 1000).toFixed(1)}k</b>${n}</span></div>`).join('')}<div class="mk now t" style="left:${pos(b)}%"><span><b>Live BTC $${(b / 1000).toFixed(1)}k</b></span></div></div>`;
-  $('#g-miners').innerHTML = ms.sort(cheapFirst).map((s) => pcard(s)).join('');
+  $('#g-miners').innerHTML = ms.sort(byRank).map((s) => pcard(s)).join('');
 }
 
 function exchanges() {
@@ -349,7 +432,7 @@ function exchanges() {
   const ip = xs.filter((s) => s.ipo).map((s) => [s, (price(s) / s.ipo - 1) * 100]).sort((a, b) => b[1] - a[1]);
   const lo = Math.min(-100, ...ip.map((x) => x[1])), hi = Math.max(50, ...ip.map((x) => x[1])), z = -lo / (hi - lo) * 100;
   $('#ipochart').innerHTML = `<div class="bars">${ip.map(([s, v]) => { const w = Math.abs(v) / (hi - lo) * 100, l = v >= 0 ? z : z - w; return `<button type="button" class="br" data-s="${s.t}" style="background:none;border:0;padding:0;text-align:left;width:100%"><div class="lb"><span><b>${esc(s.n)}</b> <small class="mu">${s.t} · IPO ${px(s, s.ipo)}, now ${px(s)}${s.ref ? ' · reference' : ''}</small></span>${pctTxt(v)}</div><div class="dv"><div class="in"><span class="z" style="left:${z}%"></span><i class="${v >= 0 ? 'up' : 'dn'}" style="left:${l}%;width:${Math.max(w, .6)}%"></i></div></div></button>`; }).join('')}</div>`;
-  $('#g-exchanges').innerHTML = xs.sort(cheapFirst).map((s) => pcard(s, s.res ? `<p class="mu" style="font-size:13px">${esc(s.res)}</p>` : '')).join('');
+  $('#g-exchanges').innerHTML = xs.sort(byRank).map((s) => pcard(s, s.res ? `<p class="mu" style="font-size:13px">${esc(s.res)}</p>` : '')).join('');
 }
 
 function treasury() {
@@ -363,7 +446,7 @@ function treasury() {
   }).join('')}</div>`;
   const below = r.filter((x) => x[1] < 1).length;
   $('#mnavcap').innerHTML = `Market value divided by coins held times the live coin price. The light line marks 1.0. <b>${below} of ${r.length}</b> trade below the value of their coins right now. Red: debt is larger than the coins.`;
-  $('#g-treasury').innerHTML = ts.sort((a, b) => (b.feature ? 1 : 0) - (a.feature ? 1 : 0) || cheapFirst(a, b)).map((s) => pcard(s, `<p class="mu" style="font-size:13px">${s.held.toLocaleString('en-US')} ${esc(s.coin)} (${esc(s.heldDate)}). ${esc(s.debt)}</p>`)).join('');
+  $('#g-treasury').innerHTML = ts.sort(byRank).map((s) => pcard(s, `<p class="mu" style="font-size:13px">${s.held.toLocaleString('en-US')} ${esc(s.coin)} (${esc(s.heldDate)}). ${esc(s.debt)}</p>`)).join('');
 }
 
 function etfs() {
@@ -378,6 +461,7 @@ const ROUTES = [
   ['Absa World Trader', 'Larger amounts', '$1,000 per market', 'Varies by market', 'South African bank', false, [['Open Absa World Trader', 'https://www.absa.co.za/personal/save-invest/stockbroker-and-portfolio-management/world-trader-account/']]],
   ['Investec offshore', 'Wealthy investors', '$300,000', 'Not checked', 'South African bank', false, [['Open Investec', 'https://www.investec.com/en_za/investment/investment-management/invest-offshore/offshore-stockbroking.html']]],
   ['eToro', 'Shares and crypto in one app', '$50 to $2,000, by country (conflicting figures)', 'About 0.5% currency conversion', 'UK FCA, not the FSCA', false, [['Open eToro', 'https://www.etoro.com/']]],
+  ['XTB International', 'Real US shares in one app', 'No minimum deposit', '0% commission up to €100,000 of trades a month, then 0.2%; 0.5% currency conversion (XTB, Dec 2026)', 'Belize FSC, not the FSCA', false, [['Open XTB', 'https://www.xtb.com/int']]],
   ['VALR or Luno tokenized stocks', 'Large US shares as tokens, in rand', 'Small, fractional', 'Luno charged 1% a trade in 2025', 'FSCA-licensed', false, [['Open VALR', 'https://www.valr.com/invite/VAKM6VZY', true], ['Open Luno', 'https://www.luno.com/']]],
   ['Any JSE broker', 'Africa Bitcoin Corporation in rand', 'Depends on broker', 'Example: Absa Smart Account R75 a month and 0.40% brokerage, minimum R120 a trade', 'FSCA', false, [['Open EasyEquities (ZAR)', 'https://www.easyequities.co.za/'], ['Open Absa Smart Account', 'https://www.absa.co.za/personal/save-invest/stockbroker-and-portfolio-management/smart-account/']]],
 ];
@@ -444,7 +528,7 @@ function fillStock(t, keepChart) {
   $('#dx').textContent = `${s.t} · ${s.x} · ${D.groups[s.g].n}${s.since ? ' · ' + s.since : ''}`;
   const kv = [['Market value, live', big(mcUSD(s))], [`On ${base(s)} 2026`, big(toUSD(s.mc, s.cur), S.ccy)], [m.l, m.h]];
   if (s.coin && s.held) kv.push([`${s.coin} held (${s.heldDate || 'latest'})`, s.held.toLocaleString('en-US') + ' ' + s.coin], ['Coins worth, live', big(coinUSD(s))]);
-  if (s.cash) kv.push(['Cash', s.cash]); if (s.debt) kv.push(['Debt', s.debt]);
+  if (s.fin) { if (s.debt) kv.push(['About the debt (research)', s.debt]); } else { if (s.cash) kv.push(['Cash', s.cash]); if (s.debt) kv.push(['Debt', s.debt]); }
   if (s.so && s.so.n) {
     kv.push([s.so.avg ? 'Shares outstanding (average for the quarter)' : 'Shares outstanding', `${cnt(s.so.n)} on ${dLong(s.so.d)}`]);
     kv.push(['Change in about a year', s.so.g == null ? 'No count from a year earlier' : `${s.so.g > 0 ? '+' : s.so.g < 0 ? '−' : ''}${Math.abs(s.so.g).toFixed(1)}% (${cnt(s.so.p)} on ${dLong(s.so.pd)})`]);
@@ -458,12 +542,16 @@ function fillStock(t, keepChart) {
   $('#db').innerHTML = `<div class="dp"><span class="p">${px(s)}</span>${pctPill(day(s))}<span class="mu" style="font-size:13.5px">Since ${esc(base(s))} ${pctTxt(since(s))}</span><small>${l ? 'Live, ' + new Date(l.t * 1000).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }) : `Research price, ${esc(base(s))} 2026 (live price unavailable)`}</small></div>
 <div class="dact"><button type="button" class="btn" data-jump="dbuy">Buy ${esc(s.tok ? s.tok.t + ' or ' + s.t : s.t)}</button>${s.web ? out(s.web, 'Official website') : ''}${s.ir ? out(s.ir, 'Investor relations') : ''}</div>
 ${chart}
+<div class="ds"><h3>📊 ATH and ATL</h3><div class="ext">${extTiles(s, true)}</div>${eraNote(s)}</div>
+${s.sc ? `<div class="ds"><h3>🏁 Radar score: ${s.sc.s}/100, ${esc(s.sc.l)} ${TEMO[s.sc.l]}</h3><p class="cap">Rank ${s.sc.n} of ${D.stocks.length}. <a href="#rankh" data-close="1">How the score works</a>. Research, not financial advice.</p>${scoreBox(s)}</div>` : ''}
+<div class="ds"><h3>🔑 Key facts</h3>${facts(s)}</div>
 <div class="kv">${kv.map(([a, b]) => `<div${String(b).length > 34 ? ' class="w"' : ''}><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
 <div>${tags(s)}</div>
 <div class="ds"><h3>What it does</h3><p>${esc(s.what)}</p></div>
 <div class="ds up2"><h3>What could lift it</h3><ul>${s.up.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
 <div class="ds dn2"><h3>What could sink it</h3><ul>${s.down.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-<div class="ds" id="dbuy"><h3>Buy ${esc(s.t)} from South Africa</h3><p>${esc(buyHow(s))}</p><div class="gl">${s.tok ? tokBtns(s) : ''}${(s.guide || []).map((g, i) => linkBtn(g, i ? 'btn gh' : 'btn')).join('')}${plats(s).map(([n, u], i) => out(u, 'Open ' + n, i || s.guide || s.tok ? 'btn gh' : 'btn')).join('')}<button type="button" class="btn gh" data-copy="${esc(s.t)}">Copy ticker ${esc(s.t)}</button><a class="btn gh" href="#buy">Costs, tax and every step</a></div>${s.tok ? caBox(s) : ''}</div>
+<div class="ds" id="dbuy"><h3>🛒 Buy the real ${esc(s.t)} share</h3>${realOf(s).length ? `<p class="cap">${realOf(s).length === 1 ? 'This platform lists' : `These ${realOf(s).length} platforms list`} the real share (checked ${esc(realChk())} on each platform's own page):</p><div class="gl">${realBtns(s)}</div>` : `<p class="cap">None of the platforms we checked (EasyEquities, eToro, XTB) lists this share yet. The route below is the one to check.</p>`}<p class="rnote">${esc(REALNOTE)}</p>
+<h3 class="dbh">${s.tok ? `Or the ${esc(s.tok.t)} token, and every route from South Africa` : `Every route from South Africa`}</h3><p>${esc(buyHow(s))}</p><div class="gl">${s.tok ? tokBtns(s) : ''}${(s.guide || []).map((g, i) => linkBtn(g, i ? 'btn gh' : 'btn')).join('')}${plats(s).filter(([n]) => !realOf(s).some(([k]) => RP[k] === n)).map(([n, u], i) => out(u, 'Open ' + n, i || s.guide || s.tok || realOf(s).length ? 'btn gh' : 'btn')).join('')}<button type="button" class="btn gh" data-copy="${esc(s.t)}">Copy ticker ${esc(s.t)}</button><a class="btn gh" href="#buy">Costs, tax and every step</a></div>${s.tok ? caBox(s) : ''}</div>
 <div class="ds"><h3>Sources</h3><div class="srcs">${s.web ? `<a href="${esc(s.web)}" target="_blank" rel="noopener">Official website</a>` : ''}${s.src.map(([n, u]) => `<a href="${esc(u)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${esc(n)}</a>`).join('')}${s.so && s.so.u ? `<a href="${esc(s.so.u)}" target="_blank" rel="noopener">Share count: ${esc(s.so.src)}</a>` : ''}<a href="https://finance.yahoo.com/quote/${encodeURIComponent(s.y)}/" target="_blank" rel="noopener">Live quote</a></div></div>
 <p class="cap">General information, not a recommendation. Market value uses the ${esc(base(s))} 2026 share count.</p>`;
 }
@@ -535,13 +623,15 @@ function copyText(cp) {
 
 /* ---------- events ---------- */
 document.addEventListener('click', (e) => {
+  if (e.target.closest('a[data-close]')) { e.preventDefault(); closeStock(false); history.pushState(null, '', '#overview'); route(); setTimeout(() => { const h = $('#rankh'); if (h) h.scrollIntoView({ block: 'start' }); }, 60); return; }
   if (e.target.closest('a[href]')) return;      /* links always go where they point */
+  if (e.target.closest('#rkmore')) { S.rkAll = !S.rkAll; ranking(); return; }
   const j = e.target.closest('[data-jump]'); if (j) { const t = document.getElementById(j.dataset.jump); if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
   const cp = e.target.closest('[data-copy]'); if (cp) { copyText(cp); return; }
   const st = e.target.closest('[data-s]'); if (st) { e.preventDefault(); openStock(st.dataset.s); return; }
   const g = e.target.closest('[data-g]'); if (g) { S.grp = g.dataset.g; chipsInit(); screener(); return; }
   const f = e.target.closest('[data-f]'); if (f) { S.flt = S.flt === f.dataset.f ? '' : f.dataset.f; chipsInit(); screener(); return; }
-  const k = e.target.closest('#tbl th button'); if (k) { const n = k.dataset.k; if (S.sort === n) S.dir = -S.dir; else { S.sort = n; S.dir = n === 'p' ? 1 : -1; } $('#sort').value = n === 'p' && S.dir < 0 ? 'pd' : ['p', 'mc', 'ch', 'si', 'sh', 'm', 'n'].includes(n) ? n : 'p'; screener(); return; }
+  const k = e.target.closest('#tbl th button'); if (k) { const n = k.dataset.k; if (S.sort === n) S.dir = -S.dir; else { S.sort = n; S.dir = ['p', 'rk', 'ath'].includes(n) ? 1 : -1; } $('#sort').value = n === 'p' && S.dir < 0 ? 'pd' : ['rk', 'ath', 'p', 'mc', 'ch', 'si', 'sh', 'm', 'n'].includes(n) ? n : 'rk'; screener(); return; }
   const c = e.target.closest('.ccy button'); if (c) { S.ccy = c.dataset.c; store.set('ccy', S.ccy); renderAll(); return; }
   const r = e.target.closest('#chartbox .rg button'); if (r) { S.range = r.dataset.r; $('#chartbox').querySelectorAll('.rg button').forEach((b) => b.setAttribute('aria-pressed', String(b === r))); loadChart(D.stocks.find((x) => x.t === S.open)); return; }
   const p = e.target.closest('#presets button'); if (p) { $('#amt').value = p.dataset.a; buy(); return; }
@@ -553,7 +643,7 @@ document.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr[data-s]')) { e.preventDefault(); openStock(e.target.dataset.s); }
 });
 $('#q').addEventListener('input', (e) => { S.search = e.target.value; screener(); });
-$('#sort').addEventListener('change', (e) => { const v = e.target.value; S.sort = v === 'pd' ? 'p' : v; S.dir = v === 'p' ? 1 : -1; screener(); });
+$('#sort').addEventListener('change', (e) => { const v = e.target.value; S.sort = v === 'pd' ? 'p' : v; S.dir = ['p', 'rk', 'ath'].includes(v) ? 1 : -1; screener(); });
 ['#amt', '#lim', '#thr'].forEach((id) => $(id).addEventListener('input', buy));
 window.addEventListener('hashchange', route);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.asOf && Date.now() - S.asOf > 55000) refresh(); });
@@ -563,6 +653,8 @@ ro.observe(document.body);
 /* ---------- start ---------- */
 nav(); route();
 fetch('/cryptostocks/data.json?v=' + Date.now().toString().slice(0, 7), { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
+  const today = new Date().toISOString().slice(0, 10);
+  d.stocks.forEach((s) => { if (s.rs && today >= s.rs.d) { const r = s.rs.r; s.px *= r; ['ath', 'atl'].forEach((k) => { if (s[k]) s[k].p *= r; }); if (s.hi52) s.hi52 *= r; if (s.ipo) s.ipo *= r; } });
   D = d; nav(); chipsInit(); route(); renderAll(); refresh(); schedule();
   /* the highest weekly close in 5 years, so a new peak is remembered for every visitor (coins with a Yahoo chart) */
   D.coins.filter((c) => c.peak && !c.noLive && c.y && c.src !== 'Kraken').forEach((c) => fetch(`${API}/chart?s=${encodeURIComponent(c.y)}&r=5y`).then((r) => r.ok ? r.json() : null).then((j) => {

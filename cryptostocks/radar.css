@@ -460,3 +460,62 @@ button.cacode small{display:block;margin-top:4px;font:700 12px/1.3 var(--b, inhe
 .shl b{color:var(--ink)}
 .shl b.up{color:var(--up)}.shl b.dn{color:var(--dn)}
 .shl a{color:inherit;text-decoration:underline}
+
+/* ATH and ATL tiles, score badges and the ranking (20 Dec 2026), in the style of the coins page (/path-to-1) */
+.ext{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.xt{padding:9px 11px;border-radius:13px;background:rgba(255,255,255,.03);border:1.5px solid var(--gold);min-width:0}
+.xt .l{font-size:11.5px;font-weight:800;color:var(--hi)}
+.xt .v{font-weight:800;color:var(--ink);font-size:15.5px;overflow-wrap:anywhere}
+.xt .ext-s{display:block;margin-top:2px;font-size:12px;font-weight:600;line-height:1.35}
+.xt a.ext-s{color:var(--gold)}
+.rkl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.rk{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.rk b{font-size:14px}
+.rk.g{background:rgba(70,224,143,.12);color:#8ff0bb;border-color:rgba(70,224,143,.3)}
+.rk.a{background:rgba(255,198,92,.12);color:#ffd98e;border-color:rgba(255,198,92,.3)}
+.rk.o{background:rgba(255,150,80,.12);color:#ffbf8f;border-color:rgba(255,150,80,.3)}
+.rk.r{background:rgba(255,122,107,.12);color:#ffb0a6;border-color:rgba(255,122,107,.3)}
+.rkn{font-size:12px;font-weight:700}
+.rank h2{margin-bottom:6px}
+.rksum{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.rkl2{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.rr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;grid-template-areas:"no nm rk" "no pq pq" "no ea ea";gap:4px 10px;align-items:center;width:100%;text-align:left;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--body);min-height:44px}
+.rr:hover{border-color:var(--lg)}
+.rr .no{grid-area:no;font:400 20px/1 var(--d);color:var(--gold);text-align:center;align-self:start;padding-top:2px}
+.rr .nm{grid-area:nm;min-width:0}
+.rr .nm b{display:block;font-size:15px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rr .nm small{font-size:12px;color:var(--muted)}
+.rr .rk{grid-area:rk}
+.rr .pq{grid-area:pq;display:flex;gap:8px;align-items:center;font-size:14px}
+.rr .ea{grid-area:ea;font-size:12.5px;color:var(--muted)}
+.rr .ea b{color:var(--body)}
+@media (min-width:860px){.rr{grid-template-columns:34px minmax(0,1.6fr) auto minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:"no nm rk pq ea"}}
+.how{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+.how summary{cursor:pointer;font-weight:800;color:var(--gold);min-height:44px;display:flex;align-items:center}
+.how ul{padding-left:18px;margin:6px 0}
+.how li{margin:4px 0}
+.scb{display:grid;gap:10px}
+.sp .lb{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700}
+.sp .hb{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin:4px 0}
+.sp .hb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--lo),var(--gold))}
+.sp small{font-size:12.5px;color:var(--muted)}
+.sp.pen{border-top:1px solid var(--line);padding-top:8px}
+.kf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kf>div{padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);min-width:0}
+.kf span{display:block;font-size:11.5px;font-weight:800;color:var(--muted)}
+.kf b{font-size:15px;color:var(--ink);overflow-wrap:anywhere}
+.kf small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+@media (max-width:380px){.ext,.kf{grid-template-columns:minmax(0,1fr)}}
+/* buy the real share (MTG, 20 Dec 2026): a row of platform buttons under every company card, on the tokenized cards and in the profile */
+.pcw{display:flex;flex-direction:column;min-width:0}
+.pcw .pc{flex:1;border-radius:18px 18px 0 0}
+.pcw .pc:hover{transform:none}
+.pbuy{display:flex;flex-direction:column;gap:6px;padding:10px 16px 14px;border:1px solid var(--line);border-top:1px dashed var(--line);border-radius:0 0 18px 18px;background:var(--panel)}
+.pbuy .pbl{font-size:12.5px;font-weight:800;color:var(--muted)}
+.pbuy .pbl a{color:var(--gold)}
+.pbuy .gl{display:flex;flex-wrap:wrap;gap:8px}
+.pbuy .btn{margin:0;flex:1 1 auto;min-width:96px;padding:10px 14px}
+.pbuy.in{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02)}
+.btn .rl2{font-size:11px;font-weight:700;opacity:.8;margin-left:6px}
+.rnote{font-size:12px;color:var(--muted);margin:8px 0 0}
+.ds .dbh{margin-top:16px;font-size:15px}

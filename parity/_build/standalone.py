@@ -23,7 +23,7 @@ Build MTG's page first (build.py): the copy is made from parity/index.html, so i
 Every swap is checked: the build stops when one finds nothing, or when MTG's name, link, number or addresses are left anywhere.
 Needs Playwright (the link preview, through tools/parity/covers.py), Pillow and npx (terser, to drop the code notes and keep the code readable). No em or en dashes.
 """
-import glob, html, json, os, re, shutil, subprocess, sys, tempfile, urllib.parse
+import glob, hashlib, html, json, os, re, shutil, subprocess, sys, tempfile, urllib.parse
 from PIL import Image, ImageOps
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -103,6 +103,16 @@ s = sub(s, '/prenet/fonts/', 'fonts/')
 s = rsub(s, r'/assets/tribe/mtg-player\.js\?v=\w+', 'assets/player.js', 1)
 s = rsub(s, r'/assets/video-return\.js\?v=\w+', 'assets/video-return.js', 1)
 s = rsub(s, r'/assets/updown\.js\?v=\w+', 'assets/updown.js', 1)
+# the 2FA tutorial: MTG's page plays his own (2:35, his voice, name and theme song); every copy keeps Parity's own 0:53 video and its poster
+s = sub(s, 'media/parity-arbitrage-2fa-setup-tutorial', 'media/parity-arbitrage-2fa-setup-google-authenticator')
+_p2fa = 'parity/img/parity-arbitrage-2fa-setup-poster.webp'
+s = rsub(s, r'img/parity-arbitrage-2fa-setup-tutorial-poster\.webp(\?v=\w+)?', lambda m: 'img/parity-arbitrage-2fa-setup-poster.webp'
+         + ('?v=' + hashlib.md5(open(os.path.join(REPO, _p2fa), 'rb').read()).hexdigest()[:8] if m.group(1) else ''))
+s = sub(s, 'Watch How (2:35)', 'Watch How (0:53)', 1)
+s = sub(s, 'Watch The 2FA Video (2:35)', 'Watch The 2FA Video (0:53)', 1)
+s = sub(s, '"d":"2:35"', '"d":"0:53"', 1)
+s = sub(s, "MTG&#x27;s step-by-step video shows every tap.", "Parity&#x27;s 53 second video shows every tap.")
+s = s.replace("MTG's step-by-step video shows every tap.", "Parity's 53 second video shows every tap.")
 # the proof of payment tutorial is the neutral cut (2:06, the same take without MTG's name, theme song or signature)
 s = sub(s, 'Watch How (2:11)', 'Watch How (2:06)')
 s = sub(s, '"d":"2:11"', '"d":"2:06"', 1)

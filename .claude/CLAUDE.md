@@ -207,7 +207,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   `PARITY_LOCAL=1` builds a copy that plays the videos from the repo, for local checks only; build without it before publishing.
 - MTG's rules for this page: hero above the fold (headline, Parity's 2:18 explainer in the laptop, the gold Join button, **"Minimum To Start: $1,000"**
   right under it: "upfront and crystal clear"), WhatsApp MTG, **no pictures on the page** (his flyers were only for content, logo and colours; the
-  cover is the video's own thumbnail, `tools/parity/covers.py`), not too long. The 2FA tutorial (0:53, vertical) plays in the pop-up phone.
+  cover is the video's own thumbnail, `tools/parity/covers.py`), not too long. The 2FA tutorial (2:35, vertical, his voice since 20 Dec 2026) plays in the pop-up phone.
 - Never on the page: Parity's ROI, daily rates or yields (68.1% November ROI, 1.4% daily: Parity labels them internally reported and unverified),
   income promises. Parity's industry figures are named as Parity's. The $1,000 minimum is MTG's statement; Parity's announcement ties $1,000 to
   team commissions.
@@ -241,6 +241,11 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   his V3 voice (one request), the tutorial formula and signature ending, Parity's Funds page drawn from his screenshot (no recording exists; unseen
   parts are grey bars). Step 3 is now one line and "Watch How (2:11)" (`data-play="proof"`, the pop-up phone); the FAQ answer has the same button.
   `VIDEOS['proof']` in build.py, kit `tools/parity-proof/` (README). If MTG records his Funds page, swap in the real screen with the same voice.
+  **The 2FA tutorial in his own voice (MTG, 20 Dec 2026: "replace the voice in it with mine, and edit it as if I am the one who did it in the first
+  place like the ... Submit Your Proof Of Payment tutorial"; "Put it live"):** 2:35, 9:16, Parity's own 0:53 screens (masked: name, emails, QR,
+  setup key, backup codes; the demo balance never shown) in the proof video's stage, his V3 voice (one request of new lines, the greeting and
+  ending from the proof take), the signature ending. `VIDEOS['twofa']`, files `parity-arbitrage-2fa-setup-tutorial*`, kit `tools/parity-2fa/`
+  (README). Builders' copies keep Parity's own 0:53 video (`standalone.py`). Parity explainers keep Leo's voice; this is a tutorial, in his.
 - **Commission eligibility (MTG, 17 Dec 2026, Parity's notice "PARITY | READY WHEN YOU ARE.": "add it where it fits in"):** commissions from your
   personal referral link need a minimum **trading balance** of $1,000 in your own Parity account (`ELIG`); registering and sharing alone does not qualify.
   The card "Ready When You Are." (`#eligible`) under the comp plan (the rule, Funded vs Registered And Sharing Only, go to Funds, Watch How To Deposit),

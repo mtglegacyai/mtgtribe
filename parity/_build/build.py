@@ -31,7 +31,7 @@ WA = 'https://wa.me/' + WA_NUM + '?text=' + urllib.parse.quote("Hi MTG, I'm on y
 LOCAL = os.environ.get('PARITY_LOCAL') == '1'
 MEDIA = '/parity/media/' if LOCAL else 'https://media.mtgtribe.com/parity/media/'
 PUBLISHED = '2026-12-15'
-MODIFIED = '2026-12-19'
+MODIFIED = '2026-12-20'
 UPLOADED = '2026-12-15T09:00:00+02:00'
 PRIVACY = 'https://www.musathegiant.com/privacy-policy.html'
 MIN = '$1,000'                                             # MTG: "the minimum to get started with Parity is $1,000"
@@ -121,7 +121,7 @@ def mark(cls='mk'):
             '<path d="M13 53H44A3 3 0 0 1 47 56V87A13 13 0 0 1 34 100H13A13 13 0 0 1 0 87V66A13 13 0 0 1 13 53Z" fill="#99b79d"/>'
             '<path d="M77 53H87A13 13 0 0 1 100 66V87A13 13 0 0 1 87 100H66A13 13 0 0 1 53 87V77A24 24 0 0 1 77 53Z" fill="#e9bd66"/></svg>')
 
-# ------------------------------------------------------------------ the videos (Parity's own: the 2:18 explainer, the 0:53 2FA tutorial)
+# ------------------------------------------------------------------ the videos (Parity's own 2:18 explainer, MTG's tutorials and explainers)
 VIDEOS = {
  'explainer': dict(file='parity-arbitrage-explained.mp4', hd='parity-arbitrage-explained-1080p.mp4', d='2:18', iso='PT2M18S', sec=138, o='h',
    t='Parity Arbitrage Explained', bar='Parity · How It Works',
@@ -149,20 +149,19 @@ VIDEOS = {
    moments=[(0, 'Prediction markets: from niche to $640 billion'), (17, 'Trading real-world events, around the clock'), (28, 'Same event, different prices'),
             (39, 'The idea behind Parity Arbitrage'), (47, 'A simple example: 41 cents plus 55 cents'), (70, 'Simple in theory, complex in execution'),
             (87, "How Parity's technology works"), (108, 'Probability maths and capital management'), (119, 'Not predicting the future')]),
- 'twofa': dict(file='parity-arbitrage-2fa-setup-google-authenticator.mp4', hd='parity-arbitrage-2fa-setup-google-authenticator-1080p.mp4', d='0:53', iso='PT53S', sec=53, o='v',
+ # MTG's own 2FA tutorial (20 Dec 2026: "Find the Turn On 2FA video from my Parity page, replace the voice in it with mine, and edit it as if I
+ # am the one who did it in the first place like ... 'Submit Your Proof Of Payment'"): tools/parity-2fa/ (Parity's own screens, masked, in the proof
+ # video's look, his V3 voice). It replaced Parity's 0:53 video, which builders' copies keep (standalone.py). It plays in the pop-up phone.
+ 'twofa': dict(file='parity-arbitrage-2fa-setup-tutorial.mp4', hd='parity-arbitrage-2fa-setup-tutorial-1080p.mp4', d='2:35', iso='PT2M35S', sec=155, o='v', by='mtg',
+   poster='/parity/img/parity-arbitrage-2fa-setup-tutorial-poster.webp', up='2026-12-20T18:00:00+02:00',
    t='How To Turn On 2FA On Parity', bar='Parity · 2FA Setup',
-   name='Parity Arbitrage 2FA setup: how to turn on 2FA on Parity with Google Authenticator (0:53)',
-   desc=("Parity's official 53 second tutorial: download Google Authenticator, log in to Parity, tap Set up 2FA, confirm the email, scan the QR "
-         "code or copy the setup key, enter the six-digit code, save your eight backup codes, and turn 2FA on for withdrawals and, if you like, logins."),
-   transcript=("Let's secure your Parity account with two-factor authentication. It only takes a minute. First, download Google Authenticator from "
-     "the App Store or Google Play. Log in to Parity. When the 2FA pop-up appears, tap Set up 2FA. We'll send a confirmation link to your email. "
-     "Open it and tap Confirm. Back on Parity, you'll see a QR code. Open Google Authenticator, tap the plus button, and scan the code. On the same "
-     "phone? Tap Copy setup key instead. Then choose Enter a setup key in the app and paste it. Enter the six-digit code from the app to finish "
-     "setup. Next, save your eight backup codes somewhere safe. You'll need them if you ever get a new phone. 2FA is now on for your withdrawals. "
-     "For extra security, you can also turn it on for logins. It's optional. Questions? Message Parity Support anytime."),
-   tags=['Parity Arbitrage 2FA', 'Parity two-factor authentication', 'Google Authenticator', 'Parity account security', 'Parity Club'],
-   moments=[(0, 'Download Google Authenticator'), (9, 'Log in and tap Set up 2FA'), (15, 'Confirm the email'), (19, 'Scan the QR code or copy the setup key'),
-            (33, 'Enter the six-digit code'), (36, 'Save your eight backup codes'), (42, '2FA on for withdrawals, optional for logins')]),
+   name='Parity Arbitrage 2FA setup: how to turn on 2FA on Parity with Google Authenticator, step by step (2:35)',
+   desc=("MTG's 2:35 step-by-step tutorial: download Google Authenticator, log in to Parity and tap Set up 2FA, confirm the email, scan the QR "
+         "code or copy the setup key, enter the six-digit code, save your eight backup codes, and turn on 2FA for logins too if you like. "
+         "Plus two smart habits: never share your codes, and keep your backup codes away from your phone."),
+   transcript="Hi, my name is MTG, Your Digital Architect. Thank you for taking the time to watch this video. Well done on creating your Parity account. Now, before you add any funds, let's protect it with 2FA: two-factor authentication. Think of it as a second lock on your door. Even if someone learns your password, they still need the code from your phone. In this video, I'll show you how to connect Google Authenticator, enter your six-digit code, and save your backup codes. Take your time. You can pause any step and follow along with me. Step 1. Download Google Authenticator. It's free on the App Store and Google Play. Step 2. Log in to Parity. When the 2FA pop-up appears, tap Set up 2FA. Step 3. Parity emails you a confirmation link. Open the email, and tap Confirm 2FA. Step 4. Back on Parity, you'll see a QR code. Open Google Authenticator, tap the plus button, then Scan a QR code, and point your camera at it. Using the same phone? Tap Copy setup key instead. Then, in the app, tap Enter a setup key, paste it, and tap Add. Step 5. Your app now shows a six-digit code for Parity. It changes every thirty seconds, so always use the newest one. Type it into Parity, and it's checked as soon as you enter the sixth digit. Step 6. Save your eight backup codes somewhere safe. Think of them as the spare key to your house: if you ever lose or change your phone, they get you back in. Each code works only once. Tick I saved these codes, and tap Finish. Done! 2FA is now on for your withdrawals. For extra security, you can also use 2FA every time you log in. It's optional, and you can turn it off any time. Two smart habits: never share your codes with anyone, and keep your backup codes away from your phone. Let's recap. In this video, you learned how to connect Google Authenticator, enter your six-digit code, and save your backup codes. Questions? Message me on WhatsApp, from mtgtribe.com/parity. This video is for every team, so feel free to share it. We learn best when we teach others. It pays to pay attention, and take action. This is education, not financial advice, so always do your own research. Thank you for watching to the end. You are the best. I'm MTG, Your Digital Architect, and I'll see you in the next one.",
+   tags=['Parity Arbitrage 2FA', 'Parity two-factor authentication', 'Google Authenticator', 'Parity account security', 'Parity backup codes', 'Parity Club'],
+   moments=[[0, "Hi, and well done on your Parity account"], [15, "2FA: a second lock on your door"], [21, "In this video: 3 simple moves"], [32, "Step 1: Download Google Authenticator"], [38, "Step 2: Log in and tap Set up 2FA"], [45, "Step 3: Confirm your email"], [52, "Step 4: Scan the QR code"], [62, "Same phone? Copy the setup key"], [72, "Step 5: Enter your six-digit code"], [85, "Step 6: Save your eight backup codes"], [100, "2FA is on for your withdrawals"], [104, "Optional: 2FA every time you log in"], [112, "Two smart habits"], [117, "Recap"]]),
  # MTG's own tutorial (15 Dec 2026: "a short tutorial video to demonstrate how to send proof of payment ... a similar play button like the one for
  # the 2FA video ... the same button in the FAQ as well"): tools/parity-proof/ (script, stage, voice, mix). It plays in the pop-up phone.
  'proof': dict(file='parity-arbitrage-proof-of-payment-deposit-tutorial.mp4', hd='parity-arbitrage-proof-of-payment-deposit-tutorial-1080p.mp4', d='2:11', iso='PT2M11S', sec=131, o='v', by='mtg',
@@ -419,7 +418,7 @@ FAQ = [
   "market platforms price the same outcome differently, then checks trading costs, liquidity and settlement rules before it acts."),
  ('How is my account protected?',
   "Two-factor authentication (2FA) with Google Authenticator is required for withdrawals and recommended for logging in. Keep your 8 backup "
-  "codes somewhere safe. Parity's 53 second video shows every tap."),
+  "codes somewhere safe. MTG's step-by-step video shows every tap."),
  ('Are returns guaranteed?',
   "No. Parity says it plainly: trading and arbitrage carry risk, and returns are not guaranteed. Only use money you can comfortably set aside, "
   "and ask MTG anything before you start."),
@@ -494,7 +493,7 @@ def page():
                     f'<p><button type="button" class="inl" data-play="proof">{ic("pf")}Watch How ({VIDEOS["proof"]["d"]})</button>')
         return f'<p>{esc(ans)}'
     faq = ''.join(f'<details class="qa rv"><summary><span>{esc(q)}</span>{ic("chev")}</summary>{answer(q, ans)}'
-                  + (f' <button type="button" class="inl" data-play="twofa">{ic("pf")}Watch The 2FA Video (0:53)</button>' if 'every tap' in ans else '')
+                  + (f' <button type="button" class="inl" data-play="twofa">{ic("pf")}Watch The 2FA Video ({VIDEOS["twofa"]["d"]})</button>' if 'every tap' in ans else '')
                   + (f' <button type="button" class="inl" data-play="predict">{ic("pf")}Watch: What Is A Prediction Market? ({VIDEOS["predict"]["d"]})</button>' if q == 'What is a prediction market?' else '')
                   + (f' <button type="button" class="inl" data-play="diff">{ic("pf")}Watch: Is Parity Crypto Trading? ({VIDEOS["diff"]["d"]})</button>' if q == 'Is Parity crypto trading?' else '')
                   + (f' <a class="inl wa" {W}>{ic("wa")}WhatsApp MTG</a>' if q.startswith('Can I talk') else '')
@@ -619,7 +618,7 @@ def page():
   <li class="rv"><span class="n">1</span><div><p class="t">Tap Join Parity Now</p><p>Parity joins by personal invitation. MTG's link is your invitation: create your account in a few minutes.</p>
    <a class="mini" {R}>Join Parity Now{NT} {ic('arrow')}</a></div></li>
   <li class="rv"><span class="n">2</span><div><p class="t">Turn On 2FA</p><p>Two-factor authentication protects your withdrawals. It takes a minute with Google Authenticator.</p>
-   <button type="button" class="mini ghost" data-play="twofa">{ic('pf')}Watch How (0:53)</button></div></li>
+   <button type="button" class="mini ghost" data-play="twofa">{ic('pf')}Watch How ({VIDEOS['twofa']['d']})</button></div></li>
   <li class="rv big"><span class="n">3</span><div><p class="t">Add Funds: <span class="g">{MIN} To Start</span></p><p>In your dashboard, tap <b>Funds</b>: USDT or USDC on ERC20 or BEP20, no deposit fee. {MIN} is today's minimum, and a {ELIG} trading balance is what qualifies you for commissions. It is expected to rise to <b>{RISE}</b>, so now is the time to start.</p></div>
    <div class="proof" id="proof">
     <p class="pt">{ic('receipt')}<span>Then Submit Your Proof Of Payment <span class="must">Must Do</span></span></p>
@@ -778,7 +777,7 @@ def jsonld():
              **({'hasPart': clips(k, v)} if v['moments'] and v['o'] == 'h' else {})} for k, v in VIDEOS.items()]
     wiki = lambda t: 'https://en.wikipedia.org/wiki/' + t
     steps = [('Tap Join Parity Now', "Parity joins by personal invitation. MTG's link is your invitation: create your Parity account in a few minutes."),
-             ('Turn On 2FA', 'Two-factor authentication protects your withdrawals. It takes a minute with Google Authenticator; Parity\'s 53 second video shows every tap.'),
+             ('Turn On 2FA', 'Two-factor authentication protects your withdrawals. It takes a minute with Google Authenticator; MTG\'s step-by-step video shows every tap.'),
              (f'Add Funds: {MIN} To Start', f'In your Parity dashboard, tap Funds and deposit USDT or USDC (ERC20 or BEP20, no deposit fee). Then submit your proof of payment. {PROOF_TEXT} {MIN} is the minimum to get started today, and keeping a {ELIG} trading balance in your own account is what qualifies you for commissions from your referral link. The minimum is expected to rise to {RISE}.')]
     g = [
      {'@type': 'WebPage', '@id': URL + '#webpage', 'url': URL, 'name': TITLE, 'headline': 'Same Event. Two Prices. Parity Finds The Gap.',

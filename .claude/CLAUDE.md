@@ -406,6 +406,14 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   mtglegacyai/parity-page (placeholder copy, its link preview set for the friend's GitHub Pages address) was created and filled from the session;
   the session's GitHub proxy refuses ownership transfers, collaborator invites and settings changes, so MTG transfers it himself
   (Settings, Danger Zone, Transfer ownership). Demo of that exact copy: preview.mtgtribe.com/parity-copy-demo/ (removed by the next full preview sync).
+- **The order form for Parity page copies, mtgtribe.com/paritycopy (MTG, 20 Dec 2026: "Annie just paid $1,000 for her 10 team members. So create a form
+  that I can send to her and anyone else who's interested in the copy of my Parity page ... if they want me to include their profile pic ... they will
+  send their images separately directly on WhatsApp"; live the same day):** one hand-written page (`paritycopy/index.html`, noindex, its own `og.jpg`),
+  Parity's slate-teal and gold, "See The Page You'll Get" (his page), the form (first name up to 12 letters, Parity invitation link or code, WhatsApp
+  number, photo: send it on WhatsApp or use the initial, who sent the form) opens WhatsApp to MTG (27721714626) with every answer filled in; nothing is
+  stored. `?team=Anne` fills in who sent it (Anne's team gets mtgtribe.com/paritycopy/?team=Anne). No price on it and no mtgtribe.com address promised:
+  the copies are white-label (`standalone.py`: nothing of MTG on them), each order becomes `parity/_build/copies/<slug>.json`. Where each copy is
+  hosted is decided per order with MTG.
 - **Parity roadmap watch: keep the page and the videos current as the dates pass (MTG, 19 Dec 2026: "keep all of those in your memory, so that when
   they come and pass, you can automatically update the videos to stay green, to stay relevant, and update the content on my website ... It mustn't talk
   about the events that already came and gone, unless ... referring to them as the moments that were exciting ... you must notify me before you put

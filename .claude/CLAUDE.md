@@ -246,6 +246,14 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   setup key, backup codes; the demo balance never shown) in the proof video's stage, his V3 voice (one request of new lines, the greeting and
   ending from the proof take), the signature ending. `VIDEOS['twofa']`, files `parity-arbitrage-2fa-setup-tutorial*`, kit `tools/parity-2fa/`
   (README). Client copies play its client cut (2:28, no name, music or signature: the template below). Parity explainers keep Leo's voice; this is a tutorial, in his.
+- **The deposit tutorial from MTG's real $1,000 deposit (MTG, 20 Dec 2026: his 15:50 narrated screen recording, "make it so that it's not this
+  long ... just goes through to the point ... be very very careful because the transactions are not reversible ... be very patient"; then his two
+  screenshots of the credited $1,000: "add that bit ... remind them what happens after making a deposit"):** 4:02, 9:16, his V3 voice (one request
+  of new lines, the rest banked from the proof take), the tutorial look: 10 steps (Parity: Funds, coin and network, the conditions, copy the
+  address; Binance: Send, Withdraw Asset, the same network, $1,001 because Binance takes its fee out, confirm; the TxID; the proof of payment),
+  his credited $1,000, what happens next (posted, trades, results, the 7 PM Panama cutoff). His real screens as masked stills (name, Member ID,
+  Binance balances, recent addresses, QR, full address and hash hidden). Kit `tools/parity-deposit/` (README), files privately on R2
+  (`prenet-media/parity-deposit/`). **Waits for MTG's review; not on the page yet.**
 - **Commission eligibility (MTG, 17 Dec 2026, Parity's notice "PARITY | READY WHEN YOU ARE.": "add it where it fits in"):** commissions from your
   personal referral link need a minimum **trading balance** of $1,000 in your own Parity account (`ELIG`); registering and sharing alone does not qualify.
   The card "Ready When You Are." (`#eligible`) under the comp plan (the rule, Funded vs Registered And Sharing Only, go to Funds, Watch How To Deposit),

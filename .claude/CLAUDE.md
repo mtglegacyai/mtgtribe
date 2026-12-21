@@ -211,7 +211,10 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
 - Never on the page: Parity's ROI, daily rates or yields (68.1% November ROI, 1.4% daily: Parity labels them internally reported and unverified),
   income promises. Parity's industry figures are named as Parity's. The $1,000 minimum is MTG's statement; Parity's announcement ties $1,000 to
   team commissions.
-- Videos: `parity/media/` (excluded from Pages) on R2 at media.mtgtribe.com/parity/media/ (`python3 tools/media/r2media.py sync`).
+- Videos: `parity/media/` (excluded from Pages) on R2 at media.mtgtribe.com/parity/media/ (`python3 tools/media/r2media.py sync`). **Every video address
+  on the Parity pages carries its fingerprint** (`med()` in build.py: `?v=` and 8 characters of its MD5, 21 Dec 2026): Cloudflare keeps a copy of each
+  video at its edge for 4 hours (`cache-control: max-age=14400`) and the session's key may not purge it, so a video rebuilt under the same name only
+  reaches visitors through a new address. Rebuild the page after any video swap.
 - **15 Dec 2026, MTG's second round (live the same day):** the Join buttons never name MTG ("Join Parity Now"; the last one "Join While It's $1,000");
   a **Log In** button (top bar, menu, FAQ, last card) opens https://parity.club/account; **every Join and Log In link opens in a new tab**
   (`R` and `L` in build.py); **no income stream links or buttons** on this page (menu and footer; the MTG line in the footer is plain text);
@@ -248,15 +251,17 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   (README). Client copies play its client cut (2:28, no name, music or signature: the template below). Parity explainers keep Leo's voice; this is a tutorial, in his.
 - **The deposit tutorial from MTG's real $1,000 deposit (MTG, 20 Dec 2026: his 15:50 narrated screen recording, "make it so that it's not this
   long ... just goes through to the point ... be very very careful because the transactions are not reversible ... be very patient"; then his two
-  screenshots of the credited $1,000: "add that bit ... remind them what happens after making a deposit"):** 4:01, 9:16, his V3 voice (one request
+  screenshots of the credited $1,000: "add that bit ... remind them what happens after making a deposit"):** 4:10 since 21 Dec 2026 (4:01 before), 9:16, his V3 voice (one request
   of new lines, the rest banked from the proof take), the tutorial look: 10 steps (Parity: Funds, coin and network, the conditions, copy the
   address; Binance: Send, Withdraw Asset, the same network, $1,001 because Binance takes its fee out, confirm; the TxID; the proof of payment),
   his credited $1,000, what happens next (posted, trades, results, the 7 PM Panama cutoff). His real screens as masked stills (name, Member ID,
   Binance balances, recent addresses, QR, full address and hash hidden). Kit `tools/parity-deposit/` (README), work files privately on R2
   (`prenet-media/parity-deposit/`). **Live on his page since 20 Dec 2026** (MTG: "Put it live on my Parity page"): `VIDEOS['deposit']`,
-  `parity/media/how-to-deposit-on-parity-arbitrage-from-binance{,-1080p}.mp4`, in the pop-up phone from step 3 ("Watch My Real Deposit (4:01)"), the
+  `parity/media/how-to-deposit-on-parity-arbitrage-from-binance{,-1080p}.mp4`, in the pop-up phone from step 3 ("Watch My Real Deposit (4:10)"), the
   eligibility card ("Watch How To Deposit") and the FAQ "How do deposits and withdrawals work?"; its own page /parity/videos/how-to-deposit-on-parity-arbitrage/
-  (10 videos on the hub). Client copies play its client cut (3:55, `parity-arbitrage-deposit-tutorial-client*.mp4`, no name, music or signature).
+  (10 videos on the hub). Client copies play its client cut (4:03, `parity-arbitrage-deposit-tutorial-client*.mp4`, no name, music or signature). **Parity's new minimums
+  (21 Dec 2026):** one more V3 line after "what happens next" (take `more`, HeyGen library item 3fe6e99a-dc03-4e0d-b77a-f87ecc4c91f3): "Adding more later?
+  Once you're funded, additional deposits start at $250. The steps are exactly the same.", with its card and the Add funds button ringed; both cuts rebuilt.
 - **Commission eligibility (MTG, 17 Dec 2026, Parity's notice "PARITY | READY WHEN YOU ARE.": "add it where it fits in"):** commissions from your
   personal referral link need a minimum **trading balance** of $1,000 in your own Parity account (`ELIG`); registering and sharing alone does not qualify.
   The card "Ready When You Are." (`#eligible`) under the comp plan (the rule, Funded vs Registered And Sharing Only, go to Funds, Watch How To Deposit),
@@ -355,10 +360,12 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   **Episode 6, "Your First Week With Parity", for the socials (MTG, 20 Dec 2026: "Cook the next Parity explainer for the socials"):** the page's 3 steps,
   terms and timing as one week (invitation, 2FA, funds, proof of payment, then posted, trades, results, the 7 PM Panama cutoff, compounding, withdrawals
   in up to 48 hours with a 1% fee, the 90-day hold with an extra 5% early), every fact from build.py, no rates or returns; Papi asks "Okay, I'm in! So...
-  what happens next?" and "Wait... so when does my deposit start trading?" and acts every scene, his LEFT hand on the button. 2:52 his cut, 2:51 neutral, 9:16, not for
+  what happens next?" and "Wait... so when does my deposit start trading?" and acts every scene, his LEFT hand on the button. 2:52 his cut, 2:51 neutral (3:00 and 2:59 since 21 Dec 2026: Parity's new minimums, one more
+  Leo request, `PARAS2` in script.py: "Already funded? You can add more, from $250" after step three with its gold ADD MORE LATER chip, and paragraph 10
+  "Taking funds out? Withdrawals start from $20 ..." with $20 MINIMUM under TAKING FUNDS OUT; all three cuts rebuilt), 9:16, not for
   TikTok; the finished cuts are kept privately on R2 (`prenet-media/parity-explainers/ep06/`); kit `tools/parity-explainers/ep06/`, README "Episode 6". 69 credits (499 left on 20 Dec 2026).
   **Its page cut is live in 04 Get Started since 20 Dec 2026** (MTG: "I like this video so much ... the only thing that needs to change ... is the
-  call to action", then "Put it live on my Parity page"): 2:52, `parity/media/how-to-start-parity-arbitrage-first-week-9x16{,-1080p}.mp4`, poster
+  call to action", then "Put it live on my Parity page"): 3:00 since 21 Dec 2026 (2:52 before), `parity/media/how-to-start-parity-arbitrage-first-week-9x16{,-1080p}.mp4`, poster
   `parity/img/how-to-start-parity-arbitrage-first-week-poster.webp`: "Every step is right here on this page ... tap any gold Join button", the page's sections
   scrolling past on the end card, no address. The card "Your First Week, Step By Step" at the top of #start and the FAQ "When will my deposit show, and when
   does it start trading?" open it in the pop-up phone (`VIDEOS['week']`); its own page /parity/videos/how-to-start-parity-arbitrage/ (9 videos on the hub);

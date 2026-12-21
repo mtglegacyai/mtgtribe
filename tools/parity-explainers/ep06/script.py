@@ -46,12 +46,18 @@ PARAS = [
     ('excited', "Ready for day one? Every step is right here on this page, with videos to help. When you're ready, tap any gold Join "
                 'button to register and create your account.'),                                                                    # 17 his page
 ]
+# Parity's new minimums (MTG, 21 Dec 2026, Parity's notice "PARITY | MORE FLEXIBILITY."): a second Leo request (voice-take2.wav, voice-raw2.json)
+# adds 'add' after paragraph 3 and replaces paragraph 10 (Leo said "Taking funds out?" this time, so no DROPHEAD for it). The two paragraphs keep
+# their place in the story; PARAS above stays as the first take was recorded.
+PARAS2 = [('add', ('warm', 'Already funded? You can add more, from two hundred and fifty dollars.')),
+          (10, ('serious', 'Taking funds out? Withdrawals start from twenty dollars. They are processed in up to forty eight hours, with a one '
+                           'percent fee.'))]
 BODY = 15
 CTA = {'mtg': 15, 'neutral': 16, 'site': 17}
 # Papi's own lines (his clips speak them; convert_speech turns them into his voice "Papi (Parity mascot)")
 PAPI = {'imin': "Okay, I'm in! So... what happens next?",
         'when': 'Wait... so when does my deposit start trading?'}
-SEQ = {v: [('P', 'imin')] + [('N', k) for k in range(5)] + [('P', 'when')] + [('N', k) for k in range(5, 15)] + [('N', 'CTA')] for v in CTA}
+SEQ = {v: [('P', 'imin')] + [('N', k) for k in range(4)] + [('N', 'add'), ('N', 4)] + [('P', 'when')] + [('N', k) for k in range(5, 15)] + [('N', 'CTA')] for v in CTA}
 IPA = {'Parity': '/ˈpærɪti/'}
 import re
 def tts_text(paras=None):

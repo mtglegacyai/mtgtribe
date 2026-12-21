@@ -42,7 +42,7 @@ PAGES = {
                 sec=('#who', 'Who Is Behind Parity?'), crumb='Founder And CEO JD Osorio'),
  'week': dict(h1='How To Start With Parity Arbitrage: Your First Week, Step By Step',
               title='How To Start With Parity Arbitrage: Your First Week, Step By Step (Video)',
-              lead="From your invitation to your first results: the 3 steps, when your deposit starts trading, the 7 PM cutoff, withdrawals and the 90-day hold, in 2:52.",
+              lead="From your invitation to your first results: the 3 steps, adding more from $250, when your deposit starts trading, the 7 PM cutoff, withdrawals from $20 and the 90-day hold, in 3:00.",
               sec=('#start', 'Start In 3 Simple Steps')),
  'plan': dict(h1='Parity Arbitrage Compensation Plan Explained: 9%, 4% And 2% On 3 Levels',
               title='Parity Arbitrage Compensation Plan Explained (Video): 3 Levels, Worked Out With An Example',
@@ -50,7 +50,7 @@ PAGES = {
               sec=('#plan', 'For Builders')),
  'deposit': dict(h1='How To Deposit On Parity Arbitrage From Binance, Step By Step',
                  title='How To Deposit On Parity Arbitrage From Binance (Video): A Real $1,000 Deposit, Step By Step',
-                 lead="A real $1,000 deposit, every tap shown: your Parity deposit address, USDT on BEP20 from Binance, why you send $1,001, your proof of payment, and what happens next.",
+                 lead="A real $1,000 deposit, every tap shown: your Parity deposit address, USDT on BEP20 from Binance, why you send $1,001, your proof of payment, what happens next, and adding more later from $250.",
                  sec=('#start', 'Start In 3 Simple Steps')),
  'proof': dict(h1='How To Submit Your Proof Of Payment On Parity Arbitrage',
                title='Parity Arbitrage Deposit: How To Submit Your Proof Of Payment (Video)',
@@ -79,18 +79,18 @@ ART = {
  'whynow': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:32', og=['Who Is The', '<span class="g">Founder &amp; CEO</span>', 'Of Parity Arbitrage?'], os=60,
                 sub='Meet JD Osorio, and see why prediction markets are booming in 2026.', poster='parity-arbitrage-why-now-founder-ceo-jd-osorio-poster.webp',
                 title='Meet The <span class="g">Founder &amp; CEO</span>', face=True, cover='parity-arbitrage-founder-ceo-jd-osorio-why-now-cover', d='2:32'),
- 'week': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:52', og=['Your First Week', '<span class="g">With Parity</span>', 'Step By Step'],
+ 'week': dict(eye='PARITY ARBITRAGE VIDEO &middot; 3:00', og=['Your First Week', '<span class="g">With Parity</span>', 'Step By Step'],
               sub='Invitation, 2FA, funds and proof. Then posted, trades, results.', poster='how-to-start-parity-arbitrage-first-week-poster.webp',
               title='Your First Week <span class="g">With Parity</span>', pts=['Join, 2FA, funds, proof', 'Posted, trades, results', 'Withdrawals, 90 days'],
-              cover='how-to-start-parity-arbitrage-first-week-cover', d='2:52'),
+              cover='how-to-start-parity-arbitrage-first-week-cover', d='3:00'),
  'plan': dict(eye='PARITY ARBITRAGE VIDEO &middot; 4:46', og=['The Parity', '<span class="g">Compensation</span>', '<span class="g">Plan</span>'],
               sub='You, 10, 100, 1,000: the 3 levels worked out, and how to lead your 10. An example, not a promise.', poster='parity-arbitrage-compensation-plan-poster.webp',
               title='The <span class="g">Compensation Plan</span>', pts=['9%, 4% and 2%, paid daily', 'You, 10, 100, 1,000', 'How to lead your 10'],
               cover='parity-arbitrage-compensation-plan-cover', d='4:46'),
- 'deposit': dict(eye='PARITY ARBITRAGE VIDEO &middot; 4:01', og=['How To', '<span class="g">Deposit</span>', 'On Parity'],
+ 'deposit': dict(eye='PARITY ARBITRAGE VIDEO &middot; 4:10', og=['How To', '<span class="g">Deposit</span>', 'On Parity'],
                  sub='A real $1,000 deposit from Binance, every tap shown. Then the proof of payment.', poster='how-to-deposit-on-parity-arbitrage-from-binance-poster.webp',
                  title='How To <span class="g">Deposit</span> On Parity', pts=['Your own deposit address', 'USDT on BEP20 from Binance', 'Proof of payment'],
-                 cover='how-to-deposit-on-parity-arbitrage-from-binance-cover', d='4:01'),
+                 cover='how-to-deposit-on-parity-arbitrage-from-binance-cover', d='4:10'),
  'proof': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:11', og=['Submit Your', '<span class="g">Proof Of</span>', '<span class="g">Payment</span>'],
                sub='Amount sent / to send and Transaction hash, every tap shown.', poster='parity-arbitrage-proof-of-payment-poster.webp',
                title='Submit Your <span class="g">Proof Of Payment</span>', pts=['Tap Funds', 'Amount sent / to send', 'Transaction hash'],
@@ -321,7 +321,7 @@ def write_all(B):
         url = HUB + SLUG[k] + '/'
         img, c1280 = cover_img(k, alt=f'{P["h1"]}: the video cover')
         if v['o'] == 'h':
-            btn = (f'<button type="button" class="vplay pulse" data-code="{k}" data-src="{B.MEDIA}{v["file"]}" data-src-hd="{B.MEDIA}{v["hd"]}" '
+            btn = (f'<button type="button" class="vplay pulse" data-code="{k}" data-src="{B.med(v["file"])}" data-src-hd="{B.med(v["hd"])}" '
                    f'aria-label="{esc("Play: " + v["t"] + " (" + v["d"] + ")")}"><span class="pbtn">{ic("pf")}</span></button>')
         else:
             btn = (f'<button type="button" class="vplay pulse" data-play="{k}" aria-label="{esc("Play: " + v["t"] + " (" + v["d"] + ")")}"><span class="pbtn">{ic("pf")}</span></button>')
@@ -361,7 +361,7 @@ def write_all(B):
                   {'@type': 'ListItem', 'position': 3, 'name': 'Parity Arbitrage Videos', 'item': HUB},
                   {'@type': 'ListItem', 'position': 4, 'name': P.get('crumb', v['t']), 'item': url}]},
               {'@type': 'WebSite', '@id': B.SITE + '/#website', 'url': B.SITE + '/', 'name': 'MTG TRIBE'}, tribe, mtg, parity] + ([jd] if k == 'whynow' else [])
-        mtgv = {k: {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': 'v', 's': B.MEDIA + v['file'], 'h': B.MEDIA + v['hd'], 'p': a(B.poster(v))}} if v['o'] == 'v' else {}
+        mtgv = {k: {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': 'v', 's': B.med(v['file']), 'h': B.med(v['hd']), 'p': a(B.poster(v))}} if v['o'] == 'v' else {}
         pre = f'\n<link rel="preload" as="image" fetchpriority="high" href="{a(c1280.replace("1280", "640"))}">'
         doc = (head(P['title'], P['lead'], url, A['og_file'], P['h1'], ld, pre) + crumb + f'<h1>{esc(P["h1"])}</h1><p class="wl">{esc(P["lead"])}</p>' + fig
                + km + jdcard + join + tx + sec + '<h2>More Parity Arbitrage Videos</h2>' + more(k)
@@ -387,13 +387,13 @@ def write_all(B):
         for k in keys:
             v = B.VIDEOS[k]; title, line, tag = CARD[k]; cards_n += 1; secs += v['sec']
             im, c1280 = cover_img(k, '(max-width:760px) 92vw, 690px', cards_n <= 2, f'{title}: the video cover')
-            if v['o'] == 'v': dv[k] = {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': 'v', 's': B.MEDIA + v['file'], 'h': B.MEDIA + v['hd'], 'p': a(B.poster(v))}
-            else: dv[k] = {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': 'h', 's': B.MEDIA + v['file'], 'h': B.MEDIA + v['hd'], 'p': a(c1280)}
+            if v['o'] == 'v': dv[k] = {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': 'v', 's': B.med(v['file']), 'h': B.med(v['hd']), 'p': a(B.poster(v))}
+            else: dv[k] = {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': 'h', 's': B.med(v['file']), 'h': B.med(v['hd']), 'p': a(c1280)}
             if v['o'] == 'v':       # a vertical video: its cover opens the pop-up phone (MTG, 17 Nov 2026)
                 play = vbtn(k, 'vplay pulse', f'<span class="pbtn">{ic("pf")}</span>', f'Play: {title} ({v["d"]})')
                 watch = vbtn(k, 'mini', f'{ic("pf")}Watch ({v["d"]})', f'Watch {title} ({v["d"]})')
             else:                   # a wide video plays in its own laptop, in place; its Watch button presses that cover
-                play = (f'<button type="button" class="vplay pulse" data-code="{k}" data-src="{B.MEDIA}{v["file"]}" data-src-hd="{B.MEDIA}{v["hd"]}" '
+                play = (f'<button type="button" class="vplay pulse" data-code="{k}" data-src="{B.med(v["file"])}" data-src-hd="{B.med(v["hd"])}" '
                         f'aria-label="{esc("Play: " + title + " (" + v["d"] + ")")}"><span class="pbtn">{ic("pf")}</span></button>')
                 watch = (f'<button type="button" class="mini" data-start="{k}" aria-label="{esc("Watch " + title + " (" + v["d"] + ")")}">'
                          f'{ic("pf")}Watch ({v["d"]})</button>')

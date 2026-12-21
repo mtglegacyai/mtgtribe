@@ -69,3 +69,16 @@ Then: `parity/media/how-to-deposit-on-parity-arbitrage-from-binance{,-1080p}.mp4
 Merge the branch (the client copies rebuild from the page on every build), R2 sync after the videos, the IndexNow ping, then look at
 mtgtribe.com/parity/, /parity/videos/ and one video page on a phone width and a desktop width. The friend's standalone copy
 (mtglegacyai/parity-page) is a snapshot: it still says "no minimum on commission withdrawals" until it is rebuilt with `standalone.py`.
+
+## Done (21 Dec 2026, in the Parity session)
+
+- The website branch was merged (PR #329) after player-check on /parity/ and /parity/videos/ (2,544 checks, 0 failures).
+- **Your First Week With Parity:** one Leo request (HeyGen library item 9bbe8c6a-d79a-41a1-858e-35d09f1920e9; Leo said "Taking funds out?" this time),
+  `PARAS2` in `ep06/script.py`, the second take loaded in `gen_tl.py` and brought to the first take's level in `mix.py`; the gold ADD MORE LATER: FROM $250
+  chip with "For funded members" (scene D), $20 MINIMUM under TAKING FUNDS OUT (scene L), $250 and $20 in the captions. Page cut 3:00 (`VIDEOS['week']`),
+  his cut 3:00, neutral 2:59, all three privately on R2 (`prenet-media/parity-explainers/ep06/`, the same names, with `voice-take2.wav` and `voice-raw2.json`).
+- **How To Deposit On Parity From Binance:** one V3 request (HeyGen library item 3fe6e99a-dc03-4e0d-b77a-f87ecc4c91f3), take `more` (`more.wav`,
+  `more_voice.json` beside the new take; `timeline.py`, `place_voice.py`, `client_cut.py` read it); a card "Adding more later?" with "Additional deposits:
+  from $250" and "Same steps", the Add funds button ringed, the step band "+ Adding More Later". His cut 4:10, the client cut 4:03.
+- Speech to text on all five final soundtracks: every word present (numbers come back as digits; "Papi" as "puppy").
+- No posting pack existed for either video, so none was changed.

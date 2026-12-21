@@ -8,7 +8,7 @@ what doesn't need to be visible". The same day he sent two screenshots of the de
 Recent activity): "add that bit onto this video and just remind them what happens after making a deposit ... based on the video we did
 about what happens next".
 
-9:16, 4:01, MTG Master Voice V3, the tutorial look and formula of `tools/parity-proof/` and `tools/parity-2fa/`: the Parity disc cover
+9:16, 4:10 (4:01 until 21 Dec 2026, when Parity's new minimums added "Adding more later? ... from $250": take `more`), MTG Master Voice V3, the tutorial look and formula of `tools/parity-proof/` and `tools/parity-2fa/`: the Parity disc cover
 ("How to Deposit on Parity", "My real $1,000 deposit, step by step"), greeting, Well done, the letter with no return address (crypto
 can't be called back, so we check everything twice), "In this video" (3 moves), the pause line, 10 steps (1 to 4 on Parity, 5 to 9 in
 Binance, 10 back on Parity), the two habits, his credited $1,000, what happens next (Day 1 posted, Day 2 trades, Day 3 results, the 7 PM

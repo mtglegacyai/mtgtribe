@@ -61,6 +61,7 @@ const D_OUT = C.P4 - GO;
 on('d0', C.P3 - .1, D_OUT, 'up'); on('d1', C.P3 + .3, D_OUT, 'up'); on('d2', C.USDT - .2, D_OUT, 'pop'); on('d3', C.USDC - .2, D_OUT, 'pop');
 on('d4', C.DIGITAL - .2, D_OUT, 'up'); on('d5', C.ERC - .2, D_OUT, 'left'); on('d6', C.BEP - .2, D_OUT, 'right'); on('d7', C.NODEP - .45, D_OUT, 'up');
 on('d8', C.THOUS - .3, D_OUT, 'slam'); on('d9', C.RISE - .25, D_OUT, 'up');
+on('d10', C.ADDMORE - .3, D_OUT, 'slam'); on('d11', C.ADD250 - .1, D_OUT, 'up');      // the new minimums (21 Dec 2026): add more from $250
 // E: the proof of payment
 const E_OUT = C.WHENP - GO;
 on('e0', C.P4 - .1, E_OUT, 'slam'); on('form', C.PROOF - .2, E_OUT, 'up'); on('e1', C.KEEP - .2, E_OUT, 'up'); on('e2', C.NEVER - .2, E_OUT, 'up');
@@ -86,7 +87,7 @@ const K_OUT = C.P10 - GO;
 on('k0', C.P9 - .1, K_OUT, 'up'); on('loop', C.ADDED - .3, K_OUT, 'pop'); on('k1', C.NEXT9 - .25, K_OUT, 'up');
 // L: taking funds out
 const L_OUT = C.P11 - GO;
-on('l0', C.P10 - .15, L_OUT, 'slam'); on('hg', C.P10 + .1, L_OUT, 'pop'); on('l1', C.H48 - .2, L_OUT, 'slam'); on('l2', C.FEE1 - .2, L_OUT, 'up');
+on('l0', C.P10 - .15, L_OUT, 'slam'); on('l3', C.WD20 - .3, L_OUT, 'slam'); on('hg', C.H48 - .95, L_OUT, 'pop'); on('l1', C.H48 - .2, L_OUT, 'slam'); on('l2', C.FEE1 - .2, L_OUT, 'up');
 // M: the 90-day hold
 const M_OUT = C.P12 - GO, CALOUT = TL.papi.find(d => d.name === 'calendar').out;
 on('m0', C.P11 - .1, M_OUT, 'slam'); on('grid', C.NINETY - .3, M_OUT, 'up'); on('m1', C.EXTRA - .25, M_OUT, 'up');
@@ -267,7 +268,7 @@ function R(t) {
   { const f = out3(prog(t, C.ADDED - .2, C.AUTO + .6 - C.ADDED)); $('lpc').setAttribute('stroke-dasharray', `${(1194 * f).toFixed(1)} 1200`);
     $('lpc').setAttribute('transform', `rotate(${(-90 + Math.max(0, t - C.AUTO - .4) * 90).toFixed(1)} 250 250)`); }
   // L: the sand runs
-  { const f = prog(t, C.P10 + .2, L_OUT - C.P10), ty = lerp(110, 222, f), w = 74 * (226 - ty) / 116;
+  { const f = prog(t, C.H48 - .75, L_OUT - C.H48 + .75), ty = lerp(110, 222, f), w = 74 * (226 - ty) / 116;
     $('hgt').setAttribute('d', f >= 1 ? '' : `M${(140 - w).toFixed(1)} ${ty.toFixed(1)} L${(140 + w).toFixed(1)} ${ty.toFixed(1)} L140 226Z`);
     const bh = 16 + 96 * f; $('hgb').setAttribute('d', `M60 424 L220 424 L${(140 + 40 * (1 - f)).toFixed(1)} ${(424 - bh).toFixed(1)} L${(140 - 40 * (1 - f)).toFixed(1)} ${(424 - bh).toFixed(1)}Z`);
     $('hgs').style.opacity = f > 0 && f < 1 ? '1' : '0'; }

@@ -173,6 +173,7 @@ const SHOTS = [
   S(T('pending', -.25), 'pending', 1.08, 300, 760),                         // Pending deposits 1
   S(T('credited', -.2), 'credited'),                        // verified: Trading total $1,000.00
   S(E('credited', .25), 'details', 1, 295, 640),                           // Recent activity: deposit $1,000.00
+  S(T('more', -.25), 'credited'),                                          // adding more later: the same Add funds button (21 Dec 2026)
 ];
 for (let i = 1; i < SHOTS.length; i++) if (!(SHOTS[i].t > SHOTS[i - 1].t)) throw new Error('shots out of order at ' + i + ' ' + SHOTS[i].id);
 function shotAt(t) { let i = 0; for (let k = 0; k < SHOTS.length; k++) { if (SHOTS[k].t <= t) i = k; else break; } return i; }
@@ -239,6 +240,7 @@ const RINGS = [
   ['credited', [32, 626, 562, 744], cue('credited', 'trading', 1, -.15), E('credited', .3)],
   ['details', [44, 872, 572, 928], cue('next', 'your', 1, -.1), cue('next', 'trades', 1, -.1)],
   ['details', [412, 200, 574, 280], cue('cutoff', 'awaiting', 1, -.2), E('cutoff', .5)],
+  ['credited', [20, 522, 292, 600], cue('more', 'additional', 1, -.2), E('more', .5)],
 ];
 const TAPS = [
   ['dash', [156, 561], cue('funds', 'funds', 1, .05)], ['dash', [292, 1060], cue('funds', 'funds', 2, .1)],
@@ -267,7 +269,8 @@ const STEPS = [
   { n: '9', title: 'Copy the TxID', key: 'In Binance', from: 'txid' }, { n: '10', title: 'Submit your proof', key: 'Back on Parity', from: 'form' },
   { n: '!', title: 'Two smart habits', key: 'Good to know', from: 'habits', good: true },
   { n: '✓', title: 'Deposit credited', key: 'Verified', from: 'credited', good: true },
-  { n: '→', title: 'What happens next', key: 'Good to know', from: 'next', good: true }];
+  { n: '→', title: 'What happens next', key: 'Good to know', from: 'next', good: true },
+  { n: '+', title: 'Adding more later', key: 'Good to know', from: 'more', good: true }];
 STEPS.forEach((s, i) => { if (i) { s.t = T(s.from, -.25); snd('whoosh', s.t, .8); } });
 const dots = $('#dots'); for (let i = 0; i < 10; i++) dots.appendChild(document.createElement('i'));
 
@@ -359,6 +362,10 @@ const DAY = (d, em, txt, t, g) => `<div data-t="${t}" style="text-align:center">
 note(`<div class="nk">What happens next</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">${DAY('Day 1', '📌', 'Posted', cue('next', 'posted'), 1)}${DAY('Day 2', '📈', 'Trades', cue('next', 'trades'))}${DAY('Day 3', '📊', 'Results', cue('next', 'results'), 1)}</div>
   <div class="pills" style="margin-top:18px;justify-content:center"><span class="pill" data-t="${cue('cutoff', 'send', 1, -.05)}">${ic('timer')}Before 7 PM Panama time</span><span class="or" data-t="${cue('cutoff', 'generally', 1, -.1)}">=</span><span class="pill g" data-t="${cue('cutoff', 'generally', 1, -.05)}">Generally same day</span></div>`,
   1330, cue('next', 'your', 1, -.25), E('cutoff', .5), 'note');
+// Parity's new minimums (MTG, 21 Dec 2026, "PARITY | MORE FLEXIBILITY."): additional deposits from $250, the same steps
+note(`<div class="nk">Adding more later?</div><div class="pills" style="justify-content:center"><span class="pill g" data-t="${cue('more', 'additional')}">${ic('plus')}Additional deposits: from $250</span></div>
+  <div class="pills" style="margin-top:18px;justify-content:center"><span class="pill" data-t="${cue('more', 'steps')}">${ic('check')}Same steps: your address, the same network, your proof of payment</span></div>`,
+  1330, T('more', -.1), E('more', .5), 'note');
 notes.forEach(n => n.parts = [...n.d.querySelectorAll('[data-t]')].map(e => ({ e, t: +e.dataset.t })));
 notes.forEach(n => n.parts.forEach(p => snd('tick', p.t, .55)));
 const okb = burst(ANN, 540, 1200, 36, 31, ['#46e0a8', '#c9ff4d', '#ffd98e', '#fff']);
@@ -512,7 +519,7 @@ snd('whoosh', tEnd - .05); snd('pop', tEnd + .45, 1);
 
 // ------------------------------------------------------------------ emoji pops on key words
 const EMO = [['welcome', 'well', 1, '👏', 'r'], ['check', 'never', 1, '🛡️', 'l'], ['fee', 'that', 1, '💡', 'r'], ['wait', 'patient', 1, '⏳', 'l'],
-  ['submit', 'submitted', 1, '🎉', 'r'], ['credited', 'here', 1, '🎉', 'r'], ['next', 'next', 1, '🔜', 'l'], ['cta', 'questions', 1, '💬', 'r']];
+  ['submit', 'submitted', 1, '🎉', 'r'], ['credited', 'here', 1, '🎉', 'r'], ['next', 'next', 1, '🔜', 'l'], ['more', 'adding', 1, '➕', 'r'], ['cta', 'questions', 1, '💬', 'r']];
 const emo = $('#emo');
 const EM = EMO.filter(e => P[e[0]]).map(e => { const t0 = cue(e[0], e[1], e[2]); const d = el(emo, e[3], ''); d.className = 'e'; snd('pop', t0, .55); return { t0, d, side: e[4] }; });
 

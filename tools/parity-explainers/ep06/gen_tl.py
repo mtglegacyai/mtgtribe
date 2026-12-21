@@ -9,7 +9,7 @@ Papi's silent reactions each sit on the very words they answer (MTG, 19 Dec 2026
 import json, os, re, sys
 import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from script import PARAS, CTA, PAPI, SEQ
+from script import PARAS, PARAS2, CTA, PAPI, SEQ
 W = os.path.abspath(sys.argv[1]); VAR = sys.argv[2]
 FPS, LEAD, TAIL = 30, 0.5, 3.8
 norm = lambda s: re.sub(r"[^a-z0-9']", '', s.lower())
@@ -52,19 +52,39 @@ for k, (tag, t) in enumerate(PARAS):
     if d: prv = ws[d - 1]['end_time']; ws = ws[d:]; t = ' '.join(t.split()[d:])
     P.append(dict(text=t, words=ws, src0=max(prv + 0.05, ws[0]['start_time'] - 0.06) - 0.03, src1=real_end(ws[-1]['end_time'], nxt) + 0.06))
 assert i == len(words)
+P = dict(enumerate(P))
+# the new minimums (21 Dec 2026): Leo's second take, its paragraphs cut the same way, each from its own file
+raw2 = [w for w in json.load(open(os.path.join(W, 'voice-raw2.json')))['original_words'] if norm(w['text'])]
+x2, sr2 = sf.read(os.path.join(W, 'voice-take2.wav')); x2 = x2.mean(1) if x2.ndim > 1 else x2
+env2 = envelope(x2, sr2); r2 = 0; seen = []
+for key, (tag, t) in PARAS2:
+    for tw in tag.split():
+        assert norm(raw2[r2]['text']) == norm(tw), (tag, raw2[r2]['text']); r2 += 1
+    i0 = r2; ws = []
+    for want in t.split():
+        assert norm(raw2[r2]['text']) == norm(want), (key, want, raw2[r2]['text']); ws.append(raw2[r2]); r2 += 1
+    seen.append((key, t, ws, raw2[i0 - 1]['end_time'] if i0 else 0.0))
+assert r2 == len(raw2)
+for n, (key, t, ws, prv) in enumerate(seen):
+    nxt = seen[n + 1][2][0]['start_time'] - 0.4 if n + 1 < len(seen) else len(x2) / sr2
+    a, b = int(ws[-1]['end_time'] * 100), int((nxt - 0.05) * 100); end = ws[-1]['end_time']
+    for j in range(a, max(a, b - 8)):
+        if (env2[j:j + 8] < -50).all(): end = max(end, j / 100); break
+    else: end = max(end, b / 100)
+    P[key] = dict(text=t, words=ws, src0=max(prv + 0.05, ws[0]['start_time'] - 0.06) - 0.03, src1=end + 0.06, file='voice-take2.wav')
 
 clips = json.load(open(os.path.join(W, 'clips.json')))
 GAP_NN, GAP_NP, GAP_PN = 0.2, 0.06, 0.18
 PCUT, PKEEP = 0.36, 0.22
 # a breath between Leo's paragraphs, a little longer where the picture changes
-GAPX = {0: .25, 1: .35, 2: .35, 3: .35, 4: .4, 5: .3, 6: .35, 7: .35, 8: .3, 9: .3, 10: .4, 11: .3, 12: .3, 13: .35, 14: .3, 'CTA': .45}
+GAPX = {0: .25, 1: .35, 2: .35, 3: .35, 'add': .3, 4: .4, 5: .3, 6: .35, 7: .35, 8: .3, 9: .3, 10: .4, 11: .3, 12: .3, 13: .35, 14: .3, 'CTA': .45}
 voice, cw, papi_tl, t, prev = [], [], [], LEAD, None
 for kind, ref in SEQ[VAR]:
     if kind == 'N':
         k = CTA[VAR] if ref == 'CTA' else ref; p = P[k]
         if prev is not None: t += (GAP_PN if prev == 'P' else GAP_NN) + GAPX.get(ref, 0.0)
         at = t
-        voice.append(dict(kind='N', k=k, at=round(at, 3), src=round(p['src0'], 3), dur=round(p['src1'] - p['src0'], 3), file='voice-take.wav', tempo=1.0))
+        voice.append(dict(kind='N', k=k, at=round(at, 3), src=round(p['src0'], 3), dur=round(p['src1'] - p['src0'], 3), file=p.get('file', 'voice-take.wav'), tempo=1.0))
         for w, sw in zip(p['words'], p['text'].split()):
             cw.append(dict(w=sw, a=round(at + w['start_time'] - p['src0'], 3), b=round(at + w['end_time'] - p['src0'], 3), p=('N', ref), who='N'))
         t = at + p['src1'] - p['src0']; prev = 'N'
@@ -112,6 +132,7 @@ C = dict(
     P2=ps(2), LOCK=cue(2, 'lock'), TURN=cue(2, 'turn'), GOOGLE=cue(2, 'google'), NEEDS=cue(2, 'needs'), WDR2=cue(2, 'withdrawal'),
     P3=ps(3), ADDF=cue(3, 'funds'), DASH=cue(3, 'dashboard'), TAPF=cue(3, 'tap'), USDT=cue(3, 'usdt'), USDC=cue(3, 'usdc'), DIGITAL=cue(3, 'digital'),
     ERC=cue(3, 'e'), BEP=cue(3, 'b'), NODEP=cue(3, 'deposit'), MIN3=cue(3, 'minimum'), THOUS=cue(3, 'thousand'), RISE=cue(3, 'rise'), FIVE=cue(3, 'five'),
+    ADDP=ps('add'), ADDMORE=cue('add', 'add'), ADD250=cue('add', 'two'),
     P4=ps(4), FORGET=cue(4, 'forget'), PROOF=cue(4, 'proof'), FILL=cue(4, 'fill'), AMOUNT=cue(4, 'amount'), PASTE=cue(4, 'paste'), HASH=cue(4, 'hash'),
     RECEIPT=cue(4, 'receipt'), SUBMIT=cue(4, 'submit'), KEEP=cue(4, 'keep'), NEVER=cue(4, 'never'), TWICE=cue(4, 'twice'),
     WHENP=ps('when'), TRADINGP=cue('when', 'trading'),
@@ -122,7 +143,7 @@ C = dict(
     SAME=cue(7, 'same'), AFTER=cue(7, 'after'), NEXT7=cue(7, 'next'),
     P8=ps(8), MON=cue(8, 'monday'), POSTMON=cue(8, 'posted'), TUE=cue(8, 'tuesday'), WED=cue(8, 'wednesday'),
     P9=ps(9), PROFITS=cue(9, 'profits'), ADDED=cue(9, 'added'), AUTO=cue(9, 'automatically'), NEXT9=cue(9, 'next'),
-    P10=ps(10), WD=cue(10, 'withdrawals'), H48=cue(10, 'forty'), FEE1=cue(10, 'one'),
+    P10=ps(10), WD=cue(10, 'withdrawals'), WD20=cue(10, 'twenty'), H48=cue(10, 'forty'), FEE1=cue(10, 'one'),
     P11=ps(11), HOLD=cue(11, 'hold'), NINETY=cue(11, 'ninety'), EARLIER=cue(11, 'earlier'), EXTRA=cue(11, 'extra'), AFTER90=cue(11, 'after'),
     NOEARLY=cue(11, 'no'),
     P12=ps(12), CLEAR=cue(12, 'clear'),
@@ -157,6 +178,7 @@ papi_tl.sort(key=lambda d: d['at'])
 
 # captions: phrases of up to 24 characters, cut at punctuation; money as it is written; Papi's lines in his own (teal) box
 PHRASE = [(('e', 'r', 'c', '20'), 'ERC20'), (('b', 'e', 'p', '20'), 'BEP20'), (('one', 'thousand', 'dollars'), '$1,000'),
+          (('two', 'hundred', 'and', 'fifty', 'dollars'), '$250'), (('twenty', 'dollars'), '$20'),
           (('five', 'and', 'ten', 'thousand'), '$5,000 and $10,000'), (('seven', 'pm'), '7 PM'), (('seven',), '7'),
           (('forty', 'eight', 'hours'), '48 hours'), (('one', 'percent'), '1%'), (('five', 'percent'), '5%'), (('ninety', 'day'), '90 day'),
           (('ninety', 'days'), '90 days'), (('mtg', 'tribe', 'dot', 'com', 'slash', 'parity'), 'mtgtribe.com/parity')]

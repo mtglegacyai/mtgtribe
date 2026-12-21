@@ -16,7 +16,7 @@ GAP = 0.62          # pause between two paragraphs from different takes (V3's ow
 HOLD = {'welcome': .2, 'careful': .4, 'outline': .3, 'pause': .5, 'funds': .9, 'review': .4, 'coin': .8, 'rule': .3, 'gas': .5, 'open': .9,
         'intend': 1.0, 'qr': .7, 'check': .5, 'binance': .9, 'paste': .7, 'network': .8, 'fee': .6, 'web3': .4, 'withdraw': .9, 'confirm': 1.0,
         'wait': .5, 'txid': .4, 'find': .1, 'safe': .5, 'form': .8, 'submit': .8, 'pending': .4, 'habits': .5, 'credited': 1.0, 'next': .3,
-        'cutoff': .5, 'recap': .4}
+        'cutoff': .5, 'more': .6, 'recap': .4}
 # the banked paragraphs keep the proof video's pauses after them (its HOLD), so the ending plays exactly as it does there
 PROOF_HOLD = {'hi': 0, 'cta': .5, 'share': .2, 'teach': .2, 'pays': .3, 'nfa': .2}
 
@@ -38,12 +38,20 @@ def real(new_json):
         assert [norm(x) for x in words_of(text)] == [norm(x[0]) for x in seg], pid
         src[pid] = [(a, b) for _, a, b in seg]
     assert i == len(NW), (i, len(NW))
+    # the new minimums (21 Dec 2026): the 'more' take, more_voice.json beside NEW_VOICE.json
+    MW = json.load(open(os.path.join(os.path.dirname(os.path.abspath(new_json)), 'more_voice.json')))['words']; j = 0
+    for pid, text in PARAS:
+        if TAKE[pid] != 'more': continue
+        n = len(words_of(text)); seg = MW[j:j + n]; j += n
+        assert [norm(x) for x in words_of(text)] == [norm(x[0]) for x in seg], pid
+        src[pid] = [(a, b) for _, a, b in seg]
+    assert j == len(MW), (j, len(MW))
     P = {p['id']: p for p in proof_tl()['paras']}
     for pid, text in PARAS:
         if TAKE[pid] == 'proof':
             assert [norm(x) for x in words_of(text)] == [norm(w['w']) for w in P[pid]['words']], pid
             src[pid] = [tuple(w['src']) for w in P[pid]['words']]
-    order = {'new': [k for k, _ in NEW], 'proof': [p['id'] for p in proof_tl()['paras']]}
+    order = {'new': [k for k, _ in NEW], 'proof': [p['id'] for p in proof_tl()['paras']], 'more': [k for k, _ in PARAS if TAKE[k] == 'more']}
     out, prev = [], None
     for pid, text in PARAS:
         s = src[pid]

@@ -58,6 +58,8 @@ PARAS = [
     ('credited', "And here it is: verified, and my trading total shows [$1,000.|one thousand dollars.]"),
     ('next', "So, what happens next? Your deposit is posted, it trades the day after, and its results are reported the day after that."),
     ('cutoff', "Send before 7 PM Panama time, and it's generally posted the same day. And until your first results arrive, your daily report says Awaiting first report. That's normal."),
+    # Parity's new minimums (MTG, 21 Dec 2026, "PARITY | MORE FLEXIBILITY."): one more V3 request, take 'more' (HeyGen library item 3fe6e99a-dc03-4e0d-b77a-f87ecc4c91f3)
+    ('more', "Adding more later? Once you're funded, additional deposits start at [$250.|two hundred and fifty dollars.] The steps are exactly the same."),
     ('recap', "Let's recap. You learned how to get your Parity deposit address, send your USDT on the right network, and submit your proof of payment."),
     ('cta', "Questions? Message me on WhatsApp, from mtgtribe.com/parity."),
     ('share', "This video is for every team, so feel free to share it."),
@@ -67,7 +69,7 @@ PARAS = [
     ('bye', "Thank you for watching to the end. You are the best. I'm MTG, Your Digital Architect, and I'll see you in the next one."),
 ]
 BANKED = {'hi', 'pause', 'gas', 'find', 'safe', 'habits', 'cta', 'share', 'teach', 'pays', 'nfa', 'bye'}
-TAKE = {k: ('proof' if k in BANKED else 'new') for k, _ in PARAS}
+TAKE = {k: ('proof' if k in BANKED else 'more' if k == 'more' else 'new') for k, _ in PARAS}
 NEW = [(k, t) for k, t in PARAS if TAKE[k] == 'new']
 
 _MK = re.compile(r'\[([^|\]]+)\|([^\]]+)\]')

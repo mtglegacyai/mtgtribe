@@ -15,7 +15,8 @@ The current vertical invite (`/assets/mtg-tribe-invite.mp4`) stays live until MT
   not just one, lower risk not no risk (where the analogy stops), a seat for you, blueprint build roads, no strings attached,
   shouting isn't leading, a candle loses nothing by lighting another, built not bought, gym streak, your seat is waiting,
   the YOU member card with a crown.
-- Every CTA from the original: mtgtribe.com/group, Join the WhatsApp tribe, @joinmtgtribe on TikTok,
+- Every CTA from the original: mtgtribe.com/group, Join the WhatsApp tribe, @musathegiant on TikTok (MTG's TikTok since 21 Dec 2026; the recorded
+  voice still says "join MTG tribe", the old banned handle, so `inv_timing.py` keeps that caption until the remake records a new line),
   WhatsApp MTG: 072 171 4626, voice note, not financial advice, Crypto Regards MTG, Let's Get This Crypto! 💪
 
 ## Voice fix: "thank you for every step you've taken"

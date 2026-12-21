@@ -427,7 +427,7 @@ def page():
   <li><a href="{('https://mtgtribe.com' if PREVIEW else '')}/group/">{ic('users')}WhatsApp Group</a></li>
   <li><a href="https://t.me/mtgtribe" target="_blank" rel="noopener me">{ic('telegram')}Telegram</a></li>
   <li><a href="https://www.facebook.com/mtgtribe" target="_blank" rel="noopener me">{ic('facebook')}Facebook</a></li>
-  <li><a href="https://www.tiktok.com/@joinmtgtribe" target="_blank" rel="noopener me">{ic('tiktok')}TikTok</a></li>
+  <li><a href="https://www.tiktok.com/@musathegiant" target="_blank" rel="noopener me">{ic('tiktok')}TikTok</a></li>
   <li><a href="https://www.youtube.com/@mtgtribe" target="_blank" rel="noopener me">{ic('youtube')}YouTube</a></li>
  </ul>
  <p class="slog">We learn best when we teach others.</p>
@@ -536,10 +536,10 @@ def jsonld():
     # item (Search Console, 30 Nov 2026: Part 1 and Part 2 still affected after the fix)
     g += [{'@type': 'Person', '@id': SITE + '/altruva/#mtg', 'name': 'MTG', 'alternateName': ['MusaTheGiant', 'Musa the Giant'],
            'jobTitle': 'Your Digital Architect', 'url': 'https://www.musathegiant.com', 'image': SITE + '/assets/tribe/mtg-photo-720.jpg?v=2',
-           'sameAs': ['https://www.musathegiant.com', 'https://www.tiktok.com/@joinmtgtribe', 'https://www.youtube.com/@mtgtribe', 'https://www.facebook.com/mtgtribe']},
+           'sameAs': ['https://www.musathegiant.com', 'https://www.tiktok.com/@musathegiant', 'https://www.youtube.com/@mtgtribe', 'https://www.facebook.com/mtgtribe']},
           {'@type': 'Organization', '@id': SITE + '/#tribe', 'name': 'MTG TRIBE', 'url': SITE + '/',
            'logo': {'@type': 'ImageObject', 'url': SITE + '/assets/icon-512.png', 'width': 512, 'height': 512}, 'founder': mtg,
-           'sameAs': ['https://www.tiktok.com/@joinmtgtribe', 'https://www.youtube.com/@mtgtribe', 'https://t.me/mtgtribe', 'https://www.facebook.com/mtgtribe']}]
+           'sameAs': ['https://www.tiktok.com/@musathegiant', 'https://www.youtube.com/@mtgtribe', 'https://t.me/mtgtribe', 'https://www.facebook.com/mtgtribe']}]
     return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False).replace('</', '<\\/')
 
 def sitemap_url():

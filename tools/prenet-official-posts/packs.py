@@ -41,7 +41,7 @@ for v in V:
     f = '\n'.join(v['facts'])
     yt = (f"{v['line']} Claim your free place:\n\n👉 {P}youtube\n\n{f}\n\n" + (('Chapters:\n\n' + '\n'.join(v['chapters']) + '\n\n') if v['chapters'] else '') +
           f"{v['ask']}\n\nThe full guide, what PRENET is and what it is not:\n\n👉 {G}youtube\n\nJoin my free WhatsApp group for PRENET updates and Zoom trainings:\n\n👉 https://mtgtribe.com/group\n\n"
-          f"Telegram:\n\n👉 https://t.me/mtgtribe\n\nFacebook:\n\n👉 https://www.facebook.com/mtgtribe\n\nTikTok: @joinmtgtribe\n\n"
+          f"Telegram:\n\n👉 https://t.me/mtgtribe\n\nFacebook:\n\n👉 https://www.facebook.com/mtgtribe\n\nTikTok: @musathegiant\n\n"
           f"Official PRENET video, shared by MTG.\n\n{FAIR}\n\n{SIG}\n\n#PRENET #PreLaunch #MTGTribe")
     tt = f"{v['hook']}\n\n{v['line']}\n\n{f}\n\nClaim your free place (link in my bio):\n\n👉 mtgtribe.com/prenet\n\n{v['ask']}\n\n{SIG}\n\n#PRENET #PreLaunch #MTGTribe #BuildYourTeam #SouthAfrica"
     ig = tt.replace('#SouthAfrica', '#Community')

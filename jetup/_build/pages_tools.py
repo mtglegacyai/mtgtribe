@@ -149,7 +149,7 @@ def build_videos():
  </div>
  <div class="rv" style="max-width:980px;margin:0 auto;width:100%" id="sonic-full"><p class="eyebrow" style="margin-bottom:14px">6 · JetUP's own video</p>{laptop('sonicfull', 'Sonic AI, the full picture (2:20)')}<p class="small center" style="margin:8px 0 0">Why gold, how Sonic AI trades, the record month by month, the 70/30 split and how to start. The monthly figures are JetUP's own: check every trade on Myfxbook. Invited by MTG? Use your team's codes in <a href="/jetup/get-started/#part-5">part 5</a>.</p></div>
  <div class="rv" style="max-width:980px;margin:0 auto;width:100%" id="assistant"><p class="eyebrow" style="margin-bottom:14px">7 · JetUP's own video</p>{laptop('assistant', 'Meet your JetUP Assistant, Beta (0:51)')}<p class="small center" style="margin:8px 0 0">The AI helper in your JetUP Dashboard: your progress, your team and your next step. More on the <a href="/jetup/partner-plan/#assistant">Partner Plan</a> page.</p></div>
- <p class="call info rv">{icon('i-info2')}<span>More short explainers are on the way, built from these pages. Follow <a href="{YT}" target="_blank" rel="noopener">YouTube @mtgtribe</a> or <a href="{TT}" target="_blank" rel="noopener">TikTok @joinmtgtribe</a> so the next one finds you first.</span></p>
+ <p class="call info rv">{icon('i-info2')}<span>More short explainers are on the way, built from these pages. Follow <a href="{YT}" target="_blank" rel="noopener">YouTube @mtgtribe</a> or <a href="{TT}" target="_blank" rel="noopener">TikTok @musathegiant</a> so the next one finds you first.</span></p>
 </div></section>
 {tribe_cta()}'''
     return page(path, 'JetUP and TAG Markets Videos: Trainings by MTG | MTG',

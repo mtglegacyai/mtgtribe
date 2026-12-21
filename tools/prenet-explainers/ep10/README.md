@@ -40,5 +40,5 @@ motion prompt), `bash frames.sh avatar.mp4 $B/stage/av 0.04`, `python3 gen_tl.py
 This render's lips ran about one frame later than promo 3's, so the frames start 0.04 s into the render (`frames.sh ... 0.04`): no new render,
 no credits, the voice untouched.
 
-Files (R2 bitcoinwealth-media `downloads/prenet-explainers/`, private copy in prenet-media `explainers/`): PRENET-Promo-4-150000-Final-Phase-9x16.mp4,
--4x5.mp4. The 16:9, thumbnails and posting pack follow MTG's approval.
+Files (R2 bitcoinwealth-media `downloads/prenet-explainers/`, private copy in prenet-media `explainers/`): PRENET-Promo-4-150000-Final-Phase-9x16.mp4, -16x9.mp4,
+-4x5.mp4. Approved by MTG 21 Dec 2026; thumbnails in `thumbs/` (`cover.html`, `shoot.js`), posting pack `POSTING-PACK.txt` (utm_campaign=promo4_150k).

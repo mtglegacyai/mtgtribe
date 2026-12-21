@@ -413,7 +413,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
 - **Standalone copies for other people (MTG, 18 Dec 2026: a friend asked for the page's HTML files via GitHub; "Yes, make the standalone copy with
   his invitation link"):** `python3 parity/_build/standalone.py <slug> [out_dir]` with `parity/_build/copies/<slug>.json` (name, 12 letters or less;
   ref, their parity.club/join?ref= link; whatsapp, digits with country code; optional photo and site) writes a folder that works on any host on its
-  own (default `/home/user/parity-<slug>`, about 503 MB with every video of the page (20 Dec 2026); it becomes its own repository, never part of this one): their link on every
+  own (default `/home/user/parity-<slug>`, about 561 MB with every video of the page and its light cut (21 Dec 2026); it becomes its own repository, never part of this one): their link on every
   Join button, their name and initial or photo, their WhatsApp on every help button, the neutral proof of payment video, a link preview with their
   name, noindex and no structured data, canonical, keywords or sitemap, MTG's code notes removed (terser), a README with the GitHub Pages steps.
   It stops if anything of MTG is left. On phones the top bar shows only their initial or photo where the name would cover the word Parity
@@ -481,6 +481,31 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   initial deposit did not change. **The videos:** only two cover these terms, Your First Week With Parity (Leo: its three cuts) and How To Deposit On
   Parity From Binance (MTG's voice: his cut and the client cut); what they gain is in `tools/parity/NEW-MINIMUMS-2026-12-21.md`. The other eight
   say nothing that changed (the $1,000 to start in Why Now, the compensation plan and the game video is still right).
+- **The audit (MTG, 21 Dec 2026: "audit my parity website ... performs very fast ... all the join parity now CTA buttons must be the same size ... the
+  first join parity now button is bigger than it's supposed to ... If the CTA text ... is going to look better in uppercase ... when they navigate from
+  one to the next, the previous one automatically collapses ... the client template also mirrors exactly what the main website is ... push everything
+  live"; live the same day).** What it set, and what stays:
+  - **One gold Join button, one size, IN CAPITALS** (`.cta` and `--cw` in parity.css): the hero, step 1, the menu, the last card, the video pages and
+    the copies. `min(100vw - 76px, 340px)` wide (314 on a 390 phone), 54 tall. Never size a Join button on its own, never `nowrap` (with a phone's
+    larger text the long one takes a second line). The Watch buttons stay `.mini`.
+  - **Quick Answers open one at a time** (`name="faq"` on every question and parity.js; the tapped question keeps its place).
+  - **Speed:** the search data (JSON-LD) is the last thing in the page, never in the head (it was 59 KB ahead of the first thing a visitor sees); the
+    page's scripts go through terser (`minjs`), the player's styles squeezed (`mincss`); the main page's search data keeps a transcript only for the
+    explainer (each video's own page has its own). **Every video has a light cut** for slow connections (`<name>-lite.mp4`, 480p, about 300 kbps:
+    `python3 tools/parity/lite.py`, then r2media sync; `SLOW_JS` switches the players where the browser reports 2G, 3G or Save-Data). A new or rebuilt
+    video is not finished without its light cut. Moving between the Parity pages loads the next one ahead (`SPEC`) and fades (`@view-transition`).
+  - **Search:** a title tag is 60 characters or less (`st` in watch.py; `title` stays for link previews), a description tag 160 or less (`sd`); the
+    builders stop when one is longer. The main page's footer links every video page (`VIDEO_LINKS` in build.py: add a new video there too). FAQ
+    "How does prediction market arbitrage work?" (Parity's own 41 and 55 cent example).
+  - **Polish:** the menu, the top bar and the bottom bar are solid (the page's words showed through them); a 2px reading line along the top fills as
+    you scroll (`body:before`, scroll-driven, no script); **Up and Down step aside while they would lie on the hero's button and tiles or on any gold
+    Join button** (`html.ud-off`; parity.js on the main page, `UD_JS` on the video pages), still on every long page as his rule says.
+  - **Faces (MTG, the same day: "make the profile pictures a little bit bigger, such that it is easy to see the face, clearly ... the one at the very
+    top ... the one of the CEO ... a profile pic as well next to the WhatsApp link ... the same for my client"):** `face(n)` and `wav(n)` in build.py:
+    his photo 40px in the top bar (it was 28; 36 on phones 380 and under), and with WhatsApp's mark on its corner beside every WhatsApp link (the
+    hero, the menu, the FAQ, the last card); JD Osorio 112px (`JD_IMG`, it was 76). `parity/img/mtg-face-96` and `-192.webp` are a closer crop of
+    `assets/tribe/mtg-photo-720.jpg`. On a copy each face is the client's photo (96 and 192) or their initial (`.pf.ini`); copykit counts them (5).
+  - The checks: `tools/parity/qa/` (README). Results at publishing are in that day's report to MTG.
 - **Parity roadmap watch: keep the page and the videos current as the dates pass (MTG, 19 Dec 2026: "keep all of those in your memory, so that when
   they come and pass, you can automatically update the videos to stay green, to stay relevant, and update the content on my website ... It mustn't talk
   about the events that already came and gone, unless ... referring to them as the moments that were exciting ... you must notify me before you put

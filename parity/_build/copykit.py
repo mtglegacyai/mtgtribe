@@ -82,11 +82,12 @@ def base(mod=None):
         if 'poster' in c: assert os.path.isfile(os.path.join(REPO, c['poster'].lstrip('/'))), f'missing {c["poster"]}'
         mod.VIDEOS[k] = {**mod.VIDEOS[k], **c}
     try:
-        s = mod.page()
+        s = mod.page(readable=True)                                       # the scripts as written: strip_notes() takes the notes out, builders can read the rest
     finally:
         mod.VIDEOS.clear(); mod.VIDEOS.update(keep)
     s = rsub(s, r'<script type="application/ld\+json">.*?</script>\n?', '', flags=re.S)
     s = rsub(s, r'<p class="vids">.*?</p>', '', 1)                        # the video pages are MTG's own: a copy is one page
+    s = rsub(s, r'<script type="speculationrules">.*?</script>\n?', '', 1, flags=re.S)   # and so there is no next page to load ahead
     # the menu's first tile opens MTG's video dashboard on his page; on a copy it plays the explainer, as it did before 21 Dec 2026
     s = sub(s, '<a class="dt" href="/parity/videos/" style="--i:0">', '<button class="dt" type="button" data-watch style="--i:0">', 1)
     s = rsub(s, r'(<button class="dt" type="button" data-watch style="--i:0">.*?<span>)Watch The Videos(</span>)</a>', r'\1Watch The Video\2</button>', 1, flags=re.S)
@@ -96,6 +97,12 @@ def base(mod=None):
         s = s.replace(a, b)
     _BASE = strip_notes(s)
     return _BASE
+
+
+def squeeze(s, mod):
+    """a hosted copy is as fast as MTG's page (21 Dec 2026): its long scripts go through the same terser pass as his (build.minjs).
+    A standalone copy stays readable: its builder may edit it."""
+    return re.sub(r'<script>(.*?)</script>', lambda m: '<script>' + (mod.minjs(m.group(1)) if len(m.group(1)) > 1000 else m.group(1)) + '</script>', s, flags=re.S)
 
 
 def load(cfg_path):
@@ -145,9 +152,14 @@ def personalise(s, c, mode):
         s = rsub(s, r'/assets/video-return\.js\?v=\w+', 'assets/video-return.js', 1)
         s = rsub(s, r'/assets/updown\.js\?v=\w+', 'assets/updown.js', 1)
     # ---- their name, photo or initial, and WhatsApp
-    face = (f'<img src="{"photo-96.webp" if hosted else "img/inviter-96.webp"}" width="28" height="28" alt="">' if c['photo']
-            else f'<span class="ini" aria-hidden="true">{html.escape(c["name"][0].upper())}</span>')
-    s = rsub(s, r'<img src="[^"]*mtg-face-96\.webp\?v=\w+" width="28" height="28" alt="">', face, 1)
+    # every face on the page (the top bar and beside each WhatsApp link: build.face) is theirs: their photo, or their initial
+    p96, p192 = ('photo-96.webp', 'photo-192.webp') if hosted else ('img/inviter-96.webp', 'img/inviter-192.webp')
+    def theirs(m):
+        n, lazy = m.group(1), ' loading="lazy"' if 'loading="lazy"' in m.group(0) else ''
+        if c['photo']:
+            return f'<img class="pf" src="{p96}" srcset="{p96} 96w, {p192} 192w" sizes="{n}px" width="{n}" height="{n}"{lazy} decoding="async" alt="">'
+        return f'<span class="pf ini" aria-hidden="true">{html.escape(c["name"][0].upper())}</span>'
+    s = rsub(s, r'<img class="pf" src="[^"]*mtg-face-96\.webp[^>]*? width="(\d+)" height="\d+"[^>]*>', theirs, 5)
     s = sub(s, '<span class="it">Invited By </span><b>MTG</b>', f'<span class="it">Invited By </span><b>{N}</b>', 1)
     s = rsub(s, r'https://wa\.me/' + MTG_WA + r'\?text=[^"\']*', WA.replace('\\', '\\\\'))
     for old, new, n in [
@@ -165,10 +177,7 @@ def personalise(s, c, mode):
             ('<p class="mtg">MTG 👑 | Your Digital Architect</p>', f'<p class="mtg">{N}</p>', 1)]:
         s = sub(s, old, new, n)
     s = sub(s, MTG_REF, c['ref'])
-    # their initial, styled like MTG's photo ring
-    s = s.replace('.inv img{', '.inv .ini{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;'
-                  'background:linear-gradient(180deg,#ffe08a,#e9b04a);color:#1d1400;font:800 .82rem/1 var(--font);box-shadow:0 0 0 2px var(--gold)}.inv img{', 1)
-    s = sub(s, '.inv img{width:26px;height:26px}', '.inv img,.inv .ini{width:26px;height:26px}', 1)
+    # (their initial is styled by the page's own .pf.ini rule since 21 Dec 2026)
     s = sub(s, '.mk{width:34px;height:34px}', '.mk{flex:none;width:34px;height:34px}', 1)  # a name longer than MTG's must not squeeze the logo
     return re.sub(r'\n{3,}', '\n\n', s)
 
@@ -224,8 +233,10 @@ def og(c, out_path, label):
 
 
 def photo(c, out_path):
-    im = ImageOps.fit(Image.open(c['photo']).convert('RGB'), (96, 96), Image.LANCZOS)
-    im.save(out_path, 'WEBP', quality=84, method=6)
+    """their photo, round on the page: out_path (name-96.webp) and its sharper twin (name-192.webp) for the bigger faces of 21 Dec 2026"""
+    assert out_path.endswith('-96.webp')
+    for n, p in ((96, out_path), (192, out_path[:-len('-96.webp')] + '-192.webp')):
+        ImageOps.fit(Image.open(c['photo']).convert('RGB'), (n, n), Image.LANCZOS).save(p, 'WEBP', quality=86, method=6)
 
 
 def manifest(out_path, prefix):
@@ -274,7 +285,9 @@ def build_client(cfg_path, srv=None, mod=None):
     c = load(cfg_path)
     assert SLUG_RX.fullmatch(c['slug']) and c['slug'] not in RESERVED, f'{c["slug"]}: letters and numbers only, 3 to 24, not {sorted(RESERVED)}'
     out = os.path.join(REPO, 'parity', c['slug']); os.makedirs(out, exist_ok=True)
-    s = personalise(base(mod), c, 'hosted')
+    if mod is None:
+        import build as mod
+    s = squeeze(personalise(base(mod), c, 'hosted'), mod)
     own = srv is None
     srv = srv or serve()
     try:
@@ -282,7 +295,9 @@ def build_client(cfg_path, srv=None, mod=None):
     finally:
         if own: srv.shutdown()
     if c['photo']: photo(c, os.path.join(out, 'photo-96.webp'))
-    elif os.path.exists(os.path.join(out, 'photo-96.webp')): os.remove(os.path.join(out, 'photo-96.webp'))
+    else:
+        for f in ('photo-96.webp', 'photo-192.webp'):
+            if os.path.exists(os.path.join(out, f)): os.remove(os.path.join(out, f))
     manifest(os.path.join(out, 'manifest.webmanifest'), '/parity/')
     og(c, os.path.join(out, 'og.jpg'), 'Join Parity Today')
     bad = check(os.path.join(out, 'index.html'), True, c['slug'])

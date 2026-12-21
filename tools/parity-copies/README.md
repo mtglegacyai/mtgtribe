@@ -19,6 +19,16 @@ icons, emojis ... Just remove my personal branding, my links, and all that."
 - **Every video on the page is either clean or has a copy cut** (`CLEAN` and `COPY` in `parity/_build/build.py`). Clean: nothing of MTG in it
   (Parity's explainer, Why Now, Not Crypto Trading, Your First Week). Copy cut: the version the clients play. A new video on MTG's page that is in
   neither stops the copies from building, with a message saying which video needs its copy cut: nothing can reach a client with MTG's branding.
+- **The client's face is everywhere MTG's is (21 Dec 2026).** MTG's page shows his photo in the top bar (40 pixels) and beside every WhatsApp
+  link (the hero, the menu, the FAQ, the last card), with WhatsApp's mark on its corner: `face()` and `wav()` in build.py. On a copy every one of
+  them is the client's photo (`photo-96.webp` and `photo-192.webp`, made from their picture) or their initial in a gold circle. copykit counts
+  them (5 today) and stops when the number changes: a new face on MTG's page means that count goes up.
+- **Slow connections (21 Dec 2026).** Every video has a light cut, `<name>-lite.mp4` (480p, about 300 kbps), made by `python3 tools/parity/lite.py`
+  for MTG's videos and for every copy cut alike; where a visitor's browser reports a slow connection or Save-Data the players play it. A copy cut
+  has its own light cut under its own name, so a copy can never play MTG's. After a new or rebuilt video: `python3 tools/parity/lite.py`, then
+  `python3 tools/media/r2media.py sync`, then build.
+- **Speed.** MTG's page and the hosted copies carry their scripts squeezed (terser, `build.minjs`); the copies are first built readable
+  (`page(readable=True)`), a standalone copy stays readable because its builder may edit it.
 - **The own-hosting export** (`python3 parity/_build/standalone.py <slug> [folder]`, `parity/_build/copies/<slug>.json`) is the same template in
   a folder that works on any host, every picture and video inside. It is a snapshot: make it again after MTG's page changes.
 
@@ -67,10 +77,11 @@ The form opens WhatsApp to MTG with the client's name, Parity invitation link, W
    ```json
    {"name": "Anne", "ref": "https://parity.club/join?ref=THEIRCODE", "whatsapp": "27821234567", "photo": "photos/anne.jpg", "team": "Anne"}
    ```
-   `photo` is optional (a square picture works best), kept in `parity/_build/clients/photos/` (never on the website itself); without it, their
+   `photo` is optional (a square picture works best, 192 pixels or more, the face filling most of it: it shows at 40 to 44 pixels), kept in `parity/_build/clients/photos/` (never on the website itself); without it, their
    initial shows in a gold circle. `name` is 12 letters or less (it sits in the top bar; the builder hides it on screens too narrow for it).
 2. `python3 parity/_build/build.py`: MTG's page, then every client copy. It prints each copy and stops if anything of MTG is left.
-3. Check the copy (phone width, Join and WhatsApp buttons), merge main, PR, merge, check `https://mtgtribe.com/parity/<slug>/` live.
+3. Check the copy (phone width, Join and WhatsApp buttons; `PAGE=/parity/<slug>/ node tools/parity/qa/buttons-fit.js` and `faq.js` with a
+   local server on port 8765), merge main, PR, merge, check `https://mtgtribe.com/parity/<slug>/` live.
 4. Give MTG the link and a short message for the client.
 
 A demo client starts with `_` (`clients/_thandi.json`): built only with `PARITY_COPY_DEMO=1`, for the private preview, never published.

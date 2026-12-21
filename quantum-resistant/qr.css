@@ -248,6 +248,7 @@ main{max-width:1180px;margin:0 auto;padding:22px var(--gut) 10px;display:grid;ga
 .tbl td{overflow-wrap:anywhere}
 .tbl td:first-child a{text-decoration:none}
 .tbl .pill{margin:0;white-space:normal;text-align:left}
+.tbl td .pill{justify-self:start;align-self:start}
 .lp.live{color:var(--ink);font-weight:800}
 @media(max-width:700px){.tbl td[data-l]{display:grid;grid-template-columns:104px minmax(0,1fr);justify-content:initial;gap:10px}}
 .rung .who span{font-size:14px}

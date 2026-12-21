@@ -138,7 +138,7 @@ def mmss(s): return f'{s // 60}:{s % 60:02d}'
 
 WCSS = """
 .appbar:before{opacity:1}
-.wv{width:min(100% - 32px,900px);margin:0 auto;padding:8px 0 30px}
+.wv{width:min(100% - 32px,var(--col));margin:0 auto;padding:22px 0 30px}
 .crumb{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none;font-size:.8rem;color:var(--muted)}
 .crumb li+li::before{content:"\\203A";margin-right:6px;color:var(--muted)}
 .crumb a{color:var(--soft);text-decoration:none}.crumb a:hover{color:#fff}
@@ -155,19 +155,18 @@ WCSS = """
 .wv .faq{margin-top:12px}
 .tx{white-space:pre-line}
 .wv .end{margin-top:26px}
-.mv{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:12px 0 0;padding:0;list-style:none}
+.mv{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0 0;padding:0;list-style:none}
 .mv a{display:flex;gap:12px;align-items:center;height:100%;padding:10px;border-radius:16px;text-decoration:none;color:#fff;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line)}
 .mv a:hover{background:rgba(255,255,255,.07)}
 .mv img{flex:none;width:96px;height:54px;border-radius:9px;object-fit:cover}
 .mv b{display:block;font-size:.92rem;line-height:1.3}.mv span{display:block;margin-top:3px;font-size:.78rem;color:var(--muted)}
 .wv .back{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:var(--soft);font-weight:700}
 .hubl{display:grid;gap:14px;margin:18px 0 0;padding:0;list-style:none}
-.hubl a{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:16px;align-items:center;padding:12px;border-radius:18px;text-decoration:none;color:#fff;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line)}
+.hubl a{display:grid;grid-template-columns:1fr;gap:16px;align-items:center;padding:12px;border-radius:18px;text-decoration:none;color:#fff;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line)}
 .hubl a:hover{background:rgba(255,255,255,.07)}
 .hubl img{width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;object-fit:cover}
 .hubl h2{margin:0;max-width:none;font-size:1.08rem;line-height:1.3;text-align:left}.hubl p{margin:6px 0 0;font-size:.88rem;line-height:1.5;color:var(--soft)}
 .hubl .du{display:inline-block;margin-top:8px;font:800 .72rem/1 var(--mono);letter-spacing:.1em;color:var(--gold)}
-@media (max-width:620px){.hubl a{grid-template-columns:1fr}}
 .vd-hero{margin:16px 0 0;padding:22px 18px 20px;border-radius:26px;background:radial-gradient(120% 90% at 0% 0%,rgba(233,189,102,.12),transparent 55%),
  linear-gradient(160deg,rgba(20,56,68,.78),rgba(7,24,33,.9));box-shadow:inset 0 0 0 1px var(--line),0 24px 60px rgba(0,0,0,.35)}
 .vd-hero .eb{justify-content:flex-start;margin:0}
@@ -198,7 +197,7 @@ WCSS = """
 .vd-gh .n{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:15px;font:800 1rem/1 var(--mono);color:#1d1400;background:linear-gradient(180deg,#f6d48c,var(--gold))}
 .wv .vd-gh h2{margin:0;font-size:1.32rem;line-height:1.2;text-align:left;max-width:none}
 .vd-gh p{margin:4px 0 0;font-size:.92rem;line-height:1.45;color:var(--soft)}
-.vd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px;margin:16px 0 0;padding:0;list-style:none}
+.vd-grid{display:grid;grid-template-columns:1fr;gap:16px;margin:16px 0 0;padding:0;list-style:none}
 .vd-card{position:relative;display:flex;flex-direction:column;padding:12px 12px 14px;border-radius:22px;background:rgba(255,255,255,.035);
  box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .35s ease,background .35s ease}
 .vd-card .pl{margin:0}
@@ -222,8 +221,7 @@ WCSS = """
 .vd-done .ic{width:16px;height:16px}
 .vd-card.seen .pl-scr img{filter:saturate(.75) brightness(.86)}
 @media (max-width:420px){.vd-stats b{font-size:1.4rem}.vd-hero{padding:18px 14px}}
-.wv:has(.vd-hero){width:min(100% - 32px,1180px)}
-@media (min-width:900px){.vd-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:28px;align-items:center;padding:28px 30px}.vd-hero>.eb,.vd-hero>h1,.vd-hero>.wl{grid-column:1}.vd-hero>.vd-stats{grid-column:2;grid-row:1/3;margin:0}.vd-hero>.vd-prog{grid-column:2;grid-row:3/5;margin:12px 0 0}.vd-hero h1{font-size:2.6rem}.vd-grid{gap:18px}}
+@media (min-width:760px){.vd-hero{padding:28px 30px}.vd-grid{gap:18px}.vd-card{padding:16px 16px 18px}}
 """
 
 SEEK = """(function(){var d=document,m=d.querySelector('#v-main .vplay');if(!m)return;
@@ -248,7 +246,7 @@ def write_all(B):
           'image': {'@type': 'ImageObject', 'url': B.SITE + '/parity/img/parity-arbitrage-founder-ceo-jd-osorio.jpg', 'width': 512, 'height': 512,
                     'caption': 'JD Osorio, founder and CEO of Parity Arbitrage'}}
 
-    def cover_img(k, sizes='(max-width:980px) 92vw, 760px', eager=True, alt=None):
+    def cover_img(k, sizes='(max-width:760px) 92vw, 720px', eager=True, alt=None):
         v = B.VIDEOS[k]
         pat = v['cover'] if k == 'game' else B.COVER if k == 'explainer' else '/parity/img/' + ART[k]['cover'] + '-{}.webp'
         s = [pat.format(w) for w in (640, 768, 960, 1280)]
@@ -388,7 +386,7 @@ def write_all(B):
         cards = []
         for k in keys:
             v = B.VIDEOS[k]; title, line, tag = CARD[k]; cards_n += 1; secs += v['sec']
-            im, c1280 = cover_img(k, '(max-width:700px) 92vw, 420px', cards_n <= 2, f'{title}: the video cover')
+            im, c1280 = cover_img(k, '(max-width:760px) 92vw, 690px', cards_n <= 2, f'{title}: the video cover')
             if v['o'] == 'v': dv[k] = {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': 'v', 's': B.MEDIA + v['file'], 'h': B.MEDIA + v['hd'], 'p': a(B.poster(v))}
             else: dv[k] = {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': 'h', 's': B.MEDIA + v['file'], 'h': B.MEDIA + v['hd'], 'p': a(c1280)}
             if v['o'] == 'v':       # a vertical video: its cover opens the pop-up phone (MTG, 17 Nov 2026)

@@ -31,7 +31,7 @@ WA = 'https://wa.me/' + WA_NUM + '?text=' + urllib.parse.quote("Hi MTG, I'm on y
 LOCAL = os.environ.get('PARITY_LOCAL') == '1'
 MEDIA = '/parity/media/' if LOCAL else 'https://media.mtgtribe.com/parity/media/'
 PUBLISHED = '2026-12-15'
-MODIFIED = '2026-12-20'
+MODIFIED = '2026-12-21'
 UPLOADED = '2026-12-15T09:00:00+02:00'
 PRIVACY = 'https://www.musathegiant.com/privacy-policy.html'
 MIN = '$1,000'                                             # MTG: "the minimum to get started with Parity is $1,000"
@@ -40,6 +40,12 @@ MIN = '$1,000'                                             # MTG: "the minimum t
 # Commission eligibility (MTG, 17 Dec 2026, Parity's notice "PARITY | READY WHEN YOU ARE."): commissions from your personal referral link need a
 # minimum TRADING BALANCE of $1,000 in your own Parity account; registering and sharing the link alone does not qualify. Section #eligible, FAQ.
 ELIG = '$1,000'
+# More flexibility (MTG, 21 Dec 2026, Parity's notice "PARITY | MORE FLEXIBILITY." on its Telegram channel, with its flyer): existing funded
+# members can make ADDITIONAL deposits from $250 (the initial deposit stays $1,000), and the minimum withdrawal is $20 "across all withdrawal
+# categories" (so commissions too: the page said "no minimum" on commission withdrawals before). "Both changes are now live."
+# ADD_MIN and WD_MIN feed the terms (the two tiles marked New), step 3, the FAQ, the HowTo, the abstract and llms.txt.
+ADD_MIN = '$250'
+WD_MIN = '$20'
 # Parity's "Everybody sees the game" card for section 01 (18 Dec 2026; MTG: "Put the Everybody Sees The Game card live", the same day).
 # False takes it off the page.
 GAME_CARD = True
@@ -340,7 +346,7 @@ def bar(left, dur):
 def hero_video():
     v = VIDEOS['explainer']
     s640, s768, s960, s1280 = (COVER.format(w) for w in (640, 768, 960, 1280))
-    img = (f'<img src="{a(s640)}" srcset="{a(s640)} 640w, {a(s768)} 768w, {a(s960)} 960w, {a(s1280)} 1280w" sizes="(max-width:980px) 92vw, 600px" width="1280" height="720" '
+    img = (f'<img src="{a(s640)}" srcset="{a(s640)} 640w, {a(s768)} 768w, {a(s960)} 960w, {a(s1280)} 1280w" sizes="(max-width:660px) 92vw, 620px" width="1280" height="720" '
            'loading="eager" fetchpriority="high" decoding="async" alt="Parity Arbitrage explained: same event, two prices. Platform A YES 41 cents, Platform B NO 55 cents, together 96 cents, pays $1.00, the gap is 4 cents">')
     btn = (f'<button type="button" class="vplay pulse" data-code="explainer" data-src="{MEDIA}{v["file"]}" data-src-hd="{MEDIA}{v["hd"]}" '
            f'aria-label="{esc("Play: " + v["t"] + " (" + v["d"] + ")")}"><span class="pbtn">{ic("pf")}</span></button>')
@@ -350,7 +356,7 @@ def hero_video():
 def game_video():
     v = VIDEOS['game']
     s640, s768, s960, s1280 = (v['cover'].format(w) for w in (640, 768, 960, 1280))
-    img = (f'<img src="{a(s640)}" srcset="{a(s640)} 640w, {a(s768)} 768w, {a(s960)} 960w, {a(s1280)} 1280w" sizes="(max-width:980px) 92vw, 700px" width="1280" height="720" '
+    img = (f'<img src="{a(s640)}" srcset="{a(s640)} 640w, {a(s768)} 768w, {a(s960)} 960w, {a(s1280)} 1280w" sizes="(max-width:700px) 86vw, 620px" width="1280" height="720" '
            'loading="lazy" decoding="async" alt="Everybody sees the game, not everybody sees the market: the ball frozen over the rim at 0.0, '
            'Papi with his popcorn, YES 41 cents and NO 55 cents, together 96 cents, pays $1.00">')
     btn = (f'<button type="button" class="vplay pulse" data-play="game" '   # vertical: the laptop cover opens the pop-up phone (standing rule, 17 Nov 2026)
@@ -380,12 +386,14 @@ TAPE = [('S&amp;P 500 &gt; 7,400', '47&cent;', 'up', '0.8'), ('NBA FINALS · GAM
 
 # The terms, up front (MTG, 15 Dec 2026: "make my page more compelling, more clearer ... optimised for conversions and rankings", from Parity's
 # program materials in his screenshots). Never the program's daily payout range (1.2% to 2.3%): a return figure, like the ROI.
+# A fourth value 'new' puts the small gold New badge on a tile (the two terms Parity changed on 21 Dec 2026).
 TERMS = [('gift', 'Free Account', 'No joining fee and no monthly fee. Creating your account costs nothing.'),
          ('wallet', 'USDT Or USDC', 'Deposit on ERC20 or BEP20, with no deposit fee.'),
-         ('trend', f'{MIN} For Now', f'The minimum is expected to rise to {RISE}.'),
-         ('clock', 'Withdrawals In Up To 48 Hours', 'A 1% fee on every withdrawal.'),
+         ('trend', f'{MIN} To Start, For Now', f'Your first deposit. The minimum is expected to rise to {RISE}.'),
+         ('plus', f'Add More From {ADD_MIN}', f'Already funded? Additional deposits now start at {ADD_MIN}.', 'new'),
+         ('clock', f'Withdraw From {WD_MIN}', f'The minimum withdrawal is {WD_MIN}, in every withdrawal category. Processed in up to 48 hours, with a 1% fee.', 'new'),
          ('hourglass', 'A 90-Day Hold', 'From each deposit. Taking trading funds out early costs an extra 5% (6% in total); after 90 days, no early charge.'),
-         ('coins', 'Commissions Any Time', 'No 90-day rule and no minimum on commission withdrawals.')]
+         ('coins', 'Commissions Any Time', f'No 90-day rule on commissions. The {WD_MIN} minimum withdrawal applies.')]
 # This is not crypto trading (the same screenshots, in our own words)
 VS_NO = ['You bet on direction: up or down, you are guessing.', 'One bad headline can put your position underwater.',
          'You stay glued to charts, news and hype.', 'Emotions run the account: fear sells low, greed buys high.']
@@ -445,7 +453,10 @@ FAQ = [
   "or profits. More activity can create more price differences between platforms: the gaps Parity is built to find."),
  ('How much do I need to start?',
   f"{MIN} today. That is the minimum to get started with Parity during launch, and {ELIG} is also the trading balance Parity asks you to keep in "
-  f"your own account to qualify for commissions. Parity's materials say the minimum is expected to rise to {RISE} (no date yet), so starting now means starting at {MIN}."),
+  f"your own account to qualify for commissions. Parity's materials say the minimum is expected to rise to {RISE} (no date yet), so starting now means starting at {MIN}. Already funded? Additional deposits start at {ADD_MIN}."),
+ ('What are the minimum deposit and withdrawal amounts?',
+  f"Your first deposit: {MIN}. Additional deposits, once your account is funded: from {ADD_MIN}. Withdrawals: from {WD_MIN}, in every withdrawal "
+  f"category. Parity announced the {ADD_MIN} and {WD_MIN} minimums in its \"More Flexibility\" notice in December 2026, and may change its terms."),
  ('Do I earn commissions just by sharing my link?',
   f"Not on its own. To qualify for commissions generated through your personal referral link, Parity asks you to keep a minimum trading balance "
   f"of {ELIG} in your own Parity account. Registering and sharing your link does not make you eligible by itself. Registered but not funded yet, or "
@@ -455,9 +466,10 @@ FAQ = [
   f"Creating your account is free (no joining fee, no monthly fee). Then turn on 2FA, tap Funds in your dashboard and deposit ({MIN} to start), then submit your proof of payment."),
  ('How do deposits and withdrawals work?',
   "Deposit USDT or USDC on ERC20 or BEP20, with no deposit fee, under Funds in your dashboard. Then submit your proof of payment on the same page: "
-  "fill in Amount sent / to send and your Transaction hash, and tap Submit payment for verification. Withdrawals are processed in up to 48 hours, with a 1% fee. Each deposit has a "
+  f"fill in Amount sent / to send and your Transaction hash, and tap Submit payment for verification. Your first deposit is {MIN} or more; once you are funded, "
+  f"additional deposits start at {ADD_MIN}. The minimum withdrawal is {WD_MIN}, in every withdrawal category. Withdrawals are processed in up to 48 hours, with a 1% fee. Each deposit has a "
   "90-day hold: taking trading funds out in that window costs an extra 5% (6% in total), and after 90 days there is no early charge. "
-  "Commissions can be withdrawn any time, with no minimum."),
+  f"Commissions can be withdrawn any time, from {WD_MIN}."),
  ('How do I submit my proof of payment?', PROOF_TEXT),
  ('When will my deposit show, and when does it start trading?',
   "Deposits sent before 7 PM Panama time are generally posted to your dashboard the same day; after 7 PM, typically the next day. Posting can take "
@@ -537,7 +549,7 @@ def page():
                      + ''.join(f'<li class="{k or "off"}" style="--d:{i}"><span class="dn">{d}</span><span class="dx">{esc(x) if x else "&nbsp;"}</span></li>'
                                if k else f'<li class="off" aria-hidden="true"><span class="dn">{d}</span></li>' for i, (d, k, x) in enumerate(days))
                      + '</ol></div>' for r, (lab, sub, days) in enumerate(TIMING))
-    terms = ''.join(f'<li>{ic(i)}<span><b>{esc(t)}</b>{esc(x)}</span></li>' for i, t, x in TERMS)
+    terms = ''.join(f'<li{" class=\"nw\"" if nw else ""}>{ic(i)}<span><b>{esc(t)}{"<em>New</em>" if nw else ""}</b>{esc(x)}</span></li>' for i, t, x, *nw in TERMS)
     levels = ''.join(f'<li class="l{n}"><span class="lnum">{n}</span><span class="lt"><b>Level {n}</b><span>{esc(who)}</span></span>'
                      f'<b class="lpc" data-to="{v}" data-suf="%">{pc}</b><span class="lb" aria-hidden="true"><i style="--w:{v / 9 * 100:.1f}%"></i></span></li>'
                      for n, pc, v, who in LEVELS)
@@ -571,7 +583,7 @@ def page():
 <main id="main">
 <section class="hero" id="top">
  <p class="tag"><i aria-hidden="true"></i>Pre-Launch · By Invitation</p>
- <h1><span class="sr">Parity Arbitrage: </span>Same Event.<br>Two Prices. <span class="g">Parity Finds The Gap.</span></h1>
+ <h1><span class="sr">Parity Arbitrage: </span>Same Event. <br>Two Prices. <span class="g">Parity Finds The Gap.</span></h1>
  <p class="lead">Prediction markets can price the same event differently. Parity's AI is built to spot that gap before it closes. <b>See how in 2&nbsp;minutes.</b></p>
  <div class="vidbox">{hero_video()}</div>
  <div class="act">
@@ -679,7 +691,7 @@ def page():
    <a class="mini" {R}>Join Parity Now{NT} {ic('arrow')}</a></div></li>
   <li class="rv"><span class="n">2</span><div><p class="t">Turn On 2FA</p><p>Two-factor authentication protects your withdrawals. It takes a minute with Google Authenticator.</p>
    <button type="button" class="mini ghost" data-play="twofa">{ic('pf')}Watch How ({VIDEOS['twofa']['d']})</button></div></li>
-  <li class="rv big"><span class="n">3</span><div><p class="t">Add Funds: <span class="g">{MIN} To Start</span></p><p>In your dashboard, tap <b>Funds</b>: USDT or USDC on ERC20 or BEP20, no deposit fee. {MIN} is today's minimum, and a {ELIG} trading balance is what qualifies you for commissions. It is expected to rise to <b>{RISE}</b>, so now is the time to start.</p>
+  <li class="rv big"><span class="n">3</span><div><p class="t">Add Funds: <span class="g">{MIN} To Start</span></p><p>In your dashboard, tap <b>Funds</b>: USDT or USDC on ERC20 or BEP20, no deposit fee. {MIN} is today's minimum, and a {ELIG} trading balance is what qualifies you for commissions. It is expected to rise to <b>{RISE}</b>, so now is the time to start. Already funded? Add more from <b>{ADD_MIN}</b>.</p>
    <button type="button" class="mini ghost" data-play="deposit">{ic('pf')}Watch My Real Deposit ({VIDEOS['deposit']['d']})</button></div>
    <div class="proof" id="proof">
     <p class="pt">{ic('receipt')}<span>Then Submit Your Proof Of Payment <span class="must">Must Do</span></span></p>
@@ -807,7 +819,7 @@ def page():
 <link rel="apple-touch-icon" href="/parity/img/app-apple-180.png">
 <link rel="preload" href="{a('/prenet/fonts/manrope-latin.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://media.mtgtribe.com">
-<link rel="preload" as="image" fetchpriority="high" href="{a(COVER.format(640))}" imagesrcset="{a(COVER.format(640))} 640w, {a(COVER.format(768))} 768w, {a(COVER.format(960))} 960w, {a(COVER.format(1280))} 1280w" imagesizes="(max-width:980px) 92vw, 600px">
+<link rel="preload" as="image" fetchpriority="high" href="{a(COVER.format(640))}" imagesrcset="{a(COVER.format(640))} 640w, {a(COVER.format(768))} 768w, {a(COVER.format(960))} 960w, {a(COVER.format(1280))} 1280w" imagesizes="(max-width:660px) 92vw, 620px">
 <style>{PLAYER_CSS}</style>
 <script>if(location.protocol==='http:'&&location.hostname==='mtgtribe.com')location.replace('https:'+location.href.slice(5));if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('js');</script>
 <style>@font-face{{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url({a('/prenet/fonts/manrope-latin.woff2')}) format('woff2')}}{css}</style>
@@ -839,7 +851,7 @@ def jsonld():
     wiki = lambda t: 'https://en.wikipedia.org/wiki/' + t
     steps = [('Tap Join Parity Now', "Parity joins by personal invitation. MTG's link is your invitation: create your Parity account in a few minutes."),
              ('Turn On 2FA', 'Two-factor authentication protects your withdrawals. It takes a minute with Google Authenticator; MTG\'s step-by-step video shows every tap.'),
-             (f'Add Funds: {MIN} To Start', f'In your Parity dashboard, tap Funds and deposit USDT or USDC (ERC20 or BEP20, no deposit fee). Then submit your proof of payment. {PROOF_TEXT} {MIN} is the minimum to get started today, and keeping a {ELIG} trading balance in your own account is what qualifies you for commissions from your referral link. The minimum is expected to rise to {RISE}.')]
+             (f'Add Funds: {MIN} To Start', f'In your Parity dashboard, tap Funds and deposit USDT or USDC (ERC20 or BEP20, no deposit fee). Then submit your proof of payment. {PROOF_TEXT} {MIN} is the minimum to get started today, and keeping a {ELIG} trading balance in your own account is what qualifies you for commissions from your referral link. The minimum is expected to rise to {RISE}. Once funded, additional deposits start at {ADD_MIN}.')]
     g = [
      {'@type': 'WebPage', '@id': URL + '#webpage', 'url': URL, 'name': TITLE, 'headline': 'Same Event. Two Prices. Parity Finds The Gap.',
       'description': DESC, 'keywords': ', '.join(KEYWORDS), 'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#website'},
@@ -851,7 +863,7 @@ def jsonld():
                    f"opportunity is checked for trading costs, liquidity, settlement rules and execution risk. The minimum to start is {MIN}, expected to rise to {RISE}. "
                    "Building a team is optional; the compensation plan pays referral bonuses daily on 3 levels (9%, 4% and 2% of the referrals' daily income), "
                    f"and commissions from a member's personal referral link need a minimum trading balance of {ELIG} in their own account (registering and sharing the link alone does not qualify). Terms: creating an account is free (no joining or monthly fee); deposits in USDT or USDC "
-                   "on ERC20 or BEP20 with no deposit fee; withdrawals in up to 48 hours with a 1% fee; a 90-day hold on each deposit (an extra 5% for early "
+                   "on ERC20 or BEP20 with no deposit fee; additional deposits for funded members from " + ADD_MIN + "; withdrawals from " + WD_MIN + " in every withdrawal category, in up to 48 hours with a 1% fee; a 90-day hold on each deposit (an extra 5% for early "
                    "withdrawal of trading funds, 6% in total); commissions can be withdrawn any time. Timing: funds trade the day after they are posted to the dashboard, and results are reported the day after that; new deposits sent before 7 PM Panama time (UTC-5) are generally posted the same day, after the cutoff typically the next day. Parity joins "
                    "by personal invitation and is in pre-launch until about 15 February 2027. Trading and arbitrage involve risk; returns are not guaranteed."),
       'about': [parity, {'@type': 'Thing', 'name': 'Prediction market', 'sameAs': wiki('Prediction_market')},

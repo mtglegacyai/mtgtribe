@@ -437,6 +437,16 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   without his name, We learn best, It pays and the pops kept, a popping end card with no signature, address or socials: proof of payment 2:04,
   2FA 2:28 (`parity-arbitrage-{proof-of-payment,2fa-setup}-client*.mp4`). Leo's explainers keep their neutral cuts. `standalone.py` is the same
   template as a folder for any host (a snapshot). Demo `clients/_thandi.json` builds only with `PARITY_COPY_DEMO=1` (private preview, never live).
+- **The video dashboard, mtgtribe.com/parity/videos (MTG, 21 Dec 2026: "The pull-down menu has a button that says 'Watch the video' I want that button
+  to link to a clean video dashboard ... list all the videos ... Go ahead and craft, design, build, and publish"; live the same day):** the old video list at
+  /parity/videos/ became the dashboard (`GROUPS` and `CARD` in `parity/_build/watch.py`): a hero with the counts (videos, minutes, step-by-step) and the
+  visitor's own progress ("3 of 10 watched", a gold Start Here / Up Next button; kept in their browser only, localStorage `parity-videos-watched`,
+  Start over clears it), filter buttons, then 01 Understand Parity (explainer, prediction markets, not crypto trading, the game, why now, first week),
+  02 Step By Step (2FA, deposit, proof of payment, in the order you do them), 03 For Builders (the plan). Every card: its laptop cover, number, type,
+  length, one line, Watch (plays right there: the pop-up phone; the wide explainer in its own laptop, in place) and Key Moments & Transcript (its own page). A video
+  watched to 90% or the end is ticked Watched and the next one is marked Up Next. Three columns on wide screens. The menu's first tile is now "Watch
+  The Videos" and opens it; **client copies keep "Watch The Video" playing the explainer** (`copykit.base()`), since the dashboard is MTG's own.
+  A new video goes into `GROUPS` and `CARD` too (an assert stops the build if a video is missing).
 - **Parity roadmap watch: keep the page and the videos current as the dates pass (MTG, 19 Dec 2026: "keep all of those in your memory, so that when
   they come and pass, you can automatically update the videos to stay green, to stay relevant, and update the content on my website ... It mustn't talk
   about the events that already came and gone, unless ... referring to them as the moments that were exciting ... you must notify me before you put

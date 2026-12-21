@@ -136,7 +136,9 @@ def lite_attr(f): return f' data-src-lite="{lite(f)}"' if lite(f) else ''
 # number, next to the WhatsApp link ... the person who's going to contact me on WhatsApp to already have a picture of ... how do I look. So that
 # is going to be the same for my client as well ... that connection between the visitor and the image on the page").
 # face(n): his photo, n pixels round (parity/img/mtg-face-96 and -192.webp: a closer crop of assets/tribe/mtg-photo-720.jpg, box 147,0,577,430).
-# wav(n): the same photo with the green WhatsApp mark on its corner, for every WhatsApp link (the hero, the menu, the FAQ, the last card).
+# wav(n): the same photo with the green WhatsApp mark on its corner, for EVERY WhatsApp link: the hero, the menu, "Stuck on a step?" under the
+# 3 steps (missed on the first day; MTG, 21 Dec 2026: "you forgot to put my profile picture on the MTG is one message away WhatsApp link"), the
+# FAQ and the last card. A new WhatsApp link is written with wav(), never with the bare icon: the build stops when one is not (page()).
 # On a copy, copykit.py puts the client's own photo (or their initial, .pf.ini) in every one of them: never write the <img> by hand.
 def face(n, lazy=False):
     p96, p192 = a('/parity/img/mtg-face-96.webp'), a('/parity/img/mtg-face-192.webp')
@@ -793,7 +795,7 @@ def page(readable=False):
     <button type="button" class="mini ghost" data-play="proof">{ic('pf')}Watch How ({VIDEOS['proof']['d']})</button>
    </div></li>
  </ol>
- <p class="help rv">Stuck on a step? <a {W}>{ic('wa', 'wai')}MTG is one message away</a></p>
+ <p class="help rv">Stuck on a step? <a {W}>{wav(44)}<span>MTG is one message away</span></a></p>
  <div class="terms rv" id="terms"><h3 class="tth">The Terms, Up Front</h3><ul class="tg">{terms}</ul>
   <p class="tsrc">From Parity's program materials, December 2026. Parity may change its terms.</p></div>
 </section>
@@ -920,6 +922,10 @@ def page(readable=False):
 </head>
 <body>
 '''
+    # every WhatsApp link carries the face of the person behind it (MTG, 21 Dec 2026): one was missed on the first day, so the build counts
+    wa_links = re.findall(r'<a\b[^>]*href="https://wa\.me/[^>]*>.*?</a>', body, flags=re.S)
+    bare = [x[:120] for x in wa_links if 'class="wav"' not in x]
+    assert not bare, 'a WhatsApp link without the photo (use wav()): ' + repr(bare)
     # speed (21 Dec 2026): the search data comes last. It sat in the head, 59 KB ahead of the first thing a visitor sees, so a slow connection
     # waited for it before the page could show; search engines read it anywhere in the page.
     return head + body + f'\n{SPEC}\n<script type="application/ld+json">{jsonld()}</script>\n</body>\n</html>\n'

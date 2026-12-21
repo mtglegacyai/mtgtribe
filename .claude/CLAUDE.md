@@ -519,9 +519,10 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
     Join button** (`html.ud-off`; parity.js on the main page, `UD_JS` on the video pages), still on every long page as his rule says.
   - **Faces (MTG, the same day: "make the profile pictures a little bit bigger, such that it is easy to see the face, clearly ... the one at the very
     top ... the one of the CEO ... a profile pic as well next to the WhatsApp link ... the same for my client"):** `face(n)` and `wav(n)` in build.py:
-    his photo 40px in the top bar (it was 28; 36 on phones 380 and under), and with WhatsApp's mark on its corner beside every WhatsApp link (the
-    hero, the menu, the FAQ, the last card); JD Osorio 112px (`JD_IMG`, it was 76). `parity/img/mtg-face-96` and `-192.webp` are a closer crop of
-    `assets/tribe/mtg-photo-720.jpg`. On a copy each face is the client's photo (96 and 192) or their initial (`.pf.ini`); copykit counts them (5).
+    his photo 40px in the top bar (it was 28; 36 on phones 380 and under), and with WhatsApp's mark on its corner beside EVERY WhatsApp link (the
+    hero, the menu, "Stuck on a step? MTG is one message away" under the 3 steps, the FAQ, the last card: that third one was missed on the first
+    day and MTG caught it, so build.py now stops when a WhatsApp link has no face); JD Osorio 112px (`JD_IMG`, it was 76). `parity/img/mtg-face-96` and `-192.webp` are a closer crop of
+    `assets/tribe/mtg-photo-720.jpg`. On a copy each face is the client's photo (96 and 192) or their initial (`.pf.ini`); copykit counts them (6).
   - The checks: `tools/parity/qa/` (README). Results at publishing are in that day's report to MTG.
 - **Parity roadmap watch: keep the page and the videos current as the dates pass (MTG, 19 Dec 2026: "keep all of those in your memory, so that when
   they come and pass, you can automatically update the videos to stay green, to stay relevant, and update the content on my website ... It mustn't talk

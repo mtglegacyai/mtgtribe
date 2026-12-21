@@ -20,9 +20,9 @@ icons, emojis ... Just remove my personal branding, my links, and all that."
   (Parity's explainer, Why Now, Not Crypto Trading, Your First Week). Copy cut: the version the clients play. A new video on MTG's page that is in
   neither stops the copies from building, with a message saying which video needs its copy cut: nothing can reach a client with MTG's branding.
 - **The client's face is everywhere MTG's is (21 Dec 2026).** MTG's page shows his photo in the top bar (40 pixels) and beside every WhatsApp
-  link (the hero, the menu, the FAQ, the last card), with WhatsApp's mark on its corner: `face()` and `wav()` in build.py. On a copy every one of
+  link (the hero, the menu, "Stuck on a step?" under the 3 steps, the FAQ, the last card), with WhatsApp's mark on its corner: `face()` and `wav()` in build.py. On a copy every one of
   them is the client's photo (`photo-96.webp` and `photo-192.webp`, made from their picture) or their initial in a gold circle. copykit counts
-  them (5 today) and stops when the number changes: a new face on MTG's page means that count goes up.
+  them (6 today) and stops when the number changes: a new face on MTG's page means that count goes up.
 - **Slow connections (21 Dec 2026).** Every video has a light cut, `<name>-lite.mp4` (480p, about 300 kbps), made by `python3 tools/parity/lite.py`
   for MTG's videos and for every copy cut alike; where a visitor's browser reports a slow connection or Save-Data the players play it. A copy cut
   has its own light cut under its own name, so a copy can never play MTG's. After a new or rebuilt video: `python3 tools/parity/lite.py`, then

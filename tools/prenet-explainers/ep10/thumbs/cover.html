@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><title>PRENET promo 4 covers</title>
 <!-- PRENET promo 4 covers (MTG, 21 Dec 2026): 150,000+ in 30 days, the final phase of prelaunch. The idea in one glance: the number,
-     a crowd of little people walking in (the living-characters rule), the prelaunch bar glowing at its final stretch. ?v=tt|pin|fb|tg|ig|yt -->
+     a crowd of little people walking in (the living-characters rule), the prelaunch bar glowing at its final stretch. ?v=tt|pin|fb|tg|ig|yt|x (X: 1280 x 720 at device scale 1.25 = 1600 x 900) -->
 <style>
 @font-face{font-family:'Anton';src:url(fonts/Anton-Regular.ttf)}
 @font-face{font-family:'Man';font-weight:200 800;src:url(fonts/Manrope.ttf)}
@@ -66,6 +66,13 @@ if(v=='yt'){ w.style.flexDirection='row'; w.style.justifyContent='center'; w.sty
  <div class="A" style="font-size:66px;margin-top:2px">In Just <span class="gold">30 Days</span></div>
  <div style="margin-top:14px;margin-left:-6px">${crowd(9,50)}</div>
  <div style="margin-top:18px;display:flex;align-items:center;gap:30px">${bar(330,50,26)}<div style="width:20px"></div>${fp(46)}</div></div>`; }
+if(v=='x'){ w.style.flexDirection='row'; w.style.justifyContent='center'; w.style.alignItems='center'; w.style.gap='44px'; w.innerHTML=`${mtg(300)}
+ <div style="display:flex;flex-direction:column;align-items:flex-start">${logo(140)}
+ <div class="A gold" style="font-size:148px;margin-top:6px">150,000+</div>
+ <div class="A" style="font-size:62px;margin-top:2px">In Just <span class="gold">30 Days</span></div>
+ <div style="margin-top:12px;margin-left:-6px">${crowd(9,46)}</div>
+ <div style="margin-top:14px;display:flex;align-items:center;gap:30px">${bar(310,46,24)}<div style="width:16px"></div>${fp(42)}</div>
+ <div class="pill" style="font-size:38px;margin-top:22px;padding:12px 32px"><span class="e">👉</span>mtgtribe.com/prenet</div></div>`; }
 const c=document.getElementById('c'); c.width=W; c.height=H; const x=c.getContext('2d'); let s=7; const r=()=>(s=(s*16807)%2147483647)/2147483647;
 const P=[];for(let i=0;i<60;i++)P.push([r()*W,r()*H]);x.lineWidth=1;
 for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1]);if(d<W/5){x.strokeStyle=`rgba(143,193,255,${.18*(1-d/(W/5))})`;x.beginPath();x.moveTo(...P[i]);x.lineTo(...P[j]);x.stroke()}}

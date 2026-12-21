@@ -1115,12 +1115,13 @@ How to buy Canton Coin, step by step:
   MTG 👑 | Your Digital Architect, ℹ️ mtgtribe.com), hashtags last.
 - **TikTok is gone (MTG, 21 Dec 2026: "TikTok deleted my account, so I am posting on Facebook, Instagram, YouTube, Pinterest, and Telegram status
   only"):** TikTok permanently banned @joinmtgtribe ("multiple policy violations"). Posting packs now run **1 Pinterest, 2 Facebook, 3 Telegram status,
-  4 Instagram, 5 YouTube**, plus the WhatsApp status text with the 4:5 file; no TikTok cover, caption or cut. Keep the TikTok-safe wording anyway
+  4 Instagram, 5 YouTube, 6 X**, plus the WhatsApp status text with the 4:5 file; no TikTok cover, caption or cut. Keep the TikTok-safe wording anyway
   (Meta and YouTube police the same topics).
   **His new TikTok is @musathegiant (MTG, 21 Dec 2026: "replace the TikTok links everywhere with this one: @musathegiant, test, if it opens fine,
   publish"):** checked (the profile MusaTheGiant opens) and replaced the same day on all five sites (links, sameAs, footers, llms.txt, the builders, the
   video templates in tools/, the skills). Videos already rendered keep @joinmtgtribe on their end cards; the invite video's voice says "join MTG tribe" on
-  TikTok (its caption stays until the remake records a new line). Whether packs include TikTok again is MTG's call: ask before adding it back.
+  TikTok (its caption stays until the remake records a new line). **No TikTok in any posting pack, ever again (MTG, 21 Dec 2026: "No, no TikTok posting everywhere again")**: @musathegiant
+  stays only as the profile link on his sites and end cards; never a TikTok cover, caption, cut or pack section, and do not ask again.
 - **Pinterest is one of MTG's platforms, and every posting pack follows his order (MTG, 8 Dec 2026):** "Each and every single time I ask
   you to create a thumbnail, a hook, a description, CTA, hashtags ... for any video, for any project ... give them to me in this order":
   1 TikTok, 2 Pinterest, 3 Facebook, 4 Telegram status, 5 Instagram, 6 YouTube. First the thumbnails for all six (numbered files: TikTok

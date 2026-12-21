@@ -32,6 +32,9 @@ DOWNLOADS = ['jetup/media/jetup-tag-markets-signup-training-mtg-v4-4.mp4', 'jetu
     'altruva-tutorial-3-join-altruva-safepal.mp4', 'altruva-tutorial-4-claim-lucky-ticket-prize.mp4',
     'altruva-tutorial-5-claim-withdraw-to-safepal.mp4', 'altruva-tutorial-6-cash-out-usdt-to-bank.mp4',
     'altruva-tutorial-7-dashboard-tour.mp4')]
+# the Parity downloads page (mtgtribe.com/parity/downloads/, 21 Dec 2026): parity/_build/downloads.py writes the list of its files at every build
+_PD = os.path.join(ROOT, 'parity', '_build', 'downloads.json')
+if os.path.isfile(_PD): DOWNLOADS += ['parity/media/' + n for n in json.load(open(_PD))]
 
 
 def md5(p):

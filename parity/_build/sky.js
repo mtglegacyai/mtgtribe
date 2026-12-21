@@ -1,7 +1,11 @@
 /* mtgtribe.com/parity: the animated sky behind the page, the PRENET page's sky in Parity's colours (MTG, 15 Dec 2026: "that orbiting
    thing that goes around there, and then that web thing ... but in the colors of Parity"). Twinkling white, gold and teal stars, a slowly
    turning globe drawn in dots with two orbits (Parity's gold and teal: two markets, one event), and thin teal lines drifting across. One canvas, no libraries. It pauses
-   when the tab is hidden, runs at half speed on small phones, and is one still picture for visitors who ask for less motion. */
+   when the tab is hidden, runs at half speed on small phones, and is one still picture for visitors who ask for less motion.
+   Speed (MTG, 18 Dec 2026: "make sure that it loads very fast across all devices, across all connection speeds"): the first picture at once,
+   the motion only after the page has loaded and the browser is idle; it moves only while the top of the page is on screen and never while
+   you scroll; phones and lighter devices draw at normal resolution with fewer dots; Save-Data keeps it still. On a budget phone (CPU 4x slower)
+   this took the page from about 820 ms of work every second to a small fraction of it. */
 (function () {
   'use strict';
   var d = document, w = window;
@@ -9,7 +13,10 @@
   if (!cv || !cv.getContext) return;
   var cx = cv.getContext('2d');
   if (!cx) return;
-  var still = !!(w.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var nav = w.navigator || {}, conn = nav.connection || {};
+  var still = !!(w.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || !!conn.saveData;
+  var lite = (nav.hardwareConcurrency && nav.hardwareConcurrency <= 4) || (nav.deviceMemory && nav.deviceMemory <= 4);
+  var heroOn = true, scrolling = 0, ready = false;
   var W, H, DPR, small, stars, globe, nodes, sprite, amber, teal, G, last = 0, odd = false, raf = 0, t0 = performance.now();
   var TAU = Math.PI * 2;
 
@@ -24,14 +31,14 @@
 
   function setup() {
     W = w.innerWidth; small = W < 700; H = w.innerHeight + (small ? 140 : 0);   /* a little taller on phones: the address bar comes and goes */
-    DPR = Math.min(w.devicePixelRatio || 1, small ? 1.5 : 1.75);
+    DPR = Math.min(w.devicePixelRatio || 1, small ? 1 : (lite ? 1.25 : 1.75));
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
     cv.style.width = W + 'px'; cv.style.height = H + 'px';
     cx.setTransform(DPR, 0, 0, DPR, 0, 0);
     sprite = sprite || halo('255,255,255'); amber = amber || halo('233,189,102'); teal = teal || halo('124,197,212');
     var area = W * H, i, n;
     /* stars: mostly white, some amber, a few blue; a handful glow */
-    n = Math.max(110, Math.min(480, Math.round(area / 2700)));
+    n = Math.max(90, Math.min(small || lite ? 190 : 420, Math.round(area / (small ? 3200 : 2700))));
     stars = [];
     for (i = 0; i < n; i++) {
       var k = Math.random();
@@ -40,17 +47,18 @@
         glow: Math.random() < .035 });
     }
     /* the globe: points spread evenly over a sphere (golden spiral) */
-    var gp = small ? 1000 : 2200, gold = Math.PI * (3 - Math.sqrt(5));
+    var gp = small ? 620 : (lite ? 1100 : 1800), gold = Math.PI * (3 - Math.sqrt(5));
     globe = [];
     for (i = 0; i < gp; i++) {
       var y = 1 - (i / (gp - 1)) * 2, rr = Math.sqrt(1 - y * y), th = gold * i;
       globe.push([Math.cos(th) * rr, y, Math.sin(th) * rr, Math.random() < .045]);
     }
-    /* where the globe sits: behind the laptop on a computer, high on the right on a phone, so the words stay clear */
-    if (W >= 980) G = { x: W * .7, y: H * .5, r: Math.min(W * .3, H * .58) };
+    /* where the globe sits: high on the right of the column, so the words stay clear. One column on every screen (MTG, 21 Dec 2026):
+       on a computer it sits beside the column's top right corner, as it does on a phone. */
+    if (W >= 980) G = { x: W * .5 + 300, y: H * .2, r: Math.min(W * .24, H * .4, 330) };
     else G = { x: W * .86, y: H * .17, r: Math.min(W * .66, 300) };
     /* constellation points */
-    n = Math.max(18, Math.min(56, Math.round(area / 24000)));
+    n = Math.max(16, Math.min(small || lite ? 26 : 50, Math.round(area / 24000)));
     nodes = [];
     for (i = 0; i < n; i++) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: rnd(-1, 1) * (small ? 7 : 10), vy: rnd(-1, 1) * (small ? 5 : 7),
       c: Math.random() < .3 ? '233,189,102' : '190,228,236' });
@@ -116,15 +124,25 @@
 
   function loop(now) {
     raf = w.requestAnimationFrame(loop);
-    if (small) { odd = !odd; if (odd) return; }                /* about 30 frames a second on phones */
+    if (scrolling) { last = 0; return; }                       /* never while scrolling: the scroll gets the whole frame */
+    if (small || lite) { odd = !odd; if (odd) return; }        /* about 30 frames a second on phones and lighter devices */
     frame(now);
   }
-  function start() { if (!still && !raf && !d.hidden) { last = 0; raf = w.requestAnimationFrame(loop); } }
+  function start() { if (ready && !still && heroOn && !raf && !d.hidden) { last = 0; raf = w.requestAnimationFrame(loop); } }
   function stop() { if (raf) { w.cancelAnimationFrame(raf); raf = 0; } }
 
   setup(); frame(t0 + 4000);                                    /* the first picture at once, already twinkling */
   d.documentElement.classList.add('sky-on');
-  start();
+  /* the motion starts once the page has loaded and the browser is idle */
+  function go() { ready = true; start(); }
+  function later() { if (w.requestIdleCallback) w.requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 900); }
+  if (d.readyState === 'complete') later(); else w.addEventListener('load', later, { once: true });
+  /* it moves only while the top of the page is on screen; below it, the sky stays as a still picture behind the panels */
+  var hero = d.getElementById('top');
+  if (hero && w.IntersectionObserver) new IntersectionObserver(function (es) {
+    heroOn = es[es.length - 1].isIntersecting; if (heroOn) start(); else stop();
+  }, { rootMargin: '0px 0px -25% 0px' }).observe(hero);
+  var st; w.addEventListener('scroll', function () { scrolling = 1; clearTimeout(st); st = setTimeout(function () { scrolling = 0; }, 160); }, { passive: true });
   d.addEventListener('visibilitychange', function () { if (d.hidden) stop(); else start(); });
   var rz; w.addEventListener('resize', function () {
     clearTimeout(rz); rz = setTimeout(function () {

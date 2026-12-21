@@ -1,0 +1,836 @@
+{
+ "_about": "Where each Radar stock's REAL share (not a token or CFD) can be bought, checked 20 Dec 2026 on each platform's own public page. Only a platform whose own page shows that exact company counts. Order shown on the page: EasyEquities, eToro, XTB (at most 3). Rebuild data.json's 'real' field with: python3 cryptostocks/_build/platforms.py",
+ "_checked": "2026-12-20",
+ "_platforms": {
+  "ee": {
+   "n": "EasyEquities",
+   "home": "https://www.easyequities.co.za/shares",
+   "who": "South African, FSP 22588 (FSCA)",
+   "how": "No public page per share: counted only where an EasyEquities post names the share. Its shares page says it carries every JSE share."
+  },
+  "etoro": {
+   "n": "eToro",
+   "home": "https://www.etoro.com/",
+   "who": "Takes South African clients (UK FCA company)",
+   "how": "Public page per share at etoro.com/markets/<symbol>; counted when its heading shows the same company."
+  },
+  "xtb": {
+   "n": "XTB",
+   "home": "https://www.xtb.com/int",
+   "who": "XTB International Limited, Belize (FSC); South Africa on its March 2026 list of accepted countries",
+   "how": "Real-share page at xtb.com/int/stocks/... headed 'Invest in <TICKER>.US stock' (CFD pages not counted)."
+  }
+ },
+ "_not_used": {
+  "Interactive Brokers": "Takes South Africans, but has no public page per share and its symbol search needs a script or login, so no stock could be confirmed. The general IBKR route stays in each profile.",
+  "Saxo": "Stopped taking new South African clients on 1 July 2024 (FX News Group, 1 Jul 2024; investingintheweb, updated 15 Oct 2026).",
+  "Absa Smart Account": "Its page says local listed shares but does not say every JSE share, so not counted for BAC."
+ },
+ "WYFI": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/wyfi",
+   "name": "WhiteFiber Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/wyfi-us",
+   "name": "WhiteFiber Inc",
+   "note": ""
+  }
+ },
+ "DGXX": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/dgxx",
+   "name": "Digi Power X Inc",
+   "note": ""
+  }
+ },
+ "HIVE": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/hive",
+   "name": "Hive Digital Technologies Ltd",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/hive-us",
+   "name": "HIVE Blockchain Technologies Ltd",
+   "note": "Page shows the old name HIVE Blockchain Technologies (now HIVE Digital Technologies), same company"
+  }
+ },
+ "BTDR": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/btdr",
+   "name": "Bitdeer Technologies Group",
+   "note": ""
+  }
+ },
+ "KEEL": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/keel",
+   "name": "Keel Infrastructure Corp",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/keel-us",
+   "name": "Keel Infrastructure Corp",
+   "note": ""
+  }
+ },
+ "BTBT": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/btbt",
+   "name": "Bit Digital Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/bit-digital",
+   "name": "Bit Digital Inc",
+   "note": ""
+  }
+ },
+ "ABTC": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/abtc",
+   "name": "American Bitcoin Corp",
+   "note": ""
+  }
+ },
+ "FUFU": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/fufu",
+   "name": "BitFuFu Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/fufu-us",
+   "name": "BitFuFu Inc - class A",
+   "note": ""
+  }
+ },
+ "SLNH": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/slnh",
+   "name": "Soluna Holdings Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/slnh-us",
+   "name": "Soluna Holdings Inc",
+   "note": ""
+  }
+ },
+ "CANG": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/cang",
+   "name": "Cango Inc",
+   "note": "Page tag says NYSE; price note says delayed by NASDAQ"
+  }
+ },
+ "CAN": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/can",
+   "name": "Canaan Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/can-us",
+   "name": "Canaan Inc - ADR",
+   "note": ""
+  }
+ },
+ "VIP": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/vip",
+   "name": "Vulcan Infrastructure and Power Inc",
+   "note": ""
+  }
+ },
+ "DMGI": {},
+ "CORZ": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/corz",
+   "name": "Core Scientific",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/corz-us",
+   "name": "Core Scientific Inc",
+   "note": "Separate STC CFD page: https://www.xtb.com/int/stocks-cfd/corz-us"
+  }
+ },
+ "GLXY": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/glxy",
+   "name": "Galaxy Digital",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/glxy-us",
+   "name": "Galaxy Digital Inc - class A",
+   "note": ""
+  }
+ },
+ "WULF": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/wulf",
+   "name": "Terawulf Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/terawulf",
+   "name": "Terawulf Inc",
+   "note": ""
+  }
+ },
+ "CIFR": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/cifr",
+   "name": "Cipher Digital Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/cifr-us",
+   "name": "Cipher Mining Inc",
+   "note": "Page shows the old name Cipher Mining Inc (now Cipher Digital), same company and ticker"
+  }
+ },
+ "APLD": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/apld",
+   "name": "Applied Digital Corporation",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/applied-digital",
+   "name": "Applied Digital Corp",
+   "note": ""
+  }
+ },
+ "TSSI": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/tssi",
+   "name": "TSS Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/tssi-us",
+   "name": "TSS Inc",
+   "note": ""
+  }
+ },
+ "HUT": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/hut",
+   "name": "Hut 8 Mining Corp",
+   "note": "eToro shows the former name Hut 8 Mining Corp; same company, now Hut 8 Corp (Nasdaq HUT)"
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/hut-us",
+   "name": "Hut 8 Mining Corp",
+   "note": "Page shows Hut 8 Mining Corp, the pre-2023 name; Hut 8 Mining merged into Hut 8 Corp (Nov 2023), which kept the HUT ticker. Name on page is stale, ticker matches"
+  }
+ },
+ "NBIS": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/nbis",
+   "name": "Nebius Group NV",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/nbis-us",
+   "name": "Nebius Group NV - class A",
+   "note": "Separate STC CFD page: https://www.xtb.com/int/stocks-cfd/nebius-group-nv-class-a-cfd"
+  }
+ },
+ "ETOR": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/etor",
+   "name": "eToro Group LTD",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/etor-us",
+   "name": "Etoro Group LTD",
+   "note": ""
+  }
+ },
+ "0863": {},
+ "3887": {},
+ "CSHR": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/cshr",
+   "name": "CoinShares PLC",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/cshr-us",
+   "name": "Coinshares PLC",
+   "note": ""
+  }
+ },
+ "BTGO": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/btgo",
+   "name": "BitGo Holdings, Inc",
+   "note": "Page price note says NASDAQ; BitGo lists on NYSE (eToro shows the same NASDAQ delay note on every US stock)"
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/btgo-us",
+   "name": "BitGo Holdings",
+   "note": ""
+  }
+ },
+ "CNCK": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/cnck",
+   "name": "Coincheck Group NV",
+   "note": ""
+  }
+ },
+ "GEMI": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/gemi",
+   "name": "Gemini Space Station Inc",
+   "note": ""
+  }
+ },
+ "DEFT": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/deft",
+   "name": "Defi Technologies Inc",
+   "note": ""
+  }
+ },
+ "EXOD": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/exod",
+   "name": "Exodus Movement Inc",
+   "note": "Page tag says NYSE (NYSE American); price note says NASDAQ"
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/exod-us",
+   "name": "Exodus Movement Inc - class A",
+   "note": ""
+  }
+ },
+ "BKKT": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/bkkt",
+   "name": "Bakkt Inc",
+   "note": "Page price note says NASDAQ; Bakkt lists on NYSE"
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/bkkt-us",
+   "name": "Bakkt Holdings Inc - class A",
+   "note": ""
+  }
+ },
+ "BTCS": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/btcs",
+   "name": "BTCS Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/btcs-us",
+   "name": "BTCS Inc",
+   "note": ""
+  }
+ },
+ "FLD": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/fld",
+   "name": "Fold Holdings Inc",
+   "note": ""
+  }
+ },
+ "BLSH": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/blsh",
+   "name": "Bullish",
+   "note": "Page price note says NASDAQ; Bullish lists on NYSE"
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/blsh-us",
+   "name": "Bullish",
+   "note": ""
+  }
+ },
+ "FIGR": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/figr",
+   "name": "Figure Technology Solutions Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/figr-us",
+   "name": "Figure Technology Solutions Inc - class A",
+   "note": ""
+  }
+ },
+ "CRCL": {
+  "ee": {
+   "u": "https://www.easyequities.co.za/shares",
+   "src": "https://www.easyequities.co.za/blog/new-on-easyequities",
+   "d": "2025-08-06",
+   "q": "Circle Internet Group Inc"
+  },
+  "etoro": {
+   "u": "https://www.etoro.com/markets/crcl",
+   "name": "Circle Internet Group Inc",
+   "note": "Page price note says NASDAQ; Circle lists on NYSE"
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/crcl-us",
+   "name": "Circle Internet Group Inc",
+   "note": ""
+  }
+ },
+ "CNTN": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/cntn",
+   "name": "Canton Strategic Holdings Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/cntn-us",
+   "name": "Canton Strategic Holdings Inc",
+   "note": ""
+  }
+ },
+ "PURR": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/purr",
+   "name": "Hyperliquid Strategies Inc",
+   "note": ""
+  }
+ },
+ "3350": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/mtplf",
+   "name": "Metaplanet Inc",
+   "note": "eToro has Metaplanet's US OTC line MTPLF, not the Tokyo listing 3350 (its 3350.t page is empty)",
+   "label": "US OTC line MTPLF"
+  }
+ },
+ "XXI": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/xxi",
+   "name": "Twenty One Capital Inc",
+   "note": "Page price note says NASDAQ; XXI lists on NYSE"
+  }
+ },
+ "ASST": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/asst",
+   "name": "Strive Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/asst-us",
+   "name": "Asset Entities Inc - class B",
+   "note": "Page shows the pre-merger name Asset Entities Inc - class B; Asset Entities merged with Strive (Sept 2025) and the combined company Strive Inc kept the ASST ticker. Stale name, same listed security"
+  }
+ },
+ "SBET": {
+  "ee": {
+   "u": "https://www.easyequities.co.za/shares",
+   "src": "https://www.easyequities.co.za/blog/new-on-easyequities",
+   "d": "2025-08-06",
+   "q": "Sharplink Gaming Inc"
+  },
+  "etoro": {
+   "u": "https://www.etoro.com/markets/sbet",
+   "name": "SharpLink Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/sbet-us",
+   "name": "SharpLink Gaming Inc",
+   "note": "Page shows the old name SharpLink Gaming Inc (now SharpLink Inc), same company and ticker"
+  }
+ },
+ "FWDI": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/fwdi",
+   "name": "Forward Industries Inc",
+   "note": ""
+  }
+ },
+ "TONX": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/tonx",
+   "name": "TON Strategy Co",
+   "note": ""
+  }
+ },
+ "BNC": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/bnc",
+   "name": "BNB Standard Corp",
+   "note": ""
+  }
+ },
+ "DFDV": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/dfdv",
+   "name": "DeFi Development Corp",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/dfdv-us",
+   "name": "DeFi Development Corp",
+   "note": ""
+  }
+ },
+ "SWC": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/swc.l",
+   "name": "The Smarter Web Company Plc",
+   "note": "London listing (SWC.L), prices delayed by LSE"
+  }
+ },
+ "NAKA": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/naka",
+   "name": "Nakamoto Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/naka-us",
+   "name": "Nakamoto Inc",
+   "note": "About section and meta still say Kindly MD Inc (old name before the Nakamoto merger), same ticker"
+  }
+ },
+ "UPXI": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/upxi",
+   "name": "Upexi Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/upxi-us",
+   "name": "Upexi Inc",
+   "note": ""
+  }
+ },
+ "STKE": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/stke",
+   "name": "Sol Strategies Inc",
+   "note": ""
+  }
+ },
+ "BAC": {
+  "ee": {
+   "u": "https://www.easyequities.co.za/shares",
+   "src": "https://www.easyequities.co.za/blog/altvest-ipo",
+   "d": "2024-09-17",
+   "q": "Altvest has partnered with EasyEquities to bring this opportunity set to all South Africans."
+  }
+ },
+ "QNT": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/qnt.us",
+   "name": "Quantinuum",
+   "note": "eToro's /markets/qnt is the Quant crypto token, not the stock; the stock is at /markets/qnt.us"
+  }
+ },
+ "CRWV": {
+  "ee": {
+   "u": "https://www.easyequities.co.za/shares",
+   "src": "https://www.easyequities.co.za/blog/new-on-easyequities",
+   "d": "2025-08-06",
+   "q": "Coreweave Inc"
+  },
+  "etoro": {
+   "u": "https://www.etoro.com/markets/crwv",
+   "name": "CoreWeave Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/crwv-us",
+   "name": "CoreWeave Inc - class A",
+   "note": "Separate STC CFD page: https://www.xtb.com/int/stocks-cfd/crwv-us"
+  }
+ },
+ "MU": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/mu",
+   "name": "Micron Technology, Inc.",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/micron",
+   "name": "Micron Technology Inc",
+   "note": "Separate STC CFD page: https://www.xtb.com/int/stocks-cfd/micron"
+  }
+ },
+ "SNDK": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/sndk",
+   "name": "Sandisk Corp/DE",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/sndk-us",
+   "name": "Sandisk Corporation",
+   "note": ""
+  }
+ },
+ "MSTR": {
+  "ee": {
+   "u": "https://www.easyequities.co.za/shares",
+   "src": "https://www.easyequities.co.za/blog/new-instruments-2021",
+   "d": "2021-03-10 (post date; April 2021 list)",
+   "q": "MicroStrategy Inc"
+  },
+  "etoro": {
+   "u": "https://www.etoro.com/markets/mstr",
+   "name": "Strategy Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/microstrategy",
+   "name": "Strategy Inc - class A",
+   "note": "Separate STC CFD page: https://www.xtb.com/int/stocks-cfd/microstrategy"
+  }
+ },
+ "BMNR": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/bmnr",
+   "name": "Bitmine Immersion Technologies Inc",
+   "note": "Page price note says NASDAQ; BMNR lists on NYSE American"
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/bmnr-us",
+   "name": "BitMine Immersion Technologies Inc",
+   "note": ""
+  }
+ },
+ "COIN": {
+  "ee": {
+   "u": "https://www.easyequities.co.za/shares",
+   "src": "https://www.easyequities.co.za/blog/new-instruments-2021",
+   "d": "2021-03-10 (post date; the Coinbase line is in its April 2021 list of new instruments)",
+   "q": "Coinbase Global Inc"
+  },
+  "etoro": {
+   "u": "https://www.etoro.com/markets/coin",
+   "name": "Coinbase Global Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/coinbase",
+   "name": "Coinbase Global Inc - Class A",
+   "note": "Separate STC CFD page: https://www.xtb.com/int/stocks-cfd/coinbase"
+  }
+ },
+ "HOOD": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/hood",
+   "name": "Robinhood Markets Inc.",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/robinhood",
+   "name": "Robinhood Markets Inc - class A",
+   "note": ""
+  }
+ },
+ "WEN": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/wen",
+   "name": "Wendy's",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/wen-us",
+   "name": "Wendy's Co",
+   "note": ""
+  }
+ },
+ "SECZ": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/secz",
+   "name": "Securitize Corp",
+   "note": "Page price note says NASDAQ; tickers.json lists NYSE"
+  }
+ },
+ "NU": {
+  "ee": {
+   "u": "https://www.easyequities.co.za/shares",
+   "src": "https://www.easyequities.co.za/blog/stock-picks-2025-investments-to-watch",
+   "d": "2025-01-30",
+   "q": "Note: All of these are available on EasyEquities."
+  },
+  "etoro": {
+   "u": "https://www.etoro.com/markets/nu",
+   "name": "Nu Holdings Ltd.",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/nu-us",
+   "name": "Nu Holdings Ltd - class A",
+   "note": "Separate STC CFD page: https://www.xtb.com/int/stocks-cfd/nu-holdings"
+  }
+ },
+ "SHAZ": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/shaz",
+   "name": "SharonAI Holdings Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/shaz-us",
+   "name": "SharonAI Holdings Inc - class A",
+   "note": ""
+  }
+ },
+ "RIOT": {
+  "ee": {
+   "u": "https://www.easyequities.co.za/shares",
+   "src": "https://www.easyequities.co.za/blog/over-60-new-stocks-now-available",
+   "d": "2021-01-28",
+   "q": "Riot Blockchain Inc"
+  },
+  "etoro": {
+   "u": "https://www.etoro.com/markets/riot",
+   "name": "Riot Platforms Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/riot-us",
+   "name": "Riot Blockchain Inc",
+   "note": "Page shows the old name Riot Blockchain Inc (renamed Riot Platforms in 2023), same company"
+  }
+ },
+ "IOND": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/iond",
+   "name": "Ionic Digital Inc",
+   "note": ""
+  }
+ },
+ "IREN": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/iren",
+   "name": "Iris Energy Ltd",
+   "note": "eToro shows the former name Iris Energy Ltd; same company, now IREN Ltd"
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/iren-us",
+   "name": "IREN Limited",
+   "note": "About section still names it Iris Energy Ltd (old name), same company"
+  }
+ },
+ "CLSK": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/clsk",
+   "name": "Cleanspark Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/cleanspark",
+   "name": "CleanSpark Inc",
+   "note": ""
+  }
+ },
+ "ZONE": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/zone",
+   "name": "Zone Frontier Inc",
+   "note": "Page tag says NYSE; price note says NASDAQ; Zone Frontier lists on NYSE American"
+  }
+ },
+ "BULL": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/bull",
+   "name": "WeBull Corp",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/bull-us",
+   "name": "Webull Corp - class A",
+   "note": ""
+  }
+ },
+ "SOFI": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/sofi",
+   "name": "SoFi Technologies Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/sofi-us",
+   "name": "SoFi Technologies Inc",
+   "note": ""
+  }
+ },
+ "KLAR": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/klar",
+   "name": "Klarna Group plc",
+   "note": "Page price note says NASDAQ; Klarna lists on NYSE"
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/klar-us",
+   "name": "Klarna Group PLC",
+   "note": ""
+  }
+ },
+ "SVIA": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/svia.us",
+   "name": "Silvia Inc",
+   "note": "Plain /markets/svia returns the generic page; the stock is at /markets/svia.us. Former ProCap BRR (/markets/brr is generic)"
+  }
+ },
+ "AVX": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/avx",
+   "name": "Avax One Technology Ltd",
+   "note": ""
+  }
+ },
+ "CYPH": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/cyph",
+   "name": "Cypherpunk Technologies Inc",
+   "note": ""
+  }
+ },
+ "HYPD": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/hypd",
+   "name": "Hyperion DeFi Inc",
+   "note": ""
+  }
+ },
+ "XRPN": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/xrpn",
+   "name": "Evernorth Holdings Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/xrpn-us",
+   "name": "Armada Acquisition Corp II - class A",
+   "note": "NAME DOUBT: page shows the SPAC name Armada Acquisition Corp II - class A, not Evernorth. Evernorth went public by merging with this SPAC, so this is likely the same listed share under its old name; ticker XRPN.US matches"
+  }
+ },
+ "AGPU": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/agpu",
+   "name": "Axe Compute Inc",
+   "note": ""
+  }
+ },
+ "USDE": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/usde",
+   "name": "Stablecoinx Inc",
+   "note": "Page is the stock (not Ethena's USDe coin)"
+  }
+ }
+}

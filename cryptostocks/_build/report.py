@@ -31,12 +31,91 @@ def where(x):
         return IB
     return EE + " (USD account) or " + IB
 GN = {k: v["n"] for k, v in D["groups"].items()}
+# cheapest share first, in US dollars at the 11 Dec 2026 rates; CNTN stays first in its group (MTG, 17 Dec 2026: "from the cheapest ... to the
+# most expensive one"; the tables in report.md are kept in the same order)
+FXR = {"USD": 1, "HKD": 7.83, "JPY": 161.4, "CAD": 1.44, "ZAR": 17.63, "GBP": 1 / 1.29}
+cheap = lambda x: (0 if x.get("feature") else 1, x["px"] / (x.get("unit") or 1) / FXR[x["cur"]])
+# since 20 Dec 2026 every table runs strongest to riskiest by the Radar score (MTG: "sort all the stocks in descending order from the best
+# stocks/companies with great potential ... to the most risky ones at the bottom"); the score comes from rank.py
+cheap = lambda x: (x["sc"]["n"] if x.get("sc") else 999,)
+# shares outstanding for every company on the radar, from data.json (MTG, 17 Dec 2026: "Include shares outstanding on all the radar
+# stocks"), cheapest first like every other list; the change is about a year, so heavy dilution stands out
+def cnt(n):
+    return f"{n/1e9:.2f}bn" if n >= 1e9 else f"{n/1e6:.1f}m"
+MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+def dl(d):
+    y, m, dd = d.split("-"); return f"{int(dd)} {MON[int(m)-1]} {y}"
+def chg(g):
+    if g is None: return "n/a"
+    s = ("+" if g > 0 else "minus " if g < 0 else "") + (f"{abs(g):.0f}" if abs(g) >= 10 else f"{abs(g):.1f}") + "%"
+    return f"**{s}**" if g >= 20 else s
+SH = ["", "## Shares outstanding, and how fast each company adds new shares", "",
+      "Shares outstanding is how many shares of a company exist. When a company sells new shares to raise money (dilution), "
+      "each existing share owns a smaller slice of the business, so the share price can fall even when the business grows. "
+      "The number to watch is how fast the count rises: 20% or more in a year is shown in bold. A falling count means the company "
+      "bought shares back. Counts come from each company's latest filing on the date shown; Class A and Class B shares are added together, "
+      "warrants, options and preference shares are not. \"Average\" means the filing gave only the average for the quarter.", ""]
+for g in GN:
+    xs = sorted((x for x in D["stocks"] if x["g"] == g), key=cheap)
+    if not xs: continue
+    SH += ["### " + GN[g], "", "| Company | Shares outstanding | About a year earlier | Change |", "|---|---|---|---|"]
+    for x in xs:
+        so = x.get("so") or {}
+        if not so.get("n"):
+            SH.append(f"| {x['n']} ({x['t']}) | n/a | n/a | n/a |"); continue
+        now = f"{cnt(so['n'])}{' (average)' if so.get('avg') else ''}, {dl(so['d'])} ([{so['src']}]({so['u']}))"
+        prev = f"{cnt(so['p'])}, {dl(so['pd'])}" if so.get("p") else "n/a"
+        note = "".join(f" {so[k]}." for k in ("note", "gNote") if so.get(k))
+        SH.append(f"| {x['n']} ({x['t']}) | {now}{note} | {prev} | {chg(so.get('g'))} |")
+    SH.append("")
+SH += ["### ETFs", "", "For a fund, the share count rises and falls as money comes in and goes out. That is not dilution.", "",
+       "| Fund | Fund shares outstanding |", "|---|---|"]
+for e in D["etfs"]:
+    so = e.get("so") or {}
+    SH.append(f"| {e['n']} ({e['t']}) | " + (f"{cnt(so['n'])}, {dl(so['d'])} ([{so['src']}]({so['u']}))" if so.get("n") else "n/a (" + so.get("na", "not found").lower() + ")") + " |")
+SH.append("")
+# the ranking with ATH and ATL (rank.py, 20 Dec 2026)
+def pr(x, v):
+    c = x["cur"]
+    if c == "GBP": return f"{v:,.2f}p"
+    if c == "ZAR": return f"R{v/100:,.2f}"
+    if c == "JPY": return f"¥{v:,.0f}"
+    sym = {"USD": "$", "HKD": "HK$", "CAD": "C$"}[c]
+    return sym + (f"{v:,.0f}" if v >= 10000 else f"{v:,.2f}" if v >= 1 else f"{v:.4f}".rstrip("0"))
+def dd(d):
+    if not d: return "date not confirmed"
+    if len(d) == 7: return MON[int(d[5:])-1] + " " + d[:4]
+    return dl(d)
+def ext(x, k):
+    r = x.get(k)
+    if not r: return "not confirmed"
+    b = {"i": ", intraday", "m": ", monthly close", "x": ", approximate"}.get(r.get("b"), "")
+    return f"{pr(x, r['p'])} ({dd(r.get('d'))}{b})"
+def usd(v):
+    if v is None: return "n/a"
+    a = abs(v); s = "minus " if v < 0 else ""
+    return s + (f"${a/1e9:.2f}bn" if a >= 1e9 else f"${a/1e6:.1f}m" if a >= 1e6 else f"${a:,.0f}")
+EMO = {"Strongest": "🟢", "Solid": "🟢", "Mixed": "🟡", "Risky": "🟠", "Highest risk": "🔴"}
+RK = ["", "## Every stock ranked, with its ATH and ATL", "",
+      "Every stock on the radar, from the strongest finances and potential at the top to the riskiest at the bottom. The Radar score "
+      "gives up to 20 points each for money and debt, business results, size, new shares and catalysts, minus warning points (going concern "
+      "warning, governance trouble, a share under $1, a recent reverse split, mining costs above the bitcoin price, costly preferred dividends, "
+      "trading near its ATL). ATH and ATL are all-time high and low share prices, adjusted for splits, mostly daily closes; for a company that "
+      "changed business they count from the change. Research of 18 to 20 December 2026, with every source on the dashboard. "
+      "Research, not financial advice: a high score means stronger finances today, not that the price will rise.", "",
+      "| # | Company | Score | ATH | ATL | Cash minus debt | Profit or loss, 12 months |", "|---|---|---|---|---|---|---|"]
+for x in sorted(D["stocks"], key=cheap):
+    f = x.get("fin") or {}
+    net = f["cash"] - f["debt"] if f.get("cash") is not None and f.get("debt") is not None else None
+    era = f" Counted from {dd(x['era']['d'])}." if x.get("era") else ""
+    RK.append(f"| {x['sc']['n']} | {x['n']} ({x['t']}){era} | {EMO[x['sc']['l']]} {x['sc']['s']}, {x['sc']['l']} | {ext(x, 'ath')} | {ext(x, 'atl')} | {usd(net)} | {usd(f.get('ni'))} |")
+RK.append("")
 W = ["", "## Official websites, and where to buy each one", "",
      "Every company's own website, its investor relations page where it has one, and the simplest route from South Africa. "
      "Check the ticker and exchange on the company's own site before you buy.", ""]
 for g in GN:
-    xs = [x for x in D["stocks"] if x["g"] == g]
-    if not xs:
+    xs = sorted((x for x in D["stocks"] if x["g"] == g and not x.get("added")), key=cheap)   # names added after the research (17 Dec) live on the dashboard
+    if not xs or g == "tokenized":   # the report is the 11 Dec research set; the tokenized stocks (added 16 Dec) live on the dashboard
         continue
     W += ["### " + GN[g], "", "| Company | Ticker and exchange | Official website | Where to buy from South Africa |", "|---|---|---|---|"]
     for x in xs:
@@ -47,13 +126,25 @@ for g in GN:
         guide = "".join(f" · [{n}]({'https://mtgtribe.com' + u if u.startswith('/') else u})" for n, u in x.get("guide", []))
         W.append(f"| {x['n']} | {x['t']} · {x['x']} | {web} | {where(x)}{guide} |")
     W.append("")
+# the real share on platforms whose own page shows that company, checked 20 Dec 2026 (MTG: "include the buy button or buttons for where
+# real stocks can be purchased, besides on Binance"); the same "real" field draws the dashboard's buttons (see platforms.py)
+RPN = {"ee": "EasyEquities", "etoro": "eToro", "xtb": "XTB"}
+W += ["### Buy the real share: platforms checked " + dd(D["realChecked"]), "",
+      "Each company's real share (not a token or CFD) on the platforms whose own page lists it, checked on " + dd(D["realChecked"]) + ". "
+      "EasyEquities has no public page per share, so it is named only where its own posts name the share. These are third-party "
+      "platforms: availability depends on your country, and this is not financial advice.", "",
+      "| # | Company | Ticker and exchange | Buy the real share on |", "|---|---|---|---|"]
+for x in sorted(D["stocks"], key=lambda x: x["sc"]["n"] if x.get("sc") else 999):
+    r = " · ".join(f"[{RPN[k]}{' (' + rest[0] + ')' if rest else ''}]({u})" for k, u, *rest in x.get("real", []))
+    W.append(f"| {x['sc']['n'] if x.get('sc') else ''} | {x['n']} | {x['t']} · {x['x']} | {r or 'None we checked yet (see the dashboard profile for other routes)'} |")
+W.append("")
 W += ["### The coins", "", "| Coin | Where to buy |", "|---|---|"]
 for c in sorted(D["coins"], key=lambda c: c["k"] != "CC"):
     if c.get("buy"):
         W.append(f"| {c['n']} ({c['k']}) | " + " · ".join(f"[{n}]({'https://mtgtribe.com' + u if u.startswith('/') else u})" for n, u, *_ in c["buy"]) + " |")
 W += ["", "VALR and Binance links are MTG's invite links."]
 cut = body_md.index("\n## Conclusion")
-body_md = body_md[:cut] + "\n".join(W) + "\n" + body_md[cut:]
+body_md = body_md[:cut] + "\n".join(RK + SH + W) + "\n" + body_md[cut:]
 
 # the summary and the note on figures come before the first ## heading
 first = body_md.index("\n## ")
@@ -63,8 +154,8 @@ conv = lambda s: markdown.markdown(s, extensions=["tables"])
 intro_html, rest_html = conv(intro_md), conv(rest_md)
 
 # short labels for the section links, in report order
-NAV = ["Market", "History", "Miners", "Exchanges", "Treasury firms", "JSE", "ETFs", "How to buy", "Websites", "Conclusion"]
-IDS = ["market", "history", "miners", "exchanges", "treasury", "jse", "etfs", "buy", "websites", "conclusion"]
+NAV = ["Market", "History", "Miners", "Exchanges", "Treasury firms", "JSE", "ETFs", "How to buy", "Ranking", "Shares", "Websites", "Conclusion"]
+IDS = ["market", "history", "miners", "exchanges", "treasury", "jse", "etfs", "buy", "ranking", "shares", "websites", "conclusion"]
 h2s = re.findall(r"<h2>(.*?)</h2>", rest_html)
 assert len(h2s) == len(IDS), h2s
 for i, t in zip(IDS, h2s):

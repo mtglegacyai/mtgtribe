@@ -37,6 +37,18 @@ PARAS = [
     ('bye', "Thank you for watching to the end. You are the best. I'm MTG, Your Digital Architect, and I'll see you in the next one."),
 ]
 
+# The neutral version (MTG, 18 Dec 2026: "we will use my voice, but not my name, music, or signature ... so that it will be easier to clone
+# this page and sell copies later on to the other builders"): the same V3 take, cut (neutral.py), no new credits. NEUTRAL=1 switches PARAS.
+# Out: "my name is MTG, Your Digital Architect", the WhatsApp line with MTG's address, "We learn best ...", "It pays to ...", "You are the best.
+# I'm MTG ...". NEUTRAL_PLAN: the new paragraph, then the spoken-word ranges [from, to) of the original paragraph that make it.
+PARAS_FULL = list(PARAS)
+NEUTRAL_PLAN = [('hi', "Hi, thank you for taking the time to watch this video.", 'hi', [(0, 1), (8, 18)])] + \
+    [(k, t, k, None) for k, t in PARAS_FULL if k in ('welcome', 'outline', 'pause', 'funds', 'access', 'token', 'gas', 'hash', 'find', 'safe',
+                                                      'fill', 'submit', 'habits', 'recap', 'share', 'nfa')] + \
+    [('bye', "Thank you for watching to the end.", 'bye', [(0, 7)])]
+if __import__('os').environ.get('NEUTRAL') == '1':
+    PARAS = [(k, t) for k, t, _, _ in NEUTRAL_PLAN]
+
 _MK = re.compile(r'\[([^|\]]+)\|([^\]]+)\]')
 _SAYRX = re.compile('|'.join(re.escape(a) for a, _ in SAY))
 

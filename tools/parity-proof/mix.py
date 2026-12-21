@@ -67,7 +67,8 @@ for e in sorted(sfx, key=lambda e: e['t']):
 
 # the closing track: soft under speech, rising after his last word, 2 s fade in, ending with the video
 MS = max(0.0, TOTAL - 51.36)
-m = ff(THEME, 2)[: N - int(MS * SR)]
+# THEME 'none': the client cuts play without MTG's theme song (MTG, 20 Dec 2026: "remove my theme music. So they just play cleanly")
+m = np.zeros((0, 2), np.float32) if THEME == 'none' else ff(THEME, 2)[: N - int(MS * SR)]
 tt = np.arange(len(m)) / SR + MS
 vol = np.where(tt < SPEECH_END, 0.09, np.minimum(0.9, 0.09 + (tt - SPEECH_END) * 0.6)) * np.clip((tt - MS) / 2, 0, 1)
 music = np.zeros((N, 2), np.float32); music[int(MS * SR): int(MS * SR) + len(m)] = m * vol[:, None]

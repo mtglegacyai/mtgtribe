@@ -215,11 +215,14 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   `PARITY_LOCAL=1` builds a copy that plays the videos from the repo, for local checks only; build without it before publishing.
 - MTG's rules for this page: hero above the fold (headline, Parity's 2:18 explainer in the laptop, the gold Join button, **"Minimum To Start: $1,000"**
   right under it: "upfront and crystal clear"), WhatsApp MTG, **no pictures on the page** (his flyers were only for content, logo and colours; the
-  cover is the video's own thumbnail, `tools/parity/covers.py`), not too long. The 2FA tutorial (0:53, vertical) plays in the pop-up phone.
+  cover is the video's own thumbnail, `tools/parity/covers.py`), not too long. The 2FA tutorial (2:35, vertical, his voice since 20 Dec 2026) plays in the pop-up phone.
 - Never on the page: Parity's ROI, daily rates or yields (68.1% November ROI, 1.4% daily: Parity labels them internally reported and unverified),
   income promises. Parity's industry figures are named as Parity's. The $1,000 minimum is MTG's statement; Parity's announcement ties $1,000 to
   team commissions.
-- Videos: `parity/media/` (excluded from Pages) on R2 at media.mtgtribe.com/parity/media/ (`python3 tools/media/r2media.py sync`).
+- Videos: `parity/media/` (excluded from Pages) on R2 at media.mtgtribe.com/parity/media/ (`python3 tools/media/r2media.py sync`). **Every video address
+  on the Parity pages carries its fingerprint** (`med()` in build.py: `?v=` and 8 characters of its MD5, 21 Dec 2026): Cloudflare keeps a copy of each
+  video at its edge for 4 hours (`cache-control: max-age=14400`) and the session's key may not purge it, so a video rebuilt under the same name only
+  reaches visitors through a new address. Rebuild the page after any video swap.
 - **15 Dec 2026, MTG's second round (live the same day):** the Join buttons never name MTG ("Join Parity Now"; the last one "Join While It's $1,000");
   a **Log In** button (top bar, menu, FAQ, last card) opens https://parity.club/account; **every Join and Log In link opens in a new tab**
   (`R` and `L` in build.py); **no income stream links or buttons** on this page (menu and footer; the MTG line in the footer is plain text);
@@ -249,11 +252,333 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   his V3 voice (one request), the tutorial formula and signature ending, Parity's Funds page drawn from his screenshot (no recording exists; unseen
   parts are grey bars). Step 3 is now one line and "Watch How (2:11)" (`data-play="proof"`, the pop-up phone); the FAQ answer has the same button.
   `VIDEOS['proof']` in build.py, kit `tools/parity-proof/` (README). If MTG records his Funds page, swap in the real screen with the same voice.
+  **The 2FA tutorial in his own voice (MTG, 20 Dec 2026: "replace the voice in it with mine, and edit it as if I am the one who did it in the first
+  place like the ... Submit Your Proof Of Payment tutorial"; "Put it live"):** 2:35, 9:16, Parity's own 0:53 screens (masked: name, emails, QR,
+  setup key, backup codes; the demo balance never shown) in the proof video's stage, his V3 voice (one request of new lines, the greeting and
+  ending from the proof take), the signature ending. `VIDEOS['twofa']`, files `parity-arbitrage-2fa-setup-tutorial*`, kit `tools/parity-2fa/`
+  (README). Client copies play its client cut (2:28, no name, music or signature: the template below). Parity explainers keep Leo's voice; this is a tutorial, in his.
+- **The deposit tutorial from MTG's real $1,000 deposit (MTG, 20 Dec 2026: his 15:50 narrated screen recording, "make it so that it's not this
+  long ... just goes through to the point ... be very very careful because the transactions are not reversible ... be very patient"; then his two
+  screenshots of the credited $1,000: "add that bit ... remind them what happens after making a deposit"):** 4:10 since 21 Dec 2026 (4:01 before), 9:16, his V3 voice (one request
+  of new lines, the rest banked from the proof take), the tutorial look: 10 steps (Parity: Funds, coin and network, the conditions, copy the
+  address; Binance: Send, Withdraw Asset, the same network, $1,001 because Binance takes its fee out, confirm; the TxID; the proof of payment),
+  his credited $1,000, what happens next (posted, trades, results, the 7 PM Panama cutoff). His real screens as masked stills (name, Member ID,
+  Binance balances, recent addresses, QR, full address and hash hidden). Kit `tools/parity-deposit/` (README), work files privately on R2
+  (`prenet-media/parity-deposit/`). **Live on his page since 20 Dec 2026** (MTG: "Put it live on my Parity page"): `VIDEOS['deposit']`,
+  `parity/media/how-to-deposit-on-parity-arbitrage-from-binance{,-1080p}.mp4`, in the pop-up phone from step 3 ("Watch My Real Deposit (4:10)"), the
+  eligibility card ("Watch How To Deposit") and the FAQ "How do deposits and withdrawals work?"; its own page /parity/videos/how-to-deposit-on-parity-arbitrage/
+  (10 videos on the hub). Client copies play its client cut (4:03, `parity-arbitrage-deposit-tutorial-client*.mp4`, no name, music or signature). **Parity's new minimums
+  (21 Dec 2026):** one more V3 line after "what happens next" (take `more`, HeyGen library item 3fe6e99a-dc03-4e0d-b77a-f87ecc4c91f3): "Adding more later?
+  Once you're funded, additional deposits start at $250. The steps are exactly the same.", with its card and the Add funds button ringed; both cuts rebuilt.
+- **Commission eligibility (MTG, 17 Dec 2026, Parity's notice "PARITY | READY WHEN YOU ARE.": "add it where it fits in"):** commissions from your
+  personal referral link need a minimum **trading balance** of $1,000 in your own Parity account (`ELIG`); registering and sharing alone does not qualify.
+  The card "Ready When You Are." (`#eligible`) under the comp plan (the rule, Funded vs Registered And Sharing Only, go to Funds, Watch How To Deposit),
+  FAQ "Do I earn commissions just by sharing my link?", and every "team commissions from $1,000 in trading volume" now says trading balance.
+- **Timing Is Everything (MTG, 18 Dec 2026, Parity Essentials: "create a beautiful section where it will flow smoothly with the other sections";
+  "Publish when done"):** section 05 `#timing` between the 3 steps and the comp plan (now 06; FAQ 07): the three stages (Posted, Trades, Results),
+  three day tracks drawn in code (`TIMING`: Automatic Compounding; New Deposit Before 7 PM; After 7 PM, one day later), the 7 PM Panama cutoff with
+  the visitor's own clock (parity.js: 00:00 UTC, Panama keeps UTC-5 all year), the principle line, Parity's source line. FAQ "When will my deposit
+  show, and when does it start trading?". The menu has 12 tiles (Proof Of Payment, Timing Is Everything, Who Earns Commissions added).
+- **Parity's presentation slides (MTG, 19 Dec 2026: screenshots of the 18 Dec presentation, "read the content ... see where you can fit it in on my
+  website ... put it live"; live the same day):** in 03 Why Now, "The Prediction Market Explosion" (`#boom`: `VOL` monthly volume Jan to Sep 2026 as a gold
+  bar chart drawn in code, `GROWTH` 24.2x, 10.3x, +65.6%, $410B+ on CFTC-registered markets alone to October, $10T Bernstein 2035 forecast "not guaranteed",
+  the notional-volume source line) and "Who Is Behind Parity?" (`#who`, `FOUNDER`: JD Osorio, mechanical engineer and technology entrepreneur who, Parity
+  says, worked with Binance as a technology contractor; Eduardo Castillo CTO; Panama the planned jurisdiction of incorporation), the timeline now six steps
+  (`STORY`: Mar, Aug, Oct 2026, then Now, the Jan 2027 summit, the Feb 2027 launch); FAQ "Who is behind Parity?" and "How big are prediction markets?";
+  the comp plan says Parity's line "No commissions are paid from member deposits." The $640B+ tile stays (Parity's own video on the page says it). JD's photo: see "JD Osorio's face" below.
+- **The app look (MTG, 18 Dec 2026: "model the design of my Parity page to look and feel like that dashboard design ... easy to navigate in all
+  directions, up, down, left, and right, section by section ... like a professional, premium app"):** the flyer's dashboard slate-teal (every navy tint
+  shifted), every section a panel (`.sec`), the hero's facts as its three tiles (`.tiles`, `tl-min` gold; never `t-min`: the player uses it), a glass
+  app bar (`#appbar`, sticky: hides while reading down, returns on scroll up), the left and right arrow keys (parity.js), and Add To Home Screen
+  as an app (`parity/manifest.webmanifest`, `parity/img/app-*.png` with Parity's mark). **The section strip and the side rail were removed the same
+  day (MTG: "we overdid the navigation ... the top one that pops up once you start scrolling down is too much ... on bigger screens ... it must be
+  at the bottom ... just like on the mobile devices"): the bottom bar is the navigation on every screen size. Never add a top strip or side rail.**
+- **Explainer videos for this page (MTG, 18 Dec 2026: "we will start making explainer videos soon to make longer sections shorter and easier to
+  understand, we will use my voice, but not my name, music, or signature ... so that it will be easier to clone this page and sell copies later on
+  to the other builders"):** Parity explainers use MTG Master Voice V3 but never say MTG's name, never carry his theme song, his signature ending,
+  his logo, his address or his socials: neutral, so they work unchanged on every builder's copy. Each one replaces a long section with a short
+  line and a play button. **The neutral cut of the proof of payment tutorial exists (18 Dec 2026, MTG: "Make the neutral version"):**
+  `parity/media/parity-proof-of-payment-neutral*.mp4` (2:06, same take, no new credits, soft closing track; `tools/parity-proof/README.md`). Use it
+  on every builder's copy; his own page keeps the branded one. Material for the series (Parity's "Everybody sees the game" story and the
+  proposed order): `tools/parity/material/README.md`.
+  **Parity explainers are in Leo's voice since 19 Dec 2026** (MTG: "use this Leo voice to make these explainer videos, educational videos about
+  prediction market, about parity arbitrage ... do not use my theme music. Do not use my voice"): HeyGen Leo `4ec6a65bf38040b680767204ad759374`,
+  music from HeyGen's catalog, two cuts per episode (his address mtgtribe.com/parity, which TikTok gets too; neutral for builders' copies), educational,
+  a calm call to action ("Learn first, then decide."). Episode 1 "What Is A Prediction Market?" (2:58, 9:16, made 19 Dec 2026):
+  `parity/media/parity-what-is-a-prediction-market{-mtg,}-9x16.mp4`, kit and the series rules in `tools/parity-explainers/README.md`.
+  **Live on his page since 19 Dec 2026** (MTG: "Put explainer 1 live on my Parity page"), in its own cut for the page (`-site-9x16*.mp4`, 3:02: "Keep
+  scrolling: it's all explained, step by step, right here on this page. And when you're ready, tap any gold Join button to register and create your
+  account", no address; MTG's rule the same day: a video on his page never sends the viewer to the page they are on): the New To Prediction Markets?
+  card at the top of 01 (`.pm101`, Watch This First) and the FAQ "What is a prediction market?" both open it in the pop-up phone (`VIDEOS['predict']`).
+  Builders' copies play the neutral cut (`standalone.py`).
+  **Episode 2, the remake: "How Parity Finds The Gap", Leo and Papi (19 Dec 2026; MTG on the first version: "the rain and the Cape Town analogy
+  ... boring ... something different on each and every single video ... Papi is not live ... I want to see him move ... dance ... Remember Leo and
+  Tandy, how they were interacting? ... stick with the background music you used in the previous video ... cook something 100 times better"):**
+  2:59 (his cut, every platform), 9:16, `parity/media/parity-how-parity-finds-the-gap{-mtg,}-9x16.mp4` (his and neutral); **on his page since 19 Dec 2026**
+  (MTG: "revoice them and publish"), **removed from the website the same evening** (MTG, 19 Dec 2026: "delete the video titled How Parity finds
+  the gap (3:01) from the website"): the card's second button, `VIDEOS['gap']`, its video page (now 404), the footer, sitemap and llms.txt entries
+  and the builders' copies; the files stay in `parity/media/` and on R2 for his socials. Do not put it back unless he asks. Papi is alive and
+  talks with Leo: his own HeyGen Video 1 clips (lip sync, dancing, reacting), cut out, his lines in his designed voice "Papi (Parity mascot)"
+  `5a3a84cb8057485ba4e30845c663d43d`; explainer 1's music in every episode; fresh pictures every episode, never a repeat (the used ones are listed in
+  `tools/parity-explainers/README.md`, "Series rules"). 132 credits. The first version (stickers, bread, rain) is only in the history.
+  **Episode 3, "Why Now" (19 Dec 2026):** the first section video (Papi reacts, never speaks; card at the top of 03 Why Now, pop-up phone; one cut for
+  his page and copies), `parity/media/parity-arbitrage-why-now-founder-ceo-jd-osorio-9x16*.mp4`; **live since 19 Dec 2026** (MTG: "Yes, put them live", with JD's face and the video pages). **How Leo says Parity (MTG, 19 Dec 2026: "I do not like
+  the way that Parity is pronounced by Leo ... Fix that"): `<pron ipa="/ˈpærɪti/">Parity</pron>`, PAIR-ih-tee, the stress on the first part, in every
+  new Leo request.** **Explainers 1 and 2 and the game video were re-voiced the same day** (MTG: "Yes, revoice them and publish"): only the 11
+  sentences where Leo says Parity, from one Leo request (and one retake request for two lines first heard as "parody"), each fitted into the old
+  take at its exact length (`tools/parity-explainers/reparity.py`, Rubber Band, joins in the silence), so every picture, caption and cue stayed;
+  every cut's soundtrack rebuilt and swapped into all 21 published files (picture copied, sound in sync to the millisecond). The V3 `-mtg-9x16`
+  game files are MTG's own voice and were left as they are.
+  **Episode 4, "The Compensation Plan" for builders (19 Dec 2026; MTG: "make someone sweat ... hard to even go to bed after watching it"), then
+  version 2 the same day** (MTG: "teach them some few leadership skills ... Zoom calls ... live events ... do not go alone ... lead by an example ...
+  go live on TikTok ... 10 strong leaders ... sick and tired of being sick and tired ... Puppy ... congruent with the script ... exactly when he says
+  it ... let him dance when something ... is actually making him dance ... If it has to be 5 minutes long, so be it"): 4:44 his cut, 4:43 neutral,
+  4:46 his page (version 3); MTG's example at Parity's own $100 number ($90 + $400 + $2,000 = $2,490 a day from a team of 1,110), always "an example, not a
+  promise", then the leadership chapter. Not for TikTok (pay-plan words). **Papi's rule from now on, every video: each reaction answers the exact
+  words it sits on** (a hard hat and a serious point at a building on "builders build", never a dance there). Files
+  `parity/media/parity-arbitrage-compensation-plan{-mtg,,-explained}-9x16*.mp4`, the page card in #plan ("See It In Numbers") and
+  /parity/videos/compensation-plan/ are **live since 19 Dec 2026** (MTG: "Yes, put it live"; his page plays the page cut, builders' copies the
+  neutral 4:43). Kit `tools/parity-explainers/ep04/`, README "Episode 4".
+  **MTG's two corrections on version 2 (19 Dec 2026, "When I tell you something, just stick to that thing and just keep doing that thing until I
+  tell you to change"):** (1) **a video for his page is reviewed as his page sees it:** send him the page cut (`-explained-` here: "Tap any gold Join
+  button", Join Parity Now, never his address), never the social cut with mtgtribe.com/parity; the address belongs only on the cuts for his socials.
+  (2) **Papi points AT the call to action with his LEFT hand, close to the button** (MTG, 19 Dec 2026, the same evening: "He must use his left hand
+  because his left hand will be closer and points directly into the gold CTA button. So each and every single video that features Papi ... when the
+  call to action line is playing, he must be pointing with his left hand towards and closer to the CTA button"): the `leftpoint` clip (his left arm
+  up toward the top right, `pv3` in the work folder), placed at the bottom left of the end card with his fingertip just under the gold button, from
+  the moment the button appears to the last frame (two jabs, then the arm held out); the end card's left 👉 is hidden and the lines under the button
+  sit to his right (`#stage #end .who/.min/.risk`, left 340). Done in the Why Now and compensation plan videos; every new Papi video does the same.
+  (3) **Papi acts every line he appears on, with absolute precision** (MTG, the same evening: "He mustn't just show up for the sake of showing up, but
+  he must play a huge role whenever he shows up ... He can't be sleeping while he is standing"): plan each reaction from its words first, make the
+  clip that shows exactly that, and look at every reaction against its line before rendering. Version 3 of the compensation plan: on "Sleep on that.
+  If you can." he sleeps in his bed, the alarm rings on "can", he flips out of bed, then works at his laptop ("Wide awake. Time to build.", 2:48 AM)
+  before the call to action (4:44 his cut, 4:43 neutral, 4:46 his page). Why Now: a gaze over a huge crowd on "from a few packed stadiums, to a whole
+  city", a chef tasting on "like a chef tasting the dish". The game video is excluded (MTG: "That one is perfect. Don't mess with that one").
+  **Episode 5, "This Is Not Crypto Trading", for the socials (MTG, 19 Dec 2026: "the next explainer video for the socials, which means the CTA must
+  be a full mtgtribe.com/parity URL because it doesn't go to Parity, but drives traffic to the mtgtribe.com/parity page"):** the page's section 02 in
+  pictures (the crystal ball guesses, the measuring tape measures a gap that is already there), 2:48 his cut (the address said, in the header pill and on
+  the gold button; every platform except TikTok: see "No Parity or prediction market videos on TikTok"), 2:46 neutral; Papi asks the first and last question in his own voice and
+  points with his LEFT hand at the button. Kit `tools/parity-explainers/ep05/`, README "Episode 5"; posting pack `ep05/posting/`. **Its page cut is live in
+  02 The Difference since 19 Dec 2026** (MTG: "this video is perfect for the 'Let's Be Clear: This Is Not Crypto Trading', make a version with the CTA of a
+  video that goes to my website, just the CTA part ... Put it live"): 2:45, `parity/media/is-parity-arbitrage-crypto-trading-9x16{,-1080p}.mp4`, poster
+  `parity/img/is-parity-arbitrage-crypto-trading-poster.webp`: no comments line (Papi's closing question stays, as a thought to take along), "Keep scrolling
+  ... tap any gold Join button", and while Leo says "it's all explained, step by step, right here on this page" the page's own sections (01 to 07) scroll
+  past on the end card. The card "Crystal Ball Or Measuring Tape?" at the top of #diff and the FAQ "Is Parity crypto trading?" open it in the pop-up phone
+  (`VIDEOS['diff']`); its own page /parity/videos/is-parity-arbitrage-crypto-trading/ (8 videos on the hub); builders' copies play the same cut.
+  **Episode 6, "Your First Week With Parity", for the socials (MTG, 20 Dec 2026: "Cook the next Parity explainer for the socials"):** the page's 3 steps,
+  terms and timing as one week (invitation, 2FA, funds, proof of payment, then posted, trades, results, the 7 PM Panama cutoff, compounding, withdrawals
+  in up to 48 hours with a 1% fee, the 90-day hold with an extra 5% early), every fact from build.py, no rates or returns; Papi asks "Okay, I'm in! So...
+  what happens next?" and "Wait... so when does my deposit start trading?" and acts every scene, his LEFT hand on the button. 2:52 his cut, 2:51 neutral (3:00 and 2:59 since 21 Dec 2026: Parity's new minimums, one more
+  Leo request, `PARAS2` in script.py: "Already funded? You can add more, from $250" after step three with its gold ADD MORE LATER chip, and paragraph 10
+  "Taking funds out? Withdrawals start from $20 ..." with $20 MINIMUM under TAKING FUNDS OUT; all three cuts rebuilt), 9:16, not for
+  TikTok; the finished cuts are kept privately on R2 (`prenet-media/parity-explainers/ep06/`); kit `tools/parity-explainers/ep06/`, README "Episode 6". 69 credits (499 left on 20 Dec 2026).
+  **Its page cut is live in 04 Get Started since 20 Dec 2026** (MTG: "I like this video so much ... the only thing that needs to change ... is the
+  call to action", then "Put it live on my Parity page"): 3:00 since 21 Dec 2026 (2:52 before), `parity/media/how-to-start-parity-arbitrage-first-week-9x16{,-1080p}.mp4`, poster
+  `parity/img/how-to-start-parity-arbitrage-first-week-poster.webp`: "Every step is right here on this page ... tap any gold Join button", the page's sections
+  scrolling past on the end card, no address. The card "Your First Week, Step By Step" at the top of #start and the FAQ "When will my deposit show, and when
+  does it start trading?" open it in the pop-up phone (`VIDEOS['week']`); its own page /parity/videos/how-to-start-parity-arbitrage/ (9 videos on the hub);
+  builders' copies play the same cut.
+  **"Everybody Sees The Game" video (MTG, 18 Dec 2026: "converted into a video, no need to use my voice ... no need for my theme music ...
+  make the viewer feel like they are seeing real action, live and in person!"):** 36.3 s, 9:16, neutral (no voice, no MTG), from Parity's own
+  picture: AI key frames and shots (Kling 4.5 for the ball, HeyGen Video 1 for the crowd), the freeze on the music's silence, the price boards,
+  both endings, Papi's popcorn, the Parity end card. `parity/media/parity-everybody-sees-the-game*.mp4`, kit `tools/parity-game/` (README),
+  115 credits. **The narrated cut, the same day** (MTG: "a deep voice narrator ... with enthusiasm, with energy ... finish strong", "different sizes",
+  Parity's full story "even the name of the character", "the CTA ... must stay on the screen even after it has completely finished playing"):
+  1:43, MTG Master Voice V3 with `[deep voice]` tags and pitch -1.5 (his only approved voice; it never says his name), Parity's story word for
+  word plus what a prediction market is and Find, Filter, Execute; Papi (the teal mascot) named with a tag; five sizes (9:16, 4:5, 1:1, 16:9,
+  2:3: `parity-everybody-sees-the-game-<size>.mp4`); the end card and its button hold to the last frame. **Every word in full (MTG, the same day: "market" and "invitation" were
+  cut off; "each and every single word must be pronounced in full ... to the last letter"):** HeyGen's word end times run 0.2 to 0.6 s early
+  before a pause, so narration is cut where the take's sound really ends, never on HeyGen's end time (`tools/parity-game/README.md`, step 3;
+  applies to every video), and the final mix is checked against the script word by word. Rebuilt the same day: 1:50, the button now
+  "Ask For Your Invitation" with "BY INVITATION ONLY" and "from the person who shared this video". MTG approved it (18 Dec 2026), and these
+  neutral cuts are for builders' copies and other people (`standalone.py` uses the neutral 9:16). **His own cut is live on his page (MTG, 18 Dec
+  2026: "put my URL mtgtribe.com/parity ... on the CTA button ... pointing fingers from all directions ... the commentator says the strongest call
+  to action ... the horizontal one ... with a beautiful thumbnail ... put it live"):** 16:9, 1:54, in the laptop of the game card (#v-game), the
+  card shortened to its title, the video, one line and Parity's quote; the end card shows mtgtribe.com/parity with four fingers and ends on
+  "Your invitation is waiting! Go to MTG tribe dot com slash Parity, and claim your place today!" (`tools/parity-game/README.md`, "MTG's own cut").
+  Like every player it closes to its cover after the held end card (never black). **The same day MTG switched it to vertical** ("Replace the
+  horizontal video with the [vertical one], leave the thumbnail as is, the vertical video looks much better"; he attached the neutral 9:16, compressed
+  by his phone: his own vertical cut at full quality went live instead, the swap offered): the laptop thumbnail stays, play opens the pop-up phone
+  (`parity/media/parity-everybody-sees-the-game-mtg-9x16.mp4` 720p, `-mtg-9x16-1080p.mp4`, poster `parity/img/parity-game-poster.webp`). Also for his
+  Reels, Shorts, Facebook, statuses and TikTok (the Link In Bio TikTok cut was retired on 19 Dec 2026: see "Never Link In Bio" below).
+  **The commentator is Leo since 18 Dec 2026** (MTG: "Swap the commentator voice with Leo voice, the voice we used for Bitcoin Wealth Leo character",
+  then "Approved, put Leo's version live"): HeyGen "Leo deep (MTG mascot lion)" `4ec6a65bf38040b680767204ad759374`, the same script; his page played
+  `parity-everybody-sees-the-game-leo-9x16*.mp4` (2:02). **Since 19 Dec 2026 his page plays its own ending** (MTG: "tell the person who is already on my
+  website ... click the button and register and create their account ... fund their account with a minimum of $1,000"): `-site-9x16*.mp4` (2:08), Leo
+  says "Your invitation is right here, on this page! Tap any gold Join button, register, and create your account. Then fund it with a minimum of one
+  thousand dollars, and claim your place today!", the button reads Join Parity Now (no address), Minimum To Start: $1,000 (`VARIANT=site`,
+  `tools/parity-game/README.md`). Socials keep his cut with the address. For this video Leo's voice replaces MTG Master Voice V3 at MTG's own request; everything
+  else of his stays V3. How it was made and its fixes: `tools/parity-game/README.md`, "Leo's voice".
+- **Speed (MTG, 18 Dec 2026, after a visitor said it was "very slow to open" in Chrome: "loads very, very fast across all devices, across all
+  connection speeds ... all my websites ... for now, just prioritize my parity page"; live the same day, PR #290):** the sky (`sky.js`) starts after
+  load and idle, runs only while the hero is on screen, stops while scrolling, draws less on small or budget phones and with Data Saver, and stays
+  still under reduced motion; **no `backdrop-filter` anywhere on this page** (the bars are near-solid instead: a blur over the moving sky made weak
+  phones redraw it every frame); the looping decorations rest while scrolling (`html.scrl`) and once the hero and tape are out of view
+  (`html.hero-off`), set in parity.js, rules at the end of parity.css: add any new looping animation there; animate only transform and opacity
+  (never box-shadow or filter in a loop); the player's CSS is inlined (`PLAYER_CSS`), cover widths 640/768/960/1280. Results live: Lighthouse mobile
+  100/100/100/100, 111 KB, blocking time 60 ms (was 200), phone scrolling half the work it was. Measure with a phone viewport and the CPU slowed 4x
+  (CDP `Emulation.setCPUThrottlingRate`, `Performance.getMetrics`) before and after any change to motion. The other sites are next, when MTG says.
+- **Standalone copies for other people (MTG, 18 Dec 2026: a friend asked for the page's HTML files via GitHub; "Yes, make the standalone copy with
+  his invitation link"):** `python3 parity/_build/standalone.py <slug> [out_dir]` with `parity/_build/copies/<slug>.json` (name, 12 letters or less;
+  ref, their parity.club/join?ref= link; whatsapp, digits with country code; optional photo and site) writes a folder that works on any host on its
+  own (default `/home/user/parity-<slug>`, about 561 MB with every video of the page and its light cut (21 Dec 2026); it becomes its own repository, never part of this one): their link on every
+  Join button, their name and initial or photo, their WhatsApp on every help button, the neutral proof of payment video, a link preview with their
+  name, noindex and no structured data, canonical, keywords or sitemap, MTG's code notes removed (terser), a README with the GitHub Pages steps.
+  It stops if anything of MTG is left. On phones the top bar shows only their initial or photo where the name would cover the word Parity
+  (measured per name). Build MTG's page first: the copy is made from `parity/index.html`. Demos: `_demo.json`, `_demo-long.json`.
+  `"placeholder": true` makes a copy for someone whose details are not known yet (YOURCODE, 10000000000, Your Name, the initial Y; the README
+  has the find and replace table; no name in the WhatsApp message or the link preview); a .json path outside the repo works as the first
+  argument. **18 Dec 2026, MTG's friend's copy (MTG: "please do it for me, complete all the required steps"):** the private repository
+  mtglegacyai/parity-page (placeholder copy, its link preview set for the friend's GitHub Pages address) was created and filled from the session;
+  the session's GitHub proxy refuses ownership transfers, collaborator invites and settings changes, so MTG transfers it himself
+  (Settings, Danger Zone, Transfer ownership). Demo of that exact copy: preview.mtgtribe.com/parity-copy-demo/ (removed by the next full preview sync).
+  **21 Dec 2026: the friend's copy rebuilt from the audited page** (MTG: "rebuild my friend's standalone copy with the new page right away"). MTG had
+  transferred the repository to his friend's own GitHub account; the session still reaches it through its old checkout, `/home/user/parity-page`
+  (the old address forwards, fetch and push work; `add_repo` under the new owner is refused while the old name is attached). Rebuilt with the same
+  placeholders and the same page address (read it from the copy's own `og:url`; `"placeholder": true` and `site` in a .json outside this repo, with
+  the checkout as the output folder), one new commit on its main, never a forced push: 30 video files with their light cuts, about 561 MB. **Before
+  rebuilding it again, look first** (`git fetch`, compare with the last commit made here): the friend had changed nothing this time; if he has put his
+  own link, number or name in, rebuild with those instead of the placeholders so nothing of his is lost. His page address was not published yet (404).
+- **The order form for Parity page copies, mtgtribe.com/paritycopy (MTG, 20 Dec 2026: "Annie just paid $1,000 for her 10 team members. So create a form
+  that I can send to her and anyone else who's interested in the copy of my Parity page ... if they want me to include their profile pic ... they will
+  send their images separately directly on WhatsApp"; live the same day):** one hand-written page (`paritycopy/index.html`, noindex, its own `og.jpg`),
+  Parity's slate-teal and gold, "See The Page You'll Get" (his page), the form (first name up to 12 letters, Parity invitation link or code, WhatsApp
+  number, photo: send it on WhatsApp or use the initial, who sent the form) opens WhatsApp to MTG (27721714626) with every answer filled in; nothing is
+  stored. `?team=Anne` fills in who sent it (Anne's team gets mtgtribe.com/paritycopy/?team=Anne). No price on it and no mtgtribe.com address promised:
+  the copies are white-label (nothing of MTG on them). Each order becomes a hosted copy (the template below).
+- **The template for client copies (MTG, 20 Dec 2026: "create a template for the copies of my clients ... all the videos, and get updated accordingly
+  when I update my original page ... on my step-by-step tutorial videos, which are using my voice ... remove my theme music ... my branding ...
+  introducing myself ... my signature ... They must contact the person who shared Parity with them"):** `parity/_build/copykit.py`, how-to in
+  `tools/parity-copies/README.md`. A client is `parity/_build/clients/<slug>.json` (name, ref, whatsapp, optional photo in `clients/photos/`, team)
+  and lives at mtgtribe.com/parity/<slug>/; **every run of build.py rebuilds MTG's page and then every client copy from it**, so each publish
+  of his page reaches every client. Their link on every Join button, their WhatsApp on every help button, their name and photo or initial,
+  nothing of MTG (the build stops if anything is left), noindex, no sitemap. **Every video on his page is in `CLEAN` (nothing of MTG in it) or
+  `COPY` (the cut the clients play) in build.py; a new video in neither stops the copies until its copy cut exists.** His two voice tutorials have
+  client cuts (`tools/parity-copies/client_cut.py`): no greeting with his name, no theme song (no music at all), "Questions? Message the person
+  who shared Parity with you, on WhatsApp. They'll help you, step by step." (V3, one line), "You are the best, and I'll see you in the next one"
+  without his name, We learn best, It pays and the pops kept, a popping end card with no signature, address or socials: proof of payment 2:04,
+  2FA 2:28 (`parity-arbitrage-{proof-of-payment,2fa-setup}-client*.mp4`). Leo's explainers keep their neutral cuts. `standalone.py` is the same
+  template as a folder for any host (a snapshot). Demo `clients/_thandi.json` builds only with `PARITY_COPY_DEMO=1` (private preview, never live).
+- **The video dashboard, mtgtribe.com/parity/videos (MTG, 21 Dec 2026: "The pull-down menu has a button that says 'Watch the video' I want that button
+  to link to a clean video dashboard ... list all the videos ... Go ahead and craft, design, build, and publish"; live the same day):** the old video list at
+  /parity/videos/ became the dashboard (`GROUPS` and `CARD` in `parity/_build/watch.py`): a hero with the counts (videos, minutes, step-by-step) and the
+  visitor's own progress ("3 of 10 watched", a gold Start Here / Up Next button; kept in their browser only, localStorage `parity-videos-watched`,
+  Start over clears it), filter buttons, then 01 Understand Parity (explainer, prediction markets, not crypto trading, the game, why now, first week),
+  02 Step By Step (2FA, deposit, proof of payment, in the order you do them), 03 For Builders (the plan). Every card: its laptop cover, number, type,
+  length, one line, Watch (plays right there: the pop-up phone; the wide explainer in its own laptop, in place) and Key Moments & Transcript (its own page). A video
+  watched to 90% or the end is ticked Watched and the next one is marked Up Next. One column on every screen since 21 Dec 2026 (see "One column on every screen" below; it was three columns for an hour). The menu's first tile is now "Watch
+  The Videos" and opens it; **client copies keep "Watch The Video" playing the explainer** (`copykit.base()`), since the dashboard is MTG's own.
+  A new video goes into `GROUPS` and `CARD` too (an assert stops the build if a video is missing).
+- **The downloads page, mtgtribe.com/parity/downloads (MTG, 21 Dec 2026: "create and design a downloads page that will allow the downloading of all the
+  videos and also the PDF presentation slides that I will upload once they become available ... my visitors, my clients ... Even myself, when I want to
+  download some of the videos and post them on my socials"; asked which videos: "Parity videos only"):** `parity/_build/downloads.py`, built by build.py
+  after the video pages. The dashboard's ten videos and three groups (it reads `GROUPS` and `CARD` in watch.py), one column; every card has ONE gold
+  **Download Video** button (1080p), a quiet **Smaller File** link (720p) and Watch It First; then "04 Presentation Slides (PDF)" and "Where Did My
+  Video Go?" (iPhone, Android, computer). **Which cut is downloaded (`DL`):** a downloaded video leaves the page, so it gets the cut made for sharing
+  (it ends on mtgtribe.com/parity) where one is in `parity/media/` (prediction market, the game in Leo's voice, the plan, his three tutorials), marked
+  "Ready To Share"; otherwise the cut his page plays. The share cuts of "Is Parity Crypto Trading?" and "Your First Week" are not in `parity/media/`
+  yet: put them there under the names in `DL` and rebuild, and the page switches to them by itself. "Why Now" has one cut. "How Parity Finds The Gap"
+  is not on it (he took it off the website). **The buttons save through the saving copies** at `media.mtgtribe.com/download/parity/media/<file>`:
+  the build writes their list to `parity/_build/downloads.json`, `tools/media/r2media.py` reads it, so **run `r2media.py sync` before any change to
+  this page goes live** (a missing copy answers 404). Lengths and file sizes on the page are measured from the files. **When MTG sends the slides:**
+  the PDF goes in `parity/pdf/`, one line in `SLIDES`, rebuild; the Coming Soon card goes away by itself. Linked from the video dashboard and from every
+  video page ("Download this video"); the main page's menu is unchanged, and the client copies do not get this page (`downloads` is a reserved slug).
+  Its social preview: `python3 tools/parity/covers.py watch downloads` (`ART['downloads']` in watch.py).
+  **Live since 21 Dec 2026**, published together with the audit below, whose standards it follows: its Download button is the site's one gold
+  button (`.cta`, with the file's size on it), its title tag and description tag are the short ones (`st`, `sd` in downloads.py), the search data is last.
+- **One column on every screen (MTG, 21 Dec 2026: "I want my parity website to look the same across all the devices and screen sizes ... it must
+  read from top to bottom, no left and right arrangement on bigger screens ... example: heading or paragraph on the left and video on the right, no, I
+  want a top to bottom layout, just like on the mobile phone, across all devices, screen sizes, and operating systems ... clean, fresh, elegant,
+  premium, and like a premium app").** The phone's layout is the layout of the whole Parity website: the main page, the video dashboard, every video
+  page (and the copies built from them). A wide screen shows the same column, centred (`--col:720px` in parity.css: the top bar, the hero, every
+  `.sec` panel, the footer, `.wv` in watch.py). **Never add a rule that puts two parts of a section side by side on a wide screen**; wide rules may
+  only add room. Gone: the two-column hero, Crypto Trading beside Prediction Market Arbitrage, the three-column timeline, cycle and terms, the
+  two-column eligibility card, the timing table with its labels on the left, the dashboard's two-column hero and three-column cards. The small rows
+  the phone itself has stay (the three hero tiles, the stats, Platform A + B, the four day cells). The hero tiles have the phone's look everywhere
+  (no icons). Because a laptop's page is short (about 650 to 950px), the hero is sized by the height on wide screens (the block at the end of
+  parity.css: `--hx`, the headline's first two lines on one line, the video between 280 and 620px wide), so the headline, the video, the gold button
+  and the minimum stay above the bottom bar; checked at 390x844, 768x1024, 1024x768, 1366x657, 1440x790, 1536x740, 1920x950 and 2560x1300. The sky's
+  globe sits high on the right of the column on every screen (sky.js). /paritycopy/ was already one column.
+- **Room under the top bar (MTG, 21 Dec 2026: "on mobile devices and smaller screens, the space between the top-navigation menu and the hero section
+  is too small, making them too tight ... maybe a very thin line can be inserted between the top-navigation menu and the hero section"):** the hero
+  starts 22px under the bar (14px on phones under 720px tall; it was 4px), and a 1px line, gold to teal, fading at both ends, sits under the bar on
+  every page of the Parity site (`.appbar:after`). The video pages' content starts 22px under the bar too (`.wv`).
+- **More flexibility: the new minimums (MTG, 21 Dec 2026, Parity's notice "PARITY | MORE FLEXIBILITY." on its Telegram channel, with its flyer: "update
+  my parity website, and all relevant videos accordingly and publish"):** existing funded members can make **additional deposits from $250** (the
+  first deposit stays $1,000), and the **minimum withdrawal is $20 across all withdrawal categories** (so commissions too: the page used to say "no
+  minimum" on commission withdrawals; never say that again). `ADD_MIN` and `WD_MIN` in build.py feed The Terms, Up Front (seven tiles now: "Add More
+  From $250" and "Withdraw From $20" carry a small gold New badge, the fourth value `'new'` in `TERMS`; take the badges off after a few weeks), step 3
+  ("Already funded? Add more from $250."), the FAQ ("How much do I need to start?", the new "What are the minimum deposit and withdrawal amounts?",
+  "How do deposits and withdrawals work?"), the HowTo, the WebPage abstract and llms.txt. The hero, the tiles and every "$1,000 to start" stay: the
+  initial deposit did not change. **The videos:** only two cover these terms, Your First Week With Parity (Leo: its three cuts) and How To Deposit On
+  Parity From Binance (MTG's voice: his cut and the client cut); what they gain is in `tools/parity/NEW-MINIMUMS-2026-12-21.md`. The other eight
+  say nothing that changed (the $1,000 to start in Why Now, the compensation plan and the game video is still right).
+- **The audit (MTG, 21 Dec 2026: "audit my parity website ... performs very fast ... all the join parity now CTA buttons must be the same size ... the
+  first join parity now button is bigger than it's supposed to ... If the CTA text ... is going to look better in uppercase ... when they navigate from
+  one to the next, the previous one automatically collapses ... the client template also mirrors exactly what the main website is ... push everything
+  live"; live the same day).** What it set, and what stays:
+  - **One gold Join button, one size, IN CAPITALS** (`.cta` and `--cw` in parity.css): the hero, step 1, the menu, the last card, the video pages and
+    the copies. `min(100vw - 76px, 340px)` wide (314 on a 390 phone), 54 tall. Never size a Join button on its own, never `nowrap` (with a phone's
+    larger text the long one takes a second line). The Watch buttons stay `.mini`.
+  - **Quick Answers open one at a time** (`name="faq"` on every question and parity.js; the tapped question keeps its place).
+  - **Speed:** the search data (JSON-LD) is the last thing in the page, never in the head (it was 59 KB ahead of the first thing a visitor sees); the
+    page's scripts go through terser (`minjs`), the player's styles squeezed (`mincss`); the main page's search data keeps a transcript only for the
+    explainer (each video's own page has its own). **Every video has a light cut** for slow connections (`<name>-lite.mp4`, 480p, about 300 kbps:
+    `python3 tools/parity/lite.py`, then r2media sync; `SLOW_JS` switches the players where the browser reports 2G, 3G or Save-Data). A new or rebuilt
+    video is not finished without its light cut. Moving between the Parity pages loads the next one ahead (`SPEC`) and fades (`@view-transition`).
+  - **Search:** a title tag is 60 characters or less (`st` in watch.py; `title` stays for link previews), a description tag 160 or less (`sd`); the
+    builders stop when one is longer. The main page's footer links every video page (`VIDEO_LINKS` in build.py: add a new video there too). FAQ
+    "How does prediction market arbitrage work?" (Parity's own 41 and 55 cent example).
+  - **Polish:** the menu, the top bar and the bottom bar are solid (the page's words showed through them); a 2px reading line along the top fills as
+    you scroll (`body:before`, scroll-driven, no script); **Up and Down step aside while they would lie on the hero's button and tiles or on any gold
+    Join button** (`html.ud-off`; parity.js on the main page, `UD_JS` on the video pages), still on every long page as his rule says.
+  - **Faces (MTG, the same day: "make the profile pictures a little bit bigger, such that it is easy to see the face, clearly ... the one at the very
+    top ... the one of the CEO ... a profile pic as well next to the WhatsApp link ... the same for my client"):** `face(n)` and `wav(n)` in build.py:
+    his photo 40px in the top bar (it was 28; 36 on phones 380 and under), and with WhatsApp's mark on its corner beside EVERY WhatsApp link (the
+    hero, the menu, "Stuck on a step? MTG is one message away" under the 3 steps, the FAQ, the last card: that third one was missed on the first
+    day and MTG caught it, so build.py now stops when a WhatsApp link has no face); JD Osorio 112px (`JD_IMG`, it was 76). `parity/img/mtg-face-96` and `-192.webp` are a closer crop of
+    `assets/tribe/mtg-photo-720.jpg`. On a copy each face is the client's photo (96 and 192) or their initial (`.pf.ini`); copykit counts them (6).
+  - The checks: `tools/parity/qa/` (README). Results at publishing are in that day's report to MTG.
+- **Parity roadmap watch: keep the page and the videos current as the dates pass (MTG, 19 Dec 2026: "keep all of those in your memory, so that when
+  they come and pass, you can automatically update the videos to stay green, to stay relevant, and update the content on my website ... It mustn't talk
+  about the events that already came and gone, unless ... referring to them as the moments that were exciting ... you must notify me before you put
+  anything live").** When a date passes: prepare the update on a branch and the private preview, ask MTG for news, photos or videos from the event,
+  and publish only after his OK. Scheduled reminders fire into this project's session on 25 Jan 2027 and 16 Feb 2027.
+  1. **Parity Panama Leaders Summit, Panama City, 22 to 24 Jan 2027** (for qualifying members). On the page: the #now timeline (`<li>` "22 To 24 Jan
+     2027", build.py), FAQ "When does Parity launch?", llms.txt ("Timeline: ... summit ... 22 to 24 January 2027"), the Why Now video (episode 3: "Next:
+     the Parity Panama Leaders Summit in January, for qualifying members.", its moment "The Panama Leaders Summit and the launch" and its video page
+     /parity/videos/founder-ceo-jd-osorio/, `VIDEOS['whynow']` transcript), its KEYWORDS and tags. After it: past tense or "a moment that took Parity
+     further", with MTG's material.
+  2. **End of pre-launch and the official launch, about 15 Feb 2027.** On the page: the hero tag "Pre-Launch · By Invitation", "Parity is still in
+     pre-launch" (#now), the #now timeline ("Now: Pre-Launch, $1,000 To Start", "About 15 Feb 2027: Official Launch (Expected)"), FAQ "When does Parity
+     launch?", the Organization and WebPage structured data ("in pre-launch until about 15 February 2027"), llms.txt, the Why Now video ("Which brings
+     us to now: pre-launch ... Then the official launch, expected around mid February"; a re-voice of those lines in Leo's voice, like `reparity.py`).
+  3. **The minimum to start, $1,000, "expected to rise to $5,000 to $10,000"** (`MIN`, `RISE`, `RISE_PILL`; no date): on MTG's word that it changed,
+     update every place they feed (hero tile, Why Now, step 3, FAQ, last card, social preview, the Why Now video's lines on the minimum, the
+     compensation plan video's "fund your account with at least one thousand dollars" and its end card, the eligibility card `ELIG`).
+  The game video ("Everybody Sees The Game") stays as it is (MTG: "That one is perfect. Don't mess with that one").
 - **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,
   a HowTo for the 3 steps, both videos with transcripts and tags, video tags in the sitemap), the llms.txt entry, and an IndexNow ping (key file
   `f823902c04cfbce2c98af25999c7a9ae.txt` at the site root) after each publish. The FAQPage stays exactly the visible questions.
+- **JD Osorio's face (MTG, 19 Dec 2026: "pop up his smiley face ... so that people can see the face of the man behind Parity Arbitrage ... on the
+  website ... just the top half of him in a round profile pic ... strip off the text"):** from Parity's "meet jd, founder & ceo" flyer, the text painted
+  out and cropped round (head and shoulders): `parity/img/parity-arbitrage-founder-ceo-jd-osorio-{96,192}.webp` and `.jpg` (512, for structured data
+  and the image sitemap). On the page: the round photo, "JD Osorio" and "Founder & CEO, Parity Arbitrage" in the Who Is Behind Parity? card (`.jd`).
+  In the Why Now video: his face replaces the JD letters in the founder card (from "So, who's behind Parity?", 1:20), labelled FOUNDER & CEO.
+- **Search names and video pages (live since 19 Dec 2026; MTG, 19 Dec 2026: "if someone was searching for Parity Arbitrage CEO or Parity Arbitrage founder, I want them to be
+  able to find my videos and to find his picture through my website ... name all the videos accordingly ... the images as well ... optimize my entire
+  Parity website"):** every video and picture on the page has a search name starting with what people type (`parity-arbitrage-...`,
+  `what-is-a-prediction-market-...`): the old names stay on R2 (r2media never deletes), so old links keep playing. Standalone copies keep their own
+  file names for the swapped cuts (`standalone.py`). **Every video has a page of its own** (`parity/_build/watch.py`, built by build.py):
+  mtgtribe.com/parity/videos/ (the hub) and /parity/videos/<slug>/ (parity-arbitrage-explained, what-is-a-prediction-market,
+  everybody-sees-the-game, is-parity-arbitrage-crypto-trading, founder-ceo-jd-osorio, how-to-start-parity-arbitrage, compensation-plan, how-to-deposit-on-parity-arbitrage, proof-of-payment, 2fa-setup): the search name as the heading, the video in the laptop (a 16:9 cover, the vertical ones open
+  the pop-up phone), key moments with time buttons (?t=79 starts it there), the gold Join card, the full transcript, the other videos, a VideoObject as
+  the page's main entity with a SeekToAction; the founder page also has JD's photo card and his Person. Each video is listed once in the sitemap, on
+  its own page; the main page's sitemap entry keeps its pictures (JD's too). Their covers and social previews: `python3 tools/parity/covers.py watch`
+  (words in `ART` in watch.py). The main page's footer links them (the copies remove that line). A new video on /parity gets its page the same way:
+  add it to `SLUG`, `ORDER`, `PAGES` and `ART`.
 
 ## MoveMint (MTG, 28 Nov 2026)
 
@@ -376,6 +701,18 @@ for facts, the page files for design. Education only, never a recommendation, no
 **CNTN is in focus (MTG, 12 Dec 2026: "that's my number one priority"):** a gold "In focus" card tops the Overview (live CNTN and
 Canton Coin prices, market value on 218.4m shares, its CC, mNAV), it leads the Treasuries group, and the report has a CNTN section.
 CC comes from Kraken through the same Worker. Keep CNTN first whenever companies are added.
+**Cheapest first, everywhere (MTG, 17 Dec 2026: "sort ... from the cheapest ... to the most expensive one ... if there's a stock that is under $1,
+list it at the top"):** the Screener opens on "Price, cheapest first" (the price of one share in US dollars, live, so HK$, yen, pence, C$
+and rand shares compare fairly; those also show "about $0.16" under their own price), and the AI miners, Exchanges, Treasury (CNTN still
+first) and ETF cards run cheapest first, re-sorted with every live update. The report's three company tables and its websites lists follow
+the same order at the 11 Dec prices (`report.md` by hand, `report.py` sorts the lists). Keep this order when companies are added.
+**Shares outstanding on every stock (MTG, 17 Dec 2026: "Include shares outstanding on all the radar stocks, and put it live"):** `so` in
+data.json (count, date, source, the count about a year earlier and the change), shown in the Screener, on every card, in the drawer and in the
+report's Shares section, so heavy dilution stands out. Details in `tools/quotes/README.md`; update `so` after each quarterly filing.
+**Buy buttons for the real share (MTG, 20 Dec 2026: "include the buy button or buttons for where real stocks can be purchased, besides on
+Binance ... on 2 or up to 3 platforms ... just do that and publish"):** `real` in data.json from `cryptostocks/_build/platforms.json` via
+`_build/platforms.py`: EasyEquities, eToro, XTB, at most 3, only where the platform's own page shows that company (checked 20 Dec 2026).
+Under every card, on the tokenized cards, in the profile and in the report. Never add a platform without checking; details in `tools/quotes/README.md`.
 **musathegiant.com carries the same radar (MTG, 12 Dec 2026: "Update musathegiant.com accordingly as well"):** its hourly sync
 (step 3b in musathegiant's `.github/sync/sync.py`) copies /cryptostocks/ and its report to musathegiant.com/cryptostocks with musathegiant.com
 links, canonical kept on mtgtribe.com, no sitemap entry; it is in its dashboard menu (Tools), /tools/ (#5), the home page Free Tools and
@@ -544,6 +881,26 @@ DNSSEC off, every record copied, no email on either domain). **GitHub Pages is s
   robots Disallow). It is the real-preview link for MTG for site changes, and if GitHub ever fails: sync main, set the website records to
   proxied and run `routes` (mtgtribe.com/* and www) so Cloudflare serves the copy.
 
+## Standing rule: refresh the Cloudflare standby copy after every mtgtribe.com publish (MTG, 21 Dec 2026)
+
+MTG asked whether all his websites were "safely on Cloudflare". They are not all served by it: mtgtribe.com, musathegiant.com and
+bellveraffiliates.com are served by GitHub Pages; bitcoinwealthpays.com and clickbaitpaysus.com by Cloudflare. mtgtribe.com's safety net is
+its standby copy on Cloudflare (above), which had fallen a day behind. MTG: "refresh the standby copy on Cloudflare", then "Save that standby
+refresh as a standing rule". So:
+
+- **After every merge to mtgtribe.com's main** (any page, any guide, any job, big or small), once the pull request is merged and the live site
+  checked, run `git fetch origin main:refs/remotes/origin/main` then `python3 tools/cf-site/deploy.py mtgtribe sync` (no `CF_REF`: the standby
+  copy is always main, never a branch). It uploads only new or changed files, removes the ones gone from main, and ends with "checked against
+  the bucket: all files match". Then compare a few changed pages on https://preview.mtgtribe.com with main (MD5), and say in the report to MTG
+  that the standby copy is refreshed.
+- `deploy.py mtgtribe dry` does not read the bucket, so it always reports every file "to upload": it is not a measure of what changed. To see
+  the real difference first, compare `files()` with `stored()` (MD5 against the bucket's etags). Look at what would be removed before a sync
+  (21 Dec 2026: only the old private demo copy `parity/thandi/`); if anything real would go, stop and find out why.
+- Using preview.mtgtribe.com for a private preview of a branch (`CF_REF=HEAD`) puts the branch's files in the same bucket: after that
+  preview, the next merge's sync brings it back to main. Never leave the standby copy on a branch.
+- The copy stays hidden from search (`x-robots-tag: noindex, nofollow`, robots Disallow); check the header once after a sync.
+- First refresh under this rule: 21 Dec 2026, 67 files new or changed and 3 removed, all 933 files matching main.
+
 ## Standing rule: one address per page in search (Google Search Console, 30 Nov 2026)
 
 Search Console reported "Duplicate, Google chose different canonical than user" on mtgtribe.com: the twin guides each named
@@ -596,6 +953,9 @@ mtgtribe.com, make sure that musathegiant.com syncs automatically while being it
   changes to bellveraffiliates.com only; musathegiant.com follows within the hour. The Bellver build source in
   `musathegiant/cards/bellvercards/_build` stops at 4 Nov 2026 (later work went straight to bellveraffiliates.com), so `publish.py`
   refuses to run until that source is brought up to date with the live site (then `BV_SOURCE_OK=1`).
+- **A new free tool on mtgtribe.com also needs a line on musathegiant.com** (MTG, 21 Dec 2026: the Quantum Resistant Coins radar was
+  missing there): musathegiant.com's Free Tools cards are set by hand in `TOOLS` in its `.github/sync/sync.py` and its dashboard menu's
+  Tools group in `dashboard.html`; add the tool to both (a link to its mtgtribe.com page, like Coins: Path to $1), in the same job.
 - Never edit musathegiant.com/index.html by hand. A new mtgtribe.com home page section appears there on the next run; if the
   mtgtribe.com home page changes so much that a step cannot run safely, the script stops and writes nothing.
 - After a change here, run it at once instead of waiting: `python3 .github/sync/sync.py /home/user/mtgtribe` in the
@@ -763,10 +1123,25 @@ How to buy Canton Coin, step by step:
   9:16 cover; Pinterest 2:3 pin, 1000 x 1500; Facebook Reels 9:16 cover; Telegram status 9:16; Instagram Reels 9:16 cover with its 3:4 grid
   middle safe; YouTube 16:9 thumbnail), then per platform in the same order: hook, description, call to action, hashtags (Pinterest: pin
   title, description with search keywords, destination link). Reference: tools/prenet-official-posts/three-people/.
+  **7 X (Twitter) is in every posting pack too (MTG, 19 Dec 2026: "Please include twitter in the posting pack as well, from now going forward"):**
+  after YouTube, an image 16:9 (1600 x 900, numbered 7) and the post itself, under 280 characters as X counts them (a link counts as 23, an emoji as 2),
+  with his full signature, the clickable address with `?utm_source=x` and one or two searched hashtags; an optional reply under it (a thread) carries
+  the signature too. Reference: tools/parity-explainers/ep05/posting/ (thumbs.py, POSTING-PACK.txt).
 - **TikTok must not delete his videos (MTG, 9 Dec 2026, after TikTok removed a ClickBaitPays short):** TikTok cuts and captions carry no
   earning or income words, no "paid to view ads", no recruiting or pay-plan language (referrals, downline, spillover, Matrix, Binary,
-  Unilevel), no #MLM or #NetworkMarketing, links only as "link in bio". Every video is new (no repeated angle or hook) and teases toward
+  Unilevel), no #MLM or #NetworkMarketing. Every video is new (no repeated angle or hook) and teases toward
   the website. Details: `tools/prenet-shorts/README.md`, "Standing rules".
+  **No Parity or prediction market videos on TikTok (20 Dec 2026):** TikTok removed Parity explainer 1 ("What if you could put a price on
+  tomorrow?", posted 19 Dec 2026 with #polymarket #kalshi) for **Regulated Goods and Services** ("We don't allow trading, marketing or providing
+  access to regulated, prohibited or high-risk goods and services"). The words were clean: the topic itself (trading on outcomes, Kalshi,
+  Polymarket, an invitation page with Join buttons) is what TikTok moderates. So every Parity video, the game video and explainers 2 to 5 too, goes
+  to YouTube, Facebook, Instagram, Pinterest, Telegram and X, never TikTok, unless MTG decides otherwise. His TikTok strikes add up (a ClickBaitPays
+  short was removed on 9 Dec 2026): protect the account first. Posting packs for Parity leave TikTok out.
+- **Never "Link in bio" (MTG, 19 Dec 2026: "Never use 'Link in bio' CTA ever again on any of my videos. Always use the given website
+  address. Got it?"):** every video's call to action, in the voice, on the button and on the cover, names the page's own address
+  (mtgtribe.com/parity, mtgtribe.com/prenet, ...), on every platform, TikTok and Instagram included, and so does every caption (👉 and the
+  address). There is no separate Link In Bio cut any more: TikTok gets MTG's own cut with his address. It replaces the old "links only as
+  'link in bio'" TikTok rule; the rest of that rule (no earning, income or recruiting words) stays.
 - **Hashtags are search terms real people type, never made-up mood tags (MTG, 16 Dec 2026: "the hashtags that you give me are actually stupid
   ... pre-launch, get in early, online community, Zoom live, future tech, MTG tribe ... Do you think that there are people who are searching for
   that? ... don't give me these stupid hashtags ever again"):** every hashtag must be something a person would actually search for the video's

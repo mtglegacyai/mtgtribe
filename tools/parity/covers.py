@@ -4,10 +4,10 @@ python3 tools/parity/covers.py              draws everything
 python3 tools/parity/covers.py cover og     draws only those
 
 Writes, in Parity's own look (the explainer video's deep navy, warm gold and teal, its "Same event. Two prices." example):
-- parity/img/parity-explainer-cover-{640,960,1280}.webp: the 16:9 cover of Parity's 2:18 explainer in the hero laptop. The example
+- parity/img/parity-arbitrage-explained-cover-{640,768,960,1280}.webp: the 16:9 cover of Parity's 2:18 explainer in the hero laptop. The example
   from the video itself (Platform A YES 41c, Platform B NO 55c, together 96c, one side pays $1.00), the two cards left and right
   so the middle stays clear for the play button (standing rule, 16 Nov 2026).
-- parity/img/parity-2fa-poster.webp: the first frame of Parity's 2FA tutorial (9:16), shown in the pop-up phone while it loads.
+- parity/img/parity-arbitrage-2fa-setup-poster.webp: the first frame of Parity's 2FA tutorial (9:16), shown in the pop-up phone while it loads.
 - parity/img/og-parity.jpg: the page's social preview, 1200x630, under 200 KB (tools/og/README.md).
 
 MTG, 15 Dec 2026: no pictures on the page itself (his flyers were only for the content, logo and colours). The cover is the video's
@@ -20,7 +20,7 @@ REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 IMG = os.path.join(REPO, 'parity', 'img')
 FONT = 'file://' + os.path.join(REPO, 'prenet', 'fonts', 'manrope-latin.woff2')
 PHOTO = 'file://' + os.path.join(REPO, 'assets', 'tribe', 'mtg-photo-720.jpg')
-SRC_2FA = os.path.join(REPO, 'parity', 'media', 'parity-2fa-setup-1080p.mp4')
+SRC_2FA = os.path.join(REPO, 'parity', 'media', 'parity-arbitrage-2fa-setup-google-authenticator-1080p.mp4')
 
 # Parity's mark: four rounded squares (navy, teal, sage, yellow): the navy and yellow ones with a big round inner corner, the teal
 # and sage ones with a sharp one pointing to the middle, as in the video's end card (2:08). On dark grounds the navy is lifted a little so it stays visible.
@@ -132,13 +132,13 @@ def shoot(body, w, h, scale=1):
 
 def cover():
     im = shoot(COVER, 1280, 720, 2)
-    for wd in (1280, 960, 640):
-        p = os.path.join(IMG, f'parity-explainer-cover-{wd}.webp')
+    for wd in (1280, 960, 768, 640):
+        p = os.path.join(IMG, f'parity-arbitrage-explained-cover-{wd}.webp')
         im.resize((wd, wd * 9 // 16), Image.LANCZOS).save(p, 'WEBP', quality=86, method=6)
         print(p, os.path.getsize(p) // 1024, 'KB')
 
 def poster():
-    p = os.path.join(IMG, 'parity-2fa-poster.webp')
+    p = os.path.join(IMG, 'parity-arbitrage-2fa-setup-poster.webp')
     tmp = os.path.join(tempfile.mkdtemp(), 'f.png')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '1.2', '-i', SRC_2FA, '-frames:v', '1', '-vf', 'scale=540:960', tmp], check=True)
     Image.open(tmp).convert('RGB').save(p, 'WEBP', quality=84, method=6)
@@ -169,7 +169,87 @@ def tile():
     for d in (os.path.join(REPO, 'cbp', 'assets', 's'), os.path.join(REPO, 'tools', 'cbp', 'brand', 'streams')):
         p = os.path.join(d, 'parity-tile.webp'); im.save(p, 'WEBP', quality=88, method=6); print(p, os.path.getsize(p) // 1024, 'KB')
 
+# ---- the video pages (mtgtribe.com/parity/videos/<slug>/, MTG, 19 Dec 2026: "name all the videos accordingly ... so that ... search engine can
+# rank them"): a 16:9 laptop cover for each vertical video (the middle clear for the play button, standing rule 16 Nov 2026) and a 1200x630
+# social preview for every video page and the videos hub. The words and slugs come from parity/_build/watch.py (ART).
+JD = 'file://' + os.path.join(IMG, 'parity-arbitrage-founder-ceo-jd-osorio.jpg')
+PLAY = '<svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#1d1400"/></svg>'
+TICK = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#071821" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+WCSS = """<style>
+.ph{position:absolute;border-radius:34px;padding:8px;background:linear-gradient(140deg,#ffe08a,#9c6c22 45%,#ffe08a 70%,#b9832a);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 40px rgba(233,189,102,.18)}
+.ph>div{width:100%;height:100%;border-radius:27px;overflow:hidden;background:#000 center/cover;box-shadow:inset 0 0 0 3px #05080d}
+.pt{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:18px;background:rgba(10,22,40,.9);box-shadow:inset 0 0 0 1.5px rgba(160,200,230,.22);font-weight:800;font-size:25px;line-height:1.15}
+.pt i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ffe08a,#e9b04a)}
+.face{position:absolute;border-radius:50%;padding:9px;background:conic-gradient(from 200deg,#ffe08a,#e9b04a,#fff1c2,#c98d2e,#ffe08a);box-shadow:0 0 60px rgba(233,189,102,.45),0 30px 60px rgba(0,0,0,.5)}
+.face>div{width:100%;height:100%;border-radius:50%;background:url(JDPHOTO) center/cover}
+.eye{display:inline-flex;align-items:center;gap:12px;font-weight:800;font-size:21px;letter-spacing:.2em;color:#a9bfd0}
+.pill{position:absolute;display:inline-flex;align-items:center;gap:12px;padding:13px 26px;border-radius:999px;background:linear-gradient(180deg,#ffe08a,#e9b04a);color:#1d1400;font-weight:800;box-shadow:0 14px 30px rgba(233,176,74,.35);white-space:nowrap}
+.dur{position:absolute;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;padding:10px 22px;border-radius:999px;background:rgba(4,14,29,.75);box-shadow:inset 0 0 0 2px rgba(233,189,102,.7);font-weight:800;font-size:24px;color:#ffe3a3;white-space:nowrap}
+.dur b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ffe08a,#e9b04a)}
+.frame{position:absolute;border-radius:18px;padding:6px;background:linear-gradient(140deg,#ffe08a,#9c6c22 45%,#ffe08a 70%,#b9832a);box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.frame>div{width:100%;height:100%;border-radius:13px;background:#000 center/cover}
+</style>"""
+
+def _img(name): return 'file://' + os.path.join(IMG, name)
+
+def wide_cover(a):
+    """1280x720: the title on top, the phone with the video's first frame on the left, three points (or JD's photo) on the right, the middle clear."""
+    right = (f'<div class="face" style="left:885px;top:250px;width:300px;height:300px"><div></div></div>'
+             f'<div style="position:absolute;left:820px;width:430px;top:572px;text-align:center"><div style="font-weight:800;font-size:44px;letter-spacing:-.02em">JD Osorio</div>'
+             f'<div style="margin-top:6px;font-weight:800;font-size:20px;letter-spacing:.16em;color:#e9bd66">FOUNDER &amp; CEO</div></div>') if a.get('face') else (
+             '<div style="position:absolute;left:840px;top:282px;width:380px;display:grid;gap:18px">' +
+             ''.join(f'<div class="pt"><i>{TICK}</i><span>{t}</span></div>' for t in a['pts']) + '</div>')
+    body = (WCSS + '<div class="c"><i class="k a"></i><i class="k b"></i><i class="k c1"></i><i class="k d"></i>'
+            '<div style="position:absolute;left:0;right:0;top:58px;text-align:center"><div class="eye"><span style="width:32px;height:32px;display:block">MARK</span>PARITY ARBITRAGE &middot; VIDEO</div>'
+            f'<div style="margin-top:16px;font-weight:800;font-size:{a.get("ts", 62)}px;letter-spacing:-.03em;line-height:1">{a["title"]}</div></div>'
+            f'<div class="ph" style="left:118px;top:236px;width:250px;height:444px;transform:rotate(-6deg)"><div style="background-image:url({_img(a["poster"])})"></div></div>'
+            + right + f'<div class="dur" style="top:628px"><b>{PLAY}</b>{a["d"]}</div></div>')
+    return body
+
+def og_card(a, url):
+    """1200x630: the eyebrow, the headline and one line on the left, the page's exact address in the gold pill, the visual on the right."""
+    if a.get('face'):
+        vis = ('<div class="face" style="left:812px;top:70px;width:320px;height:320px"><div></div></div>'
+               '<div style="position:absolute;left:760px;width:424px;top:410px;text-align:center"><div style="font-weight:800;font-size:40px">JD Osorio</div>'
+               '<div style="margin-top:4px;font-weight:800;font-size:18px;letter-spacing:.16em;color:#e9bd66">FOUNDER &amp; CEO</div></div>')
+    elif a.get('wide'):
+        vis = (f'<div class="frame" style="left:700px;top:120px;width:450px;height:265px"><div style="background-image:url({_img(a["wide"])})"></div></div>'
+               f'<div style="position:absolute;left:888px;top:216px;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ffe08a,#e9b04a);box-shadow:0 0 0 10px rgba(233,189,102,.25)">'
+               '<svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#1d1400"/></svg></div>')
+    elif a.get('fan'):
+        vis = ''.join(f'<div class="ph" style="left:{x}px;top:{y}px;width:200px;height:356px;transform:rotate({r}deg);padding:6px;border-radius:28px"><div style="border-radius:22px;background-image:url({_img(p)})"></div></div>'
+                      for (x, y, r), p in zip([(700, 92, -9), (980, 92, 9), (842, 64, 0)], a['fan']))
+    else:
+        vis = f'<div class="ph" style="left:850px;top:44px;width:260px;height:462px;transform:rotate(5deg)"><div style="background-image:url({_img(a["poster"])})"></div></div>'
+    head = '<br>'.join(a['og'])
+    return (WCSS + '<div class="c">'
+            f'<div style="position:absolute;left:56px;top:48px;display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;border:2px solid rgba(233,189,102,.8);'
+            f'background:rgba(4,14,29,.6);font-weight:800;font-size:18px;letter-spacing:.12em;color:#ffe3a3"><span style="width:24px;height:24px;display:block">MARK</span>{a["eye"]}</div>'
+            f'<div style="position:absolute;left:56px;top:116px;width:680px;font-weight:800;font-size:{a.get("os", 64)}px;line-height:1.03;letter-spacing:-.03em">{head}</div>'
+            f'<div style="position:absolute;left:56px;top:{a.get("subtop", 352)}px;width:620px;font-weight:600;font-size:24px;line-height:1.35;color:#c7d6e2">{a["sub"]}</div>'
+            + vis +
+            '<div class="pill" style="left:56px;bottom:40px;font-size:26px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d1400" stroke-width="2.6" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>'
+            f'{url}</div></div>')
+
+def watch(only=None):
+    sys.path.insert(0, os.path.join(REPO, 'parity', '_build'))
+    import watch as W
+    for key, a in W.ART.items():
+        if only and key not in only: continue
+        if a.get('poster') and not a.get('wide'):
+            im = shoot(wide_cover(a).replace('JDPHOTO', JD), 1280, 720, 2)
+            for wd in (1280, 960, 768, 640):
+                p = os.path.join(IMG, f'{a["cover"]}-{wd}.webp'); im.resize((wd, wd * 9 // 16), Image.LANCZOS).save(p, 'WEBP', quality=86, method=6)
+            print(a['cover'], 'cover')
+        im = shoot(og_card(a, a['url']).replace('JDPHOTO', JD), 1200, 630, 1)
+        p = os.path.join(IMG, a['og_file'])
+        for q in (88, 84, 80, 76):
+            im.save(p, 'JPEG', quality=q, optimize=True, progressive=True)
+            if os.path.getsize(p) < 200 * 1024: break
+        print(p, os.path.getsize(p) // 1024, 'KB')
+
 if __name__ == '__main__':
     os.makedirs(IMG, exist_ok=True)
     want = sys.argv[1:] or ['cover', 'poster', 'og']
+    if want[:1] == ['watch']: watch(want[1:]); sys.exit()
     for k in want: globals()[k]()

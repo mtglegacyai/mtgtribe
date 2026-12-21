@@ -45,6 +45,23 @@ python3 tools/quotes/deploy.py test
   (`ROUTES`). The report's "Official websites, and where to buy each one" section is written from the same data by report.py.
   Every link and button is checked with a click audit: the views' subtitle attribute is `data-sub` (never `data-s`, which opens a
   company), and the page's click handler lets every real link through.
+- **Buy the real share (MTG, 20 Dec 2026: "include the buy button or buttons for where real stocks can be purchased, besides on Binance
+  ... on 2 or up to 3 platforms ... just do that and publish"):** each stock has `real`, a list of [platform, url, optional label] in the
+  order EasyEquities, eToro, XTB (at most 3), written by `python3 cryptostocks/_build/platforms.py` from the evidence in
+  `cryptostocks/_build/platforms.json` (checked 20 Dec 2026; `realChecked` in data.json). A platform counts only where its own public
+  page shows that company: eToro `etoro.com/markets/<symbol>` (74 stocks), XTB International's real-share pages `xtb.com/int/stocks/...`
+  (47; XTB International takes South Africans since March 2026; CFD pages never count), EasyEquities only where its own posts name the
+  share (no public page per share; 7 US names plus BAC, as it carries every JSE share). Not used: Interactive Brokers (no public per-share
+  check, so it stays a general route in each profile), Saxo (stopped taking South Africans on 1 Jul 2024). The buttons sit under every
+  company card (`realRow`, the card itself is a button), on the tokenized cards next to Binance, in the profile (`#dbuy`) and in the
+  report's table. Plain links, `rel="noopener"`, no referral codes. To add a stock or platform: check the platform's own page, add it to
+  platforms.json, run platforms.py, then report.py.
+- **Shares outstanding (MTG, 17 Dec 2026: "Include shares outstanding on all the radar stocks"):** each company and ETF has `so`:
+  `n` (the count), `d` (its date), `src` and `u` (the filing), and where known `p` on `pd` (about a year earlier) and `g` (the change in %).
+  Class A and B are added; warrants, options and preference shares are not; `avg` marks a quarterly average; `na` explains a missing ETF count.
+  The Screener has a Shares column (sort "New shares in a year, most first"), every card a Shares outstanding line (red at 20% a year or
+  more, green when the count fell), the drawer the count, the change and the source, and the report a Shares section (report.py).
+  After each quarterly filing, update `so` for that company. `so` does not change the market value, which still uses `mc` / `px`.
 - GRAM (Toncoin) has no reliable Yahoo feed: `noLive` in data.json, TONX shows its research mNAV.
 
 ## Peaks never go stale (MTG, 12 Dec 2026)

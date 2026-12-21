@@ -1,0 +1,1443 @@
+{
+ "page": "https://mtgtribe.com/path-to-1/",
+ "updated": "2026-12-19",
+ "about": "Stored tokenomics for every coin on the Path to $1 Radar, both the picks and the Ruled out list. Prices on the page are live from CoinGecko; the values here change only when MTG approves an update. max_supply null means no max supply (unlimited supply). Prices in USD.",
+ "fields_to_watch": [
+  "ath",
+  "atl",
+  "max_supply",
+  "total_supply",
+  "circulating_supply",
+  "buyback.status",
+  "burn.status",
+  "next_unlock"
+ ],
+ "coins": [
+  {
+   "sym": "NIGHT",
+   "name": "Midnight",
+   "coingecko_id": "midnight-3",
+   "list": "pick",
+   "max_supply": 24000000000,
+   "total_supply": 24000000000,
+   "circulating_supply": 16607399401,
+   "supply_as_of": "2026-12-18",
+   "tge": "2025-12-09",
+   "inflation": "None: all 24 billion NIGHT minted at TGE. Block rewards are paid from a pre-minted reserve",
+   "buyback": {
+    "status": "no",
+    "note": "None announced as of Dec 2026"
+   },
+   "burn": {
+    "status": "no",
+    "note": "No NIGHT burn. DUST, the fee resource, decays, but NIGHT supply does not shrink"
+   },
+   "vesting": "Glacier Drop and Scavenger Mine claims thaw in 4 quarterly steps over 360 days. Reserve locked until permissionless block production",
+   "next_unlock": null,
+   "next_unlock_note": "No single date: airdrop claims thaw on different dates for each claimer",
+   "ath": 0.1185,
+   "ath_date": "2025-12-09",
+   "atl": 0.01524,
+   "atl_date": "2026-07-20",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/midnight-3",
+    "https://www.binance.com/research/projects/midnight",
+    "https://beincrypto.com/learn/midnight-tokenomics-explained/"
+   ]
+  },
+  {
+   "sym": "SXT",
+   "name": "Space and Time",
+   "coingecko_id": "space-and-time",
+   "list": "pick",
+   "max_supply": 5000000000,
+   "total_supply": 5000000000,
+   "circulating_supply": 4647000000,
+   "supply_as_of": "2026-12-18",
+   "tge": "2025-05-08",
+   "inflation": "None: fixed 5 billion max supply. Staking rewards and grants come from the pre-minted community pool",
+   "buyback": {
+    "status": "no",
+    "note": "None announced as of Dec 2026"
+   },
+   "burn": {
+    "status": "no",
+    "note": "None announced as of Dec 2026"
+   },
+   "vesting": "Team and investors: 12 month cliff, then linear vesting to about May 2029. Ecosystem: 4 years linear",
+   "next_unlock": {
+    "date": "2027-01-08",
+    "amount": 81700000,
+    "pct_circ": 1.76,
+    "who": "Investors, team, ecosystem and community"
+   },
+   "ath": 0.1621,
+   "ath_date": "2025-05-08",
+   "atl": 0.005788,
+   "atl_date": "2026-12-16",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/space-and-time",
+    "https://tokenomist.ai/space-and-time",
+    "https://spaceandtime.io/blog/introducing-the-space-and-time-sxt-token"
+   ]
+  },
+  {
+   "sym": "SPK",
+   "name": "Spark",
+   "coingecko_id": "spark-2",
+   "list": "pick",
+   "max_supply": 10000000000,
+   "total_supply": 10000000000,
+   "circulating_supply": 3628000000,
+   "supply_as_of": "2026-12-19",
+   "tge": "2025-06-17",
+   "inflation": "None: 10 billion minted at genesis, new emissions disabled. Sky farming pays pre-minted SPK over 10 years",
+   "buyback": {
+    "status": "yes",
+    "note": "Revenue funded buybacks since Feb 2026, over 100 million SPK by Aug 2026. 70% goes to stSPK stakers"
+   },
+   "burn": {
+    "status": "yes",
+    "note": "30% of monthly buybacks burned (SAEP 27, Dec 2026). A one-off burn of about 204 million SPK was also voted"
+   },
+   "vesting": "Team: 25% at the 12 month cliff (Jun 2026), the rest streams about 5.75 million a week until about Jun 2029",
+   "next_unlock": null,
+   "next_unlock_note": "No single date: team tokens stream about 5.75 million SPK a week",
+   "ath": 0.1845,
+   "ath_date": "2025-07-23",
+   "atl": 0.01032,
+   "atl_date": "2026-12-05",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/spark",
+    "https://docs.spark.finance/governance/spk-token",
+    "https://defillama.com/unlocks/spark"
+   ]
+  },
+  {
+   "sym": "WAL",
+   "name": "Walrus",
+   "coingecko_id": "walrus-2",
+   "list": "pick",
+   "max_supply": 5000000000,
+   "total_supply": 5000000000,
+   "circulating_supply": 2724000000,
+   "supply_as_of": "2026-12-19",
+   "tge": "2025-03-27",
+   "inflation": "None: fixed 5 billion max supply. Storage subsidies come from a pre-allocated 10% pool",
+   "buyback": {
+    "status": "no",
+    "note": "None announced as of Dec 2026"
+   },
+   "burn": {
+    "status": "yes",
+    "note": "3% of storage rewards each epoch are burned, plus slashed node commission"
+   },
+   "vesting": "Community reserve vests to about Mar 2033, Mysten Labs to about Mar 2030, early contributors and subsidies to about 2029",
+   "next_unlock": {
+    "date": "2026-12-26",
+    "amount": 32710000,
+    "pct_circ": 1.2,
+    "who": "Community reserve, subsidies, Mysten Labs"
+   },
+   "ath": 0.7592,
+   "ath_date": "2025-05-14",
+   "atl": 0.0172,
+   "atl_date": "2026-12-16",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/walrus-2",
+    "https://docs.wal.app/docs/system-overview/wal-tokenomics-faq",
+    "https://defillama.com/unlocks/walrus-protocol"
+   ]
+  },
+  {
+   "sym": "FF",
+   "name": "Falcon Finance",
+   "coingecko_id": "falcon-finance-ff",
+   "list": "pick",
+   "max_supply": 10000000000,
+   "total_supply": 10000000000,
+   "circulating_supply": 3749000000,
+   "supply_as_of": "2026-12-19",
+   "tge": "2025-09-29",
+   "inflation": "None: fixed 10 billion max supply. Locked FF reaches the market through monthly unlocks",
+   "buyback": {
+    "status": "no",
+    "note": "None announced as of Dec 2026"
+   },
+   "burn": {
+    "status": "no",
+    "note": "No burn mechanism reported"
+   },
+   "vesting": "Team, early contributors and investors: 1 year cliff, then 3 years monthly, to about Sep 2029. Ecosystem and foundation monthly",
+   "next_unlock": {
+    "date": "2026-12-29",
+    "amount": 208860000,
+    "pct_circ": 5.57,
+    "who": "Ecosystem, foundation, team, investors"
+   },
+   "ath": 0.7708,
+   "ath_date": "2025-09-29",
+   "atl": 0.03477,
+   "atl_date": "2026-12-15",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/falcon-finance-ff",
+    "https://www.binance.com/research/projects/falcon-finance",
+    "https://defillama.com/token/ff"
+   ]
+  },
+  {
+   "sym": "KMNO",
+   "name": "Kamino",
+   "coingecko_id": "kamino",
+   "list": "pick",
+   "max_supply": 10000000000,
+   "total_supply": 10000000000,
+   "circulating_supply": 6248000000,
+   "supply_as_of": "2026-12-19",
+   "tge": "2024-04-30",
+   "inflation": "None: fixed 10 billion, mint authority revoked. Reward seasons pay from the 35% community allocation",
+   "buyback": {
+    "status": "no",
+    "note": "None live. A buyback or burn was discussed in Nov 2026, no confirmed plan"
+   },
+   "burn": {
+    "status": "no",
+    "note": "No protocol burn"
+   },
+   "vesting": "Core contributors, key stakeholders and advisors (55% of supply) vest monthly until about Apr 2027",
+   "next_unlock": {
+    "date": "2026-12-30",
+    "amount": 229170000,
+    "pct_circ": 3.67,
+    "who": "Key stakeholders, advisors, core contributors"
+   },
+   "ath": 0.2478,
+   "ath_date": "2024-12-15",
+   "atl": 0.01343,
+   "atl_date": "2026-06-06",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/kamino",
+    "https://blockworks.com/token-transparency/filing/kamino"
+   ]
+  },
+  {
+   "sym": "BMT",
+   "name": "Bubblemaps",
+   "coingecko_id": "bubblemaps",
+   "list": "pick",
+   "max_supply": 1000000000,
+   "total_supply": 1000000000,
+   "circulating_supply": 789492000,
+   "supply_as_of": "2026-12-19",
+   "tge": "2025-03-18",
+   "inflation": "None: fixed 1 billion max supply, fully unlocked about Mar 2029",
+   "buyback": {
+    "status": "no",
+    "note": "None announced as of Dec 2026"
+   },
+   "burn": {
+    "status": "no",
+    "note": "None announced as of Dec 2026"
+   },
+   "vesting": "Team: 12 month cliff, then 36 months to about Mar 2029. Protocol to about Sep 2028, ecosystem to about Mar 2028",
+   "next_unlock": {
+    "date": "2027-01-18",
+    "amount": 9700000,
+    "pct_circ": 1.23,
+    "who": "Investors"
+   },
+   "ath": 0.3173,
+   "ath_date": "2025-03-18",
+   "atl": 0.01087,
+   "atl_date": "2026-07-29",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/bubblemaps",
+    "https://wiki.bubblemaps.io/bmt/tokenomics",
+    "https://www.binance.com/research/projects/bubblemaps"
+   ]
+  },
+  {
+   "sym": "SIGN",
+   "name": "Sign",
+   "coingecko_id": "sign-global",
+   "list": "pick",
+   "max_supply": 10000000000,
+   "total_supply": 10000000000,
+   "circulating_supply": 2843000000,
+   "supply_as_of": "2026-12-19",
+   "tge": "2025-04-28",
+   "inflation": "None: fixed 10 billion max supply",
+   "buyback": {
+    "status": "one-off",
+    "note": "One-off only: about $12 million (over 117 million SIGN) in Aug 2025. No ongoing program"
+   },
+   "burn": {
+    "status": "no",
+    "note": "No burn. Bought back SIGN is held for partnerships, listings and ecosystem use"
+   },
+   "vesting": "Backers and early team unlock in 4 tranches: 15 Jan 2027 (about 667 million), 15 Jul 2027, 15 Jan 2028, 15 Apr 2028",
+   "next_unlock": {
+    "date": "2026-12-28",
+    "amount": 50000000,
+    "pct_circ": 1.76,
+    "who": "Community incentives"
+   },
+   "ath": 0.1311,
+   "ath_date": "2025-09-23",
+   "atl": 0.00622,
+   "atl_date": "2026-08-14",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/sign",
+    "https://defillama.com/unlocks/sign",
+    "https://www.binance.com/research/projects/sign"
+   ]
+  },
+  {
+   "sym": "KGEN",
+   "name": "KGeN",
+   "coingecko_id": "kgen",
+   "list": "pick",
+   "max_supply": 978000000,
+   "total_supply": 978000000,
+   "circulating_supply": 265659000,
+   "supply_as_of": "2026-12-16",
+   "tge": "2025-10-07",
+   "inflation": "None: fixed supply, cut from 1 billion to 978 million by a 22 million burn in Jun 2026",
+   "buyback": {
+    "status": "yes",
+    "note": "Buyback from AI lab revenue, launched Jun 2026 (company announcement)"
+   },
+   "burn": {
+    "status": "yes",
+    "note": "Genesis burn of 22 million KGEN (Jun 2026) plus recurring buyback burns, per the company"
+   },
+   "vesting": "Community and treasury vest over 10 years from Oct 2025. Team, advisors and investors: 12 month cliff, then 4 years",
+   "next_unlock": {
+    "date": "2027-01-07",
+    "amount": 4580000,
+    "pct_circ": 1.72,
+    "who": "Community and treasury"
+   },
+   "ath": 0.6499,
+   "ath_date": "2025-10-17",
+   "atl": 0.05407,
+   "atl_date": "2026-12-15",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/kgen",
+    "https://thedefiant.io/education/tokens/kgen-burns-22m-tokens-revenue-tokenomics",
+    "https://tokenomist.ai/kgen/buyback"
+   ]
+  },
+  {
+   "sym": "LISTA",
+   "name": "Lista DAO",
+   "coingecko_id": "lista",
+   "list": "pick",
+   "max_supply": 800000000,
+   "total_supply": 795589000,
+   "circulating_supply": 430044000,
+   "supply_as_of": "2026-12-19",
+   "tge": "2024-06-20",
+   "inflation": "None: max supply cut from 1 billion to 800 million in Aug 2025 (CoinGecko still shows 1 billion)",
+   "buyback": {
+    "status": "yes",
+    "note": "LIP 024 passed 2 Apr 2026: protocol revenue funds LISTA buybacks. Volumes not yet public"
+   },
+   "burn": {
+    "status": "one-off",
+    "note": "One-off burn of about 200 million LISTA (20% of the old max supply) in Aug 2025 (LIP 021)"
+   },
+   "vesting": "Investors, advisors and team still vesting, quarterly from Mar 2027",
+   "next_unlock": {
+    "date": "2026-12-20",
+    "amount": 33440000,
+    "pct_circ": 7.78,
+    "who": "Trackers disagree: CoinGecko shows 33.4 million, DefiLlama 3.1 million (DAO treasury)"
+   },
+   "ath": 0.8428,
+   "ath_date": "2024-06-21",
+   "atl": 0.04363,
+   "atl_date": "2026-07-25",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/lista-dao",
+    "https://coinmarketcap.com/currencies/lista-dao/",
+    "https://defillama.com/protocol/unlocks/lista-dao",
+    "https://tokenomist.ai/lista/buyback"
+   ]
+  },
+  {
+   "sym": "CC",
+   "name": "Canton Coin",
+   "coingecko_id": "canton-network",
+   "list": "pick",
+   "max_supply": null,
+   "total_supply": 40247000000,
+   "circulating_supply": 40247000000,
+   "supply_as_of": "2026-12-19",
+   "tge": "2024-07-01",
+   "inflation": "No max supply. Mint cap of 10 billion CC a year until mid 2029, then 5 billion. Burns offset part of it",
+   "buyback": {
+    "status": "no",
+    "note": "No buyback. Supply is balanced by the burn mint equilibrium model instead"
+   },
+   "burn": {
+    "status": "yes",
+    "note": "All network fees are paid by burning CC, priced in USD, so burns rise with usage"
+   },
+   "vesting": "No premine, no VC or team unlocks. All CC is minted as rewards to validators, super validators and apps since Jul 2024",
+   "next_unlock": null,
+   "next_unlock_note": "No unlocks: CC has no locked allocations. New supply comes from daily minting",
+   "ath": 0.1942,
+   "ath_date": "2026-02-03",
+   "atl": 0.059,
+   "atl_date": "2025-12-06",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/canton-network",
+    "https://tokenomist.ai/canton-network",
+    "https://docs.canton.network/overview/reference/canton-coin-tokenomics"
+   ]
+  },
+  {
+   "sym": "HANDL",
+   "name": "HandlPay",
+   "coingecko_id": "handlpay",
+   "coingecko_id_alt": "handl-pay",
+   "list": "pick",
+   "max_supply": 1000000000,
+   "total_supply": 1000000000,
+   "circulating_supply": 695092000,
+   "supply_as_of": "2026-12-19",
+   "tge": "2026-03-25",
+   "inflation": "None: fixed 1 billion max supply. Circulating supply grows only through unlocks",
+   "buyback": {
+    "status": "proposed",
+    "note": "The lightpaper promises regular buybacks. No buyback reports found"
+   },
+   "burn": {
+    "status": "yes",
+    "note": "Per the lightpaper, HANDL is burned on payments sent to social usernames, phone numbers and emails"
+   },
+   "vesting": "About 77% unlocked. Team: 12 month cliff, then linear to Mar 2028. Marketing and ecosystem linear to Mar 2027",
+   "next_unlock": {
+    "date": "2026-12-25",
+    "amount": 43355113,
+    "pct_circ": 6.2,
+    "who": "Community and private investors"
+   },
+   "ath": 0.01164,
+   "ath_date": "2026-06-29",
+   "atl": 0.0002929,
+   "atl_date": "2026-06-06",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/handlpay",
+    "https://handlpay.gitbook.io/handl-lightpaper/usdhandl-token",
+    "https://cryptorank.io/price/transfermole/vesting"
+   ]
+  },
+  {
+   "sym": "SOLV",
+   "name": "Solv Protocol",
+   "coingecko_id": "solv-protocol",
+   "list": "ruled_out",
+   "max_supply": 9660000000,
+   "total_supply": 9660000000,
+   "circulating_supply": 6094386667,
+   "supply_as_of": "2026-12-17",
+   "tge": "2025-01-17",
+   "inflation": "None: fixed 9.66 billion max supply. Circulating supply grows only through unlocks",
+   "buyback": {
+    "status": "no",
+    "note": "No buyback found as of Dec 2026"
+   },
+   "burn": {
+    "status": "no",
+    "note": "No SOLV burned"
+   },
+   "vesting": "About 63% unlocked. Team, advisors, private sale, ecosystem and DAO treasury still unlock into 2029",
+   "next_unlock": {
+    "date": "2027-01-17",
+    "amount": 399710000,
+    "pct_circ": 6.6,
+    "who": "Team, investors, ecosystem, DAO (DefiLlama shows 144.7 million)"
+   },
+   "ath": 0.2001,
+   "ath_date": "2025-01-17",
+   "atl": 0.00215,
+   "atl_date": "2026-08-14",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/solv-protocol",
+    "https://tokenomist.ai/solv-protocol",
+    "https://defillama.com/unlocks/solv-protocol"
+   ]
+  },
+  {
+   "sym": "REZ",
+   "name": "Renzo",
+   "coingecko_id": "renzo",
+   "list": "ruled_out",
+   "max_supply": 10000000000,
+   "total_supply": 9815000000,
+   "circulating_supply": 9311000000,
+   "supply_as_of": "2026-12-16",
+   "tge": "2024-04-30",
+   "inflation": "None: fixed 10 billion max supply, about 95% already circulating",
+   "buyback": {
+    "status": "paused",
+    "note": "DAO vote Oct 2025 started buybacks with protocol revenue. They stopped in Mar 2026"
+   },
+   "burn": {
+    "status": "paused",
+    "note": "90% of bought back REZ was burned while buybacks ran. Total supply is now about 9.8 billion"
+   },
+   "vesting": "Investor unlocks finished in 2026. Core contributors still unlock monthly into 2027",
+   "next_unlock": {
+    "date": "2026-12-29",
+    "amount": 83330000,
+    "pct_circ": 0.9,
+    "who": "Core contributors"
+   },
+   "ath": 0.2782,
+   "ath_date": "2024-04-30",
+   "atl": 0.00202,
+   "atl_date": "2026-12-05",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/renzo",
+    "https://tokenomist.ai/renzo",
+    "https://defillama.com/unlocks/renzo"
+   ]
+  },
+  {
+   "sym": "TREE",
+   "name": "Treehouse",
+   "coingecko_id": "treehouse",
+   "list": "ruled_out",
+   "max_supply": 1000000000,
+   "total_supply": 1000000000,
+   "circulating_supply": 156122449,
+   "supply_as_of": "2026-12-17",
+   "tge": "2025-07-29",
+   "inflation": "None: fixed 1 billion max supply. Circulating supply grows only through unlocks",
+   "buyback": {
+    "status": "unknown",
+    "note": "Weekly buybacks with 50% of tETH fees began Nov 2025. A reported May 2026 pause is not confirmed"
+   },
+   "burn": {
+    "status": "no",
+    "note": "No burns. Bought back TREE is held by the DAO"
+   },
+   "vesting": "Only about 16% circulating. Strategic investors, team, treasury and ecosystem still unlock into 2029",
+   "next_unlock": {
+    "date": "2026-12-28",
+    "amount": 6560000,
+    "pct_circ": 4.2,
+    "who": "Strategic investors"
+   },
+   "ath": 1.36,
+   "ath_date": "2025-07-29",
+   "atl": 0.0177,
+   "atl_date": "2026-12-05",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/treehouse",
+    "https://tokenomist.ai/treehouse",
+    "https://www.treehouse.finance/blog/tree-buybacks"
+   ]
+  },
+  {
+   "sym": "ME",
+   "name": "Magic Eden",
+   "coingecko_id": "magic-eden",
+   "list": "ruled_out",
+   "max_supply": 1000000000,
+   "total_supply": 999990000,
+   "circulating_supply": 636867244,
+   "supply_as_of": "2026-12-18",
+   "tge": "2024-12-10",
+   "inflation": "None: fixed 1 billion max supply. Circulating supply grows through monthly unlocks",
+   "buyback": {
+    "status": "yes",
+    "note": "Since 1 Feb 2026: 15% of revenue to ME, half for ME buybacks, half as USDC to stakers"
+   },
+   "burn": {
+    "status": "no",
+    "note": "No ME burned"
+   },
+   "vesting": "About 74% unlocked. Contributors, strategic participants and community unlock monthly into 2028",
+   "next_unlock": {
+    "date": "2027-01-10",
+    "amount": 10730000,
+    "pct_circ": 1.7,
+    "who": "Community, strategic participants, contributors"
+   },
+   "ath": 17.0,
+   "ath_date": "2024-12-10",
+   "atl": 0.0234,
+   "atl_date": "2026-12-05",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/magic-eden",
+    "https://tokenomist.ai/magic-eden",
+    "https://thedefiant.io/news/nfts-and-web3/magic-eden-token-buybacks-staking-rewards"
+   ]
+  },
+  {
+   "sym": "PLUME",
+   "name": "Plume",
+   "coingecko_id": "plume",
+   "list": "ruled_out",
+   "max_supply": 10000000000,
+   "total_supply": 10000000000,
+   "circulating_supply": 7030374396,
+   "supply_as_of": "2026-12-19",
+   "tge": "2025-01-21",
+   "inflation": "None: fixed 10 billion max supply. About 26 million PLUME unlock each week",
+   "buyback": {
+    "status": "proposed",
+    "note": "A vault fee switch that buys PLUME is planned. Not live yet"
+   },
+   "burn": {
+    "status": "no",
+    "note": "No PLUME burned"
+   },
+   "vesting": "About 72% unlocked. Contributors, early backers and ecosystem unlock weekly into 2028",
+   "next_unlock": null,
+   "next_unlock_note": "No single date: about 26 million PLUME unlock every week",
+   "ath": 0.2475,
+   "ath_date": "2025-03-19",
+   "atl": 0.00731,
+   "atl_date": "2026-12-16",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/plume",
+    "https://tokenomist.ai/plume",
+    "https://defillama.com/unlocks/plume-mainnet"
+   ]
+  },
+  {
+   "sym": "HYPER",
+   "name": "Hyperlane",
+   "coingecko_id": "hyperlane",
+   "list": "ruled_out",
+   "max_supply": 1000000000,
+   "total_supply": 811333000,
+   "circulating_supply": 338174017,
+   "supply_as_of": "2026-12-19",
+   "tge": "2025-04-22",
+   "inflation": "1 billion max supply. Staking rewards (20% of max supply) minted quarterly over 25 years",
+   "buyback": {
+    "status": "no",
+    "note": "No buyback"
+   },
+   "burn": {
+    "status": "no",
+    "note": "No burns"
+   },
+   "vesting": "Team and early backers: 25% at the Apr 2026 cliff, then linear to Apr 2028. Foundation linear to Apr 2028",
+   "next_unlock": null,
+   "next_unlock_note": "No single date: linear unlocks every day until Apr 2028",
+   "ath": 0.6641,
+   "ath_date": "2025-07-10",
+   "atl": 0.0281,
+   "atl_date": "2026-12-05",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/hyperlane",
+    "https://tokenomist.ai/hyperlane",
+    "https://defillama.com/unlocks/hyperlane"
+   ]
+  },
+  {
+   "sym": "ZBT",
+   "name": "ZEROBASE",
+   "coingecko_id": "zerobase",
+   "list": "ruled_out",
+   "max_supply": 1000000000,
+   "total_supply": 1000000000,
+   "circulating_supply": 331237000,
+   "supply_as_of": "2026-12-17",
+   "tge": "2025-10-17",
+   "inflation": "Fixed 1 billion max supply. Node staking pool (43.75%) releases linearly over 60 months, to about Oct 2030",
+   "buyback": {
+    "status": "proposed",
+    "note": "DAO governed buyback planned (Binance Research, Oct 2025). No live program found"
+   },
+   "burn": {
+    "status": "proposed",
+    "note": "DAO governed burn planned. No burns found"
+   },
+   "vesting": "Team: 48 months, investors: 24 months, linear monthly after the cliff. Node staking to Oct 2030",
+   "next_unlock": {
+    "date": "2027-01-17",
+    "amount": 15750000,
+    "pct_circ": 4.8,
+    "who": "Node staking, early investors, team"
+   },
+   "ath": 1.02,
+   "ath_date": "2025-10-17",
+   "atl": 0.041,
+   "atl_date": "2026-12-05",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/zerobase",
+    "https://www.binance.com/research/projects/zerobase",
+    "https://defillama.com/unlocks/zerobase"
+   ]
+  },
+  {
+   "sym": "LAYER",
+   "name": "Solayer",
+   "coingecko_id": "solayer",
+   "list": "ruled_out",
+   "max_supply": 1000000000,
+   "total_supply": 1000000000,
+   "circulating_supply": 210000000,
+   "supply_as_of": "2026-12-18",
+   "tge": "2025-02-11",
+   "inflation": "None: fixed 1 billion max supply. About 1.9 million LAYER unlock each week",
+   "buyback": {
+    "status": "no",
+    "note": "No buyback found as of Dec 2026"
+   },
+   "burn": {
+    "status": "no",
+    "note": "No LAYER burned"
+   },
+   "vesting": "Team, advisors and investors unlock weekly. Community and Foundation unlock in cliffs. Schedule runs into 2029",
+   "next_unlock": {
+    "date": "2027-02-11",
+    "amount": 27020000,
+    "pct_circ": 12.9,
+    "who": "Community and ecosystem, Foundation"
+   },
+   "ath": 3.39,
+   "ath_date": "2025-05-05",
+   "atl": 0.0282,
+   "atl_date": "2026-12-05",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/solayer",
+    "https://tokenomist.ai/solayer",
+    "https://defillama.com/unlocks/solayer"
+   ]
+  },
+  {
+   "sym": "XPL",
+   "name": "Plasma",
+   "coingecko_id": "plasma",
+   "list": "ruled_out",
+   "max_supply": null,
+   "total_supply": 10000000000,
+   "circulating_supply": 4988888888,
+   "supply_as_of": "2026-12-19",
+   "tge": "2025-09-25",
+   "inflation": "No max supply. Planned validator rewards of 5% a year, falling to 3%. Starts with delegation",
+   "buyback": {
+    "status": "no",
+    "note": "None found as of Dec 2026"
+   },
+   "burn": {
+    "status": "yes",
+    "note": "Base transaction fees are burned (EIP 1559 style)"
+   },
+   "vesting": "Team and investors unlock monthly after the 25 Sep 2026 cliff until 25 Sep 2028. Ecosystem monthly to Sep 2028",
+   "next_unlock": {
+    "date": "2026-12-25",
+    "amount": 227780000,
+    "pct_circ": 4.57,
+    "who": "Ecosystem 88.9 million, investors 69.4 million, team 69.4 million"
+   },
+   "ath": 1.68,
+   "ath_date": "2025-09-27",
+   "atl": 0.0219,
+   "atl_date": "2026-12-11",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/plasma",
+    "https://www.plasma.org/docs/get-started/xpl/tokenomics",
+    "https://www.tokenomist.ai/plasma"
+   ]
+  },
+  {
+   "sym": "NIL",
+   "name": "Nillion",
+   "coingecko_id": "nillion",
+   "list": "ruled_out",
+   "max_supply": null,
+   "total_supply": 1012000000,
+   "circulating_supply": 562303559,
+   "supply_as_of": "2026-12-19",
+   "tge": "2025-03-24",
+   "inflation": "No max supply. Up to 1% yearly inflation, meant to be offset by burns from network usage",
+   "buyback": {
+    "status": "yes",
+    "note": "Treasury buyback via Flowdesk since 19 Dec 2025. Open ended, amounts not disclosed"
+   },
+   "burn": {
+    "status": "unknown",
+    "note": "The design says usage burns offset inflation. No burn data found"
+   },
+   "vesting": "Core contributors, early backers, ecosystem, community and protocol development still unlock monthly",
+   "next_unlock": {
+    "date": "2026-12-24",
+    "amount": 19480000,
+    "pct_circ": 3.46,
+    "who": "Ecosystem, early backers, core contributors, protocol development, community"
+   },
+   "ath": 0.8971,
+   "ath_date": "2025-03-24",
+   "atl": 0.0274,
+   "atl_date": "2026-08-01",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/nillion",
+    "https://www.tokenomist.ai/nillion",
+    "https://nillion.com/news/nillion-buyback-program-2025-2026/"
+   ]
+  },
+  {
+   "sym": "LA",
+   "name": "Lagrange",
+   "coingecko_id": "lagrange",
+   "list": "ruled_out",
+   "max_supply": null,
+   "total_supply": 1000000000,
+   "circulating_supply": 374086289,
+   "supply_as_of": "2026-12-19",
+   "tge": "2025-06-04",
+   "inflation": "No max supply. 1 billion genesis supply plus prover emissions of about 4% a year",
+   "buyback": {
+    "status": "unknown",
+    "note": "The design turns proof fees into LA buys. No live buyback data found"
+   },
+   "burn": {
+    "status": "no",
+    "note": "No LA burned"
+   },
+   "vesting": "Investors and contributors vest linearly to about mid 2028, ecosystem to about end 2029. About 23.7 million LA unlock monthly",
+   "next_unlock": null,
+   "next_unlock_note": "No single date: about 23.7 million LA unlock every month",
+   "ath": 1.72,
+   "ath_date": "2025-06-05",
+   "atl": 0.025,
+   "atl_date": "2026-12-05",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/lagrange",
+    "https://www.tokenomist.ai/lagrange",
+    "https://www.binance.com/research/projects/Lagrange"
+   ]
+  },
+  {
+   "sym": "STRK",
+   "name": "Starknet",
+   "coingecko_id": "starknet",
+   "list": "ruled_out",
+   "max_supply": null,
+   "total_supply": 10205000000,
+   "circulating_supply": 8076000000,
+   "supply_as_of": "2026-12-19",
+   "tge": "2024-02-20",
+   "inflation": "No max supply. Staking mints new STRK, about 1.6% a year (adjustable from 1% to 4%)",
+   "buyback": {
+    "status": "no",
+    "note": "None found as of Dec 2026"
+   },
+   "burn": {
+    "status": "no",
+    "note": "None found as of Dec 2026"
+   },
+   "vesting": "Investors and early contributors unlock 127 million STRK on the 15th of each month until 15 Mar 2027",
+   "next_unlock": {
+    "date": "2027-01-15",
+    "amount": 127000000,
+    "pct_circ": 1.57,
+    "who": "Early contributors 66.6 million, investors 60.4 million"
+   },
+   "ath": 4.41,
+   "ath_date": "2024-02-20",
+   "atl": 0.0222,
+   "atl_date": "2026-08-18",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/starknet",
+    "https://docs.starknet.io/architecture/strk/"
+   ]
+  },
+  {
+   "sym": "SEI",
+   "name": "Sei",
+   "coingecko_id": "sei-network",
+   "list": "ruled_out",
+   "max_supply": 10000000000,
+   "total_supply": 9262000000,
+   "circulating_supply": 6717000000,
+   "supply_as_of": "2026-12-19",
+   "tge": "2023-08-15",
+   "inflation": "None: fixed 10 billion max supply. Staking rewards come from the Ecosystem Reserve",
+   "buyback": {
+    "status": "no",
+    "note": "None found as of Dec 2026"
+   },
+   "burn": {
+    "status": "no",
+    "note": "None found as of Dec 2026"
+   },
+   "vesting": "Team unlocks about 55.6 million SEI monthly. Ecosystem Reserve vests linearly, part of it beyond Aug 2030",
+   "next_unlock": {
+    "date": "2027-01-15",
+    "amount": 55560000,
+    "pct_circ": 0.83,
+    "who": "Team"
+   },
+   "ath": 1.14,
+   "ath_date": "2024-03-15",
+   "atl": 0.0265,
+   "atl_date": "2026-12-05",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/sei",
+    "https://defillama.com/unlocks/sei"
+   ],
+   "coingecko_id_alt": "sei"
+  },
+  {
+   "sym": "S",
+   "name": "Sonic",
+   "coingecko_id": "sonic-3",
+   "list": "ruled_out",
+   "max_supply": null,
+   "total_supply": 4615000000,
+   "circulating_supply": 4382000000,
+   "supply_as_of": "2026-12-19",
+   "tge": "2024-12-18",
+   "inflation": "No max supply. Validator rewards mint about 70 million S a year (about 1.5%)",
+   "buyback": {
+    "status": "one-off",
+    "note": "A $1 million buyback on Binance, announced May 2026"
+   },
+   "burn": {
+    "status": "yes",
+    "note": "5% of fees burned. One-off burn of 91.7 million unallocated airdrop S on 15 Dec 2026"
+   },
+   "vesting": "No team or investor unlock schedule tracked. S came from 1:1 FTM swaps plus minted airdrop and ecosystem tokens",
+   "next_unlock": null,
+   "next_unlock_note": "No scheduled unlocks tracked",
+   "ath": 1.03,
+   "ath_date": "2025-01-04",
+   "atl": 0.0191,
+   "atl_date": "2026-06-25",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/sonic",
+    "https://docs.soniclabs.com/sonic/s-token"
+   ],
+   "coingecko_id_alt": "sonic"
+  },
+  {
+   "sym": "ZK",
+   "name": "ZKsync",
+   "coingecko_id": "zksync",
+   "list": "ruled_out",
+   "max_supply": 21000000000,
+   "total_supply": 15685000000,
+   "circulating_supply": 11356000000,
+   "supply_as_of": "2026-12-19",
+   "tge": "2024-06-17",
+   "inflation": "21 billion max supply. Tokens are minted when needed by capped minters. Governance can change supply",
+   "buyback": {
+    "status": "proposed",
+    "note": "Fee funded ZK buybacks proposed Nov 2025. The fee switch still awaits governance"
+   },
+   "burn": {
+    "status": "proposed",
+    "note": "Part of bought back ZK would be burned under the Nov 2025 proposal. Not live"
+   },
+   "vesting": "Investors and the Matter Labs team unlock monthly until Jun 2028",
+   "next_unlock": {
+    "date": "2027-01-17",
+    "amount": 173080000,
+    "pct_circ": 1.52,
+    "who": "Investors 89.3 million, Matter Labs team 83.8 million"
+   },
+   "ath": 0.321,
+   "ath_date": "2024-06-17",
+   "atl": 0.00453,
+   "atl_date": "2026-12-05",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/zksync",
+    "https://coinmarketcap.com/cmc-ai/zksync/latest-updates/"
+   ]
+  },
+  {
+   "sym": "DRIFT",
+   "name": "Drift",
+   "coingecko_id": "drift-protocol",
+   "list": "ruled_out",
+   "max_supply": 1000000000,
+   "total_supply": 1000000000,
+   "circulating_supply": 734094012,
+   "supply_as_of": "2026-12-19",
+   "tge": "2024-05-16",
+   "inflation": "None: fixed 1 billion max supply",
+   "buyback": {
+    "status": "no",
+    "note": "None. The protocol was hacked on 1 Apr 2026"
+   },
+   "burn": {
+    "status": "no",
+    "note": "No DRIFT burned"
+   },
+   "vesting": "About 16% of supply still locked, vesting linearly into 2029. Major investor locks ended by Nov 2025",
+   "next_unlock": null,
+   "next_unlock_note": "No single date: remaining tokens vest linearly",
+   "ath": 2.6,
+   "ath_date": "2024-11-08",
+   "atl": 0.00574,
+   "atl_date": "2026-12-18",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/drift-protocol",
+    "https://www.tokenomist.ai/drift-protocol"
+   ]
+  },
+  {
+   "sym": "TAIKO",
+   "name": "Taiko",
+   "coingecko_id": "taiko",
+   "list": "ruled_out",
+   "max_supply": 1000000000,
+   "total_supply": 1000000000,
+   "circulating_supply": 278975785,
+   "supply_as_of": "2026-12-19",
+   "tge": "2024-06-05",
+   "inflation": "None: fixed 1 billion max supply",
+   "buyback": {
+    "status": "no",
+    "note": "None found as of Dec 2026"
+   },
+   "burn": {
+    "status": "no",
+    "note": "No TAIKO burned"
+   },
+   "vesting": "About 72% of max supply not yet circulating. Vesting runs into 2028",
+   "next_unlock": null,
+   "next_unlock_note": "No dated unlock found",
+   "ath": 3.8,
+   "ath_date": "2024-06-05",
+   "atl": 0.0396,
+   "atl_date": "2026-12-11",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/taiko",
+    "https://www.tokenomist.ai/taiko"
+   ]
+  },
+  {
+   "sym": "BABY",
+   "name": "Babylon",
+   "coingecko_id": "babylon",
+   "list": "ruled_out",
+   "max_supply": null,
+   "total_supply": 11123000000,
+   "circulating_supply": 5502000000,
+   "supply_as_of": "2026-12-19",
+   "tge": "2025-04-10",
+   "inflation": "No max supply. 10 billion genesis supply plus 5.5% yearly inflation, cut from 8%",
+   "buyback": {
+    "status": "no",
+    "note": "None found"
+   },
+   "burn": {
+    "status": "no",
+    "note": "None found"
+   },
+   "vesting": "Team, early private investors and advisors unlock 1/36 monthly until Apr 2029. Ecosystem and R&D to about Apr 2029",
+   "next_unlock": {
+    "date": "2027-01-10",
+    "amount": 136110000,
+    "pct_circ": 2.47,
+    "who": "Private investors 84.7 million, team 41.7 million, advisors 9.7 million"
+   },
+   "ath": 0.1661,
+   "ath_date": "2025-04-12",
+   "atl": 0.00425,
+   "atl_date": "2026-12-16",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/babylon",
+    "https://www.tokenomist.ai/babylon",
+    "https://docs.babylonlabs.io/guides/overview/babylon_genesis/baby_tokenomics/"
+   ]
+  },
+  {
+   "sym": "SAHARA",
+   "name": "Sahara AI",
+   "coingecko_id": "sahara-ai",
+   "list": "ruled_out",
+   "max_supply": 10000000000,
+   "total_supply": 10000000000,
+   "circulating_supply": 4489000000,
+   "supply_as_of": "2026-12-19",
+   "tge": "2025-06-26",
+   "inflation": "None: fixed 10 billion max supply. New supply comes only from unlocks",
+   "buyback": {
+    "status": "proposed",
+    "note": "Revenue funded buybacks named as a long term plan (Jun 2026). None recorded yet"
+   },
+   "burn": {
+    "status": "no",
+    "note": "The team ruled out a burn in Jun 2026"
+   },
+   "vesting": "Team unlocks delayed 6 months, backers 3 months (Jun 2026). Monthly unlocks into 2029",
+   "next_unlock": {
+    "date": "2026-12-26",
+    "amount": 156660000,
+    "pct_circ": 3.5,
+    "who": "Ecosystem, early backers, community, core team"
+   },
+   "ath": 0.1605,
+   "ath_date": "2025-07-23",
+   "atl": 0.00326,
+   "atl_date": "2026-12-05",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/sahara-ai",
+    "https://tokenomist.ai/sahara-ai",
+    "https://docs.saharaai.com/tokenomics"
+   ]
+  },
+  {
+   "sym": "MOVE",
+   "name": "Movement",
+   "coingecko_id": "movement",
+   "list": "ruled_out",
+   "max_supply": 10000000000,
+   "total_supply": 10000000000,
+   "circulating_supply": 4990000000,
+   "supply_as_of": "2026-12-18",
+   "tge": "2024-12-09",
+   "inflation": "None: fixed 10 billion max supply. New supply comes only from monthly unlocks",
+   "buyback": {
+    "status": "one-off",
+    "note": "One-off buyback of about 38 million USDT from Mar 2025. No ongoing buyback confirmed"
+   },
+   "burn": {
+    "status": "no",
+    "note": "No MOVE burned. Bought tokens went to the Strategic Reserve"
+   },
+   "vesting": "Early backers, contributors, foundation and ecosystem unlock monthly into 2029",
+   "next_unlock": {
+    "date": "2027-01-09",
+    "amount": 62500000,
+    "pct_circ": 1.25,
+    "who": "Early backers"
+   },
+   "ath": 1.45,
+   "ath_date": "2024-12-09",
+   "atl": 0.00331,
+   "atl_date": "2026-12-05",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/movement",
+    "https://www.tokenomist.ai/movement/buyback",
+    "https://defillama.com/unlocks/movement"
+   ]
+  },
+  {
+   "sym": "STABLE",
+   "name": "Stable",
+   "coingecko_id": "stable-2",
+   "list": "ruled_out",
+   "max_supply": 100000000000,
+   "total_supply": 100000000000,
+   "circulating_supply": 17999000000,
+   "supply_as_of": "2026-12-18",
+   "tge": "2025-12-08",
+   "inflation": "None: fixed 100 billion max supply. Staking rewards are paid from USDT network fees",
+   "buyback": {
+    "status": "no",
+    "note": "None announced as of Dec 2026"
+   },
+   "burn": {
+    "status": "no",
+    "note": "No burn. Gas is paid in USDT"
+   },
+   "vesting": "Universal Lock (Aug 2026): 82 billion team, investor and ecosystem tokens locked. Daily unlocks from 8 Dec 2027 to Dec 2029",
+   "next_unlock": {
+    "date": "2027-12-08",
+    "amount": 4100000000,
+    "pct_circ": 22.8,
+    "who": "Universal Lock stage 1 (team, investors, ecosystem), vests daily over about 180 days"
+   },
+   "ath": 0.0432,
+   "ath_date": "2026-05-15",
+   "atl": 0.00922,
+   "atl_date": "2025-12-23",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/stable-2",
+    "https://www.theblock.co/post/381171/stable-unveils-tokenomics",
+    "https://defillama.com/unlocks/stable"
+   ]
+  },
+  {
+   "sym": "MON",
+   "name": "Monad",
+   "coingecko_id": "monad",
+   "list": "ruled_out",
+   "max_supply": null,
+   "total_supply": 101969000000,
+   "circulating_supply": 25944000000,
+   "supply_as_of": "2026-12-18",
+   "tge": "2025-11-24",
+   "inflation": "No max supply. About 2 billion MON a year (about 2%) minted as staking rewards",
+   "buyback": {
+    "status": "one-off",
+    "note": "The foundation bought locked MON from early investors (up to $60 million), done Aug 2026. Coins stay locked"
+   },
+   "burn": {
+    "status": "yes",
+    "note": "The base fee of every transaction is burned since mainnet (Nov 2025)"
+   },
+   "vesting": "Team, investors and Category Labs passed the 1 year cliff on 24 Nov 2026. Monthly unlocks until Nov 2029",
+   "next_unlock": {
+    "date": "2026-12-24",
+    "amount": 992420000,
+    "pct_circ": 3.8,
+    "who": "Team, investors, Category Labs treasury"
+   },
+   "ath": 0.0488,
+   "ath_date": "2025-11-26",
+   "atl": 0.00601,
+   "atl_date": "2026-12-11",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/monad",
+    "https://monad.xyz/blog/mon-tokenomics-overview"
+   ]
+  },
+  {
+   "sym": "HUMA",
+   "name": "Huma Finance",
+   "coingecko_id": "huma-finance",
+   "list": "ruled_out",
+   "max_supply": 10000000000,
+   "total_supply": 10000000000,
+   "circulating_supply": 1733000000,
+   "supply_as_of": "2026-12-19",
+   "tge": "2025-05-26",
+   "inflation": "None: fixed 10 billion max supply. LP and ecosystem emissions decay about 7% each quarter",
+   "buyback": {
+    "status": "no",
+    "note": "None found"
+   },
+   "burn": {
+    "status": "no",
+    "note": "No HUMA burned"
+   },
+   "vesting": "Team, advisors and investors unlock quarterly since 26 Nov 2026 into 2029. Tokenomist counts more unlocked than CoinGecko",
+   "next_unlock": {
+    "date": "2027-02-26",
+    "amount": 458750000,
+    "pct_circ": 12.5,
+    "who": "Investors, team and advisors, protocol treasury"
+   },
+   "ath": 0.1156,
+   "ath_date": "2025-05-26",
+   "atl": 0.00444,
+   "atl_date": "2026-12-16",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/huma-finance",
+    "https://tokenomist.ai/huma-finance"
+   ]
+  },
+  {
+   "sym": "ATH",
+   "name": "Aethir",
+   "coingecko_id": "aethir",
+   "list": "ruled_out",
+   "max_supply": 42000000000,
+   "total_supply": 42000000000,
+   "circulating_supply": 20129000000,
+   "supply_as_of": "2026-12-19",
+   "tge": "2024-06-12",
+   "inflation": "Fixed 42 billion max supply. About 190 million ATH a week reach the market from rewards and linear unlocks",
+   "buyback": {
+    "status": "proposed",
+    "note": "Plan to use compute revenue for ATH buybacks, announced Nov 2025. No amounts disclosed"
+   },
+   "burn": {
+    "status": "no",
+    "note": "No ATH burned"
+   },
+   "vesting": "Team, investors and advisors unlock weekly. Node rewards vest over 4 years. Schedule ends about 2028",
+   "next_unlock": null,
+   "next_unlock_note": "No single date: about 190 million ATH reach the market every week",
+   "ath": 0.1185,
+   "ath_date": "2024-06-12",
+   "atl": 0.00236,
+   "atl_date": "2026-12-05",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/aethir",
+    "https://tokenomist.ai/aethir",
+    "https://defillama.com/unlocks/aethir"
+   ]
+  },
+  {
+   "sym": "RAIN",
+   "name": "Rain",
+   "coingecko_id": "rain",
+   "list": "ruled_out",
+   "max_supply": 1150000000000,
+   "total_supply": 1142000000000,
+   "circulating_supply": 714415000000,
+   "supply_as_of": "2026-12-19",
+   "tge": "2025-09-10",
+   "inflation": "1.15 trillion max supply. Per an audit the owner can mint daily, and 10% of burned RAIN is re-minted to the Foundation",
+   "buyback": {
+    "status": "yes",
+    "note": "2.5% of market trading volume buys back RAIN. The Foundation also bought locked RAIN for 23 million USDT (Jul 2026)"
+   },
+   "burn": {
+    "status": "yes",
+    "note": "Bought back RAIN is burned. About 7.4 billion burned on 25 Aug 2026"
+   },
+   "vesting": "Reserve and treasury cliff about Mar 2027, then 6 months linear. Team, marketing and contributors monthly into 2027",
+   "next_unlock": null,
+   "next_unlock_note": "No dated unlock found",
+   "ath": 0.0195,
+   "ath_date": "2026-08-25",
+   "atl": 0.00131,
+   "atl_date": "2026-12-05",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/rain",
+    "https://tokenomist.ai/rain",
+    "https://blockworks.com/token-transparency/filing/rain"
+   ]
+  },
+  {
+   "sym": "LINEA",
+   "name": "Linea",
+   "coingecko_id": "linea",
+   "list": "ruled_out",
+   "max_supply": 72010000000,
+   "total_supply": 71594000000,
+   "circulating_supply": 24527000000,
+   "supply_as_of": "2026-12-18",
+   "tge": "2025-09-10",
+   "inflation": "Fixed 72 billion max supply, no minting. The Ecosystem Fund unlocks over 10 years",
+   "buyback": {
+    "status": "yes",
+    "note": "80% of surplus ETH fees buy LINEA on a DEX, then it is burned (buy and burn)"
+   },
+   "burn": {
+    "status": "yes",
+    "note": "Dual burn: 20% of surplus fees burn ETH, 80% buy and burn LINEA. About 415 million LINEA burned so far"
+   },
+   "vesting": "Consortium Ecosystem Fund unlocks monthly until about 2035. Consensys 15% stays locked 5 years from TGE",
+   "next_unlock": {
+    "date": "2027-01-10",
+    "amount": 480070000,
+    "pct_circ": 2.0,
+    "who": "Linea Consortium"
+   },
+   "ath": 0.0467,
+   "ath_date": "2025-09-10",
+   "atl": 0.00129,
+   "atl_date": "2026-12-05",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/linea",
+    "https://tokenomist.ai/linea",
+    "https://docs.linea.build/protocol/burn"
+   ]
+  },
+  {
+   "sym": "ENA",
+   "name": "Ethena",
+   "coingecko_id": "ethena",
+   "list": "ruled_out",
+   "max_supply": 15000000000,
+   "total_supply": 15000000000,
+   "circulating_supply": 13594000000,
+   "supply_as_of": "2026-12-18",
+   "tge": "2024-04-02",
+   "inflation": "None: fixed 15 billion max supply. New supply comes only from team, foundation and ecosystem unlocks",
+   "buyback": {
+    "status": "proposed",
+    "note": "Fee switch: 95% of Foundation net revenue to ENA buybacks once USDe supply hits $7.5 billion. Not live yet"
+   },
+   "burn": {
+    "status": "no",
+    "note": "No ENA burned"
+   },
+   "vesting": "Investor tokens fully unlocked 5 Oct 2026. Core contributors, foundation and ecosystem unlock monthly into 2028",
+   "next_unlock": {
+    "date": "2027-01-02",
+    "amount": 40630000,
+    "pct_circ": 0.3,
+    "who": "Foundation"
+   },
+   "ath": 1.52,
+   "ath_date": "2024-04-11",
+   "atl": 0.0702,
+   "atl_date": "2026-06-30",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/ethena",
+    "https://tokenomist.ai/ethena"
+   ]
+  },
+  {
+   "sym": "EDEL",
+   "name": "Edel Finance",
+   "coingecko_id": "edel",
+   "list": "ruled_out",
+   "max_supply": 1000000000,
+   "total_supply": 1000000000,
+   "circulating_supply": 715487000,
+   "supply_as_of": "2026-12-19",
+   "tge": "2025-11-12",
+   "inflation": "None: fixed 1 billion max supply on Base, no mint function in the contract. EDELx, Edel's separate Canton token, has no published max supply",
+   "buyback": {
+    "status": "proposed",
+    "note": "Planned from Edel Stocks and Edel Markets fees. Size and timing not defined, and Edel says there is no buyback guarantee"
+   },
+   "burn": {
+    "status": "no",
+    "note": "No burn defined. Edel says whether bought back EDEL is burned is still to be decided"
+   },
+   "vesting": "Team 12.7%, 36 months with 6 month cliffs (co-founder, Nov 2025). Edel said about 60% went into a vesting contract; no public record found",
+   "next_unlock": null,
+   "next_unlock_note": "No unlock schedule published",
+   "ath": 0.1109,
+   "ath_date": "2025-11-20",
+   "atl": 0.00529,
+   "atl_date": "2026-05-09",
+   "checked": "2026-12-19",
+   "sources": [
+    "https://www.coingecko.com/en/coins/edel",
+    "https://docs.edel.finance/token/economics",
+    "https://defillama.com/protocol/edel"
+   ]
+  }
+ ]
+}

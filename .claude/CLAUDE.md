@@ -945,6 +945,9 @@ mtgtribe.com, make sure that musathegiant.com syncs automatically while being it
   changes to bellveraffiliates.com only; musathegiant.com follows within the hour. The Bellver build source in
   `musathegiant/cards/bellvercards/_build` stops at 4 Nov 2026 (later work went straight to bellveraffiliates.com), so `publish.py`
   refuses to run until that source is brought up to date with the live site (then `BV_SOURCE_OK=1`).
+- **A new free tool on mtgtribe.com also needs a line on musathegiant.com** (MTG, 21 Dec 2026: the Quantum Resistant Coins radar was
+  missing there): musathegiant.com's Free Tools cards are set by hand in `TOOLS` in its `.github/sync/sync.py` and its dashboard menu's
+  Tools group in `dashboard.html`; add the tool to both (a link to its mtgtribe.com page, like Coins: Path to $1), in the same job.
 - Never edit musathegiant.com/index.html by hand. A new mtgtribe.com home page section appears there on the next run; if the
   mtgtribe.com home page changes so much that a step cannot run safely, the script stops and writes nothing.
 - After a change here, run it at once instead of waiting: `python3 .github/sync/sync.py /home/user/mtgtribe` in the

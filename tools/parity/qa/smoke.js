@@ -27,11 +27,12 @@ const PAGES = (process.env.PAGES || '/parity/,/parity/videos/,/parity/videos/par
       o.ld = document.querySelectorAll('script[type="application/ld+json"]').length;
       o.ldLast = await fetch(location.pathname).then(r => r.text()).then(t => /<script type="application\/ld\+json">[^<]*(?:<(?!\/script>)[^<]*)*<\/script>\s*<\/body>\s*<\/html>\s*$/.test(t));
       o.line = getComputedStyle(document.body, ':before').height;
+      o.copy = !!document.querySelector('meta[name="robots"][content*="noindex"]');   // a client copy: hidden from search, no search data, on purpose
       return o;
     });
-    const ok = !errs.length && !bad.length && !r.hscroll && !r.lies0 && !r.liesScroll && r.ld === 1 && r.ldLast;
+    const ok = !errs.length && !bad.length && !r.hscroll && !r.lies0 && !r.liesScroll && (r.copy ? r.ld === 0 : (r.ld === 1 && r.ldLast));
     if (!ok) fails++;
-    console.log(`${p} ${w}x${h}: errors ${errs.length} ${errs.slice(0, 2).join(' | ')} failed ${bad.length} ${bad.slice(0, 2).join(' ')} sideways ${r.hscroll} | Up/Down at top ${r.ud0} (lies on hero ${r.lies0}, while scrolling ${r.liesScroll}), further down ${r.udLater} | search data last ${r.ldLast} | line ${r.line} ${ok ? 'OK' : 'FAIL'}`);
+    console.log(`${p} ${w}x${h}: errors ${errs.length} ${errs.slice(0, 2).join(' | ')} failed ${bad.length} ${bad.slice(0, 2).join(' ')} sideways ${r.hscroll} | Up/Down at top ${r.ud0} (lies on hero ${r.lies0}, while scrolling ${r.liesScroll}), further down ${r.udLater} | ${r.copy ? 'a copy: no search data ' + (r.ld === 0) : 'search data last ' + r.ldLast} | line ${r.line} ${ok ? 'OK' : 'FAIL'}`);
     await c.close();
   }
   await b.close(); process.exit(fails ? 1 : 0);

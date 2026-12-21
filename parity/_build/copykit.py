@@ -159,7 +159,7 @@ def personalise(s, c, mode):
         if c['photo']:
             return f'<img class="pf" src="{p96}" srcset="{p96} 96w, {p192} 192w" sizes="{n}px" width="{n}" height="{n}"{lazy} decoding="async" alt="">'
         return f'<span class="pf ini" aria-hidden="true">{html.escape(c["name"][0].upper())}</span>'
-    s = rsub(s, r'<img class="pf" src="[^"]*mtg-face-96\.webp[^>]*? width="(\d+)" height="\d+"[^>]*>', theirs, 5)
+    s = rsub(s, r'<img class="pf" src="[^"]*mtg-face-96\.webp[^>]*? width="(\d+)" height="\d+"[^>]*>', theirs, 6)
     s = sub(s, '<span class="it">Invited By </span><b>MTG</b>', f'<span class="it">Invited By </span><b>{N}</b>', 1)
     s = rsub(s, r'https://wa\.me/' + MTG_WA + r'\?text=[^"\']*', WA.replace('\\', '\\\\'))
     for old, new, n in [

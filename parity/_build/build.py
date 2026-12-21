@@ -142,7 +142,8 @@ def face(n, lazy=False):
     p96, p192 = a('/parity/img/mtg-face-96.webp'), a('/parity/img/mtg-face-192.webp')
     return (f'<img class="pf" src="{p96}" srcset="{p96} 96w, {p192} 192w" sizes="{n}px" width="{n}" height="{n}"'
             + (' loading="lazy"' if lazy else '') + ' decoding="async" alt="">')
-def wav(n, lazy=True): return f'<span class="wav" style="--pf:{n}px">{face(n, lazy)}{ic("wa", "wai")}</span>'
+# data-overlay: the mark lies on the photo's corner by design (tools/qa/overlap.js leaves designed overlays alone)
+def wav(n, lazy=True): return f'<span class="wav" data-overlay style="--pf:{n}px">{face(n, lazy)}{ic("wa", "wai")}</span>'
 # JD Osorio's photo, 112 pixels round (it was 76): the main page's Who Is Behind Parity? card and the founder video's page
 JD_IMG = ('<img class="jdp" src="/parity/img/parity-arbitrage-founder-ceo-jd-osorio-192.webp" srcset="/parity/img/parity-arbitrage-founder-ceo-jd-osorio-96.webp 96w, '
           '/parity/img/parity-arbitrage-founder-ceo-jd-osorio-192.webp 192w, /parity/img/parity-arbitrage-founder-ceo-jd-osorio-384.webp 384w" sizes="112px" '

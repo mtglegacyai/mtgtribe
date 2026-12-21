@@ -14,7 +14,7 @@ import data as D  # noqa: E402
 
 OUT = os.path.dirname(HERE)
 URL = 'https://mtgtribe.com/quantum-resistant/'
-CSS_V, JS_V, OG_V = 1, 1, 1
+CSS_V, JS_V, OG_V = 2, 1, 1
 
 # CoinGecko page name -> the id its price API uses, where the two differ
 API_ID = {'avalanche': 'avalanche-2', 'bnb': 'binancecoin', 'hedera': 'hedera-hashgraph', 'toncoin': 'the-open-network',
@@ -83,8 +83,14 @@ def card(c):
     h.append('<div class="ct"><div class="coin" aria-hidden="true">%s</div><div><h3>%s <small>%s</small></h3><p class="tag">%s</p></div></div>' % (
         e(c['sym'][:4]), e(c['name']), e(c['sym']), e(c['tag'])))
     h.append('<p class="st">%s</p>' % status)
-    h.append('<div class="pricerow"><div><div class="price">%s</div><p class="pnote">Research price, %s</p></div><div class="chips"><span class="chip chg" hidden></span></div></div>' % (
-        e(c['ptxt']), e(D.RESEARCH_SHORT)))
+    if c.get('p') is None:
+        pnote = ''
+    elif '(' in c['ptxt'] and re.search(r'\d (Oct|Nov|Dec)', c['ptxt']):
+        pnote = '<p class="pnote">Research price</p>'
+    else:
+        pnote = '<p class="pnote">Research price, 18 to 21 Dec 2026</p>'
+    h.append('<div class="pricerow"><div><div class="price">%s</div>%s</div><div class="chips"><span class="chip chg" hidden></span></div></div>' % (
+        e(c['ptxt']), pnote))
     # quantum box
     if grp in ('verified', 'own'):
         q = [('Signature scheme', c['scheme']), ('Live since', c['since']), ('Confirmed by', c['confirm']), ('Watch out', c['caveat'])]

@@ -210,7 +210,7 @@ OPTIN = [
       maxs='No maximum supply (unlimited supply)', fixed=False, cap=None, circ='126.2M', launch='December 2024 as XION', newer=True,
       emission=NC, burns='CMC describes a buyback and burn model, no figures', unlock=NC,
       trades='Bybit, Bitget, MEXC, Gate, KuCoin, Kraken, Upbit'),
- dict(sym='NAORIS', name='Naoris (now NaoX)', cg='naoris-protocol', tag='Own chain announced; the traded token is classical',
+ dict(sym='NAORIS', name='Naoris (now NaoX)', cg='naoris-protocol', api_sym='NAOX', tag='Own chain announced; the traded token is classical',
       live_what='Own layer 1 with ML-DSA announced; invite-only, no public explorer (QR Index 20 of 100)',
       since='1 Apr 2026 (project claim)', classical='The traded token: an ERC-20 and BEP-20',
       p=0.01694, ptxt='$0.01694', mcap='$10.2M', ath='$0.1861 (31 Jul 2025)', atl='$0.008353 (10 Oct 2025)',

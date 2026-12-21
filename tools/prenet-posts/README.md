@@ -45,5 +45,15 @@ Finished files are kept in the private R2 bucket `prenet-media`, folder `posts/`
    `?v=45` (1080x1350, the poster alone): `Q='?v=45' VH=1350 FR=frames45 node render.js p03 all 6`. Files on R2 (`prenet-media/posts/`,
    public copies in bitcoinwealth-media `downloads/prenet-posts/`).
 
+4. **p04 "140,000+ Members In 27 Days" (18 Dec 2026, MTG: "Animate the attached image such that it stops the scroll, grabs the eyeballs, and make
+   someone take action to go to mtgtribe.com/prenet ... And join"):** PRENET's new poster (`p04/stage/poster.jpg`, 1022 x 1280), post 3's motion
+   re-mapped to it (the regions in `R`), plus a light burst and rays where the hands meet (`hi5`, four times), the robot's antenna glowing like a
+   beacon and the parrot catching the light. 9:16: hook "They Didn't Wait." / "Free To Join. Are You In? 👀", then "Join Free Here 👇", the gold
+   mtgtribe.com/prenet pill with 👉 and 👈 pointing in from each side and ☝️ below, all bobbing and flashing gently; 4:5: the poster alone.
+   34 sound moments (`p04/sfx.json`), rain bed. Files on R2 like post 3.
+   **MTG chose the 4:5 (18 Dec 2026: "I like the second one, put my URL on it, just below the AND WE ARE STILL IN PRELAUNCH ... The vertical video is
+   too tall and doesn't display in full on my WhatsApp status"):** `pill45()` puts the gold mtgtribe.com/prenet pill on the globe under the banner, 👉 and
+   👈 each side and ☝️ below on soft dark halos, all bobbing and flashing gently, from frame 0. File: `PRENET-140000-Members-4x5.mp4`.
+
 Next ideas, in order: the old way vs the PRENET way ("every new company makes you start from zero"); South Africa #2 (country
 pride, then Nigeria, the Philippines); what PRENET is and is NOT; spillover is real (Binary 15 vs 13 referred); inside the back office (32 languages, team broadcast, live counter). Vary the format every time.

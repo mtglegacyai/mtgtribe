@@ -179,7 +179,7 @@ ol,ul{{margin:0;padding-left:5mm}}li{{margin:0.9mm 0}}b{{color:#fff}}
 <tr><td>Full guide and {NV} videos</td><td><b>mtgtribe.com/altruva</b></td></tr>
 <tr><td>MTG TRIBE on WhatsApp</td><td><b>mtgtribe.com/group</b></td></tr>
 <tr><td>WhatsApp MTG</td><td><b>{WA_NUM}</b> (messages and voice notes)</td></tr>
-<tr><td>TikTok</td><td><b>@joinmtgtribe</b></td></tr>
+<tr><td>TikTok</td><td><b>@musathegiant</b></td></tr>
 <tr><td>Zoom presentations</td><td>Links are in the ALTRUVA WhatsApp groups. Ask the person who introduced you to add you.</td></tr></table></div>
 <p style="font-size:8pt;color:#93a9c9;margin:0">Independent guide, not an official ALTRUVA document. Education only: not financial advice and not a recommendation to join or not to join. MTG is an ALTRUVA member and earns as a sponsor when people join with his link.</p>
 <div class="foot" style="position:static;margin-top:3mm"><span class="sig">Let's Get This Crypto! 💪</span><span>2 of 2</span></div></div>

@@ -16,7 +16,7 @@ chap = '\n'.join(f'{mmss(max(0, t))} {n}' for t, n in CH)
 L = lambda label, url: f'{label}\n\n👉 {url}\n'
 SIG = "Let's Get This Crypto! 💪\n\nCrypto-Regards,\nMTG 👑 | Your Digital Architect"
 FOLLOW = '\n'.join([L('Join the MTG TRIBE WhatsApp group:', 'https://mtgtribe.com/group'), L('Telegram:', 'https://t.me/mtgtribe'),
-                    L('Facebook:', 'https://facebook.com/mtgtribe'), L('YouTube:', 'https://youtube.com/@mtgtribe'), 'TikTok: @joinmtgtribe\n'])
+                    L('Facebook:', 'https://facebook.com/mtgtribe'), L('YouTube:', 'https://youtube.com/@mtgtribe'), 'TikTok: @musathegiant\n'])
 RISK = '⚠️ Education only, not financial advice. Always do your own research.'
 dur = mmss(tl['total'])
 

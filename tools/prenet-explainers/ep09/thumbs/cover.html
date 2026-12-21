@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><title>PRENET promo 3 covers</title>
+<style>
+@font-face{font-family:'Anton';src:url(fonts/Anton-Regular.ttf)}
+@font-face{font-family:'Man';font-weight:200 800;src:url(fonts/Manrope.ttf)}
+@font-face{font-family:'Mont';font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#070c22;overflow:hidden}
+body{position:relative;color:#fff;font-family:'Man','Noto Color Emoji',sans-serif;font-weight:800;
+ background:radial-gradient(60% 45% at 85% 10%,rgba(47,107,255,.5),transparent 70%),radial-gradient(55% 40% at 0% 100%,rgba(255,122,0,.28),transparent 70%),linear-gradient(180deg,#081236,#0a1440 45%,#050a1e)}
+canvas{position:absolute;inset:0}
+.w{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.A{font-family:'Anton';text-transform:uppercase;letter-spacing:.5px;line-height:1;filter:drop-shadow(0 8px 24px rgba(0,0,0,.55))}
+.gold{background:linear-gradient(180deg,#fff6cf,#ffd955 42%,#f5b60f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.e{font-family:'Noto Color Emoji';font-weight:400}
+.mtg{border-radius:50%;padding:8px;background:linear-gradient(160deg,#fff1b8,#f5c02a 35%,#b97c00 70%,#ffd955);box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 90px rgba(245,192,42,.35)}
+.mtg img{display:block;border-radius:50%;object-fit:cover}
+.pill{display:inline-flex;align-items:center;gap:16px;padding:18px 44px;border-radius:999px;white-space:nowrap;background:linear-gradient(180deg,#ffe58a,#ffd955 40%,#f5b60f);color:#1b1300;box-shadow:0 18px 50px rgba(245,192,42,.45)}
+/* the proof and the invitation: a gold ribbon and the daily Zoom chip */
+.rib{display:inline-block;padding:16px 46px;border-radius:16px;background:linear-gradient(180deg,#ffe58a,#ffd955 40%,#f5b60f);color:#1b1300;font:400 64px/1 'Anton';text-transform:uppercase;letter-spacing:1px;transform:rotate(-2deg);box-shadow:0 18px 50px rgba(245,192,42,.45);white-space:nowrap}
+.zc{display:inline-flex;align-items:center;gap:16px;padding:14px 34px;border-radius:999px;background:#2d8cff;font:800 44px 'Man';white-space:nowrap;box-shadow:0 0 40px -6px #2d8cff}
+.zc svg{width:54px;height:54px}
+.gc{display:inline-flex;align-items:center;gap:12px;padding:10px 28px;border-radius:999px;background:rgba(10,18,52,.92);border:2px solid #4fc3ff;font:800 36px 'Man';white-space:nowrap}
+.seat{display:grid;grid-template-columns:repeat(10,1fr);gap:10px;padding:18px 22px;border-radius:24px;background:rgba(10,18,52,.85);border:2px solid rgba(160,205,255,.3)}
+.seat i{display:block;width:30px;height:30px;border-radius:50% 50% 40% 40%;background:#4a5a8e}
+.seat i.g{background:#ffd955;box-shadow:0 0 14px rgba(255,217,85,.8)}
+.stg{display:inline-flex;align-items:center;gap:10px;padding:8px 30px;border-radius:12px 12px 30px 30px;background:linear-gradient(180deg,#ffe58a,#f5b60f);color:#1b1300;font:400 38px 'Anton';letter-spacing:2px}
+.lab{display:inline-flex;align-items:center;gap:10px;padding:10px 26px;border-radius:999px;background:linear-gradient(180deg,#ffe58a,#f5b60f);color:#1b1300;font:800 38px 'Man';white-space:nowrap}
+</style></head><body><canvas id="c"></canvas><div class="w" id="w"></div>
+<script>
+const v=new URLSearchParams(location.search).get('v'), W=innerWidth, H=innerHeight, w=document.getElementById('w');
+const logo=s=>`<img src="prenet-logo.webp" style="width:${s}px">`, mtg=s=>`<div class="mtg"><img src="mtg.jpg" style="width:${s}px;height:${s}px"></div>`;
+const zoom=(sc=1)=>`<div class="zc" style="transform:scale(${sc})"><svg viewBox="0 0 24 24"><rect x="1" y="5" width="15" height="14" rx="3" fill="#fff"/><path d="M17 10l6-4v12l-6-4z" fill="#fff"/></svg>Live On Zoom Every Day</div>`;
+const end = v=='tt' ? `<div class="pill" style="font-size:58px;margin-top:36px"><span class="e">🔗</span>Link in bio</div>` : `<div class="pill" style="font-size:60px;margin-top:36px"><span class="e">👉</span>mtgtribe.com/prenet</div>`;
+const seats=(sc=1)=>{let h='';for(let i=0;i<40;i++)h+=`<i class="${i<20?'g':''}"></i>`;return `<div style="display:flex;flex-direction:column;align-items:center;gap:10px;transform:scale(${sc})"><span class="stg"><span class="e">🎤</span>STAGE</span><div class="seat">${h}</div><span class="lab"><span class="e">⭐</span>Early = Front Rows</span></div>`};
+const hook=(a,b,c)=>`<div class="A" style="font-size:${a}px">What Does</div><div class="A gold" style="font-size:${b}px;margin-top:6px">Prelaunch</div><div class="A" style="font-size:${c}px;margin-top:6px">Mean? <span class="e">🤔</span></div>`;
+if(['tt','fb','tg'].includes(v)){ w.style.justifyContent='center'; w.innerHTML=`${logo(250)}<div style="height:24px"></div>${mtg(330)}
+ <div style="margin-top:26px">${hook(104,190,120)}</div>
+ <div style="margin-top:28px">${seats(1)}</div>
+ <div style="margin-top:30px"><span class="rib">140,000+ In 27 Days <span class="e">🚀</span></span></div>${end}`; }
+if(v=='ig'){ w.style.justifyContent='center'; w.innerHTML=`${logo(220)}<div style="height:18px"></div>${mtg(270)}
+ <div style="margin-top:20px">${hook(92,170,104)}</div>
+ <div style="margin-top:22px">${seats(.9)}</div>
+ <div style="margin-top:20px"><span class="rib" style="font-size:56px">140,000+ In 27 Days <span class="e">🚀</span></span></div>
+ <div class="pill" style="font-size:52px;margin-top:26px"><span class="e">🔗</span>Link in bio</div>`; }
+if(v=='pin') w.innerHTML=`<div style="height:50px"></div>${logo(230)}<div style="height:18px"></div>${mtg(270)}
+ <div style="margin-top:20px">${hook(90,168,104)}</div>
+ <div style="margin-top:22px">${seats(.92)}</div>
+ <div style="margin-top:22px"><span class="rib" style="font-size:54px">140,000+ In 27 Days <span class="e">🚀</span></span></div>
+ <div class="pill" style="font-size:48px;margin-top:26px"><span class="e">👉</span>mtgtribe.com/prenet</div>`;
+if(v=='yt'){ w.style.flexDirection='row'; w.style.justifyContent='center'; w.style.alignItems='center'; w.style.gap='46px'; w.innerHTML=`${mtg(330)}
+ <div style="text-align:left">${logo(160)}<div class="A" style="font-size:74px;margin-top:8px;white-space:nowrap">What Does</div>
+ <div class="A gold" style="font-size:138px;margin-top:2px;white-space:nowrap">Prelaunch</div>
+ <div class="A" style="font-size:80px;margin-top:2px;white-space:nowrap">Mean? <span class="e">🤔</span></div>
+ <div style="margin-top:20px"><span class="rib" style="font-size:44px;padding:12px 32px">140,000+ In 27 Days <span class="e">🚀</span></span></div></div>`; }
+const c=document.getElementById('c'); c.width=W; c.height=H; const x=c.getContext('2d'); let s=7; const r=()=>(s=(s*16807)%2147483647)/2147483647;
+const P=[];for(let i=0;i<60;i++)P.push([r()*W,r()*H]);x.lineWidth=1;
+for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1]);if(d<W/5){x.strokeStyle=`rgba(143,193,255,${.18*(1-d/(W/5))})`;x.beginPath();x.moveTo(...P[i]);x.lineTo(...P[j]);x.stroke()}}
+P.forEach(p=>{x.fillStyle='rgba(255,217,85,.55)';x.beginPath();x.arc(p[0],p[1],1.5+r()*2,0,7);x.fill()});
+</script></body></html>

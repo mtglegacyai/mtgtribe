@@ -66,6 +66,11 @@ Never reuse old explainer lines as a promo: they explain but don't invite.
 ## 3. Look and motion
 
 - **Vertical 9:16 first** (WhatsApp status, TikTok, Reels), under 60 seconds so it fits one WhatsApp status.
+- **Living characters, never plain dots (MTG, 18 Dec 2026):** every person, animal, bird, tree, raindrop or object the words name appears as
+  the thing itself and acts it out on its word: small people (emoji people with mixed skin tones, or little characters drawn in code) walk in,
+  hop with excitement, wave, cheer and take their seats; never dots or circles standing in for people. Walk cycles, hops on arrival, squash and
+  stretch, a sparkle when they land. Pick the picture closest to the subject so the idea makes sense before anyone tries the platform. Do not
+  overdo it: one focal action at a time, readable on a phone, never over captions, faces or addresses.
 - **The first frame is the preview:** the hook headline and a visual must already be on screen at frame 0.
 - **Real 3D** where it explains or excites: lit, metallic objects with depth (gold bars, coins, tickets, clocks set to
   the event times, phones typing the link, numbers 1 2 3, checks, gift boxes). Built with three.js and rendered frame

@@ -1,0 +1,362 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- PRENET promo 2 "What's Your Excuse?" (MTG, 17 Dec 2026), built on promo 1 (ep07): MTG on camera (his blazer avatar) in the gold
+     circle, PRENET's navy, blue and gold, one scene per question on his words, excuses in red and crossed out, answers in green, word
+     captions, the two addresses to the last frame. ?L=v 1080 x 1920, ?L=h 1920 x 1080. Every element is a function of time: window.R(t). -->
+<style>
+@font-face{font-family:'Anton';src:url(fonts/Anton-Regular.ttf)}
+@font-face{font-family:'Man';font-weight:200 800;src:url(fonts/Manrope.ttf)}
+@font-face{font-family:'Mont';font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow:hidden;background:#050a1e}
+body{position:relative;color:#fff;font-family:'Man','Noto Color Emoji',sans-serif}
+body.v{width:1080px;height:1920px}body.h{width:1920px;height:1080px}
+.e{font-family:'Noto Color Emoji';font-weight:400;-webkit-text-fill-color:initial}
+.A{font-family:'Anton','Noto Color Emoji';text-transform:uppercase;letter-spacing:.5px;line-height:1}
+.gold{background:linear-gradient(180deg,#fff6cf,#ffd955 42%,#f5b60f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.org{background:linear-gradient(180deg,#ffd38a,#ff9a2e 50%,#ff7a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+#bg{position:absolute;inset:0;background:radial-gradient(60% 45% at 85% 10%,rgba(47,107,255,.45),transparent 70%),radial-gradient(55% 40% at 0% 100%,rgba(255,122,0,.22),transparent 70%),linear-gradient(180deg,#081236 0%,#0a1440 45%,#050a1e 100%)}
+#net{position:absolute;inset:0}
+/* header */
+#hdr{position:absolute;display:flex;align-items:center;justify-content:space-between}
+.v #hdr{left:60px;right:60px;top:58px;height:70px}.h #hdr{left:70px;right:70px;top:26px;height:64px}
+#hdr img{height:54px}.h #hdr img{height:48px}
+.pill-s{display:flex;align-items:center;gap:12px;padding:10px 22px;border-radius:999px;border:2px solid rgba(245,192,42,.7);background:rgba(8,14,40,.75);font:800 30px 'Man';color:#ffe29a}
+.pill-s i{width:12px;height:12px;border-radius:50%;background:#f5c02a;box-shadow:0 0 12px #f5c02a}
+/* the avatar card */
+/* MTG in a circle (MTG, 4 Dec 2026: "my avatar to be in a circle ... a good headroom"): the frames carry 160 px of extended ceiling
+   above his head (frames.sh), so the circle has space all round; a gold rim, a thin outer ring with a slow gold arc */
+#avw{position:absolute}
+.v #avw{left:150px;top:172px;width:780px;height:780px}.h #avw{left:80px;top:130px;width:840px;height:840px}
+#avc{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:6px solid transparent;background:linear-gradient(160deg,#fff1b8,#f5c02a 35%,#b97c00 70%,#ffd955) border-box;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 70px rgba(245,192,42,.18)}
+#av{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+#orb{position:absolute;left:-30px;top:-30px;width:calc(100% + 60px);height:calc(100% + 60px);overflow:visible}
+#tag{position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:12px;padding:12px 24px 12px 14px;border-radius:999px;background:rgba(5,10,30,.78);border:2px solid rgba(245,192,42,.6);font:800 30px 'Man'}
+#tag img{width:48px;height:48px;border-radius:50%;border:2px solid #f5c02a}
+#tag .bar{display:inline-block;width:2px;height:28px;background:rgba(255,255,255,.6);margin:0 4px;vertical-align:-5px}
+#endov{position:absolute;inset:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(5,10,30,.62);opacity:0}
+#endov .l1{font-size:68px;white-space:nowrap}
+#endov .l2{font:800 34px 'Man';color:#fff}
+/* captions */
+#cap{position:absolute;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:20px;row-gap:6px;text-align:center}
+.v #cap{left:90px;width:900px;top:968px;height:140px}.h #cap{left:1000px;width:860px;top:880px;height:150px}
+#cap span{font:900 60px/1.1 'Mont';color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.55),0 8px 24px rgba(0,0,0,.6);display:inline-block;transform-origin:50% 70%}
+.h #cap span{font-size:54px}
+#cap span.k{color:#ffd955}
+#cap span.u{color:#1b1300;background:linear-gradient(180deg,#ffe58a,#f5b60f);padding:6px 22px 10px;border-radius:16px;text-shadow:none;text-transform:lowercase;font-size:56px}
+.h #cap span.u{font-size:48px}
+.v #cap.sm span{font-size:52px}.v #cap.sm span.u{font-size:50px}
+/* the graphics box: 900 x 560, scaled into each layout */
+#gz{position:absolute;width:900px;height:560px;transform-origin:0 0}
+.sc{position:absolute;inset:0;opacity:0}
+.ctr{position:absolute;left:0;width:900px;text-align:center}
+.chip{position:absolute;display:flex;align-items:center;gap:16px;padding:14px 28px;border-radius:999px;background:rgba(10,18,52,.92);border:2px solid rgba(160,205,255,.35);font:800 40px 'Man';white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.chip .e{font-size:40px}
+.lbl{font:800 30px 'Man';letter-spacing:6px;text-transform:uppercase;color:#a3bcdf}
+
+.np{position:absolute;display:flex;align-items:center;gap:16px;padding:18px 32px;border-radius:999px;background:rgba(10,18,52,.92);border:2px solid #ff5a4f;font:400 56px 'Anton';text-transform:uppercase;white-space:nowrap;color:#dfe8ff}
+.np .x{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(255,90,79,.18);border:2px solid #ff5a4f;color:#ff8a80;font:900 30px 'Mont'}
+#lf{top:230px;font-size:112px;line-height:1.02}
+.fact{position:absolute;left:170px;display:flex;align-items:center;gap:18px;font:800 40px 'Man';color:#eaf2ff;white-space:nowrap}
+.tk{display:inline-grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#1fd17a;color:#04210f;font:900 30px 'Mont'}
+#edc{position:absolute;left:50%;top:494px;display:flex;align-items:center;gap:12px;padding:10px 24px;border-radius:999px;background:rgba(10,18,52,.95);border:2px solid #f5c02a;font:800 30px 'Man';white-space:nowrap;color:#ffe29a}
+/* 6 to 8 addresses */
+.url{position:absolute;left:50%;display:flex;align-items:center;gap:20px;padding:26px 46px;border-radius:999px;font:800 64px 'Man';white-space:nowrap;transform:translateX(-50%)}
+.url.g{background:linear-gradient(180deg,#ffe58a,#ffd955 40%,#f5b60f);color:#1b1300;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 18px 50px rgba(245,192,42,.45)}
+.url.w{background:linear-gradient(180deg,#3fe28a,#1fbf5f);color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 18px 50px rgba(37,211,102,.35)}
+.url svg{width:62px;height:62px;flex:none}
+.url .seg{transition:none}
+.ulbl{position:absolute;left:0;width:900px;text-align:center;font:400 54px 'Anton';text-transform:uppercase}
+.wchip{position:absolute;display:flex;align-items:center;gap:12px;padding:14px 26px;border-radius:999px;background:rgba(10,30,24,.92);border:2px solid rgba(37,211,102,.6);font:800 38px 'Man';white-space:nowrap}
+.e2{position:absolute;left:0;width:900px;display:flex;align-items:center;justify-content:center;gap:16px}
+.e2 .num{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;font:400 32px 'Anton';color:#1b1300;background:#fff}
+.e2 .t{font:800 30px 'Man';letter-spacing:3px;text-transform:uppercase;color:#cfe0ff}
+/* promo 2: excuses (red, crossed out) and answers (green ticks) */
+.xc{position:absolute;left:50%;display:flex;align-items:center;gap:18px;padding:16px 36px;border-radius:26px;background:rgba(10,18,52,.92);border:2px solid #ff5a4f;font:400 70px 'Anton';text-transform:uppercase;color:#dfe6f7;white-space:nowrap;box-shadow:0 0 34px -10px #ff5a4f,0 16px 34px rgba(0,0,0,.45)}
+.xc .x{display:inline-grid;place-items:center;width:66px;height:66px;border-radius:50%;background:rgba(255,90,79,.18);border:2px solid #ff5a4f;color:#ff8a80;font:900 36px 'Mont'}
+.xc .e{font-size:60px}
+.xs{position:absolute;left:30px;right:30px;top:50%;height:9px;margin-top:-4px;border-radius:5px;background:#ff5a4f;transform-origin:0 50%;transform:scaleX(0)}
+.fx{position:absolute;left:50%;display:flex;align-items:center;gap:20px;width:820px;height:100px;padding:0 30px;border-radius:26px;background:rgba(10,18,52,.92);border:2px solid #1fd17a;box-shadow:0 0 30px -8px #1fd17a,0 16px 34px rgba(0,0,0,.45);font:400 50px 'Anton';text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
+.fx .tk{width:58px;height:58px;font-size:32px;flex:none}.fx .e{margin-left:auto;font-size:52px}
+.big{position:absolute;left:0;width:900px;text-align:center;font:400 120px/1 'Anton';text-transform:uppercase;letter-spacing:1px}
+.red{color:#ff6a5f}
+.cnt{display:flex;align-items:center;justify-content:center;gap:14px}
+#grid{position:absolute;left:40px;top:100px;width:420px;height:420px}
+#grid i{position:absolute;width:28px;height:28px;border-radius:50%;background:#8fb4ff}
+.fm{position:absolute;left:50%;width:700px;padding:26px 34px;border-radius:28px;background:rgba(10,18,52,.95);border:2px solid rgba(160,205,255,.35);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.fm .in{height:74px;border-radius:16px;background:#fff;color:#1b2a4a;font:700 38px 'Man';display:flex;align-items:center;padding:0 24px;margin-bottom:18px;white-space:nowrap;overflow:hidden}
+.fm .in s{display:inline-block;width:3px;height:40px;background:#2d5bff;margin-left:4px;text-decoration:none}
+.fm .bt{height:84px;border-radius:999px;background:linear-gradient(180deg,#ffe58a,#ffd955 40%,#f5b60f);color:#1b1300;font:400 44px 'Anton';text-transform:uppercase;display:grid;place-items:center;letter-spacing:1px}
+
+</style></head>
+<body>
+<div id="bg"></div><canvas id="net"></canvas>
+<div id="hdr"><img id="logo" src="prenet-logo.webp" alt=""><div class="pill-s" id="hpill"><i></i>mtgtribe.com/prenet</div></div>
+<div id="avw"><svg id="orb" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="none" stroke="rgba(143,193,255,.30)" stroke-width=".22"/><g id="arcs"><circle cx="50" cy="50" r="49" fill="none" stroke="#ffd955" stroke-width=".55" stroke-linecap="round" stroke-dasharray="26 128"/></g></svg>
+  <div id="avc"><img id="av" src="av/f00000.jpg" alt="">
+  <div id="endov"><div class="l1 A gold">Let's Get This Crypto! <span class="e">💪</span></div><div class="l2">MTG 👑 <i class="bar" style="display:inline-block;width:3px;height:34px;background:rgba(255,255,255,.7);margin:0 6px;vertical-align:-6px"></i> Your Digital Architect</div></div>
+  </div>
+  <div id="tag"><img src="mtg-tribe-logo.webp" alt=""><span>MTG 👑 <i class="bar"></i> Your Digital Architect</span></div>
+</div>
+<div id="cap"></div>
+<div id="gz">
+  <!-- 1 hook (frame 0 shows it all: the preview) -->
+  <div class="sc" id="s1">
+    <div class="ctr A" id="h1" style="top:0;font-size:86px">What's Your</div>
+    <div class="ctr A gold" id="h2" style="top:92px;font-size:150px">Excuse?</div>
+    <div class="fx" id="h3" style="top:262px;width:760px;height:84px;font-size:42px"><span class="tk">✓</span>You've seen the videos<span class="e">📱</span></div>
+    <div class="fx" id="h4" style="top:362px;width:760px;height:84px;font-size:42px"><span class="tk">✓</span>You know it's free<span class="e">🎁</span></div>
+    <div class="xc" id="h5" style="top:462px;font-size:46px;padding:10px 30px"><span class="x" style="width:52px;height:52px;font-size:28px">✕</span>Still not registered</div>
+  </div>
+  <!-- 2 no smiles today -->
+  <div class="sc" id="s2">
+    <div class="ctr e" id="m1" style="top:0;font-size:150px">😐</div>
+    <div class="ctr A" id="m2" style="top:200px;font-size:110px">No Smiles Today</div>
+    <div class="ctr A gold" id="m3" style="top:340px;font-size:110px">Straight Questions</div>
+  </div>
+  <!-- 3 email -->
+  <div class="sc" id="s3">
+    <div class="xc" id="e1x" style="top:10px"><span class="x">✕</span>No Email?<span class="e">📧</span><div class="xs" id="e1s"></div></div>
+    <div class="fx" id="e2x" style="top:190px"><span class="tk">✓</span>Gmail Is Free<span class="e">✉️</span></div>
+    <div class="fx" id="e3x" style="top:310px"><span class="tk">✓</span>Ask Me. I'll Help You.<span class="e">🤝</span></div>
+  </div>
+  <!-- 4 thumbs, eyes, ears -->
+  <div class="sc" id="s4">
+    <div class="xc" id="t1x" style="top:0"><span class="x">✕</span>Tired Thumbs?<span class="e">👍</span><div class="xs" id="t1s"></div></div>
+    <div class="fx" id="t2x" style="top:170px"><span class="tk">✓</span>You Can Read This<span class="e">👀</span></div>
+    <div class="fx" id="t3x" style="top:290px"><span class="tk">✓</span>You Can Hear Me<span class="e">👂</span></div>
+    <div class="ctr A" id="t4x" style="top:430px;font-size:66px"><span id="t4a" class="gold">Not Your Eyes.</span> <span id="t4b" class="gold">Not Your Ears.</span></div>
+  </div>
+  <!-- 5 busy -->
+  <div class="sc" id="s5">
+    <div class="xc" id="b1" style="top:0"><span class="x">✕</span>Too Busy?<span class="e">🏃</span></div>
+    <div class="big gold" id="b2" style="top:170px;font-size:126px">Busy With What?</div>
+    <div class="fx" id="b3" style="top:350px;width:700px"><span class="tk">✓</span>3 Minutes. Free.<span class="e">⏱️</span></div>
+  </div>
+  <!-- 6 scrolling, then 135,000+ before you -->
+  <div class="sc" id="s6">
+    <div class="xc" id="c1" style="top:20px"><span class="x">✕</span>Scrolling<span class="e">📱</span></div>
+    <div class="xc" id="c2" style="top:180px"><span class="x">✕</span>Laughing At Videos<span class="e">😂</span></div>
+    <div class="xc" id="c3" style="top:340px"><span class="x">✕</span>Watching Other Lives<span class="e">👀</span></div>
+  </div>
+  <div class="sc" id="s6b">
+    <div class="ctr A gold" id="k1" style="top:0;font-size:190px">135,000+</div>
+    <div class="ctr A" id="k2" style="top:200px;font-size:74px">Took Their Place <span class="red">Before You</span></div>
+    <div class="fx" id="k3" style="top:330px;width:860px;border-color:#f5c02a;box-shadow:0 0 30px -8px #f5c02a"><span class="e" style="margin:0">🕰️</span>Many Heard About It After You</div>
+  </div>
+  <!-- 7 too important -->
+  <div class="sc" id="s7">
+    <div class="xc" id="r1" style="top:0"><span class="x">✕</span>Too Important?<span class="e">👑</span></div>
+    <div class="ctr A" id="r2" style="top:180px;font-size:96px">Bigger Than</div>
+    <div class="ctr A gold" id="r3" style="top:290px;font-size:120px">Your Own Dreams?</div>
+  </div>
+  <!-- 8 cost -->
+  <div class="sc" id="s8">
+    <div class="xc" id="q1" style="top:0"><span class="x">✕</span>The Cost?<div class="xs" id="q1s"></div></div>
+    <div class="ctr A gold" id="q2" style="top:140px;font-size:170px">It's Free</div>
+    <div class="np" id="q3" style="left:40px;top:330px"><span class="x">✕</span>Not 1 Dollar</div>
+    <div class="np" id="q4" style="left:480px;top:330px"><span class="x">✕</span>Not 1 Cent</div>
+    <div class="ctr A" id="q5" style="top:460px;font-size:76px">So What's <span class="gold">The Excuse?</span></div>
+  </div>
+  <!-- 9 is it me? -->
+  <div class="sc" id="s9">
+    <div class="fx" id="l1" style="top:0;width:860px;font-size:46px"><span class="tk">✓</span>You Don't Have To Like Me<span class="e">🤷</span></div>
+    <div class="fx" id="l2" style="top:130px;width:860px;font-size:46px"><span class="tk">✓</span>Joined With Someone Else? Good<span class="e">👍</span></div>
+    <div class="ctr A gold" id="l3" style="top:290px;font-size:170px">Just Be In.</div>
+  </div>
+  <!-- 10 the free page offer: one form out of almost 100 -->
+  <div class="sc" id="s10">
+    <div class="chip" id="p1" style="left:50%;top:0;border-color:#f5c02a"><span class="e">🎁</span>A Free Page For Every Member</div>
+    <div id="grid"></div>
+    <div id="p2" style="position:absolute;left:500px;top:120px;width:380px;text-align:center"><div class="A" style="font-size:64px">Almost <span class="gold">100</span></div><div style="font:800 34px Man;color:#cfe0ff;margin-top:8px">in my WhatsApp group</div></div>
+    <div id="p3" style="position:absolute;left:500px;top:280px;width:380px;text-align:center"><div style="font:800 34px Man;color:#cfe0ff">Forms filled in:</div><div class="A gold" id="p3n" style="font-size:190px;margin-top:4px">1</div></div>
+  </div>
+  <!-- 11 laziness? -->
+  <div class="sc" id="s11">
+    <div class="xc" id="z1x" style="top:0"><span class="x">✕</span>Laziness?<span class="e">😴</span></div>
+    <div class="fm" id="z2x" style="top:150px"><div class="in" id="zn"><span id="znt"></span><s></s></div><div class="in" id="ze"><span id="zet"></span></div><div class="bt" id="zb2">Claim My Free Place</div></div>
+  </div>
+  <!-- 12 only serious once it stops being free? -->
+  <div class="sc" id="s12">
+    <div class="ctr A" id="y1" style="top:0;font-size:84px">Serious Only When</div>
+    <div class="ctr A gold" id="y2" style="top:96px;font-size:100px">It's Not Free?</div>
+    <div class="ctr" id="y3" style="top:250px;font:800 36px Man;color:#cfe0ff;letter-spacing:4px;text-transform:uppercase">Then the next excuse</div>
+    <div class="xc" id="y4" style="top:310px;font-size:62px"><span class="x">✕</span>"I Can't Afford It"</div>
+  </div>
+  <!-- 13 the truth -->
+  <div class="sc" id="s13">
+    <div class="ctr A" id="w1x" style="top:0;font-size:120px">Not A Reason.</div>
+    <div class="ctr A red" id="w2x" style="top:140px;font-size:160px">An Excuse.</div>
+    <div class="xc" id="w3x" style="top:350px;font-size:56px;border-color:#f5c02a;box-shadow:0 0 30px -8px #f5c02a"><span class="e" style="font-size:50px">🧱</span>Excuses Build Nothing</div>
+  </div>
+  <!-- 14 claim -->
+  <div class="sc" id="s14">
+    <div class="ulbl gold" style="top:36px;font-size:62px">Step 1: Claim Your Free Place</div>
+    <div class="url g" id="u1" style="top:150px"><span><span id="u1a">mtgtribe</span><span id="u1b">.com</span><span id="u1c">/prenet</span></span></div>
+    <div class="fact" id="f1" style="top:330px"><span class="tk">✓</span>Type your name and email</div>
+    <div class="fact" id="f2" style="top:400px"><span class="tk">✓</span>Tap the button</div>
+    <div class="fact" id="f3" style="top:470px"><span class="tk">✓</span>Create your free PRENET account</div>
+  </div>
+  <!-- 15 the group -->
+  <div class="sc" id="s15">
+    <div class="ulbl" style="top:20px">Step 2: Join My <span style="color:#3fe28a">WhatsApp</span> Group</div>
+    <div class="url w" id="u2" style="top:120px"><svg viewBox="0 0 24 24" fill="#fff"><path id="wa1" d=""/></svg><span><span id="u2a">mtgtribe.com</span><span id="u2b">/group</span></span></div>
+    <div class="wchip" id="g1" style="left:50%;top:300px"><span class="e">🎥</span>Daily Zoom calls</div>
+    <div class="wchip" id="g2" style="left:50%;top:410px"><span class="e">🎓</span>Trainings</div>
+  </div>
+  <!-- 16 no more excuses: both addresses to the last frame -->
+  <div class="sc" id="s16">
+    <div class="e2" style="top:6px"><span class="num" style="background:#ffd955">1</span><span class="t">Claim your free place</span></div>
+    <div class="url g" id="x1" style="top:60px"><span>mtgtribe.com/prenet</span></div>
+    <div class="e2" style="top:262px"><span class="num" style="background:#3fe28a">2</span><span class="t">Zoom calls and trainings</span></div>
+    <div class="url w" id="x2" style="top:316px;font-size:56px;padding:20px 40px"><svg viewBox="0 0 24 24" fill="#fff"><path id="wa2" d=""/></svg><span>mtgtribe.com/group</span></div>
+    <div id="edc"><span class="e">⏳</span>No more excuses. Claim your place today.</div>
+  </div>
+</div>
+<script src="timeline.js"></script>
+<script>
+(function () {
+const L = new URLSearchParams(location.search).get('L') || 'v';
+document.body.className = L;
+const WW = L === 'v' ? 1080 : 1920, HH = L === 'v' ? 1920 : 1080;
+const C = TL.cue, FPS = TL.fps;
+const $ = id => document.getElementById(id);
+// WhatsApp mark (simple-icons, CC0)
+const WA = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z';
+$('wa1').setAttribute('d', WA); $('wa2').setAttribute('d', WA);
+// background network: slow drifting dots, a function of time
+const cv = $('net'); cv.width = WW; cv.height = HH; const cx2 = cv.getContext('2d');
+const pts = []; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 70; i++) pts.push({ x: rnd() * WW, y: rnd() * HH, vx: (rnd() - .5) * 14, vy: (rnd() - .5) * 14, r: 1 + rnd() * 2.4 });
+function net(t) {
+  cx2.clearRect(0, 0, WW, HH);
+  const P = pts.map(p => ({ x: ((p.x + p.vx * t) % WW + WW) % WW, y: ((p.y + p.vy * t) % HH + HH) % HH, r: p.r }));
+  cx2.lineWidth = 1;
+  for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const d = Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y); if (d < 190) { cx2.strokeStyle = `rgba(143,193,255,${(0.16 * (1 - d / 190)).toFixed(3)})`; cx2.beginPath(); cx2.moveTo(P[i].x, P[i].y); cx2.lineTo(P[j].x, P[j].y); cx2.stroke(); } }
+  P.forEach(p => { cx2.fillStyle = 'rgba(255,217,85,.55)'; cx2.beginPath(); cx2.arc(p.x, p.y, p.r, 0, 7); cx2.fill(); });
+}
+// layout of the graphics box
+const gz = $('gz');
+if (L === 'v') { const s = Math.min(880 / 900, 540 / 560); gz.style.left = (520 - 450 * s) + 'px'; gz.style.top = '1112px'; gz.style.transform = `scale(${s})`; }
+else { const s = Math.min(860 / 900, 700 / 560); gz.style.left = (1000 + (860 - 900 * s) / 2) + 'px'; gz.style.top = (140 + (700 - 560 * s) / 2) + 'px'; gz.style.transform = `scale(${s})`; }
+// motion helpers
+const cl = x => Math.max(0, Math.min(1, x));
+const eo = x => 1 - Math.pow(1 - cl(x), 3);
+const back = x => { x = cl(x); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function pop(t, t0, d = 0.38) { const q = (t - t0) / d; return { o: cl(q * 2), s: q <= 0 ? 0.6 : 0.6 + 0.4 * back(q) }; }
+function win(t, a, b, fi = 0.3, fo = 0.3) { return cl((t - a) / fi) * (1 - cl((t - (b - fo)) / fo)); }
+function css(el, o, extra) { el.style.opacity = o; if (extra !== undefined) el.style.transform = extra; }
+// captions
+const cap = $('cap'); let capI = -1;
+function captions(t) {
+  let i = TL.caps.findIndex(c => t >= c.t0 && t < c.t1);
+  if (t >= C.url3 - 0.05) i = -1;                              // the closing line keeps its caption; the end card carries the addresses
+  if (i !== capI) { capI = i; cap.innerHTML = i < 0 ? '' : TL.caps[i].w.map(w => `<span class="${w.url ? 'u' : (w.k ? 'k' : '')}">${w.w}</span>`).join(''); cap.classList.toggle('sm', i >= 0 && TL.caps[i].w.map(w => w.w).join(' ').length > 23); }
+  if (i < 0) return;
+  [...cap.children].forEach((sp, j) => { const w = TL.caps[i].w[j]; const q = (t - w.a) / 0.18; sp.style.opacity = t < w.a - 0.02 ? 0.28 : 1; sp.style.transform = `scale(${q > 0 && q < 1 ? 1 + 0.07 * Math.sin(q * Math.PI) : 1})`; });
+}
+// the avatar frames
+const av = $('av'); let avF = -1; const AVN = TL.avn || 1;
+// promo 2 helpers
+function show(id, t0, d = 0.4, tx = 'translateX(-50%) ') { const p = pop(t, t0, d); css($(id), p.o, tx + `scale(${p.s})`); }
+let t = 0;
+const G = $('grid'); for (let i = 0; i < 100; i++) { const d = document.createElement('i'); d.style.left = (i % 10) * 42 + 'px'; d.style.top = Math.floor(i / 10) * 42 + 'px'; G.appendChild(d); }
+const dots = [...G.children], ONE = 44;
+window.R = function (tt) {
+  t = tt; net(t);
+  const f = Math.max(0, Math.min(AVN - 1, Math.round((t - TL.lead) * FPS)));
+  if (f !== avF) { avF = f; av.src = `av/f${String(f).padStart(5, '0')}.jpg`; }
+  $('hpill').style.opacity = t < C.cta10 - 0.2 ? 1 : 0;
+  css($('tag'), win(t, 0.4, C.meOut + 0.4, 0.35, 0.35));
+  css($('endov'), cl((t - (C.endVo + 0.25)) / 0.5));
+  $('arcs').setAttribute('transform', `rotate(${(-90 + t * 14).toFixed(2)} 50 50)`);
+  captions(t);
+  const f0 = t < 0.05, NO = '';
+  // 1 hook: frame 0 shows it all
+  css($('s1'), f0 ? 1 : win(t, -1, C.hookOut + 0.3));
+  if (f0) { ['h1', 'h2'].forEach(i => css($(i), 1, 'scale(1)')); ['h3', 'h4', 'h5'].forEach(i => css($(i), 1, 'translateX(-50%) scale(1)')); }
+  else {
+    const h2 = 1 + 0.05 * Math.exp(-Math.pow((t - C.why - 0.1) * 5, 2)); css($('h1'), 1, 'scale(1)'); css($('h2'), 1, `scale(${h2})`);
+    show('h3', C.seen - 0.1); show('h4', C.free - 0.25); const h5 = pop(t, C.yet - 0.3, 0.4); css($('h5'), h5.o, `translateX(-50%) scale(${h5.s}) rotate(${-2 * cl((t - C.yet) / 0.3)}deg)`);
+  }
+  // 2 no smiles today
+  css($('s2'), win(t, C.me0 + 0.4, C.meOut + 0.3));
+  const m1 = pop(t, C.me0 + 0.5, 0.45); css($('m1'), m1.o, `scale(${m1.s})`);
+  const m2 = pop(t, C.smiling - 0.3, 0.4); css($('m2'), m2.o, `scale(${m2.s})`);
+  const m3 = pop(t, C.straight - 0.4, 0.4); css($('m3'), m3.o, `scale(${m3.s})`);
+  // 3 email
+  css($('s3'), win(t, C.email0 - 0.15, C.emailOut + 0.3));
+  show('e1x', C.emailw - 0.3); $('e1s').style.transform = `scaleX(${eo((t - C.gmail + 0.1) / 0.3)})`; $('e1x').style.opacity = t > C.gmail + 0.2 ? 0.5 : $('e1x').style.opacity;
+  show('e2x', C.gmail - 0.1); show('e3x', C.help - 0.4);
+  // 4 thumbs, eyes, ears
+  css($('s4'), win(t, C.thumbs0 - 0.15, C.thumbsOut + 0.3));
+  show('t1x', C.thumbs - 0.2); $('t1s').style.transform = `scaleX(${eo((t - C.read + 0.1) / 0.3)})`; if (t > C.read + 0.2) $('t1x').style.opacity = 0.5;
+  show('t2x', C.read - 0.15); show('t3x', C.hear - 0.15);
+  css($('t4x'), cl((t - C.eyes + 0.4) / 0.2), NO); $('t4a').style.opacity = t >= C.eyes - 0.25 ? 1 : 0; $('t4b').style.opacity = t >= C.ears - 0.25 ? 1 : 0;
+  // 5 busy
+  css($('s5'), win(t, C.busy0 - 0.15, C.busyOut + 0.3));
+  show('b1', C.busy0); const b2 = pop(t, C.busy2 - 0.1, 0.42); css($('b2'), b2.o, `scale(${b2.s * (1 + 0.05 * Math.exp(-Math.pow((t - C.what - 0.1) * 5, 2)))})`);
+  show('b3', C.three - 0.15);
+  // 6 scrolling, then 135,000+ before you
+  css($('s6'), win(t, C.scroll0 - 0.15, C.important - 0.05, 0.3, 0.25));
+  show('c1', C.scroll0 - 0.05); show('c2', C.laughing - 0.1); show('c3', C.watching - 0.1);
+  css($('s6b'), win(t, C.important - 0.1, C.scrollOut + 0.3, 0.25));
+  const kq = eo((t - (C.thousand - 1.4)) / 1.6); $('k1').textContent = kq >= 1 ? '135,000+' : (Math.round(135000 * kq / 100) * 100).toLocaleString('en-US');
+  css($('k1'), cl((t - C.important) / 0.3), `scale(${1 + 0.07 * Math.exp(-Math.pow((t - C.thousand - 0.25) * 5, 2))})`);
+  const k2 = pop(t, C.thousand + 0.6, 0.4); css($('k2'), k2.o, `scale(${k2.s})`); show('k3', C.heard - 0.4);
+  // 7 too important
+  css($('s7'), win(t, C.rich0 - 0.15, C.richOut + 0.3));
+  show('r1', C.comfortable - 0.2); const r2 = pop(t, C.bigger - 0.15, 0.4); css($('r2'), r2.o, `scale(${r2.s})`); const r3 = pop(t, C.dreams - 0.45, 0.45); css($('r3'), r3.o, `scale(${r3.s})`);
+  // 8 cost
+  css($('s8'), win(t, C.cost0 - 0.15, C.costOut + 0.3));
+  show('q1', C.cost0); $('q1s').style.transform = `scaleX(${eo((t - C.nocost) / 0.3)})`; if (t > C.nocost + 0.3) $('q1').style.opacity = 0.5;
+  const q2 = pop(t, C.reg - 0.1, 0.45); css($('q2'), q2.o, `scale(${q2.s})`);
+  [['q3', C.dollar - 0.4], ['q4', C.cent - 0.4]].forEach(([id, t0]) => { const p = pop(t, t0, 0.4); css($(id), p.o, `scale(${p.s})`); });
+  const q5 = pop(t, C.excuse1 - 0.5, 0.42); css($('q5'), q5.o, `scale(${q5.s})`);
+  // 9 is it me?
+  css($('s9'), win(t, C.like0 - 0.15, C.likeOut + 0.3));
+  show('l1', C.likew - 0.3); show('l2', C.good - 0.6); const l3 = pop(t, C.bein - 0.1, 0.45); css($('l3'), l3.o, `scale(${l3.s})`);
+  // 10 one form out of almost 100
+  css($('s10'), win(t, C.page0 - 0.15, C.pageOut + 0.3));
+  show('p1', C.offered - 0.2);
+  dots.forEach((d, i) => { const t0 = C.hundred - 0.3 + i * 0.012; const p = pop(t, t0, 0.3); const dim = t >= C.one1 - 0.1;
+    d.style.opacity = p.o * (dim && i !== ONE ? 0.18 : 1); d.style.transform = `scale(${p.s * (dim && i === ONE ? 1.35 + 0.1 * Math.sin(t * 8) : 1)})`;
+    d.style.background = dim && i === ONE ? '#ffd955' : '#8fb4ff'; d.style.boxShadow = dim && i === ONE ? '0 0 26px #ffd955' : 'none'; });
+  const p2 = pop(t, C.hundred - 0.2, 0.4); css($('p2'), p2.o, `scale(${p2.s})`);
+  const p3 = pop(t, C.one1 - 0.15, 0.45); css($('p3'), p3.o, `scale(${p3.s})`); $('p3n').style.transform = `scale(${1 + 0.12 * Math.exp(-Math.pow((t - C.person) * 4, 2))})`;
+  // 11 laziness: the whole job is a name, an email and one button
+  css($('s11'), win(t, C.lazy0 - 0.15, C.lazyOut + 0.3));
+  show('z1x', C.laziness - 0.25); show('z2x', C.typel - 0.4);
+  const typ = (s, t0, d) => s.slice(0, Math.max(0, Math.min(s.length, Math.floor((t - t0) / d * s.length))));
+  $('znt').textContent = typ('Your Name', C.typel, 0.6); $('zet').textContent = typ('you@gmail.com', C.typel + 0.8, 0.8);
+  $('zb2').style.transform = `scale(${t >= C.button1 - 0.1 ? 1 + 0.06 * Math.sin(cl((t - C.button1 + 0.1) / 0.4) * Math.PI) : 1})`; $('zb2').style.boxShadow = t >= C.button1 - 0.1 ? '0 0 40px rgba(245,192,42,.7)' : 'none';
+  // 12 only serious when it's not free?
+  css($('s12'), win(t, C.later0 - 0.15, C.laterOut + 0.3));
+  const y1 = pop(t, C.seriously - 0.4, 0.4); css($('y1'), y1.o, `scale(${y1.s})`); const y2 = pop(t, C.stops - 0.1, 0.42); css($('y2'), y2.o, `scale(${y2.s})`);
+  css($('y3'), cl((t - C.afford + 1.2) / 0.3), NO); show('y4', C.afford - 0.7);
+  // 13 the truth
+  css($('s13'), win(t, C.truth0 - 0.15, C.truthOut + 0.3));
+  const w1 = pop(t, C.reason - 0.5, 0.4); css($('w1x'), w1.o, `scale(${w1.s})`);
+  const w2 = pop(t, C.excuse2 - 0.3, 0.42); css($('w2x'), w2.o, `scale(${w2.s * (1 + 0.06 * Math.exp(-Math.pow((t - C.excuse2 - 0.15) * 5, 2)))})`);
+  show('w3x', C.build - 0.5);
+  // 14 claim
+  css($('s14'), win(t, C.cta10 - 0.1, C.group0 + 0.2));
+  const u1 = pop(t, C.url1 - 0.1, 0.45); css($('u1'), u1.o, `translateX(-50%) scale(${u1.s})`);
+  const ug = (t0) => t >= t0 ? '1' : '0.45';
+  $('u1a').style.opacity = ug(C.url1 - 0.05); $('u1b').style.opacity = ug(C.url1 + 0.55); $('u1c').style.opacity = ug(C.url1end - 0.55);
+  [['f1', C.typec - 0.1], ['f2', C.tap - 0.1], ['f3', C.create - 0.1]].forEach(([id, t0]) => { const p = pop(t, t0, 0.35); css($(id), p.o, `translateX(${(1 - eo((t - t0) / 0.35)) * -40}px)`); });
+  // 15 the group
+  css($('s15'), win(t, C.group0 - 0.1, C.cta20 + 0.05, 0.3, 0.25));
+  const u2 = pop(t, C.url2 - 0.1, 0.45); css($('u2'), u2.o, `translateX(-50%) scale(${u2.s})`);
+  $('u2a').style.opacity = ug(C.url2 - 0.05); $('u2b').style.opacity = ug(C.url2 + 1.0);
+  [['g1', C.zl - 0.3], ['g2', C.zl + 0.6]].forEach(([id, t0]) => { const p = pop(t, t0 - 0.08, 0.4); css($(id), p.o, `translateX(-50%) scale(${p.s})`); });
+  // 16 both addresses to the last frame
+  css($('s16'), cl((t - (C.cta20 + 0.05)) / 0.35));
+  const x1 = pop(t, C.cta20 + 0.4, 0.45); css($('x1'), x1.o, `translateX(-50%) scale(${x1.s * (1 + 0.04 * Math.sin(cl((t - C.url3) / 0.5) * Math.PI))})`);
+  const x2 = pop(t, C.cta20 + 0.7, 0.45); css($('x2'), x2.o, `translateX(-50%) scale(${x2.s})`);
+  const ec = pop(t, C.nomore - 0.05, 0.42); css($('edc'), ec.o, `translateX(-50%) scale(${ec.s})`);
+};
+document.fonts.ready.then(() => { window.R(0); window.READY = true; });
+})();
+</script>
+</body></html>

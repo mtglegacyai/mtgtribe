@@ -51,7 +51,7 @@ OFFICIAL = 'https://clickbaitpays.me/'
 LOGIN = 'https://clickbaitpays.me/login.php'
 OFFICIAL_FAQ = 'https://clickbaitpays.me/questions.php'
 GROUP = 'https://mtgtribe.com/group/'
-SOCIAL = [('tiktok', 'TikTok @joinmtgtribe', 'https://www.tiktok.com/@joinmtgtribe'),
+SOCIAL = [('tiktok', 'TikTok @musathegiant', 'https://www.tiktok.com/@musathegiant'),
           ('youtube', 'YouTube @mtgtribe', 'https://www.youtube.com/@mtgtribe'),
           ('whatsapp', 'MTG TRIBE on WhatsApp', GROUP),
           ('telegram', 'Telegram @mtgtribe', 'https://t.me/mtgtribe'),

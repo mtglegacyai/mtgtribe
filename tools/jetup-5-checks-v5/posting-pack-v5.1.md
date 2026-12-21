@@ -91,7 +91,7 @@ Lost money to a trading app or a program that promised you the world? I won't te
 
 🔗 The 5 checks, the training and how to join: https://mtgtribe.com/jetup
 ▶️ YouTube: https://www.youtube.com/@mtgtribe
-📲 TikTok: https://www.tiktok.com/@joinmtgtribe
+📲 TikTok: https://www.tiktok.com/@musathegiant
 ✈️ Telegram: https://t.me/mtgtribe
 
 _Education only, not financial advice. Trading involves risk. Independent guide by MTG._

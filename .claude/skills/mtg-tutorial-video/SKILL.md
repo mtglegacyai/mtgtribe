@@ -89,6 +89,11 @@ ClickBaitPays lineup, recording guide and teaching plan per video: `tools/cbp/VI
   taps; chips for short tips; tip cards for errors (never show his mistakes).
 - **The address bar is shown and ringed every time a new site or page opens**, then zoom in.
 - Captions under the window with the spoken word lit; progress bar of the steps.
+- **Living characters, never plain dots (MTG, 18 Dec 2026):** every person, animal, bird, tree, raindrop or object the words name appears as
+  the thing itself and acts it out on its word: small people (emoji people with mixed skin tones, or little characters drawn in code) walk in,
+  hop with excitement, wave, cheer and take their seats; never dots or circles standing in for people. Walk cycles, hops on arrival, squash and
+  stretch, a sparkle when they land. Pick the picture closest to the subject so the idea makes sense before anyone tries the platform. Do not
+  overdo it: one focal action at a time, readable on a phone, never over captions, faces or addresses.
 - **No photo of MTG** (MTG, 8 Nov 2026). Where his photo used to be (greeting, recap, next video, outro, top bar), use the
   official JetUP logo on a dark purple disc with the gold ring (`tools/jetup-tutorial/jetup-disc.png`, small version
   `jetup-disc-small.png`): large in the greeting and outro, small with his name in the recap and next-video scenes.

@@ -58,7 +58,7 @@ YouTube:
 
 👉 https://youtube.com/@mtgtribe
 
-TikTok: @joinmtgtribe
+TikTok: @musathegiant
 
 ⚠️ Education only, not financial advice. Always do your own research.
 

@@ -132,7 +132,7 @@ var LEVELS=[
   {name:'Find the tribe',rank:'Initiate',m:[
     ['Watch MTG\'s 2 minute 40 invite video','/#invite','Watch it'],
     ['Join the MTG TRIBE WhatsApp group','/group/','Join'],
-    ['Follow @mtgtribe on YouTube and @joinmtgtribe on TikTok','https://www.youtube.com/@mtgtribe','Open YouTube']]},
+    ['Follow @mtgtribe on YouTube and @musathegiant on TikTok','https://www.youtube.com/@mtgtribe','Open YouTube']]},
   {name:'Learn the streams',rank:'Action Taker',m:[
     ['Read the stream #1 guide: the Bellver Card','https://bellveraffiliates.com/learn/','Open the guide'],
     ['Watch the ClickBaitPays quick guide (about 10 minutes)','https://clickbaitpaysus.com/mtg/','Open it'],

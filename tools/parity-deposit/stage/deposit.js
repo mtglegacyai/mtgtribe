@@ -507,7 +507,7 @@ else scene('end', tEnd - .1, TOTAL + 1, root => {
   const sig = el(root, '<div style="font:800 40px/1 var(--f-b);text-align:center">MTG 👑 | Your Digital Architect</div>', 'left:0;top:920px;width:1080px');
   const url = el(root, `<span style="display:inline-flex;align-items:center;gap:16px;padding:24px 44px;border-radius:999px;font:800 54px/1 var(--f-b);color:#1a1002;background:linear-gradient(180deg,#ffe3a3,#f2ad3c 60%,#c98a2a);box-shadow:0 0 50px rgba(242,173,60,.55)">${ic('arrow-right', 'ic" style="width:50px;height:50px')}mtgtribe.com/parity</span>`, 'left:0;top:1020px;width:1080px;display:flex;justify-content:center');
   const row = el(root, BADGES.map(b => `<span style="width:116px;height:116px;border-radius:30px;display:grid;place-items:center;color:#fff;background:${b[1]};${b[0] === 'tiktok' ? 'box-shadow:-4px -3px 0 #25f4ee,4px 3px 0 #fe2c55' : 'box-shadow:0 12px 30px ' + b[1] + '66'}">${ic(b[0], 'ic" style="width:64px;height:64px')}</span>`).join(''), 'left:0;top:1210px;width:1080px;display:flex;justify-content:center;gap:30px');
-  const h = el(root, '<div class="mono" style="text-align:center;font-size:26px;color:var(--gold-hi);letter-spacing:.14em">@mtgtribe  ·  @joinmtgtribe  ·  mtgtribe.com/group</div>', 'left:0;top:1360px;width:1080px');
+  const h = el(root, '<div class="mono" style="text-align:center;font-size:26px;color:var(--gold-hi);letter-spacing:.14em">@mtgtribe  ·  @musathegiant  ·  mtgtribe.com/group</div>', 'left:0;top:1360px;width:1080px');
   const risk = el(root, '<div style="text-align:center;font:600 26px/1.4 var(--f-b);color:var(--muted)">Education only, not financial advice. Always do your own research.</div>', 'left:90px;top:1760px;width:900px');
   return { ph, l, sig, url, row, h, risk };
 }, (s, t) => {

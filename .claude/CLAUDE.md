@@ -157,6 +157,10 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
   PRENET username or referral link, page name, WhatsApp number with "show it on my page?", optional WhatsApp group link, photo: send it in the chat
   or use the initial) opens WhatsApp to MTG with every answer filled in; nothing is stored. Each order becomes `prenet/_build/clients/<slug>.json`
   (`group` added to clone.py the same day), then `clone.py <slug>`. MTG checks in his back office that the person is in his team first.
+- **WhatsApp status: 4:5, not 9:16 (MTG, 18 Dec 2026: "The vertical video is too tall and doesn't display in full on my WhatsApp status";
+  he picked the 4:5 of the 140,000+ poster and asked for his URL on it):** for anything he posts to his WhatsApp status, give a 4:5 (1080 x 1350)
+  version with mtgtribe.com/prenet (or the right address) on the picture itself; the 9:16 stays for TikTok, Reels and Shorts. Post 4 is the model
+  (`tools/prenet-posts/p04`, `pill45()`).
 - **Video length (MTG, 12 Dec 2026): never cut an approved video to fit a time limit, for ads or posts: "my videos can be as long as 3
   minutes if need be."** Shorts and ads up to 3 minutes; the 4:5 ad version keeps the whole picture.
 - **"Cook a video" means make it, no questions (MTG, 13 Dec 2026: "When I give you an instruction and say cook today's video, it means go
@@ -185,6 +189,10 @@ the names from the dashboard menu. bellveraffiliates.com has no stream list.
   subscriber's first name) and carry no signature or register link: the script adds the gold box, the 4 links and the full signature.
   "Meet reminder for WhatsApp" (or Zoom) means the group version: "Greetings, Crypto fam 🫂" and his full signature. If the times or links
   change, update both files, `LIVE` in `prenet/_build/guide.py` and this note.
+- **Super Saturday email reminder (MTG, 19 Dec 2026):** PRENET's global Saturday presentation (live testimonials and partner stories, every Saturday
+  3:00 PM SA, 2:00 PM West Africa, 6:30 PM India, Zoom https://us06web.zoom.us/j/7752643935) gets an automatic reminder to his whole email list every
+  Saturday at 8 AM SA (`SUPER_SATURDAY` and `superSaturday()` in `tools/prenet-emails/Code.gs`, README "Super Saturday reminder"). If the link,
+  time or name changes, change `SUPER_SATURDAY` and give MTG the new Code.gs to paste.
 - **Every broadcast and group message carries MTG's PRENET referral link (MTG, 14 Dec 2026: "always do add my referral link with a strong CTA
   for those who might have not registered ... to do so ASAP to lock-in their place right away ... always include my referral link in all of them"):**
   every broadcast email, reminder and WhatsApp or Telegram group message about PRENET ends (before the signature) with a short, strong
@@ -1055,9 +1063,16 @@ tags (V3 does not support them: one paragraph per pause, cut with the word times
 (`3931c505632149ceb2bbfecf2778c09c`) is retired: HeyGen's new voice model refuses it. Everything already recorded in V2
 (the voice bank, every live video) stays usable. Still ask MTG before spending credits, never use any other voice.
 
+**His face must always be his approved face (MTG, 16 Dec 2026: "my face looks roundish, not my usual face ... My left hand repeats the same
+movement way too many times, making it obvious that this is AI ... Stop wasting my time and credits"):** use his approved HeyGen look
+`31b9f6af40d5d3878589f987658bcf64` (MTG Blazer Profile) as it is. Never generate a new still of him with `create_look_remix` or any image model
+(it redraws his face), and never prompt for hand gestures (Avatar 6 loops them): calm motion (`motion_expressiveness: less`, hands low). For a
+wider 9:16 frame, build it around the square render (`tools/prenet-ugc/phd/comp.sh`). Check likeness and repeated motion before showing him.
+**When he wants a serious, unsmiling face** (MTG, 17 Dec 2026, promo 2: "I don't want to laugh. I don't want to smile"): render look 31b9 with `engine: avatar_iii`. Avatar 6 grins on its own even with "less" and a stern prompt. Check the peak smile frames before showing him (`tools/prenet-explainers/ep08/README.md`). Avatar III moves the lips about 80 ms late: start its frames 0.08 s in (`ep08/frames.sh ... 0.08`) and measure the lip sync against Promo 1 before showing him (MTG, 17 Dec 2026: "my lip sync is ... lagging").
+
 ## MTG's social addresses (confirmed by MTG, 10 Nov 2026)
 
-TikTok @joinmtgtribe, YouTube @mtgtribe, WhatsApp mtgtribe.com/group, **Telegram t.me/mtgtribe (@mtgtribe)**,
+**TikTok @musathegiant (tiktok.com/@musathegiant: MTG, 21 Dec 2026, after TikTok banned @joinmtgtribe)**, YouTube @mtgtribe, WhatsApp mtgtribe.com/group, **Telegram t.me/mtgtribe (@mtgtribe)**,
 **Facebook facebook.com/mtgtribe**: the same on every website page and on every video end card. The older
 t.me/mtgtribez and facebook.com/Musa.TheMTG are no longer used anywhere.
 
@@ -1095,9 +1110,17 @@ How to buy Canton Coin, step by step:
 ```
 
 - Every link gets this treatment, social links too (WhatsApp group, Telegram, Facebook). A handle that is not a link (TikTok
-  @joinmtgtribe) stays on one line. Links carry no trailing slash.
+  @musathegiant) stays on one line. Links carry no trailing slash.
 - Emoji bullets for the "In this report" list, the risk line, then his signature (Let's Get This Crypto! 💪, Crypto-Regards,
   MTG 👑 | Your Digital Architect, ℹ️ mtgtribe.com), hashtags last.
+- **TikTok is gone (MTG, 21 Dec 2026: "TikTok deleted my account, so I am posting on Facebook, Instagram, YouTube, Pinterest, and Telegram status
+  only"):** TikTok permanently banned @joinmtgtribe ("multiple policy violations"). Posting packs now run **1 Pinterest, 2 Facebook, 3 Telegram status,
+  4 Instagram, 5 YouTube**, plus the WhatsApp status text with the 4:5 file; no TikTok cover, caption or cut. Keep the TikTok-safe wording anyway
+  (Meta and YouTube police the same topics).
+  **His new TikTok is @musathegiant (MTG, 21 Dec 2026: "replace the TikTok links everywhere with this one: @musathegiant, test, if it opens fine,
+  publish"):** checked (the profile MusaTheGiant opens) and replaced the same day on all five sites (links, sameAs, footers, llms.txt, the builders, the
+  video templates in tools/, the skills). Videos already rendered keep @joinmtgtribe on their end cards; the invite video's voice says "join MTG tribe" on
+  TikTok (its caption stays until the remake records a new line). Whether packs include TikTok again is MTG's call: ask before adding it back.
 - **Pinterest is one of MTG's platforms, and every posting pack follows his order (MTG, 8 Dec 2026):** "Each and every single time I ask
   you to create a thumbnail, a hook, a description, CTA, hashtags ... for any video, for any project ... give them to me in this order":
   1 TikTok, 2 Pinterest, 3 Facebook, 4 Telegram status, 5 Instagram, 6 YouTube. First the thumbnails for all six (numbered files: TikTok
@@ -1166,6 +1189,28 @@ who it is for (everyone, recruiter or not, posting or not), MTG's income streams
 as a no-brainer (R1,000 or $50 in USDT once-off, unlimited free edits forever, updated automatically at no extra cost, the
 link-in-bio address clickbaitpaysus.com/yourname), the strongest CTA and punchlines, and the next video named. **MTG never says
 "Let's Get This Crypto!" in his own voice: the theme song carries it** (all his videos). Details: `tools/cbp/VIDEOS.md`, section 3.
+
+## Standing rule: living characters, never plain dots (MTG, 18 Dec 2026)
+
+MTG on promo 3's concert scene: "the part where it says when the people who walk in early, I would have loved to see those people, small people
+walking in early, instead of just those small dots ... looking excited and maybe jumping around and taking their place or taking their seats
+... our emojis, our little people, animals, trees, rain, whatever objects we are using ... must be live and they must be exciting and excited,
+and just paint a clear picture ... let's not overdo any of this, but at the same time, let's not leave any opportunity on the table." For every
+video from now on (promos, explainers, tutorials, posts; PRENET, Parity, every stream and project):
+
+- **Whatever the words name, show it as a living thing that acts it out on the word.** People are small people (emoji people such as 🚶 🏃 🧍
+  🙋 with mixed skin tones, or little characters drawn in code), never dots or circles; animals, birds, trees, rain, cars, coins, doors are
+  the thing itself, moving. Promo 3 example: the early ones walk in through the gates, excited, hop, and drop into the front-row seats; the
+  late ones stroll in after the music starts and stand at the back.
+- **Give them life and feeling:** walk cycles (a bob and a lean), hops and little jumps on arrival, a wave, a cheer, squash and stretch, a
+  head turn toward what matters, a small burst of sparkles or confetti when they take their place. Excited, warm, never creepy.
+- **Pick the picture that is closest to the subject**, so the video makes sense before anyone tries the platform: the viewer should see the
+  idea happen (a queue forming, a door opening, a seat filling, a trade matching both sides), not just read about it.
+- **Do not overdo it:** one focal action at a time, readable at phone size, the moving thing lands on the word that names it, nothing covers
+  captions, faces or addresses, and the motion supports the lesson (no random decoration).
+- Tutorials too (Parity tutorials and explainers are next): steps, money flows (only where the program's rules allow money talk; never for
+  PRENET), screens and waiting times get the same living, visual treatment around the real screen.
+- Skills: `mtg-promo-video` section 3 and `mtg-tutorial-video` section 3 carry this rule.
 
 ## Standing rule: replies to prospects (MTG, 18 Nov 2026)
 

@@ -753,6 +753,10 @@ How to buy Canton Coin, step by step:
   @joinmtgtribe) stays on one line. Links carry no trailing slash.
 - Emoji bullets for the "In this report" list, the risk line, then his signature (Let's Get This Crypto! 💪, Crypto-Regards,
   MTG 👑 | Your Digital Architect, ℹ️ mtgtribe.com), hashtags last.
+- **TikTok is gone (MTG, 21 Dec 2026: "TikTok deleted my account, so I am posting on Facebook, Instagram, YouTube, Pinterest, and Telegram status
+  only"):** TikTok permanently banned @joinmtgtribe ("multiple policy violations"). Posting packs now run **1 Pinterest, 2 Facebook, 3 Telegram status,
+  4 Instagram, 5 YouTube**, plus the WhatsApp status text with the 4:5 file; no TikTok cover, caption or cut. Keep the TikTok-safe wording anyway
+  (Meta and YouTube police the same topics). The websites and video end cards still show TikTok @joinmtgtribe until MTG says what to do with them.
 - **Pinterest is one of MTG's platforms, and every posting pack follows his order (MTG, 8 Dec 2026):** "Each and every single time I ask
   you to create a thumbnail, a hook, a description, CTA, hashtags ... for any video, for any project ... give them to me in this order":
   1 TikTok, 2 Pinterest, 3 Facebook, 4 Telegram status, 5 Instagram, 6 YouTube. First the thumbnails for all six (numbered files: TikTok

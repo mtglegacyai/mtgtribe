@@ -24,7 +24,11 @@ playing it. This build writes the list of those files to parity/_build/downloads
 ADDING THE SLIDES. Put the PDF in parity/pdf/ (served by the website itself), add one line to SLIDES, run build.py. The Coming Soon card goes
 away by itself. Sizes and lengths on the page are measured from the files at build time, never typed.
 
-This page is MTG's own (like the video pages): the client copies do not get it. Built by build.py, never by hand. No em or en dashes."""
+This page is MTG's own (like the video pages): the client copies do not get it. Built by build.py, never by hand. No em or en dashes.
+
+The audit of the same day applies here too: the gold Download button is the site's one gold button (parity.css .cta, with the file's size on
+it), the title tag is 60 characters or less and the description tag 160 or less (the long ones are the link preview's), the search data is the
+last thing in the page, Where Did My Video Go? opens one answer at a time, and Up and Down step aside from the gold buttons (build.UD_JS)."""
 import html, json, os, struct
 
 URL = 'https://mtgtribe.com/parity/downloads/'
@@ -70,9 +74,9 @@ DCSS = """
 .dl-meta{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
 .dl-meta li{padding:6px 10px;border-radius:99px;font:700 .68rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line)}
 .dl-meta li.sh{color:#ffe3a3;box-shadow:inset 0 0 0 1px rgba(233,189,102,.55)}
-.dl-card .cta{margin-top:14px;min-height:58px;text-decoration:none}
-.dl-card .cta .ic{width:22px;height:22px;flex:none}
-.dl-card .cta small{flex:none;white-space:nowrap;font:800 .78rem/1 var(--mono);letter-spacing:.04em;padding:5px 9px;border-radius:99px;background:rgba(29,20,0,.14)}
+.dl-card .cta{align-self:center;margin-top:14px;text-decoration:none}
+.dl-card .cta .ic{width:20px;height:20px;flex:none}
+.dl-card .cta small{flex:none;white-space:nowrap;font:800 .74rem/1 var(--mono);letter-spacing:.02em;text-transform:none;padding:5px 8px;border-radius:99px;background:rgba(29,20,0,.14)}
 .dl-alt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 14px;margin-top:8px}
 .dl-sm{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:.86rem;font-weight:700;color:var(--soft);text-decoration:underline;text-decoration-color:rgba(124,197,212,.6);text-underline-offset:4px}
 .dl-sm:hover{color:#fff}
@@ -95,7 +99,6 @@ DCSS = """
 .wv>h2.dl-h{margin-top:34px}
 .dl-links{display:grid;gap:2px;margin-top:8px}
 .dl-links .back{margin-top:10px}
-@media (max-width:400px){.dl-card .cta{gap:9px;padding-left:12px;padding-right:12px;font-size:1.02rem}}
 @media (min-width:760px){.dl-card{padding:16px 16px 20px}.dl-how{padding:16px 18px}}
 """
 
@@ -218,7 +221,7 @@ def write(B, W):
             f'<ol class="dl-how" aria-label="How to download"><li><span>Pick a video below.</span></li><li><span>Tap the gold <b>Download Video</b> button.</span></li>'
             f'<li><span>Find it in your <b>Downloads</b>, ready to share.</span></li></ol></section>')
     help_ = ('<h2 class="dl-h" id="help">Where Did My Video Go?</h2><div class="faq">'
-             + ''.join(f'<details class="qa"><summary><span>{esc(q)}</span>{ic("chev")}</summary><p>{t}</p></details>' for q, t in [
+             + ''.join(f'<details class="qa" name="dlhelp"><summary><span>{esc(q)}</span>{ic("chev")}</summary><p>{t}</p></details>' for q, t in [
                  ('On An iPhone Or iPad', 'Safari asks "Do you want to download?": tap <b>Download</b>. The video saves to the <b>Files</b> app, in <b>Downloads</b>. '
                   'To put it with your photos, open it there, tap the Share button, then <b>Save Video</b>.'),
                  ('On An Android Phone', 'The video saves to your <b>Downloads</b> folder. Open your <b>Files</b> or <b>Gallery</b> app and look under Downloads.'),
@@ -240,6 +243,9 @@ def write(B, W):
     desc = (f'Download all {n} Parity Arbitrage videos in full HD: how Parity works, what a prediction market is, why it is not crypto trading, the founder and CEO, '
             'your first week, turning on 2FA, a real $1,000 deposit from Binance, your proof of payment and the compensation plan. One tap saves a video to your phone. '
             'Presentation slides (PDF) coming soon.')
+    st = 'Download Parity Arbitrage Videos: Tutorials And Explainers'
+    sd = (f'Download all {n} Parity Arbitrage videos in full HD: tutorials and explainers to save, watch offline and share. One tap saves a video to your phone.')
+    assert len(st) <= W.TITLE_MAX and len(sd) <= W.DESC_MAX, (len(st), len(sd))
     ogu = B.SITE + a('/parity/img/' + OG)
     ld = [{'@type': 'CollectionPage', '@id': URL + '#webpage', 'url': URL, 'name': title, 'description': desc, 'inLanguage': 'en', 'isPartOf': {'@id': B.SITE + '/#website'},
            'about': {'@id': B.URL + '#parity'}, 'breadcrumb': {'@id': URL + '#breadcrumb'}, 'dateModified': B.MODIFIED,
@@ -257,8 +263,8 @@ def write(B, W):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{esc(title)}</title>
-<meta name="description" content="{esc(desc)}">
+<title>{esc(st)}</title>
+<meta name="description" content="{esc(sd)}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="author" content="MTG">
 <link rel="canonical" href="{URL}">
@@ -279,7 +285,6 @@ def write(B, W):
 <link rel="preload" href="{a('/prenet/fonts/manrope-latin.woff2')}" as="font" type="font/woff2" crossorigin>
 <script>if(location.protocol==='http:'&&location.hostname==='mtgtribe.com')location.replace('https:'+location.href.slice(5));</script>
 <style>@font-face{{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url({a('/prenet/fonts/manrope-latin.woff2')}) format('woff2')}}{css}</style>
-<script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': ld}, ensure_ascii=False).replace('</', '<' + chr(92) + '/')}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -293,8 +298,10 @@ def write(B, W):
 {hero}{tabs}{''.join(groups)}{slides}{help_}{join}
 <div class="dl-links"><a class="back" href="/parity/videos/">{ic("play")}Watch the videos on the video dashboard</a>
 <a class="back" href="/parity/">{ic("arrow")}Back to the full Parity Arbitrage page</a></div>
-{foot}<script>{JS}</script>
+{foot}<script>{JS}{B.UD_JS}</script>
 <script src="/assets/updown.js?v=1" defer></script>
+{B.SPEC}
+<script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': ld}, ensure_ascii=False).replace('</', '<' + chr(92) + '/')}</script>
 </body>
 </html>
 '''

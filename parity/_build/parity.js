@@ -88,8 +88,27 @@
       }
       lastY = y;
     }
-    w.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true });
+    /* Up and Down (updown.js) never lie on the hero's gold button and tiles, or on any gold Join button (21 Dec 2026): on a phone they sat on
+       the third tile on the first screen, and on the end of the last card's button. They step aside while one of those is under them and come
+       back the moment it has scrolled past. The gold buttons on screen are the ones marked .vis (further down). */
+    var act = hero && hero.querySelector('.act'), uds = [], golds = $$('.cta').filter(function (x) { return !x.classList.contains('dgo'); });
+    function clearUD() {
+      if (!uds.length) uds = $$('.mtg-ud');
+      if (!uds.length) return;
+      var boxes = [], hit = false, a;
+      if (act) { a = act.getBoundingClientRect(); if (a.bottom > 0) boxes.push(a); }
+      golds.forEach(function (g) { if (g.classList.contains('vis')) boxes.push(g.getBoundingClientRect()); });
+      boxes.forEach(function (a) {
+        uds.forEach(function (b) {                        /* where the button sits, whatever its size at this moment (offset values ignore the shrinking) */
+          var l = b.offsetLeft, t = b.offsetTop, bw = b.offsetWidth, bh = b.offsetHeight;
+          if (bw && l < a.right && l + bw > a.left && t < a.bottom && t + bh > a.top) hit = true;
+        });
+      });
+      html.classList.toggle('ud-off', hit);
+    }
+    w.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { paint(); clearUD(); }); } }, { passive: true });
     paint();
+    w.addEventListener('load', function () { setTimeout(clearUD, 60); }); w.addEventListener('resize', clearUD);
     function go(k) {
       k = Math.max(0, Math.min(ids.length - 1, k)); var el = d.getElementById(ids[k]); if (!el) return;
       items.forEach(function (x) { x.classList.add('in'); });
@@ -123,6 +142,13 @@
     });
     io.observe(hero); if (tape) io.observe(tape); else seen.tape = false;
   })();
+
+  /* the gold buttons' shine runs only on the buttons on screen (21 Dec 2026: every Join button is the same button now, so there are more of them) */
+  if ('IntersectionObserver' in w) {
+    html.classList.add('cta-io');
+    var cio = new IntersectionObserver(function (es) { es.forEach(function (en) { en.target.classList.toggle('vis', en.isIntersecting); }); });
+    $$('.cta').forEach(function (x) { cio.observe(x); });
+  }
 
   /* a playing video hides the bar (nothing may lie on the picture); pause or the end brings it back */
   var sync = function () {
@@ -168,6 +194,29 @@
       if (e.target.closest && e.target.closest('.mtg-ud')) items.forEach(function (x) { x.classList.add('in'); });
     }, true);
   }
+
+  /* Quick Answers: one answer open at a time (MTG, 21 Dec 2026: "as soon as I move to the next one, the previous one collapses itself"). The question
+     you tapped stays exactly where it is while the one above it closes: its place is measured before and held for the length of the closing. */
+  (function () {
+    var box = d.getElementById('faq'); if (!box) return;
+    var hold = 0;
+    function still() { hold = 0; html.style.scrollBehavior = ''; }
+    ['wheel', 'touchmove', 'keydown'].forEach(function (ev) { w.addEventListener(ev, function () { if (hold) still(); }, { passive: true }); });
+    box.addEventListener('click', function (e) {
+      var sm = e.target.closest && e.target.closest('summary'); if (!sm || sm.parentNode.open) return;
+      var me = sm.parentNode, open = $$('details[open]', box).filter(function (x) { return x !== me; });
+      if (!open.length) return;
+      var y0 = sm.getBoundingClientRect().top, end = performance.now() + (RM ? 0 : 420), id = ++hold;
+      html.style.scrollBehavior = 'auto';                                   /* the page keeps its place at once, not in a glide */
+      open.forEach(function (x) { x.open = false; });
+      (function pin() {
+        if (hold !== id) return;
+        var dy = sm.getBoundingClientRect().top - y0;
+        if (Math.abs(dy) > .5) w.scrollBy(0, dy);
+        if (performance.now() < end) requestAnimationFrame(pin); else still();
+      })();
+    });
+  })();
 
   /* the menu's Watch The Video starts the explainer in the hero laptop (the player brings it into view itself) */
   d.addEventListener('click', function (e) {

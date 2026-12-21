@@ -444,9 +444,36 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   Start over clears it), filter buttons, then 01 Understand Parity (explainer, prediction markets, not crypto trading, the game, why now, first week),
   02 Step By Step (2FA, deposit, proof of payment, in the order you do them), 03 For Builders (the plan). Every card: its laptop cover, number, type,
   length, one line, Watch (plays right there: the pop-up phone; the wide explainer in its own laptop, in place) and Key Moments & Transcript (its own page). A video
-  watched to 90% or the end is ticked Watched and the next one is marked Up Next. Three columns on wide screens. The menu's first tile is now "Watch
+  watched to 90% or the end is ticked Watched and the next one is marked Up Next. One column on every screen since 21 Dec 2026 (see "One column on every screen" below; it was three columns for an hour). The menu's first tile is now "Watch
   The Videos" and opens it; **client copies keep "Watch The Video" playing the explainer** (`copykit.base()`), since the dashboard is MTG's own.
   A new video goes into `GROUPS` and `CARD` too (an assert stops the build if a video is missing).
+- **One column on every screen (MTG, 21 Dec 2026: "I want my parity website to look the same across all the devices and screen sizes ... it must
+  read from top to bottom, no left and right arrangement on bigger screens ... example: heading or paragraph on the left and video on the right, no, I
+  want a top to bottom layout, just like on the mobile phone, across all devices, screen sizes, and operating systems ... clean, fresh, elegant,
+  premium, and like a premium app").** The phone's layout is the layout of the whole Parity website: the main page, the video dashboard, every video
+  page (and the copies built from them). A wide screen shows the same column, centred (`--col:720px` in parity.css: the top bar, the hero, every
+  `.sec` panel, the footer, `.wv` in watch.py). **Never add a rule that puts two parts of a section side by side on a wide screen**; wide rules may
+  only add room. Gone: the two-column hero, Crypto Trading beside Prediction Market Arbitrage, the three-column timeline, cycle and terms, the
+  two-column eligibility card, the timing table with its labels on the left, the dashboard's two-column hero and three-column cards. The small rows
+  the phone itself has stay (the three hero tiles, the stats, Platform A + B, the four day cells). The hero tiles have the phone's look everywhere
+  (no icons). Because a laptop's page is short (about 650 to 950px), the hero is sized by the height on wide screens (the block at the end of
+  parity.css: `--hx`, the headline's first two lines on one line, the video between 280 and 620px wide), so the headline, the video, the gold button
+  and the minimum stay above the bottom bar; checked at 390x844, 768x1024, 1024x768, 1366x657, 1440x790, 1536x740, 1920x950 and 2560x1300. The sky's
+  globe sits high on the right of the column on every screen (sky.js). /paritycopy/ was already one column.
+- **Room under the top bar (MTG, 21 Dec 2026: "on mobile devices and smaller screens, the space between the top-navigation menu and the hero section
+  is too small, making them too tight ... maybe a very thin line can be inserted between the top-navigation menu and the hero section"):** the hero
+  starts 22px under the bar (14px on phones under 720px tall; it was 4px), and a 1px line, gold to teal, fading at both ends, sits under the bar on
+  every page of the Parity site (`.appbar:after`). The video pages' content starts 22px under the bar too (`.wv`).
+- **More flexibility: the new minimums (MTG, 21 Dec 2026, Parity's notice "PARITY | MORE FLEXIBILITY." on its Telegram channel, with its flyer: "update
+  my parity website, and all relevant videos accordingly and publish"):** existing funded members can make **additional deposits from $250** (the
+  first deposit stays $1,000), and the **minimum withdrawal is $20 across all withdrawal categories** (so commissions too: the page used to say "no
+  minimum" on commission withdrawals; never say that again). `ADD_MIN` and `WD_MIN` in build.py feed The Terms, Up Front (seven tiles now: "Add More
+  From $250" and "Withdraw From $20" carry a small gold New badge, the fourth value `'new'` in `TERMS`; take the badges off after a few weeks), step 3
+  ("Already funded? Add more from $250."), the FAQ ("How much do I need to start?", the new "What are the minimum deposit and withdrawal amounts?",
+  "How do deposits and withdrawals work?"), the HowTo, the WebPage abstract and llms.txt. The hero, the tiles and every "$1,000 to start" stay: the
+  initial deposit did not change. **The videos:** only two cover these terms, Your First Week With Parity (Leo: its three cuts) and How To Deposit On
+  Parity From Binance (MTG's voice: his cut and the client cut); what they gain is in `tools/parity/NEW-MINIMUMS-2026-12-21.md`. The other eight
+  say nothing that changed (the $1,000 to start in Why Now, the compensation plan and the game video is still right).
 - **Parity roadmap watch: keep the page and the videos current as the dates pass (MTG, 19 Dec 2026: "keep all of those in your memory, so that when
   they come and pass, you can automatically update the videos to stay green, to stay relevant, and update the content on my website ... It mustn't talk
   about the events that already came and gone, unless ... referring to them as the moments that were exciting ... you must notify me before you put

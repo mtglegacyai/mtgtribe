@@ -53,8 +53,9 @@
       var y = 1 - (i / (gp - 1)) * 2, rr = Math.sqrt(1 - y * y), th = gold * i;
       globe.push([Math.cos(th) * rr, y, Math.sin(th) * rr, Math.random() < .045]);
     }
-    /* where the globe sits: behind the laptop on a computer, high on the right on a phone, so the words stay clear */
-    if (W >= 980) G = { x: W * .7, y: H * .5, r: Math.min(W * .3, H * .58) };
+    /* where the globe sits: high on the right of the column, so the words stay clear. One column on every screen (MTG, 21 Dec 2026):
+       on a computer it sits beside the column's top right corner, as it does on a phone. */
+    if (W >= 980) G = { x: W * .5 + 300, y: H * .2, r: Math.min(W * .24, H * .4, 330) };
     else G = { x: W * .86, y: H * .17, r: Math.min(W * .66, 300) };
     /* constellation points */
     n = Math.max(16, Math.min(small || lite ? 26 : 50, Math.round(area / 24000)));

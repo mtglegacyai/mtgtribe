@@ -78,33 +78,53 @@ COVER = """<div class="c">
 </div>
 </div>"""
 
-OG = """<div class="c">
-<div style="position:absolute;left:56px;top:50px;display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;
- border:2px solid rgba(233,189,102,.8);background:rgba(4,14,29,.6);font-weight:800;font-size:19px;letter-spacing:.12em;color:#ffe3a3">
- <i style="width:10px;height:10px;border-radius:50%;background:#e9bd66;display:block"></i>PRE-LAUNCH &middot; BY INVITATION</div>
-<div style="position:absolute;left:56px;top:122px;width:640px;font-weight:800;font-size:70px;line-height:1.02;letter-spacing:-.03em">
- Same Event.<br>Two Prices.<br><span class="g">Parity Finds<br>The Gap.</span></div>
-<div style="position:absolute;left:56px;top:438px;width:600px;font-weight:600;font-size:25px;line-height:1.35;color:#c7d6e2">
- <b style="color:#fff">Not crypto trading. $1,000 to start today.</b> Expected to rise to <b style="color:#ffe08a">$5,000 to $10,000</b>.</div>
-<div style="position:absolute;left:56px;bottom:44px;display:inline-flex;align-items:center;gap:12px;padding:14px 28px;border-radius:999px;
- background:linear-gradient(180deg,#ffe08a,#e9b04a);color:#1d1400;font-weight:800;font-size:30px;box-shadow:0 14px 30px rgba(233,176,74,.35)">
- <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d1400" stroke-width="2.6" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
- mtgtribe.com/parity</div>
-<div style="position:absolute;right:56px;top:46px;display:flex;align-items:center;gap:14px;font-weight:800;font-size:40px;letter-spacing:-.02em">
- <span style="width:52px;height:52px;display:block">MARK</span>Parity</div>
-<div class="card" style="left:730px;top:150px;width:200px;height:150px;padding:20px 20px">
- <div class="pf" style="font-size:13px">PLATFORM A</div><span class="ch yes" style="font-size:12px;right:14px;top:16px;padding:3px 8px">YES</span>
- <div class="pr" style="margin-top:26px;font-size:72px">41&cent;</div></div>
-<div class="card" style="left:950px;top:150px;width:200px;height:150px;padding:20px 20px">
- <div class="pf" style="font-size:13px">PLATFORM B</div><span class="ch no" style="font-size:12px;right:14px;top:16px;padding:3px 8px">NO</span>
- <div class="pr" style="margin-top:26px;font-size:72px">55&cent;</div></div>
-<div style="position:absolute;left:730px;top:322px;width:420px;display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-radius:18px;
- box-shadow:inset 0 0 0 2px rgba(233,189,102,.75);background:rgba(10,20,36,.92);font-weight:700;font-size:21px;color:#c7d6e2">
- <span>Together <b style="color:#fff">96&cent;</b></span><span>Pays <b style="color:#7cc5d4">$1.00</b></span><span style="color:#ffe08a;font-weight:800">Gap 4&cent;</span></div>
-<div style="position:absolute;right:56px;bottom:40px;display:flex;align-items:center;gap:16px">
- <div style="text-align:right"><div style="font-weight:800;font-size:16px;letter-spacing:.14em;color:#e9bd66">INVITED BY</div>
+# The social preview (MTG, 22 Dec 2026: "not compelling at all ... strong branding, strong hook, strong short description, and strong CTA";
+# he chose "the Watches The Gap version"): the hook in the middle, the price example as a sum with the gold 4c gap, the description, the
+# gold JOIN PARITY NOW button and the address, $1,000 to start, his face. copykit.og() redraws it for every client copy: keep the address
+# text, "MTG &#128081;", the face block at right:56px;bottom:40px and the PHOTO div exactly as they are, or the copies stop.
+OG = """<div class="c ogx"><style>
+.ogx .eq{position:absolute;left:0;right:0;top:300px;display:flex;justify-content:center;align-items:center;gap:14px}
+.ogx .pc{width:196px;height:96px;border-radius:20px;padding:14px 16px;background:linear-gradient(180deg,rgba(22,40,66,.95),rgba(10,22,40,.97));
+ box-shadow:inset 0 0 0 1.5px rgba(160,200,230,.25),0 18px 40px rgba(0,0,0,.5);position:relative}
+.ogx .pc .t{font-weight:800;font-size:13px;letter-spacing:.14em;color:#a9bfd0}
+.ogx .pc .v{margin-top:8px;font-weight:800;font-size:48px;line-height:1;letter-spacing:-.04em}
+.ogx .pc .ch{position:absolute;right:12px;top:12px;padding:3px 8px;border-radius:7px;font-weight:800;font-size:12px;letter-spacing:.08em}
+.ogx .op{font-weight:800;font-size:40px;color:#7f97a8}
+.c.ogx::after{content:'';position:absolute;left:50%;top:330px;width:900px;height:360px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(233,189,102,.13),transparent);pointer-events:none}
+.ogx .gap{height:96px;display:grid;place-items:center;align-content:center;padding:0 22px;border-radius:20px;background:linear-gradient(180deg,#ffe08a,#e9b04a);
+ color:#1d1400;box-shadow:0 18px 40px rgba(233,176,74,.35)}
+.ogx .gap b{font-weight:800;font-size:48px;line-height:1;letter-spacing:-.04em}
+.ogx .gap span{font-weight:800;font-size:13px;letter-spacing:.14em}
+</style>
+<div style="position:absolute;left:0;right:0;top:36px;display:flex;justify-content:center;align-items:center;gap:14px;font-weight:800;font-size:20px;letter-spacing:.2em;color:#cfdde8">
+ <span style="width:40px;height:40px;display:block">MARK</span>PARITY ARBITRAGE<i style="width:6px;height:6px;border-radius:50%;background:#e9bd66;display:block"></i><span style="color:#ffe3a3">BY INVITATION</span></div>
+<div style="position:absolute;left:0;right:0;top:100px;text-align:center;font-weight:800;letter-spacing:-.03em;line-height:1.04">
+ <div style="font-size:60px">Everyone Watches The Game.</div><div style="font-size:72px;color:#e9bd66">Parity Watches The Gap.</div></div>
+<div class="eq">
+ <div class="pc"><div class="t">PLATFORM A</div><span class="ch yes">YES</span><div class="v">41&cent;</div></div>
+ <span class="op">+</span>
+ <div class="pc"><div class="t">PLATFORM B</div><span class="ch no">NO</span><div class="v">55&cent;</div></div>
+ <span class="op">=</span>
+ <div class="pc" style="width:176px"><div class="t">PAYS</div><div class="v" style="color:#7cc5d4">$1.00</div></div>
+ <div class="gap"><span>THE GAP</span><b>4&cent;</b></div>
+</div>
+<div style="position:absolute;left:0;right:0;top:418px;text-align:center;font-weight:600;font-size:24px;color:#c7d6e2">
+ AI that spots price gaps between prediction markets. <b style="color:#fff">Not crypto trading.</b></div>
+<div style="position:absolute;left:0;right:0;top:474px;display:flex;flex-direction:column;align-items:center;gap:10px">
+ <div style="display:inline-flex;align-items:center;gap:14px;padding:0 38px;height:68px;border-radius:999px;background:linear-gradient(180deg,#ffe08a,#e9b04a);
+  color:#1d1400;font-weight:800;font-size:28px;letter-spacing:.08em;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 16px 36px rgba(233,176,74,.45)">
+  JOIN PARITY NOW<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d1400" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+ <div style="display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:22px;color:#fff">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e9bd66" stroke-width="2.6" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+  <div>mtgtribe.com/parity</div></div>
+</div>
+<div style="position:absolute;left:56px;bottom:44px;padding:12px 20px;border-radius:18px;box-shadow:inset 0 0 0 2px rgba(233,189,102,.7);background:rgba(4,14,29,.7);text-align:center">
+ <div style="font-weight:800;font-size:13px;letter-spacing:.16em;color:#a9bfd0">MINIMUM TO START</div>
+ <div style="font-weight:800;font-size:34px;line-height:1.1;color:#ffe08a">$1,000</div></div>
+<div style="position:absolute;right:56px;bottom:40px;display:flex;align-items:center;gap:14px">
+ <div style="text-align:right"><div style="font-weight:800;font-size:13px;letter-spacing:.16em;color:#e9bd66">INVITED BY</div>
   <div style="font-weight:800;font-size:22px">MTG &#128081;</div></div>
- <div style="width:118px;height:118px;border-radius:50%;padding:5px;background:linear-gradient(140deg,#ffe08a,#b9832a 50%,#ffe08a);box-shadow:0 0 30px rgba(233,189,102,.45)">
+ <div style="width:100px;height:100px;border-radius:50%;padding:4px;background:linear-gradient(140deg,#ffe08a,#b9832a 50%,#ffe08a);box-shadow:0 0 30px rgba(233,189,102,.45)">
   <div style="width:100%;height:100%;border-radius:50%;background:url(PHOTO) center/cover"></div></div>
 </div>
 </div>"""

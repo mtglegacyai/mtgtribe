@@ -873,6 +873,26 @@ DNSSEC off, every record copied, no email on either domain). **GitHub Pages is s
   robots Disallow). It is the real-preview link for MTG for site changes, and if GitHub ever fails: sync main, set the website records to
   proxied and run `routes` (mtgtribe.com/* and www) so Cloudflare serves the copy.
 
+## Standing rule: refresh the Cloudflare standby copy after every mtgtribe.com publish (MTG, 21 Dec 2026)
+
+MTG asked whether all his websites were "safely on Cloudflare". They are not all served by it: mtgtribe.com, musathegiant.com and
+bellveraffiliates.com are served by GitHub Pages; bitcoinwealthpays.com and clickbaitpaysus.com by Cloudflare. mtgtribe.com's safety net is
+its standby copy on Cloudflare (above), which had fallen a day behind. MTG: "refresh the standby copy on Cloudflare", then "Save that standby
+refresh as a standing rule". So:
+
+- **After every merge to mtgtribe.com's main** (any page, any guide, any job, big or small), once the pull request is merged and the live site
+  checked, run `git fetch origin main:refs/remotes/origin/main` then `python3 tools/cf-site/deploy.py mtgtribe sync` (no `CF_REF`: the standby
+  copy is always main, never a branch). It uploads only new or changed files, removes the ones gone from main, and ends with "checked against
+  the bucket: all files match". Then compare a few changed pages on https://preview.mtgtribe.com with main (MD5), and say in the report to MTG
+  that the standby copy is refreshed.
+- `deploy.py mtgtribe dry` does not read the bucket, so it always reports every file "to upload": it is not a measure of what changed. To see
+  the real difference first, compare `files()` with `stored()` (MD5 against the bucket's etags). Look at what would be removed before a sync
+  (21 Dec 2026: only the old private demo copy `parity/thandi/`); if anything real would go, stop and find out why.
+- Using preview.mtgtribe.com for a private preview of a branch (`CF_REF=HEAD`) puts the branch's files in the same bucket: after that
+  preview, the next merge's sync brings it back to main. Never leave the standby copy on a branch.
+- The copy stays hidden from search (`x-robots-tag: noindex, nofollow`, robots Disallow); check the header once after a sync.
+- First refresh under this rule: 21 Dec 2026, 67 files new or changed and 3 removed, all 933 files matching main.
+
 ## Standing rule: one address per page in search (Google Search Console, 30 Nov 2026)
 
 Search Console reported "Duplicate, Google chose different canonical than user" on mtgtribe.com: the twin guides each named

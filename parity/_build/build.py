@@ -117,6 +117,7 @@ ICONS = {
  'receipt': '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
  'hash': '<path d="M4 9h16"/><path d="M4 15h16"/><path d="M10 3 8 21"/><path d="M16 3l-2 18"/>',
  'chev': '<path d="m6 9 6 6 6-6"/>',
+ 'download': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
 }
 SPRITE = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
   ''.join(f'<symbol id="i-{k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{v}</symbol>' for k, v in ICONS.items()) +
@@ -920,7 +921,7 @@ def sitemap_url():
 
 def update_sitemap(watch_entries=()):
     p = os.path.join(REPO, 'sitemap-home.xml'); s = open(p).read()
-    s = re.sub(r'<url><loc>' + re.escape(URL) + r'(videos/[^<]*)?</loc>.*?</url>\n', '', s, flags=re.S)
+    s = re.sub(r'<url><loc>' + re.escape(URL) + r'((?:videos|downloads)/[^<]*)?</loc>.*?</url>\n', '', s, flags=re.S)
     anchor = '<url><loc>' + SITE + '/mint/</loc>'
     i = s.index(anchor)
     s = s[:i] + sitemap_url() + '\n' + ''.join(e + '\n' for e in watch_entries) + s[i:]
@@ -937,6 +938,8 @@ if __name__ == '__main__':
     open(os.path.join(REPO, 'parity', 'index.html'), 'w').write(out)
     import watch                                       # the video pages, mtgtribe.com/parity/videos/ (MTG, 19 Dec 2026)
     entries = watch.write_all(sys.modules[__name__])
+    import downloads                                   # the downloads page, mtgtribe.com/parity/downloads/ (MTG, 21 Dec 2026)
+    entries.append(downloads.write(sys.modules[__name__], watch))
     if not LOCAL: update_sitemap(entries)
     print('parity/index.html', len(out) // 1024, 'KB' + ('' if LOCAL else '; sitemap-home.xml updated'), '(LOCAL videos)' if LOCAL else '')
     # the hosted copies for other builders (parity/_build/clients/<slug>.json -> mtgtribe.com/parity/<slug>/): rebuilt from this page every time

@@ -31,7 +31,7 @@ MTG_WA = '27721714626'
 LEFT = [r'\bMTG\b', 'mtgtribe', 'musathegiant', MTG_WA, '64A37BC04B7F', 'Digital Architect', r'\bMusa', 'mtg-face', 'mtg-photo',
         'mtg-player', 'MTG TRIBE', '👑']
 # the folders of /parity/ that are not client copies (a client's slug can never be one of these)
-RESERVED = {'videos', 'img', 'media', 'fonts', 'pdf', 'assets', 'app', 'join', 'login', 'copy', 'copies', 'clients', 'demo', 'parity'}
+RESERVED = {'videos', 'downloads', 'img', 'media', 'fonts', 'pdf', 'assets', 'app', 'join', 'login', 'copy', 'copies', 'clients', 'demo', 'parity'}
 SLUG_RX = re.compile(r'[a-z0-9]{3,24}')
 
 

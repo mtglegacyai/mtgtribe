@@ -454,6 +454,21 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   watched to 90% or the end is ticked Watched and the next one is marked Up Next. One column on every screen since 21 Dec 2026 (see "One column on every screen" below; it was three columns for an hour). The menu's first tile is now "Watch
   The Videos" and opens it; **client copies keep "Watch The Video" playing the explainer** (`copykit.base()`), since the dashboard is MTG's own.
   A new video goes into `GROUPS` and `CARD` too (an assert stops the build if a video is missing).
+- **The downloads page, mtgtribe.com/parity/downloads (MTG, 21 Dec 2026: "create and design a downloads page that will allow the downloading of all the
+  videos and also the PDF presentation slides that I will upload once they become available ... my visitors, my clients ... Even myself, when I want to
+  download some of the videos and post them on my socials"; asked which videos: "Parity videos only"):** `parity/_build/downloads.py`, built by build.py
+  after the video pages. The dashboard's ten videos and three groups (it reads `GROUPS` and `CARD` in watch.py), one column; every card has ONE gold
+  **Download Video** button (1080p), a quiet **Smaller File** link (720p) and Watch It First; then "04 Presentation Slides (PDF)" and "Where Did My
+  Video Go?" (iPhone, Android, computer). **Which cut is downloaded (`DL`):** a downloaded video leaves the page, so it gets the cut made for sharing
+  (it ends on mtgtribe.com/parity) where one is in `parity/media/` (prediction market, the game in Leo's voice, the plan, his three tutorials), marked
+  "Ready To Share"; otherwise the cut his page plays. The share cuts of "Is Parity Crypto Trading?" and "Your First Week" are not in `parity/media/`
+  yet: put them there under the names in `DL` and rebuild, and the page switches to them by itself. "Why Now" has one cut. "How Parity Finds The Gap"
+  is not on it (he took it off the website). **The buttons save through the saving copies** at `media.mtgtribe.com/download/parity/media/<file>`:
+  the build writes their list to `parity/_build/downloads.json`, `tools/media/r2media.py` reads it, so **run `r2media.py sync` before any change to
+  this page goes live** (a missing copy answers 404). Lengths and file sizes on the page are measured from the files. **When MTG sends the slides:**
+  the PDF goes in `parity/pdf/`, one line in `SLIDES`, rebuild; the Coming Soon card goes away by itself. Linked from the video dashboard and from every
+  video page ("Download this video"); the main page's menu is unchanged, and the client copies do not get this page (`downloads` is a reserved slug).
+  Its social preview: `python3 tools/parity/covers.py watch downloads` (`ART['downloads']` in watch.py).
 - **One column on every screen (MTG, 21 Dec 2026: "I want my parity website to look the same across all the devices and screen sizes ... it must
   read from top to bottom, no left and right arrangement on bigger screens ... example: heading or paragraph on the left and video on the right, no, I
   want a top to bottom layout, just like on the mobile phone, across all devices, screen sizes, and operating systems ... clean, fresh, elegant,

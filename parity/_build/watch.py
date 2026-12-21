@@ -106,6 +106,11 @@ ART = {
 for k, s in SLUG.items():
     ART[k].update(url='mtgtribe.com/parity/videos/' + s, og_file='og-parity-video-' + s + '.jpg')
 ART['hub'].update(url='mtgtribe.com/parity/videos', og_file='og-parity-videos.jpg')
+# the downloads page's social preview (downloads.py; drawn by `tools/parity/covers.py watch downloads`)
+ART['downloads'] = dict(eye='DOWNLOADS &middot; 10 VIDEOS', og=['Download', 'The <span class="g">Parity</span>', '<span class="g">Videos</span>'], os=76, subtop=372,
+                        sub='Every tutorial and explainer in full HD. One tap saves it to your phone.',
+                        fan=['parity-arbitrage-2fa-setup-tutorial-poster.webp', 'is-parity-arbitrage-crypto-trading-poster.webp', 'how-to-start-parity-arbitrage-first-week-poster.webp'],
+                        url='mtgtribe.com/parity/downloads', og_file='og-parity-downloads.jpg')
 
 # The video dashboard, mtgtribe.com/parity/videos/ (MTG, 21 Dec 2026: "The pull-down menu has a button that says 'Watch the video' I want that
 # button to link to a clean video dashboard ... list all the videos, starting with the step by step tutorial videos, then the explainer videos, or the
@@ -216,6 +221,7 @@ WCSS = """
 .vd-more{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:.86rem;font-weight:700;color:var(--soft);text-decoration:none}
 .vd-more:hover{color:#fff}
 .vd-more .ic{width:15px;height:15px;color:var(--teal)}
+.vd-dl{margin:6px 0 0}
 .vd-done{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:800;color:#c9ff4d}
 .vd-done[hidden]{display:none}
 .vd-done .ic{width:16px;height:16px}
@@ -339,6 +345,7 @@ def write_all(B):
         tx = (f'<h2>Transcript</h2><div class="faq"><details class="qa"><summary><span>Read Every Word Of This Video</span>{ic("chev")}</summary>'
               f'<p class="tx">{esc(v["transcript"])}</p></details></div>')
         sec = f'<a class="back" href="/parity/{P["sec"][0]}">{ic("arrow")}Read more on the Parity page: {esc(P["sec"][1])}</a>'
+        sec += f'<a class="back" href="/parity/downloads/#dl-{SLUG[k]}">{ic("download")}Download this video</a>'   # downloads.py (MTG, 21 Dec 2026)
         crumb = (f'<ol class="crumb"><li><a href="/">MTG TRIBE</a></li><li><a href="/parity/">Parity Arbitrage</a></li><li><a href="/parity/videos/">Videos</a></li>'
                  f'<li aria-current="page">{esc(P.get("crumb", v["t"]))}</li></ol>')
         thumbs = [B.SITE + c1280, B.SITE + '/parity/img/' + A['og_file']] + ([B.SITE + B.poster(v)] if v['o'] == 'v' else [])
@@ -417,7 +424,8 @@ def write_all(B):
             f'<li><b>{len(GROUPS[1][4])}</b><span>Step By Step</span></li></ul>'
             f'<div class="vd-prog" id="vd-prog" hidden><p class="vd-pt"><span><b id="vd-n">0</b> of {cards_n} videos watched</span>'
             f'<button type="button" class="vd-reset" id="vd-reset" hidden>Start over</button></p><div class="vd-bar" aria-hidden="true"><i id="vd-bar"></i></div>'
-            f'<button type="button" class="mini" id="vd-go" {"data-start" if B.VIDEOS[first]["o"] == "h" else "data-play"}="{first}">{ic("pf")}<span id="vd-go-t">Start Here: {esc(CARD[first][0])} ({B.VIDEOS[first]["d"]})</span></button></div></section>')
+            f'<button type="button" class="mini" id="vd-go" {"data-start" if B.VIDEOS[first]["o"] == "h" else "data-play"}="{first}">{ic("pf")}<span id="vd-go-t">Start Here: {esc(CARD[first][0])} ({B.VIDEOS[first]["d"]})</span></button></div>'
+            f'<p class="vd-dl"><a class="vd-more" href="/parity/downloads/">{ic("download")}Download The Videos{ic("arrow")}</a></p></section>')
     dash_js = ("(function(){var d=document,K='parity-videos-watched',W={},cur=null;try{W=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}"
                "var cards=[].slice.call(d.querySelectorAll('.vd-card')),T=" + json.dumps({k: [CARD[k][0], B.VIDEOS[k]['d'], B.VIDEOS[k]['o']] for k in SLUG}) + ";"
                "var prog=d.getElementById('vd-prog'),go=d.getElementById('vd-go'),gt=d.getElementById('vd-go-t'),rs=d.getElementById('vd-reset');"
@@ -452,6 +460,7 @@ def write_all(B):
     out[''] = (head(hl, hd, HUB, ART['hub']['og_file'], 'The Parity Arbitrage video dashboard: every tutorial and explainer', hub_ld)
                + '<ol class="crumb"><li><a href="/">MTG TRIBE</a></li><li><a href="/parity/">Parity Arbitrage</a></li><li aria-current="page">Videos</li></ol>'
                + hero + tabs + ''.join(groups) + join
+               + f'<a class="back" href="/parity/downloads/">{ic("download")}Download the videos to keep or share</a>'
                + f'<a class="back" href="/parity/">{ic("arrow")}Back to the full Parity Arbitrage page</a>' + foot + sheet
                + f'\n<script>window.MTGV={json.dumps(dv, separators=(",", ":"))};</script>\n<script src="{a("/assets/tribe/mtg-player.js")}" defer></script>'
                + f'\n<script>{dash_js}</script>\n<script src="{a("/assets/video-return.js")}" defer></script>\n</body>\n</html>\n')

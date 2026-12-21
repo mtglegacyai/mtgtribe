@@ -19,7 +19,7 @@ income promises; Parity's figures are named as Parity's; the risk lives in one F
 Videos: parity/media/ (kept in the repo, left out of the website by _config.yml) play from https://media.mtgtribe.com/parity/media/
 (R2 bucket mtgtribe-media): run `python3 tools/media/r2media.py sync` after a video changes. Covers: tools/parity/covers.py.
 No em or en dashes anywhere."""
-import hashlib, html, json, os, re, sys, urllib.parse
+import hashlib, html, json, os, re, subprocess, sys, tempfile, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -78,8 +78,84 @@ def ver(rel):
 def a(rel): return rel + '?v=' + ver(rel)
 # speed (MTG, 18 Dec 2026): the shared player's styles go inside the page (one file less to wait for before the first paint);
 # a change to /assets/tribe/mtg-player.css reaches this page at its next build, as the ?v= hash did before
-PLAYER_CSS = open(os.path.join(REPO, 'assets/tribe/mtg-player.css'), encoding='utf-8').read().strip()
+def mincss(css):
+    """comments out, every run of blank space one space, none around braces and semicolons: the same rules in fewer bytes"""
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    return re.sub(r'\s*([{};])\s*', r'\1', re.sub(r'\s+', ' ', css)).strip()
+PLAYER_CSS = mincss(open(os.path.join(REPO, 'assets/tribe/mtg-player.css'), encoding='utf-8').read())
 def esc(s): return html.escape(s, quote=True)
+
+# speed (MTG, 21 Dec 2026: "make sure that it performs very fast ... loads faster across all internet connections"): the page's own scripts
+# (parity.js, sky.js, the video pages' scripts) go through terser before they go into the page: the notes and the long names stay here in the
+# repository, the visitor downloads about half. The result is kept by its fingerprint in the temp folder, so only a changed script is squeezed
+# again. Where npx or terser is out of reach the script goes in as written, and the build says so. The copies for other builders are built
+# readable (page(readable=True), copykit.py), the hosted ones squeezed again at their end.
+_MIN_DIR = os.path.join(tempfile.gettempdir(), 'parity-min')
+def minjs(js):
+    key = hashlib.md5(('1' + js).encode('utf-8')).hexdigest()
+    os.makedirs(_MIN_DIR, exist_ok=True)
+    kept = os.path.join(_MIN_DIR, key + '.min.js')
+    if os.path.isfile(kept): return open(kept, encoding='utf-8').read()
+    src = os.path.join(_MIN_DIR, key + '.js')
+    open(src, 'w', encoding='utf-8').write(js)
+    try:
+        out = subprocess.run(['npx', '-y', 'terser@5', src, '-c', '-m'], capture_output=True, text=True, check=True, timeout=240).stdout.strip()
+        assert out and '</script' not in out.lower()
+    except Exception as e:
+        print('NOTE: terser did not run (' + str(e)[:90] + '): this script goes into the page as written')
+        return js
+    open(kept, 'w', encoding='utf-8').write(out)
+    return out
+
+# slow connections (MTG, 21 Dec 2026: "all the videos ... loads faster across all internet connections"): every video has a light cut next to its
+# 720p file, <name>-lite.mp4 (480p, about 300 kbps; tools/parity/lite.py). SLOW_JS runs right after window.MTGV on every Parity page: where the
+# browser itself reports Save-Data or a 2G or 3G connection (Chrome on Android does; iPhones do not, so they keep the 720p file), every player
+# plays the light cut. A copy cut has its own light cut under its own name, so a copy never plays MTG's.
+def lite(f):
+    n = f[:-4] + '-lite.mp4'
+    return med(n) if os.path.isfile(os.path.join(REPO, 'parity', 'media', n)) else ''
+SLOW_JS = ("(function(){var c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;"
+           "if(!c||!(c.saveData||/(^|-)2g$|^3g$/.test(c.effectiveType||'')))return;var V=window.MTGV||{},k,i,b;"
+           "for(k in V)if(V[k].l){V[k].s=V[k].h=V[k].l}"
+           "b=document.querySelectorAll('[data-src-lite]');for(i=0;i<b.length;i++){b[i].setAttribute('data-src',b[i].getAttribute('data-src-lite'));b[i].removeAttribute('data-src-hd')}"
+           "document.documentElement.classList.add('lite')})();")
+# The video pages and the dashboard have no parity.js: this is its Up and Down rule on its own (they step aside while they would lie on a gold
+# Join button, parity.css .ud-off) with the buttons' shine only on screen (.vis). The main page does both inside parity.js.
+UD_JS = ("(function(){var d=document,h=d.documentElement,g=[].slice.call(d.querySelectorAll('.cta')),u=[],t=0;"
+         "if(!g.length||!('IntersectionObserver' in window))return;h.classList.add('cta-io');"
+         "function run(){if(!u.length)u=[].slice.call(d.querySelectorAll('.mtg-ud'));var hit=false;g.forEach(function(x){if(!x.classList.contains('vis'))return;"
+         "var a=x.getBoundingClientRect();u.forEach(function(b){var l=b.offsetLeft,p=b.offsetTop,w=b.offsetWidth,q=b.offsetHeight;"
+         "if(w&&l<a.right&&l+w>a.left&&p<a.bottom&&p+q>a.top)hit=true})});h.classList.toggle('ud-off',hit)}"
+         "var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('vis',e.isIntersecting)});run()});"
+         "g.forEach(function(x){io.observe(x)});"
+         "addEventListener('scroll',function(){if(!t){t=1;requestAnimationFrame(function(){t=0;run()})}},{passive:true});"
+         "addEventListener('resize',run);addEventListener('load',function(){setTimeout(run,300)})})();")
+def lite_attr(f): return f' data-src-lite="{lite(f)}"' if lite(f) else ''
+# The faces (MTG, 21 Dec 2026: "make the profile pictures a little bit bigger, such that it is easy to see the face, clearly ... the one at the
+# very top of the page, on the top navigation bar, and the one of the CEO ... I also want to have a profile pic as well next to the WhatsApp
+# number, next to the WhatsApp link ... the person who's going to contact me on WhatsApp to already have a picture of ... how do I look. So that
+# is going to be the same for my client as well ... that connection between the visitor and the image on the page").
+# face(n): his photo, n pixels round (parity/img/mtg-face-96 and -192.webp: a closer crop of assets/tribe/mtg-photo-720.jpg, box 147,0,577,430).
+# wav(n): the same photo with the green WhatsApp mark on its corner, for every WhatsApp link (the hero, the menu, the FAQ, the last card).
+# On a copy, copykit.py puts the client's own photo (or their initial, .pf.ini) in every one of them: never write the <img> by hand.
+def face(n, lazy=False):
+    p96, p192 = a('/parity/img/mtg-face-96.webp'), a('/parity/img/mtg-face-192.webp')
+    return (f'<img class="pf" src="{p96}" srcset="{p96} 96w, {p192} 192w" sizes="{n}px" width="{n}" height="{n}"'
+            + (' loading="lazy"' if lazy else '') + ' decoding="async" alt="">')
+# data-overlay: the mark lies on the photo's corner by design (tools/qa/overlap.js leaves designed overlays alone)
+def wav(n, lazy=True): return f'<span class="wav" data-overlay style="--pf:{n}px">{face(n, lazy)}{ic("wa", "wai")}</span>'
+# JD Osorio's photo, 112 pixels round (it was 76): the main page's Who Is Behind Parity? card and the founder video's page
+JD_IMG = ('<img class="jdp" src="/parity/img/parity-arbitrage-founder-ceo-jd-osorio-192.webp" srcset="/parity/img/parity-arbitrage-founder-ceo-jd-osorio-96.webp 96w, '
+          '/parity/img/parity-arbitrage-founder-ceo-jd-osorio-192.webp 192w, /parity/img/parity-arbitrage-founder-ceo-jd-osorio-384.webp 384w" sizes="112px" '
+          'width="112" height="112" loading="lazy" decoding="async" alt="JD Osorio, founder and CEO of Parity Arbitrage">')
+# moving between the Parity pages starts loading the next one the moment a link is hovered or touched (browsers that can; the others as before)
+SPEC = '<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/parity/*"},"eagerness":"moderate"}]}</script>'
+# every video's own page, for the footer of the main page (all ten: three were missing before 21 Dec 2026)
+VIDEO_LINKS = [('parity-arbitrage-explained', 'Parity Explained'), ('what-is-a-prediction-market', 'What Is A Prediction Market?'),
+               ('is-parity-arbitrage-crypto-trading', 'Not Crypto Trading'), ('everybody-sees-the-game', 'Everybody Sees The Game'),
+               ('founder-ceo-jd-osorio', 'Founder &amp; CEO JD Osorio'), ('how-to-start-parity-arbitrage', 'Your First Week'),
+               ('2fa-setup', '2FA Setup'), ('how-to-deposit-on-parity-arbitrage', 'How To Deposit'), ('proof-of-payment', 'Proof Of Payment'),
+               ('compensation-plan', 'The Compensation Plan')]
 
 # ------------------------------------------------------------------ icons (lucide, ISC licence), plus the player's own
 ICONS = {
@@ -356,7 +432,7 @@ def hero_video():
     s640, s768, s960, s1280 = (COVER.format(w) for w in (640, 768, 960, 1280))
     img = (f'<img src="{a(s640)}" srcset="{a(s640)} 640w, {a(s768)} 768w, {a(s960)} 960w, {a(s1280)} 1280w" sizes="(max-width:660px) 92vw, 620px" width="1280" height="720" '
            'loading="eager" fetchpriority="high" decoding="async" alt="Parity Arbitrage explained: same event, two prices. Platform A YES 41 cents, Platform B NO 55 cents, together 96 cents, pays $1.00, the gap is 4 cents">')
-    btn = (f'<button type="button" class="vplay pulse" data-code="explainer" data-src="{med(v["file"])}" data-src-hd="{med(v["hd"])}" '
+    btn = (f'<button type="button" class="vplay pulse" data-code="explainer" data-src="{med(v["file"])}" data-src-hd="{med(v["hd"])}"{lite_attr(v["file"])} '
            f'aria-label="{esc("Play: " + v["t"] + " (" + v["d"] + ")")}"><span class="pbtn">{ic("pf")}</span></button>')
     return (f'<figure class="vid mtgp" id="v-explainer"><div class="pl pl-h"><div class="pl-dev">{bar(v["bar"], v["d"])}<div class="pl-scr">{img}{btn}</div></div>'
             '<i class="pl-deck" aria-hidden="true"><i></i></i></div></figure>')
@@ -375,7 +451,8 @@ def game_video():
 # ------------------------------------------------------------------ words
 TITLE = 'Parity Arbitrage: Join Parity Club With MTG ($1,000 To Start)'
 DESC = ('What is Parity Arbitrage (Parity Club)? AI built to spot price gaps between prediction markets like Polymarket and Kalshi. '
-        '$1,000 to start, expected to rise to $5,000+.')
+        'Not crypto trading. $1,000 to start.')
+assert len(DESC) <= 160, len(DESC)                         # search shows about 160 characters (21 Dec 2026 audit)
 # Search and AI search (MTG, 15 Dec 2026: "make sure it's optimised for search engines discovery plus AI search results ... Don't change
 # anything on the front end"): the phrases people type about Parity. Head tags and structured data only; the page itself stays as approved.
 KEYWORDS = ['Parity Arbitrage', 'Parity Club', 'parity.club', 'what is Parity Arbitrage', 'how does Parity Arbitrage work', 'how to join Parity Arbitrage',
@@ -445,6 +522,11 @@ FAQ = [
  ('What is Parity Arbitrage?',
   "An AI-powered platform built to find and act on price gaps between prediction markets, where the same event can be priced differently "
   "from one platform to the next. Parity was founded by JD Osorio (CEO) and Eduardo Castillo (CTO). Its official website is parity.club."),
+ ('How does prediction market arbitrage work?',
+  "Two platforms can price the same event differently. In Parity's own example, YES costs 41 cents on one platform and NO costs 55 cents on "
+  "another: 96 cents together, for a pair that pays $1.00 however the event ends. That 4 cent difference, before costs, is the gap. Parity's AI "
+  "is built to find gaps like it, check the trading costs, liquidity and settlement rules, and act before the gap closes. It is an example of "
+  "the idea, not a promise of results."),
  ('What is a prediction market?',
   "A market where people buy and sell YES or NO on real questions about the future: elections, sports, the economy, the weather. Each side costs "
   "between 0 and $1.00, the right answer pays $1.00, and the price is the crowd's best guess: YES at 70 cents means about a 70% chance. Kalshi "
@@ -502,17 +584,20 @@ FAQ = [
   "Yes. Message MTG on WhatsApp and he will walk you through it, step by step."),
 ]
 
-def page():
+def page(readable=False):
     css = open(os.path.join(HERE, 'parity.css')).read()
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S); css = re.sub(r'\s*\n\s*', '', css)
     js = open(os.path.join(HERE, 'parity.js')).read()
     sky = open(os.path.join(HERE, 'sky.js')).read()
+    if not readable: js, sky = minjs(js), minjs(sky)
     R = f'href="{REF}" target="_blank" rel="sponsored noopener"'                   # MTG, 15 Dec 2026: Join and Log In always open in a new tab
     L = f'href="{LOGIN}" target="_blank" rel="noopener"'
     NT = '<span class="sr"> (opens in a new tab)</span>'
     W = f'href="{esc(WA)}" target="_blank" rel="noopener"'
-    mtgv = {k: {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': 'v', 's': med(v['file']), 'h': med(v['hd']), 'p': a(poster(v))}
+    mtgv = {k: {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': 'v', 's': med(v['file']), 'h': med(v['hd']), 'p': a(poster(v)),
+                **({'l': lite(v['file'])} if lite(v['file']) else {})}
             for k, v in VIDEOS.items() if v['o'] == 'v'}
+    vlinks = ' · '.join(f'<a href="/parity/videos/{sl}/">{lb}</a>' for sl, lb in VIDEO_LINKS)
     vmax = max(v for _, v in VOL)
     LAB = ' class="lab"'
     vol_bars = ''.join(f'<li tabindex="0" style="--h:{v / vmax * 100:.1f}%;--k:{k}"{LAB if k in (0, len(VOL) - 1) else ""}><b>${v:g}B</b><i></i><span>{m}</span></li>'
@@ -532,9 +617,9 @@ def page():
         tag = 'button' if attrs.startswith('type=') else 'a'
         return f'<{tag} class="dt" {attrs} style="--i:{i}">{ic(icon)}<span>{label}</span></{tag}>'
     drop = ('<nav class="drop" id="drop" aria-label="Menu"><p class="dhead">Parity In 2 Minutes</p>' + ''.join(tile(i, *t) for i, t in enumerate(tiles)) +
-            f'<p class="dhead">Take Action</p><a class="da wa" {W} style="--i:9">{ic("wa")}<span>WhatsApp MTG</span></a>'
+            f'<p class="dhead">Take Action</p><a class="da wa" {W} style="--i:9">{wav(34)}<span>WhatsApp MTG</span></a>'
             f'<a class="da li" {L} style="--i:10">{ic("login")}<span>Log In To Parity{NT}</span></a>'
-            f'<a class="dgo" {R} style="--i:11"><span>Join Parity Now{NT}</span>{ic("arrow")}</a></nav>')
+            f'<a class="cta dgo" {R} style="--i:11">Join Parity Now{NT} {ic("arrow", "go")}</a></nav>')
     # App navigation (MTG, 18 Dec 2026): the section strip and the side rail were removed the same day (MTG: "we overdid the navigation ...
     # the top one that pops up once you start scrolling down is too much ... on bigger screens ... it must be at the bottom"). The bottom
     # bar is the navigation on every screen size; the left and right arrow keys stay (parity.js).
@@ -567,13 +652,13 @@ def page():
                     f'<p class="pnote">{ic("hash")}<span>{rich(PROOF_HASH)}</span></p><p class="pnote">{ic("shield")}<span>{esc(PROOF_KEEP)}</span></p>'
                     f'<p><button type="button" class="inl" data-play="proof">{ic("pf")}Watch How ({VIDEOS["proof"]["d"]})</button>')
         return f'<p>{esc(ans)}'
-    faq = ''.join(f'<details class="qa rv"><summary><span>{esc(q)}</span>{ic("chev")}</summary>{answer(q, ans)}'
+    faq = ''.join(f'<details class="qa rv" name="faq"><summary><span>{esc(q)}</span>{ic("chev")}</summary>{answer(q, ans)}'
                   + (f' <button type="button" class="inl" data-play="twofa">{ic("pf")}Watch The 2FA Video ({VIDEOS["twofa"]["d"]})</button>' if 'every tap' in ans else '')
                   + (f' <button type="button" class="inl" data-play="predict">{ic("pf")}Watch: What Is A Prediction Market? ({VIDEOS["predict"]["d"]})</button>' if q == 'What is a prediction market?' else '')
                   + (f' <button type="button" class="inl" data-play="diff">{ic("pf")}Watch: Is Parity Crypto Trading? ({VIDEOS["diff"]["d"]})</button>' if q == 'Is Parity crypto trading?' else '')
                   + (f' <button type="button" class="inl" data-play="deposit">{ic("pf")}Watch: How To Deposit, Step By Step ({VIDEOS["deposit"]["d"]})</button>' if q == 'How do deposits and withdrawals work?' else '')
                   + (f' <button type="button" class="inl" data-play="week">{ic("pf")}Watch: Your First Week With Parity ({VIDEOS["week"]["d"]})</button>' if q.startswith('When will my deposit show') else '')
-                  + (f' <a class="inl wa" {W}>{ic("wa")}WhatsApp MTG</a>' if q.startswith('Can I talk') else '')
+                  + (f' <a class="inl wa" {W}>{wav(30)}WhatsApp MTG</a>' if q.startswith('Can I talk') else '')
                   + (f' <a class="inl" {L}>{ic("login")}Log In To Parity{NT}</a>' if q.startswith('I already') else '')
                   + '</p></details>' for q, ans in FAQ)
     body = f'''<a class="skip" href="#top">Skip to the page</a>
@@ -582,7 +667,7 @@ def page():
 <div class="appbar" id="appbar">
 <header class="top">
  <a class="brand" href="#top" aria-label="Parity Arbitrage, back to the top">{mark()}<span class="bn">Parity</span><span class="bt">Arbitrage</span></a>
- <div class="tr"><span class="inv"><img src="{a('/parity/img/mtg-face-96.webp')}" width="28" height="28" alt=""><span class="it">Invited By </span><b>MTG</b></span><a class="login" {L}>{ic("login")}<span>Log In</span>{NT}</a><button class="menu-b" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drop">{ic("menu", "i-open")}{ic("x", "i-close")}</button></div>
+ <div class="tr"><span class="inv">{face(40)}<span class="it">Invited By </span><b>MTG</b></span><a class="login" {L}>{ic("login")}<span>Log In</span>{NT}</a><button class="menu-b" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drop">{ic("menu", "i-open")}{ic("x", "i-close")}</button></div>
 </header>
 </div>
 {drop}
@@ -601,7 +686,7 @@ def page():
    <p class="tile tl-rise"><span class="ti">{ic('trend')}</span><span class="tk2">Expected To Rise</span><b>{RISE_PILL}</b></p>
    <p class="tile tl-free"><span class="ti">{ic('check')}</span><span class="tk2">Free Account</span><b>MTG Helps You</b></p>
   </div>
-  <a class="alt" {W}>{ic('wa', 'wai')}Questions? Chat With MTG</a>
+  <a class="alt" {W}>{wav(44)}<span>Questions? Chat With MTG</span></a>
  </div>
 </section>
 
@@ -660,10 +745,10 @@ def page():
  <div class="boom rv" id="boom">
   <p class="bk">{ic('rocket')}The Prediction Market Explosion</p>
   <h3 class="bh">Trading Volume Is Scaling Fast</h3>
-  <figure class="vol" role="img" aria-label="{vol_aria}">
-   <figcaption>Monthly trading volume, 2026 <span>($ billions)</span></figcaption>
+  <div class="vol" role="img" aria-label="{vol_aria}">
+   <p class="vcap">Monthly trading volume, 2026 <span>($ billions)</span></p>
    <div class="vplot"><i class="vg" style="--y:25%"></i><i class="vg" style="--y:50%"></i><i class="vg" style="--y:75%"></i><ol class="vbars">{vol_bars}</ol></div>
-  </figure>
+  </div>
   <div class="grw">{growth}</div>
   <div class="b2">
    <div class="bb"><b>$410B+</b><span>Traded in 2026 to October, on CFTC&#8209;registered markets alone</span></div>
@@ -674,7 +759,7 @@ def page():
  </div>
  <div class="who rv" id="who">
   <p class="wk">{ic('user')}Who Is Behind Parity?</p>
-  <figure class="jd"><img class="jdp" src="/parity/img/parity-arbitrage-founder-ceo-jd-osorio-96.webp" srcset="/parity/img/parity-arbitrage-founder-ceo-jd-osorio-96.webp 96w, /parity/img/parity-arbitrage-founder-ceo-jd-osorio-192.webp 192w" sizes="76px" width="76" height="76" loading="lazy" decoding="async" alt="JD Osorio, founder and CEO of Parity Arbitrage">
+  <figure class="jd">{JD_IMG}
    <figcaption><h3 class="jdn">JD Osorio</h3><p class="jdr">Founder &amp; CEO, Parity Arbitrage</p></figcaption></figure>
   <p class="wt">{esc(FOUNDER).replace('JD Osorio', '<b>JD Osorio</b>', 1).replace('Eduardo Castillo', '<b>Eduardo Castillo</b>', 1)}</p>
   <p class="ws">{ic('pin')}<span>Panama is the planned jurisdiction of incorporation. Built in Latin America, for a global market.</span></p>
@@ -695,8 +780,8 @@ def page():
   <p class="pms">From your invitation to your first results: the 3 steps, when your deposit starts trading, withdrawals and the 90-day hold.</p>
   <button type="button" class="mini ghost" data-play="week">{ic('pf')}Watch Your First Week ({VIDEOS['week']['d']})</button></div>
  <ol class="steps">
-  <li class="rv"><span class="n">1</span><div><p class="t">Tap Join Parity Now</p><p>Parity joins by personal invitation. MTG's link is your invitation: create your account in a few minutes.</p>
-   <a class="mini" {R}>Join Parity Now{NT} {ic('arrow')}</a></div></li>
+  <li class="rv"><span class="n">1</span><div><p class="t">Tap Join Parity Now</p><p>Parity joins by personal invitation. MTG's link is your invitation: create your account in a few minutes.</p></div>
+   <a class="cta" {R}>Join Parity Now{NT} {ic('arrow', 'go')}</a></li>
   <li class="rv"><span class="n">2</span><div><p class="t">Turn On 2FA</p><p>Two-factor authentication protects your withdrawals. It takes a minute with Google Authenticator.</p>
    <button type="button" class="mini ghost" data-play="twofa">{ic('pf')}Watch How ({VIDEOS['twofa']['d']})</button></div></li>
   <li class="rv big"><span class="n">3</span><div><p class="t">Add Funds: <span class="g">{MIN} To Start</span></p><p>In your dashboard, tap <b>Funds</b>: USDT or USDC on ERC20 or BEP20, no deposit fee. {MIN} is today's minimum, and a {ELIG} trading balance is what qualifies you for commissions. It is expected to rise to <b>{RISE}</b>, so now is the time to start. Already funded? Add more from <b>{ADD_MIN}</b>.</p>
@@ -779,16 +864,16 @@ def page():
   <p>The minimum to start is {MIN} today and is expected to rise to {RISE}. Tap the button, and MTG is with you every step of the way.</p>
   <a class="cta" {R}>Join While It's {MIN}{NT} {ic('arrow', 'go')}</a>
   <p class="meta"><span class="min">{ic('wallet')}Minimum To Start: <b>{MIN}</b></span><span class="rise">{ic('trend')}<span class="rl">Expected To Rise:</span><span class="rs">Expected:</span> <b>{RISE_PILL}</b></span><span>{ic('lock')}2FA Protected</span></p>
-  <a class="alt" {W}>{ic('wa', 'wai')}Questions? Chat With MTG</a>
+  <a class="alt" {W}>{wav(44)}<span>Questions? Chat With MTG</span></a>
   <p class="mem">Already a member? <a {L}>{ic('login')}Log In To Parity{NT}</a></p>
  </div>
 </section>
 </main>
 
-<footer class="foot"><p class="vids">{ic('play')}<a href="/parity/videos/">Parity Arbitrage Videos</a>: <a href="/parity/videos/parity-arbitrage-explained/">Parity Explained</a> · <a href="/parity/videos/what-is-a-prediction-market/">What Is A Prediction Market?</a> · <a href="/parity/videos/everybody-sees-the-game/">Everybody Sees The Game</a> · <a href="/parity/videos/founder-ceo-jd-osorio/">Founder &amp; CEO JD Osorio</a> · <a href="/parity/videos/compensation-plan/">The Compensation Plan</a> · <a href="/parity/videos/proof-of-payment/">Proof Of Payment</a> · <a href="/parity/videos/2fa-setup/">2FA Setup</a></p><p>MTG's own page as an independent Parity member, not Parity's official website (parity.club). Invited by someone else? Please use their link. Trading and arbitrage involve risk, including loss of capital, and returns are not guaranteed. <a href="{PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p><p class="mtg">MTG 👑 | Your Digital Architect</p></footer>
+<footer class="foot"><p class="vids">{ic('play')}<a href="/parity/videos/">Parity Arbitrage Videos</a>: {vlinks}</p><p>MTG's own page as an independent Parity member, not Parity's official website (parity.club). Invited by someone else? Please use their link. Trading and arbitrage involve risk, including loss of capital, and returns are not guaranteed. <a href="{PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p><p class="mtg">MTG 👑 | Your Digital Architect</p></footer>
 
 <div class="sheet player" id="player" role="dialog" aria-modal="true" aria-label="Video player" hidden><div class="sheet-in"><div class="pl pl-h" id="pl-pop"><div class="pl-dev">{bar('', '')}<div class="pl-scr"></div></div><i class="pl-deck" aria-hidden="true"><i></i></i></div></div></div>
-<script>window.MTGV={json.dumps(mtgv, separators=(',', ':'))};</script>
+<script>window.MTGV={json.dumps(mtgv, separators=(',', ':'))};{SLOW_JS}</script>
 <script src="{a('/assets/tribe/mtg-player.js')}" defer></script>
 <script>{sky}</script>
 <script>{js}</script>
@@ -831,13 +916,15 @@ def page():
 <style>{PLAYER_CSS}</style>
 <script>if(location.protocol==='http:'&&location.hostname==='mtgtribe.com')location.replace('https:'+location.href.slice(5));if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('js');</script>
 <style>@font-face{{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url({a('/prenet/fonts/manrope-latin.woff2')}) format('woff2')}}{css}</style>
-<script type="application/ld+json">{jsonld()}</script>
 </head>
 <body>
 '''
-    return head + body + '\n</body>\n</html>\n'
+    # speed (21 Dec 2026): the search data comes last. It sat in the head, 59 KB ahead of the first thing a visitor sees, so a slow connection
+    # waited for it before the page could show; search engines read it anywhere in the page.
+    return head + body + f'\n{SPEC}\n<script type="application/ld+json">{jsonld()}</script>\n</body>\n</html>\n'
 
 def jsonld():
+    from watch import SLUG as WATCH_SLUG                # each video's own page (watch.py)
     mtg = {'@id': SITE + '/altruva/#mtg'}
     tribe = {'@id': SITE + '/#tribe'}
     parity = {'@id': URL + '#parity'}
@@ -854,7 +941,8 @@ def jsonld():
              'thumbnailUrl': ([SITE + v.get('cover', COVER).format(w) for w in (1280, 960, 640)] if k in ('explainer', 'game') else [SITE + poster(v)]),
              'uploadDate': v.get('up', UPLOADED), 'duration': v['iso'], 'contentUrl': 'https://media.mtgtribe.com/parity/media/' + v['file'],
              'embedUrl': URL + ('#v-explainer' if k == 'explainer' else v['anchor'] if 'anchor' in v else '#proof' if k == 'proof' else '#start'), 'inLanguage': 'en', 'isFamilyFriendly': True,
-             'keywords': ', '.join(v['tags']), 'transcript': v['transcript'], 'author': mtg if v.get('by') == 'mtg' else parity, 'publisher': tribe,
+             'keywords': ', '.join(v['tags']), **({'transcript': v['transcript']} if k == 'explainer' else {}),
+             'url': SITE + '/parity/videos/' + WATCH_SLUG[k] + '/', 'author': mtg if v.get('by') == 'mtg' else parity, 'publisher': tribe,
              **({'hasPart': clips(k, v)} if v['moments'] and v['o'] == 'h' else {})} for k, v in VIDEOS.items()]
     wiki = lambda t: 'https://en.wikipedia.org/wiki/' + t
     steps = [('Tap Join Parity Now', "Parity joins by personal invitation. MTG's link is your invitation: create your Parity account in a few minutes."),

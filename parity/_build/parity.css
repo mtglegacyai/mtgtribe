@@ -44,9 +44,16 @@ section[id],main [id]{scroll-margin-top:84px}
 .bn{font-weight:800;font-size:1.42rem;letter-spacing:-.02em;line-height:1}
 .bt{display:none;margin-left:2px;padding-left:10px;border-left:1px solid var(--line2);font-weight:700;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 @media (min-width:700px){.bt{display:inline}}
-.inv{display:inline-flex;align-items:center;gap:8px;padding:4px 13px 4px 4px;border-radius:999px;background:rgba(255,255,255,.07);
+.inv{display:inline-flex;align-items:center;gap:9px;padding:2px 14px 2px 2px;border-radius:999px;background:rgba(255,255,255,.07);
   border:1px solid var(--line2);font-weight:700;font-size:.8rem;color:var(--soft);white-space:nowrap}
-.inv img{width:28px;height:28px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--gold)}
+/* a face (MTG, 21 Dec 2026: "a little bit bigger, such that it is easy to see the face, clearly"): his photo, or on a copy the client's photo or
+   initial (.ini). --pf is its size: 40px in the top bar (it was 28), 44px beside a WhatsApp link. */
+.pf{flex:none;display:block;width:var(--pf,40px);height:var(--pf,40px);border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--gold)}
+.pf.ini{display:grid;place-items:center;background:linear-gradient(180deg,#ffe08a,#e9b04a);color:#1d1400;font:800 calc(var(--pf,40px)*.46)/1 var(--font)}
+/* beside a WhatsApp link: the face of the person you are about to message, with WhatsApp's mark on its corner */
+.wav{position:relative;flex:none;display:block;width:var(--pf,44px);height:var(--pf,44px)}
+.wav .wai,.wav .ic{position:absolute;right:-5px;bottom:-4px;box-sizing:border-box;width:calc(var(--pf,44px)*.46);height:calc(var(--pf,44px)*.46);padding:2px;border-radius:50%;
+  background:#06141b;color:#25d366}
 .inv b{color:#fff;font-weight:800}
 .inv .it{white-space:pre}
 .tr{display:flex;align-items:center;gap:8px}
@@ -58,8 +65,8 @@ section[id],main [id]{scroll-margin-top:84px}
 .login:hover{background:rgba(124,197,212,.18);border-color:var(--teal);box-shadow:0 0 18px rgba(124,197,212,.2)}
 .login:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (max-width:519px){.inv .it{display:none}.inv{padding-right:11px}}
-@media (max-width:380px){.mk{width:30px;height:30px}.bn{font-size:1.25rem}.inv{font-size:.74rem;gap:6px}.inv img{width:26px;height:26px}.login{padding:0 11px;gap:6px;font-size:.82rem}}
-@media (max-width:359px){.inv b{display:none}.inv{padding:3px}}
+@media (max-width:380px){.mk{width:30px;height:30px}.bn{font-size:1.25rem}.inv{font-size:.74rem;gap:6px}.inv .pf{--pf:36px}.login{padding:0 11px;gap:6px;font-size:.82rem}}
+@media (max-width:359px){.inv b{display:none}.inv{padding:2px}}
 @media (max-width:330px){.bn{font-size:1.12rem}.brand{gap:7px}.tr{gap:6px}}
 
 /* the hero: one screen */
@@ -94,17 +101,26 @@ h1 .g{display:block}
 .hero .meta .rise{margin-top:-2px}
 .meta .rise .rs{display:none}
 @media (max-width:359px){.meta .rise .rl{display:none}.meta .rise .rs{display:inline}}
-.alt{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border-radius:999px;color:#fff;font-weight:700;font-size:.95rem;text-decoration:underline;
-  text-decoration-color:rgba(37,211,102,.6);text-underline-offset:5px;-webkit-tap-highlight-color:transparent}
-.alt:hover{text-decoration-color:#25d366}
+.alt{display:inline-flex;align-items:center;gap:13px;padding:6px 12px 6px 6px;border-radius:999px;color:#fff;font-weight:700;font-size:.95rem;text-decoration:none;
+  -webkit-tap-highlight-color:transparent}
+.alt>span:last-child{text-decoration:underline;text-decoration-color:rgba(37,211,102,.6);text-underline-offset:5px}
+.alt:hover>span:last-child{text-decoration-color:#25d366}
 .alt:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.wai{width:20px;height:20px;color:#25d366}
+.alt>.wai{width:20px;height:20px;color:#25d366}
 @media (max-height:720px){.tag{display:none}.hero{gap:12px;padding-top:14px}h1{font-size:clamp(1.7rem,7.4vw,2.4rem)}.lead{font-size:.97rem}}
 
-/* the button: Parity's gold, with a slow shine */
-.cta{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:62px;
-  padding:14px 30px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffe08a 0%,#e9b04a 100%);color:#1d1400;
-  font:800 1.14rem/1.1 var(--font);letter-spacing:-.005em;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
+/* the button: Parity's gold, with a slow shine.
+   ONE SIZE EVERYWHERE (MTG, 21 Dec 2026: "all the join parity now CTA buttons must be the same size ... the first join parity now button is bigger
+   than it's supposed to"): every gold Join button on the Parity site (the hero, step 1, the menu, the last card, the video pages and the copies) is
+   this one rule: --cw wide (the width of the narrowest place a button sits in on a phone, the step card; 340px on wider screens), 54px tall, the
+   same words in capitals. Never size a Join button on its own: change --cw or this rule. The words are never cut: with a phone set to larger
+   text (Android's text size at 130%) the longest words take a second line and that button grows, so no nowrap here. */
+:root{--cw:300px}
+@supports (width:min(1px,2px)){:root{--cw:min(100vw - 76px,340px)}}
+.cta{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;
+  width:var(--cw);max-width:100%;min-height:54px;margin:0;
+  padding:10px 18px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffe08a 0%,#e9b04a 100%);color:#1d1400;
+  font:800 1rem/1.1 var(--font);letter-spacing:.07em;text-transform:uppercase;text-align:center;text-wrap:balance;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(150,95,0,.25),0 16px 32px -12px rgba(233,176,74,.8);
   transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
 .cta:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.62) 50%,transparent 65%);
@@ -113,8 +129,10 @@ h1 .g{display:block}
 .cta:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(150,95,0,.25),0 22px 38px -12px rgba(233,176,74,.95)}
 .cta:active{transform:translateY(1px) scale(.99)}
 .cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.cta .go{width:22px;height:22px;transition:transform .2s var(--ease)}
-.cta:hover .go{transform:translateX(4px)}
+.cta .go,.cta>.ic{flex:none;width:20px;height:20px;stroke-width:2.6;transition:transform .2s var(--ease)}
+.cta:hover .go,.cta:hover>.ic{transform:translateX(4px)}
+/* the longest words ("Join While It's $1,000") stay on one line on the narrowest phones */
+@media (max-width:359px){.cta{gap:8px;padding:10px 12px;font-size:.88rem;letter-spacing:.05em}.cta .go,.cta>.ic{width:18px;height:18px}}
 
 /* the shared laptop and phone player, in Parity's gold */
 .mtgp,.sheet.player{--gold:#e9bd66;--cyan:#e9bd66;--pink:#ffe08a;--font:Manrope,system-ui,sans-serif;--display:Manrope,system-ui,sans-serif;--muted:#9db3c3;--soft:#d5e3ec;--text:#fff}
@@ -230,8 +248,8 @@ h2{margin:0 auto;max-width:20em;font-weight:800;font-size:clamp(1.75rem,6vw,2.6r
 .bk,.wk,.tlh{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;font:800 .74rem/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .bh{margin:8px 0 0;text-align:center;font-size:clamp(1.25rem,5vw,1.6rem);line-height:1.2}
 .vol{margin:18px 0 0}
-.vol figcaption{font-weight:700;font-size:.86rem;color:var(--soft)}
-.vol figcaption span{color:var(--muted);font-weight:600}
+.vol .vcap{margin:0;font-weight:700;font-size:.86rem;color:var(--soft)}
+.vol .vcap span{color:var(--muted);font-weight:600}
 .vplot{position:relative;height:190px;margin:28px 0 30px;border-bottom:1px solid var(--line2)}
 .vg{position:absolute;left:0;right:0;bottom:var(--y);height:1px;background:var(--line)}
 .vbars{position:absolute;inset:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
@@ -260,8 +278,8 @@ h2{margin:0 auto;max-width:20em;font-weight:800;font-size:clamp(1.75rem,6vw,2.6r
 .boom .tsrc{margin:10px 0 0}
 .who{max-width:820px;margin:14px auto 0;padding:16px 16px 14px;border-radius:20px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line)}
 .wk{justify-content:flex-start}
-.jd{display:flex;align-items:center;gap:14px;margin:12px 0 0}
-.jdp{width:76px;height:76px;flex:none;box-sizing:border-box;padding:3px;border-radius:50%;object-fit:cover;background:conic-gradient(from 200deg,#ffe08a,#e9b04a,#fff1c2,#c98d2e,#ffe08a);box-shadow:0 0 22px rgba(233,189,102,.28)}
+.jd{display:flex;align-items:center;gap:16px;margin:12px 0 0}
+.jdp{width:112px;height:112px;flex:none;box-sizing:border-box;padding:3px;border-radius:50%;object-fit:cover;background:conic-gradient(from 200deg,#ffe08a,#e9b04a,#fff1c2,#c98d2e,#ffe08a);box-shadow:0 0 22px rgba(233,189,102,.28)}
 .jd figcaption{min-width:0}
 .jdn{margin:0;font-size:1.18rem;line-height:1.15;font-weight:800;color:#fff}
 .jdr{margin:4px 0 0;font:800 .7rem/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
@@ -285,6 +303,8 @@ h2{margin:0 auto;max-width:20em;font-weight:800;font-size:clamp(1.75rem,6vw,2.6r
 .steps p{margin:0;color:var(--soft);font-size:.95rem}
 .steps .t{margin:0 0 4px;color:#fff;font-weight:800;font-size:1.14rem;line-height:1.25}
 .steps b{color:#fff}
+.steps li>.cta{grid-column:1/-1;justify-self:center;margin-top:2px}
+@media (min-width:560px){.steps li>.cta{grid-column:2;justify-self:start;margin-top:0}}
 .steps li.big{box-shadow:inset 0 0 0 1.5px rgba(233,189,102,.75),0 0 40px -14px rgba(233,189,102,.5);background:linear-gradient(180deg,rgba(60,48,20,.45),rgba(10,16,30,.7))}
 .steps li.big .n{background:linear-gradient(180deg,#ffe08a,#e9b04a);box-shadow:none;color:#1d1400}
 /* step 3's proof of payment (MTG, 15 Dec 2026): one line and the Watch How button; the tutorial (tools/parity-proof/) shows every tap */
@@ -451,10 +471,21 @@ h2{margin:0 auto;max-width:20em;font-weight:800;font-size:clamp(1.75rem,6vw,2.6r
 .qa p.pnote{display:flex;gap:9px;align-items:flex-start;padding-bottom:12px;font-size:.92rem}
 .qa .pnote .ic{width:18px;height:18px;margin-top:2px;flex:none;color:var(--teal)}
 .qa b{color:#fff}
+/* one answer open at a time (MTG, 21 Dec 2026: "as soon as I move to the next one, the previous one collapses itself to keep the website looking tiny,
+   smaller, and easy to navigate and not intimidating"): name="faq" on every question does it in the browser itself, parity.js does it everywhere else and
+   keeps the question you tapped where it is. The answer eases open; where the browser can, the closing one eases shut too. */
+.qa[open]>:not(summary){animation:qain .34s var(--ease) both}
+@keyframes qain{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@supports (interpolate-size:allow-keywords){
+  .qa{interpolate-size:allow-keywords}
+  .qa::details-content{block-size:0;overflow:hidden;transition:block-size .34s var(--ease),content-visibility .34s allow-discrete}
+  .qa[open]::details-content{block-size:auto}
+}
+@media (prefers-reduced-motion:reduce){.qa[open]>:not(summary){animation:none}.qa::details-content{transition:none}}
 .inl{display:inline-flex;align-items:center;gap:7px;margin:10px 0 0;padding:8px 14px;border:0;border-radius:999px;background:rgba(124,197,212,.12);
   box-shadow:inset 0 0 0 1.5px var(--teal);color:#fff;font-weight:800;font-size:.88rem;text-decoration:none;cursor:pointer}
 .inl .ic{width:16px;height:16px;color:var(--teal)}
-.inl.wa{background:rgba(37,211,102,.12);box-shadow:inset 0 0 0 1.5px rgba(37,211,102,.7)}.inl.wa .ic{color:#25d366}
+.inl.wa{gap:11px;padding:5px 15px 5px 5px;background:rgba(37,211,102,.12);box-shadow:inset 0 0 0 1.5px rgba(37,211,102,.7)}.inl.wa .ic{color:#25d366}
 
 /* the end: one last call to action */
 .sec.last{padding-bottom:30px}
@@ -464,7 +495,6 @@ h2{margin:0 auto;max-width:20em;font-weight:800;font-size:clamp(1.75rem,6vw,2.6r
 .endmk .mk{width:54px;height:54px}
 .end h2{font-size:clamp(1.7rem,6.4vw,2.4rem)}
 .end>p{margin:0;max-width:30em;color:var(--soft)}
-.end .cta{max-width:440px}
 .end .meta .min{flex-basis:auto}
 .mem{margin:0!important;font-size:.9rem;color:var(--muted)}
 .mem a{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:800;text-decoration-color:rgba(124,197,212,.6)}
@@ -499,7 +529,7 @@ h2{margin:0 auto;max-width:20em;font-weight:800;font-size:clamp(1.75rem,6vw,2.6r
 .menu-b:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .drop{--mt:72px;position:fixed;top:var(--mt);left:10px;right:10px;z-index:95;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;
   max-height:calc(100vh - var(--mt) - 14px);max-height:calc(100svh - var(--mt) - 14px);overflow:auto;overscroll-behavior:contain;padding:14px;border-radius:24px;font-family:var(--font);
-  background:radial-gradient(120% 80% at 100% 0,rgba(233,189,102,.13),transparent 55%),radial-gradient(120% 90% at 0 100%,rgba(94,155,169,.22),transparent 60%),rgba(5,18,25,.97);
+  background:radial-gradient(120% 80% at 100% 0,rgba(233,189,102,.13),transparent 55%),radial-gradient(120% 90% at 0 100%,rgba(94,155,169,.22),transparent 60%),#051219;
   box-shadow:inset 0 0 0 1px rgba(160,205,225,.2),0 30px 70px rgba(0,0,0,.6),0 0 0 100vmax rgba(2,8,12,0);
   transform-origin:calc(100% - 30px) 0;transform:translateY(-10px) scale(.96);opacity:0;visibility:hidden;
   transition:opacity .25s,transform .4s var(--ease),box-shadow .4s,visibility 0s .4s}
@@ -507,9 +537,9 @@ h2{margin:0 auto;max-width:20em;font-weight:800;font-size:clamp(1.75rem,6vw,2.6r
   transition:opacity .25s,transform .45s var(--ease),box-shadow .4s,visibility 0s}
 .drop .dhead{grid-column:1/-1;margin:2px 4px;font-weight:800;font-size:.72rem;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:#a7bccb}
 .drop .dhead~.dhead{margin-top:8px}
-.drop .dt,.drop .da,.drop .dgo{display:flex;align-items:center;gap:10px;margin:0;border:0;border-radius:16px;color:#fff;font:inherit;font-weight:700;
-  font-size:.9rem;line-height:1.2;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;
-  opacity:0;transform:translateY(8px);transition:opacity .3s,transform .4s var(--ease),background-color .2s,box-shadow .2s}
+.drop .dt,.drop .da{display:flex;align-items:center;gap:10px;margin:0;border:0;border-radius:16px;color:#fff;font:inherit;font-weight:700;
+  font-size:.9rem;line-height:1.2;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.drop .dt,.drop .da,.drop .dgo{opacity:0;transform:translateY(8px);transition:opacity .3s,transform .4s var(--ease),background-color .2s,box-shadow .2s}
 .menu-open .drop .dt,.menu-open .drop .da,.menu-open .drop .dgo{opacity:1;transform:none;transition-delay:calc(var(--i,0) * 28ms + 30ms),calc(var(--i,0) * 28ms + 30ms),0s,0s}
 .drop .dt{grid-column:span 2;flex-direction:column;justify-content:center;gap:8px;min-height:84px;padding:12px 6px;text-align:center;font-size:.84rem;
   background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(160,205,225,.15)}
@@ -517,23 +547,21 @@ h2{margin:0 auto;max-width:20em;font-weight:800;font-size:clamp(1.75rem,6vw,2.6r
 .drop .dt:hover,.drop .dt:active{background:rgba(233,189,102,.08)}
 .drop .da{grid-column:span 3;min-height:50px;padding:6px 12px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
 .drop .da .ic{width:20px;height:20px;flex:none;color:var(--teal)}
-.drop .da.wa .ic{color:#25d366}
+.drop .da.wa .ic{color:#25d366}.drop .da.wa{gap:12px;padding-left:8px}
 .drop .da.li .ic{color:var(--teal)}
 .drop .da:hover,.drop .da:active{background:rgba(255,255,255,.07)}
-.drop .dgo{grid-column:1/-1;justify-content:center;min-height:54px;margin-top:4px;color:#1d1400;font-weight:800;font-size:1rem;
-  background:linear-gradient(180deg,#ffe08a,#e9b04a);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 26px rgba(233,189,102,.32)}
-.drop .dgo .ic{width:20px;height:20px;color:#1d1400}
+.drop .dgo{grid-column:1/-1;justify-self:center;margin-top:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(150,95,0,.25),0 10px 26px -8px rgba(233,176,74,.6)}
 .drop :focus-visible{outline:3px solid #fff;outline-offset:2px}
 .drop .dt span,.drop .da span{min-width:0;overflow-wrap:anywhere}
 @media (min-width:600px){.drop{left:auto;right:var(--mr,10px);width:520px}}
 @media (prefers-reduced-motion:reduce){.drop,.drop .dt,.drop .da,.drop .dgo{transition:none}.drop .dt,.drop .da,.drop .dgo{opacity:1;transform:none}}
 @media (max-height:700px){.drop{gap:6px;padding:12px}.drop .dt{min-height:70px;padding:8px 4px;gap:6px;font-size:.8rem}.drop .dt .ic{padding:7px;width:20px;height:20px}
-  .drop .da{min-height:44px}.drop .dgo{min-height:48px;margin-top:2px}}
+  .drop .da{min-height:44px}.drop .dgo{margin-top:2px}}
 
 /* the bottom bar: Home, How, the raised gold Join (MTG's invitation), Steps, FAQ. Phones a full-width bar, bigger screens a floating dock */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:90;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;
  height:calc(var(--foot) + env(safe-area-inset-bottom,0px));padding:0 max(6px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(6px,env(safe-area-inset-left,0px));
- background:linear-gradient(180deg,rgba(9,32,42,.97),rgba(3,13,18,.985));
+ background:linear-gradient(180deg,#09202a,#030d12);
  border-top:1px solid rgba(160,205,225,.14);box-shadow:0 -12px 34px rgba(0,0,0,.42);transition:transform .45s var(--ease),opacity .3s}
 .dock:before{content:"";position:absolute;left:12%;right:12%;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(233,189,102,.75),transparent);pointer-events:none}
 .dock a{position:relative;display:grid;justify-items:center;align-content:center;gap:5px;height:var(--foot);min-width:0;color:#9db3c3;
@@ -602,7 +630,7 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
 section[id],main [id]{scroll-margin-top:84px}
 /* the app bar: clear over the hero, glass once you scroll; it slides away while you read down and returns when you scroll up */
 .appbar{position:sticky;top:0;z-index:96;transition:transform .38s var(--ease)}
-.appbar:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(9,30,40,.97),rgba(6,22,30,.95));
+.appbar:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#091e28,#06161e);
   box-shadow:inset 0 -1px 0 rgba(150,205,215,.14),0 12px 30px -18px rgba(0,0,0,.8);
   opacity:0;transition:opacity .3s}
 .scrolled .appbar:before{opacity:1}
@@ -644,6 +672,32 @@ html.menu-open .appbar{transform:none}
 @media (max-width:359px){.tiles{gap:5px}.tile{padding:9px 3px 8px}.tile .tk2{font-size:.64rem}.tile b{font-size:.76rem}.tl-min b{font-size:1rem}}
 @media print{.appbar{display:none}}
 
+/* ================= 21 Dec 2026: the audit (MTG: "audit everything ... take it to another level ... transitions ... animations ... scroll effects") =================
+   Everything here is the browser's own work, off the page's main thread, and a browser that does not know a rule simply leaves it out. */
+/* the reading line: a 2px gold to teal line along the very top that fills as you read down the page (scroll-driven, no script) */
+@supports (animation-timeline:scroll()){
+  body:before{content:"";position:fixed;left:0;top:0;z-index:97;width:100%;height:2px;pointer-events:none;transform-origin:0 50%;transform:scaleX(0);
+    background:linear-gradient(90deg,var(--gold),var(--teal));animation:readline linear both;animation-timeline:scroll(root block)}
+  @keyframes readline{to{transform:scaleX(1)}}
+}
+@media print{body:before{display:none}}
+/* nothing lies on a playing video's picture, this line included (parity.js marks a playing video on the main page; :has() covers the video pages) */
+html.vid-on body:before{opacity:0}
+html:has(.pl.on) body:before{opacity:0}
+/* moving between the Parity pages (this page, the video dashboard, a video's own page) fades like an app, where the browser can */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* the gold buttons' shine runs only on the buttons on screen (parity.js marks them .vis), and the menu's only while the menu is open */
+.cta-io .cta:not(.vis):before,.drop .cta:before{animation-play-state:paused}
+.menu-open .drop .cta.vis:before{animation-play-state:running}
+/* Up and Down (updown.js) step aside while they would lie on the hero's gold button or its tiles (parity.js sets html.ud-off). updown.js
+   writes their opacity and visibility on the buttons themselves, so they are shrunk to nothing instead, and grow back (its own timings, plus this one) */
+html .mtg-ud{transition:opacity .3s,bottom .35s cubic-bezier(.16,1,.3,1),visibility 0s .3s,transform .28s cubic-bezier(.16,1,.3,1)!important}
+html .mtg-ud.mtg-on{transition:opacity .3s,bottom .35s cubic-bezier(.16,1,.3,1),visibility 0s,transform .28s cubic-bezier(.16,1,.3,1)!important}
+.ud-off .mtg-ud{transform:scale(0)!important}
+@media (prefers-reduced-motion:reduce){html .mtg-ud,html .mtg-ud.mtg-on{transition:none!important}}
+
 /* speed (MTG, 18 Dec 2026: "loads very, very fast across all devices"): the looping decorations rest while the page scrolls (html.scrl),
    and the hero's once the hero and the tape are out of view (html.hero-off); parity.js sets both. Nothing changes on screen at rest. */
 .scrl .tag i:after,.scrl .cta:before,.scrl .tw,.scrl .vplay .pbtn,.scrl .vplay .pbtn:before,.scrl .vplay .pbtn:after,.scrl .tl li.on .dot:after,
@@ -662,4 +716,4 @@ html.menu-open .appbar{transform:none}
   .vidbox{max-width:clamp(320px,calc((100svh - var(--hx) - 35px)*1.8),620px)}
 }
 @media (min-width:720px) and (max-height:859px){:root{--hx:530px}.tag{display:none}}
-@media (min-width:720px) and (max-height:700px){:root{--hx:466px}.hero{gap:8px;padding:8px 0 16px}.lead{font-size:.95rem}.hero .cta{min-height:54px}.vidbox{max-width:clamp(280px,calc((100svh - var(--hx) - 35px)*1.8),620px)}}
+@media (min-width:720px) and (max-height:700px){:root{--hx:466px}.hero{gap:8px;padding:8px 0 16px}.lead{font-size:.95rem}.vidbox{max-width:clamp(280px,calc((100svh - var(--hx) - 35px)*1.8),620px)}}

@@ -41,7 +41,7 @@ open(os.path.join(OUT, '.nojekyll'), 'w').write('')
 P = lambda *a: os.path.join(REPO, *a)
 page = open(os.path.join(OUT, 'index.html'), encoding='utf-8').read()
 imgs = set(re.findall(r'img/([A-Za-z0-9._-]+\.(?:webp|png|jpg|svg))', page)) | {'app-192.png', 'app-512.png', 'app-maskable-512.png', 'app-apple-180.png'}
-for f in sorted(imgs - {'og-parity.jpg', 'inviter-96.webp'}):
+for f in sorted(imgs - {'og-parity.jpg', 'inviter-96.webp', 'inviter-192.webp'}):
     shutil.copy2(P('parity', 'img', f), os.path.join(OUT, 'img', f))
 vids = set(re.findall(r'media/([A-Za-z0-9._-]+\.mp4)', page))
 for f in sorted(vids):
@@ -72,12 +72,12 @@ open **Find and Replace** (Ctrl+H on Windows, Cmd+Option+F on a Mac), and replac
 | `YOURCODE` | your Parity invitation code: the part after `ref=` in your invitation link | `ABC123DEF456` |
 | `10000000000` | your WhatsApp number: country code and number, digits only | `447700900123` |
 | `Your Name` | the name visitors see (a first name works best) | `David` |
-| `aria-hidden="true">Y</span>` | the same, with your first initial in place of Y (the round badge in the top bar) | `aria-hidden="true">D</span>` |
+| `aria-hidden="true">Y</span>` | the same, with your first initial in place of Y (the round badges: the top bar and beside each WhatsApp link) | `aria-hidden="true">D</span>` |
 
 Then open **Source Control** (the branch icon on the left), type a short message and tap **Commit and Push**.
 
-Optional, a photo instead of the initial: upload a small square picture as `img/photo.webp`, then replace
-`<span class="ini" aria-hidden="true">D</span>` with `<img src="img/photo.webp" width="28" height="28" alt="">`.
+Optional, a photo instead of the initial: upload a small square picture (192 pixels or more) as `img/photo.webp`, then replace every
+`<span class="pf ini" aria-hidden="true">D</span>` with `<img class="pf" src="img/photo.webp" width="44" height="44" alt="">` (Replace All).
 
 ## 2. Publish it free on GitHub Pages
 

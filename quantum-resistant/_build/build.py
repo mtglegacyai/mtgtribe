@@ -115,7 +115,7 @@ def card(c):
 
 def sym_of(name):
     m = re.search(r'\(([A-Z0-9]+)', name)
-    return m.group(1) if m else ''
+    return m.group(1) if m else (name if name.isupper() else '')
 
 
 def name_cell(name, page):

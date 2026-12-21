@@ -464,8 +464,9 @@ KEYWORDS = ['Parity Arbitrage', 'Parity Club', 'parity.club', 'what is Parity Ar
             'prediction market arbitrage vs crypto trading', 'Parity Arbitrage $10,000', 'Parity Arbitrage compensation plan', 'Parity commission eligibility', 'Parity deposit posting time', 'Parity trading cycle', 'Parity 7 PM cutoff', 'Parity Panama time', 'when do Parity results post', 'Parity automatic compounding', 'Parity minimum trading balance', 'Parity referral commission requirements', 'Parity comp plan', 'Parity referral bonus', 'Parity Arbitrage 2FA', 'Parity Arbitrage login', 'what is a prediction market', 'prediction markets explained', 'parity.club account', 'Parity Arbitrage $5,000', 'Parity Panama Leaders Summit', 'prediction market arbitrage', 'Polymarket Kalshi arbitrage',
             'AI arbitrage platform', 'cross-platform arbitrage', 'JD Osorio', 'Eduardo Castillo', 'who is behind Parity Arbitrage', 'Parity Arbitrage founder', 'Parity Arbitrage CEO', 'Parity Arbitrage founder and CEO', 'Parity Arbitrage owner', 'who owns Parity Arbitrage', 'JD Osorio Parity Arbitrage', 'Parity Club founder', 'Parity Arbitrage CTO',
             'prediction market growth 2026', 'prediction market volume', 'MTG']
-OG_T = 'Same event. Two prices. Parity finds the gap.'
-OG_D = 'Not crypto trading. Start with $1,000 today: the minimum is expected to rise to $5,000 to $10,000.'
+# the link preview's words (MTG, 22 Dec 2026: the "Watches The Gap" version; tools/parity/covers.py OG draws its picture)
+OG_T = 'Everyone Watches The Game. Parity Watches The Gap.'
+OG_D = 'AI that spots price gaps between prediction markets. Not crypto trading. $1,000 to start, by invitation. See how it works in 2 minutes.'
 
 # The sample prices on the tape come from the ticker in Parity's own video (labelled as samples on the page)
 TAPE = [('S&amp;P 500 &gt; 7,400', '47&cent;', 'up', '0.8'), ('NBA FINALS · GAME 7', '71&cent;', 'up', '3.1'), ('CPI &ge; 3.0% · JAN', '38&cent;', 'dn', '1.4'),
@@ -907,7 +908,7 @@ def page(readable=False):
 <meta property="og:url" content="{URL}">
 <meta property="og:image" content="{SITE}{a('/parity/img/og-parity.jpg')}"><meta property="og:image:secure_url" content="{SITE}{a('/parity/img/og-parity.jpg')}">
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Same event, two prices, Parity finds the gap: MTG's Parity page at mtgtribe.com/parity">
+<meta property="og:image:alt" content="Everyone watches the game, Parity watches the gap: YES 41 cents plus NO 55 cents pays $1.00, a 4 cent gap. Join Parity Now at mtgtribe.com/parity">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(OG_T)}">
 <meta name="twitter:description" content="{esc(OG_D)}">
 <meta name="twitter:image" content="{SITE}{a('/parity/img/og-parity.jpg')}">

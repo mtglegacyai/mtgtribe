@@ -557,6 +557,13 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
      update every place they feed (hero tile, Why Now, step 3, FAQ, last card, social preview, the Why Now video's lines on the minimum, the
      compensation plan video's "fund your account with at least one thousand dollars" and its end card, the eligibility card `ELIG`).
   The game video ("Everybody Sees The Game") stays as it is (MTG: "That one is perfect. Don't mess with that one").
+- **The link preview (MTG, 22 Dec 2026: "the thumbnail or image that appears when I share my Parity page on socials and statuses is not
+  compelling at all ... strong branding, strong hook, strong short description, and strong CTA"; two versions shown, he chose "the Watches The Gap
+  version", live the same day):** `OG` in `tools/parity/covers.py` (`python3 tools/parity/covers.py og`), centred: Parity's mark and PARITY ARBITRAGE
+  · BY INVITATION, the hook "Everyone Watches The Game. / Parity Watches The Gap." (it echoes the game video), the example as a sum (YES 41c + NO 55c
+  = PAYS $1.00, the gold THE GAP 4c), "AI that spots price gaps between prediction markets. Not crypto trading.", the gold JOIN PARITY NOW button
+  with mtgtribe.com/parity under it, MINIMUM TO START $1,000 bottom left, his face and INVITED BY MTG 👑 bottom right. `OG_T` and `OG_D` in build.py
+  say the same in words. Every client copy gets it with their name and photo or initial (`copykit.og()`: keep its markers, noted above `OG`).
 - **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,

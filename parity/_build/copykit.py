@@ -139,7 +139,7 @@ def personalise(s, c, mode):
     s = rsub(s, r'<meta property="og:url" content="[^"]*">\n', f'<meta property="og:url" content="{url}">\n' if url else '', 1)
     s = rsub(s, r'https://mtgtribe\.com/parity/img/og-parity\.jpg\?v=\w+', (url + 'og.jpg') if hosted else (url or '') + 'img/og-parity.jpg', 3)
     s = rsub(s, r'<meta property="og:image:alt" content="[^"]*">',
-             f'<meta property="og:image:alt" content="Same event, two prices, Parity finds the gap: {N}&#x27;s Parity page">', 1)
+             f'<meta property="og:image:alt" content="Everyone watches the game, Parity watches the gap: {N}&#x27;s Parity page">', 1)
     s = sub(s, '<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=2">',
             '<link rel="icon" type="image/png" sizes="192x192" href="' + ('/parity/' if hosted else '') + 'img/app-192.png">', 1)
     if not hosted:

@@ -15,7 +15,7 @@ Starts from the published video's own timeline (KIT/stage/data.js) and keeps eve
 Everything else (We learn best, It pays to pay attention, every pop and emoji) stays. The stage plays it with window.NEUTRAL (make_data.py
 with NEUTRAL=1): no name in the header, no address, no socials, no signature, a popping end card. mix.py gets "none" for the music.
 
-BUILD holds the takes: proof.wav and proof.json (the proof of payment take, R2 prenet-media parity-proof/2026-12-15-voice.*), new.wav (the
+BUILD holds the takes (each kit's own takes as <take>.wav: new.wav, and the deposit kit's more.wav): proof.wav and proof.json (the proof of payment take, R2 prenet-media parity-proof/2026-12-15-voice.*), new.wav (the
 2FA new lines, HeyGen library item 3fb4a433-ebb6-4851-a368-14327a8c6856; their word times are in tools/parity-2fa/stage/data.js), cta.wav
 and cta.json (the client line). Writes BUILD/<kit>/timeline_c.json and BUILD/<kit>/voice_c.wav. No em or en dashes."""
 import json, os, re, subprocess, sys, wave
@@ -41,9 +41,9 @@ def load(p):
 
 X = {'proof': load(os.path.join(B, 'proof.wav')), 'x': load(os.path.join(B, 'cta.wav'))}
 W = {'proof': json.load(open(os.path.join(B, 'proof.json')))['words'], 'x': json.load(open(os.path.join(B, 'cta.json')))['words']}
-if any(p.get('take') == 'new' for p in TL['paras']):
-    X['new'] = load(os.path.join(B, 'new.wav'))
-    W['new'] = [[w['w'], w['src'][0], w['src'][1]] for p in TL['paras'] if p.get('take') == 'new' for w in p['words']]
+for tk in sorted({p.get('take', 'proof') for p in TL['paras']} - set(X)):     # the kit's own takes: new.wav, and more.wav (the deposit kit, 21 Dec 2026)
+    X[tk] = load(os.path.join(B, tk + '.wav'))
+    W[tk] = [[w['w'], w['src'][0], w['src'][1]] for p in TL['paras'] if p.get('take') == tk for w in p['words']]
 
 
 def idx(take, s0):

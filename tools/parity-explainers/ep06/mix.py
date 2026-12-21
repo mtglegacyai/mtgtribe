@@ -29,7 +29,7 @@ def speech_db(path):                      # loudness of the speech only (frames 
     e = np.sqrt((y[:m * h].reshape(m, -1) ** 2).mean(1)); db = 20 * np.log10(e + 1e-9)
     return 20 * np.log10(np.sqrt((e[db > -40] ** 2).mean()) + 1e-9)
 LEO = speech_db(os.path.join(W, 'voice-take.wav'))
-LG = {'voice-take.wav': 1.0}
+LG = {'voice-take.wav': 1.0, 'voice-take2.wav': 10 ** ((LEO - speech_db(os.path.join(W, 'voice-take2.wav'))) / 20)}   # the new minimums take at the first take's level
 PG = {}
 for v in TJ['voice']:
     if v['kind'] == 'P' and v['k'] not in PG: PG[v['k']] = 10 ** ((LEO + 0.5 - speech_db(os.path.join(W, v['file']))) / 20)

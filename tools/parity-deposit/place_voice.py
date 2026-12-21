@@ -6,7 +6,7 @@ NEW.wav: the new lines (one request). PROOF.wav: the banked proof of payment tak
 Each take is cut only between two of its own paragraphs, at the quietest 20 ms in the gap (HeyGen's word times end a little early,
 so the search starts 60 ms after the last word), with 8 ms fades at every cut; each paragraph goes to its own time. Nothing inside a
 paragraph is moved, so his pace and breathing stay exactly as recorded."""
-import json, subprocess, sys, wave
+import json, os, subprocess, sys, wave
 import numpy as np
 from timeline import proof_tl
 
@@ -20,7 +20,7 @@ def load(p):
                                         capture_output=True, check=True).stdout, np.float32).copy()
 
 
-X = {'new': load(NEWW), 'proof': load(PROOFW)}
+X = {'new': load(NEWW), 'proof': load(PROOFW), 'more': load(os.path.join(os.path.dirname(os.path.abspath(NEWW)), 'more.wav'))}   # more.wav beside NEW.wav (21 Dec 2026)
 
 
 def quietest(x, a, b):
@@ -33,6 +33,7 @@ def quietest(x, a, b):
 
 # every paragraph of each take, in take order, with its first and last word's take times
 spans = {'new': [(p['id'], p['words'][0]['src'][0], p['words'][-1]['src'][1]) for p in paras if p['take'] == 'new'],
+         'more': [(p['id'], p['words'][0]['src'][0], p['words'][-1]['src'][1]) for p in paras if p['take'] == 'more'],
          'proof': [(p['id'], p['words'][0]['src'][0], p['words'][-1]['src'][1]) for p in proof_tl()['paras']]}
 cut = {}
 for take, sp in spans.items():

@@ -87,6 +87,9 @@ def base(mod=None):
         mod.VIDEOS.clear(); mod.VIDEOS.update(keep)
     s = rsub(s, r'<script type="application/ld\+json">.*?</script>\n?', '', flags=re.S)
     s = rsub(s, r'<p class="vids">.*?</p>', '', 1)                        # the video pages are MTG's own: a copy is one page
+    # the menu's first tile opens MTG's video dashboard on his page; on a copy it plays the explainer, as it did before 21 Dec 2026
+    s = sub(s, '<a class="dt" href="/parity/videos/" style="--i:0">', '<button class="dt" type="button" data-watch style="--i:0">', 1)
+    s = rsub(s, r'(<button class="dt" type="button" data-watch style="--i:0">.*?<span>)Watch The Videos(</span>)</a>', r'\1Watch The Video\2</button>', 1, flags=re.S)
     s = sub(s, ' <a href="https://www.musathegiant.com/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>', '', 1)
     for a, b in [("MTG&#x27;s step-by-step video shows every tap.", "The step-by-step video shows every tap."),
                  ("MTG's step-by-step video shows every tap.", "The step-by-step video shows every tap.")]:

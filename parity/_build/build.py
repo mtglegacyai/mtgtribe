@@ -501,11 +501,13 @@ def page():
     growth = ''.join(f'<div class="gt"><b>{x}</b><p>{t}</p><span>{d}</span></div>' for x, t, d in GROWTH)
     story = ''.join(f'<li class="past"><span class="dot" aria-hidden="true"></span><p class="when">{w}</p><p class="what">{t}</p><p class="how">{h}</p></li>' for w, t, h in STORY)
     tape = ''.join(f'<span class="tk"><b>{n}</b><em>{p}</em><i class="{d}">{"&#9650;" if d == "up" else "&#9660;"}{c}</i></span>' for n, p, d, c in TAPE)
-    tiles = [('play', 'Watch The Video', 'type="button" data-watch'), ('scale', 'How It Works', 'href="#how"'), ('zap', 'Not Crypto Trading', 'href="#diff"'),
+    tiles = [('play', 'Watch The Videos', 'href="/parity/videos/"'), ('scale', 'How It Works', 'href="#how"'), ('zap', 'Not Crypto Trading', 'href="#diff"'),
              ('clock', 'Why Now', 'href="#now"'), ('steps', '3 Simple Steps', 'href="#start"'), ('file', 'The Terms', 'href="#terms"'),
              ('shield', 'Secure With 2FA', 'type="button" data-play="twofa"'), ('receipt', 'Proof Of Payment', 'type="button" data-play="proof"'),
              ('calendar', 'Timing Is Everything', 'href="#timing"'), ('net', 'Comp Plan', 'href="#plan"'), ('coins', 'Who Earns Commissions', 'href="#eligible"'),
              ('help', 'Quick Answers', 'href="#faq"')]
+    # MTG, 21 Dec 2026: "The pull-down menu has a button that says 'Watch the video' I want that button to link to a clean video dashboard":
+    # the first tile opens the dashboard, mtgtribe.com/parity/videos/ (watch.py). The client copies keep playing the explainer (copykit.py).
     def tile(i, icon, label, attrs):
         tag = 'button' if attrs.startswith('type=') else 'a'
         return f'<{tag} class="dt" {attrs} style="--i:{i}">{ic(icon)}<span>{label}</span></{tag}>'

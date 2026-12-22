@@ -26,7 +26,7 @@ const REPO = '/home/user/mtgtribe';
         pop: Object.values(window.MTGV || {}).map(v => v.s), all: Object.values(window.MTGV || {}).every(v => !v.l || v.l.length > 10) }));
       // play one video and see which file the player asks for, and that it starts
       const btn = await pg.$('.vplay'); await btn.scrollIntoViewIfNeeded(); await btn.click();
-      let v = null; for (let i = 0; i < 60 && !v; i++) { await pg.waitForTimeout(250); v = await pg.evaluate(() => { const x = document.querySelector('video'); return x && x.readyState >= 2 ? { src: x.currentSrc, w: x.videoWidth, h: x.videoHeight, t: x.currentTime, paused: x.paused } : null; }); }
+      let v = null; for (let i = 0; i < 60 && !v; i++) { await pg.waitForTimeout(250); v = await pg.evaluate(() => { const x = document.querySelector('video:not(.sky video)'); return x && x.readyState >= 2 ? { src: x.currentSrc, w: x.videoWidth, h: x.videoHeight, t: x.currentTime, paused: x.paused } : null; }); }
       const want = label.startsWith('fast') ? false : true;
       const played = v ? v.src.split('/').pop() : 'NO VIDEO';
       const isLite = /-lite\.mp4/.test(played);

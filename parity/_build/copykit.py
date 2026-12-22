@@ -233,7 +233,7 @@ def og(c, out_path, label):
         covers.PHOTO = 'file://' + os.path.abspath(c['photo'])
     else:
         o = sub(o, '<div style="width:100%;height:100%;border-radius:50%;background:url(PHOTO) center/cover"></div>',
-                '<div style="width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:#0b2230;color:#ffe08a;'
+                '<div style="width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:#0e1b30;color:#ffe08a;'
                 f'font-weight:800;font-size:56px">{html.escape(c["name"][0].upper())}</div>', 1)
     im = covers.shoot(o, 1200, 630, 1)
     for q in (88, 84, 80, 76):
@@ -250,7 +250,7 @@ def photo(c, out_path):
 
 def manifest(out_path, prefix):
     json.dump({'name': 'Parity Arbitrage', 'short_name': 'Parity', 'description': 'Same event. Two prices. Parity finds the gap.',
-               'start_url': './?app=1', 'scope': './', 'display': 'standalone', 'background_color': '#06141b', 'theme_color': '#071821',
+               'start_url': './?app=1', 'scope': './', 'display': 'standalone', 'background_color': '#08111e', 'theme_color': '#040b17',
                'icons': [{'src': prefix + 'img/app-192.png', 'sizes': '192x192', 'type': 'image/png'},
                          {'src': prefix + 'img/app-512.png', 'sizes': '512x512', 'type': 'image/png'},
                          {'src': prefix + 'img/app-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]},

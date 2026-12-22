@@ -7,8 +7,8 @@
  "scope": "/parity/",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#071821",
- "theme_color": "#071821",
+ "background_color": "#040b17",
+ "theme_color": "#040b17",
  "icons": [
   {
    "src": "/parity/img/app-192.png",

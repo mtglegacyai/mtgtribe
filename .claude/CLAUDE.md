@@ -599,6 +599,22 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   23 Dec 2026); each goes through mtg-skill-library's intake (find the real source, read it, judge it; nothing third-party runs or gets connected before he
   has seen what it does and said yes). Then the redesign as a private preview, never straight to live. Open question to him: may big screens get a
   layout of their own (it would replace his one-column rule of 21 Dec 2026)? Until he answers, that rule stands.
+  **Until his skills videos arrive, change nothing on the website** ("don't rush into changing anything ... Just wait for the videos"). He also asked us to suggest
+  skills and ask before installing. Suggested 22 Dec 2026, waiting for his OK: `greensock/gsap-skills` (official, scroll motion), `cloudai-x/threejs-skills`
+  (community, 3D), Anthropic's `frontend-design` in `anthropics/skills`. Already in the library: Impeccable, Marketing Skills, HyperFrames, Stop Slop, Herk Edit Kit.
+  **His goal:** qualify for the Parity Panama Leaders Summit (22 to 24 Jan 2027) and be at the launch. **The qualification rules are not in our files**: ask him for them,
+  never guess. **Voices:** his V3 voice stays on his step-by-step tutorials ("I want people to get used to my voice and my brand"); Leo may be replaced, by a
+  female voice too. Our advice: the same short video in two voices, compared on real watch time, before changing the series.
+  **The page keeps its labels** (Invited By MTG at the top; "independent Parity member, not Parity's official website" in the footer): it should be as good as an
+  official site, never pass for one ("it will be clear from the top ... that this is my affiliate website").
+- **Promo videos and flyers are curiosity teasers from now on (MTG, 22 Dec 2026: "avoid naming the company and the product on the promo videos ... curiosity
+  driven ... tease them ... to connect with me directly, so that I can send them the information"; for Parity "and maybe even other systems, unless if I say
+  otherwise"):** no company or product name, no "prediction market", no numbers of any kind (members, profits), no profit claims. The call to action is to
+  message MTG (WhatsApp), his avatar included; he then sends the website. For promos this replaces the address on the end card. Explainers and tutorials still name
+  Parity. **Keep every teaser honest:** true statements only, say it is an opportunity he earns from when people join, and the first reply names Parity and its
+  risk. A teaser is a style, never a way past a platform's rules. **TikTok: nothing for Parity or any referral programme, named or not:** its rules
+  (effective 24 Sep 2026) list multi-level marketing as not allowed, require the commercial content disclosure, and say that when someone dodges
+  enforcement "we may ban all of their accounts, including associated accounts". So @musathegiant stays clear of it.
   **Paid ads:** check each platform's own current policy before making any (Meta, OpenAI and Telegram all restrict financial or crypto ads).
 - **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front

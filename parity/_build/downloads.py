@@ -149,7 +149,7 @@ def write(B, W):
     """Writes parity/downloads/index.html and parity/_build/downloads.json; returns the page's sitemap <url> entry. B is build.py, W is watch.py."""
     esc, ic, a = B.esc, B.ic, B.a
     assert sorted(DL) == sorted(W.SLUG), 'every video of the dashboard has its download, once'
-    css = open(os.path.join(B.HERE, 'parity.css')).read() + W.WCSS + DCSS
+    css = open(os.path.join(B.HERE, 'parity.css')).read() + B.SKY_CSS + W.WCSS + DCSS
     css = B.re.sub(r'/\*.*?\*/', '', css, flags=B.re.S); css = B.re.sub(r'\s*\n\s*', '', css)
     R = f'href="{B.REF}" target="_blank" rel="sponsored noopener"'
     L = f'href="{B.LOGIN}" target="_blank" rel="noopener"'

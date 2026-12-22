@@ -11,7 +11,7 @@ make this page too big or too long ... that orbiting thing ... and then that web
 So: the hero is one screen (headline, one line, Parity's 2:18 explainer in the laptop, the gold Join button to REF, the $1,000 minimum
 right under it, WhatsApp MTG), then four short parts: how the gap works (drawn, from the video's own example), why now (pre-launch,
 the dates), the 3 steps (with the 2FA tutorial in the pop-up phone), quick answers, and one last call to action. No pictures on the
-page apart from the video's cover. The sky is the PRENET page's, in Parity's colours (sky.js).
+page apart from the video's cover. The background is the one of Parity's own sign-in screen (sky.js, SKY).
 
 Honest, and calm (MTG's rules): no returns, rates or ROI figures (Parity labels its own as internally reported and unverified), no
 income promises; Parity's figures are named as Parity's; the risk lives in one FAQ answer and one footer line.
@@ -19,7 +19,6 @@ income promises; Parity's figures are named as Parity's; the risk lives in one F
 Videos: parity/media/ (kept in the repo, left out of the website by _config.yml) play from https://media.mtgtribe.com/parity/media/
 (R2 bucket mtgtribe-media): run `python3 tools/media/r2media.py sync` after a video changes. Covers: tools/parity/covers.py.
 No em or en dashes anywhere."""
-import theme
 import hashlib, html, json, os, re, subprocess, sys, tempfile, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -619,12 +618,18 @@ FAQ_ORDER = ['What is Parity Arbitrage?', 'How much do I need to start?', 'Is Pa
 assert sorted(FAQ_ORDER) == sorted(q for q, _ in FAQ), 'every question in FAQ_ORDER once'
 FAQ.sort(key=lambda qa: FAQ_ORDER.index(qa[0]))
 
+# the moving background behind every Parity page (tools/parity/theme/README.md): the still first, the clip after the page has loaded (sky.js)
+SKY = ('<div class="sky" aria-hidden="true"><video muted loop playsinline preload="none" disableremoteplayback '
+       f'poster="{a("/parity/img/parity-background.webp")}" data-src="{a("/parity/img/parity-background.mp4")}"></video></div>')
+def sky_js(): return minjs(open(os.path.join(HERE, 'sky.js')).read())
+NAVY = '#040b17'                                                  # its top edge: the phone's own bar around the page
+
+
 def page(readable=False):
     css = open(os.path.join(HERE, 'parity.css')).read()
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S); css = re.sub(r'\s*\n\s*', '', css)
     js = open(os.path.join(HERE, 'parity.js')).read()
     sky = open(os.path.join(HERE, 'sky.js')).read()
-    if theme.ON: sky = theme.script()          # PARITY_THEME: the sign-in background instead of the drawn sky (theme.py)
     if not readable: js, sky = minjs(js), minjs(sky)
     R = f'href="{REF}" target="_blank" rel="sponsored noopener"'                   # MTG, 15 Dec 2026: Join and Log In always open in a new tab
     L = f'href="{LOGIN}" target="_blank" rel="noopener"'
@@ -698,7 +703,7 @@ def page(readable=False):
                   + (f' <a class="inl" {L}>{ic("login")}Log In To Parity{NT}</a>' if q.startswith('I already') else '')
                   + '</p></details>' for q, ans in FAQ)
     body = f'''<a class="skip" href="#top">Skip to the page</a>
-<div class="sky" aria-hidden="true"><canvas></canvas></div>
+{SKY}
 {SPRITE}
 <div class="appbar" id="appbar">
 <header class="top">
@@ -935,7 +940,7 @@ def page(readable=False):
 <meta name="author" content="MTG">
 <link rel="canonical" href="{URL}">
 <link rel="alternate" hreflang="en" href="{URL}"><link rel="alternate" hreflang="x-default" href="{URL}">
-<meta name="theme-color" content="#071821">
+<meta name="theme-color" content="{NAVY}">
 <link rel="manifest" href="/parity/manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1068,7 +1073,6 @@ def update_sitemap(watch_entries=()):
 
 if __name__ == '__main__':
     out = page()
-    if theme.ON: out = theme.apply(out)
     bad = [c for c in ('\u2014', '\u2013') if c in out]
     if bad: sys.exit('em or en dash found in the page: ' + repr(bad))
     open(os.path.join(REPO, 'parity', 'index.html'), 'w').write(out)

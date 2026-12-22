@@ -281,7 +281,7 @@ def write_all(B):
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="author" content="MTG">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#071821">
+<meta name="theme-color" content="{B.NAVY}">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="{"video.other" if "/videos/" in url and url != HUB else "website"}"><meta property="og:site_name" content="MTG TRIBE"><meta property="og:locale" content="en_GB">
 <meta property="og:title" content="{esc(ogt)}">
@@ -302,6 +302,7 @@ def write_all(B):
 <style>@font-face{{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url({a('/prenet/fonts/manrope-latin.woff2')}) format('woff2')}}{css}</style>
 </head>
 <body>
+{B.SKY}
 <a class="skip" href="#main">Skip to the page</a>
 {B.SPRITE}
 <div class="appbar"><header class="top">
@@ -389,7 +390,7 @@ def write_all(B):
                + km + jdcard + join + tx + sec + '<h2>More Parity Arbitrage Videos</h2>' + more(k)
                + f'<a class="back" href="/parity/videos/">{ic("play")}All Parity Arbitrage videos</a>' + foot + sheet
                + f'\n<script>window.MTGV={json.dumps(mtgv, separators=(",", ":"))};{B.SLOW_JS}</script>\n<script src="{a("/assets/tribe/mtg-player.js")}" defer></script>'
-               + f'\n<script>{SEEK}{B.UD_JS}</script>\n<script src="{a("/assets/video-return.js")}" defer></script>' + tail(ld) + '\n</body>\n</html>\n')
+               + f'\n<script>{SEEK}{B.UD_JS}{B.sky_js()}</script>\n<script src="{a("/assets/video-return.js")}" defer></script>' + tail(ld) + '\n</body>\n</html>\n')
         out[SLUG[k]] = doc
         x = lambda s: html.escape(s, quote=False)
         entries.append(f'<url><loc>{url}</loc><lastmod>{B.MODIFIED}</lastmod><image:image><image:loc>{B.SITE}{c1280}</image:loc><image:title>{x(P["h1"])}</image:title></image:image>'
@@ -481,7 +482,7 @@ def write_all(B):
                + f'<a class="back" href="/parity/downloads/">{ic("download")}Download the videos to keep or share</a>'
                + f'<a class="back" href="/parity/">{ic("arrow")}Back to the full Parity Arbitrage page</a>' + foot + sheet
                + f'\n<script>window.MTGV={json.dumps(dv, separators=(",", ":"))};{B.SLOW_JS}</script>\n<script src="{a("/assets/tribe/mtg-player.js")}" defer></script>'
-               + f'\n<script>{dash_js}{B.UD_JS}</script>\n<script src="{a("/assets/video-return.js")}" defer></script>' + tail(hub_ld) + '\n</body>\n</html>\n')
+               + f'\n<script>{dash_js}{B.UD_JS}{B.sky_js()}</script>\n<script src="{a("/assets/video-return.js")}" defer></script>' + tail(hub_ld) + '\n</body>\n</html>\n')
     x = lambda s: html.escape(s, quote=False)
     entries.insert(0, f'<url><loc>{HUB}</loc><lastmod>{B.MODIFIED}</lastmod><image:image><image:loc>{B.SITE}/parity/img/{ART["hub"]["og_file"]}</image:loc>'
                       f'<image:title>Parity Arbitrage videos</image:title></image:image></url>')

@@ -1,9 +1,0 @@
-/* the Living Market (theme.py, tools/parity/theme/market.py): the first frame is the picture behind the page, the clip fades in over it */
-.sky{background:#040b17 url(BASE/market-wide.webp) 50% 0/cover no-repeat}
-.sky:before{display:block;background:radial-gradient(560px 190px at 50% 120px,rgba(4,11,23,.72) 0,rgba(4,11,23,.5) 55%,transparent 100%),linear-gradient(180deg,rgba(4,11,23,.4) 0,rgba(4,11,23,.08) 40%,rgba(4,11,23,.42) 100%);
-  -webkit-mask-image:none;mask-image:none;z-index:1}
-.sky video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0;transition:opacity 1.2s}
-.sky video.on{opacity:1}
-.tag{background:#0b1526}
-@media (max-aspect-ratio:1/1){.sky{background-image:url(BASE/market-tall.webp)}
-.sky:before{background:radial-gradient(78% 40% at 40% 26%,rgba(4,11,23,.62) 0,rgba(4,11,23,.5) 60%,transparent 100%),linear-gradient(180deg,rgba(4,11,23,.35) 0,rgba(4,11,23,.1) 45%,rgba(4,11,23,.45) 100%)}}

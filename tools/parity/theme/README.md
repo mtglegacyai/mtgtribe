@@ -1,34 +1,15 @@
-# The sign-in background for the Parity page (preview, 22 Dec 2026, waiting for MTG's yes or no)
+# The background of the Parity pages (live since 22 Dec 2026)
 
-MTG sent a recording of Parity's own sign-in screen: "use the exact same background ... the same colors, not everything else ...
-show me the preview if it looks better than the current one ... if not then we'll drop it."
+MTG sent a recording of Parity's own sign-in screen: "use the exact same background ... the same colors, not everything else"; shown as a
+preview, then: "Put this one live ... the others you created are boring and meaningless."
 
-- Code: `parity/_build/theme.py`, `theme.css`, `theme.js`. Off unless `PARITY_THEME` is set, so the live page is unchanged.
-- `bg.mp4` / `bg.webp`: one 12.76s loop lifted from his recording with `clean.py` (the sign-in words painted out). parity.club refuses
-  automated visits, so the recording is the source (862x800). Original files from Parity would be sharper.
-- Preview: `PARITY_THEME=1 PARITY_COPIES=0 PARITY_THEME_BASE=/parity-theme/ python3 parity/_build/build.py`, copy parity/index.html
-  (set robots to noindex) and the two files into a folder `parity-theme/`, upload with `tools/cf-site/r2patch.py` to bucket
-  `mtgtribe-site`, then `git checkout` the built files. Link: https://preview.mtgtribe.com/parity-theme/ (the next standby sync removes it).
-- **Yes:** copy the two files to `parity/img/theme/`, make the theme the default in theme.py, carry the colours to the video pages,
-  downloads page and client copies, run the checks, publish. **No:** delete this folder and the three theme files.
-
-## The third look, "The Gap" (22 Dec 2026)
-
-MTG: "I am undecided between these two themes ... do you think that you can do 10 times better than both themes?" `PARITY_THEME=gap`
-(`theme-gap.js`, `theme-gap.css`): the sign-in screen's navy with a background that acts out the headline, drawn in code. Platform A and
-Platform B, two price streams between them, a scanning light, the gap locks in gold (YES 41c, NO 55c, THE GAP 4c), then it closes; it
-alternates sides every 7 seconds. On a phone it runs level under the top bar. Same manners as sky.js (still for reduced motion and Data
-Saver, rests while scrolling); measured on a phone screen it costs about the same as the live page's sky. No artwork of Parity's in it.
-Preview: https://preview.mtgtribe.com/parity-gap/ (build with `PARITY_THEME=gap PARITY_COPIES=0`, then as above).
-
-## The fourth look, "The Living Market" (22 Dec 2026)
-
-MTG on The Gap: "not amazing at all ... give it another best shot"; on this one: "What is the idea or the meaning behind it?" (his headline as a
-place: two markets, one higher than the other, gold light in the gap), then "Finish moving version". A real 3D scene, made from scratch with
-Blender (`pip install bpy`), no HeyGen credits, nothing of Parity's website in it. `PARITY_THEME=market` (`theme-market.css`, `theme-market.js`).
-- `market.py wide|tall OUT 0 239 3 10 .8` renders 80 frames each (about 20 to 25 s a frame on 2 threads); `loop.sh OUT NAME 33` makes the pictures in between
-  (`smooth.py`), the glow (`bloom.py`) and a 10 second loop that closes. Laptop: the river crosses behind the video. Phone: it runs along the
-  right edge, clear of the words.
-- The first frame shows at once; the clip loads after the page, never on 2G, 3G, Data Saver or reduced motion, and rests while a video plays, when
-  the tab is hidden and, on phones, below the top of the page. The browser does about a third less work than with the live page's drawn sky.
-- Preview: https://preview.mtgtribe.com/parity-market/ (the next standby sync removes it). Checked in Chrome only.
+- **Where:** the main page, the video dashboard, every video page, the downloads page, and every client copy (hosted and standalone).
+- **Files:** `parity/img/parity-background.mp4` (0.35 MB, a 12.76 s loop, no sound) and `.webp` (12 KB, the still that shows first). `bg.mp4` and
+  `bg.webp` here are the same. The loop was lifted from his recording with `clean.py` (the sign-in words painted out); parity.club refuses automated
+  visits, so the recording is the source (862x800). A clean file from Parity would be sharper: replace the two files under the same names, rebuild.
+- **Code:** `SKY` and `NAVY` in `parity/_build/build.py`, `sky.js`, `.sky` in `parity.css`. The page's old slate-teal became the sign-in screen's
+  navy everywhere in parity.css.
+- **Manners:** the still first; the clip loads after the page has, never on 2G, 3G or Data Saver (where the browser says so) or with reduced
+  motion; it rests while any other video on the page plays and while the tab is hidden. It never counts as a playing video for the bottom bar (parity.js).
+- **Tried and dropped the same day:** "The Gap" (lines drawn in code) and "The Living Market" (a 3D scene): MTG found them "boring and meaningless".
+  Do not bring them back.

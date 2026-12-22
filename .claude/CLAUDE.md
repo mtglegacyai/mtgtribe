@@ -211,7 +211,7 @@ MTG joined Parity (Parity Arbitrage, parity.club, prediction market arbitrage, p
 mtgtribe.com/prenet ... very, very compelling because I'll be promoting it on ClickBaitPays ... put it live already". **Live since 15 Dec 2026.**
 His invitation link (every Join button, `rel="sponsored noopener"`): https://parity.club/join?ref=64A37BC04B7F. Parity joins by personal invitation.
 - Built by `parity/_build/build.py` (words, FAQ, structured data, sitemap entry; its opening comment has the rules), `parity.css`, `parity.js`,
-  `sky.js` (the PRENET sky in Parity's navy, gold and teal: MTG asked for "that orbiting thing ... and then that web thing ... in the colors of Parity").
+  `sky.js` (until 22 Dec 2026 the PRENET sky in Parity's navy, gold and teal: MTG asked for "that orbiting thing ... and then that web thing ... in the colors of Parity").
   `PARITY_LOCAL=1` builds a copy that plays the videos from the repo, for local checks only; build without it before publishing.
 - MTG's rules for this page: hero above the fold (headline, Parity's 2:18 explainer in the laptop, the gold Join button, **"Minimum To Start: $1,000"**
   right under it: "upfront and crystal clear"), WhatsApp MTG, **no pictures on the page** (his flyers were only for content, logo and colours; the
@@ -578,6 +578,11 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   = PAYS $1.00, the gold THE GAP 4c), "AI that spots price gaps between prediction markets. Not crypto trading.", the gold JOIN PARITY NOW button
   with mtgtribe.com/parity under it, MINIMUM TO START $1,000 bottom left, his face and INVITED BY MTG 👑 bottom right. `OG_T` and `OG_D` in build.py
   say the same in words. Every client copy gets it with their name and photo or initial (`copykit.og()`: keep its markers, noted above `OG`).
+- **The background is Parity's own sign-in screen (MTG, 22 Dec 2026, with a recording of it: "the exact same background ... and the same colors", then
+  "Put this one live ... the others you created are boring and meaningless"; live the same day):** its moving picture behind every Parity page (the
+  main page, the video dashboard and pages, downloads, every client copy) and its dark navy in place of the old slate-teal and the drawn globe.
+  `SKY` and `NAVY` in build.py, `sky.js`, `parity/img/parity-background.{mp4,webp}`; how it behaves: `tools/parity/theme/README.md`. Two ideas of
+  ours, "The Gap" and "The Living Market", were dropped: never bring them back. Lesson: when he shows the exact look he wants, give him that look.
 - **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,

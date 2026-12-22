@@ -19,7 +19,7 @@ h1,h2,h3{color:var(--ink);margin:0}p{margin:0 0 12px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .brand img{border-radius:50%;box-shadow:0 0 0 2px var(--lg)}
 .brand b{display:block;font:400 20px/1 var(--d);letter-spacing:.3px;color:var(--ink)}
-.brand small{display:none;font-size:12px;color:var(--muted);margin-top:4px}
+.brand small{display:none;font-size:12px;line-height:1.2;color:var(--muted);margin-top:3px}
 .live{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
 .live i{width:9px;height:9px;border-radius:50%;background:var(--faint)}
 .live.on i{background:var(--up);box-shadow:0 0 0 0 rgba(70,224,143,.6);animation:pulse 2s infinite}
@@ -33,6 +33,11 @@ h1,h2,h3{color:var(--ink);margin:0}p{margin:0 0 12px}
 .rf svg{width:18px;height:18px}.rf.spin svg{animation:spin .8s linear}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:560px){.live span{display:none}.brand b{font-size:18px}}
+/* the bar stays one line with a phone's larger text, so it never grows over the section buttons (MTG, 22 Dec 2026) */
+.brand img,.ccy,.rf{flex:none}.brand b,.ccy button{white-space:nowrap}
+@media(max-width:560px){.brand .wide{display:none}.ccy button{padding:7px 9px}}
+@media(max-width:360px){.bar,.brand{gap:7px}.brand b{font-size:15px}.ccy button{padding:7px 6px;font-size:12px}}
+@media(max-width:340px){.brand img{width:30px;height:30px}.brand b{font-size:14px}.ccy button{padding:7px 4px}.rf{width:36px;height:36px}}
 @media(min-width:760px){.brand small{display:block}}
 
 .tabs{position:sticky;top:61px;z-index:19;display:flex;gap:6px;overflow-x:auto;padding:10px var(--gut);background:rgba(5,4,3,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);scrollbar-width:none}

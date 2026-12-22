@@ -25,7 +25,14 @@
 
 /* the road back: two columns on wide screens, each row opens its card */
 .rungs{display:grid}
-@media(min-width:900px){.rungs{grid-template-columns:1fr 1fr;column-gap:44px}.rungs .rung:nth-child(2){border-top:0}.road .axis{display:none}}
+/* how to read the bars, above the list (MTG, 22 Dec 2026: the old 0% 25% 50% 75% Peak marks ran together on his phone) */
+.rkey{display:flex;flex-wrap:wrap;gap:4px 18px;margin:2px 0 8px;font-size:14px;color:var(--body)}
+.rkey span{display:inline-flex;align-items:center;gap:6px}.rkey b{color:var(--ink)}
+.rkey .kd{display:block;box-sizing:border-box;width:14px;height:14px;border-radius:50%;background:var(--ink);border:3px solid var(--gold);flex:none}
+.rkey .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a black logo gets a light disc behind it */
+img.dk{background:#f4ead6}
+@media(min-width:900px){.rungs{grid-template-columns:1fr 1fr;column-gap:44px}.rungs .rung:nth-child(2){border-top:0}}
 a.rung{text-decoration:none;color:inherit;border-radius:12px}
 a.rung:hover{background:rgba(242,173,60,.07)}
 .road .track,.dotr .track{background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 calc(25% - 1px),rgba(255,255,255,.16) calc(25% - 1px) 25%)}
@@ -114,7 +121,7 @@ a.rung:hover{background:rgba(242,173,60,.07)}
 
 /* tokenomics rows: the words get the full width of the card */
 .tok dl>div{grid-template-columns:1fr;gap:1px}
-@media(max-width:560px){.rung{grid-template-columns:90px minmax(0,1fr) 62px;gap:6px 8px;padding:10px 0}.rung .pr{grid-column:1/-1;margin:0;padding-left:26px}.rung .who{letter-spacing:-.02em}.brand .wide{display:none}.ccy button{padding:7px 9px}.rung .who{gap:6px;font-size:14px}.rung .logo,.rung .who img{width:20px;height:20px}
+@media(max-width:560px){.rung{grid-template-columns:minmax(90px,max-content) minmax(0,1fr) minmax(62px,max-content);gap:6px 8px;padding:10px 0}.rung .pr{grid-column:1/-1;margin:0;padding-left:26px}.rung .who{letter-spacing:-.02em}.brand .wide{display:none}.ccy button{padding:7px 9px}.rung .who{gap:6px;font-size:14px}.rung .logo,.rung .who img{width:20px;height:20px}
 .dotr{grid-template-columns:52px minmax(0,1fr) 72px;gap:4px 10px}.dotr .x{font-size:17px}.tools{gap:10px}.tools .seg>span{width:100%}}
 @media(max-width:360px){.bar{gap:7px}.brand{gap:7px}.brand b{font-size:15px}.ccy button{padding:7px 6px;font-size:12px}}
 @media(max-width:340px){.brand img{width:30px;height:30px}.rf{width:36px;height:36px}.card{padding:16px}}

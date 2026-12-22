@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=block" rel="stylesheet">
+<style>
+@font-face{font-family:'Anton';src:url(../Anton-Regular.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:'Manrope',sans-serif;color:#fff;position:relative;background:#031612}
+/* Zola, face around y 1010 */
+.ph{position:absolute;left:-378px;top:200px;width:1800px;height:auto;filter:saturate(1.08) contrast(1.04)}
+.shade{position:absolute;inset:0;background:
+ linear-gradient(180deg,#031612 0,#031612 560px,rgba(3,22,18,.9) 720px,rgba(3,22,18,.45) 840px,rgba(3,22,18,0) 950px),
+ linear-gradient(0deg,rgba(3,14,12,.92) 0,rgba(3,14,12,.55) 360px,rgba(3,14,12,0) 620px)}
+.glow{position:absolute;left:140px;top:120px;width:800px;height:700px;background:radial-gradient(closest-side,rgba(203,251,97,.16),transparent);}
+.pill{position:absolute;left:50%;transform:translateX(-50%);top:200px;display:inline-flex;align-items:center;gap:16px;height:72px;padding:0 32px;border-radius:999px;background:#ff3b5c;font:800 32px/1 'Manrope';letter-spacing:.12em;white-space:nowrap;box-shadow:0 0 50px rgba(255,59,92,.45)}
+.pill i{width:16px;height:16px;border-radius:50%;background:#fff}
+.h{position:absolute;left:0;right:0;top:300px;text-align:center;font:400 178px/.92 'Anton';text-transform:uppercase;font-style:italic;letter-spacing:.005em;white-space:nowrap;
+ filter:drop-shadow(0 6px 0 rgba(0,0,0,.55)) drop-shadow(0 18px 40px rgba(0,0,0,.8))}
+.h span{display:block;padding-right:40px}
+.h .w{background:linear-gradient(180deg,#ffffff,#e9f3f0 60%,#b9cdc7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h .l{font-size:214px;background:linear-gradient(180deg,#f3ffd0,#cbfb61 45%,#8fd12a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 34px rgba(203,251,97,.5))}
+.disc{position:absolute;right:58px;top:52px;width:132px;height:132px;border-radius:50%;padding:6px;background:conic-gradient(from 210deg,#fff1b8,#c99a2e,#f7dd8d,#9c6f1f,#fff1b8);box-shadow:0 0 60px rgba(232,194,90,.5)}
+.disc img{width:100%;height:100%;border-radius:50%;display:block;background:#0b2a23}
+/* the three ways */
+.tri{position:absolute;left:60px;right:60px;top:1420px;display:flex;gap:30px}
+.tri div{flex:1;height:320px;border-radius:40px;background:linear-gradient(180deg,rgba(12,44,40,.96),rgba(4,20,18,.97));border:4px solid #19c4c4;box-shadow:0 0 0 8px rgba(25,196,196,.16),0 30px 70px rgba(0,0,0,.6),0 0 60px rgba(25,196,196,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.tri .n{position:absolute;left:18px;top:18px;width:66px;height:66px;border-radius:50%;background:linear-gradient(180deg,#fff0b8,#ffc23d);color:#3a2600;font:400 44px/66px 'Anton';text-align:center}
+.tri .i{font:400 120px/1.1 'Noto Color Emoji'}
+.tri b{font:400 76px/1 'Anton';text-transform:uppercase;margin-top:10px}
+.tri div:nth-child(2){border-color:#ffd56b;box-shadow:0 0 0 8px rgba(255,213,107,.16),0 30px 70px rgba(0,0,0,.6),0 0 60px rgba(255,213,107,.35);transform:translateY(-26px)}
+.sub{position:absolute;left:0;right:0;top:1790px;text-align:center;font:800 50px/1.2 'Manrope';white-space:nowrap;text-shadow:0 4px 24px rgba(0,0,0,.9)}
+.sub .g{background:linear-gradient(180deg,#fffbe6,#ffe08f 45%,#f0b93f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.em{font-style:normal;font-family:'Noto Color Emoji'}
+</style></head><body>
+<img class="ph" src="zola.jpg" alt="">
+<div class="shade"></div><div class="glow"></div>
+<div class="pill"><i></i>MOVEMINT · EXPLAINED</div>
+<div class="h"><span class="l">3 Ways</span><span class="w">MoveMint</span><span class="w">Rewards You</span></div>
+<div class="tri"><div><span class="n">1</span><span class="i">🪙</span><b>Hold</b></div><div><span class="n">2</span><span class="i">🔗</span><b>Share</b></div><div><span class="n">3</span><span class="i">👟</span><b>Move</b></div></div>
+<div class="sub">Hold, share <span class="g">and move</span> <i class="em">🎁</i></div>
+<div class="disc"><img src="movemint-disc.png" alt=""></div>
+</body></html>

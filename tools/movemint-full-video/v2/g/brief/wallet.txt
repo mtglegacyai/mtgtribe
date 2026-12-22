@@ -1,0 +1,21 @@
+Scene wallet: on screen from 299.86 to 313.71 (13.8 s, edited video time).
+
+Cue times (C.<name> in the scene code; the moment Scott says the word):
+  nowhere: 300.686
+  own: 304.952
+  w: [306.324, 307.352, 308.152]
+  control: 310.895
+  only: 312.838
+
+Chapter title shown ABOVE the card (outside it) during this scene:
+  from 283.28: No More Getting Burned 🔥
+  from 299.94: Your Money Stays In Your Wallet 🔐
+
+What Scott says around it (word@time):
+  lot@298.91 of@299.03 us@299.11 did.@299.22
+  Here,@300.02 you're@300.50 not@300.59 sending@300.69 your@300.99 money@301.22 anywhere.@301.43
+  Your@302.15 friends@302.38 sharing@302.63 this@302.97 with@303.16 you,@303.31 you're@303.96 going@304.21
+  to@304.34 get@304.48 your@304.65 own@304.95 crypto@305.37 wallet,@305.69 Trust@306.32 Wallet,@306.59
+  MetaMask,@307.35 Phantom@308.15 Wallet,@308.48 whatever@309.22 wallet,@309.43 decentralized@309.94 wallet@310.29 that@310.69
+  you@310.89 control,@311.43 only@312.84 you@313.09 control.@313.28
+  And@314.04 you're@314.23

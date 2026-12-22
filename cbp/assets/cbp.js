@@ -408,6 +408,7 @@
         'Name: ' + v('name'), 'Page address: ' + dom() + slugify(v('slug')), 'My ClickBaitPays referral link: ' + v('ref'),
         'My WhatsApp number: ' + v('wa'), 'My WhatsApp group link: ' + (v('group') || 'none yet'),
         'TikTok: ' + (v('tiktok') || '-'), 'Facebook: ' + (v('fb') || '-'), 'YouTube: ' + (v('yt') || '-'),
+        'My other income streams to list: ' + (v('streams') || 'none, leave that part out'),
         'How I would like to pay: ' + (pay ? pay.value : 'to agree on WhatsApp'), 'Notes: ' + (v('notes') || '-')];
       var url = OF.getAttribute('data-wa') + '?text=' + encodeURIComponent(lines.join('\n'));
       var win = w.open(url, '_blank', 'noopener'); if (!win) w.location.href = url;

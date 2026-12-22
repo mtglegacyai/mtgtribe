@@ -1,0 +1,122 @@
+/* Accumulation Radar (mtgtribe.com/accumulation-radar). The look comes from /path-to-1/p1.css, loaded first (MTG, 22 Dec 2026:
+   "lay it out like the Path to $1 page"). This file only holds what that page does not have. No sideways scrolling anywhere. */
+.brand b{white-space:nowrap}.ccy button,.rank{flex:none;white-space:nowrap}
+.logo,.ct img,.rung .who img{flex:none}
+.logo{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#2a2014;color:#ffd98e;font-weight:800}
+.rung .logo{width:24px;height:24px;font-size:12px}
+[hidden]{display:none!important}
+@media(min-width:600px) and (max-width:899px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kpi .v{overflow-wrap:anywhere}
+.fg{height:6px;border-radius:9px;background:linear-gradient(90deg,#ff7a6b,#f2ad3c 50%,#46e08f);position:relative;margin:8px 0 6px}
+.fg i{position:absolute;top:-4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink);border:3px solid #170d02;box-shadow:0 0 0 1px var(--ink);transition:left 1s ease}
+
+/* pill buttons: filters, sorting, ranges */
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.filters button,.seg button{border:1px solid var(--line2);background:none;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;min-height:40px;color:var(--body)}
+.filters button:hover,.seg button:hover{border-color:var(--lg);color:var(--ink)}
+.filters button[aria-pressed=true],.seg button[aria-pressed=true]{background:linear-gradient(180deg,var(--hi),var(--gold));border-color:var(--gold);color:#170d02}
+.tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 16px}
+.tools label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--muted)}
+.tools select{font:800 13px/1 var(--b);color:var(--ink);background:#17110a;border:1px solid var(--line2);border-radius:999px;padding:0 14px;min-height:40px;max-width:100%}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tools .seg>span{font-size:13px;font-weight:800;color:var(--muted);margin-right:2px}
+.tall{margin:0;min-height:40px}
+
+/* the road back: two columns on wide screens, each row opens its card */
+.rungs{display:grid}
+/* a black logo gets a light disc behind it */
+img.dk{background:#f4ead6}
+@media(min-width:900px){.rungs{grid-template-columns:1fr 1fr;column-gap:44px}.rungs .rung:nth-child(2){border-top:0}}
+a.rung{text-decoration:none;color:inherit;border-radius:12px}
+a.rung:hover{background:rgba(242,173,60,.07)}
+.road .track,.dotr .track{background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 calc(25% - 1px),rgba(255,255,255,.16) calc(25% - 1px) 25%)}
+.rung .who,.rung .x{white-space:nowrap}
+
+/* cards */
+@media(min-width:700px) and (max-width:999px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cards{align-items:start}
+.card{scroll-margin-top:130px;gap:13px}
+.card.hit{animation:hit 1.6s ease}
+@keyframes hit{0%,60%{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,173,60,.35)}}
+.tk{font-family:var(--b);font-size:15px;font-weight:800}
+.why{margin:0;font-size:14px}
+.pricerow{flex-wrap:wrap}
+.chart{position:relative}
+.plot{position:relative;height:96px;touch-action:pan-y;cursor:crosshair}
+.plot svg{width:100%;height:100%;display:block;overflow:visible}
+.plot .ln{stroke-width:2;vector-effect:non-scaling-stroke}
+.plot .pk{stroke:var(--hi);stroke-width:1;stroke-dasharray:4 4;vector-effect:non-scaling-stroke;opacity:.7}
+.plot .cx{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.4);pointer-events:none}
+.plot .cd{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--ink);border:2px solid #0c0906;pointer-events:none}
+.plot .tip{position:absolute;top:-6px;transform:translate(-50%,-100%);background:#050403;border:1px solid var(--lg);border-radius:10px;padding:5px 9px;font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;pointer-events:none;z-index:3}
+.plot .tip small{color:var(--muted);font-weight:700}
+.plot .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:13px;color:var(--muted)}
+.cfoot{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin-top:8px}
+.cfoot .seg{gap:4px}
+.cfoot .seg button{padding:4px 11px;min-height:34px;font-size:12px}
+.cnote{font-size:12px;color:var(--muted);font-weight:700}
+.need .n{white-space:nowrap}
+.vs{margin:0;font-size:14px}
+.more1{border-top:1px solid var(--line);padding-top:4px}
+.more1>summary{cursor:pointer;font-weight:800;color:var(--hi);font-size:14px;padding:10px 0;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.more1>summary::-webkit-details-marker{display:none}
+.more1>summary::after{content:"+";font:400 24px/1 var(--d);color:var(--gold)}
+.more1[open]>summary::after{content:"\2212"}
+.more1 .in{display:grid;gap:14px;padding-top:6px}
+.tok dd,.blk li,.warn,.why{overflow-wrap:anywhere}
+
+/* compare: three small tables, one shown at a time, nothing to scroll sideways */
+.cmp{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
+.cmp caption{text-align:left;font-size:14px;color:var(--muted);padding:0 0 10px}
+.cmp th,.cmp td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:right;font-weight:700;overflow-wrap:anywhere}
+.cmp th:first-child,.cmp td:first-child{text-align:left;width:23%}
+.cmp thead th{padding:0;border-bottom:1px solid var(--line2);vertical-align:bottom}
+.cmp thead button{width:100%;border:0;background:none;padding:10px 6px;min-height:44px;font-size:12px;font-weight:800;color:var(--muted);text-align:inherit}
+.cmp thead [aria-sort] button{color:var(--hi)}
+.cmp thead [aria-sort=descending] button::after{content:" \2193"}.cmp thead [aria-sort=ascending] button::after{content:" \2191"}
+.cmp tbody th{color:var(--ink);font-weight:800}
+.cmp tbody th small{display:block;color:var(--muted);font-weight:600;font-size:12px}
+.cmp td small{display:block;color:var(--muted);font-weight:600;font-size:12px}
+.cmp tbody tr:hover{background:rgba(255,255,255,.025)}
+.cmp a{text-decoration:none;color:inherit}
+@media(max-width:560px){.cmp{font-size:13px}.cmp th,.cmp td{padding:10px 3px}.cmp thead button{padding:8px 3px;font-size:11px}.cmp tbody th small{display:none}.cmp th:first-child,.cmp td:first-child{width:19%}}
+
+/* size check: a dot on a scale, each step is 10 times bigger */
+.dotr{display:grid;grid-template-columns:78px minmax(0,1fr) 78px;gap:4px 12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.dotr .who{font-weight:800;color:var(--ink)}
+.dotr .x{text-align:right;font:400 19px/1 var(--d);color:var(--hi)}
+.dotr .vd{grid-column:2/4;font-size:13px;color:var(--muted)}
+.dotr .vd b{color:var(--body)}
+.dotr .track{height:10px;background:rgba(255,255,255,.07)}
+.dotr .mark{position:absolute;top:-5px;bottom:-5px;width:2px;background:rgba(255,255,255,.55)}
+.dotr .mark.g{background:var(--gold)}
+.dotr .dot{width:18px;height:18px;margin:-9px 0 0 -9px;border-width:3px}
+.dotr .dot.big{border-color:var(--dn);box-shadow:0 0 16px rgba(255,122,107,.6)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin:0 0 6px}
+.key i{display:inline-block;width:3px;height:14px;background:rgba(255,255,255,.6);margin-right:7px;vertical-align:-2px}.key i.g{background:var(--gold)}
+.key i.d{width:12px;height:12px;border-radius:50%;background:var(--ink);border:3px solid var(--dn);box-sizing:border-box;vertical-align:-1px}
+.verdict{margin:0 0 14px;padding:14px 16px;border-radius:16px;background:rgba(242,173,60,.08);border:1px solid var(--lg);font-size:16px}
+#sizes{display:grid}
+@media(min-width:900px){#sizes{grid-template-columns:1fr 1fr;column-gap:44px}#sizes .dotr:nth-child(2){border-top:0}}
+#sizes .dotr:first-child{border-top:0}
+
+/* dates */
+.date .src1{font-size:12px;display:inline-block;margin:8px 0 0 8px}
+.kind{display:inline-block;margin:8px 8px 0 0;font-size:12px;font-weight:800;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:3px 9px}
+.date .left+.src1{vertical-align:baseline}
+
+/* the bus */
+.bus svg{width:100%;max-width:230px;height:auto;margin:0 auto;display:block}
+.bus .bd{fill:#b8741a;stroke:none}.bus .rf1{fill:#f2ad3c;stroke:none}.bus .wh{fill:#17110a;stroke:#ffd98e;stroke-width:3}
+.bus .s0{fill:#ffd98e;stroke:none}.bus .s1{fill:none;stroke:#ffd98e;stroke-width:1.6;stroke-dasharray:3 3}
+@media(min-width:760px){.mgrid.wide{grid-template-columns:230px minmax(0,1fr)}}
+.srcs{margin:12px 0 0}.srcs summary{cursor:pointer;font-weight:800;color:var(--hi)}
+.srcs ul{padding-left:18px;font-size:14px;overflow-wrap:anywhere}
+
+/* tokenomics rows: the words get the full width of the card */
+.tok dl>div{grid-template-columns:1fr;gap:1px}
+@media(max-width:560px){.rung{grid-template-columns:minmax(90px,max-content) minmax(0,1fr) minmax(62px,max-content);gap:6px 8px;padding:10px 0}.rung .pr{grid-column:1/-1;margin:0;padding-left:26px}.rung .who{letter-spacing:-.02em}.brand .wide{display:none}.ccy button{padding:7px 9px}.rung .who{gap:6px;font-size:14px}.rung .logo,.rung .who img{width:20px;height:20px}
+.dotr{grid-template-columns:52px minmax(0,1fr) 72px;gap:4px 10px}.dotr .x{font-size:17px}.tools{gap:10px}.tools .seg>span{width:100%}}
+@media(max-width:360px){.bar{gap:7px}.brand{gap:7px}.brand b{font-size:15px}.ccy button{padding:7px 6px;font-size:12px}}
+@media(max-width:340px){.brand img{width:30px;height:30px}.rf{width:36px;height:36px}.card{padding:16px}}

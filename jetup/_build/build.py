@@ -17,3 +17,4 @@ if __name__ == '__main__':
         print('wrote', os.path.relpath(out, os.path.join(os.path.dirname(__file__), '..', '..')), os.path.getsize(out), 'bytes')
     out, n, size = build_index(ROOT, ORDER)   # search the guide (MTG, 7 Nov 2026)
     print('wrote', os.path.relpath(out, ROOT), n, 'entries,', size, 'bytes')
+    sys.path.insert(0, os.path.join(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'), 'tools', 'media')); import rewrite; rewrite.main()   # the videos play from media.mtgtribe.com (4 Dec 2026)

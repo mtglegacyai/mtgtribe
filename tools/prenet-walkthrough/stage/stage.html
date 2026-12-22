@@ -1,0 +1,201 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- PRENET dashboard walkthrough (MTG, 12 Dec 2026): his own recording in a screen card that zooms to each button, gold boxes on the
+     cue words, a step band, word captions, an intro, a recap and his short signature ending. 1920 x 1080. Every element is a function
+     of time: window.R(t). Next to this file: data.js (gen.py), icons.js (from tools/site-tour), fonts/, sc/ (screen.py), the logos. -->
+<style>
+@font-face{font-family:'Anton';src:url(fonts/Anton-Regular.ttf)}
+@font-face{font-family:'Man';font-weight:200 800;src:url(fonts/Manrope.ttf)}
+@font-face{font-family:'Mont';font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow:hidden;background:#050a1e;width:1920px;height:1080px}
+body{position:relative;color:#fff;font-family:'Man','Noto Color Emoji',sans-serif}
+.abs{position:absolute}
+.e{font-family:'Noto Color Emoji';font-weight:400}
+.A{font-family:'Anton','Noto Color Emoji';text-transform:uppercase;letter-spacing:1px;line-height:1}
+.gold{background:linear-gradient(180deg,#fff6cf,#ffd955 42%,#f5b60f);-webkit-background-clip:text;background-clip:text;color:transparent}
+#bg{position:absolute;inset:0;background:radial-gradient(55% 50% at 88% 0%,rgba(47,107,255,.40),transparent 70%),radial-gradient(50% 45% at 0% 100%,rgba(255,122,0,.20),transparent 70%),linear-gradient(180deg,#081236 0%,#0a1440 50%,#050a1e 100%)}
+/* header */
+#hdr{position:absolute;left:88px;right:88px;top:22px;height:84px;display:flex;align-items:center;gap:22px}
+#plogo{height:46px}
+#step{display:flex;align-items:center;gap:18px;margin-left:26px;padding-left:28px;border-left:2px solid rgba(255,255,255,.18);height:60px}
+#sn{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font:400 30px 'Anton';color:#1b1300;background:radial-gradient(circle at 35% 30%,#fff6cf,#ffd955 45%,#f5b60f);box-shadow:0 0 24px rgba(245,192,42,.55)}
+#st{font:900 44px/1 'Mont';white-space:nowrap}
+#hpill{margin-left:auto;display:flex;align-items:center;gap:12px;padding:10px 22px;border-radius:999px;border:2px solid rgba(245,192,42,.7);background:rgba(8,14,40,.75);font:800 28px 'Man';color:#ffe29a}
+#hpill i{width:12px;height:12px;border-radius:50%;background:#f5c02a;box-shadow:0 0 12px #f5c02a}
+/* the screen */
+#scw{position:absolute;left:88px;top:126px;width:1744px;height:796px;border-radius:22px;overflow:hidden;background:#000;
+  box-shadow:0 0 0 3px rgba(245,192,42,.55),0 0 0 9px rgba(10,18,52,.9),0 30px 80px rgba(0,0,0,.6)}
+#sc{position:absolute;inset:0;width:1744px;height:796px}
+#dim{position:absolute;inset:0;background:rgba(5,10,30,.80);opacity:0}
+.hl{position:absolute;border:5px solid #ffd955;border-radius:14px;box-shadow:0 0 0 4px rgba(5,10,30,.55),0 0 34px rgba(255,217,85,.75),inset 0 0 24px rgba(255,217,85,.25);opacity:0}
+/* captions */
+#cap{position:absolute;left:100px;right:100px;top:938px;height:120px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:18px;row-gap:4px;text-align:center}
+#cap span{font:900 52px/1.1 'Mont';color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.55),0 8px 24px rgba(0,0,0,.6);display:inline-block}
+#cap span.on{color:#ffd955}
+#cap span.f{opacity:.55}
+/* scene layers, inside the screen box */
+.sc2{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.chip{display:inline-flex;align-items:center;gap:14px;padding:14px 30px;border-radius:999px;background:rgba(10,18,52,.92);border:2px solid rgba(160,205,255,.35);font:800 38px 'Man';white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.pill{display:inline-flex;align-items:center;gap:18px;padding:20px 46px 24px;border-radius:999px;background:linear-gradient(180deg,#ffe58a,#f5b60f);color:#1b1300;font:900 64px 'Mont';box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 60px rgba(255,217,85,.45)}
+.pill .ic{width:60px;height:60px}
+.row{display:flex;align-items:center;gap:22px;font:800 46px 'Man';margin:10px 0;opacity:0;text-align:left;white-space:nowrap}
+.tick{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff6cf,#ffd955 45%,#f5b60f);color:#1b1300;flex:none}
+.tick .ic{width:34px;height:34px;stroke-width:3.2}
+.ic{width:1em;height:1em}
+.emo{position:absolute;font-size:120px;opacity:0;filter:drop-shadow(0 10px 20px rgba(0,0,0,.6))}
+#intro .t1{font-size:150px;margin-top:22px}
+#intro .t2{font:900 64px 'Mont';margin-top:20px}
+#intro .by{margin-top:38px}
+#intro img{height:86px}
+#outl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding-left:500px}
+#outl h3,#recap h3{font:400 76px 'Anton';letter-spacing:2px;margin-bottom:24px;text-transform:uppercase}
+#recap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding-left:480px}
+#login .card{width:900px;padding:46px 56px;border-radius:28px;background:rgba(10,18,52,.95);border:2px solid rgba(160,205,255,.3);box-shadow:0 30px 80px rgba(0,0,0,.6);text-align:left}
+#login .url{display:flex;align-items:center;gap:18px;padding:18px 26px;border-radius:16px;background:#050a1e;border:2px solid rgba(245,192,42,.6);font:800 46px 'Man';color:#ffe29a}
+#login .fld{margin-top:22px;padding:18px 26px;border-radius:14px;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.12);font:700 34px 'Man';color:#a3bcdf;opacity:0}
+#login .btn{margin-top:26px;padding:20px;border-radius:14px;text-align:center;background:linear-gradient(180deg,#ffb347,#ff7a00);font:900 38px 'Mont';color:#fff;opacity:0}
+#cta2{position:absolute;left:0;right:0;bottom:54px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.big{font:400 120px/1.04 'Anton';text-transform:uppercase;letter-spacing:2px}
+/* end card */
+#end{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(55% 50% at 50% 30%,rgba(47,107,255,.35),transparent 70%),linear-gradient(180deg,#081236,#050a1e)}
+#end .lg{display:flex;align-items:center;gap:40px}#end .lg img{height:96px}
+#end .sig{font:800 40px/1.35 'Man';margin-top:34px}
+#end .slo{font:900 58px 'Mont';margin-top:18px}
+#end .pills{display:flex;gap:26px;margin-top:34px}
+#end .pills .pill{font-size:46px;padding:16px 36px 18px}
+#end .soc{display:flex;gap:26px;margin-top:34px;font:800 30px 'Man';color:#d6e4ff}
+#end .soc span{display:flex;align-items:center;gap:10px;padding:10px 20px;border-radius:999px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.18)}
+#end .soc .ic{width:34px;height:34px}
+#end .nfa{margin-top:26px;font:700 24px 'Man';color:#8ea2c8}
+</style></head><body>
+<div id="bg"></div>
+<div id="hdr"><img id="plogo" src="prenet-logo.webp" alt="">
+  <div id="step"><div id="sn">1</div><div id="st">Log In</div></div>
+  <div id="hpill"><i></i>mtgtribe.com/prenet</div></div>
+<div id="scw">
+  <img id="sc" src="sc/f00000.jpg" alt="">
+  <div id="hls"></div>
+  <div id="dim"></div>
+  <div class="sc2" id="intro"><img src="prenet-logo.webp" alt="">
+    <div class="A t1 gold">Your PRENET Dashboard</div><div class="t2">Click By Click</div>
+    <div class="by chip"><img src="mtg-tribe-logo.webp" style="height:52px;border-radius:50%" alt="">With MTG 👑 | Your Digital Architect</div></div>
+  <div class="sc2" id="welc"><div class="e" style="font-size:150px">🎉</div><div class="A big gold" style="margin-top:20px">Congratulations!</div>
+    <div class="t2" style="font:800 50px 'Man';margin-top:22px">You took the most important step</div></div>
+  <div class="sc2" id="outline"><div id="outl"><h3 class="gold">In this video</h3></div></div>
+  <div class="sc2" id="login"><div class="card"><div class="url"><svg data-i="lock" class="ic"></svg><span id="ltxt"></span></div>
+    <div class="fld" id="lf1">✉️  Your email address</div><div class="fld" id="lf2">🔑  Your password</div><div class="btn" id="lb">Log In</div></div></div>
+  <div class="sc2" id="recap2"><div id="recap"><h3 class="gold">You learned where to find</h3></div></div>
+  <div class="sc2" id="cta" style="opacity:0"><div id="cta2"><div class="chip" id="ctaq">Not registered yet? <b style="color:#ffd955">Claim your free place</b></div>
+    <div class="pill" id="ctap"><svg data-i="arrow-right" class="ic"></svg>mtgtribe.com/prenet</div>
+    <div class="chip" id="ctaf" style="font-size:32px">Invited by someone else? Use their link</div></div></div>
+  <div class="sc2" id="grp"><svg data-i="whatsapp" class="ic" style="width:150px;height:150px;color:#25d366"></svg>
+    <div class="A big" style="margin-top:20px">Got Questions?</div>
+    <div class="pill" id="grpp" style="margin-top:30px"><svg data-i="whatsapp" class="ic"></svg>mtgtribe.com/group</div>
+    <div class="chip" id="grpc" style="margin-top:26px;font-size:34px">📅 Daily live presentations: links shared there</div></div>
+  <div class="sc2" id="teach"><svg data-i="share-2" class="ic" style="width:120px;height:120px;color:#ffd955"></svg>
+    <div class="A big" style="margin-top:26px">We Learn Best</div><div class="A big gold" id="teach2">When We Teach Others</div></div>
+  <div class="sc2" id="pays"><div class="A big">It Pays To</div><div class="A big gold">Pay Attention</div><div class="A big" id="pays2">&amp; Take <span class="gold">Action</span> 💪</div></div>
+  <div class="sc2" id="nfa"><svg data-i="shield-check" class="ic" style="width:130px;height:130px;color:#7fd3ff"></svg>
+    <div class="A big" style="font-size:96px;margin-top:24px">Education, Not Financial Advice</div>
+    <div class="chip" style="margin-top:26px">Always do your own research</div></div>
+  <div class="sc2" id="bye"><div class="A big gold" style="font-size:150px">Thank You 🙏</div><div class="A big" id="bye2" style="margin-top:26px">You Are The Best ✨</div></div>
+  <div class="emo e" id="em"></div>
+</div>
+<div id="cap"></div>
+<div id="end"><div class="lg"><img src="prenet-logo.webp" alt=""><img src="mtg-tribe-logo.webp" style="border-radius:50%" alt=""></div>
+  <div class="sig">Crypto-Regards,<br>MTG 👑 | Your Digital Architect</div>
+  <div class="slo gold">Let's Get This Crypto! 💪</div>
+  <div class="pills"><div class="pill">mtgtribe.com/prenet</div><div class="pill" style="background:linear-gradient(180deg,#5ef08f,#25d366)"><svg data-i="whatsapp" class="ic" style="width:44px;height:44px"></svg>mtgtribe.com/group</div></div>
+  <div class="soc"><span><svg data-i="tiktok" class="ic"></svg>@musathegiant</span><span><svg data-i="youtube" class="ic" style="color:#ff3b3b"></svg>@mtgtribe</span>
+    <span><svg data-i="telegram" class="ic" style="color:#2aabee"></svg>t.me/mtgtribe</span><span><svg data-i="facebook" class="ic" style="color:#3b82f6"></svg>facebook.com/mtgtribe</span></div>
+  <div class="nfa">PRENET is free to join. Education only, not financial advice.</div></div>
+<script src="icons.js"></script><script src="data.js"></script>
+<script>
+const TL = window.TL, RECTS = window.RECTS, FPS = TL.fps, $ = s => document.querySelector(s);
+function ic(n, cls) { const I = window.ICONS[n]; if (!I) return '';
+  return I.t === 'b' ? `<svg class="${cls}" viewBox="0 0 24 24" fill="currentColor"><path d="${I.d}"/></svg>`
+    : `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I.d}</svg>`; }
+document.querySelectorAll('svg[data-i]').forEach(s => { const st = s.getAttribute('style'); s.outerHTML = ic(s.dataset.i, s.getAttribute('class') || 'ic').replace('<svg', `<svg style="${st || ''}"`); });
+const P = id => TL.paras.find(p => p.id === id);
+const W = TL.words, D = TL.disp, norm = s => s.toLowerCase().replace(/[^a-z0-9']/g, '');
+const cue = (id, w, n = 0) => { const p = P(id); const h = []; for (let k = p.w0; k < p.w1; k++) if (norm(W[k][0]) === norm(w)) h.push(W[k][1]); return h[Math.min(n, h.length - 1)]; };
+const cl = x => Math.max(0, Math.min(1, x)), ez = u => { u = cl(u); return u * u * (3 - 2 * u); };
+const back = u => { u = cl(u); const c = 1.70158; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const fade = (t, a, b, d = .3) => cl((t - a) / d) * cl((b - t) / d);
+function put(e, o, s = 1, y = 0) { e.style.opacity = o.toFixed(3); e.style.transform = `translateY(${y.toFixed(1)}px) scale(${s.toFixed(4)})`; e.style.visibility = o > .002 ? 'visible' : 'hidden'; }
+const popIn = (e, t, a, b) => { const u = (t - a) / .4; put(e, Math.min(cl(u * 2), cl((b - t) / .3)), .6 + .4 * back(u)); };
+// lists
+const OUT = [['numbers', '📊 Your numbers'], ['four', '🧩 Your 4 structures'], ['link', '🔗 Your referral link'], ['webinars', '🎥 The live webinars'], ['tools', '🧰 The tools you\'ll use most']];
+const REC = [['numbers', 'Your numbers'], ['four', 'Your 4 structures'], ['referral', 'Your referral link'], ['webinars', 'The webinars'], ['presentation', 'The presentation'], ['coming', 'What\'s coming next']];
+const mkRows = (host, list) => list.map(([w, txt]) => { const d = document.createElement('div'); d.className = 'row';
+  d.innerHTML = `<span class="tick">${ic('check', 'ic')}</span><span>${txt}</span>`; host.appendChild(d); return [w, d]; });
+const outRows = mkRows($('#outl'), OUT), recRows = mkRows($('#recap'), REC);
+const HL = TL.hl.map(h => { const d = document.createElement('div'); d.className = 'hl'; $('#hls').appendChild(d); return [h, d]; });
+const EMO = [['oneline', 'stadium', '🏟️', 1500, 60], ['world', 'two', '🌍', 1520, 70], ['sa', 'South', '🇿🇦', 1510, 70],
+  ['link', 'Copy', '📋', 1520, 520], ['profile', 'QR', '📱', 1500, 520], ['future', 'opt', '🚀', 1480, 90]];
+const LOGIN = 'prenet.world/login';
+const sceneOf = t => { let p = TL.paras[0]; for (const q of TL.paras) if (t >= q.s0) p = q; return p; };
+const span = (id) => [P(id).s0, P(id).s1];
+window.R = function (t) {
+  const f = Math.min(RECTS.length - 1, Math.round(t * FPS)); $('#sc').src = `sc/f${String(f).padStart(5, '0')}.jpg`;
+  const p = sceneOf(t), id = p.id;
+  // header step
+  const stepP = TL.paras.filter(q => q.step && t >= q.s0).pop();
+  const showStep = !!(p.step); $('#step').style.opacity = showStep ? 1 : 0;
+  if (stepP) { $('#sn').textContent = stepP.step; $('#st').textContent = stepP.title; }
+  // dim and the screen's blur during the intro, recap and the group scene
+  const [i0] = span('hi'), [, i1] = span('outline'), [r0] = span('recap'), [, r1] = span('recap'), [g0] = span('group'), [, g1] = span('group'), [l0, l1] = span('login');
+  let dim = 0; if (t < i1) dim = cl((i1 - t) / .4); if (t >= l0 && t < l1) dim = Math.max(dim, .55 * cl((l1 - .6 - t) / .5));
+  if (t >= r0 && t < r1) dim = Math.max(dim, fade(t, r0, r1 + .4)); if (t >= g0) dim = Math.max(dim, cl((t - g0) / .3));
+  $('#dim').style.opacity = dim.toFixed(3); $('#sc').style.filter = dim > .3 ? `blur(${(dim * 6).toFixed(1)}px)` : 'none';
+  // gold boxes, mapped from recording pixels to the screen card through this frame's camera
+  const [rx, ry, rw, rh] = RECTS[f];
+  for (const [h, d] of HL) {
+    const o = fade(t, h.t0, h.t1, .25); if (o <= 0) { d.style.opacity = 0; continue; }
+    const pad = 6, x0 = (h.box[0] - rx) / rw * 1744 - pad, y0 = (h.box[1] - ry) / rh * 796 - pad, x1 = (h.box[2] - rx) / rw * 1744 + pad, y1 = (h.box[3] - ry) / rh * 796 + pad;
+    const pulse = 1 + .04 * Math.sin((t - h.t0) * 6);
+    d.style.left = x0 + 'px'; d.style.top = y0 + 'px'; d.style.width = (x1 - x0) + 'px'; d.style.height = (y1 - y0) + 'px';
+    d.style.opacity = o; d.style.transform = `scale(${(o < 1 ? .9 + .1 * o : pulse).toFixed(3)})`;
+  }
+  // intro scenes
+  const [w0, w1] = span('welcome'), [o0, o1] = span('outline');
+  put($('#intro'), fade(t, -1, w0 + .1, .35), 1 + .02 * cl(t / w0)); popIn($('#welc'), t, w0, o0 + .1);
+  put($('#outline'), fade(t, o0, o1 + .1, .3));
+  for (const [w, d] of outRows) { const a = cue('outline', w) - .15; d.style.opacity = cl((t - a) / .25); d.style.transform = `translateX(${(1 - ez((t - a) / .35)) * -40}px)`; }
+  // login
+  const lo = fade(t, l0, l1 - .3, .3); put($('#login'), lo, .96 + .04 * ez((t - l0) / .4));
+  const ty = cl((t - l0 - .3) / 1.6); $('#ltxt').textContent = LOGIN.slice(0, Math.round(ty * LOGIN.length));
+  const se = cue('login', 'Sign'); $('#lf1').style.opacity = cl((t - se) / .3); $('#lf2').style.opacity = cl((t - se - .5) / .3); $('#lb').style.opacity = cl((t - cue('login', 'dashboard')) / .3);
+  // recap
+  put($('#recap2'), fade(t, r0, r1 + .1, .3));
+  for (const [w, d] of recRows) { const a = cue('recap', w) - .15; d.style.opacity = cl((t - a) / .25); d.style.transform = `translateX(${(1 - ez((t - a) / .35)) * -40}px)`; }
+  // call to action over the capture page
+  const [c0, c1] = span('cta'); $('#cta').style.opacity = fade(t, c0, c1 + .1, .3);
+  popIn($('#ctaq'), t, c0 + .1, c1 + 1); popIn($('#ctap'), t, cue('cta', 'mtgtribe') - .1, c1 + 1); popIn($('#ctaf'), t, cue('cta', 'someone') - .1, c1 + 1);
+  put($('#grp'), fade(t, g0, span('group')[1] + .1, .3)); popIn($('#grpp'), t, cue('group', 'mtgtribe') - .1, g1 + 1); popIn($('#grpc'), t, cue('group', 'links') - .1, g1 + 1);
+  // the signature ending
+  const [te0, te1] = span('teach'), [p0, p1] = span('pays'), [n0, n1] = span('nfa'), [b0] = span('bye');
+  const endT = P('bye').b + .2;
+  const ov = t >= te0 ? cl((t - te0) / .35) : 0; if (t >= te0) { $('#dim').style.opacity = Math.max(dim, ov).toFixed(3); $('#dim').style.background = 'rgba(5,10,30,.94)'; }
+  else $('#dim').style.background = 'rgba(5,10,30,.80)';
+  popIn($('#teach'), t, te0, te1); $('#teach2').style.opacity = cl((t - cue('teach', 'when') + .1) / .3);
+  popIn($('#pays'), t, p0, p1); $('#pays2').style.opacity = cl((t - cue('pays', 'take') + .1) / .3);
+  popIn($('#nfa'), t, n0, n1); popIn($('#bye'), t, b0, endT); $('#bye2').style.opacity = cl((t - cue('bye', 'You', 1) + .1) / .3);
+  const eo = cl((t - endT) / .5); $('#end').style.opacity = eo; $('#end').style.transform = `scale(${(1.03 - .03 * ez((t - endT) / .8)).toFixed(4)})`;
+  // emoji pops
+  let em = null; for (const [pid, w, e, x, y] of EMO) { const a = cue(pid, w); if (t >= a - .1 && t < a + 1.9) em = [a, e, x, y]; }
+  const E = $('#em'); if (em) { E.textContent = em[1]; E.style.left = em[2] + 'px'; E.style.top = em[3] + 'px'; const u = (t - em[0] + .1) / .4; put(E, Math.min(cl(u * 2), cl((em[0] + 1.9 - t) / .3)), .5 + .5 * back(u), -10 * Math.sin(cl((t - em[0]) / 2) * Math.PI)); }
+  else E.style.opacity = 0;
+  // captions (stop when the end card arrives)
+  const C = TL.caps.find(c => t >= c.t0 && t < c.t1);
+  const cap = $('#cap'); cap.style.opacity = t < endT ? 1 : 0;
+  if (!C) { cap.innerHTML = ''; } else {
+    const key = C.w.join(',');
+    if (cap.dataset.k !== key) { cap.dataset.k = key; cap.innerHTML = C.w.map(k => `<span>${D[k][0].replace(/</g, '')}</span>`).join(''); }
+    [...cap.children].forEach((s, j) => { const k = C.w[j]; s.className = (t >= D[k][1] - .02 && t < (C.w[j + 1] != null ? D[C.w[j + 1]][1] : C.t1)) ? 'on' : (t < D[k][1] ? 'f' : ''); });
+  }
+  $('#hdr').style.opacity = t >= endT ? 1 - eo : 1;
+};
+window.READY = true;
+</script></body></html>

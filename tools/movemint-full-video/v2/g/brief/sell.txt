@@ -1,0 +1,20 @@
+Scene sell: on screen from 362.05 to 374.53 (12.5 s, edited video time).
+
+Cue times (C.<name> in the scene code; the moment Scott says the word):
+  a: [365.352, 367.314, 368.152, 368.99]
+  sell: 371.981
+  yours: 372.59
+
+Chapter title shown ABOVE the card (outside it) during this scene:
+  from 356.80: Sell Any Time, They're Yours ✅
+
+What Scott says around it (word@time):
+  not@361.12 suggest@361.30 it,@361.56 but@361.92 you@362.19 theoretically@362.31 could@362.88 sell@363.07
+  your@363.26 assets@363.45 like@363.73 this,@363.96 right?@364.50
+  So@364.97 these@365.07 tokenized@365.35 stocks@366.36 and@366.95 gold@367.31 and@367.79 bonds@368.15
+  and@368.69 stable@368.99 coins@369.28 are@369.50 getting@369.64 dropped@369.79 into@370.11 your@370.36
+  wallet@370.69 and@371.41 you@371.68 can@371.83 sell@371.98 them.@372.25
+  They're@372.59 your@372.80 assets.@372.95
+  You@373.24 can@373.37 do@373.47 whatever@373.60 you@373.89 want@374.02 to@374.15 with@374.29
+  them.@374.42
+  As@374.55 I@374.89

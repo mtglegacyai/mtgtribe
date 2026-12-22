@@ -27,6 +27,10 @@ const CASES = [
   ['ALTRUVA How It Works (inline)', '/altruva/dashboard/how-it-works/', '.vplay'],
   ['ALTRUVA dashboard, tutorial 2 (sheet)', '/altruva/dashboard/', '[data-play="t2"]'],
   ['Canton report (inline)', '/canton-weekly/2026-11-08/', '.vcover'],
+  ['MoveMint, How it works (pop-up phone)', '/mint/', '.vplay[data-play="hiw"]'],
+  ['Dashboard, site tour (pop-up phone)', '/dashboard/', '.vplay[data-play="tour"]'],
+  ['MoveMint, Part 1 tutorial (pop-up phone)', '/mint/', '.vplay[data-play="part1"]'],
+  ['MoveMint, trailer (inline, laptop frame)', '/mint/', '.vplay[data-code="trailer"]'],
   ['BW dashboard, The Missing Piece (inline, laptop frame)', '/bw/dashboard/', '.vplay[data-code="s1"]'],
   ['BW dashboard, The Missing Piece from its tile (sheet, laptop frame)', '/bw/dashboard/', '.vtile[data-play="s1"]'],
   ['BW tutorials, tutorial 1 from its laptop cover (sheet, phone frame)', '/bw/dashboard/tutorials/', '.vplay[data-code="t1"]'],
@@ -59,9 +63,16 @@ const CASES = [
   ['Your own marketing website page, Explainer 6 at the top (inline, laptop frame)', '/bw/dashboard/bw-tribe-page/', '.vplay[data-code="e6"]'],
   ['BW Explainer 6 page, the explainer (inline, laptop frame)', '/bw/dashboard/explainers/your-own-bitcoin-wealth-marketing-website-video/', '.vplay[data-code="e6"]'],
   ['CC guide, the Kraken tutorial from its laptop cover (sheet, phone frame)', '/cc/', '#tutorial [data-play="cc-kraken"]'],
+  ['CNTN guide, the IBKR crypto tutorial (inline, laptop frame)', '/cntn/', '#tutorial .vplay[data-code="cntn-ibkr"]'],
 ].filter(c => !process.env.ONLY || c[0].includes(process.env.ONLY))      // ONLY=BW node tools/qa/video-return-test.js runs just those cases
  .filter(c => !process.env.SKIP || !c[0].includes(process.env.SKIP));      // SKIP="Explainer 6" leaves out a video held back from a build
 (async () => {
+  // a server that cannot seek (python's http.server) never lets a video reach its end, so every case would read LOST
+  // with "ended: false" although the pages are fine (11 Dec 2026): stop at once instead of reporting false problems
+  try {
+    const r = await fetch(B + '/cc/media/cc-kraken-tutorial.mp4', { headers: { Range: 'bytes=0-99' } });
+    if (r.status !== 206) { console.log(`This server answers ${r.status} to a range request, so videos cannot seek. Use: npx http-server . -p 8766 -c-1`); process.exit(2); }
+  } catch (e) { console.log('Cannot reach ' + B + ': ' + e.message); process.exit(2); }
   const b = await chromium.launch(); const rows = []; let bad = 0;
   for (const [devName, ctxOpt] of [['phone', { ...devices['Pixel 7'] }], ['laptop', { viewport: { width: 1280, height: 800 } }]]) {
     for (const withFix of [false, true]) {

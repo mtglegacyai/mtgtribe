@@ -2,9 +2,9 @@
 every video shows on the page as a 16:9 cover in the laptop frame, the MIDDLE of the cover stays clear for the play button
 (headline above, one clear visual below, no address pill), every line short and compelling, labels a phone can read.
 
-Run: NODE_PATH=$(npm root -g) python3 cbp/_build/covers.py      (needs node and the global Playwright)
+Run: NODE_PATH=$(npm root -g) python3 cbp/_build/covers.py [code ...]     (needs node and the global Playwright)
 Writes cbp/assets/v/<code>.webp (1280x720) and <code>-640.webp (640x360), the files the pages use."""
-import base64, json, os, random, subprocess, tempfile
+import base64, json, os, random, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -49,6 +49,10 @@ h1.sm{font-size:76px}
 .keys{display:flex;gap:40px;font:800 32px Orbitron,sans-serif;text-transform:uppercase}
 .keys span:nth-child(1){color:#00e5ff}.keys span:nth-child(2){color:#ff6bff}.keys span:nth-child(3){color:#46f2ad}
 .stack{display:grid;justify-items:center;gap:16px}
+.stg{display:grid;gap:12px;padding:18px 26px;border-radius:22px;background:rgba(10,2,34,.88);border:2px solid rgba(70,242,173,.45)}
+.stg span{display:flex;align-items:center;gap:18px;font:800 26px Orbitron,sans-serif;color:#fff}
+.stg b{width:120px;font-weight:800}
+.stg i{display:block;height:26px;border-radius:13px;background:linear-gradient(90deg,#00e5ff 0 60%,#ff00ff 60% 92%,#46f2ad 92%);box-shadow:0 0 14px rgba(0,229,255,.6)}
 .dash{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:1000px}
 .dash .k{padding:16px 18px;border-radius:18px;background:rgba(10,2,34,.9);border:2px solid rgba(0,229,255,.45);text-align:left}
 .dash .k small{display:block;font:800 27px Poppins;color:#b9b2d6}.dash .k b{display:block;margin-top:4px;font:900 36px Orbitron;color:#00e5ff;letter-spacing:.1em}
@@ -157,9 +161,12 @@ COVERS = {
     'e2': ('EXPLAINER · GET STARTED', 'How to', 'Join free', chip('link', '1 Tap Join') + chip('user', '2 Sign up', 'p') + chip('play', '3 Start', 'g'), ''),
     'e3': ('EXPLAINER · THE LEVELS', '7 levels', 'One activation', '<div class="stack">' + bars(['$13', '$77', '$150', '$300', '$600', '$1.2K', '$2.4K']) + '</div>', 'sm'),
     'e4': ('EXPLAINER · THE TIMELINE', '12 click days', '+ 7 day hold', '<div class="stack">' + dots() + '<div class="keys"><span>Click</span><span>Hold</span><span>Yours</span></div></div>', 'sm'),
-    't1': ('TUTORIAL 1', 'Your back office', 'Quick tour',
-           '<div class="dash"><span class="k"><small>Click Ads</small><b>→</b></span><span class="k"><small>Campaigns</small><b>→</b></span>'
-           '<span class="k"><small>Deposit</small><b>→</b></span><span class="k"><small>Withdraw</small><b>→</b></span></div>', ''),
+    'e5': ('EXPLAINER · YOUR OWN COPY', 'Get this', 'Website', chip('user', 'Your name') + chip('link', 'Your link', 'p') + chip('check', 'R1,000 once', 'g'), ''),
+    'e6': ('EXPLAINER · STAGGERING', '3 campaigns', 'A week apart',
+           '<div class="stg"><span><b>Day 1</b><i style="width:300px"></i></span><span><b>Day 8</b><i style="width:300px;margin-left:110px"></i></span><span><b>Day 15</b><i style="width:300px;margin-left:220px"></i></span></div>', 'sm'),
+    'e7': ('EXPLAINER · CHECK IT YOURSELF', 'Is ClickBaitPays', 'Legit?', chip('eye', 'Link seen?') + chip('coins', 'Views paid?', 'g') + chip('check', 'Small start', 'p'), ''),
+    't1': ('TUTORIAL 1 · EVERY PAGE', 'Your back office', 'Quick tour',
+           chip('menu', 'Dashboard') + chip('mega', 'Advertise', 'p') + chip('wallet', 'Money', 'g'), 'sm'),
     't2': ('TUTORIAL 2', 'How to', 'Deposit USDT', chip('wallet', 'Your wallet') + '<span class="arrow">➜</span>' + chip('coins', 'Your balance', 'g'), ''),
     't3': ('TUTORIAL 3', 'Your first', 'Campaign', chip('layers', 'Buy') + chip('rocket', 'Activate', 'p') + chip('cursor', 'Click', 'g'), ''),
     't4': ('TUTORIAL 4', 'Another', 'Campaign', chip('repeat', 'Same level') + chip('check', 'No activation fee', 'g'), ''),
@@ -167,6 +174,7 @@ COVERS = {
     't6': ('TUTORIAL 6', 'Create a', 'Login Ad', chip('clock', '30 seconds') + chip('cal', '30 days', 'p') + chip('eye', 'Every member', 'g'), ''),
     't7': ('TUTORIAL 7', 'How to', 'Pay It Forward',
            f'<span class="av">{svg("user")}</span><span class="arrow">➜</span>{chip("heart", "Help your team", "p")}<span class="arrow">➜</span><span class="av p">{svg("user", "#ff6bff")}</span>', 'sm'),
+    'calc': ('TUTORIAL · LEVEL 1 TO 7', 'How to use the', 'Calculator', '<div class="stack">' + bars(['$14', '$84', '$165', '$330', '$660', '$1.3K', '$2.6K']) + '</div>', ''),
 }
 
 FONTS = ('<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900'
@@ -177,7 +185,10 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     tmp = tempfile.mkdtemp()
     jobs = []
+    only = set(sys.argv[1:])   # optional: only these codes (the others stay as they are)
     for n, (code, (k, small, big, vis, cls)) in enumerate(COVERS.items()):
+        if only and code not in only:
+            continue
         page = (f'<!doctype html><html><head><meta charset="utf-8">{FONTS}<style>{CSS}</style></head><body><div class="c">{circuits(n + 7)}'
                 f'<div class="mid"></div><div class="top">{kick(k)}{headline(small, big, cls)}</div><div class="bot">{vis}</div></div></body></html>')
         p = os.path.join(tmp, code + '.html')

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ClickBaitPays calculator tutorial thumbnail, any shape</title>
+<!-- node shoot.js OUT_DIR 1080x1920 1920x1080 ... (?s=WxH; ?poster=1 keeps the middle band clear for the website's play button).
+     screen.jpg: one raw phone frame from record.js (the calculator at Level 4, its results). Fonts: Orbitron, Poppins (as the series' covers). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Poppins:wght@700;800;900&display=block">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow:hidden;background:#080015;color:#fff;font-family:Poppins,sans-serif}
+.st{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 0% 0%,rgba(255,0,255,.28),transparent 62%),radial-gradient(60% 80% at 100% 40%,rgba(0,229,255,.22),transparent 62%),radial-gradient(70% 60% at 50% 110%,rgba(255,176,32,.16),transparent 60%),#080015}
+.a{position:absolute}
+.chip{white-space:nowrap;font:800 1em/1 Orbitron;letter-spacing:.09em;color:#00e5ff;border:.1em solid #00e5ff;border-radius:999px;padding:.55em 1em;background:rgba(0,229,255,.1);box-shadow:0 0 1em rgba(0,229,255,.35)}
+.t1{font:900 1em/1 Orbitron;background:linear-gradient(90deg,#00e5ff,#9b7bff 50%,#ff00ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 .2em rgba(0,229,255,.45));white-space:nowrap}
+.hook{font:900 1em/1.1 Poppins;text-shadow:0 .08em .3em rgba(0,0,0,.7)}
+.hook b{background:linear-gradient(180deg,#fff3c4,#ffd866 45%,#ffb020);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ph{transform:rotate(6deg);border-radius:12%/6%;padding:3.2%;background:linear-gradient(145deg,#f6dca0,#b98a3c 28%,#e9c47a 50%,#8a6224 74%,#d9b46b);box-shadow:0 1.2em 2.6em rgba(0,0,0,.75),0 0 2em rgba(0,229,255,.25)}
+.ph .scr{position:relative;width:100%;aspect-ratio:390/644;border-radius:9%/5.4%;overflow:hidden;background:#000;box-shadow:0 0 0 .25em #050505}
+.ph .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .cam{position:absolute;left:41%;top:4.2%;width:18%;height:2.6%;border-radius:1em;background:#000;z-index:2}
+.disc{border-radius:50%;padding:2%;background:linear-gradient(135deg,#9af6ff,#00e5ff 35%,#7a3cff 60%,#ff00ff);box-shadow:0 0 1em rgba(0,229,255,.5)}
+.disc img{width:100%;height:100%;border-radius:50%;display:block}
+.ok{white-space:nowrap;font:900 1em/1 Poppins;padding:.5em .75em;border-radius:999px;background:linear-gradient(90deg,#b6ffe3,#46f2ad);color:#00261a;box-shadow:0 .3em 1em rgba(70,242,173,.45);transform:rotate(-4deg)}
+.sig{white-space:nowrap;font:800 1em/1 Orbitron;letter-spacing:.09em;color:#ffd866}
+.tap{width:1em;height:1em;border-radius:50%;border:.08em solid #c9ff4d;box-shadow:0 0 .4em rgba(201,255,77,.9),inset 0 0 .3em rgba(201,255,77,.6);background:rgba(255,255,255,.35)}
+</style></head><body>
+<div class="st" id="st">
+ <div class="a chip" id="chip">CLICKBAITPAYS · CALCULATOR</div>
+ <div class="a t1" id="t1">LEVEL 1 TO 7</div>
+ <div class="a hook" id="hook">Know it<br><b>before you spend.</b></div>
+ <div class="a ph" id="ph"><i class="cam"></i><div class="scr"><img src="screen.jpg" alt=""></div></div>
+  <div class="a disc" id="disc"><img src="../stage/cbp-logo.png" alt=""></div>
+ <div class="a ok" id="ok">🧮 Step by step</div>
+ <div class="a sig" id="sig">MTG 👑 | YOUR DIGITAL ARCHITECT</div>
+</div>
+<script>
+const q = new URLSearchParams(location.search), [W, H] = (q.get('s') || '1920x1080').split('x').map(Number), POSTER = q.get('poster') === '1';
+const st = document.getElementById('st'); st.style.width = W + 'px'; st.style.height = H + 'px';
+// [left %, top %, size % of width]; ph: width; tap: where on the phone a finger taps (the menu's Compensation Plan)
+const L = {
+  wide: { chip: [5, 7, 1.9], t1: [5, 17, 5.6], hook: [5, 32, 5.6], ok: [5, 73, 3.0], sig: [5, 91, 1.5], ph: [63, 7, 27], disc: [49, 58, 11] },
+  square: { chip: [6, 5, 3.4], t1: [6, 13, 9.0], hook: [6, 26, 7.4], ok: [6, 74, 4.0], sig: [6, 93, 2.4], ph: [55, 31, 37], disc: [28, 58, 20] },
+  portrait: { chip: [6, 4, 3.4], t1: [6, 10.5, 9.4], hook: [6, 19.5, 7.4], ph: [36, 35, 50], disc: [5, 60, 22], ok: [5, 88, 4.4] },
+  tall: { chip: [6, 4, 3.6], t1: [6, 9, 10.2], hook: [6, 15.5, 8.6], ph: [22, 33, 64], disc: [4, 72, 24], ok: [52, 86, 4.6], sig: [6, 95, 2.6] },
+  // the website's pop-up cover: headline above y 780 of 1920, the band 780 to 1140 clear for the play button, the phone below
+  poster: { chip: [6, 4, 3.6], t1: [6, 10, 10.2], hook: [6, 18, 7.6], ph: [24, 61, 58], disc: [4, 66, 22] } };
+const r = W / H, lay = POSTER ? L.poster : r > 1.5 ? L.wide : r > 0.9 ? L.square : r > 0.7 ? L.portrait : L.tall;
+for (const e of document.querySelectorAll('#st > [id]')) if (!(e.id in lay) ) e.style.display = 'none';
+for (const [id, v] of Object.entries(lay)) {
+  const e = document.getElementById(id); e.style.left = (v[0] / 100 * W) + 'px'; e.style.top = (v[1] / 100 * H) + 'px';
+  if (id === 'ph') e.style.width = (v[2] / 100 * W) + 'px';
+  else if (id === 'disc') e.style.width = e.style.height = (v[2] / 100 * W) + 'px';
+  else e.style.fontSize = (v[2] / 100 * W) + 'px';
+}
+</script>
+</body></html>

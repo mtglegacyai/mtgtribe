@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"></head><body>
+<div id="bg"></div><div id="root"></div>
+<script src="tl.js"></script>
+<script src="common.js"></script>
+<script src="check.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get('s');
+const sc = document.createElement('script'); sc.src = `scenes/${id}.js?v=${Date.now()}`;
+sc.onload = async () => {
+  const G = window.TL.gr.find(g => g.id === id), scn = S[id]; const C = Object.assign({ t0: G.t0, t1: G.t1 }, G.c);
+  await document.fonts.load('400 40px Anton'); await document.fonts.load('700 40px Pop'); await document.fonts.load('900 40px Mont'); await document.fonts.load('40px "Noto Color Emoji"');
+  scn.build(C); window.C = C; window.R = t => scn.draw(t, C); window.R(G.t0); window.READY = true; };
+document.head.appendChild(sc);
+</script></body></html>

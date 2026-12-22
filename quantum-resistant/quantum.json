@@ -1,0 +1,1752 @@
+{
+ "page": "https://mtgtribe.com/quantum-resistant/",
+ "researched": "20 and 21 December 2026",
+ "note": "Research, not financial advice. Prices are research copies from 18 to 21 Dec 2026 unless a date is given. \"Not confirmed\" means the figure was not found on a page that was opened.",
+ "by_default": [
+  {
+   "sym": "QRL",
+   "name": "Quantum Resistant Ledger",
+   "cg": "quantum-resistant-ledger",
+   "tag": "The oldest quantum resistant coin, live since 2018",
+   "scheme": "XMSS (hash based) on every transaction",
+   "since": "June 2018",
+   "confirm": "QR Index 98 of 100, project docs",
+   "caveat": "QRL 2.0 (ML-DSA-87, smart contracts) is still on testnet with no mainnet date",
+   "ptxt": "$1.41",
+   "mcap": "$110.6M",
+   "vol": "$57K to $126K",
+   "ath": "$4.17 (16 Jan 2018)",
+   "atl": "$0.04084 (10 May 2020)",
+   "maxs": "105M",
+   "fixed": true,
+   "circ": "71.0M to 78.4M (total 79.9M)",
+   "launch": "Mainnet June 2018",
+   "newer": false,
+   "meme": false,
+   "emission": "65M at genesis; 40M more by exponential decay to about 2218; block reward 1.2826 QRL, about 0.84% a year",
+   "burns": "No buybacks, no burns",
+   "unlock": "Foundation holds 8.45M (about 10.6%); no vesting terms published",
+   "trades": "MEXC, Biconomy and XT",
+   "lift": [
+    "Two QRL 2.0 library audits (Halborn, Trail of Bits) are complete and a release candidate shipped on 11 Dec 2026",
+    "Kept much of its 2025 quantum rally"
+   ],
+   "hold": [
+    "No QRL 2.0 mainnet date, and the migration method is unpublished",
+    "Thin volume for a $110M coin"
+   ],
+   "support": "independent"
+  },
+  {
+   "sym": "QTC",
+   "name": "Quantus",
+   "cg": "quantus",
+   "tag": "New proof of work chain, quantum resistant from block one",
+   "scheme": "ML-DSA-65 by default, ML-DSA-87 optional",
+   "since": "9 Sep 2026, from block one",
+   "confirm": "Whitepaper, 4 audit firms (Neodyme, Eiger, Hashcloak, V12), CertiK tracker",
+   "caveat": "Copies traded on NEAR and Solana are wrapped tokens on classical chains",
+   "ptxt": "$24.03",
+   "mcap": "$9.85M",
+   "vol": "$109K to $296K",
+   "ath": "$97.22 (21 Oct 2026, CMC); CoinGecko shows $186.19",
+   "atl": "$22.95 (17 Dec 2026, CMC); CoinGecko shows $10.20",
+   "maxs": "21M",
+   "fixed": true,
+   "circ": "About 410K (total 5.86M with locked genesis coins)",
+   "launch": "Mainnet 9 Sep 2026; trading from 6 Oct 2026",
+   "newer": true,
+   "meme": false,
+   "emission": "27% minted at genesis, 73% by mining; smooth decay with no halvings; about 2,200 QTC a day at the start",
+   "burns": "Small fee burns, no buybacks",
+   "unlock": "23% insiders and 3% company locked one year, then 36 months linear: first unlock about 9 Sep 2027, roughly 152K QTC a month (calculated from the whitepaper terms)",
+   "trades": "Near Intents, Raydium, Ourbit and BigONE, futures on Bitrue. No Binance, Coinbase, Bybit or OKX listing",
+   "lift": [
+    "The only new chain with verified post-quantum signatures from block one",
+    "Four security reviews before launch"
+   ],
+   "hold": [
+    "Down about 75% from its CMC ATH",
+    "26% of max supply is locked insider and company stock that starts vesting in September 2027",
+    "Investors are not named, and CoinGecko and CMC disagree on its ATH"
+   ],
+   "support": "independent"
+  },
+  {
+   "sym": "TDC",
+   "name": "Tidecoin",
+   "cg": "tidecoin",
+   "tag": "Bitcoin style coin with Falcon signatures since 2020",
+   "scheme": "Falcon-512",
+   "since": "27 Dec 2020, from genesis",
+   "confirm": "QR Index 91 of 100, project docs",
+   "caveat": "No audit cited",
+   "ptxt": "$0.1414",
+   "mcap": "$2.69M",
+   "vol": "$2.2K",
+   "ath": "$0.7784 (date not confirmed)",
+   "atl": "$0.03356 (date not confirmed)",
+   "maxs": "About 21M",
+   "fixed": true,
+   "circ": "19.04M (90.6% mined)",
+   "launch": "Genesis 27 Dec 2020; no premine, no ICO",
+   "newer": false,
+   "meme": false,
+   "emission": "Block reward 0.625 TDC; full halving schedule not confirmed",
+   "burns": "None",
+   "unlock": "Nothing to unlock",
+   "trades": "NonKYC only",
+   "lift": [
+    "Core 1.0.0 released 8 Dec 2026",
+    "Merged mining with Litecoin and ML-DSA are built and waiting for activation",
+    "90% already mined"
+   ],
+   "hold": [
+    "About $2K daily volume and almost no order book",
+    "Tiny developer base"
+   ],
+   "support": "independent"
+  },
+  {
+   "sym": "MCM",
+   "name": "Mochimo",
+   "cg": "mochimo",
+   "tag": "Quantum resistant proof of work coin since 2018",
+   "scheme": "Project says \"100% quantum-resistant\"; scheme name (WOTS+) not confirmed",
+   "since": "25 Jun 2018",
+   "confirm": "QR Index 87 of 100",
+   "caveat": "An audit found remotely triggered bugs, fixed in v3.0.x",
+   "ptxt": "$0.06587",
+   "mcap": "$1.84M",
+   "vol": "$2.5K",
+   "ath": "$0.8693 (28 Feb 2021)",
+   "atl": "$0.007213 (29 Nov 2020)",
+   "maxs": "76,493,180",
+   "fixed": true,
+   "circ": "28.0M",
+   "launch": "25 Jun 2018",
+   "newer": false,
+   "meme": false,
+   "emission": "6.34% premine; block reward falling from 59.52 to 10.43 MCM over about 22 years",
+   "burns": "None found",
+   "unlock": "Premine vesting not confirmed",
+   "trades": "Biconomy only, with a 25% spread",
+   "lift": [
+    "Version 3 releases with audit fixes in 2026"
+   ],
+   "hold": [
+    "Illiquid: one exchange",
+    "Small developer base"
+   ],
+   "support": "independent"
+  },
+  {
+   "sym": "ABEL",
+   "name": "Abelian",
+   "cg": "abelian",
+   "tag": "Privacy coin with lattice signatures",
+   "scheme": "Custom lattice signatures, with privacy",
+   "since": "March or April 2022",
+   "confirm": "QR Index 75 of 100",
+   "caveat": "Custom cryptography with no public third party audit",
+   "ptxt": "$0.0424",
+   "mcap": "$6.2M",
+   "vol": "$0 to $1.3K",
+   "ath": "$1.57 (12 Jan 2024)",
+   "atl": "$0.03026 (12 Nov 2024)",
+   "maxs": "About 225.18M",
+   "fixed": true,
+   "circ": "126M to 147M",
+   "launch": "Mainnet 2022; trading from about early 2024",
+   "newer": false,
+   "meme": false,
+   "emission": "9.14% premine; block reward 64 ABEL, cut each epoch",
+   "burns": "None found",
+   "unlock": "Investor vesting not confirmed",
+   "trades": "MEXC",
+   "lift": [
+    "Active development and a layer 2 (QDay) in progress"
+   ],
+   "hold": [
+    "Down about 97% from ATH with near zero volume",
+    "Unaudited cryptography, and its QDay testnet still uses ECDSA accounts"
+   ],
+   "support": "independent"
+  },
+  {
+   "sym": "Q",
+   "name": "Quantum Coin",
+   "cg": "quantumcoin",
+   "tag": "Began as Doge Protocol; NIST standard signatures",
+   "scheme": "ML-DSA and SLH-DSA, ML-KEM between nodes",
+   "since": "Block rewards from about 14 Apr 2024",
+   "confirm": "Project site; QR Index 55 of 100",
+   "caveat": "Began as Doge Protocol (meme origin); no audit seen",
+   "ptxt": "about $0.00000007",
+   "mcap": "$1.36M",
+   "vol": "$9K to $22K",
+   "ath": "about $0.00000054 (30 Oct 2025)",
+   "atl": "about $0.000000017 (8 Feb 2025)",
+   "maxs": "100 trillion",
+   "fixed": true,
+   "circ": "19.47T",
+   "launch": "Rewards from April 2024",
+   "meme": true,
+   "emission": "40% to validators: 20T in years 1 to 4, then halving about every 4 years",
+   "burns": "None found",
+   "unlock": "Split of the other 60% not confirmed",
+   "trades": "XT.COM only",
+   "lift": [
+    "Uses ML-DSA and SLH-DSA, the NIST standard signatures, with ML-KEM between nodes",
+    "Its max supply is fixed"
+   ],
+   "hold": [
+    "Began as Doge Protocol, a meme origin",
+    "Trades on XT.COM only, and no audit was seen",
+    "With 100 trillion coins, $1 would mean a $100 trillion FDV"
+   ],
+   "support": "own word"
+  },
+  {
+   "sym": "SOQ",
+   "name": "Soqucoin",
+   "cg": "soqucoin",
+   "tag": "Dogecoin code fork with ML-DSA signatures",
+   "scheme": "ML-DSA-44",
+   "since": "13 Oct 2026",
+   "confirm": "Project site only",
+   "caveat": "Dogecoin code fork with unlimited supply",
+   "ptxt": "$0.00006454",
+   "mcap": "$0.66M",
+   "vol": "$152K",
+   "ath": "$0.0003725 (date not confirmed)",
+   "atl": "$0.0000406 (date not confirmed)",
+   "maxs": "No maximum supply (unlimited supply)",
+   "fixed": false,
+   "circ": "10.18B",
+   "launch": "13 Oct 2026; no premine",
+   "newer": true,
+   "meme": true,
+   "emission": "100,000 SOQ a block, three halvings, then a perpetual 2,500 SOQ tail",
+   "burns": "None",
+   "unlock": "None (all mined)",
+   "trades": "XT.COM, Biconomy, NonKYC, SafeTrade",
+   "lift": [
+    "ML-DSA-44 signatures on its own chain since 13 Oct 2026",
+    "No premine and nothing to unlock: every coin was mined"
+   ],
+   "hold": [
+    "No max supply: 2,500 SOQ a block keep coming forever after three halvings",
+    "A Dogecoin code fork, backed by its own site only"
+   ],
+   "support": "own word"
+  },
+  {
+   "sym": "QBT",
+   "name": "Qbit",
+   "cg": "qbit",
+   "tag": "Merge mined with Bitcoin; only its wrapper trades",
+   "scheme": "SLH-DSA on every spend",
+   "since": "Not confirmed",
+   "confirm": "Project site only",
+   "caveat": "Only the ERC-20 wrapper (WQBT) trades, and that is a classical token",
+   "ptxt": "$0.06242 (wrapper WQBT)",
+   "mcap": "$0.45M (wrapper)",
+   "vol": "$1.16M (16 Dec)",
+   "ath": "$0.2267 (date not confirmed)",
+   "atl": "$0.05869 (date not confirmed)",
+   "maxs": "210M",
+   "fixed": true,
+   "circ": "Not confirmed (6.41M wrapped)",
+   "launch": "2026, date not confirmed",
+   "newer": true,
+   "meme": false,
+   "emission": "No premine; merge mined with Bitcoin; halvings not confirmed",
+   "burns": "None",
+   "unlock": "None (all mined)",
+   "trades": "Uniswap V4 (wrapper only)",
+   "lift": [
+    "SLH-DSA on every spend, and merge mined with Bitcoin",
+    "Fixed max supply of 210 million, with no premine"
+   ],
+   "hold": [
+    "Only the ERC-20 wrapper (WQBT) trades, and that is a classical token",
+    "The wrapper fell about two thirds in four days in December 2026"
+   ],
+   "support": "own word"
+  },
+  {
+   "sym": "NOID",
+   "name": "Parano1d",
+   "cg": "parano1d",
+   "tag": "No signatures at all: ownership proved with hash based proofs",
+   "scheme": "No signatures; hash based zero knowledge proofs",
+   "since": "Not confirmed",
+   "confirm": "Project site only",
+   "caveat": "Novel and unaudited",
+   "ptxt": "$0.1972",
+   "mcap": "$2.66M",
+   "vol": "Not shown",
+   "ath": "$0.4995 (date not confirmed)",
+   "atl": "$0.07391 (date not confirmed)",
+   "maxs": "No maximum supply stated",
+   "fixed": false,
+   "circ": "13.5M",
+   "launch": "Not confirmed",
+   "meme": false,
+   "emission": "Block reward steps down from 16 to 1 NOID",
+   "burns": "Not confirmed",
+   "unlock": "Not confirmed",
+   "trades": "SafeTrade only",
+   "lift": [
+    "No signatures to break: ownership is proved with hash based proofs"
+   ],
+   "hold": [
+    "No max supply is stated",
+    "Novel and unaudited, and it trades on SafeTrade only"
+   ],
+   "support": "own word"
+  },
+  {
+   "sym": "NPT",
+   "name": "Neptune Cash",
+   "cg": "neptune-cash",
+   "tag": "Privacy coin built on zk-STARKs",
+   "scheme": "\"All cryptography post-quantum\", zk-STARKs",
+   "since": "Not confirmed",
+   "confirm": "Project site only",
+   "caveat": "No algorithm named",
+   "ptxt": "$0.1499",
+   "mcap": "$0.75M",
+   "vol": "About $1K",
+   "ath": "$12.68 (date not confirmed)",
+   "atl": "$0.0999 (date not confirmed)",
+   "maxs": "42M",
+   "fixed": true,
+   "circ": "4.98M (total 10.73M)",
+   "launch": "Not confirmed",
+   "meme": false,
+   "emission": "Halving about every 3 years; 1.98% premine",
+   "burns": "None stated",
+   "unlock": "Not confirmed",
+   "trades": "SafeTrade only",
+   "lift": [
+    "Fixed max supply of 42 million, with a halving about every 3 years",
+    "Small premine of 1.98%"
+   ],
+   "hold": [
+    "About $1K of daily volume, on SafeTrade only",
+    "The project does not name its algorithm, and most coins are still to be mined"
+   ],
+   "support": "own word"
+  },
+  {
+   "sym": "XNT",
+   "name": "Neptune Privacy",
+   "cg": "neptune-privacy",
+   "tag": "Same technology family as Neptune Cash",
+   "scheme": "Same technology family as Neptune Cash",
+   "since": "Not confirmed",
+   "confirm": "Project site only",
+   "caveat": "No algorithm named",
+   "ptxt": "$0.1413",
+   "mcap": "$0.33M",
+   "vol": "$4K",
+   "ath": "$1.17 (date not confirmed)",
+   "atl": "$0.01974 (date not confirmed)",
+   "maxs": "No maximum supply (unlimited supply)",
+   "fixed": false,
+   "circ": "2.34M",
+   "launch": "Not confirmed",
+   "meme": false,
+   "emission": "6.8 coins a block declining monthly, then a 1 coin tail",
+   "burns": "None stated",
+   "unlock": "Not confirmed",
+   "trades": "MEXC, SafeTrade",
+   "lift": [
+    "Same privacy technology family as Neptune Cash",
+    "New coins per block fall every month until the 1 coin tail"
+   ],
+   "hold": [
+    "No max supply: the 1 coin tail never ends",
+    "A very small market cap, and no algorithm is named"
+   ],
+   "support": "own word"
+  },
+  {
+   "sym": "MRV",
+   "name": "Minerva",
+   "cg": "minerva-2",
+   "tag": "Brand new chain; the traded token is an ERC-20",
+   "scheme": "ML-DSA-65 on every account",
+   "since": "4 Dec 2026",
+   "confirm": "Project site only",
+   "caveat": "The traded token is an ERC-20 on Robinhood Chain",
+   "ptxt": "$0.00002435 (14 Dec)",
+   "mcap": "$24K",
+   "vol": "$7.9K",
+   "ath": "$0.001003 (date not confirmed)",
+   "atl": "$0.00001117 (date not confirmed)",
+   "maxs": "Not confirmed (CoinGecko shows 1B; native issuance continues)",
+   "circ": "1B shown",
+   "launch": "4 Dec 2026",
+   "newer": true,
+   "meme": false,
+   "emission": "1 MRV a block, halving every 10.5M blocks",
+   "burns": "70% of each base fee burned",
+   "unlock": "Not confirmed",
+   "trades": "Pons V2 and Uniswap V4 on Robinhood Chain",
+   "lift": [
+    "ML-DSA-65 on every account of its own chain since 4 Dec 2026",
+    "70% of each base fee is burned"
+   ],
+   "hold": [
+    "The token you can buy is an ERC-20 on Robinhood Chain",
+    "Only weeks old, with a market cap of about $24K at research time"
+   ],
+   "support": "own word"
+  }
+ ],
+ "opt_in_or_partial": [
+  {
+   "sym": "ZEC",
+   "name": "Zcash",
+   "cg": "zcash",
+   "tag": "Opt-in hash based outputs since 17 Dec 2026",
+   "since": "17 Dec 2026",
+   "live_what": "Hash based \"Bonsai\" transparent outputs (NU8), opt-in",
+   "classical": "Shielded pools and older outputs",
+   "ptxt": "$654.23",
+   "mcap": "$11.19B",
+   "ath": "$5,941.80 (29 Oct 2016, launch day spike); CoinGecko shows $3,191.93",
+   "atl": "$15.97 (5 Jul 2024)",
+   "maxs": "21M",
+   "fixed": true,
+   "circ": "17.10M",
+   "launch": "October 2016",
+   "newer": false,
+   "meme": false,
+   "emission": "1.5625 ZEC a block since the 23 Nov 2024 halving; next halving late 2028",
+   "burns": "None",
+   "unlock": "None (mined)",
+   "lift": [
+    "Hash based outputs went live on 17 Dec 2026",
+    "Fixed max supply of 21 million, and the next halving is due in late 2028"
+   ],
+   "hold": [
+    "Its shielded pools and older outputs are still classical",
+    "You have to move your own coins to the new outputs"
+   ]
+  },
+  {
+   "sym": "ALGO",
+   "name": "Algorand",
+   "cg": "algorand",
+   "tag": "Opt-in Falcon accounts since August 2026",
+   "since": "Accounts Aug 2026; proofs 2022",
+   "live_what": "Falcon-1024 native accounts, opt-in; Falcon state proofs",
+   "classical": "Default Ed25519 accounts and consensus",
+   "ptxt": "$0.1058",
+   "mcap": "$961.8M",
+   "ath": "$3.28 (21 Jun 2019)",
+   "atl": "$0.06973 (21 Nov 2026)",
+   "maxs": "10B",
+   "fixed": true,
+   "circ": "9.09B",
+   "launch": "June 2019",
+   "newer": false,
+   "meme": false,
+   "emission": "Staking rewards run to Jan 2028; the plan to raise the 10B cap was dropped on 6 Nov 2026",
+   "burns": "None found",
+   "unlock": "None visible (91% circulating)",
+   "lift": [
+    "Falcon accounts have been on mainnet since August 2026",
+    "About 91% of the max supply already circulates, and the plan to raise the cap was dropped in November 2026"
+   ],
+   "hold": [
+    "Default accounts and consensus still use classical keys",
+    "At $1 its FDV would be $10 billion",
+    "It hit its all-time low on 21 Nov 2026"
+   ]
+  },
+  {
+   "sym": "NEAR",
+   "name": "NEAR Protocol",
+   "cg": "near",
+   "tag": "Opt-in ML-DSA access keys since July 2026",
+   "since": "Jul 2026",
+   "live_what": "ML-DSA-65 access keys, opt-in",
+   "classical": "Validators",
+   "ptxt": "$2.30",
+   "mcap": "$3.02B",
+   "ath": "$20.42 (16 Jan 2022)",
+   "atl": "$0.526 (4 Nov 2020)",
+   "maxs": "No maximum supply (unlimited supply)",
+   "fixed": false,
+   "circ": "1.315B",
+   "launch": "2020",
+   "newer": false,
+   "meme": false,
+   "emission": "Issuance cap 2.5%, falling toward 1.6% from about Feb 2027",
+   "burns": "Fees burned; buybacks funded by NEAR Intents revenue",
+   "unlock": "None shown",
+   "lift": [
+    "ML-DSA-65 access keys since July 2026",
+    "Fees are burned, and NEAR Intents revenue pays for buybacks"
+   ],
+   "hold": [
+    "No max supply: issuance of up to 2.5% a year",
+    "Validators still use classical keys"
+   ]
+  },
+  {
+   "sym": "SUI",
+   "name": "Sui",
+   "cg": "sui",
+   "tag": "Opt-in ML-DSA accounts since 9 Dec 2026",
+   "since": "9 Dec 2026",
+   "live_what": "ML-DSA-65 account signatures, opt-in, same address",
+   "classical": "Validators and zkLogin",
+   "ptxt": "$0.5843",
+   "mcap": "$2.43B",
+   "ath": "$5.35 (6 Jan 2025)",
+   "atl": "$0.3643 (19 Oct 2023)",
+   "maxs": "10B",
+   "fixed": true,
+   "circ": "4.16B",
+   "launch": "2023",
+   "newer": false,
+   "meme": false,
+   "emission": "Fixed supply released on a schedule; about 58% still locked",
+   "burns": "None listed",
+   "unlock": "Monthly; next date not confirmed",
+   "lift": [
+    "ML-DSA-65 accounts since 9 Dec 2026, and you keep the same address",
+    "Fixed max supply of 10 billion"
+   ],
+   "hold": [
+    "About 58% of the supply is still locked and unlocks every month",
+    "Validators and zkLogin are still classical"
+   ]
+  },
+  {
+   "sym": "XLM",
+   "name": "Stellar",
+   "cg": "stellar",
+   "tag": "ML-DSA for smart contract accounts since November 2026",
+   "since": "Nov 2026",
+   "live_what": "ML-DSA checks for Soroban contract accounts only",
+   "classical": "Classic accounts (target Q1 2027)",
+   "ptxt": "$0.1144",
+   "mcap": "$4.08B",
+   "ath": "$0.9381 (4 Jan 2018)",
+   "atl": "$0.001227 (18 Nov 2014)",
+   "maxs": "About 50B; no new issuance since 2019",
+   "fixed": true,
+   "circ": "35.67B",
+   "launch": "2014",
+   "newer": false,
+   "meme": false,
+   "emission": "None since Oct 2019",
+   "burns": "55.44B burned in Nov 2019; no buybacks",
+   "unlock": "No schedule; the foundation holds about 15.56B",
+   "lift": [
+    "ML-DSA works for smart contract accounts since November 2026",
+    "No new XLM has been issued since October 2019"
+   ],
+   "hold": [
+    "Classic accounts, the ones most people use, are targeted for Q1 2027",
+    "The foundation still holds about 15.56 billion XLM"
+   ]
+  },
+  {
+   "sym": "TAO",
+   "name": "Bittensor",
+   "cg": "bittensor",
+   "tag": "Consensus keys on ML-DSA since 17 Dec 2026",
+   "since": "17 Dec 2026",
+   "live_what": "All 20 consensus seats on ML-DSA-44; opt-in ML-DSA and Falcon wallets",
+   "classical": "Wallets of holders who do not migrate",
+   "ptxt": "$172.20",
+   "mcap": "$2.02B",
+   "ath": "$757.60 (date not confirmed)",
+   "atl": "$30.83 (date not confirmed)",
+   "maxs": "21M",
+   "fixed": true,
+   "circ": "11.73M",
+   "launch": "Not confirmed",
+   "newer": false,
+   "meme": false,
+   "emission": "Not confirmed",
+   "burns": "Not confirmed",
+   "unlock": "Not confirmed",
+   "trades": "Coinbase, Binance, Kraken, Gate, OKX",
+   "lift": [
+    "All 20 consensus seats moved to ML-DSA-44 on 17 Dec 2026",
+    "Fixed max supply of 21 million, and listed on Coinbase, Binance and Kraken"
+   ],
+   "hold": [
+    "Holders who do not migrate their wallet stay on classical keys",
+    "Only a little over half of the max supply circulates"
+   ]
+  },
+  {
+   "sym": "CC",
+   "name": "Canton Coin",
+   "cg": "canton-network",
+   "tag": "Opt-in ML-DSA signatures since 19 Dec 2026",
+   "since": "19 Dec 2026",
+   "live_what": "ML-DSA-65 for wallets and validators, opt-in",
+   "classical": "Encryption of transaction contents until 2027",
+   "ptxt": "$0.0765",
+   "mcap": "$3.08B",
+   "ath": "$0.1943 (3 Feb 2026)",
+   "atl": "$0.05895 (6 Dec 2025)",
+   "maxs": "No maximum supply (unlimited supply)",
+   "fixed": false,
+   "circ": "40.26B",
+   "launch": "July 2024; no premine, no presale",
+   "newer": true,
+   "meme": false,
+   "emission": "About 100B minable in the first ten years, then 2.5B a year",
+   "burns": "All fees burned (burn and mint model)",
+   "unlock": "None (no presale)",
+   "lift": [
+    "ML-DSA-65 for wallets and validators since 19 Dec 2026",
+    "All network fees are burned, so more usage means more burn",
+    "No premine and no presale"
+   ],
+   "hold": [
+    "No max supply (unlimited supply): new CC keep being minted",
+    "You must move to a compatible wallet, and switching existing wallets comes in Q1 2027"
+   ],
+   "note": "The upgrade is days old. You must move assets to a compatible wallet paired with a validator set up for ML-DSA-65. Switching existing wallets comes in Q1 2027."
+  },
+  {
+   "sym": "STRK",
+   "name": "Starknet",
+   "cg": "starknet",
+   "tag": "Experimental Falcon account since July 2026",
+   "since": "Jul 2026",
+   "live_what": "Experimental, unaudited Falcon-512 account; hash based STARK proofs",
+   "classical": "Default ECDSA accounts",
+   "ptxt": "$0.0496",
+   "mcap": "$400.5M",
+   "ath": "$3.66 (20 Feb 2024)",
+   "atl": "$0.02225 (18 Aug 2026)",
+   "maxs": "No maximum supply (unlimited supply)",
+   "fixed": false,
+   "circ": "8.08B (total 10.2B)",
+   "launch": "TGE 20 Feb 2024",
+   "newer": false,
+   "meme": false,
+   "emission": "Staking rewards mint new STRK",
+   "burns": "None",
+   "unlock": "15 Jan 2027: 127M STRK; unlocks end 15 Mar 2027",
+   "lift": [
+    "A Falcon-512 account has been on mainnet since July 2026",
+    "Its proofs are hash based already, and its unlocks end on 15 Mar 2027"
+   ],
+   "hold": [
+    "The Falcon account is experimental and unaudited",
+    "No max supply, and 127 million STRK unlock on 15 Jan 2027"
+   ]
+  },
+  {
+   "sym": "CKB",
+   "name": "Nervos Network",
+   "cg": "nervos-network",
+   "tag": "Opt-in SPHINCS+ lock script since 2025",
+   "since": "2025",
+   "live_what": "SPHINCS+ lock script, opt-in, audited by ScaleBit",
+   "classical": "Every address not moved to the new lock",
+   "ptxt": "$0.001464",
+   "mcap": "$73.3M",
+   "ath": "$0.04412 (31 Mar 2021)",
+   "atl": "$0.0007443 (25 Nov 2026)",
+   "maxs": "No maximum supply (unlimited supply)",
+   "fixed": false,
+   "circ": "50.12B",
+   "launch": "November 2019",
+   "newer": false,
+   "meme": false,
+   "emission": "Base issuance halves about 2027; 1.344B a year secondary issuance with no cap",
+   "burns": "Treasury share burned for now; a proposal would end that",
+   "unlock": "None (fully vested)",
+   "trades": "Binance, Upbit and others",
+   "lift": [
+    "Its SPHINCS+ lock was audited by ScaleBit",
+    "Fully vested, so there are no unlocks left",
+    "Listed on Binance and Upbit"
+   ],
+   "hold": [
+    "No max supply: 1.344 billion CKB a year with no cap",
+    "Every address not moved to the new lock stays classical"
+   ]
+  },
+  {
+   "sym": "PRL",
+   "name": "Pearl",
+   "cg": "pearl-2",
+   "tag": "XMSS in consensus, but no wallet supports it yet",
+   "since": "Apr 2026",
+   "live_what": "XMSS signature checks in consensus, experimental",
+   "classical": "Default Schnorr signing; no wallet supports XMSS yet",
+   "ptxt": "$1.53",
+   "mcap": "$634.3M",
+   "ath": "$2.48 (23 Nov 2026)",
+   "atl": "$0.1924 (23 Jul 2026, CoinCodex); CoinGecko shows $0.1399",
+   "maxs": "2.1B",
+   "fixed": true,
+   "circ": "414M",
+   "launch": "Mainnet 27 Apr 2026",
+   "newer": true,
+   "meme": false,
+   "emission": "About 1.02M PRL a day, falling each block; half the cap mined by about end of 2029",
+   "burns": "None described",
+   "unlock": "No lock-ups; about 121.7M PRL was mined in the first six days",
+   "trades": "Gate, BigONE, Coinbase, Kraken",
+   "lift": [
+    "XMSS checks are in its consensus already",
+    "Listed on Coinbase and Kraken, with a fixed max supply of 2.1 billion"
+   ],
+   "hold": [
+    "No wallet supports the quantum path yet",
+    "About 1.02 million new PRL are mined every day"
+   ],
+   "note": "Ranked in the top 100 and listed on Coinbase and Kraken, but no ordinary holder can use its post-quantum path yet."
+  },
+  {
+   "sym": "VERONA",
+   "name": "Verona (formerly XION)",
+   "cg": "verona",
+   "tag": "Opt-in ML-DSA accounts since 28 Oct 2026",
+   "since": "28 Oct 2026",
+   "live_what": "ML-DSA-65 account authenticator; SLH-DSA for treasuries",
+   "classical": "Validators and consensus",
+   "ptxt": "$0.0857",
+   "mcap": "$10.8M",
+   "ath": "$12.09 (5 Dec 2024, as XION)",
+   "atl": "$0.07869 (5 Dec 2026)",
+   "maxs": "No maximum supply (unlimited supply)",
+   "fixed": false,
+   "circ": "126.2M",
+   "launch": "December 2024 as XION",
+   "newer": true,
+   "meme": false,
+   "emission": "Not confirmed",
+   "burns": "CMC describes a buyback and burn model, no figures",
+   "unlock": "Not confirmed",
+   "trades": "Bybit, Bitget, MEXC, Gate, KuCoin, Kraken, Upbit",
+   "lift": [
+    "ML-DSA-65 accounts since 28 Oct 2026, with SLH-DSA for treasuries",
+    "Listed on Bybit, KuCoin, Kraken and Upbit"
+   ],
+   "hold": [
+    "No max supply",
+    "It hit its all-time low on 5 Dec 2026, and validators are still classical"
+   ]
+  },
+  {
+   "sym": "NAORIS",
+   "name": "Naoris (now NaoX)",
+   "cg": "naoris-protocol",
+   "tag": "Own chain announced; the traded token is classical",
+   "since": "1 Apr 2026 (project claim)",
+   "live_what": "Own layer 1 with ML-DSA announced; invite-only, no public explorer (QR Index 20 of 100)",
+   "classical": "The traded token: an ERC-20 and BEP-20",
+   "ptxt": "$0.01694",
+   "mcap": "$10.2M",
+   "ath": "$0.1861 (31 Jul 2025)",
+   "atl": "$0.008353 (10 Oct 2025)",
+   "maxs": "4B",
+   "fixed": true,
+   "circ": "542M to 599M (about 14%)",
+   "launch": "TGE 31 Jul 2025",
+   "newer": true,
+   "meme": false,
+   "emission": "None (fixed supply)",
+   "burns": "Not confirmed",
+   "unlock": "Team, backers and ecosystem vest to 2030; next date not confirmed",
+   "trades": "Bitget, Gate, MEXC, BingX; futures on Binance and Bybit",
+   "lift": [
+    "Fixed max supply of 4 billion",
+    "Decrypt and CoinDesk reported its mainnet launch in April 2026"
+   ],
+   "hold": [
+    "The token you can buy sits on Ethereum and BNB Chain, which are classical",
+    "Only about 14% of the supply circulates, with vesting until 2030"
+   ],
+   "note": "Two views exist. Decrypt and CoinDesk reported the mainnet launch in April 2026. The QR Index found no public explorer, chain ID or open node code in June 2026. Either way, the NAORIS you can buy sits on Ethereum and BNB Chain."
+  },
+  {
+   "sym": "QOR",
+   "name": "QoreChain",
+   "cg": "qorechain",
+   "tag": "Hybrid signatures; a very small coin",
+   "since": "7 Jun 2026",
+   "live_what": "ML-DSA-87 required beside the classical signature on native transactions",
+   "classical": "EVM lane and validators",
+   "ptxt": "$0.003944 (18 Dec)",
+   "mcap": "$0.61M",
+   "ath": "$0.010544 (3 Sep 2026)",
+   "atl": "$0.002401 (date not confirmed)",
+   "maxs": "5.01B (CoinPaprika shows 4.5B)",
+   "fixed": true,
+   "circ": "155M (about 3%)",
+   "launch": "Trading from 20 Aug 2026",
+   "newer": true,
+   "meme": false,
+   "emission": "Not confirmed",
+   "burns": "30% of gas fees burned",
+   "unlock": "Team has a 12 month cliff: first unlock about Aug 2027",
+   "trades": "MEXC only",
+   "lift": [
+    "ML-DSA-87 is required beside the classical signature on native transactions",
+    "30% of gas fees are burned"
+   ],
+   "hold": [
+    "Only about 3% of the supply circulates",
+    "One exchange and a very small market cap",
+    "The team starts to unlock around August 2027"
+   ]
+  },
+  {
+   "sym": "MMUI",
+   "name": "MetaMUI",
+   "cg": "metamui",
+   "tag": "Falcon hard fork in September 2026",
+   "since": "13 Sep 2026",
+   "live_what": "Falcon-512 hard fork (press release only)",
+   "classical": "Accounts never reopened; the token on Avalanche",
+   "ptxt": "$0.04378",
+   "mcap": "$20.8M",
+   "ath": "$0.9357 (date not confirmed)",
+   "atl": "$0.009988 (date not confirmed)",
+   "maxs": "1B",
+   "fixed": true,
+   "circ": "475.9M",
+   "launch": "Not confirmed",
+   "newer": false,
+   "meme": false,
+   "emission": "Not confirmed",
+   "burns": "Not confirmed",
+   "unlock": "Not confirmed",
+   "trades": "LBank only",
+   "lift": [
+    "Falcon-512 hard fork on 13 Sep 2026",
+    "Fixed max supply of 1 billion"
+   ],
+   "hold": [
+    "The fork is known from a press release only",
+    "The token on Avalanche is classical, and it trades on LBank only"
+   ]
+  },
+  {
+   "sym": "CELL",
+   "name": "Cellframe",
+   "cg": "cellframe",
+   "tag": "Quantum resistant on its own chain; trades as a classical token",
+   "since": "Apr 2022",
+   "live_what": "Dilithium or Falcon wallets on its native chain",
+   "classical": "The ERC-20 and BEP-20 CELL that actually trades",
+   "ptxt": "$0.05816",
+   "mcap": "$2.16M",
+   "ath": "$13.19 (16 Nov 2021)",
+   "atl": "$0.02986 (18 Jun 2026)",
+   "maxs": "No maximum supply (unlimited supply)",
+   "fixed": false,
+   "circ": "37.2M",
+   "launch": "Early 2021",
+   "newer": false,
+   "meme": false,
+   "emission": "Set by holder votes, about 3M CELL a year planned",
+   "burns": "None found",
+   "unlock": "Not confirmed",
+   "trades": "Gate, MEXC, Uniswap, PancakeSwap",
+   "lift": [
+    "Dilithium or Falcon wallets on its own chain since April 2022"
+   ],
+   "hold": [
+    "The CELL that trades is an ERC-20 and BEP-20, both classical",
+    "No max supply: about 3 million CELL a year planned"
+   ]
+  },
+  {
+   "sym": "KEL",
+   "name": "KelVPN",
+   "cg": "kelvpn",
+   "tag": "Built on Cellframe; near dead market",
+   "since": "Not confirmed",
+   "live_what": "Same Cellframe stack on its native network",
+   "classical": "The traded ERC-20 and BEP-20 token",
+   "ptxt": "$0.001011",
+   "mcap": "Not reported (FDV $101K)",
+   "ath": "$0.9588 (date not confirmed)",
+   "atl": "$0.0002214 (date not confirmed)",
+   "maxs": "100M",
+   "fixed": true,
+   "circ": "Not reported",
+   "launch": "Not confirmed",
+   "newer": false,
+   "meme": false,
+   "emission": "Not confirmed",
+   "burns": "Not confirmed",
+   "unlock": "Not confirmed",
+   "trades": "PancakeSwap only",
+   "lift": [
+    "Runs on the same quantum resistant stack as Cellframe",
+    "Max supply of only 100 million"
+   ],
+   "hold": [
+    "The token that trades is classical, on PancakeSwap only",
+    "Its market is close to dead"
+   ]
+  },
+  {
+   "sym": "NXS",
+   "name": "Nexus",
+   "tag": "Optional Falcon signing; near dead market",
+   "since": "Not confirmed",
+   "live_what": "Falcon as an optional setting",
+   "classical": "Default Brainpool curve signing",
+   "ptxt": "$0.02179 (17 Oct copy)",
+   "mcap": "$1.6M",
+   "ath": "$16.04 (6 Jan 2018)",
+   "atl": "$0.0007163 (29 Aug 2015)",
+   "maxs": "78M",
+   "fixed": true,
+   "circ": "74.1M",
+   "launch": "Before August 2015",
+   "newer": false,
+   "meme": false,
+   "emission": "Not confirmed",
+   "burns": "Not confirmed",
+   "unlock": "Not confirmed",
+   "trades": "Dex-Trade only",
+   "lift": [
+    "Falcon signing is available as a setting",
+    "About 95% of the max supply already circulates"
+   ],
+   "hold": [
+    "The default signing is classical",
+    "Trades on Dex-Trade only, with a market close to dead"
+   ]
+  },
+  {
+   "sym": "DIAM",
+   "name": "Diamante",
+   "cg": "diamante",
+   "tag": "Says quantum safe by default; the traded token is a BEP-20",
+   "since": "16 Mar 2026 (project claim)",
+   "live_what": "Project says quantum safe by default; CertiK's tracker notes Dilithium on its mainnet",
+   "classical": "The traded token: a BEP-20",
+   "ptxt": "$0.002349",
+   "mcap": "$6.15M",
+   "ath": "$0.02523 (22 Feb 2025)",
+   "atl": "$0.001494 (28 Oct 2026)",
+   "maxs": "10B",
+   "fixed": true,
+   "circ": "2.6B",
+   "launch": "Not confirmed",
+   "newer": false,
+   "meme": false,
+   "emission": "Not confirmed",
+   "burns": "Not confirmed",
+   "unlock": "Not confirmed",
+   "trades": "MEXC, Gate",
+   "lift": [
+    "CertiK's tracker notes Dilithium on its mainnet",
+    "Fixed max supply of 10 billion"
+   ],
+   "hold": [
+    "The token that trades is a BEP-20, which is classical",
+    "At $1 its FDV would be $10 billion"
+   ]
+  },
+  {
+   "sym": "TSC",
+   "name": "TensorCash",
+   "cg": "tensorcash",
+   "tag": "Fixed 21M style supply; thin evidence and thin trading",
+   "since": "Jun 2026",
+   "live_what": "ML-DSA spending paths, per a third party review only",
+   "classical": "Not confirmed in the project's own pages",
+   "ptxt": "$1.84",
+   "mcap": "$8.9M",
+   "ath": "$7.49 (date not confirmed)",
+   "atl": "$1.60 (date not confirmed)",
+   "maxs": "21,184,153",
+   "fixed": true,
+   "circ": "4.86M",
+   "launch": "June 2026; no premine",
+   "newer": true,
+   "meme": false,
+   "emission": "Each epoch pays 60% of the one before, 48 epochs",
+   "burns": "None stated",
+   "unlock": "None (all mined)",
+   "trades": "SafeTrade ($558 daily volume)",
+   "lift": [
+    "Fixed max supply of about 21 million, with no premine",
+    "Nothing to unlock: every coin was mined"
+   ],
+   "hold": [
+    "Its quantum protection rests on one third party review",
+    "Only $558 of daily volume at research time"
+   ]
+  },
+  {
+   "sym": "ZAMA",
+   "name": "Zama",
+   "cg": "zama",
+   "tag": "Post-quantum encryption only, not signatures",
+   "since": "2026",
+   "live_what": "Post-quantum encryption (FHE) only",
+   "classical": "Token signatures and proofs (migration target Q1 2027)",
+   "ptxt": "$0.03315",
+   "mcap": "$81.7M",
+   "ath": "$0.1068 (23 Sep 2026)",
+   "atl": "$0.0167 (12 Feb 2026)",
+   "maxs": "No maximum supply (unlimited supply)",
+   "fixed": false,
+   "circ": "2.47B of 11.46B",
+   "launch": "Early 2026",
+   "newer": true,
+   "meme": false,
+   "emission": "5% staking inflation to start",
+   "burns": "All protocol fees burned",
+   "unlock": "Team 4 years with a 1 year cliff; investors 2 years with a 1 year cliff; next date not confirmed",
+   "trades": "Binance, OKX, Bybit, Coinbase, Kraken",
+   "lift": [
+    "All protocol fees are burned",
+    "Listed on Binance, OKX, Bybit, Coinbase and Kraken"
+   ],
+   "hold": [
+    "Only its encryption is post-quantum: token signatures target Q1 2027",
+    "No max supply: 5% staking inflation to start"
+   ]
+  },
+  {
+   "sym": "ARC",
+   "name": "Arc",
+   "tag": "Circle's chain: the token is not public yet",
+   "since": "Sep 2026",
+   "live_what": "SLH-DSA verification that smart contract wallets can call",
+   "classical": "Native signing (ECDSA) and validators (Ed25519)",
+   "ptxt": "No price: token not launched",
+   "mcap": "None",
+   "ath": "None",
+   "atl": "None",
+   "maxs": "10B minted; cap not confirmed",
+   "circ": "None",
+   "launch": "Mainnet 16 Sep 2026; token not public",
+   "newer": true,
+   "meme": false,
+   "emission": "Unpublished",
+   "burns": "Part of fees to be burned, ratio unpublished",
+   "unlock": "Presale of 740M ARC at $0.30; vesting unpublished",
+   "lift": [
+    "Circle's own chain, with SLH-DSA checks that smart contract wallets can call"
+   ],
+   "hold": [
+    "No public token yet, and the vesting is unpublished",
+    "Native signing and validators are still classical"
+   ]
+  }
+ ],
+ "testnet": [
+  {
+   "coin": "Ethereum (ETH)",
+   "coingecko_page": "ethereum",
+   "status": "Hash based signatures and a new transaction type on devnets; mainnet favoured for Q1 2027, not scheduled",
+   "price": "$1,540.26",
+   "ath_atl": "ATH $4,953.73 (24 Aug 2025); ATL $0.4209 (21 Oct 2015)",
+   "max_supply": "No maximum supply",
+   "notes": "122.3M circulating; base fee burned; no buybacks"
+  },
+  {
+   "coin": "Solana (SOL)",
+   "coingecko_page": "solana",
+   "status": "Public post-quantum test cluster opened 17 Dec 2026; target 31 Mar 2027",
+   "price": "$59.20",
+   "ath_atl": "ATH $294.33 (19 Jan 2025); ATL $0.5052 (11 May 2020)",
+   "max_supply": "No maximum supply",
+   "notes": "595.9M circulating; inflation about 3.5%, falling"
+  },
+  {
+   "coin": "XRP",
+   "coingecko_page": "ripple",
+   "status": "ML-DSA-44 on AlphaNet; target 2028",
+   "price": "$0.7679",
+   "ath_atl": "ATH $3.84 (4 Jan 2018); ATL $0.002802 (7 Jul 2014)",
+   "max_supply": "100B (fixed)",
+   "notes": "63.75B circulating; next escrow release 1 Jan 2027, 1B XRP"
+  },
+  {
+   "coin": "TRON (TRX)",
+   "coingecko_page": "tron",
+   "status": "Falcon-512 and ML-DSA-44 on Nile testnet; founder target Q1 2027",
+   "price": "$0.2803",
+   "ath_atl": "ATH $0.4407 (3 Dec 2024); ATL $0.001091 (15 Sep 2017)",
+   "max_supply": "No maximum supply",
+   "notes": "95.09B circulating; fee burns, net inflationary in Q3 2026"
+  },
+  {
+   "coin": "Aptos (APT)",
+   "coingecko_page": "aptos",
+   "status": "SLH-DSA on testnet 9 Dec 2026; mainnet switch still off",
+   "price": "$0.3526",
+   "ath_atl": "ATH $19.90 (30 Jan 2023); ATL $0.2918 (5 Dec 2026)",
+   "max_supply": "2.1B (cap approved 2026)",
+   "notes": "895M circulating; 100% of gas burned; next unlock 11 Jan 2027, 4.54M APT"
+  },
+  {
+   "coin": "Avalanche (AVAX)",
+   "coingecko_page": "avalanche",
+   "status": "ML-DSA smart accounts on a test chain since 17 Dec 2026; target Q1 2027",
+   "price": "$5.97",
+   "ath_atl": "ATH $146.22 (21 Nov 2021); ATL $2.79 (31 Dec 2020)",
+   "max_supply": "720M (fixed)",
+   "notes": "447M circulating; all fees burned; next unlock 24 Jan 2027, 1.67M AVAX"
+  },
+  {
+   "coin": "QANplatform (QANX)",
+   "coingecko_page": "qanplatform",
+   "status": "ML-DSA-65 on testnet; mainnet code declared complete 20 Nov 2026, audit pending, no date",
+   "price": "$0.01612",
+   "ath_atl": "ATH $0.3878 (18 Jan 2022); ATL $0.00001217 (23 Feb 2023)",
+   "max_supply": "3.333B",
+   "notes": "1.7B to 1.84B circulating; the token is an ERC-20 and BEP-20; 2022 bridge hack"
+  }
+ ],
+ "no_coin_yet": [
+  {
+   "project": "Quranium (QRN)",
+   "notes": "2.1B max supply planned; TGE \"TBA\" more than a year after its planned date"
+  },
+  {
+   "project": "Bitcoin Quantum",
+   "notes": "By BTQ Technologies; mainnet target Q1 2027"
+  },
+  {
+   "project": "QMS Network",
+   "notes": "Backed by DWF Labs; mainnet early 2027"
+  },
+  {
+   "project": "QDay",
+   "notes": "Abelian's layer 2; its testnet accounts still use ECDSA"
+  },
+  {
+   "project": "Quip Network",
+   "notes": "WOTS+ vaults are live, but its token has not launched"
+  },
+  {
+   "project": "QRL 2.0",
+   "notes": "ML-DSA-87 testnet; no mainnet date"
+  }
+ ],
+ "roadmap_large": [
+  {
+   "coin": "Bitcoin (BTC)",
+   "coingecko_page": "bitcoin",
+   "status": "BIP-360 and BIP-361 are drafts; new \"Waystone\" draft of 17 Dec 2026; formal proposals due end of Jan 2027; no activation date",
+   "price": "$45,875.49",
+   "ath_atl": "ATH $126,198.07 (6 Oct 2025); ATL $0.04865 (14 Jul 2010)",
+   "max_supply": "21M (fixed)",
+   "notes": "20.12M circulating; about 28% of supply sits behind exposed public keys"
+  },
+  {
+   "coin": "BNB",
+   "coingecko_page": "bnb",
+   "status": "Verification tools scheduled for testnet 21 Dec 2026; mainnet target Jan 2027",
+   "price": "$452.40",
+   "ath_atl": "ATH $1,370.55 (13 Oct 2025); ATL $0.09611 (1 Aug 2017)",
+   "max_supply": "200M original, burning toward 100M",
+   "notes": "131.5M circulating; quarterly burn, last one 1.65M BNB on 19 Oct 2026"
+  },
+  {
+   "coin": "Cardano (ADA)",
+   "coingecko_page": "cardano",
+   "status": "Proposal merged 8 Dec 2026; needs a hard fork; target Dec 2027",
+   "price": "$0.1305",
+   "ath_atl": "ATH $3.10 (2 Sep 2021); ATL $0.01735 (1 Oct 2017)",
+   "max_supply": "45B (fixed)",
+   "notes": "36.9B to 37.6B circulating"
+  },
+  {
+   "coin": "Dogecoin (DOGE)",
+   "coingecko_page": "dogecoin",
+   "status": "Draft of 15 Dec 2026, no date. Meme coin",
+   "price": "$0.04907",
+   "ath_atl": "ATH $0.7376 (8 May 2021); ATL $0.00008547 (7 May 2015)",
+   "max_supply": "No maximum supply",
+   "notes": "157.2B circulating"
+  },
+  {
+   "coin": "Bitcoin Cash (BCH)",
+   "coingecko_page": "bitcoin-cash",
+   "status": "SLH-DSA draft proposed for May 2028; unaudited vault preview on mainnet",
+   "price": "$183.47",
+   "ath_atl": "ATH $4,355.62 (20 Dec 2017); ATL $75.08 (15 Dec 2018)",
+   "max_supply": "21M (fixed)",
+   "notes": "20.13M circulating"
+  },
+  {
+   "coin": "Monero (XMR)",
+   "coingecko_page": "monero",
+   "status": "Research stage, no specification",
+   "price": "$372.53",
+   "ath_atl": "ATH $798.91 (14 Jan 2026); ATL $0.213 (14 Jan 2015)",
+   "max_supply": "No maximum supply",
+   "notes": "18.85M circulating; tail emission 0.6 XMR a block"
+  },
+  {
+   "coin": "Hedera (HBAR)",
+   "coingecko_page": "hedera",
+   "status": "ML-DSA-87 account keys targeted for testnet by end of Q1 2027",
+   "price": "$0.04775",
+   "ath_atl": "ATH $0.5701 (16 Sep 2021); ATL $0.01001 (2 Jan 2020)",
+   "max_supply": "50B (fixed)",
+   "notes": "44.35B circulating"
+  },
+  {
+   "coin": "Gram (GRAM, formerly Toncoin)",
+   "coingecko_page": "toncoin",
+   "status": "Draft backup key proposals, no scheme chosen",
+   "price": "$0.7507",
+   "ath_atl": "ATH $8.24 (15 Jun 2024); ATL $0.3906 (20 Sep 2021)",
+   "max_supply": "No maximum supply",
+   "notes": "2.93B circulating"
+  },
+  {
+   "coin": "Polkadot (DOT)",
+   "coingecko_page": "polkadot",
+   "status": "ML-DSA accounts planned by end of Q1 2027",
+   "price": "$0.5945",
+   "ath_atl": "ATH $55.00 (4 Nov 2021); ATL $0.4634 (5 Dec 2026)",
+   "max_supply": "2.1B (cap approved 2025)",
+   "notes": "1.72B circulating"
+  },
+  {
+   "coin": "Internet Computer (ICP)",
+   "coingecko_page": "internet-computer",
+   "status": "Research; code work started Dec 2026",
+   "price": "$1.52",
+   "ath_atl": "ATH $750.73 (10 May 2021); ATL $1.31 (16 Dec 2026)",
+   "max_supply": "No maximum supply",
+   "notes": "559.9M circulating"
+  },
+  {
+   "coin": "Kaspa (KAS)",
+   "coingecko_page": "kaspa",
+   "status": "Draft proposals; developers say ready by end of Jan 2027",
+   "price": "$0.02125",
+   "ath_atl": "ATH $0.2075 (1 Aug 2024); ATL $0.0001699 (1 Jun 2022)",
+   "max_supply": "28.704B (fixed)",
+   "notes": "27.87B circulating; fair launch"
+  },
+  {
+   "coin": "Optimism (OP)",
+   "coingecko_page": "optimism",
+   "status": "Protocol 2027, wallets 2029",
+   "price": "$0.06285",
+   "ath_atl": "ATH $4.85 (6 Mar 2024); ATL $0.05552 (5 Dec 2026)",
+   "max_supply": "4.295B shown; 2% inflation allowed",
+   "notes": "2.29B circulating; buybacks from Superchain revenue proposed Jan 2026"
+  },
+  {
+   "coin": "NEO",
+   "coingecko_page": "neo",
+   "status": "Draft design under review, no dates",
+   "price": "$1.36",
+   "ath_atl": "ATH $196.85 (15 Jan 2018); ATL $0.07229 (21 Oct 2016)",
+   "max_supply": "100M (fixed)",
+   "notes": "70.5M circulating"
+  },
+  {
+   "coin": "Sei (SEI)",
+   "coingecko_page": "sei",
+   "status": "Draft and ML-DSA roadmap of 10 Dec 2026, no dates",
+   "price": "$0.03087",
+   "ath_atl": "ATH $1.14 (16 Mar 2024); ATL $0.007989 (15 Aug 2023, CMC)",
+   "max_supply": "10B",
+   "notes": "6.7B to 7.9B circulating; next unlock 15 Jan 2027, 55.56M SEI"
+  },
+  {
+   "coin": "Hyperliquid (HYPE)",
+   "coingecko_page": "hyperliquid",
+   "status": "Research; technical proposal due Q1 2027",
+   "price": "$66.44",
+   "ath_atl": "ATH $97.98 (23 Sep 2026); ATL $3.20 (29 Nov 2024)",
+   "max_supply": "1B (about 948M after burns)",
+   "notes": "235M to 250M circulating; 97% to 99% of fees buy back HYPE; next unlock 6 Jan 2027, 9.92M HYPE"
+  },
+  {
+   "coin": "Injective (INJ)",
+   "coingecko_page": "injective",
+   "status": "Lattice signatures planned, no date",
+   "price": "$4.88",
+   "ath_atl": "ATH $52.62; ATL $0.6574 (dates not confirmed)",
+   "max_supply": "100M",
+   "notes": "100M circulating"
+  }
+ ],
+ "roadmap_smaller": [
+  {
+   "coin": "Midnight (NIGHT)",
+   "coingecko_page": "midnight-3",
+   "status": "\"Nightstream\" lattice proofs are research software; a proposal for full post-quantum security before end of 2027 needs governance approval",
+   "price": "$0.03884",
+   "ath_atl": "ATH $0.1185 (9 Dec 2025); ATL $0.01524 (20 Jul 2026); CMC shows ATH $1.81",
+   "max_supply": "24B (fixed)",
+   "notes": "16.6B circulating; airdrop claims fully thawed 4 Dec 2026"
+  },
+  {
+   "coin": "Monad (MON)",
+   "coingecko_page": "monad",
+   "status": "Jan 2027 signature checks, Q1 2027 post-quantum accounts, H1 2027 consensus; upgrade unscheduled",
+   "price": "$0.008495",
+   "ath_atl": "ATH $0.04876 (26 Nov 2025); ATL $0.006011 (11 Dec 2026)",
+   "max_supply": "Disputed: no maximum supply (CoinGecko) or 114.17B (CMC)",
+   "notes": "25.95B circulating"
+  },
+  {
+   "coin": "Aztec (AZTEC)",
+   "coingecko_page": "aztec",
+   "status": "Scheme choices during 2027; full migration by end of 2030",
+   "price": "$0.008134",
+   "ath_atl": "ATH $0.0394 (21 Feb 2026); ATL $0.005832 (5 Dec 2026)",
+   "max_supply": "10.35B",
+   "notes": "2.9B to 4.1B circulating"
+  },
+  {
+   "coin": "qONE (QONE)",
+   "coingecko_page": "qone",
+   "status": "Token on HyperEVM (classical); vault product claims Falcon protection, no audit report published",
+   "price": "$0.008645",
+   "ath_atl": "ATH $0.0226 (12 Feb 2026); ATL $0.002705 (26 Jun 2026)",
+   "max_supply": "1B (fixed)",
+   "notes": "186M circulating; buybacks and burns in the design, none confirmed"
+  },
+  {
+   "coin": "QuStream (QST)",
+   "coingecko_page": null,
+   "status": "Solana token; own chain was planned for Q1 2026, not confirmed",
+   "price": "$0.001602",
+   "ath_atl": "ATH $0.02842 (3 Sep 2025); ATL $0.0006898 (14 Mar 2025)",
+   "max_supply": "1B, fully circulating",
+   "notes": "No audit; contract address ends in \"pump\""
+  },
+  {
+   "coin": "Casper (CSPR)",
+   "coingecko_page": "casper-network",
+   "status": "Quantum safe keys planned by 2027",
+   "price": "$0.001414",
+   "ath_atl": "ATH $1.33; ATL $0.001352 (dates not confirmed)",
+   "max_supply": "No maximum supply",
+   "notes": "Price within 5% of ATL"
+  },
+  {
+   "coin": "Concordium (CCD)",
+   "coingecko_page": "concordium",
+   "status": "Post-quantum attestation layer dated Jan 2027",
+   "price": "$0.001609",
+   "ath_atl": "ATH $0.1494; ATL $0.001537 (dates not confirmed)",
+   "max_supply": "Not shown",
+   "notes": "12.8B circulating"
+  },
+  {
+   "coin": "xx network (XX)",
+   "coingecko_page": "xx-network",
+   "status": "Wallets pre-commit a WOTS key for a future upgrade; on-chain keys are classical",
+   "price": "$0.002194",
+   "ath_atl": "ATH $0.77 (5 Aug 2022); ATL $0.001309 (18 Sep 2026)",
+   "max_supply": "No maximum supply",
+   "notes": "Foundation short of funds in May 2026"
+  },
+  {
+   "coin": "Qubic (QUBIC)",
+   "coingecko_page": null,
+   "status": "Migration plan reported, nothing live (QR Index 6 of 100)",
+   "price": "$0.00000025",
+   "ath_atl": "Not confirmed",
+   "max_supply": "Not confirmed",
+   "notes": "$37.3M market cap; tagged quantum resistant on three sites"
+  },
+  {
+   "coin": "Circular (CIRX)",
+   "coingecko_page": null,
+   "status": "Says a quantum resistant feature is \"ready for deployment whenever necessary\"",
+   "price": "No price",
+   "ath_atl": "None",
+   "max_supply": "1 trillion (fixed)",
+   "notes": "CoinMarketCap preview page only"
+  }
+ ],
+ "claim_not_verified": [
+  {
+   "coin": "Ozone Chain (OZO)",
+   "price": "$0.2091",
+   "max_supply": "1B",
+   "why": "Its GitHub names no algorithm; proof of authority chain; circulating supply shown as both 99.99M and 437M. ATH $0.5966 (16 Dec 2024), ATL $0.01441 (31 Oct 2023)"
+  },
+  {
+   "coin": "Krown (KROWN)",
+   "price": "$0.00005728 (3 Dec)",
+   "max_supply": "100B total; max not listed",
+   "why": "Uses a quantum random number generator; no post-quantum algorithm named; no audit; price below its $0.0001 presale. ATH $0.0002374 (24 Sep 2026)"
+  },
+  {
+   "coin": "Qubitcoin (QTC, Superquantum)",
+   "price": "$0.3520",
+   "max_supply": "21M",
+   "why": "No signature scheme stated; $0 daily volume; QR Index 5 of 100. ATH $7.98 (8 Aug 2025), ATL $0.1999 (25 Sep 2026)"
+  },
+  {
+   "coin": "BMIC",
+   "price": "Presale about $0.049",
+   "max_supply": "1.5B",
+   "why": "Presale only; undisclosed team, no audit, no working product; about $300K raised against a EUR 40M goal"
+  },
+  {
+   "coin": "DAC Quantum Chain (DACT)",
+   "price": "No price, pre TGE",
+   "max_supply": "1B",
+   "why": "No scheme named; no named team"
+  },
+  {
+   "coin": "Keeta (KTA)",
+   "price": "$0.03554",
+   "max_supply": "1B",
+   "why": "Its own site does not mention quantum resistance; token on Base"
+  },
+  {
+   "coin": "Mind Network (FHE)",
+   "price": "$0.01977",
+   "max_supply": "1B",
+   "why": "Encryption product; docs say nothing on quantum; 75% of supply still to unlock"
+  },
+  {
+   "coin": "Minima (MINIMA)",
+   "price": "$0.002247",
+   "max_supply": "1B",
+   "why": "Its docs could not be read; open, not disproved"
+  },
+  {
+   "coin": "Neural Engine Byte (NEB)",
+   "price": "$0.1809",
+   "max_supply": "18.03M",
+   "why": "Site unreadable"
+  },
+  {
+   "coin": "Lumen (LMN)",
+   "price": "$0.02665",
+   "max_supply": "63.07M",
+   "why": "Site does not mention it"
+  },
+  {
+   "coin": "Qubix (QBX)",
+   "price": "Dead",
+   "max_supply": "1B",
+   "why": "Solana token, about $5K market cap"
+  },
+  {
+   "coin": "Synergy Network (SNRG)",
+   "price": "No price",
+   "max_supply": "Not confirmed",
+   "why": "Presale; press release names no algorithm"
+  },
+  {
+   "coin": "MOVA",
+   "price": "No price",
+   "max_supply": "No maximum supply",
+   "why": "BEP-20 token"
+  },
+  {
+   "coin": "Autheo (THEO)",
+   "price": "Not confirmed",
+   "max_supply": "7B",
+   "why": "Claim covers its identity system only"
+  },
+  {
+   "coin": "Quantum Chain (QTCN)",
+   "price": "No price",
+   "max_supply": "1 trillion",
+   "why": "CoinMarketCap preview page only"
+  },
+  {
+   "coin": "AmericanFortress (AF)",
+   "price": "Listing price $0.0075",
+   "max_supply": "10B",
+   "why": "TGE November 2026; no scheme named"
+  },
+  {
+   "coin": "Komodo (KMD)",
+   "price": "About $0.0042",
+   "max_supply": "200M",
+   "why": "Dilithium is an optional module for side chains; delisted by Binance and KuCoin; near dead"
+  },
+  {
+   "coin": "HyperCash (HC)",
+   "price": "$0.0167 (stale)",
+   "max_supply": "Not reported",
+   "why": "No documentation found; zero volume for a month"
+  },
+  {
+   "coin": "Bitcoin Post-Quantum (BPQ)",
+   "price": "No listing",
+   "max_supply": "Not confirmed",
+   "why": "Abandoned 2018 fork"
+  },
+  {
+   "coin": "Quantova",
+   "price": "No token",
+   "max_supply": "None",
+   "why": "One contributed article; no team or mainnet named"
+  }
+ ],
+ "ruled_out": [
+  {
+   "coin": "IOTA",
+   "why": "Dropped its old WOTS signatures; mainnet now signs with Ed25519 and ECDSA. Post-quantum exists only in its identity library. No maximum supply"
+  },
+  {
+   "coin": "Litecoin (LTC)",
+   "why": "No plan and no proposal; withdrew its claim that MWEB is quantum resistant"
+  },
+  {
+   "coin": "SEALCOIN (QAIT)",
+   "why": "A BEP-20 token on BNB Chain; the post-quantum part is in SEALSQ's chips, not the token. Down about 98% from its $0.03 TGE price of 28 May 2026"
+  },
+  {
+   "coin": "Quant (QNT)",
+   "why": "The name is a brand; QR Index 0 of 100"
+  },
+  {
+   "coin": "Geeq (GEEQ)",
+   "why": "ERC-20 on Ethereum; no mainnet; quantum upgrade only \"planned\". Wrongly tagged on three sites"
+  },
+  {
+   "coin": "Quantum Cat (QCAT)",
+   "why": "Dead ERC-20; name only"
+  },
+  {
+   "coin": "AME Chain (AME)",
+   "why": "Uses quantum random numbers, which do not protect signatures; $40K market cap"
+  },
+  {
+   "coin": "eCash (ECX)",
+   "why": "A 2026 Bitcoin fork for drivechains with no post-quantum cryptography described; likely mis-tagged"
+  },
+  {
+   "coin": "Bitcoin.ℏ",
+   "why": "The claim rests on a bigger hash (SHA-384), which does not protect keys"
+  }
+ ],
+ "fits_three_rules": [
+  {
+   "coin": "Quantus (QTC)",
+   "status": "By default, verified",
+   "max_supply": "21M",
+   "started": "Sep 2026",
+   "price": "$24.03, already above $1; about $504M value at max supply",
+   "catch": "Thin liquidity, no major exchange, insider unlocks from Sep 2027"
+  },
+  {
+   "coin": "Pearl (PRL)",
+   "status": "Experimental",
+   "max_supply": "2.1B",
+   "started": "Apr 2026",
+   "price": "$1.53, already above $1; about $3.2B value at max supply",
+   "catch": "No wallet can use the post-quantum path yet; about 1.02M new PRL a day"
+  },
+  {
+   "coin": "Naoris (NAORIS)",
+   "status": "Claimed live, token classical",
+   "max_supply": "4B",
+   "started": "Jul 2025",
+   "price": "$0.01694, needs 59x; $4B value at $1",
+   "catch": "Mainnet not publicly verifiable; 86% of supply still to unlock"
+  },
+  {
+   "coin": "QoreChain (QOR)",
+   "status": "Hybrid, partial",
+   "max_supply": "5.01B",
+   "started": "Aug 2026",
+   "price": "$0.003944, needs 254x; $5.01B value at $1",
+   "catch": "$0.6M market cap, one exchange, 97% of supply not circulating"
+  },
+  {
+   "coin": "TensorCash (TSC)",
+   "status": "Secondary source only",
+   "max_supply": "21.18M",
+   "started": "Jun 2026",
+   "price": "$1.84, already above $1",
+   "catch": "$558 daily volume"
+  },
+  {
+   "coin": "Qbit (QBT)",
+   "status": "By default, own word",
+   "max_supply": "210M",
+   "started": "2026, date not confirmed",
+   "price": "Only the wrapper trades, $0.06242",
+   "catch": "The wrapper is a classical ERC-20 and fell about two thirds in four days"
+  },
+  {
+   "coin": "qONE (QONE)",
+   "status": "Product not live, token classical",
+   "max_supply": "1B",
+   "started": "Feb 2026",
+   "price": "$0.008645, needs 116x; $1B value at $1",
+   "catch": "No audit report; 81% of supply not circulating"
+  },
+  {
+   "coin": "Midnight (NIGHT)",
+   "status": "Roadmap only",
+   "max_supply": "24B",
+   "started": "Dec 2025",
+   "price": "$0.03884, needs 26x; $24B value at $1",
+   "catch": "Nothing post-quantum live"
+  },
+  {
+   "coin": "Aztec (AZTEC)",
+   "status": "Roadmap to 2030",
+   "max_supply": "10.35B",
+   "started": "2026",
+   "price": "$0.008134, needs 123x; $10.35B value at $1",
+   "catch": "Four years to full migration"
+  },
+  {
+   "coin": "Hyperliquid (HYPE)",
+   "status": "Research",
+   "max_supply": "1B",
+   "started": "Nov 2024",
+   "price": "$66.44, already above $1",
+   "catch": "Nothing shipped; 9.9M HYPE unlock monthly"
+  }
+ ],
+ "dates": [
+  {
+   "date": "2027-01-01",
+   "coin": "XRP",
+   "approximate": false,
+   "title": "Escrow release: 1 billion XRP",
+   "detail": "The monthly release from escrow. XRP is planned for ML-DSA-44 by 2028."
+  },
+  {
+   "date": "2027-01-06",
+   "coin": "HYPE",
+   "approximate": false,
+   "title": "Hyperliquid unlock: about 9.92 million HYPE",
+   "detail": "HYPE unlocks every month. Its technical proposal on quantum resistance is due in Q1 2027."
+  },
+  {
+   "date": "2027-01-11",
+   "coin": "APT",
+   "approximate": false,
+   "title": "Aptos unlock: about 4.54 million APT",
+   "detail": "SLH-DSA has been on its testnet since 9 Dec 2026, but the mainnet switch is still off."
+  },
+  {
+   "date": "2027-01-15",
+   "coin": "STRK",
+   "approximate": false,
+   "title": "Starknet unlock: about 127 million STRK",
+   "detail": "Its unlocks end on 15 Mar 2027."
+  },
+  {
+   "date": "2027-01-15",
+   "coin": "SEI",
+   "approximate": false,
+   "title": "Sei unlock: about 55.56 million SEI",
+   "detail": "Its ML-DSA roadmap of 10 Dec 2026 has no dates yet."
+  },
+  {
+   "date": "2027-01-24",
+   "coin": "AVAX",
+   "approximate": false,
+   "title": "Avalanche unlock: about 1.67 million AVAX",
+   "detail": "ML-DSA smart accounts are on a test chain, with a target of Q1 2027."
+  },
+  {
+   "date": "2027-01-31",
+   "coin": "BTC",
+   "approximate": true,
+   "title": "Bitcoin: formal quantum proposals due (end of January)",
+   "detail": "Drafts only so far. No activation date exists."
+  },
+  {
+   "date": "2027-03-31",
+   "coin": "SOL",
+   "approximate": false,
+   "title": "Solana: post-quantum target date",
+   "detail": "The project's own target. A public test cluster opened on 17 Dec 2026."
+  },
+  {
+   "date": "2027-03-31",
+   "coin": "CC",
+   "approximate": true,
+   "title": "Canton: switching existing wallets (by end of Q1)",
+   "detail": "Until then you must move assets to a compatible wallet to use ML-DSA-65."
+  },
+  {
+   "date": "2027-03-31",
+   "coin": "XLM",
+   "approximate": true,
+   "title": "Stellar: ML-DSA for classic accounts (by end of Q1)",
+   "detail": "The target for the accounts most people use. Smart contract accounts have it already."
+  },
+  {
+   "date": "2027-08-20",
+   "coin": "QOR",
+   "approximate": true,
+   "title": "QoreChain: first team unlock (around August)",
+   "detail": "The team has a 12 month cliff, and only about 3% of the supply circulates today."
+  },
+  {
+   "date": "2027-09-09",
+   "coin": "QTC",
+   "approximate": true,
+   "title": "Quantus: first insider unlock (around 9 September)",
+   "detail": "Roughly 152 thousand QTC a month after that, calculated from the whitepaper terms."
+  }
+ ],
+ "not_confirmed": [
+  {
+   "topic": "Next unlock dates and vesting",
+   "detail": "not confirmed for Naoris, Quantus (calculated only), QoreChain (calculated only), qONE, QANplatform, Sui, Zama, Verona, Monad, Aztec, Optimism and most very small coins. Confirmed ones are Starknet, Aptos, Sei, Avalanche, Hyperliquid and XRP."
+  },
+  {
+   "topic": "ATH and ATL dates",
+   "detail": "not confirmed for Tidecoin, KelVPN, Bittensor, MetaMUI, TensorCash, Injective, Casper, Concordium, Soqucoin, Qbit, Parano1d, Neptune Cash, Neptune Privacy, Minerva and QoreChain's ATL."
+  },
+  {
+   "topic": "ATH and ATL values that differ between CoinGecko and CoinMarketCap",
+   "detail": "Quantus ($186.19 against $97.22), Midnight ($0.1185 against $1.81), Zcash ($3,191.93 against $5,941.80), Naoris, qONE, Verona, Starknet and Sei's ATL. Neither figure was checked against exchange data."
+  },
+  {
+   "topic": "Circulating supply conflicts",
+   "detail": "SEALCOIN QAIT (500M against 4.45B), Ozone Chain (99.99M against 437M), Naoris, Sei, Hyperliquid and Abelian."
+  },
+  {
+   "topic": "Max supply conflicts",
+   "detail": "Monad (no maximum supply against 114.17B), BNB (200M against 131.5M), QoreChain (5.01B against 4.5B), Aptos and Stellar on some sites."
+  },
+  {
+   "topic": "Quantus",
+   "detail": "who its investors are, and why total supply (5.86M) is far above circulating (about 410K). The likely answer is the locked 27% genesis allocation."
+  },
+  {
+   "topic": "Naoris",
+   "detail": "whether its mainnet is now open to the public with an explorer."
+  },
+  {
+   "topic": "Independent checks",
+   "detail": "no independent audit or tracker entry was found for QoreChain, TensorCash, MetaMUI, Diamante, Soqucoin, Qbit, Parano1d, Neptune Cash, Neptune Privacy or Minerva."
+  },
+  {
+   "topic": "Very recent launches",
+   "detail": "the last sweep for December 2026 launches was cut short, so a launch from the past few days could be missing."
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+node_modules/
+*/frames/
+*/frames45/
+*/out/
+package-lock.json
+*/dl/
+*/chk/
+*/cover/*.png

@@ -1,0 +1,30 @@
+Scene drops: on screen from 236.22 to 259.21 (23.0 s, edited video time).
+
+Cue times (C.<name> in the scene code; the moment Scott says the word):
+  daily: 238.629
+  prorata: 239.086
+  five: 243.086
+  ex: 245.619
+  ex2: 246.495
+  roughly: 248.114
+  more: 256.267
+
+Chapter title shown ABOVE the card (outside it) during this scene:
+  from 230.78: Dropped Daily Into Your Wallet 🪂
+  from 241.92: Hold More, Receive More 📊
+
+What Scott says around it (word@time):
+  is@235.58 that@236.36 these@236.57 tokenized@236.80 assets@237.41 are@237.98 dropped@238.23 daily@238.63
+  pro@239.09 rata@239.39 into@239.71 who@240.02 holds@240.27 whatever@240.65 amount@241.22 of@241.47
+  token.@241.66
+  So@241.96 if@242.09 you@242.67 hold@242.82 five@243.09 times@243.33 more@243.64 tokens@243.83
+  than@244.23 I@244.40 do,@244.61 let's@244.91 just@245.09 say@245.16 you've@245.29 got@245.50
+  5@245.62 ,000@245.83 and@246.09 I've@246.19 got@246.38 1@246.50 ,000,@246.69 you're@247.24
+  going@247.73 to@247.85 get@247.98 roughly@248.11 five@248.97 times@249.22 more@249.50 distribution@249.69
+  when@250.29 the@250.90 system@251.14 goes@251.39 to@251.62 distribute@251.81 to@252.15 those@252.34
+  of@252.50 us@252.61 that@252.74 own@252.91 tokens.@253.10
+  Might@254.15 not@254.34 be@254.50 exactly@254.65 five@254.97 times,@255.20 but@255.60 you@255.66
+  get@255.73 the@255.91 point.@256.06
+  The@256.27 more@256.36 tokens@256.53 you@256.91 have,@257.11 the@257.69 more@258.19 assets@258.40
+  get@258.74 distributed.@258.99
+  Now,@259.69 this@259.81

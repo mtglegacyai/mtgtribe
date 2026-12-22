@@ -231,6 +231,9 @@ def render(dst):
           'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n' + ''.join(
               f'<url><loc>{SITE}{BASE}{u}</loc><lastmod>{TODAY}</lastmod>{itags(u)}' + ''.join(vtag(c) for c in vids.get(u, [])) + '</url>\n' for u in urls)
           + f'<url><loc>{SITE}{ORDER}</loc><lastmod>{TODAY}</lastmod></url>\n</urlset>\n')
+    if SITE != CANON_SITE:     # mtgtribe.com/bw: its pages name bitcoinwealthpays.com as canonical, so this sitemap lists none
+        sm = ('<?xml version="1.0" encoding="UTF-8"?>\n<!-- The Bitcoin Wealth guide is indexed at https://bitcoinwealthpays.com/ '
+              '(sitemap: https://bitcoinwealthpays.com/sitemap.xml). -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>\n')
     open(base + '/sitemap.xml', 'w').write(sm)
     import llms
     order = [('land', '')]
@@ -321,6 +324,7 @@ def install_bwp(dst):
         s, t = dst + '/' + x, BWP_REPO + '/' + x
         shutil.copytree(s, t) if os.path.isdir(s) else shutil.copy(s, t)
     shutil.copy(REPO + '/assets/video-return.js', BWP_REPO + '/assets/video-return.js')
+    shutil.copy(REPO + '/assets/updown.js', BWP_REPO + '/assets/updown.js')
     for old, to in BWP_OLD.items():
         assert to == '' or os.path.exists(dst + '/' + to + 'index.html'), ('no page for', old, to)
         if not os.path.exists(BWP_REPO + '/' + old):          # never over a page of the new guide

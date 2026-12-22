@@ -213,10 +213,10 @@ def hero_split():
 <div class="chip" style="left:70px;top:470px"><span class="e">🙌</span>No fee on a losing trade</div>'''
 
 def hero_dashboard():
-    # MTG's order (26 Nov 2026): Bellver, PRENET, Aureus Alliance, ClickBaitPays, Bitcoin Wealth, JetUP; ALTRUVA is no longer listed
-    rows = [('Bellver Card', 'Spend your crypto like cash'), ('PRENET', 'Our newest income stream'), ('Aureus Alliance', 'Shares in gold mining'), ('ClickBaitPays', 'Advertise and view ads'), ('Bitcoin Wealth', 'A way to stack Bitcoin'), ('JetUP + TAG Markets', 'Copy trading, explained')]
-    r = ''.join(f'<div class="row" style="height:59px"><span style="flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(180deg,#ffe9a8,#e8b84a);color:#1a1205;font:400 28px/1 \'Anton\'">{i + 1}</span><div>{t}<small>{s}</small></div></div>' for i, (t, s) in enumerate(rows))
-    return f'''<div class="card" style="left:10px;top:22px;width:480px;padding:22px;display:flex;flex-direction:column;gap:11px">
+    # MTG's order (15 Dec 2026: Parity Arbitrage #2, Bitcoin Wealth off every list): PRENET, Parity Arbitrage, Bellver Cards, ClickBaitPays, MoveMint, JetUP, Aureus Alliance
+    rows = [('PRENET 🏆', 'Join free, get in early'), ('Parity Arbitrage', 'AI arbitrage, by invitation'), ('Bellver Cards', 'Spend your crypto like cash'), ('ClickBaitPays', 'Get any link seen'), ('MoveMint', 'Stocks dropped in your wallet'), ('JetUP + TAG Markets', 'Copy trading, explained'), ('Aureus Alliance', 'Shares in gold mining')]
+    r = ''.join(f'<div class="row" style="height:51px"><span style="flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(180deg,#ffe9a8,#e8b84a);color:#1a1205;font:400 26px/1 \'Anton\'">{i + 1}</span><div>{t}<small>{s}</small></div></div>' for i, (t, s) in enumerate(rows))
+    return f'''<div class="card" style="left:10px;top:14px;width:480px;padding:20px 22px;display:flex;flex-direction:column;gap:9px">
  <p style="font:800 15px/1 'Manrope';letter-spacing:.16em;color:#f3d27a;margin:0 0 2px 6px">OUR INCOME STREAMS, RANKED</p>{r}</div>
 <div class="chip" style="left:20px;top:516px"><span class="e">📈</span>Live prices</div><div class="chip" style="left:200px;top:516px"><span class="e">🧮</span>Tools + tutorials</div>'''
 
@@ -226,6 +226,24 @@ def hero_group():
 <div class="chip" style="left:0;top:392px"><span class="e">💬</span>Ask questions</div>
 <div class="chip" style="right:0;top:392px"><span class="e">📚</span>Learn together</div>
 <div class="chip" style="left:100px;top:466px"><span class="e">🚀</span>Grow together, free</div>'''
+
+def hero_tribe_disclaimer():
+    return '''<div class="glow" style="left:120px;top:50px;width:260px;height:260px;background:rgba(243,190,90,.2)"></div>
+<div class="ab e" style="left:120px;top:30px;width:260px;text-align:center;font-size:210px;line-height:280px">🛡️</div>
+<div class="chip" style="left:0;top:330px"><span class="e">📚</span>Education only</div>
+<div class="chip" style="right:0;top:330px"><span class="e">🔗</span>Referral links</div>
+<div class="chip" style="left:30px;top:404px"><span class="e">🧭</span>Your own decisions</div>
+<div class="chip" style="left:120px;top:478px"><span class="e">🔒</span>Your privacy</div>'''
+
+def hero_usdt_rand():
+    return '''<div class="card" style="left:20px;top:36px;width:460px;padding:26px">
+ <p style="font:800 16px/1 'Manrope';letter-spacing:.14em;color:#f3d27a">EXAMPLE: AT R18.50</p>
+ <div style="margin-top:16px;border-radius:18px;background:#07050d;box-shadow:inset 0 0 0 2px rgba(243,190,90,.45);padding:18px 22px;text-align:right">
+  <p style="font:800 16px/1 'Manrope';letter-spacing:.14em;color:#9c95b8">YOU SEND</p><p style="margin-top:8px;font:400 64px/1 'Anton';color:#fff">$100 USDT</p></div>
+ <div style="text-align:center;font:900 40px/1.2 'Manrope';color:#f3d27a;margin:6px 0">↓</div>
+ <div style="border-radius:18px;background:#07050d;box-shadow:inset 0 0 0 2px rgba(61,220,132,.55);padding:18px 22px;text-align:right">
+  <p style="font:800 16px/1 'Manrope';letter-spacing:.14em;color:#9c95b8">ABOUT, IN RAND</p><p style="margin-top:8px;font:400 64px/1 'Anton';color:#9ff5c6">R1,850.00</p></div></div>
+<div class="chip" style="left:40px;top:500px"><span class="e">⚡</span>Live rate</div><div class="chip" style="left:220px;top:500px"><span class="e">🔁</span>Both ways</div>'''
 
 def hero_zoom():
     # The weekly Zoom calendar as a real calendar page: gold binder rings, a navy band, the five sessions in SA time.
@@ -261,6 +279,46 @@ def hero_canton_hub():
 <div class="chip" style="left:0;top:484px"><span class="e">📊</span>3 scenarios</div><div class="chip" style="left:206px;top:484px"><span class="e">📰</span>CNTN stock news</div>'''
 
 # ---------------------------------------------------------------- the pages
+def hero_crypto_radar():
+    # the Crypto Stocks Radar (12 Dec 2026): a radar sweep with real tickers from the dashboard, no prices (they change)
+    blips = [('WYFI', 300, 120), ('ETOR', 120, 150), ('3350', 330, 250), ('BAC', 150, 290), ('HIVE', 240, 80), ('PURR', 90, 230)]
+    b = ''.join(f'<div class="ab" style="left:{x}px;top:{y}px"><i style="display:block;width:14px;height:14px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 0 5px rgba(243,210,122,.25),0 0 22px #f3d27a"></i>'
+                f'<span style="position:absolute;left:20px;top:-6px;font:800 19px/1 \'Manrope\';color:#fffaf0;letter-spacing:.04em">{t}</span></div>' for t, x, y in blips)
+    rings = ''.join(f'<div class="ab" style="left:{210 - r}px;top:{190 - r}px;width:{2 * r}px;height:{2 * r}px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(243,210,122,{a})"></div>' for r, a in ((60, .5), (120, .38), (180, .3)))
+    return f'''<div class="ab" style="left:40px;top:10px;width:420px;height:380px">
+ <div class="ab" style="left:30px;top:10px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(243,190,90,.10),rgba(10,8,5,.9) 70%);box-shadow:0 0 80px rgba(243,190,90,.25),inset 0 0 0 2px rgba(243,210,122,.55)"></div>
+ <div class="ab" style="left:30px;top:10px;width:360px;height:360px;border-radius:50%;background:conic-gradient(from 20deg,rgba(243,210,122,.55),rgba(243,210,122,0) 70deg,transparent 360deg)"></div>
+ {rings}<div class="ab" style="left:30px;top:189px;width:360px;height:1.5px;background:rgba(243,210,122,.3)"></div><div class="ab" style="left:209px;top:10px;width:1.5px;height:360px;background:rgba(243,210,122,.3)"></div>
+ {b}</div>
+<div class="chip" style="left:0;top:412px"><span class="e">🟢</span>Live prices, every 60 s</div>
+<div class="chip" style="left:64px;top:482px"><span class="e">🇿🇦</span>How to buy from SA</div>'''
+
+def hero_crypto_report():
+    rows = [('What each company does', 'Miners, exchanges, treasuries, JSE'), ('Value, cash and debt', 'Every figure with its source'),
+            ('What could lift it', 'Signed contracts, catalysts'), ('What could sink it', 'Debt, dilution, warning signs'), ('How to buy from SA', 'Costs, allowances and tax')]
+    r = ''.join(f'<div class="row" style="height:64px"><span class="tick">✓</span><div>{t}<small>{s}</small></div></div>' for t, s in rows)
+    return f'''<div class="card" style="left:10px;top:20px;width:480px;padding:22px;display:flex;flex-direction:column;gap:10px">
+ <p style="font:800 15px/1 'Manrope';letter-spacing:.16em;color:#f3d27a;margin:0 0 4px 6px">CHECKED FOR EVERY COMPANY</p>{r}</div>
+<div class="chip" style="left:60px;top:486px"><span class="e">📡</span>Plus a live dashboard</div>'''
+
+def hero_accumulation():
+    # the Accumulation Radar (22 Dec 2026): one picture, the old peak, today, and the dotted road back up. No prices (they change)
+    line = 'M20 330 C70 320 90 250 130 230 S180 60 215 62 S262 210 300 236 S350 300 372 322'
+    return f'''<div class="card" style="left:0;top:24px;width:500px;height:410px;padding:0;overflow:hidden">
+ <svg viewBox="0 0 500 410" width="500" height="410" style="display:block">
+  <defs><linearGradient id="acg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d27a" stop-opacity=".45"/><stop offset="1" stop-color="#f3d27a" stop-opacity="0"/></linearGradient></defs>
+  <g stroke="rgba(243,210,122,.13)" stroke-width="1.5"><path d="M0 110H500M0 190H500M0 270H500M0 350H500"/></g>
+  <path d="{line} V410 H20 Z" fill="url(#acg)"/>
+  <path d="{line}" fill="none" stroke="#f3d27a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M215 62 H476" stroke="#fffaf0" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 8"/>
+  <path d="M372 322 C410 300 420 190 456 84" fill="none" stroke="#7ee0a3" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 16"/>
+  <path d="M436 92 L459 66 L474 98" fill="none" stroke="#7ee0a3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="215" cy="62" r="12" fill="#fffaf0"/><circle cx="372" cy="322" r="24" fill="#f3d27a" opacity=".25"/><circle cx="372" cy="322" r="13" fill="#ffe9a8"/>
+  <text x="215" y="36" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="23" fill="#fffaf0">OLD PEAK</text>
+  <text x="372" y="378" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="23" fill="#ffe9a8">TODAY</text>
+ </svg></div>
+<div class="chip" style="left:10px;top:462px"><span class="e">🟢</span>Live prices and charts</div>'''
+
 SPECS = [
  dict(slug='jetup-home', fam='jetup', page='/jetup/', eb='JETUP + TAG MARKETS', h='Check first.<br><em>Then start.</em>', hs=112,
       sub='How it works, the risks and every step, in plain English.', url='mtgtribe.com/jetup', hero=hero_jetup_home,
@@ -304,7 +362,7 @@ SPECS = [
  dict(slug='jetup-profit-split-calculator', fam='jetup', page='/jetup/tools/profit-split-calculator/', eb='FREE CALCULATOR', h='Profit split<br><em>calculator</em>', hs=104,
       sub='Your 70% of a Sonic AI profit, and the 30% fee.', url='mtgtribe.com/jetup/tools/profit-split-calculator', hero=hero_split,
       alt='Profit Split Calculator: the 70/30 on TAG Markets CopyX'),
- dict(slug='tribe-dashboard', fam='tribe', page='/dashboard/', eb='THE TRIBE DASHBOARD', h='6 income<br>streams.<br><span class="g">Ranked.</span>', hs=108,
+ dict(slug='tribe-dashboard', fam='tribe', page='/dashboard/', eb='THE TRIBE DASHBOARD', h='7 income<br>streams.<br><span class="g">Ranked.</span>', hs=108,
       sub='Plus prices, tutorials and tools.', url='mtgtribe.com/dashboard', hero=hero_dashboard,
       alt='The MTG TRIBE dashboard: income streams ranked, prices, tutorials and tools'),
  dict(slug='tribe-whatsapp', fam='tribe', page='/group/', eb='MTG TRIBE ON WHATSAPP', h='Don\'t learn<br>this <span class="g">alone.</span>', hs=110,
@@ -316,6 +374,21 @@ SPECS = [
  dict(slug='canton-weekly', fam='canton', page='/canton-weekly/', eb='EVERY SUNDAY · BY MTG 👑', h='Canton Coin,<br>every <span class="g">Sunday</span>', hs=92,
       sub='Price, levels, 3 scenarios, CNTN news.', url='mtgtribe.com/canton-weekly', hero=hero_canton_hub,
       alt='Canton Coin weekly report by MTG, every Sunday'),
+ dict(slug='tribe-disclaimer', fam='tribe', page='/disclaimer/', eb='MTG TRIBE', h='Disclaimer,<br>in <span class="g">plain words</span>', hs=96,
+      sub='Education, referral links, risk and your privacy.', url='mtgtribe.com/disclaimer', hero=hero_tribe_disclaimer,
+      alt='MTG TRIBE disclaimer in plain words'),
+ dict(slug='tribe-usdt-to-rand', fam='tribe', page='/usdt-to-rand/', eb='FREE CONVERTER', h='USDT to<br><span class="g">Rand</span>', hs=116,
+      sub='Live rate, your fees, both ways.', url='mtgtribe.com/usdt-to-rand', hero=hero_usdt_rand,
+      alt='USDT to Rand converter with the live rate'),
+ dict(slug='crypto-stocks-radar', fam='tribe', page='/cryptostocks/', eb='CRYPTO STOCKS RADAR', h='Small crypto<br>stocks.<br><span class="g">Live.</span>', hs=108,
+      sub='About 40 companies: prices, AI contracts, warning signs, how to buy from SA.', url='mtgtribe.com/cryptostocks', hero=hero_crypto_radar,
+      alt='Crypto Stocks Radar by MTG: small crypto stocks with live prices'),
+ dict(slug='crypto-stocks-report', fam='tribe', page='/cryptostocks/report/', eb='THE FULL RESEARCH · DEC 2026', h='Small crypto<br>stocks,<br><span class="g">checked.</span>', hs=108,
+      sub='What could lift them, what could sink them, how to buy from SA.', url='mtgtribe.com/cryptostocks/report', hero=hero_crypto_report,
+      alt='Small crypto stocks 2026, the full research by MTG'),
+ dict(slug='accumulation-radar', fam='tribe', page='/accumulation-radar/', eb='ACCUMULATION RADAR', h='21 coins.<br>How far from<br><span class="g">the peak?</span>', hs=92,
+      sub='Prices, supply, unlocks and dates to watch.', url='mtgtribe.com/accumulation-radar', hero=hero_accumulation,
+      alt='Accumulation Radar by MTG: 21 coins, live, and how far each one is from its peak'),
 ]
 
 def page_html(s):

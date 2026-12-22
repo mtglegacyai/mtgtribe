@@ -1,0 +1,26 @@
+Scene pump: on screen from 55.60 to 67.54 (11.9 s, edited video time).
+
+Cue times (C.<name> in the scene code; the moment Scott says the word):
+  hype: 57.581
+  pup: 58.305
+  up: 60.019
+  p1: 60.686
+  p2: 60.99
+  p3: 61.371
+  sell: 62.362
+  d1: 65.448
+  d2: 65.79
+  d3: 66.229
+
+Chapter title shown ABOVE the card (outside it) during this scene:
+  from 47.49: Why Most Tokens Crash And Burn 📉
+
+What Scott says around it (word@time):
+  over@54.67 the@55.12 years.@55.30
+  Most@55.75 of@56.17 them@56.36 are@56.49 built@56.69 completely@56.88 on@57.39 hype@57.58
+  or@57.92 cute@58.15 puppies@58.30 or@58.69 whatever,@58.91 and@59.24 they@59.75 go@59.87
+  up,@60.02 up,@60.34 up,@60.46 they@60.63 pump,@60.69 pump,@60.99 pump,@61.37 and@61.37
+  then@61.77 somebody@61.92 sells@62.36 it@63.01 and@63.33 it@63.60 all@63.71 falls@64.23
+  down@64.70 and@65.05 it@65.18 gets@65.30 dumped,@65.45 dumped,@65.79 dumped@66.23 on@66.23
+  the@66.61 way@66.74 down.@66.84
+  And@67.54 so,@67.69 you@68.13

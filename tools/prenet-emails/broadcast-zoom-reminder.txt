@@ -1,0 +1,41 @@
+PRENET Zoom reminder, the daily broadcast (MTG, 11 Dec 2026)
+
+How to send it: Broadcasts tab, a new row. Column C the subject, column D the message, column E empty.
+Then PRENET Emails > Test my broadcast draft, then Send my broadcast draft.
+{{FirstName}} becomes each subscriber's first name. The 4 links and the full signature are added by the script.
+Every broadcast carries MTG's referral link with a strong call to register now (MTG, 14 Dec 2026: "always include my referral
+link in all of them"). Because the message has it, the script does not add the gold box as well (no double).
+
+SUBJECT (rotate):
+⏰ {{FirstName}}, PRENET goes live today on Zoom
+{{FirstName}}, your seat is saved: PRENET on Zoom today
+Starting soon, {{FirstName}}: today's PRENET Zoom presentation 🎥
+
+MESSAGE:
+Greetings, {{FirstName}} 🫂
+
+I hope you're doing well, and that your week is treating you kindly 💗
+
+⏰ Just a friendly reminder: the PRENET live presentation on Zoom happens every day, and today is no different.
+
+✔️ 11:00 AM & 8:00 PM South Africa time
+✔️ 10:00 AM & 7:00 PM West Africa time
+✔️ 2:30 PM & 11:30 PM India time
+
+You'll see what PRENET is, how it works, and how to claim your free place. Bring your questions, they get answered live.
+
+Tap here to join 👇
+
+👉 https://us06web.zoom.us/j/6348767820?pwd=BBDJi4jGWfyjLNey7HtQOOES6HzLl9.1
+
+📌 Same Zoom link for both sessions, every day. Save it once and use it anytime.
+
+Or open the Zoom app, tap Join, and enter this meeting ID: 👇
+
+634 876 7820
+
+🔒 Not registered your PRENET account yet? Do it now, before the presentation, to lock in your place right away. It's free and takes about 2 minutes, and every hour you wait, more people join ahead of you:
+
+👉 https://prenet.world/ref/mtg
+
+See you there, and bring a friend or two 🤝

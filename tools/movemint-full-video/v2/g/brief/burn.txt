@@ -1,0 +1,27 @@
+Scene burn: on screen from 283.20 to 299.42 (16.2 s, edited video time).
+
+Cue times (C.<name> in the scene code; the moment Scott says the word):
+  send: 287.657
+  pct: 290.286
+  wk: 291.543
+  guar: 292.743
+  great: 296.133
+  burned: 298.076
+
+Chapter title shown ABOVE the card (outside it) during this scene:
+  from 263.16: Why People Hold It 💎
+  from 283.28: No More Getting Burned 🔥
+
+What Scott says around it (word@time):
+  into@282.23 the@282.40 other@282.59 reason,@282.72 a@283.31 lot@283.69 of@283.85 times@283.96
+  people@284.13 have@284.38 gotten@284.57 burned@284.74 on@285.03 these@285.20 kinds@285.35 of@285.58
+  things@285.75 because@285.98 some@286.25 company@286.53 goes,@286.82 hey,@287.39 send@287.66 me@288.27
+  $5@288.50 ,000@288.78 and@289.16 I'm@289.52 going@289.66 to@289.71 send@289.81 you@289.98
+  1@290.29 %@290.80 a@290.99 day@291.20 or@291.39 2@291.54 %@291.77 a@292.00
+  week@292.19 or@292.38 some@292.51 guaranteed@292.74 financial@293.35 return.@293.94
+  And@294.59 we@294.97 were@295.12 like,@295.26 oh@295.50 yeah,@295.64 that@295.92 sounds@296.13
+  great.@296.40
+  And@296.67 we@296.82 sent@296.97 our@297.12 money@297.30 in@297.47 and@297.68 we@297.79
+  got@297.90 burned,@298.08 right?@298.44
+  A@298.74 lot@298.91 of@299.03 us@299.11 did.@299.22
+  Here,@300.02

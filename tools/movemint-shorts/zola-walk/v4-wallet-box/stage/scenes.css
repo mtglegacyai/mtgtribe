@@ -1,0 +1,56 @@
+/* hook wallet */
+#hwl{position:absolute;left:390px;top:880px;width:300px;height:262px;filter:drop-shadow(0 30px 50px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(127,245,234,.35))}
+#hwl img{width:300px;height:auto;display:block}
+#hwl .hq{position:absolute;right:-56px;top:-70px;width:120px;height:120px;border-radius:50%;background:linear-gradient(180deg,#fff0b8,#ffc23d 60%,#b37a10);color:#2a1a02;font:400 92px/120px 'Anton';text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 30px rgba(255,213,107,.6)}
+.ft{position:absolute;left:0;right:0;bottom:20px;text-align:center;font:600 25px 'Pop';color:rgba(234,255,253,.72);opacity:0}
+/* the delivery box (drawn in boxSVG) */
+.bx{position:absolute;width:280px;height:250px;filter:drop-shadow(0 20px 26px rgba(0,0,0,.55))}
+.bx svg{width:100%;height:100%;display:block;overflow:visible}
+.bx .lid{transform-box:fill-box;transform-origin:0% 100%}
+/* rounds panel */
+#stampw{position:absolute;left:34px;top:30px;width:300px;height:80px;perspective:600px}
+.stamp{position:absolute;left:0;top:0;height:76px;padding:0 26px;border-radius:20px;border:5px solid #ffd56b;color:#ffe07a;background:rgba(40,28,4,.85);font:400 50px/66px 'Anton';text-transform:uppercase;white-space:nowrap;opacity:0;box-shadow:0 0 26px rgba(255,213,107,.35)}
+#row{position:absolute;left:330px;top:34px;width:580px;height:70px;display:flex;gap:10px;justify-content:flex-end;align-items:center}
+.mini{height:58px;padding:0 16px;border-radius:999px;font:400 32px/58px 'Anton';color:#fff;white-space:nowrap;opacity:0;box-shadow:0 6px 14px rgba(0,0,0,.45)}
+#boxes{position:absolute;left:0;top:0}
+#wlR{position:absolute;left:640px;top:214px;width:250px;text-align:center}
+#wlR img,#wlE img{width:230px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55))}
+#wlR small,#wlE small{display:block;margin-top:8px;font:700 30px 'Pop';color:#7ff5ea;letter-spacing:1px}
+.tok{position:absolute;width:150px;height:150px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font:400 40px/1 'Anton';color:#fff;opacity:0;box-shadow:0 12px 24px rgba(0,0,0,.5),inset 0 -8px 0 rgba(0,0,0,.25),inset 0 4px 0 rgba(255,255,255,.35)}
+.tok small{font:700 20px 'Pop';letter-spacing:1px;margin-top:4px;opacity:.9}
+.k-st{background:linear-gradient(160deg,#2fe0d6,#0b7f86);border:5px solid #bafcf6}
+.k-go{background:linear-gradient(160deg,#fff3b8,#ffc23d 45%,#a8710c);border:5px solid #fff0b8;color:#3a2600}
+.k-si{background:linear-gradient(160deg,#ffffff,#c9d3dc 45%,#7d8a96);border:5px solid #f4f8fb;color:#1d2731}
+.k-cu{background:linear-gradient(160deg,#ffc9a0,#d9773a 45%,#8a3f14);border:5px solid #ffd9bd;color:#2e1405}
+.k-us{background:linear-gradient(160deg,#a9d4ff,#2f7fd9 50%,#174a8c);border:5px solid #d6ebff}
+.k-tb{background:linear-gradient(160deg,#c9f7a8,#4fae3b 50%,#25661c);border:5px solid #e4ffd2}
+/* E: three checks */
+#wlE{position:absolute;left:40px;top:150px;width:280px;text-align:center}
+.ck{position:absolute;left:340px;width:560px;height:118px;border-radius:28px;background:linear-gradient(180deg,#123c3e,#062022);border:3px solid rgba(127,245,234,.55);display:flex;align-items:center;gap:20px;padding:0 26px;font:700 38px 'Pop';white-space:nowrap;opacity:0;box-shadow:0 12px 26px rgba(0,0,0,.45)}
+#ck0{top:52px}#ck1{top:220px}#ck2{top:388px;border-color:#cbfb61;color:#cbfb61;box-shadow:0 0 34px rgba(203,251,97,.3)}
+.ck .tick,.fr .tick{width:56px;height:56px;font-size:32px;flex:none}
+/* F: the price follows */
+#lg{position:absolute;left:44px;top:26px;display:flex;gap:34px;font:700 26px 'Pop';color:rgba(234,255,253,.85)}
+#lg i{display:inline-block;width:46px;height:0;margin-right:10px;vertical-align:8px}
+#lg .l1 i{border-top:6px dashed rgba(255,255,255,.8)}#lg .l2 i{border-top:8px solid #19c4c4}
+#ch{position:absolute;left:36px;top:66px;width:860px;height:220px;overflow:visible}
+.fr{position:absolute;left:44px;width:844px;height:74px;display:flex;align-items:center;gap:18px;font:700 38px 'Pop';white-space:nowrap;opacity:0}
+#fr0{top:300px}#fr1{top:384px}#fr2{top:468px}
+.tick.ti{background:#19c4c4;color:#03201d;font:400 34px 'Anton'}
+/* G: you don't pick */
+#bubble{position:absolute;left:96px;top:34px;width:180px;height:180px;border-radius:50%;background:rgba(127,245,234,.12);border:4px solid rgba(127,245,234,.6);overflow:hidden}
+#bubble::after{content:'';position:absolute;left:78px;bottom:-30px;width:24px;height:24px;background:rgba(127,245,234,.6);transform:rotate(45deg)}
+#cyc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 100px/1 'Noto Color Emoji'}
+#boxQ{position:absolute;left:46px;top:250px;width:280px;height:250px}
+.gc{position:absolute;left:372px;width:520px;height:120px;border-radius:28px;background:linear-gradient(180deg,#123c3e,#062022);border:3px solid rgba(127,245,234,.45);padding:12px 28px;opacity:0}
+.gc small{display:block;font:700 24px 'Pop';color:#7ff5ea;letter-spacing:2px;text-transform:uppercase}
+.gc b{display:inline-block;font:400 56px/1.1 'Anton';text-transform:uppercase}
+#gc0{top:40px}#gc0 b{color:rgba(234,255,253,.75)}
+#gc1{top:184px;border-color:#ffd56b;box-shadow:0 0 30px rgba(255,213,107,.28)}
+#meter{position:absolute;left:372px;top:332px;width:520px;height:190px;border-radius:28px;background:rgba(0,0,0,.25);border:3px solid rgba(203,251,97,.55);padding:14px 26px;opacity:0}
+#meter small{display:block;font:700 26px 'Pop';color:#cbfb61;white-space:nowrap}
+#bars{position:absolute;left:30px;right:30px;bottom:18px;height:106px;display:flex;align-items:flex-end;gap:14px}
+#bars i{flex:1;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#cbfb61,#19c4c4);height:30%}
+/* gold words: a text-shadow paints over a clipped gradient and turns it muddy; use a drop shadow instead */
+#hook .gold,.bg .gold{display:inline-block;text-shadow:none;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35)) drop-shadow(0 10px 24px rgba(0,0,0,.7)) drop-shadow(0 0 22px rgba(255,200,80,.35))}
+.gc b.gold{text-shadow:none}

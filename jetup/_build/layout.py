@@ -22,7 +22,7 @@ TAG_LOGIN = 'https://portal.tagmarkets.com/login'                # MTG, 8 Nov 20
 JOIN_NOTE = ("Join JetUP opens JetUP's sign-up page with MTG's Partner link, so MTG becomes your sponsor. "
              "Invited by someone else? Use their Partner link instead, so you join their team.")
 YT = 'https://www.youtube.com/@mtgtribe'
-TT = 'https://www.tiktok.com/@joinmtgtribe'
+TT = 'https://www.tiktok.com/@musathegiant'
 TG = 'https://t.me/mtgtribe'
 FB = 'https://www.facebook.com/mtgtribe'
 
@@ -165,7 +165,7 @@ def footer():
  <div class="socials">
   <a class="soc" href="%s">%sMTG TRIBE on WhatsApp</a>
   <a class="soc" href="%s" target="_blank" rel="noopener">%sYouTube @mtgtribe</a>
-  <a class="soc" href="%s" target="_blank" rel="noopener">%sTikTok @joinmtgtribe</a>
+  <a class="soc" href="%s" target="_blank" rel="noopener">%sTikTok @musathegiant</a>
   <a class="soc" href="%s" target="_blank" rel="noopener">%sTelegram</a>
   <a class="soc" href="%s" target="_blank" rel="noopener">%sFacebook</a>
  </div>

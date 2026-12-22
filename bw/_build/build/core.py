@@ -315,6 +315,7 @@ def person_ld():
 def head(title, desc, path, here, extra_ld=None, noindex=False, og_type='website', og_key=None):
     from seo import SEO_TITLE
     url = SITE + BASE + path
+    canon = CANON_SITE + '/' + path       # the same page on bitcoinwealthpays.com
     full = SEO_TITLE.get(og_key) or (title if NAME in title else f'{title} | {NAME}')
     css = L('assets/bw.css', here)
     page = {'@type': PAGE_TYPE.get(og_key, 'WebPage'), '@id': url + '#webpage', 'url': url, 'name': full, 'description': desc,
@@ -349,10 +350,10 @@ def head(title, desc, path, here, extra_ld=None, noindex=False, og_type='website
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="{robots}">
 <meta name="author" content="MTG">
-<link rel="canonical" href="{esc(url)}">
+<link rel="canonical" href="{esc(canon)}">
 <meta name="theme-color" content="#050705">
 <meta name="color-scheme" content="dark">
-{og_tags(full, desc, url, og_key, og_type)}
+{og_tags(full, desc, canon, og_key, og_type)}
 <link rel="icon" type="image/png" sizes="32x32" href="{esc(fav)}">
 <link rel="apple-touch-icon" href="{esc(touch)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -443,6 +444,9 @@ def logo(here, cls='blogo'):
             f'<span class="bt"><b>Bitcoin Wealth</b><small>Guide by MTG 👑</small></span></span>')
 
 
+TOPMOJI = '<span class="topmoji" aria-hidden="true">🏆</span>'      # PRENET, MTG's #1 stream (10 Dec 2026)
+
+
 def sidebar(key, here):
     out, group = [], None
     for k, p, label, sub, icon, g in NAV:
@@ -454,7 +458,7 @@ def sidebar(key, here):
         cur = ' aria-current="page"' if k == key else ''
         if k in MENU_EXT:
             out.append(f'<a class="snav ext" href="{esc(MENU_EXT[k])}" target="_blank" rel="{"sponsored noopener" if k in MENU_REF else "noopener"}"{cur}><span class="si">{ic(icon)}</span>'
-                       f'<span class="stx"><b>{label}</b><small>{sub}</small></span>{ic("external-link", "ic xl")}'
+                       f'<span class="stx"><b>{label}{TOPMOJI if k == "prenet" else ""}</b><small>{sub}</small></span>{ic("external-link", "ic xl")}'
                        f'<span class="sr">(opens in a new tab)</span></a>')
             continue
         out.append(f'<a class="snav" href="{A(p, here)}"{cur}><span class="si">{ic(icon)}</span>'

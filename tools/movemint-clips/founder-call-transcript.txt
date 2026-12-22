@@ -1,0 +1,455 @@
+00:00:04 - 00:01:13
+Hey everybody, welcome to the call. Uh this is Sally Darling and uh this Zoom is about movement. We want you to learn more what's going on here. This call is recorded. It's kind of a tough week being just a few days before Thanksgiving. So, as we all know, things are kind of slow, but we have been busy just getting people into this this awesome platform. But we just uh want everyone to learn about it here today as well as be able to share this information uh because you know it's a lot something different. But um this is
+
+00:00:38 - 00:01:38
+our very first Zoom and it's informal impromptu and we're just starting to get the word out about this incredible fintech opportunity. My name is Sally Darling along with James Delesandro and Jason BTO. We are super glad you guys are here. I was brought into this project by Paul Capazio. He is on a flight. He's been flying all night from the Philippines. I think he's on one of the last legs uh coming into San Francisco. But with I had a lot of respect and admiration for Paul. So when
+
+00:01:09 - 00:02:18
+he brought me this project, you know, I was all ears. Then he introduced me to Pasquali Cy who you will all meet here uh in just a few minutes. And um you know, I've just never seen anything like this. Movement is definitely one of one. But first, I do want James to say a few words about the project cuz he's we've just been in like uh four and five days now and just kind of really soaking it all in. Um and we're just we've just never seen anything like this. So, we are just beyond thrilled to be a part of
+
+00:01:43 - 00:02:38
+this and so early in the game as well. But, uh is Jason on? James, I'm going to have you say uh just a minute worth of why you like the project and then I'll let Jason say a couple words, then we'll introduce Pasquali. >> I am not sure if Jason is on here. I'm looking through the list. I I'm not sure. I don't see his name. >> Yeah, I don't see him either. I see Pasquali. Well, James, if you don't mind, just say a couple words and then bounce it back to me and then I'll
+
+00:02:11 - 00:03:14
+introduce Pasquali. >> Fantastic. Well, first of all, first and foremost, I have to thank Sally. Her and I have known each other for over 25 years. We've been blessed and fortunate enough to work work on several projects together. But when she shared this with me, and I I'm sure many of you can already relate to this, those of you that have taken any time in doing your due diligence, this just blew my mind what we have here. It's just so incredible. It's so well designed and
+
+00:02:42 - 00:03:42
+it's not just, you know, you hear that a lot, right? uh this has never been done before, but I know down to my core and in my soul, this period has never been done before. So, each and every one of us that are here right now at the very very beginning, what a blessing. And I'm just just beyond grateful to be working together with Sally and with the whole team here that we have. It's incredible. You're about to hear from the founder and the the creator of this project, and I'm just excited. I mean, I don't want
+
+00:03:12 - 00:04:11
+to take up too much time. I just want to throw back to Sally and we'll go from there and get the call. >> Perfect. Thanks, James. Appreciate that. And, uh, Jason's probably signing somebody up. So, um, he knows about the call. I know he's going to use this recording, but he'll, uh, next time after the holidays, you we'll get to hear from Jason BTO, as most of you know, he's a a big, uh, cryptonire, so he's definitely will have some wise wise words like James did. But for now, let's
+
+00:03:41 - 00:04:38
+get Pasquali on. Um, Pasquali, you've got a lot of credentials and you know them better than anybody. So, I'm going to have you brag on yourself a little bit and kind of uh let everybody know the projects, especially the Boost Coin that you've been involved in. I know you're a founder. You're a developer. You're very, very young to be accomplished so much, but uh that's okay. We still like you. And um let's see here. So, we'll just get Pasquali on. and Pisquali, if you have time for
+
+00:04:10 - 00:05:17
+questions at the end of this, we will open up for questions. So guys, please leave um the questions for the very end of the call because you'll really want to pay attention to this movement. As James and I both noted, it is one of one. So take good notes and uh just get with us on the recording. Uh I'll also put a new website that we have for our team at the end of this call. So, Pisquali, without further ado, the Zoom is yours. >> Okay. What's up, guys? How you guys doing? Um, so, you know, I'll make this
+
+00:04:44 - 00:05:48
+pretty short for you guys. Um, I'm from New York, was uh was born in New York. Uh, moved to Miami when I was like 18 years old. Uh, and then, you know, I got into trading stocks when I was about like 20 years old. And then I got into crypto. And um when Sheibba came out, I don't know if you guys are familiar with Sheibba. Um I was one of the first 100 holders of Sheba. I found Sheibba, put five grand in. Within 30 days, it turned into $10 million. Um so that was, you know, life-changing for me. I taught
+
+00:05:16 - 00:06:14
+thousands of people how to buy Sheba at the bottom because, you know, I found it first. I got all my friends involved. And uh from there after Sheibba um you know don't get me wrong I I made a lot of money lost a lot of money but um after that um I created my own token called Boostcoin. Um it was one of the biggest tokens in the world on the Ethereum network. It was called Boost and it went to half a billion market cap. We had $60 million in liquidity. If you guys are familiar with liquidity on
+
+00:05:44 - 00:06:44
+Uniswap um it's how you buy tokens um on like you know on the Ethereum network or other tokens as well. So, UniS swap actually tweeted us out. We were one of the most liquid coins. Again, we had about $60 million in there and we did about $200 million in volume within the the first uh 12 months. So, it was a very big project. Um it was a transaction fee token. We made about $26 million just off the fees. Um it was the first token I ever made. So, um after that, that went very well. I launched a
+
+00:06:15 - 00:07:15
+token on BNB. I don't know if you guys are familiar with Binancecoin. It was one of the biggest launches ever on on Binance. It was called Rocket. Went to a 100 million market cap and uh within the first like five minutes we had like 10,000 holders. Did $50 million in volume within the first five minutes. So I have a huge crypto community. Um and a lot of people are slowly coming into this project. Um so anyways, that's my background. Um and I've I'm a developer. I'm a coder. I developed the whole
+
+00:06:45 - 00:07:46
+thing. I created the whole thing. You can see my name on the app store. I created the app as well. It's on iOS. Um, Android's coming in probably about a week or two weeks. So, that's going to be good. So, the beauty of this projects, the project is you actually earn stocks, cash, metals, gold, silver, you know, platinum, copper, and you also earn bonds now as well, treasury bonds, just by holding the token. So, that's a big selling point to uh bigger investors. And it's all tracked on the
+
+00:07:16 - 00:08:10
+website. It's all paid out in real time every single day. There's no claiming function or anything like that. You just hold the token and in your wallet, you'll automatically get aird dropped every single time we do an airdrop, which is like multiple times per day. Uh Sally and James can attest to that. And Jason and other people who are in the project now, all our holders receive rewards. We've already paid about 60 $6,000 in rewards so far. And we've we launched about, you know, we launched
+
+00:07:43 - 00:08:37
+about a couple days ago. It was like three or four days ago. Um, so that being said, um, that's one of the utilities of the project is where you earn a lot of rewards, which has never been done before in the crypto space. They're tokenized stocks in your wallet. So, you actually just, like I said, hold the token and you just receive stocks and all the other rewards non-stop all day. Um, not only that, the app on the app store, um, and the website, too. If you have an Android, as of right now,
+
+00:08:09 - 00:09:15
+you can use the website. But, um, the the the Apple Store game that I created, you actually can work out, walk around, um, kind of like interact with things, and you earn tokens just by, um, walking, moving around, connecting with people, posting. Um, it's, you know, we already have 700 users. It's a really cool platform. We have, it's it's all five stars on the app store if you guys checked it out yet. So, you know, I'm I'm really excited and I'm grateful for anyone who's been on the app and checked
+
+00:08:42 - 00:09:35
+it out and gave me a great review. I appreciate that. >> So, that's another utility to project. And we have a launchpad, too, that's a little bit more technical where people can go on our website and launch their own token and all the fees from our token go into buying back our token. So, that's going to be a huge utility in the future as well as we grow. Um, but yeah, you know, I think the most thing the the the best thing about this project, what everyone is really interested in and
+
+00:09:08 - 00:10:01
+everyone's really loving are the rewards because not only is the token price going to go up and, you know, possibly we all make a lot of money in the future from this. Again, from my experience, um, you know, I had some people that threw two grand in my first project and it turned into a million dollars. you know, obviously that was, you know, my first project and it was a different era back then, but uh can I do it again? I mean, I'm not the type of person to just do, you know, one thing and and never do
+
+00:09:35 - 00:10:36
+it again. So, um I'm really excited about this project. Again, this is something completely different where no nothing on the Salana network has ever been like this before. And um you know, again, I'm I'm very excited about this. And um I guess I guess that's kind of it about the utility. I'm trying to think. Um, what am I missing, Sally? I I I woke up at 3:00 am today, guys. I'm I'm running low on sleep. Been talking all day. Um, so I'm sorry if my energy is kind of low, but yeah, I've been
+
+00:10:05 - 00:11:01
+non-stop. >> I got >> I got a message from you at 5:30 and I wanted to say go to sleep. >> Yeah. Yeah. And I'm in Scottsdale, Arizona, guys. So, I don't know. Sally's probably a different time for me maybe. Um, but yeah, you know, um, I text I probably texted her at 3:00 or 4 a.m. >> That's okay. My phone's off, so you don't wake me. I think I was actually awake. So, >> awesome. >> But yeah, I think you got everything. I think you covered it. Just a lot to
+
+00:10:33 - 00:11:34
+learn. There's a website. There's a app you can go now on your uh, you know, app store and get it if you have Apple, if you're Android. We're one to two weeks out on that. And just it it's been fun. And I started with $500 and can I say how much is in my wallet right now? >> Yeah. Yeah, it doesn't matter. [laughter] >> It's over $7,000 right now. So, this is day six for me. So, and I brought in, you know, some people, so I got some extra tokens. So, that was helpful. But,
+
+00:11:04 - 00:11:52
+you know, it's going to get really crazy cuz Piscoli was like, "That's pennies. Just wait and see what we can do." So, we're excited to be here and be holding this uh awesome coin. So, we'll see if there's any questions. You did a great job. You know, it's we don't need >> Yeah, we don't need to over complicate it. Yes. Who's that? >> You know, you know, I know your voice. >> Oh, hi, Steve. How are you? >> I'm doing great. Look, it just made me
+
+00:11:28 - 00:12:30
+feel even better to see you on here cuz now >> Oh, that's so nice. >> But now, you said yours went from 500 to seven grand in six days. >> Yes. But I I sold some to some other people and made some more tokens. Pisquali gave me some more tokens and kind of was brought in to bring the marketers over to the fintech side because the crypto projects that we're all doing aren't doing so well. Most of them, a lot of them, 50% of them. But >> yeah, so let me let me say this. The
+
+00:11:59 - 00:12:50
+beauty about this project is it's very and everyone's been telling me this um um it's very transparent. There's no [ __ ] games. There's no claiming function. There's no timing like period where you have to wait to earn your rewards. It's paid out every day non-stop. Um, and you don't have to claim anything. It just automatically shows up in your wallet and you can sell those rewards whenever you want. You know, there's no restrictions. You can sell the token whenever you want.
+
+00:12:24 - 00:13:20
+There's no restrictions. You guys can do whatever you want. It's a free game. Um, but we're all working together to bring this as high as possible. Again, I've I launched a coin that went to a half a billion. It was bigger than most stocks on the stock market. So, um, you know, the future of this where there's much better utility on this token compared to my other token, um, I think is way bigger than people do realize as of right now. And again, it's very early in the game. The market condition, the
+
+00:12:52 - 00:13:49
+market conditions aren't even that great. And a lot of people are reaching out to all of us to kind of get involved. And, you know, this is honestly, I mean, you know, there's this is just the tip of the iceberg with everything. I mean, this is nothing to for what's to come. So um I hope that helps un hope you guys understand a little bit from there as well. >> Absolutely. And it's a learning process and a learning curve and one of the best parts is that Pasquali is right here for
+
+00:13:20 - 00:14:18
+all of us. I mean since when do we get to talk to the developers? Not very often. They're usually hiding. But this one's got a personality too. So, no offense to any developers out there, but we get to uh you know, if we have questions, which we have had because we're you know, this is something new to a lot of us is is holding these tokens. But I'm going to go ahead and um read some of these questions for you, Pasquali, if that's okay. >> And um >> yeah, the first one is from iPhone
+
+00:13:50 - 00:14:43
+Chris. You see it there, Sally? >> Yeah. Go ahead. Go ahead, James. >> Okay. iPhone. Chris is asking, "Do you foresee traders trading this token daily in the future?" >> So, I hope we don't have a lot of traders. We're looking for holders because that's how the rewards are are met. And then once we get big enough, the exchanges kind of take care of the liquidity and they they help us out with the price of course as well. But um but yes, I mean trading is always going to
+
+00:14:16 - 00:15:28
+happen on any token, but with the trading um you know that's going to give us more fees to all of us, more rewards to all of us. Um but you know what we really want is holders, people that want to bring this long-term because again the rewards, you know, earning NIV NIVA or uh SpaceX, Tesla, Amazon, Microsoft, um Anthropic, we got anthropic on there. Um, we I mean we have 24 different types of stocks that you earn non-stop all day. So, it's a it's I I mean I personally love it. I'm I'm really lucky
+
+00:14:52 - 00:15:48
+to come across this technology that where I was able to develop this. So, I think it's um a whole new game in the crypto space that has never been done before where people can actually earn tokenized stocks that are backed by the real stock. So, um you know, I think it's completely different. So, yeah, I'm I think uh what we're looking for is holders. That's that's the main of it. >> Yeah. I just want to add something on to that. I mean, it's so brilliant. I mean,
+
+00:15:20 - 00:16:08
+this going to motivate people not to sell in my opinion because when you start seeing those rewards come in, >> it's like this is incredible. These keep coming in throughout the day and everything is transparent. Everything is on the blockchain. You can see it in the Telegram room. You can see it on We have it posted there. Everything that happens, it's just in real time. And it's just it's just so exciting to see your portfolio just growing automatically. You go to sleep, you wake
+
+00:15:44 - 00:16:35
+up the next morning and your portfolio is worth more than when you went to bed the night before. I mean, it's incredible. And it's all on autopilot. So, it's just phenomen >> and and obviously um the more tokens that you hold, the more rewards you're given from, you know, it's it's an algorithm of who owns the most tokens. And, you know, obviously that's I mean, that's how it works. Just so you guys know. >> Hey James and Pasquali, I do have one quick question. Is this something that
+
+00:16:09 - 00:17:10
+we can openly >> promote anywhere or is it okay? Promote. Yes. Promote. Yes. Trade. Yes. You can you guys can I mean pre-sale is over with. You know this is live on the blockchain. You can buy it, sell it. Um obviously if you go through Sally and James and everybody um you get a better deal because you don't pay pay those trading fees and I give you guys a bonus on top as well. >> Got it. >> Yeah, that's awesome. Good question, Steve. And there is a a link in your back office of the website. The website
+
+00:16:39 - 00:17:52
+has a ton of information. All good information, but most importantly, we don't get stumped on the website in the app. We get in get the tokens and myself uh Jason BTO and James Delisandro are authorized uh resellers. It's and we're working directly with Sy on that. So, like he said, you will save 10%. So, you just give us uh either Bitcoin or Salana. We flip it over to to Sy. I call him Sy because I'm tired of saying Pasquali. That's a long name. >> Call me whatever. [laughter]
+
+00:17:16 - 00:18:08
+>> I might be calling you different names before this project's over. >> I got I got a bunch of them. >> Same. >> S is pretty cool because it's uh I'm sorry to jump in there, Sally, but I got to just say this. Sy is a cool nickname, too, because you know I'm a big hockey fan. And that's that's what you call when you score a goal. It's a Sy. It's a celebration. >> Yeah, I was a I was a big hockey player. So I I used to go to Montreal and Yeah.
+
+00:17:41 - 00:18:41
+Everyone used to call them. So grew up grew up playing travel ice hockey. So that's fun. >> Yep. Me too. Awesome. >> That's awesome. You guys are both from New York. I've got all all these Italian names to pronounce. But um yeah, so you you'll have a website link to share with other people because you can also move about your town and you know get different you know things playing this game that we alluded. You got to see it to it's kind of hard to for me to explain it because it's so unique. But
+
+00:18:11 - 00:19:12
+then you'll also have a buy link in your back office if you do want to bring people in. I think it's 30% extra and that's more automated. But just going through us as your reseller is going to save you money. Now, I do have a website that I put up for the team and it doesn't have anybody's link on it and doesn't have anybody's uh phone number or emails on it. So, you really have to be connected to either Jason, myself, or James. And we've got a lot of people out there that are, you know, bringing
+
+00:18:42 - 00:19:36
+people to us. We're getting them in and uh, you know, then we'll just all probably go automated down the road. But, um, you know, that's that. I don't know what's >> I got. Before we go to the next question, I just have to say something about the app because the other day I tried out the app for the first time in my house. I I it's just a free download and you literally hit a button to start and I was walking around my house for no more than five minutes and at the end of
+
+00:19:09 - 00:20:17
+the five minutes I stopped it and then I had over 900 tokens that I was able to claim live on the blockchain. I literally hit a button and within less than 60 seconds over 900 mint tokens were in my own private wallet and I said, "Oh my god, this is incredible." That was just five minutes using the app and playing the game. I went back in for another five minutes and then it was another additional about 1,400 tokens that I generated. So, in about 10 minutes, I generated almost 2500 tokens
+
+00:19:44 - 00:20:33
+just playing with the app for the first time in my house. So, just imagine, there's so many people on this call I know they're very physically fit or they want to be physically fit. They want to get more physically active. Just imagine going outside, walking more, and just using the app. You just literally can hit start, put it in your pocket, get your walk in, get your steps in, and at the end of the session, you hit stop and then boom, your tokens are there to claim. It's just phenomenal. The the app
+
+00:20:09 - 00:20:59
+is incredible and it's only getting better. Go ahead. >> Yeah. And not only that, uh, you know, it's a great way to connect with people, too. There's like kind of cool workout games on there. Um, it's it's a fun experience. It gets you kind of moving around your neighborhood to walk around and catch things in augmented reality. So, just so you guys know, it uses augmented reality, uses your real camera, um, where you open the camera and then you can catch something with
+
+00:20:33 - 00:21:32
+your hand using augmented reality and that gives you the points and then you'll go over to our website to claim your tokens and it's all instant payouts. Um, so obviously, you know, 2500 tokens, I mean, I think that's worth maybe maybe $2, $5 or something like that right now. But obviously, if it goes to a dollar, you make 20, it turns into $2,500. So again, the price is, you know, it's it's very early right now. Um, but you can earn hundreds of thousands of points where you can make a
+
+00:21:03 - 00:22:04
+hundred or $200, you know, who knows, possibly every day, depending on how much you play the game. Um, but uh but the rewards, like I said, that's just part of the rewards. The the main thing I in my personal opinion are the stocks where which everybody loves. Um, but yeah, that's that's how the game works. All right. So, the next question we have is from Joe Gaines. He's asking, "Is it $500 to >> um I mean that Sally, I mean, that's up to you guys." You know,
+
+00:21:34 - 00:22:24
+>> that has nothing to do with me. Um >> yeah, it's been the minimum. It's been the minimum that we've done, but um you know, I guess just talk to your sponsor and see what we can work out. But people are are starting with that and people are starting with actually a lot more than that. It's just kind of the minimum. >> Yeah. Yeah, I mean if somebody if somebody >> real quick if somebody does start with 500 at least 500 they're going to get 10% additional tokens completely for
+
+00:21:59 - 00:22:44
+free. So that's a big bonus. >> Yeah. And so J James this is Steve again. So is it that somebody's because Ron Beard got me on. I know he's working directly with you James. So is it just a link that we get because I'm I mean I want his link now. Like he needs to send it to me. [laughter] >> I will Ron and I will get with we'll get with you right after the call and we'll we'll get you hooked up. No problem. You'll have you'll have your you'll be
+
+00:22:22 - 00:23:18
+in you'll have your tokens today tonight and we get it done super fast. >> Excellent. >> Any other questions? James, I think there's a few more in there. >> Yes. The next one is from Jamie. He's asking, "What is the financial advantage of keeping the earnings in my Phantom wallet? In other words, not cashing them out immediately." >> Well, you don't pay taxes when it stays in your Phantom wallet. Um, so as long as you keep your money in your Phantom
+
+00:22:52 - 00:23:51
+wallet and you don't cash it out to your bank, you don't pay any taxes and it's completely decentralized, which means, you know, you can just, you know, you don't really have to uh show anyone that money. Um, so but unless you cash out those rewards or the stocks or the token, whatever the case may be, of course, once you send it back to Coinbase, because you can turn N on Phantom Wallet once you receive like gold or copper or um, Amazon, whatever the case may be, you can sell that to
+
+00:23:20 - 00:24:15
+Salana or you can sell it for cash on Phantom Wallet. And on Phantom Wallet, you can actually have your own debit card and you can actually sell that to your Phantom Wallet debit card where you can spend your money instantly. That's where I keep all of my money. A lot of my money is just on Phantom because I can just spend it there. Um there's no reason to cash it out to a bank anymore in crypto at least. You know, I'm I've been doing this for 10 years, so I don't really have a bank. Um but uh you know
+
+00:23:47 - 00:24:40
+it's it's an easy way to cash out but uh but yes that's the benefit I would say is because you don't really if you don't cash out you can just hold the rewards hold the stocks and you know the it's completely decentralized because it's tokenized >> and remember you get more rewards the more tokens you hold. So that's the name [clears throat] of the game. >> Yeah. Yeah. I was just going to say that same thing. You the more tokens you hold in your wallet the more rewards you're
+
+00:24:14 - 00:25:11
+getting throughout the day. So, it's just it keeps every time I look in there, it just keeps increasing, which is incredible. [snorts] Okay, so the next question we have from William. He's saying he's asking, "I assume you are DEX only right now. What is the plan for eventual exchange listings in the future?" >> So, exchange listings used to be big in the past. Um, and they don't matter anymore to be perfectly honest with you. Exchange listings do absolutely nothing.
+
+00:24:42 - 00:25:32
+um Coinbase Coinbase listed, you know, base cap or, you know, other Binance and Binance is a different story. That's a different level. Of course, you know, if we get listed on Binance, we'll go absolutely nuts as well, which I've done it in the past and I have connections with Binance because of my my history. Um, so I have no doubt we'll get listed on big exchanges. Um, but to be perfectly honest with you, it doesn't make a huge difference because yeah, you can buy you can buy on Phantom Wallet,
+
+00:25:08 - 00:26:09
+you can buy on Coinbase wallet, you can buy on MetaMask. Um, you can buy on um, Exodus, you can buy pretty much on any wallets um, our token. Um, but exchanges, they don't really move the needle anymore. It's not really a big difference like it used to be. >> Okay, I see Ron Beard has his hand up. I got to throw it to Ron Beard. My brother Ron, go ahead, unmute and uh, ask your question or make your comment. >> No, I don't have a question, man. I'm I'm speechless right now. First of all,
+
+00:25:39 - 00:26:57
+I just want to say thank you, James, for being my brother, my friend to bring this to me as soon as you got it because um I have never seen anything like this before. And I just want everybody to know where we at right now. Um and right now with this crazy world going on, everything is high, gas, eggs, you name it. We got a chance right now to change our lives with this project right here. Uh the founder has done it several times, made over $26 million with his last project. He told me himself today
+
+00:26:17 - 00:27:32
+that this will blow anything that he's ever has away. I mean, he was like a kid in a candy store, right? So, uh let me share this with you. all the how we get drops uh with metals and gold and everything all through the day. This has never been done before, guys. Also, what I'm excited I'm excited about that. But James, you know, me and you talked about um the move to mine, guys. Think about this. Every time we move, James said, I want you I want y'all to know understand what he said. He walked in his house for
+
+00:26:55 - 00:28:18
+about 45 minutes just walking around just doing normal things. He made 919 tokens, right? So, I want I want to say this. I' I've been in several move to mine projects. I one that I I I've been in for the last three years. I probably made somewhere around $60,000 off of that one. But listen, [laughter] I got in early like just like what we are right now. I got in early. So, I was able to make my uh tokens by moving, walking, me and my wife, we walk three miles a day. So, I was able to make
+
+00:27:37 - 00:28:51
+those tokens, but we had to buy the miners. Listen to what I'm getting ready to say. We had to spend $2,400 to buy those miners in order to mine these tokens. Right. this right here. All you do is download a app, right? You download a app and you making tokens as you do doing anything that you doing, your regular activities, taking care of your mother, your kids, whatever, you are making tokens. I cannot wait. I talked to Ricky Wilson. I know he does 10,000 steps a day. So, we can't wait to
+
+00:28:14 - 00:29:26
+put this app to the test because I do about 10,000 steps a day. So, I just wanted you guys to understand what we got our hands on, okay? Oh my, this is early Christmas and you got a token that will be here for a long time. It's not like these crypto projects that might be here today and gone tomorrow, right? Want you to understand what we got. This is something special. So, thank you, James, for man turning your brother on to this. So, I am pumped out of this atmosphere. And back to you. >> That's fantastic, man. I just want to uh
+
+00:28:50 - 00:29:48
+iPhone Chris followed up and said that's incredible. >> The stocks you get as reward. Yeah, it is incredible. All right, next question. We have Skip Griffin. He's asking, "Can we use any other wallets besides Phantom Safe Pal for an example?" >> Uh I've never used Safe Pal before, but yeah, I assume so. I mean, you can use Trust Wallet, MetaMask, I'm sure, Safe Pal, Jupiter Wallet. I mean any wallet you can receive the tokens in. You'll receive all the stocks as well. So yes,
+
+00:29:19 - 00:30:21
+you can use any wallet. >> Okay, great. Let's see here. Uh next question. Just scrolling through the comments here. Somebody's mentioning this be a great synergy with the peptide innovative health community. I mean there's so many different ways you can do this for sure. >> Okay, >> I agree. So, we go here. So, I download an app, play with a game, and earn tokens that will earn me money. That was a question. That was the last question. We have a couple other people with
+
+00:29:53 - 00:30:47
+>> Okay. Yeah. I mean, >> that's basically it. Yeah, that's it in a nutshell, right? >> Yep. Um, you do have to um I mean I mean, yeah, [laughter] you don't even have to own you don't even have to own the token first. You don't even have to purchase it first. >> All right, let's see here. We have Professor Maxwell. You have you have your hand up. Go ahead and unmute your mic and ask your question or make your comment. >> Can you hear me >> loud and clear?
+
+00:30:20 - 00:31:27
+>> All right. Thank you, Pascal. And um by the way, Sally brought me in. I've been trying to get all of her by phone. Um I just wanted to let let her know that there are people who want to talk on the phone so as to engage Sally. So I you need to engage with me. And I'm here. I do have my my website. looking at it. The other day I had to do a little bit of walking in the house and I had one uh uh is it one mint? So, so those of us who are who are who are not iPhone lovers, uh really I was very very
+
+00:30:53 - 00:31:55
+excited because as as Ron might have said, some of us uh were were invested quite a lot in get get fit and in fact I do still have Get Fit on my phone and my wife who used to walk those those those those distances to accumulate those tokens but um this was exciting for me. This was a no-brainer. I signed up on the 19th but I have not done anything yet because I really wanted to know the structure because now I know you have some resellers. So what happens? How long will these resellers be on the
+
+00:31:23 - 00:32:36
+ground? Um two is the 500 the the the absolute uh minimum going forward or what is it? So, I just wanted some of this inspired and um uh so if you could do that, I think that that that appreciated. But I do appreciate I I was walking around here in the in my study um on my on my uh Android laptop on my desktop using the um using the the camera, you know, but I said I I need that on my phone. So I know that there are more there are more Android people in this world than iPhone people but that's the way you guys have gone but
+
+00:32:00 - 00:33:10
+let me let let you know that there are many of us who are excited to have that hub on our phones but please talk to us about how far this structure about going through your resellers is going to be and what happened if we also begin to promote and bring other people. Thank you sir. Okay. So, um you're basically asking you said a lot of things, so I'm trying to trying to understand it. Uh but yeah, if you get other people involved, of course, you'll get commission, get paid. Um I'm very generous. I take care of
+
+00:32:36 - 00:33:43
+you. You can ask Sally and James. I guess you'll just have to figure out with that that with them as well. Um, so Sally and James, you can explain them the structure whenever you guys want. Um, and uh, is there a I I think the second question or whatever, is there a minimum? Um, yeah. I mean, most people have been doing $500. I mean, I just had a guy wire me 50 grand, you know, um, like last night. Uh, so, you know, and then I had another we had another guy that put five grand in today. Um, so you
+
+00:33:10 - 00:34:02
+know, these are I mean, listen, on my old project, I had people that were putting $2 million in, $2 million. >> I I understand that, but but there are so many people who also want to do a little less now and maybe do later, but that's okay. Now, let me just >> I was just I was just I was just letting you know it's it's very um it's very broad. I mean, listen, there's no it's live. you can buy the if you wanted to buy the token and again I'm sorry Sally and James if you don't want me to say
+
+00:33:36 - 00:34:30
+this but if you wanted to buy the token for $50 you could if you wanted to um but uh that's on the chart and you get you get fees taken taken away from it and you don't really get the the most out of it but if you go through Sally and James um and you guys do a deal with them um you'll get a lot more tokens but from what I've been seeing from Sally and James and mostly everybody it's been $500 plus. Yes. >> All right. Thank you very much. It's fine. I I follow that. Let me ask you
+
+00:34:03 - 00:35:09
+one more question, sir. So, um, >> do we have a contact address >> for me that we can >> Okay. All right. >> So, because but I do have my wallet address. My wallet address here on the on the website is just for the website. Is that right? >> Yeah. So, that's the wallet address that is linked to your website. Yes. So, >> so so I can move tokens from this wallet address into my Phantom wallet. All right. But I have to have your contract address. >> The the website is a decentralized
+
+00:34:35 - 00:35:35
+wallet. Nobody has access it but you. And you can move your tokens, your Salana, your movement, whatever tokens you get, your stocks, whatever tokens you get on our website, you can move them at any time. Doesn't matter. It's decentralized. No one has access through. If I wanted to get access to your wallet, I couldn't. It's impossible. It's decentralized my wallet. So, you know, >> just so you know. So, so as soon as I pay the $500 or whatever to Sally, then I will get the contract address for my
+
+00:35:05 - 00:35:49
+Phantom wallet. >> Yeah, you'll get the tokens in your wallet. I mean, yeah, of course, you get a contract address, too, because on Phantom Wallet, it'll show you the contract address, but you don't need to. You can just uh you'll get the tokens in your wallet, and you'll be able to see your tokens. >> All right. All right. I just want to be sure whether I need to have uh another contract. Uh uh, >> no, you don't. You don't need any you don't need any other contract or
+
+00:35:29 - 00:36:22
+anything. You just open your Phantom wallet, press receive, and I send you the tokens, and they'll pop right up, and you'll see a bunch of stocks pop up as well. >> All right. >> All right. Let's get to the next question. Uh, let's actually go to somebody has their hand up. I see Ricky Wilson has his hand up. I see you too, Jarvis, you're on deck. Uh, Ricky, go ahead and unmute and ask your question or make your comment. Ricky, can you unmute? >> All right. Can you hear me now?
+
+00:35:59 - 00:37:09
+>> Uh, loud and clear. >> Okay. Yeah. My my uh question was um so just I mean, you know, I just got all signed up with the Phantom Wlet and and the uh tokens. Um so is there instructions on the games and kind of how to uh navigate the uh the app? >> Um Do you have a >> do you have an Android? I'm assuming >> I have an Android. Yes. >> Gotcha. Yeah, the website um I mean the website's good. I still people still like the website. They're they use it
+
+00:36:34 - 00:37:32
+and it it does have instructions how to play the game and everything, but obviously on iOS that like Apple the game is a lot more, you know, it's it's more beautifully structured and built because it's built on Apple. Um and Android is just a little bit more complicated to get approved on there. So, it's going to take a few weeks, but um if you have an iPad, too, I mean, I'm just putting that out there. You can use your iPad to play the game, too. Um but, uh but yeah, I mean, the website, it
+
+00:37:03 - 00:38:12
+does have instructions. If you go to the world, um you'll it'll tell you exactly how to play the game, and it works just like the the iPhone. Um it's just it's a little bit better structured on the iPhone um as of right now. >> Okay. So, it's better structured as an app as opposed to the website. >> Uh, what do you mean by that? >> So, well, iOS is is it's on an app with iOS as a for as as opposed to a website right now for Android users, >> right? So, we have the we have the
+
+00:37:37 - 00:38:33
+website app where you log in and you can play the game and it's the kind of the same thing as the app on the Apple store. Um, but again, the Apple Store is, you know, obviously in my opinion, it's it's way better. Um, but, uh, but the the website still works perfectly well and you can still earn and everything like that, too. >> Gotcha. Gotcha. All right. Appreciate it. Thank you. >> Yep. >> And I will say I I personally have an Android and an iPhone, so I mean I've
+
+00:38:05 - 00:38:55
+got the app on my iPhone and I started using it and it's just pretty intuitive. You know, it's really easy. It's really simple to It's not It's not complicated at all. Once you open the app, it'll be pretty self-explanatory what you have to do and it's it's a ton of fun. So, I just wanted to throw that out there. All right, let's see. The next question is Danny Robinson. >> Is there a limit to the coins or tokens we will hold or earn as well? Is there a
+
+00:38:31 - 00:39:47
+limit? >> No. No, >> that's it. No limits. >> No. >> Okay, let me see. Here we go. William, if you earn tokens via the app, will those tokens holdings result in a share of the tokenized stock? >> That doesn't make sense. >> Yeah, I don't fully understand the question. [laughter] Um, basically, the more correct me if I'm wrong, push, but the the more mint tokens you hold, the the more rewards you'll receive every day. Is that correct? >> Yeah. the bigger the bigger your portion
+
+00:39:08 - 00:40:04
+the bigger the more tokens you hold the bigger your portion of the rewards are of course so you know if you hold over 10 million tokens you're going to get a bigger portion when the rewards are spit out every time per day um of course you know we're going to reward the bigger holders because they are investing more money um but the small holders are still taken care of and new holders we have a really cool algorithm on the blockchain with it >> okay great okay let's go to Jarvis who I
+
+00:39:36 - 00:40:41
+just met today. An incredible person. Jarvis, I see you have your hand up. Go ahead with your comment or question. Just unmute yourself. >> Yeah. How's it going, James? Um, mine was more of a statement um a segue off of what U. Ron Barrett um said earlier. Um he was actually being very humble and um I have a couple people on this um call as well. And the the one thing that got me about this coin was the moving part. Um, Ron actually was my sponsor in that other project. And um, it started
+
+00:40:08 - 00:41:02
+off as a joke, but I didn't know you could really make money off of working out. And he said, "I'm serious." And he showed me, you know, everything that he made. And me being underneath him, I personally made on that coin just from working out. And I have a couple workout guys on here listening to this. I made personally within 3 to four months 70,000 myself just from working out and walking and doing everything and mening. And I have a couple guys on here that I wanted to get into the project, but I
+
+00:40:35 - 00:41:33
+think they missed the um how can I say they missed the opportunity where it would have made sense. So when Ron told me about this one and how easy it was to get on with the airdrop and the walk-in, it was a no-brainer. And I wanted to hear I wanted those guys to really get that and know that about this project. Yeah, it's good to buy the token. It's good to do everything with the token, but to the the ability to create your own or or or for a better lack of words to mint your own tokens for free from
+
+00:41:05 - 00:42:08
+just doing something that you're going to do for free anyway is amazing. So, um yeah, I'm just just excited. Um I have a couple other guys that are are are just like me. Uh one used to own a gym. He's excited about that part as well. >> So, you just always spend your money. And um lastly, uh you see I just as we on this call, I just bought my tokens. So, >> hey Jarvis, I'm glad to see you on here, brother. >> I was glad to hear you, Steve. [laughter] >> Hey, I'm sitting here with one of my
+
+00:41:36 - 00:42:19
+guys who used to play with the Cowboys. He said, "Wait a minute. I can get paid for working out." >> I tell them all I tell people all the time, I like literally, you know, you know my routine, Steve. You know my routine. I get up every morning before I go to work. I walk three to five miles every day. And then I go to the gym. I'm actually dressed sitting outside the gym right now, getting ready to go in the gym, but I had but I had to sit on this call. But just the ability to make money
+
+00:41:58 - 00:42:44
+for doing something that you're going to do for free anyway. That's so powerful. >> Yeah. If you're if you're walking every day, you're going to you're going to love this. I mean, again, it's Listen, don't get me wrong, it's a little uh how do I say this? It's a little kidish. You know, it's a game. It's fun. It's animated. It has your location. and it has all the buildings and it tracks um and you you like you know it's it's got
+
+00:42:20 - 00:43:11
+cool animations. It's fun. Um but it it kind of pushes people to work out if they're bored in life. You know, the the other reason why I created this is because there's a lot of crypto traders in this whole world that are just looking at a screen all day and doing nothing but just trading. You know, that's that's a huge problem nowadays is that people are just at least crypto traders nowadays. They're all into like these screens and just trading all day and they're just so obsessed of like
+
+00:42:47 - 00:43:41
+just doing the same thing and just sitting in a freaking chair and just watching a screen all day. This gives you an opportunity to make money and get involved in crypto while going outside, walking around, being in augmented reality while using AI. And it's kind of like it's it's bringing everything together and you can still get your your workout in and and get your blood flowing and everything. And that's why I made this because, you know, I work out. Um I'm very into fitness, but I have a
+
+00:43:13 - 00:44:03
+lot of friends that um kind of left that scene because they're so obsessed with crypto. All they do all day is just freaking sit inside and just look at the screens all day, you know, and try to make money. And uh you know, that's not a that's not a great way to live life. Um especially if people are drowning when the market isn't doing so well. So that's another reason why I created this project. >> Pasquali, you must be talking about me. Look at my background. It's blurred, but
+
+00:43:39 - 00:44:44
+[laughter] >> I can see it. >> Nice, man. Nice. Yep. I got I got four I got four more of those. I love it. >> Excellent project. Excellent project. >> Let's roll, fellas. >> All right. I see Shah, you have your hand up. You want to unmute your mic, come out and make your comment or ask your question? Shahid Omar. >> Yeah. How you doing? >> Doing great. How are you? >> I'm doing all right. Um, my question is, um, I work out a lot as well, like four
+
+00:44:16 - 00:45:16
+or five times a week. So, um, a lot [clears throat] of times I would just do burpees. I won't walk or, you know, it's just like something I'm doing sitting still. But does that count as um >> So I just I just set up a push-up contest on there on the missions. Um I am going to be doing updowns and and burpees and everything. I'm going to put that on there as well. But um right now I have it on one of the quests on the missions where you can earn like 10,000 tokens. Um is if if you if you're number
+
+00:44:46 - 00:45:40
+one um you you do a push-up contest and AI tracks all your movement. So you have to do a perfect push-up. um and you know it tracks it. So yes, there's other ways to work out and play the game and and earn. Um and I'm again guys, I just got this on the app store like a couple days ago. I mean, I'm doing so many updates every single day. Um so, um there's a lot there's a lot to come, but it's also like Instagram, too. You can connect with people, people post pictures, there's motivating quotes, there's a
+
+00:45:13 - 00:46:02
+whole world on there. Um there's just so much to it where again, I don't think anything like this has ever been done before. And it's very transparent. There's no [ __ ] There's no lockups. Um, I mean, you get paid right away. It's very easy and you can track everything in Telegram, our website. It shows all the receipts non-stop all day. >> Okay, question. So, yeah. Well, two questions. So, okay. What about swimming? Because I I swim, too. I swim a lot, too. So, >> okay.
+
+00:45:39 - 00:46:24
+>> Well, like >> I don't know about that, man. I don't know how I'm going to do that, but I could try. >> So, so is it matter like wearing a watch or something like that? I don't know. >> I haven't set that up yet. that includes that's going to involve like Apple Health and that's another approval by Apple which I can easily do. I just haven't got there yet. Um but uh but no, I haven't set it up with Apple Health yet to uh track with your watch or
+
+00:46:00 - 00:46:50
+anything like that. Um but again, once you download the app and you check it out or you see it, you'll understand like, you know, it's it's it's a little different. You know, it's not just about working out. It's there's a lot more to it, you know. Um, but I would love to maybe get somehow where your watch tracks you swimming and stuff like that. That's a different that's a different story, too. Um, I can figure that out easily, though. >> So, currently, how would I how how are
+
+00:46:26 - 00:47:28
+you tracking like the workouts currently? >> Um, so right now, currently, it's tracking your walking, your sprints, um, and just how you like catch these objects that are in like your neighborhood. Um, again, I can explain it to you, but it's going to be a lot more easier for you to understand if you just check it out. Um, and another thing is, again, it's it's it's an animated game. You know, you pick your character. >> Um, you know, it's it's it's an animated
+
+00:46:56 - 00:47:51
+game as well, but it's also a social media place, too. Um, >> and there's just multiple ways to earn tokens and funds on there, too. So, again, there's a lot to it. I mean, you'll just have to check it out. It's called Movement World >> and and it's free. Just so you guys know, you can sign up for free. I mean, you know, you can check it out for free. >> Movement World on the app and it's like its own little universe. >> Go to the app store and just type in
+
+00:47:23 - 00:48:27
+Movement M I N T. Movement World should be the first one that comes up and there's like a little robot holding our token as the logo. >> Okay. So, say that was the start. Say, okay, I'll give it a shot. I put say $500 or $1,000 into it and I'll just go along with the movement. How what does that look like for me? Like how does it You said you get paid out daily. >> Get paid out daily and stocks. You don't have to do anything. >> You mean I don't have to do anything as
+
+00:47:56 - 00:48:41
+far as working out go? >> That has nothing to do with workout. That's just another utility. The game is different with the stocks and the and the metals and the dividends. That's another way to earn as you hold movement. You don't have to work out at all. You still earn the rewards. >> Well, I work out. I'll do that anyway. But >> I was just >> Yeah, you got to You don't got to. >> Yeah, >> it's too good. >> It's too good to be true, man. It's too
+
+00:48:18 - 00:49:16
+good to be true. There's no way. >> Like I haven't I think I had like 20 steps because I took me a while to figure out how to turn it on. James helps me with my tech stuff, but uh you know, so it's just a game. that's optional and you're going to earn rewards anyway just from holding tokens. But like James said, he got an extra 900 uh tokens from walking around the house. So, and usually he's on his bike or on the rink or or or hiking somewhere. So, I need to let him wear my Apple Watch
+
+00:48:47 - 00:49:43
+for a few days. [laughter] >> And and you said you guys said we can download this now on the App Store and the Google Play Store. >> Not Google Play, just Apple. >> Android's coming soon. Now, if they if somebody joins the app now, Pasquali, um are they it's okay that they're not tied to their sponsor. >> Yeah. I mean, you could go on the website and join the app. We have an app on the website, so you can just use your browser on your phone if you have an Android. And it's weird. My friend has
+
+00:49:15 - 00:50:10
+an Android, too, and it actually downloaded the app on their phone. Um I have no idea how that works. Crazy. Um but it'll it'll put the app on your phone if you have Android. Must be like an Android thing. Um, but Apple, yes, if you go to the if you go to the Apple store, you can look up Movement World and it'll pop right up. Or you can just go to our website and sign in and sign up on our website. Again, that's all free, >> but get your uh get the website link from your sponsor because I think
+
+00:49:42 - 00:50:30
+there's something that we'll get on. Yeah. >> Yeah. I mean, the the simpler way to do it is to to get with either Sally or myself or Jason and, you know, we'll help you get your token secured in your wallet and then we'll help you get the app. It's really simple. I find it easier to get the tokens first and then we'll show you how to set up the app and then it just everything flows a little bit uh nicer that way. We have William. Go ahead. Does somebody has something to
+
+00:50:08 - 00:50:55
+say? >> No, I was going to say James, if if you and I can do that right after this call, that'd be great. I want I'm ready to get my token. >> You got it, man. You got it. No doubt. >> I will take care of it right away once we get off this call. >> If you guys want to connect with me on Instagram, >> if you guys use social media, please do. And if anyone needs a call for a larger, >> what is your IG? Can you please put it in the chat or just say what it is?
+
+00:50:29 - 00:51:34
+>> It's sq a l a y. >> Okay, we have uh William who had uh some questions in the chat before. He has his hand up. I'm not sure William if if your questions were already answered. >> Yeah, let me I'll try to be brief. First of all, you know, uh, Syame Sally, this is freaking cool. I'm down. This is really great. Um, so you you get rewards. You get, you know, your share of tokenized stocks daily. I guess your share of it is dictated by the number of tokens you hold. Correct.
+
+00:51:07 - 00:52:05
+>> Correct. >> Right. And so that as you earn tokens either via purchase, via swapping on a decks, doing burpees or running, you know, like, you know, down the street, they all acrewue and contribute to your share. Correct. You don't have to move those to the like to a to the Phantom wallet if they're sitting in your back office on your your your website. >> No, it's all automatic through the it's all automatic through the blockchain. wherever you're holding your tokens,
+
+00:51:36 - 00:52:47
+they automatically get sent out to all the holders with the rewards with the stocks and uh the tokens and the movement tokens, those are just extra movement tokens you earn by working out. That's just another utility. But um again the the bigger the bigger um like the bigger investors that are really getting like interested in this, they love the the stock aspect because you have dividends of um treasuries, bonds, um uh stocks, gold, silver, platinum, copper, and uh you you also earn USDT, USDC, and Phantom Cash as
+
+00:52:11 - 00:53:13
+well. >> Right on, man. No, this is cool. Uh yeah, like the guy who brought me in, I don't want to say his name in case he doesn't want me to call him out. He he did he spent 30 bucks today. I mean, that's crazy. Insane. >> Bottom line. >> That's That's absolutely insane. So, I owe him one. This is cool. I'm in awesome. >> Go ahead, William. >> Thanks. >> No, that's it. That's it. >> Great questions. Great. We like your enthusiasm and you're a perfect fit
+
+00:52:42 - 00:53:39
+here. Hey, hey, Sully, will you open up the your um share your screen and show the telegram? That might kind of give people an idea of more of you know what things look like if you want or if you know if you don't want to open up your open up the telegram on your screen. >> Yeah, I um I just uh I don't even honestly I don't really use zooms so I don't really know how. >> Okay. Um uh James, do you want to do that maybe? >> Yeah. Can someone just put the Telegram
+
+00:53:11 - 00:54:30
+link on there? >> That's what's your What's your Instagram handle again? Squa. What is it? >> Squ a y squal. >> Got it. >> And I better put the telegram link down below. I put our website you guys is http colon slash. So don't put the s in the http because it's just a domain. but it's movementproste team.com and it just has some basic information, not links or phone numbers or things like that. It's just for anybody to use, especially for marketing purposes. And
+
+00:53:50 - 00:54:51
+on that site, if you scroll down about halfway, you'll see a Telegram logo and you'll see the DEX Scan logo. You can just click those logos and you can be taken there. But I also put the telegram link just in the chat right now. It's at the bottom. And if you obviously we would love for you all to join there. But just go in there and I don't know how you did that Pasquali with uh someone you know if a reward rewards get dropped. It says exactly the amount of money and however many rewards there
+
+00:54:21 - 00:55:14
+were divided into all. >> Yeah. So just so you guys know you can track all your payouts if you just join a telegram and you get and you get you claim your rewards. It's going to announce the rewards you're paid out in Telegram in front of everybody and it's all instant. Um, and it also tracks all the referrals as well. It'll it'll say John Joe or John Doe or whatever invited this guy. They just joined Movement World. It tracks absolutely everything. It's the most transparent project you'll
+
+00:54:47 - 00:55:37
+ever have in the crypto space. I can almost guarantee that. Um, so and the Telegram shows everything of it. And also the website tracks everything too. I'm pretty sure I can share my telegram and maybe show everyone. We're we're getting close to the the top of the hour here, but I think I can show mine and show the everyone on here a quick sample. >> James, just let it let people see that. I'll kind of give them a visual. I know I'm a visual learner and you'll see how
+
+00:55:13 - 00:56:09
+um >> Okay. Can you guys Can you guys see my Telegram? >> Yeah, it's pulling up there. We can see it. >> Okay. So, this is just from today. I mean, I could just scroll to the beginning of the day here. Hold on. I got more people trying to come into the Zoom. I mean, it goes on and on. I mean, I'm not going to go all the way to the end of the day, but you can see here when people claim any mints, it's we get notified. New Walker joined. New Walker [clears throat] join.
+
+00:55:40 - 00:56:35
+>> I like to see the rewards. Show showing a reward. >> Yeah, I'm getting to that right here. >> There it is. There it is. >> And maybe Pquala, you can elaborate on this. >> So, there there's the copper. Copper got $41 or what does that say? 40. Yeah, $416. Yeah, 4165 of copper got air dropped to all our holders. Um, that was one of them. If you scroll down, it should be another. There's there's gold. >> Here's the update with the app. >> There's a new update where you can go
+
+00:56:08 - 00:57:02
+around your neighborhood and water plants and you earn more points there. They're fun. It's like a a rock and roll plant. Um, you know, it's it's just it's, you know, it's it's stupid and fun. I made it sarcastic. I made it funny. Um, there's a little bit of rude humor in there. um you know so yeah >> you can see here more more rewards here and there's a bot too by the way once you're in and you holding tokens you just use the bot put your wallet address
+
+00:56:35 - 00:57:35
+in and it'll show you all the rewards you've already received and all the new updates >> and you can check that on the website too it'll say paste my address and it shows you in a cool animation of how many rewards you've earned so far >> here's here's gold was paid out today tokenized gold. I mean, this just this just happened all day. Here we go. NASDAQ 100. And you know, this keeps climbing. This number here, the total rewards that have been uh given out to all
+
+00:57:05 - 00:58:04
+>> Yeah. We're about to hit We're We're at $5,985 paid out to all holders so far, and it's been like four days. >> Yeah. So, you get the idea. It'll be cool for you guys all to get on the the Telegram yourself and see it for yourself, but I think that covers it. Yep. Thanks, James. And the links are in the Telegram. But most >> I want to be I want to be honest with you guys, too. I never do these type of Zooms ever in my life. I had no idea what I was walking into with all of you
+
+00:57:34 - 00:58:30
+guys. So, I appreciate all of you guys. Um, this is not me, you know. I'm not really like a Zoom presentation guy. >> Networker. >> Yeah. I'm not really like I mean I'm a big networker, don't get me wrong, but I've never done anything. >> Not marketing. Yeah, exactly. Yeah. >> No, we appreciate that. You might have to do a few more for the team as we grow, but if some people have some big groups, I know Steve Carter has a huge group and we might have to just uh do
+
+00:58:01 - 00:58:53
+one for him. He's one of uh James's guy uh with Ron Beard. So, you know, he's a great great guy, great networker. I saw your daughter cheering for the Hurricanes the other day. [laughter] >> Yeah, she was with the Rock. >> Yeah, she was with the Rock at the Miami game. That was so cool. She looks just like Patrick. >> And just just so you guys know, um if it was Stephen or whatever, um I'm very well connected with the the the celebrities as well. Um Tory Lanes was a
+
+00:58:28 - 00:59:28
+huge partner of mine. I know he's in jail. >> Um but uh Tory Lanes was a huge part. He he introduced me to Chris Brown, Nicki Minaj. Um Kevin Hart was a partner of Boostcoin. Miami 11, they used to put my face on for Boostcoin back in the day, too. Um, that's how we all reached the half a billion market cap as well because we had thousand like we had like just so many people shouting out Boostcoin back in the day. Um, so, you know, once we get to a point where it's, you know, more valuable, um, it's a
+
+00:58:58 - 00:59:47
+couple phone calls away where we can say, "Hey, you know, do this and I'll pay you this much." And they'll they'll shout it out easily because of my, uh, past I've connected with them. >> So, that's and I'm sure you guys are very well connected, too. Um, you know, just like like you just said, your daughter was with The Rock. That's freaking awesome. So, with all with with with all of our connections, um, I think we could bring, you know, obviously my goal is to bring this to a
+
+00:59:23 - 01:00:19
+dollar, you know, a billion market cap. Um, I we should Boostcoin should have went to a dollar back in the day. It went to a half a billion, but we just had so much liquidity. It was so hard to move our token because we had so much money in the in liquidity pool. I don't know if you guys are familiar with crypto, but if you have a million dollars in liquidity pool, you need another million dollars to double up. So, to get to gain a 100% on a stock price or a crypto price, you need to double up that liquidity. It's just like
+
+00:59:51 - 01:00:51
+Sheba or anything, you have to double up that liquidity. We had $60 million in liquidity. So, for us to get to a dollar at the peak, we would need another $60 million to get to um a dollar. Um so, that that from 50. So, um, and that was a half a billion. If that makes sense to you guys. I don't know if you guys are following at all. Um, I I hope that under I hope that makes sense a little bit, but um, but we're it's going to be a lot easier for us to move the needle this time around because I have the
+
+01:00:20 - 01:01:15
+tokconomics set up so much better than when I launched my first token when I had no idea what the hell I was doing. So, I'm better with market making. I'm better with development. I'm better with coding. um you know back, you know, I was 25 years old back in the day or 26. You know, I'm 31 years old now and I've learned a lot over the course of my my crypto space years. Um so I'm a lot more experienced and again my goal is to bring this to a dollar plus where hopefully this token lasts forever and
+
+01:00:48 - 01:01:46
+it changes the game because something to have it where it's included with tokenized stocks and so many rewards. I mean this could go viral crazy once it catches with the right people. Um, and it will get there 100%. I have no doubt about that. But it's better to be slow and steady than to just [ __ ] I could pump $100,000 into this right now, but that makes no [ __ ] sense because people are just going to sell and they're just going to get happy and they're just going to, you know, oh my
+
+01:01:17 - 01:02:16
+god, I'm up this much. No. The best way to grow a project is slow and steady. Let the rewards flow in. Everybody really love the project. All work together and we all get very we all make a lot of money together. And that's that's my goal. So, um, and this is all I do. >> I love it. Well said. >> Awesome. I see and I see we have Ron Beard. He has his hand up again. Is there something else you wanted to say or ask, Ron, before we almost close out here? >> Oh, man. Great call, you guys. Great
+
+01:01:46 - 01:02:56
+call. And I I'm sitting there laughing because uh everybody knows Steve Carter and he's a trader and, you know, he trade um gold and stuff like that. And uh he didn't hit me about 100 times, you know, run like call me as soon as you get off the call. So I've never seen Steve this excited before. And guys, just think we're getting air drops with gold and silver and precious metals and stuff all through the day. So I want to say this because Jarvis said uh when we was in when me and Jarvis was in that
+
+01:02:21 - 01:03:31
+other project we got in early and we made you know 60 to 100k and uh it's before the masses got in. So you got to understand right now you get in right now and these airdrops you going to be getting a lot more of the airrop spread it out because the community is not that big right now. But I guarantee you this will go viral in in five or six months. It's going to be so many people in this thing until it's going to be crazy. But guess what? The early bird gets the worm. We are here. All right, back to
+
+01:02:56 - 01:03:48
+y'all. I'm speechless. Let's roll. >> Let me just say this, Pasquali, man. We don't know each other, but we're going to become best of buddies. I can tell you that because I I just it doesn't take long for me to recognize when somebody knows what he's doing. and I'm proud of what you've done in the past, but I'm also proud to to lock arms with you and and do some things together because I I really believe that you you know what you're doing and this isn't
+
+01:03:22 - 01:04:13
+your first uh rodeo. So, let's roll. Let's let's let's bring it to the >> I love that. >> To the masses, man. Let's go. I'm ready. >> I love it, guys. Thanks. And is that Stephen? Is that Steve? >> Yeah. >> Yes. Stephen Carter. And And that's not an AI picture of him and his wife, [laughter] FYI. I know it looks like one, but >> Steve >> Steve's the one who showed me the terminals on the computer just now. >> Correct.
+
+01:03:48 - 01:04:33
+>> Okay. Awesome. >> Yeah, that's Steve. >> And my my daughter is the one that was with The Rock. She just got home from Miami yesterday, so she's home. >> Yep. So, I'm I'm excited, man. I'm looking forward to building a friendship with you, Pasquali. And um let's have some fun and let's just share this with the world. That was the reason I asked early on. Is this something that we can openly talk about? because my wife is really really heavy on social media and
+
+01:04:11 - 01:05:08
+so I was just wondering is this kind of low-key or is this one where we can openly say, "Hey guys, we found something that's really exciting." And if that's the case, man, we're ready to go nuts with this. >> Yeah. And the la the last thing I want to say is guys, um, and Sally can attest to this, I think. I am very fast at what I do with building. So, Stephen or anybody if you guys have any um type of corrections or things you would like like to see on the app or in the
+
+01:04:39 - 01:05:37
+development of the coin or anything, I'll change it in 30 minutes 100%. >> Um and I'm I'm non-stop all day. Um and when you when someone gets someone for tokens or anything, they get them right away. Um, I have AI set up where it's automatic through my phone. But not only that, I also send them out manually very fast from my phone or whenever I'm at the computer. So, any time during day or night, people get their tokens right away. Just so you guys know, >> I can definitely attest to that. Um, was
+
+01:05:08 - 01:06:13
+starting to wonder when you when you do sleep. But all of my people got their tokens within I would say 3 minutes. I was like, this is crazy. But um I think we got another question with Kent and then we'll wrap up if we don't have any more questions. Kent, go ahead and unmute. >> Good. How you doing? [clears throat] >> We're great. >> Good. Good. So yeah. Um so I was invited by uh Javvis. I'm gonna go ahead and put them on the line. But uh but anyway, I've been in the crypto space for [ __ ]
+
+01:05:40 - 01:06:49
+since 2010 2011. I I was I was like the pizza guy. I had 3,000 Bitcoin. my brother and my brother lost them all trading. [laughter] >> Oh my god. >> Yeah. So, it is what it is. I've been there, done that. So, I I I understand your process and and what you you've done. I just actually just sat back and listened in on what you guys are talking about. I'm highly interested in what you what you are doing and and proud of what you've been able to accomplish. So for myself, I've accomplished a lot. I've
+
+01:06:17 - 01:07:17
+took some hits. I lost 5 million head, 2 million there. You know what I mean? But it and the ball never stops moving. And this just another one of those balls that I can see that it's going to start off a snowball and end up an avalanche. So, I'm saying to you now, I'm I'm 100% on board with this and I and I'm honestly just listening to it and understanding uh tokconomics the way that I do, I know that this is something that's going to make people with their minimal amount of money millions of
+
+01:06:47 - 01:07:58
+dollars if if it goes the way I'm visualizing it. >> So, I'm on board. So, you you got my support. And I I do have a a large network myself and and one thing Javvis and been on me about is bringing my network. And this something I have refused for the last year or so. I lost about 4 million $5 million in uh BG Wealth Share. And so for me since then I have been reluctant to introduce anybody to anything. You know how it is once your reputation take a hit. I'm I'm like, you know, very
+
+01:07:22 - 01:08:24
+apprehensive when it comes to, you know, putting my name on something, you know what I mean? >> So, so that so I love that and, you know, I appreciate, you know, everything you just said and, you know, it's it's hard it's a hard uh hard space. And I want to say one more thing. The reason why this is going to go viral is not only all the utility and the stocks and everything, but what does crypto need? It needs a [ __ ] movement, literally. So, the name itself is going to go viral just because of the name,
+
+01:07:54 - 01:08:51
+100,000%. Crypto needs a change. People need to stop rug pulling. People need to stop doing [ __ ] I've I've been rugpulled. I've been scammed a million freaking times. People do me dirty. Um, you know, I give people too many tokens. They sell blah blah blah. I have everything structured perfectly to make this as successful as possible. But at the end of the day, if everyone believe and we start a type of movement which is the name of the token of course you know I I think the name alone will will
+
+01:08:22 - 01:09:15
+people will start buying it just because of the name not knowing the utility on this project. So um I think that's a big reason why this is going to be very successful too. >> Yeah, I'm I'm I'm I'm 100% on board and I hear what you're saying and uh I I believe that it is as well. Like I said, I understand a lot of the process when it comes to tokconomics and building a coin. I actually have started building a coin. I and I kind of backed off. It was just too much work. And I I I believe in
+
+01:08:49 - 01:09:37
+working. >> It's it's you know what it's non-stop, man. You have to be like you have to be again, you know, I'm not going to I'm you know, I don't want to toot my own horn or anything, but I'm I'm a different animal. I don't [ __ ] sleep. I'm sure you guys don't sleep sometimes, too. But um the reason why I'm building this the reason why I'm building this too is because I have my first kid on the way, you know. So um I'm I'm building for someone.
+
+01:09:12 - 01:10:08
+>> Yeah. And understood. And for me, I'm I'm I'm similar but different, right? In in the sense where I go hard. I do stay up all night doing things. But what where I am right now, un unfortunately, I'm not 31 anymore. I'm 60. So with that said, I believe >> you sound young, man. You sound really young. >> Hey man, listen. And I look young, but I'm and I'm going to keep it that way if I can. Right? But the thing is this. This is the deal for me. I believe in
+
+01:09:40 - 01:10:39
+my goal. Let's say this. My goal is to do absolutely [ __ ] nothing. That's my goal at 60. >> Yeah. >> I don't want >> I don't blame you. >> Yeah. I don't want to do nothing. I want to enjoy life, eat good food, drive nice cars, and have a great time until I take it to the grave. >> That's my goal. >> Yeah. So that that's my goal at this point. >> Plan A. >> Yeah. Yeah. A plan A and only A. I'm in the fourth quarter. [laughter]
+
+01:10:10 - 01:11:15
+>> I love >> I'm feeling your pain. >> All right, Professor Maxwell has his hand up and then guys, we're going to wrap up. Let Squaly get back to work. And uh just remember that website movementpros team because when we have Zooms uh it'll be um updated. This zoom is on there now, but obviously it'll be replaced if we have another zoom. There's some uh lead magnet type graphics on that at the bottom of that page. But most importantly, the telegram and the deck scan is on there. And um
+
+01:10:42 - 01:11:48
+we'll be adding more things like the recording of this Zoom will also be added there um a little bit probably just I don't know an hour after this call as soon as I get it from James and I can get that on there. But Professor Maxwell, go ahead ask a question. Well, uh I just want to thank you S for sharing of course and um Pascal thank you very much. I just want to ask one question I mean one request. I mean can we can we tone down the four letter words on the calls? I think it will be very useful and helpful for all of us.
+
+01:11:14 - 01:12:14
+So Pascal I know that it seems to come easy to you but um if you don't mind I mean uh just turn down the four letter words. [laughter] I appreciate [clears throat] that. Thank you very much. >> Just turn down what? >> The four the fourletter words. >> The fourletter words. [laughter] >> The f Oh, is it me swearing? Oh, I'm sorry. >> The f word the [ __ ] the [ __ ] words. Those are the four letter words. Thank you, sir. >> Okay. [laughter] Yeah, listen. I'll I'll
+
+01:11:44 - 01:12:43
+turn it I'll turn it down for you guys. >> That's pure pure passion right there. That's pure passion. Hey, you guys dropped that movement um pros team uh URL because I'm trying to >> I you know what fourletter words don't bother me. I'm sorry but I'm not a baby. We're adults. We can we should be able to take it. So I think that freedom of speech I I disagree with you. I'm sorry. I believe in freedom. >> I believe in freedom of speech. >> It's a request I made to Pascal. My
+
+01:12:13 - 01:13:24
+request let it out. Let it out. >> Pascal. I'm talking to Pascal. Okay, guys. Um, listen. Uh, want to respect everyone's time and Sy's time, of course. Uh, >> I, uh, >> let me just answer pause real quick. She wanted the link. There's no s in https. >> So, it's htt http >> movementpros team.com. >> Okay, >> you got it. Work in progress. Sorry, James. Go ahead. >> What's real quick? Sally, what's movementpros.com? is a team website for everyone.
+
+01:12:50 - 01:13:42
+>> Okay. >> Especially May and James and Jason because I have our names listed on there as a reseller. >> Yeah. No, I want you I want you to do your thing for sure. I just want to make sure um people know the the website to get their link. But yeah, do your thing when I text I texted it to you yesterday. I was up all night making it, but I texted it to you and I was like don't laugh cuz he's not a networker. But you know, networkers have just a way of doing things and we're just trying to
+
+01:13:15 - 01:14:01
+bridge that gap. getting networkers in a safer space with this project that you have and with safer people like you and Paul. So, super glad to be here. >> Yeah. And Paul's been Paul has been very quiet because he's in the he's just getting home from the Philippines. Once Paul he's coming to Scottdale to visit me because he's pretty much one of the partners on this. Me and Paul are going to, you know, we're going to go very hard together as well. So, that's going
+
+01:13:38 - 01:14:38
+to be fun. Um, but I hope I hope you all get involved. I hope we all make history and uh you know I'm I hope we do very big things together. All right. >> All right. Thanks. We'll see you on the flip side, you guys. Uh let us know when you're ready. We'll get you going and we'll do another Zoom before too long after Thanksgiving and we can get Paul in here too and uh Jason BTO. Good stuff guys. Thanks so much for being here. We appreciate your times. James, thanks as usual. Thanks Steve.
+
+01:14:09 - 01:14:53
+>> Bye everybody. >> Bye everybody. Happy Thanksgiving, >> Sally. I think I know you. >> Okay. >> Can I send you um um a DM? >> Sure. Absolutely. >> Okay. Okay. You to the right person who brought you here. Okay. Thanks, guys. Yes. >> Have a good night, everyone. Happy Thanksgiving. >> Happy Thanksgiving. Bye. >> Bye.

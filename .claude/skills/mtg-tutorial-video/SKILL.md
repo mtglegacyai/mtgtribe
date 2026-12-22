@@ -39,7 +39,7 @@ thumbnail; the official JetUP logo takes its place** (MTG, 8 Nov 2026), and the 
    his slogan, banked in the sign-up training's own take: `signup-training/t3.mp3`, 0 credits).
 8. **Signature outro** (banked): financial advice reminder, do your own research, thank you for every like, share and
    comment, your support means everything, thank yourself for taking massive action, YOU are the best, I'm MTG, Your
-   Digital Architect, see you on the next one, Let's Get This Crypto! Then the end card, held about 3.4 s after his last
+   Digital Architect, see you on the next one (never "Let's Get This Crypto!" in his voice: the theme song sings it). Then the end card, held about 3.4 s after his last
    word, with the site address (mtgtribe.com/jetup) as a large pill visible to the last frame (MTG, 8 Nov 2026).
 
 **Steps 6 to 8 always play as the signature ending of the 9:09 sign-up training** (MTG, 8 Nov 2026: "the best transitions,
@@ -62,8 +62,10 @@ feel like, oh man, this guy is smart." Every tutorial and explainer, on every si
   before they teach).
 - **Sit next to them:** one person at the table, "Let's do this together", "See this button? Tap it", the exact label,
   the success check.
-- **Teach one word** the step touches, in the website's own words; **one everyday picture** (taxi rank, queue, shop on a
-  busy street, billboard, season ticket, harvest) and where it stops; **one eye-opener** about what is possible, tied to
+- **Teach one word** the step touches, in the website's own words; **one everyday picture** that anyone, in any country, gets at
+  once (a pizza cut into slices, a queue, a shop on a busy street, a billboard, a season ticket, a harvest) and where it stops.
+  **Never taxis** (MTG, 28 Nov 2026: "I don't know why you always decide to use taxis for my analogies. I think they're boring ...
+  use something compelling ... regardless of where they're watching the video from"). Pick a fresh picture per topic; **one eye-opener** about what is possible, tied to
   the step; **2 to 5 smart nuggets** (the tip that saves trouble, the reason behind a rule); name their worry and answer it.
 - **Outline after the greeting, recap at the end** ("In this video, you learned ..."), then **close with a bang**: a strong
   call to action in the style of MTG's best closers (bellveraffiliates.com), thank them and make them feel great for
@@ -87,6 +89,11 @@ ClickBaitPays lineup, recording guide and teaching plan per video: `tools/cbp/VI
   taps; chips for short tips; tip cards for errors (never show his mistakes).
 - **The address bar is shown and ringed every time a new site or page opens**, then zoom in.
 - Captions under the window with the spoken word lit; progress bar of the steps.
+- **Living characters, never plain dots (MTG, 18 Dec 2026):** every person, animal, bird, tree, raindrop or object the words name appears as
+  the thing itself and acts it out on its word: small people (emoji people with mixed skin tones, or little characters drawn in code) walk in,
+  hop with excitement, wave, cheer and take their seats; never dots or circles standing in for people. Walk cycles, hops on arrival, squash and
+  stretch, a sparkle when they land. Pick the picture closest to the subject so the idea makes sense before anyone tries the platform. Do not
+  overdo it: one focal action at a time, readable on a phone, never over captions, faces or addresses.
 - **No photo of MTG** (MTG, 8 Nov 2026). Where his photo used to be (greeting, recap, next video, outro, top bar), use the
   official JetUP logo on a dark purple disc with the gold ring (`tools/jetup-tutorial/jetup-disc.png`, small version
   `jetup-disc-small.png`): large in the greeting and outro, small with his name in the recap and next-video scenes.
@@ -116,7 +123,7 @@ sign-up training. Do not invent a new ending, sound set or transition style per 
   the training engine's own helpers; `retime_part.py` inserts the banked lines and re-times a part; `compose_kit.py`
   composites the ending onto the stage frames; `mix_consistent.py` is the one mix for every video.
 
-**The slogan (MTG, 16 Nov 2026):** keep his original recorded "Let's Get This Crypto!". He rejected vocoder re-shaped versions; never re-shape his voice.
+**The slogan (MTG, 27 Nov 2026):** MTG never says "Let's Get This Crypto!" in his own voice in a video, not even his original take: "when I say it myself with my voice ... it just doesn't sound right ... just let my theme music do that." The theme song "They Call Me MTG" carries it under the ending, and the end card shows it in writing. (16 Nov 2026: never re-shape his voice with a vocoder.)
 
 **Leo, the mascot (MTG, 16 Nov 2026), in videos that use him:** wherever Leo appears he speaks, and when he points at something he
 says what it is; never a silent, pointing or lip-moving Leo. Give him only the lines that make sure people get it, understand it
@@ -125,7 +132,7 @@ and do it properly (the key warning, the number that matters, the step not to mi
 
 ## 4. Voice
 
-Only MTG Master Voice V3 (`65f1b9ff3f1e418496de5715a801e7dd`, MTG's voice since 10 Nov 2026; no model or engine override, no break tags: one paragraph per pause). The older V2 is retired, but its banked lines stay usable. Build from the voice bank first (branch
+Only MTG Master Voice V3 (`65f1b9ff3f1e418496de5715a801e7dd`, MTG's voice since 10 Nov 2026; no model or engine override, no break tags: one paragraph per pause). **Every word in full (MTG, 18 Dec 2026: "market" and "invitation" were cut off; "each and every single word must be pronounced in full ... to the last letter"):** HeyGen's word end time for the last word before a pause runs 0.2 to 0.6 s early, so never cut or space narration on it: cut where the take's sound really ends (the last 10 ms above -50 dB before the next word), keep the music ducked through soft endings, then transcribe the final mix and check it against the script word by word (`tools/parity-game/timeline.py`, `fixtake.py`, README step 3). **Numbers (MTG, 1 and 6 Dec 2026):** write them as digits (10%, 3 steps), but every amount of 1,000 or more goes to the voice in words ("one thousand two hundred dollars", never the "twelve hundred" V3 makes of $1,200); captions and screens keep $1,200. The older V2 is retired, but its banked lines stay usable. Build from the voice bank first (branch
 `jetup-video-work`, `jetup-work/voice-bank/`, `sentences.tsv`). Write the new lines for the part (In this video, step
 lines, recap, next video) as one script and generate them in **one** request; MTG's request for the part is the approval.
 Write "Jet Up" as two words. Cut at real silences, measure word times, save the new file to the voice bank with its

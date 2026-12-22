@@ -1,0 +1,28 @@
+Scene start: on screen from 415.88 to 434.01 (18.1 s, edited video time).
+
+Cue times (C.<name> in the scene code; the moment Scott says the word):
+  decide: 417.848
+  wallet: 422.019
+  friend: 423.638
+  walk: 432.171
+
+Chapter title shown ABOVE the card (outside it) during this scene:
+  from 379.71: Everything Is On The Blockchain 🔍
+  from 415.96: How To Get Started 🚀
+
+What Scott says around it (word@time):
+  super,@415.11 super@415.33 clever.@415.62
+  So@415.96 how@416.04 you@416.25 get@416.44 involved@416.57 is@416.97 you@417.71 decide@417.85
+  what@418.31 you@418.84 want@418.97 to@419.12 do.@419.18
+  Financial,@419.92 let's@420.50 just@420.57 say@420.65 it's@420.76 $300.@420.88
+  You@421.60 grab@422.02 your@422.34 wallet@422.53 and@422.82 you@423.07 talk@423.20 to@423.35
+  your@423.52 friend@423.64 and@423.92 you@424.53 say,@424.65 hey,@424.80 I@424.95 got@424.99
+  my@425.20 wallet.@425.85
+  Let's@426.19 just@426.32 say@426.40 it's@426.50 the@426.61 phantom@426.72 wallet.@426.95
+  I@427.20 got@427.33 my@427.45 phantom@427.66 wallet@427.92 and@428.31 they're@428.91 going@429.07
+  to@429.16 say,@429.24 okay,@429.52 well,@429.66 you@429.79 need@429.89 this.@430.10
+  You@430.50 need@430.51 to@430.63 do@430.72 this.@430.84
+  You@431.11 need@431.18 to@431.28 do@431.37 that.@431.47
+  And@431.68 they're@431.81 going@431.96 to@432.04 walk@432.17 you@432.38 through@432.63 how@433.01
+  to@433.58 engage.@433.75
+  So@434.35

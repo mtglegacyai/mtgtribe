@@ -5,7 +5,13 @@ Every page gets the first mention of each name in each section linked to its off
 (directory_table() can build an "Official websites" table, but MTG chose not to show one: the inline links are enough.)
 
 Sources used to verify each address (checked 2 November 2026; Nomura, Progmat, CapConnect+ and OpenZeppelin added 15 November 2026 from each company's own site;
-Talos, Marex, Broadridge, Fairmint and Circle added 22 November 2026 from each company's own site, Circle also listed on cantonecosystem.com):
+Talos, Marex, Broadridge, Fairmint and Circle added 22 November 2026 from each company's own site, Circle also listed on cantonecosystem.com;
+Deloitte and IBM added 29 November 2026, both listed on cantonecosystem.com and checked on their own sites;
+Sharegain, NRI, LayerZero and Goldman Sachs added 6 December 2026 from each company's own site, named in Digital Asset's and CantonNews' items that week;
+LSEG and HQLAx added 13 December 2026 from each company's own site (HQLAx also linked from the Canton Foundation's 9 December members post);
+CCIL (Clearing Corporation of India) is named unlinked: its site refused automated checks on 13 December 2026;
+tZERO, Temple Digital Group, World Liberty Financial and Fujitsu added 20 December 2026 from each company's own site (tZERO and Temple linked from
+CantonNews' 19 December sources); Lombard Systems is named unlinked: no official address could be verified on 20 December 2026):
 - Canton Network's official ecosystem directory (cantonecosystem.com, linked from canton.network)
 - Canton Wiki project pages, and each project's own homepage
 - The company's own site for exchanges, brokers and tax offices
@@ -58,8 +64,20 @@ OFFICIAL = {
     "Talos": ("https://www.talos.com/", "talos.com", "Institutional trading technology company", "noopener"),
     "Marex": ("https://www.marex.com/", "marex.com", "Financial services and prime brokerage group", "noopener"),
     "Broadridge": ("https://www.broadridge.com/", "broadridge.com", "Financial technology company (DLR and DLX platforms)", "noopener"),
+    "Deloitte": ("https://www.deloitte.com/", "deloitte.com", "Professional services firm, Canton validator applicant (listed on cantonecosystem.com)", "noopener"),
+    "IBM": ("https://www.ibm.com/", "ibm.com", "Technology company, IBM Digital Assets is a Canton validator applicant (listed on cantonecosystem.com)", "noopener"),
     "Fairmint": ("https://www.fairmint.com/", "fairmint.com", "SEC-registered transfer agent, keeps the record of tokenized CNTN shares", "noopener"),
     "Circle": ("https://www.circle.com/", "circle.com", "Company behind the USDC stablecoin", "noopener"),
+    "Sharegain": ("https://sharegain.com/", "sharegain.com", "Securities lending platform, partnered with Digital Asset (2 Dec 2026)", "noopener"),
+    "NRI": ("https://www.nri.com/en", "nri.com", "Nomura Research Institute, signed an MOU with Digital Asset (2 Dec 2026)", "noopener"),
+    "LayerZero": ("https://layerzero.network/", "layerzero.network", "Cross-chain messaging protocol, carries bridged CC to Solana and BNB Chain", "noopener"),
+    "Goldman Sachs": ("https://www.goldmansachs.com/", "goldmansachs.com", "Global investment bank, approved to earn Super Validator weight (CIP-0134)", "noopener"),
+    "LSEG": ("https://www.lseg.com/", "lseg.com", "London Stock Exchange Group, markets infrastructure and data", "noopener"),
+    "HQLAx": ("https://www.hqla-x.com/", "hqla-x.com", "Digital collateral and securities lending platform, Canton Foundation member", "noopener"),
+    "tZERO": ("https://www.tzero.com/", "tzero.com", "Regulated platform for tokenized securities, planning a US Treasury trade on Canton", "noopener"),
+    "Temple Digital Group": ("https://templedigitalgroup.com/", "templedigitalgroup.com", "Institutional trading venue on Canton", "noopener"),
+    "World Liberty Financial": ("https://worldlibertyfinancial.com/", "worldlibertyfinancial.com", "Issuer of the USD1 stablecoin", "noopener"),
+    "Fujitsu": ("https://www.fujitsu.com/global/", "fujitsu.com", "Japanese technology company, approved as a Canton validator operator", "noopener"),
     "CoinMarketCap": ("https://coinmarketcap.com/currencies/canton-network/", "coinmarketcap.com", "Canton Coin price data", "noopener"),
     # Brokers and markets
     "Interactive Brokers": ("https://www.interactivebrokers.com/", "interactivebrokers.com", "Broker for US shares (most countries)", "noopener"),
@@ -89,10 +107,11 @@ PATTERNS = [
     ("Gate", r"\bGate\b"),
     ("CapConnect+", r"\bCapConnect\+"),
     ("Circle", r"\bCircle(?= Internet)"),
+    ("Goldman Sachs", r"\bGoldman Sachs\b"),
 ] + [(k, r"\b" + re.escape(k) + r"\b") for k in (
     "Nightly", "Bron", "Ledger", "Cypherock", "VALR", "Kraken", "Bybit", "KuCoin", "MEXC", "OneSwap", "Cantex",
     "CaviarNine", "CBTC", "Rocky", "Ligero", "DTCC", "CoinGecko", "CoinMarketCap", "Robinhood", "SoFi",
-    "EasyEquities", "SEC", "SARS", "HMRC", "IRS", "Nomura", "Progmat", "OpenZeppelin", "Talos", "Marex", "Broadridge", "Fairmint")]
+    "EasyEquities", "SEC", "SARS", "HMRC", "IRS", "Nomura", "Progmat", "OpenZeppelin", "Talos", "Marex", "Broadridge", "Fairmint", "Sharegain", "NRI", "LayerZero", "LSEG", "HQLAx", "tZERO", "Temple Digital Group", "World Liberty Financial", "Fujitsu")]
 _RX = [(k, re.compile(p)) for k, p in PATTERNS]
 
 # Never link inside these elements (links, headings, FAQ questions, buttons, code, scripts).

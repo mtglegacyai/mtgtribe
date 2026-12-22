@@ -1,0 +1,336 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- PRENET short 1 "The Back Of The Line" (MTG, 9 Dec 2026). The ClickBaitPays shorts engine (tools/cbp-shorts: every element pops on
+     its own word, data-c="para:word", scenes on their paragraphs, data-p) in the PRENET explainers' look: navy, blue, gold and PRENET
+     orange, Anton, Manrope and Montserrat, MTG in a gold circle. One stage, two sizes: ?L=v 1080 x 1920 and ?L=h 1920 x 1080.
+     Every element is a function of time: window.R(t). Fonts, logos and the avatar frames (av/fNNNNN.jpg) sit next to this file. -->
+<style>
+@font-face{font-family:'Anton';src:url(fonts/Anton-Regular.ttf)}
+@font-face{font-family:'Man';font-weight:200 800;src:url(fonts/Manrope.ttf)}
+@font-face{font-family:'Mont';font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow:hidden;background:#050a1e}
+body{position:relative;color:#fff;font-family:'Man','Noto Color Emoji',sans-serif;font-weight:800}
+body.v{width:1080px;height:1920px}body.h{width:1920px;height:1080px}
+.e{font-family:'Noto Color Emoji';font-weight:400;-webkit-text-fill-color:initial}
+.A{font-family:'Anton','Noto Color Emoji';text-transform:uppercase;letter-spacing:.5px;line-height:1.02}
+.gold{background:linear-gradient(180deg,#fff6cf,#ffd955 42%,#f5b60f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.org{background:linear-gradient(180deg,#ffd38a,#ff9a2e 50%,#ff7a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.blu{background:linear-gradient(180deg,#e6f6ff,#8fd3ff 50%,#4fc3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#bg{position:absolute;inset:0;background:radial-gradient(60% 45% at 85% 10%,rgba(47,107,255,.45),transparent 70%),radial-gradient(55% 40% at 0% 100%,rgba(255,122,0,.22),transparent 70%),linear-gradient(180deg,#081236 0%,#0a1440 45%,#050a1e 100%)}
+#net{position:absolute;inset:0}
+#hdr{position:absolute;display:flex;align-items:center;justify-content:space-between}
+.v #hdr{left:60px;right:60px;top:58px;height:70px}.h #hdr{left:70px;right:70px;top:26px;height:64px}
+#hdr img{height:54px}.h #hdr img{height:48px}
+.pill-s{display:flex;align-items:center;gap:12px;padding:10px 22px;border-radius:999px;border:2px solid rgba(245,192,42,.7);background:rgba(8,14,40,.75);font:800 30px 'Man';color:#ffe29a}
+.pill-s i{width:12px;height:12px;border-radius:50%;background:#f5c02a;box-shadow:0 0 12px #f5c02a}
+#avw{position:absolute}
+.v #avw{left:150px;top:172px;width:780px;height:780px}.h #avw{left:80px;top:130px;width:840px;height:840px}
+#avc{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:6px solid transparent;background:linear-gradient(160deg,#fff1b8,#f5c02a 35%,#b97c00 70%,#ffd955) border-box;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 70px rgba(245,192,42,.18)}
+#av{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+#orb{position:absolute;left:-30px;top:-30px;width:calc(100% + 60px);height:calc(100% + 60px);overflow:visible}
+#tag{position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:12px;padding:12px 24px 12px 14px;border-radius:999px;background:rgba(5,10,30,.78);border:2px solid rgba(245,192,42,.6);font:800 30px 'Man'}
+#tag img{width:48px;height:48px;border-radius:50%;border:2px solid #f5c02a}
+#tag .bar{display:inline-block;width:2px;height:28px;background:rgba(255,255,255,.6);margin:0 4px;vertical-align:-5px}
+#endov{position:absolute;inset:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(5,10,30,.62);opacity:0}
+#endov .l1{font-size:68px;white-space:nowrap}
+#endov .l2{font:800 34px 'Man';color:#fff}
+#cap{position:absolute;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:20px;row-gap:6px;text-align:center}
+.v #cap{left:90px;width:900px;top:968px;height:140px}.h #cap{left:1000px;width:860px;top:880px;height:150px}
+#cap span{font:900 60px/1.1 'Mont';color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.55),0 8px 24px rgba(0,0,0,.6);display:inline-block;transform-origin:50% 70%}
+.h #cap span{font-size:54px}
+#cap span.k{color:#ffd955}
+#cap span.u{color:#1b1300;background:linear-gradient(180deg,#ffe58a,#f5b60f);padding:6px 22px 10px;border-radius:16px;text-shadow:none;text-transform:lowercase;font-size:56px}
+.h #cap span.u{font-size:48px}
+.v #cap.sm span{font-size:52px}.v #cap.sm span.u{font-size:50px}
+/* the graphics box: 900 x 650, scaled into each layout */
+#gz{position:absolute;width:900px;height:650px;transform-origin:0 0}
+.sc{position:absolute;inset:0;opacity:0}
+.ctr{position:absolute;left:0;width:900px;text-align:center}
+.cx{left:50%}
+.chip{position:absolute;display:flex;align-items:center;gap:14px;padding:14px 28px;border-radius:999px;background:rgba(10,18,52,.94);border:2px solid rgba(160,205,255,.35);font:800 38px 'Man';white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.chip.g{border-color:#f5c02a;color:#ffe9a6;box-shadow:0 0 30px -6px rgba(245,192,42,.8)}
+.chip.o{border-color:#ff9a2e;color:#ffd9b0;box-shadow:0 0 30px -6px rgba(255,154,46,.8)}
+.chip.b{border-color:#4fc3ff;color:#d6f1ff;box-shadow:0 0 30px -6px rgba(79,195,255,.8)}
+.card{position:absolute;border-radius:24px;background:linear-gradient(180deg,rgba(22,34,92,.96),rgba(8,14,44,.96));border:2px solid rgba(160,205,255,.3);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.row{position:absolute;left:0;width:900px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px 18px}
+.row .chip{position:relative}
+.tk{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#1fd17a;color:#04210f;font:900 28px 'Mont';flex:none}
+.txt{position:absolute;left:0;width:900px;text-align:center}
+/* 1 and 2: the line */
+.q{position:absolute;top:236px;left:0;width:900px;height:150px}
+.flag{position:absolute;left:0;top:0;width:170px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:22px;background:linear-gradient(180deg,#ff9a2e,#e06000);font:400 30px 'Anton';letter-spacing:1px}
+.flag .e{font-size:58px}
+.ppl{position:absolute;top:38px;font-size:60px;line-height:1;font-family:'Noto Color Emoji'}
+.you{position:absolute;top:10px;width:130px;height:130px;border-radius:50%;display:grid;place-items:center;font:400 40px 'Anton';letter-spacing:1px}
+.you.r{background:radial-gradient(circle at 35% 30%,#ff9aa8,#ff3b5c 60%,#b3002a);box-shadow:0 0 0 6px rgba(255,59,92,.25),0 0 34px rgba(255,59,92,.7)}
+.you.y{background:radial-gradient(circle at 35% 30%,#fff6cf,#ffd955 45%,#f5b60f);color:#1b1300;box-shadow:0 0 0 6px rgba(245,192,42,.25),0 0 40px rgba(245,192,42,.85)}
+#stamp{position:absolute;left:640px;top:440px;padding:6px 22px;border:7px solid #1fd17a;border-radius:16px;font:400 70px 'Anton';letter-spacing:4px;color:#1fd17a;background:rgba(5,10,30,.55)}
+/* 3 */
+#n100{top:0;font-size:190px}
+#lock{left:50%;top:460px}
+/* 4 zero */
+.zc{position:absolute;top:120px;width:276px;height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.zc .e{font-size:70px;line-height:1}
+.zc b{font:800 34px 'Man'}
+#bar{position:absolute;left:60px;top:380px;width:780px;height:66px;border-radius:33px;background:rgba(10,18,52,.94);border:2px solid rgba(160,205,255,.35);overflow:hidden}
+#barf{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:33px;background:linear-gradient(90deg,#4fc3ff,#f5c02a)}
+#barl{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font:800 32px 'Man';color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.8)}
+#gone{top:490px;font-size:90px}
+/* 5 mirror */
+.mb{position:absolute;top:100px;width:330px;height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.mb b{font:400 32px 'Anton';letter-spacing:1px}
+.mb svg{width:250px;height:170px}
+#marr{position:absolute;left:380px;top:200px;width:140px;text-align:center;font:400 90px 'Anton';color:#f5c02a}
+#mirw{top:400px;font-size:86px}
+/* 6 four structures */
+.st{position:absolute;width:430px;height:140px;display:flex;align-items:center;gap:22px;padding:0 26px}
+.st svg{width:96px;height:96px;flex:none}
+.st b{font:400 46px 'Anton';letter-spacing:1px}
+/* 7 giants */
+.gt{position:absolute;top:120px;width:210px;height:150px;border-radius:22px;background:linear-gradient(180deg,rgba(22,34,92,.95),rgba(8,14,44,.96));border:2px solid rgba(79,195,255,.45);box-shadow:0 18px 40px rgba(0,0,0,.5);display:grid;place-items:center}
+.gt svg{width:120px;height:120px;opacity:.55}
+.gt .zz{position:absolute;right:12px;top:8px;display:flex;gap:3px;font:800 26px/1 'Man';color:#cfe0ff}
+.gt .zz i{font-style:normal}.gt .zz i:nth-child(2){font-size:.8em}.gt .zz i:nth-child(3){font-size:.62em}
+/* 8 phases */
+.ph{position:absolute;left:0;width:900px;height:132px;display:flex;align-items:center;gap:22px;padding:0 26px;border-radius:24px;background:rgba(10,18,52,.94);border:2px solid var(--c)}
+.ph .n{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;font:400 40px 'Anton';color:#0a0f24;background:var(--c)}
+.ph .p{font:400 42px 'Anton';text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+.ph .d{margin-left:auto;display:flex;align-items:center;gap:10px;font:800 28px 'Man';color:#d6e6ff;white-space:nowrap}
+.ph .d .e{font-size:36px}
+/* 9 me */
+#n64{top:0;font-size:190px}
+/* 10 opt in */
+.tg{position:absolute;top:120px;width:420px;height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.tg b{font:400 40px 'Anton';letter-spacing:1px}
+.sw{position:relative;width:150px;height:76px;border-radius:38px;background:#3a4570}
+.sw i{position:absolute;top:8px;left:8px;width:60px;height:60px;border-radius:50%;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.tg.on .sw{background:#1fd17a}.tg.on .sw i{left:82px}
+.tg small{font:800 30px 'Man'}
+/* 11 honest */
+#reg{left:50%;top:90px;width:640px;height:170px;display:flex;align-items:center;justify-content:center;gap:22px;border-color:#1fd17a;box-shadow:0 0 34px -6px rgba(31,209,122,.7)}
+#reg b{font:400 56px 'Anton';letter-spacing:1px}
+#mvl{position:absolute;left:40px;top:300px;width:820px;height:90px;overflow:hidden;border-radius:45px;background:rgba(10,18,52,.6);border:2px solid rgba(160,205,255,.25)}
+#mvl i{position:absolute;top:22px;width:46px;height:46px;border-radius:50%;background:#4fc3ff;box-shadow:0 0 14px rgba(79,195,255,.8)}
+/* 12 tease */
+.qq{position:absolute;left:50%;width:760px;height:92px;display:flex;align-items:center;gap:18px;padding:0 28px;border-radius:22px;background:rgba(10,18,52,.94);border:2px solid rgba(245,192,42,.55);font:800 38px 'Man';white-space:nowrap}
+.qq .e{font-size:42px}
+.url{position:absolute;left:50%;display:flex;align-items:center;gap:20px;padding:24px 46px;border-radius:999px;font:800 64px 'Man';white-space:nowrap;background:linear-gradient(180deg,#ffe58a,#ffd955 40%,#f5b60f);color:#1b1300;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 18px 50px rgba(245,192,42,.45)}
+/* 13 quote */
+#qb{top:100px;font-size:150px}
+#qc{top:290px;font-size:84px}
+#qlogo{position:absolute;left:50%;top:450px;height:80px;transform:translateX(-50%)}
+/* 14 cta */
+#cl{top:20px;font-size:64px}
+#cu{top:130px;font-size:72px;padding:30px 56px}
+</style></head>
+<body>
+<div id="bg"></div><canvas id="net"></canvas>
+<div id="hdr"><img src="prenet-logo.webp" alt=""><div class="pill-s" id="hpill"><i></i>mtgtribe.com/prenet</div></div>
+<div id="avw"><svg id="orb" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="none" stroke="rgba(143,193,255,.30)" stroke-width=".22"/><g id="arcs"><circle cx="50" cy="50" r="49" fill="none" stroke="#ffd955" stroke-width=".55" stroke-linecap="round" stroke-dasharray="26 128"/></g></svg>
+  <div id="avc"><img id="av" src="av/f00000.jpg" alt="">
+  <div id="endov"><div class="l1 A gold">Let's Get This Crypto! <span class="e">💪</span></div><div class="l2">MTG 👑 <i style="display:inline-block;width:3px;height:34px;background:rgba(255,255,255,.7);margin:0 6px;vertical-align:-6px"></i> Your Digital Architect</div></div>
+  </div>
+  <div id="tag"><img src="mtg-tribe-logo.webp" alt=""><span>MTG 👑 <i class="bar"></i> Your Digital Architect</span></div>
+</div>
+<div id="cap"></div>
+<div id="gz">
+  <!-- 1 hook: everyone joins after the launch, so they stand at the back (frame 0 shows it all: the preview) -->
+  <div class="sc" id="s1" data-p="hook">
+    <div class="ctr A" style="top:0;font-size:76px" data-c="hook:join" data-f0="1">Most People Join</div>
+    <div class="ctr A org" style="top:88px;font-size:96px" data-c="hook:launches" data-f0="1">After The Launch</div>
+    <div class="q">
+      <div class="flag" data-c="hook:launches" data-f0="1"><span class="e">🚀</span>LAUNCH</div>
+      <span class="ppl" style="left:196px" data-c="hook:most#2" data-f0="1">🧑🏽</span><span class="ppl" style="left:268px" data-c="hook:most#2" data-o=".06" data-f0="1">👩🏻</span><span class="ppl" style="left:340px" data-c="hook:most#2" data-o=".12" data-f0="1">👨🏿</span><span class="ppl" style="left:412px" data-c="hook:most#2" data-o=".18" data-f0="1">👩🏽</span><span class="ppl" style="left:484px" data-c="hook:most#2" data-o=".24" data-f0="1">🧑🏻</span><span class="ppl" style="left:556px" data-c="hook:most#2" data-o=".30" data-f0="1">👨🏾</span><span class="ppl" style="left:628px" data-c="hook:most#2" data-o=".36" data-f0="1">👩🏿</span>
+      <div class="you r" style="left:740px" data-c="hook:back" data-f0="1">YOU</div>
+    </div>
+    <div class="chip o cx" style="top:430px" data-c="hook:back" data-f0="1"><span class="e">😩</span>Back of the line</div>
+  </div>
+  <!-- 2 what if: your place before anything launches, free -->
+  <div class="sc" id="s2" data-p="flipq">
+    <div class="ctr A" style="top:0;font-size:76px" data-c="flipq:place">Take Your Place</div>
+    <div class="ctr A gold" style="top:88px;font-size:90px" data-c="flipq:before">Before The Launch</div>
+    <div class="q">
+      <div class="flag" style="background:linear-gradient(180deg,#4fc3ff,#2a62d8)" data-c="flipq:before"><span class="e">🔓</span>PRE-LAUNCH</div>
+      <div class="you y" style="left:196px" data-c="flipq:place">YOU</div>
+      <span class="ppl" style="left:352px;opacity:.6" data-c="flipq:launches">🧑🏽</span><span class="ppl" style="left:424px" data-c="flipq:launches" data-o=".08">👩🏻</span><span class="ppl" style="left:496px" data-c="flipq:launches" data-o=".16">👨🏿</span><span class="ppl" style="left:568px" data-c="flipq:launches" data-o=".24">👩🏽</span><span class="ppl" style="left:640px" data-c="flipq:launches" data-o=".32">🧑🏻</span><span class="ppl" style="left:712px" data-c="flipq:launches" data-o=".40">👨🏾</span><span class="ppl" style="left:784px" data-c="flipq:launches" data-o=".48">👩🏿</span>
+    </div>
+    <div id="stamp" data-c="flipq:free">FREE</div>
+  </div>
+  <!-- 3 the proof: 100,000+ in 14 days, 229 countries, no project launched yet -->
+  <div class="sc" id="s3" data-p="what">
+    <div class="ctr A gold" id="n100" data-c="what:over">100,000+</div>
+    <div class="ctr" style="top:220px;font:800 46px 'Man'" data-c="what:joined">joined PRENET</div>
+    <div class="row" style="top:310px"><div class="chip b" data-c="what:fourteen"><span class="e">📅</span>In just 14 days</div><div class="chip b" data-c="what:two"><span class="e">🌍</span>229 countries</div></div>
+    <div class="chip o" id="lock" data-c="what:single"><span class="e">🔒</span>0 projects launched yet</div>
+  </div>
+  <!-- 4 back to zero -->
+  <div class="sc" id="s4" data-p="zero">
+    <div class="ctr A org" style="top:0;font-size:96px" data-c="zero:zero">Back To Zero <span class="e">↺</span></div>
+    <div class="card zc" style="left:0" data-c="zero:company"><span class="e">🏢</span><b>New company</b></div>
+    <div class="card zc" style="left:312px" data-c="zero:link"><span class="e">🔗</span><b>New link</b></div>
+    <div class="card zc" style="left:624px" data-c="zero:team"><span class="e">👥</span><b>New team</b></div>
+    <div id="bar" data-c="zero:months"><i id="barf"></i><span id="barl">Months of building</span></div>
+    <div class="ctr A" id="gone" style="color:#ff5d73" data-c="zero:gone">Gone.</div>
+  </div>
+  <!-- 5 build once, opt in, mirroring -->
+  <div class="sc" id="s5" data-p="mirror">
+    <div class="ctr A" style="top:0;font-size:68px" data-c="mirror:once">Build Once. <span class="gold">Take It With You.</span></div>
+    <div class="card mb" style="left:30px" data-c="mirror:community"><b class="gold">Your Community</b><svg viewBox="0 0 250 170"><g stroke="#8fc1ff" stroke-width="3"><line x1="125" y1="24" x2="45" y2="84"/><line x1="125" y1="24" x2="125" y2="84"/><line x1="125" y1="24" x2="205" y2="84"/><line x1="45" y1="84" x2="20" y2="146"/><line x1="45" y1="84" x2="70" y2="146"/><line x1="125" y1="84" x2="100" y2="146"/><line x1="125" y1="84" x2="150" y2="146"/><line x1="205" y1="84" x2="180" y2="146"/><line x1="205" y1="84" x2="230" y2="146"/></g><circle cx="125" cy="24" r="18" fill="#ffd955"/><g fill="#8fc1ff"><circle cx="45" cy="84" r="14"/><circle cx="125" cy="84" r="14"/><circle cx="205" cy="84" r="14"/><circle cx="20" cy="146" r="11"/><circle cx="70" cy="146" r="11"/><circle cx="100" cy="146" r="11"/><circle cx="150" cy="146" r="11"/><circle cx="180" cy="146" r="11"/><circle cx="230" cy="146" r="11"/></g></svg></div>
+    <div id="marr" data-c="mirror:opt">➜</div>
+    <div class="card mb" style="left:540px;border-color:#ff9a2e" data-c="mirror:structure"><b class="org">New Project</b><svg viewBox="0 0 250 170"><g stroke="#ffb15c" stroke-width="3"><line x1="125" y1="24" x2="45" y2="84"/><line x1="125" y1="24" x2="125" y2="84"/><line x1="125" y1="24" x2="205" y2="84"/><line x1="45" y1="84" x2="20" y2="146"/><line x1="45" y1="84" x2="70" y2="146"/><line x1="125" y1="84" x2="100" y2="146"/><line x1="125" y1="84" x2="150" y2="146"/><line x1="205" y1="84" x2="180" y2="146"/><line x1="205" y1="84" x2="230" y2="146"/></g><circle cx="125" cy="24" r="18" fill="#ffd955"/><g fill="#ffb15c"><circle cx="45" cy="84" r="14"/><circle cx="125" cy="84" r="14"/><circle cx="205" cy="84" r="14"/><circle cx="20" cy="146" r="11"/><circle cx="70" cy="146" r="11"/><circle cx="100" cy="146" r="11"/><circle cx="150" cy="146" r="11"/><circle cx="180" cy="146" r="11"/><circle cx="230" cy="146" r="11"/></g></svg></div>
+    <div class="ctr A gold" id="mirw" data-c="mirror:mirroring">Mirroring</div>
+    <div class="chip g cx" style="top:520px" data-c="mirror:starting"><span class="tk">✓</span>No starting over</div>
+  </div>
+  <!-- 6 one free sign-up, four structures -->
+  <div class="sc" id="s6" data-p="four">
+    <div class="ctr A" style="top:0;font-size:72px" data-c="four:signup">1 Free Sign-Up = <span class="gold">4 Structures</span></div>
+    <div class="card st" style="left:0;top:110px" data-c="four:matrix"><svg viewBox="0 0 66 66"><circle cx="33" cy="12" r="8" fill="#ffd955"/><g fill="#8fc1ff"><circle cx="13" cy="40" r="7"/><circle cx="33" cy="40" r="7"/><circle cx="53" cy="40" r="7"/></g><g stroke="#8fc1ff" stroke-width="2.5"><line x1="33" y1="20" x2="13" y2="33"/><line x1="33" y1="20" x2="33" y2="33"/><line x1="33" y1="20" x2="53" y2="33"/></g><g fill="#8fc1ff" opacity=".55"><circle cx="9" cy="60" r="4"/><circle cx="17" cy="60" r="4"/><circle cx="29" cy="60" r="4"/><circle cx="37" cy="60" r="4"/><circle cx="49" cy="60" r="4"/><circle cx="57" cy="60" r="4"/></g></svg><b>Matrix</b></div>
+    <div class="card st" style="left:470px;top:110px" data-c="four:global"><svg viewBox="0 0 66 66"><line x1="6" y1="33" x2="60" y2="33" stroke="#8fc1ff" stroke-width="3"/><circle cx="10" cy="33" r="8" fill="#ffd955"/><g fill="#8fc1ff"><circle cx="28" cy="33" r="6"/><circle cx="43" cy="33" r="6"/><circle cx="57" cy="33" r="6"/></g></svg><b>Global Line</b></div>
+    <div class="card st" style="left:0;top:270px" data-c="four:unilevel"><svg viewBox="0 0 66 66"><circle cx="33" cy="12" r="8" fill="#ffd955"/><g stroke="#8fc1ff" stroke-width="2.5"><line x1="33" y1="20" x2="8" y2="44"/><line x1="33" y1="20" x2="22" y2="44"/><line x1="33" y1="20" x2="33" y2="44"/><line x1="33" y1="20" x2="44" y2="44"/><line x1="33" y1="20" x2="58" y2="44"/></g><g fill="#8fc1ff"><circle cx="8" cy="48" r="6"/><circle cx="22" cy="48" r="6"/><circle cx="33" cy="48" r="6"/><circle cx="44" cy="48" r="6"/><circle cx="58" cy="48" r="6"/></g></svg><b>Unilevel</b></div>
+    <div class="card st" style="left:470px;top:270px" data-c="four:binary"><svg viewBox="0 0 66 66"><circle cx="33" cy="12" r="8" fill="#ffd955"/><g stroke="#8fc1ff" stroke-width="2.5"><line x1="33" y1="20" x2="17" y2="38"/><line x1="33" y1="20" x2="49" y2="38"/><line x1="17" y1="44" x2="9" y2="58"/><line x1="17" y1="44" x2="25" y2="58"/><line x1="49" y1="44" x2="41" y2="58"/><line x1="49" y1="44" x2="57" y2="58"/></g><g fill="#8fc1ff"><circle cx="17" cy="42" r="7"/><circle cx="49" cy="42" r="7"/></g><g fill="#8fc1ff" opacity=".55"><circle cx="9" cy="60" r="4.5"/><circle cx="25" cy="60" r="4.5"/><circle cx="41" cy="60" r="4.5"/><circle cx="57" cy="60" r="4.5"/></g></svg><b>Binary</b></div>
+    <div class="chip g cx" style="top:450px" data-c="four:invited"><span class="e">🎁</span>+ people you never invited</div>
+  </div>
+  <!-- 7 the 4 sleeping giants -->
+  <div class="sc" id="s7" data-p="giants">
+    <div class="ctr A" style="top:0;font-size:84px" data-c="giants:sleeping">The 4 <span class="gold">Sleeping Giants</span></div>
+    <div class="gt" style="left:0" data-c="giants:four"><svg viewBox="0 0 66 66"><circle cx="33" cy="12" r="8" fill="#ffd955"/><g fill="#8fc1ff"><circle cx="13" cy="40" r="7"/><circle cx="33" cy="40" r="7"/><circle cx="53" cy="40" r="7"/></g><g stroke="#8fc1ff" stroke-width="2.5"><line x1="33" y1="20" x2="13" y2="33"/><line x1="33" y1="20" x2="33" y2="33"/><line x1="33" y1="20" x2="53" y2="33"/></g></svg><span class="zz"><i>z</i><i>z</i><i>z</i></span></div>
+    <div class="gt" style="left:230px;border-color:rgba(255,154,46,.5)" data-c="giants:four" data-o=".1"><svg viewBox="0 0 66 66"><circle cx="33" cy="12" r="8" fill="#ffd955"/><g stroke="#ffb15c" stroke-width="2.5"><line x1="33" y1="20" x2="8" y2="44"/><line x1="33" y1="20" x2="22" y2="44"/><line x1="33" y1="20" x2="33" y2="44"/><line x1="33" y1="20" x2="44" y2="44"/><line x1="33" y1="20" x2="58" y2="44"/></g><g fill="#ffb15c"><circle cx="8" cy="48" r="6"/><circle cx="22" cy="48" r="6"/><circle cx="33" cy="48" r="6"/><circle cx="44" cy="48" r="6"/><circle cx="58" cy="48" r="6"/></g></svg><span class="zz"><i>z</i><i>z</i><i>z</i></span></div>
+    <div class="gt" style="left:460px" data-c="giants:four" data-o=".2"><svg viewBox="0 0 66 66"><line x1="6" y1="33" x2="60" y2="33" stroke="#8fc1ff" stroke-width="3"/><circle cx="10" cy="33" r="8" fill="#ffd955"/><g fill="#8fc1ff"><circle cx="28" cy="33" r="6"/><circle cx="43" cy="33" r="6"/><circle cx="57" cy="33" r="6"/></g></svg><span class="zz"><i>z</i><i>z</i><i>z</i></span></div>
+    <div class="gt" style="left:690px;border-color:rgba(255,154,46,.5)" data-c="giants:four" data-o=".3"><svg viewBox="0 0 66 66"><circle cx="33" cy="12" r="8" fill="#ffd955"/><g stroke="#ffb15c" stroke-width="2.5"><line x1="33" y1="20" x2="17" y2="38"/><line x1="33" y1="20" x2="49" y2="38"/></g><g fill="#ffb15c"><circle cx="17" cy="42" r="7"/><circle cx="49" cy="42" r="7"/></g></svg><span class="zz"><i>z</i><i>z</i><i>z</i></span></div>
+    <div class="row" style="top:310px"><div class="chip b" data-c="giants:asleep"><span class="e">😴</span>Asleep</div><div class="chip g" data-c="giants:grow"><span class="e">📈</span>Growing every day</div></div>
+    <div class="chip o cx" style="top:420px" data-c="giants:wake"><span class="e">⏰</span>Projects will wake them up</div>
+  </div>
+  <!-- 8 the phases -->
+  <div class="sc" id="s8" data-p="phases">
+    <div class="ph" style="top:0;--c:#4fc3ff" data-c="phases:phase"><span class="n">1</span><span class="p">NEX Generation</span><span class="d" data-c="phases:studio"><span class="e">🎵🎬🎨</span>AI studio</span></div>
+    <div class="ph" style="top:146px;--c:#ff9a2e" data-c="phases:phase#2"><span class="n">2</span><span class="p">AURIVA</span><span class="d" data-c="phases:wraps"><span class="e">🔒</span>Under wraps</span></div>
+    <div class="ph" style="top:292px;--c:#4fc3ff" data-c="phases:phase#3"><span class="n">3</span><span class="p">PAIOS</span><span class="d" data-c="phases:health"><span class="e">🩺</span>AI for your health</span></div>
+    <div class="ph" style="top:438px;--c:#ff9a2e" data-c="phases:phase#4"><span class="n">4</span><span class="p">? ? ?</span><span class="d" data-c="phases:nobody"><span class="e">🤫</span>Nobody knows yet</span></div>
+  </div>
+  <!-- 9 MTG's own Global Line -->
+  <div class="sc" id="s9" data-p="me">
+    <div class="ctr A gold" id="n64" data-c="me:sixtyfour">64,863</div>
+    <div class="ctr" style="top:220px;font:800 46px 'Man'" data-c="me:joined">joined PRENET after me</div>
+    <div class="row" style="top:310px"><div class="chip b" data-c="me:eleven"><span class="e">📅</span>In 11 days</div><div class="chip g" data-c="me:global"><span class="tk">✓</span>All in my Global Line</div></div>
+  </div>
+  <!-- 10 opt in: nothing to buy, choose what fits -->
+  <div class="sc" id="s10" data-p="optin">
+    <div class="ctr A" style="top:0;font-size:84px" data-c="optin:buy">Nothing To <span class="gold">Buy</span> To Join</div>
+    <div class="card tg on" style="left:20px" data-c="optin:fits"><b>Project A</b><span class="sw"><i></i></span><small style="color:#1fd17a">✓ Opt in</small></div>
+    <div class="card tg" style="left:460px" data-c="optin:skip"><b>Project B</b><span class="sw"><i></i></span><small style="color:#a3bcdf">Skip</small></div>
+    <div class="chip g cx" style="top:400px" data-c="optin:optin"><span class="e">🙋🏽</span>Every project is opt-in</div>
+  </div>
+  <!-- 11 honest: free, and the line moves -->
+  <div class="sc" id="s11" data-p="honest">
+    <div class="ctr" style="top:0;font:800 38px 'Man';color:#a3bcdf" data-c="honest:nobody">Nobody can promise results. But...</div>
+    <div class="card" id="reg" data-c="honest:free"><span class="tk" style="width:70px;height:70px;font-size:42px">✓</span><b>Registration: Free</b></div>
+    <div id="mvl" data-c="honest:moves"></div>
+    <div class="ctr A gold" style="top:440px;font-size:78px" data-c="honest:moves">The Line Moves Daily <span class="e">⏳</span></div>
+  </div>
+  <!-- 12 the open loops -->
+  <div class="sc" id="s12" data-p="tease">
+    <div class="qq" style="top:0" data-c="tease:spillover"><span class="e">🤫</span>What is spillover?</div>
+    <div class="qq" style="top:106px" data-c="tease:fills"><span class="e">🏁</span>Which structure fills first?</div>
+    <div class="qq" style="top:212px" data-c="tease:wakes"><span class="e">⏰</span>What wakes each giant?</div>
+    <div class="qq" style="top:318px" data-c="tease:legit"><span class="e">🛡️</span>Is PRENET legit?</div>
+    <div class="url" id="tu" style="top:460px" data-c="tease:mtg">mtgtribe.com/prenet</div>
+  </div>
+  <!-- 13 PRENET's line -->
+  <div class="sc" id="s13" data-p="quote">
+    <div class="ctr A" id="qb" data-c="quote:build">Build Once.</div>
+    <div class="ctr A gold" id="qc" data-c="quote:connect">Connect To What's Next.</div>
+    <img id="qlogo" src="prenet-logo.webp" alt="" data-c="quote:next">
+  </div>
+  <!-- 14 claim your free place: to the last frame -->
+  <div class="sc" id="s14" data-p="cta">
+    <div class="ctr A gold" id="cl" data-c="cta:claim">Claim Your Free Place <span class="e">👇</span></div>
+    <div class="url" id="cu" data-c="cta:claim" data-o=".35">mtgtribe.com/prenet</div>
+    <div class="row" style="top:330px"><div class="chip g" data-c="cta:free"><span class="tk">✓</span>Free</div><div class="chip b" data-c="cta:prelaunch"><span class="e">🔓</span>Still pre-launch</div></div>
+  </div>
+</div>
+<script src="timeline.js"></script>
+<script>
+(function () {
+const L = new URLSearchParams(location.search).get('L') || 'v';
+document.body.className = L;
+const WW = L === 'v' ? 1080 : 1920, HH = L === 'v' ? 1920 : 1080;
+const $ = id => document.getElementById(id);
+function cue(spec) {
+  let [p, w] = spec.split(':'); let n = 1;
+  if (w.includes('#')) { [w, n] = w.split('#'); n = +n; }
+  for (const [q, ww, a] of TL.words) if ((p === '*' || q === p) && ww === w && --n === 0) return a;
+  throw new Error('cue ' + spec);
+}
+const F = TL.first, PO = Object.keys(F);
+const next = p => { const i = PO.indexOf(p); return i < PO.length - 1 ? F[PO[i + 1]] : TL.T + 1; };
+// background network: slow drifting dots
+const cv = $('net'); cv.width = WW; cv.height = HH; const cx2 = cv.getContext('2d');
+const pts = []; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 70; i++) pts.push({ x: rnd() * WW, y: rnd() * HH, vx: (rnd() - .5) * 14, vy: (rnd() - .5) * 14, r: 1 + rnd() * 2.4 });
+function net(t) {
+  cx2.clearRect(0, 0, WW, HH);
+  const P = pts.map(p => ({ x: ((p.x + p.vx * t) % WW + WW) % WW, y: ((p.y + p.vy * t) % HH + HH) % HH, r: p.r }));
+  cx2.lineWidth = 1;
+  for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const d = Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y); if (d < 190) { cx2.strokeStyle = `rgba(143,193,255,${(0.16 * (1 - d / 190)).toFixed(3)})`; cx2.beginPath(); cx2.moveTo(P[i].x, P[i].y); cx2.lineTo(P[j].x, P[j].y); cx2.stroke(); } }
+  P.forEach(p => { cx2.fillStyle = 'rgba(255,217,85,.55)'; cx2.beginPath(); cx2.arc(p.x, p.y, p.r, 0, 7); cx2.fill(); });
+}
+const gz = $('gz');
+if (L === 'v') { const s = Math.min(880 / 900, 540 / 560); gz.style.left = (540 - 450 * s) + 'px'; gz.style.top = '1126px'; gz.style.transform = `scale(${s})`; }
+else { const s = Math.min(860 / 900, 700 / 560); gz.style.left = (1000 + (860 - 900 * s) / 2) + 'px'; gz.style.top = (150 + (700 - 560 * s) / 2) + 'px'; gz.style.transform = `scale(${s})`; }
+const cl = x => Math.max(0, Math.min(1, x));
+const eo = x => 1 - Math.pow(1 - cl(x), 3);
+const back = x => { x = cl(x); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function pop(t, t0, d = 0.38) { const q = (t - t0) / d; return { o: cl(q * 2), s: q <= 0 ? 0.6 : 0.6 + 0.4 * back(q) }; }
+function win(t, a, b, fi = 0.3, fo = 0.3) { return cl((t - a) / fi) * (1 - cl((t - (b - fo)) / fo)); }
+function css(el, o, extra) { el.style.opacity = o; if (extra !== undefined) el.style.transform = extra; }
+// every element with a cue pops in on its word; the scenes cross-fade on their paragraphs
+const POPS = [...document.querySelectorAll('[data-c]')].map(el => {
+  const cx = el.classList.contains('cx') || el.classList.contains('url') || el.classList.contains('qq') || ['lock', 'reg', 'qlogo'].includes(el.id);
+  const rot = el.id === 'stamp' ? 'rotate(-10deg) ' : '';
+  return { el, t0: cue(el.dataset.c) + (+el.dataset.o || 0) - 0.1, cx, rot, f0: el.dataset.f0 === '1' };
+});
+const SC = [...document.querySelectorAll('.sc')].map((el, k) => ({ el, a: k === 0 ? -1 : F[el.dataset.p] - 0.15, b: next(el.dataset.p) + 0.05, last: el.dataset.p === PO[PO.length - 1] }));
+// captions: they stop when the end card's address is said
+const cap = $('cap'); let capI = -1; const CU = cue('cta:mtg');
+function captions(t) {
+  let i = TL.caps.findIndex(c => t >= c.t0 && t < c.t1);
+  if (t >= CU - 0.05) i = -1;
+  if (i !== capI) { capI = i; cap.innerHTML = i < 0 ? '' : TL.caps[i].w.map(w => `<span class="${w.url ? 'u' : (w.k ? 'k' : '')}">${w.w}</span>`).join(''); cap.classList.toggle('sm', i >= 0 && TL.caps[i].w.map(w => w.w).join(' ').length > 23); }
+  if (i < 0) return;
+  [...cap.children].forEach((sp, j) => { const w = TL.caps[i].w[j]; const q = (t - w.a) / 0.18; sp.style.opacity = t < w.a - 0.02 ? 0.28 : 1; sp.style.transform = `scale(${q > 0 && q < 1 ? 1 + 0.07 * Math.sin(q * Math.PI) : 1})`; });
+}
+// the counters, the draining bar, the moving line, the sleeping z's
+const N100 = cue('what:hundred'), N64 = cue('me:sixtyfour'), MO = cue('zero:months'), GO = cue('zero:gone'), MV = cue('honest:moves');
+const mvl = $('mvl'); for (let k = 0; k < 14; k++) { const d = document.createElement('i'); mvl.appendChild(d); }
+function extras(t) {
+  const a = eo((t - (cue('what:over') - 0.1)) / (N100 + 0.9 - cue('what:over'))); $('n100').textContent = (Math.round(100000 * a / 100) * 100).toLocaleString('en-US') + (a > 0.999 ? '+' : '');
+  const b = eo((t - (N64 - 0.1)) / 1.6); $('n64').textContent = Math.round(58000 + 6863 * b).toLocaleString('en-US');
+  $('barf').style.width = (100 * (1 - eo((t - GO + 0.5) / 0.9))).toFixed(1) + '%';
+  [...mvl.children].forEach((d, k) => { const x = ((k * 62 - (t - MV + 2) * 70) % 868 + 868) % 868 - 48; d.style.left = x.toFixed(1) + 'px'; d.style.background = k === 3 ? '#ffd955' : '#4fc3ff'; });
+  document.querySelectorAll('.zz i').forEach((z, k) => { const ph = ((t * 0.55 + (k % 3) * 0.33 + Math.floor(k / 3) * 0.17) % 1); z.style.opacity = (0.15 + 0.7 * Math.sin(ph * Math.PI)).toFixed(2); z.style.transform = `translateY(${(4 - 10 * ph).toFixed(1)}px)`; });
+}
+const av = $('av'); let avF = -1; const AVN = TL.avn || 1; const TU = cue('tease:mtg'), QS = F.quote;
+window.R = function (t) {
+  net(t);
+  const f = Math.max(0, Math.min(AVN - 1, Math.round((t - TL.lead) * TL.fps)));
+  if (f !== avF) { avF = f; av.src = `av/f${String(f).padStart(5, '0')}.jpg`; }
+  $('hpill').style.opacity = ((t >= TU - 0.2 && t < QS) || t >= CU - 0.2) ? 0 : 1;   // the small address rests while a big one is on
+  css($('tag'), win(t, 0.4, F.flipq + 0.4, 0.35, 0.35));
+  css($('endov'), cl((t - (TL.endVo + 0.25)) / 0.5));
+  $('arcs').setAttribute('transform', `rotate(${(-90 + t * 14).toFixed(2)} 50 50)`);
+  captions(t);
+  const f0 = t < 0.05;
+  SC.forEach(s => css(s.el, (f0 && s.el.id === 's1') ? 1 : (s.last ? cl((t - s.a) / 0.35) : win(t, s.a, s.b))));
+  POPS.forEach(p => {
+    const q = p.f0 ? { o: 1, s: 1 + 0.09 * Math.sin(Math.PI * cl((t - p.t0) / 0.45)) } : pop(t, p.t0, 0.42);
+    css(p.el, q.o, `${p.cx ? 'translateX(-50%) ' : ''}${p.rot}scale(${q.s})`); });
+  extras(t);
+  // the end card's address beats gently to the last frame
+  const cu = $('cu'), q = pop(t, cue('cta:claim') + 0.25, 0.42), hb = t > CU + 0.5 ? 1 + 0.035 * Math.pow(Math.max(0, Math.sin(((t - CU) % 1.4) / 1.4 * Math.PI * 2)), 6) : 1;
+  cu.style.transform = `translateX(-50%) scale(${(q.s * hb).toFixed(4)})`;
+};
+document.fonts.ready.then(() => { window.R(0); window.READY = true; });
+})();
+</script>
+</body></html>

@@ -65,7 +65,7 @@ def page():
              ('trending-up', 'Traffic strategies and sources', 'So the right people can actually find you.')]
     fl = ''.join(f'<li><span class="pi">{ic(i)}</span><span><b>{esc(t)}</b><span>{esc(s)}</span></span></li>' for i, t, s in feats)
     ext = ' target="_blank" rel="noopener"'
-    follow = (f'<a class="chip" href="{esc(TIKTOK)}"{ext}>{ic("tiktok")}TikTok <span>@joinmtgtribe</span></a>'
+    follow = (f'<a class="chip" href="{esc(TIKTOK)}"{ext}>{ic("tiktok")}TikTok <span>@musathegiant</span></a>'
               f'<a class="chip" href="{esc(YOUTUBE)}"{ext}>{ic("youtube")}YouTube <span>@mtgtribe</span></a>'
               f'<a class="chip" href="{esc(WA_MTG)}"{ext}>{ic("message-circle")}WhatsApp MTG <span>{esc(WA_NUM)}</span></a>'
               f'<a class="chip" href="{esc(MTG_SITE)}"{ext}>{ic("globe")}MusaTheGiant.com</a>')

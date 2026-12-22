@@ -1,0 +1,12 @@
+const { chromium } = require('playwright'); const fs = require('fs');
+(async () => { const TL = JSON.parse(fs.readFileSync('tl.json', 'utf8'));
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+  await p.goto('http://127.0.0.1:8796/ov/assets.html'); await p.waitForFunction(() => window.READY === true);
+  await p.evaluate(async () => { await document.fonts.load('400 40px Anton'); await document.fonts.load('700 40px Pop'); await document.fonts.load('40px "Noto Color Emoji"'); });
+  const shot = async (what, d, file, clip) => { await p.evaluate(([w, d]) => window.SHOW(w, d), [what, d]); await p.waitForTimeout(60); await p.screenshot({ path: file, omitBackground: true, clip }); };
+  await shot('frame', null, 'ov/frame.png'); await shot('hook', null, 'ov/hook.png'); await shot('pill', null, 'ov/pill.png', { x: 0, y: 250, width: 1080, height: 110 });
+  await shot('hand', null, 'ov/hand.png', { x: 0, y: 0, width: 90, height: 90 });
+  for (let i = 0; i < TL.titles.length; i++) await shot('t', TL.titles[i][1], `ov/t${String(i).padStart(2, '0')}.png`, { x: 0, y: 60, width: 1080, height: 196 });
+  const w = await p.evaluate(() => { window.SHOW('pill'); return document.querySelector('#pill .p').getBoundingClientRect().left; });
+  fs.writeFileSync('ov/pill.json', JSON.stringify({ left: w })); await b.close(); console.log('shots done', TL.titles.length);
+})();

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>PRENET post 1: 64,863 joined after me</title>
+<style>
+@font-face{font-family:Manrope;font-weight:800;src:url(/node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:700;src:url(/node_modules/@fontsource/manrope/files/manrope-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:600;src:url(/node_modules/@fontsource/manrope/files/manrope-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:900;src:url(/node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2) format('woff2')}
+:root{--gold:#f5c02a;--gold2:#ffd955;--orange:#ff9a2e;--ink:#fff;--soft:#d6e1fb}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#070c22}
+body{font-family:Manrope,'Noto Color Emoji',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+  background:radial-gradient(60% 45% at 80% 16%,rgba(52,74,170,.45),transparent 70%),radial-gradient(55% 40% at 0% 100%,rgba(255,140,40,.12),transparent 70%),
+  linear-gradient(180deg,#070c22 0%,#0a1130 55%,#060a1c 100%)}
+canvas#sky{position:absolute;inset:0}
+.L{position:absolute;left:0;top:0;width:1080px;will-change:transform,opacity}
+.c{text-align:center}
+.h{font-weight:800;letter-spacing:-.02em;line-height:1.04}
+.g{background:linear-gradient(180deg,#ffe27a 0%,#f5c02a 55%,#e09a12 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sh{text-shadow:0 6px 30px rgba(0,0,0,.55)}
+#logo{position:absolute;left:390px;top:150px;width:300px}
+/* the link pill: always on screen */
+#pill{position:absolute;left:540px;top:1500px;transform-origin:50% 50%}
+#pill .in{position:relative;display:flex;align-items:center;gap:18px;padding:14px 44px 14px 14px;border-radius:999px;white-space:nowrap;
+  background:linear-gradient(180deg,#ffe066 0%,#f5b60f 100%);color:#1b1300;font:800 54px/1 Manrope,'Noto Color Emoji';box-shadow:0 18px 60px -10px rgba(245,182,15,.65),0 0 0 3px rgba(255,255,255,.25) inset;overflow:hidden}
+#pill .fing{display:inline-grid;place-items:center;width:78px;height:78px;border-radius:50%;background:#1b1300;font-size:44px;line-height:1}
+#pill .shine{position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.7) 50%,transparent 65%)}
+#ripple{position:absolute;left:540px;top:1500px;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:6px solid #fff;opacity:0}
+/* A: hook */
+#A{top:700px}
+#A .h{font-size:104px}
+#A .since{margin-top:64px;font:800 76px/1 Manrope;color:var(--soft)}
+/* B: the counter */
+#me{position:absolute;left:540px;top:470px;width:150px;height:150px;margin-left:-75px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#ffe9a0,#f5c02a 45%,#c98508 100%);color:#2a1800;font:900 56px/1 Montserrat;box-shadow:0 0 0 8px rgba(245,192,42,.18),0 0 80px rgba(245,192,42,.55)}
+#B .num{position:absolute;top:700px;width:1080px;font:900 236px/1 Montserrat;letter-spacing:-.02em}
+#B .lab{position:absolute;top:960px;width:1080px;font:800 74px/1.1 Manrope}
+#B .chip{position:absolute;top:1170px;left:50%;transform:translateX(-50%);display:flex;gap:14px;align-items:center;white-space:nowrap;padding:16px 30px;border-radius:999px;
+  background:rgba(12,18,48,.62);border:2px solid rgba(160,190,255,.32);font:700 38px/1 Manrope,'Noto Color Emoji';color:var(--soft)}
+/* C: the queue */
+#C .t{position:absolute;top:300px;width:1080px;font-size:100px}
+#q{position:absolute;inset:0}
+#C .s{position:absolute;top:1080px;width:1080px;font:800 66px/1.18 Manrope;padding:0 70px}
+#C .n{position:absolute;top:1385px;width:1080px;font:700 40px/1.3 Manrope;color:var(--soft)}
+/* D: honest */
+#D .t{position:absolute;top:400px;width:1080px;font-size:104px}
+#D ul{position:absolute;top:800px;left:210px;list-style:none}
+#D li{display:flex;align-items:center;gap:30px;font:800 72px/1 Manrope;margin-bottom:52px}
+#D .tick{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:rgba(245,192,42,.16);border:4px solid var(--gold)}
+#D .tick svg{width:46px;height:46px}
+#D .b{position:absolute;top:1180px;width:1080px;font-size:76px}
+/* E: the world */
+#E .big{position:absolute;top:330px;width:1080px;font:900 150px/1 Montserrat}
+#E .sub{position:absolute;top:500px;width:1080px;font:800 62px/1 Manrope;color:var(--soft)}
+#E .rows{position:absolute;top:690px;left:90px;width:900px}
+#E .row{position:relative;height:150px;margin-bottom:34px;border-radius:28px;background:rgba(12,18,48,.55);border:2px solid rgba(160,190,255,.22);overflow:hidden}
+#E .row .bar{position:absolute;left:0;top:0;bottom:0;border-radius:26px;background:linear-gradient(90deg,rgba(255,154,46,.42),rgba(245,192,42,.18))}
+#E .row.za{border-color:var(--gold);box-shadow:0 0 60px -6px rgba(245,192,42,.55)}
+#E .row.za .bar{background:linear-gradient(90deg,rgba(245,192,42,.75),rgba(255,154,46,.35))}
+#E .row span{position:absolute;top:50%;transform:translateY(-50%);font:800 52px/1 Manrope,'Noto Color Emoji'}
+#E .row .rk{left:34px;color:var(--soft)} #E .row .nm{left:120px} #E .row .vl{right:36px;font-family:Montserrat;font-weight:900}
+#E .foot{position:absolute;top:1260px;width:1080px;font:800 70px/1.1 Manrope,'Noto Color Emoji'}
+/* F: call to action */
+#F .t{position:absolute;top:190px;width:1080px;font-size:92px}
+#phone{position:absolute;left:275px;top:470px;width:530px;height:942px;border-radius:78px;padding:16px;
+  background:linear-gradient(145deg,#f3d58a,#b8892c 40%,#f7e2a6 60%,#a87a22);box-shadow:0 50px 120px -20px rgba(0,0,0,.8),0 0 90px -20px rgba(245,192,42,.5)}
+#phone .scr{position:relative;width:100%;height:100%;border-radius:64px;overflow:hidden;background:#000}
+#phone .scr img{width:100%;display:block}
+#phone .isl{position:absolute;left:50%;top:22px;width:130px;height:36px;margin-left:-65px;border-radius:20px;background:#000;z-index:2}
+#tap{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:rgba(255,255,255,.35);border:5px solid #fff;opacity:0}
+#sig{position:absolute;top:1640px;width:1080px;font:700 38px/1 Manrope,'Noto Color Emoji';color:var(--soft)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style></head>
+<body><div id="stage">
+<canvas id="sky" width="1080" height="1920"></canvas>
+<img id="logo" src="img/prenet-logo-352.webp" alt="">
+
+<div id="A" class="L c"><div class="h sh">11 Days Ago,<br>I Joined Something<br><span class="g">Free.</span></div><div class="since">Since Then...</div></div>
+
+<canvas id="line" width="1080" height="1920" style="position:absolute;inset:0"></canvas><div id="me">ME</div>
+<div id="B" class="L c" style="height:1920px">
+ <div class="num g">0</div><div class="lab">People Joined PRENET<br>After Me</div>
+ <div class="chip">📊 My PRENET Back Office · 3 Dec 2026</div></div>
+
+<div id="C" class="L c" style="height:1920px"><canvas id="q" width="1080" height="1920"></canvas><div class="t h sh">Think Of A <span class="g">Queue.</span></div>
+ <div class="s sh">The Earlier You Join,<br>The More People Stand <span class="g">Behind You.</span></div>
+ <div class="n">In PRENET, This Line Is Called The Global Line.</div></div>
+
+<div id="D" class="L c" style="height:1920px"><div class="t h sh">It Counts <span class="g">People,</span><br>Not Money.</div>
+ <ul><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#f5c02a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Free To Join</li>
+ <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#f5c02a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>No Investment</li>
+ <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#f5c02a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>No Promises</li></ul>
+ <div class="b h sh">Just Your Place, <span class="g">Early.</span></div></div>
+
+<div id="E" class="L c" style="height:1920px"><div class="big g">92,900+</div><div class="sub">Members In 228 Countries</div>
+ <div class="rows">
+  <div class="row"><div class="bar"></div><span class="rk">1</span><span class="nm">🇵🇭 Philippines</span><span class="vl">11,466</span></div>
+  <div class="row za"><div class="bar"></div><span class="rk">2</span><span class="nm">🇿🇦 South Africa</span><span class="vl">8,413</span></div>
+  <div class="row"><div class="bar"></div><span class="rk">3</span><span class="nm">🇳🇬 Nigeria</span><span class="vl">6,194</span></div></div>
+ <div class="foot sh">South Africa Is <span class="g">#2</span> In The World</div></div>
+
+<div id="F" class="L c" style="height:1920px"><div class="t h sh">Your Free Place<br>Is <span class="g">Waiting.</span> 👇</div>
+ <div id="phone"><div class="scr"><div class="isl"></div><img id="pg" src="img/page.png" alt=""></div></div>
+ <div id="tap"></div><div id="sig">MTG 👑 | Your Digital Architect</div></div>
+
+<div id="pill"><div class="in"><span class="fing"><b style="display:inline-block">👉</b></span>mtgtribe.com/prenet<div class="shine"></div></div></div>
+<div id="ripple"></div>
+<div id="flash"></div>
+</div>
+<script src="timeline.js"></script>
+</body></html>

@@ -1,0 +1,19 @@
+Scene updown: on screen from 325.01 to 331.94 (6.9 s, edited video time).
+
+Cue times (C.<name> in the scene code; the moment Scott says the word):
+  down: 325.39
+  buysell: 326.6
+  sweep: 328.124
+  drop: 329.419
+
+Chapter title shown ABOVE the card (outside it) during this scene:
+  from 314.04: Start With What Feels Comfortable 🙂
+  from 325.09: Price Up Or Down? Trading Makes Fees ↕️
+
+What Scott says around it (word@time):
+  going@324.17 to@324.27 stay@324.36 with@324.51 you.@324.65
+  What@325.18 if@325.24 it@325.30 comes@325.39 down?@325.56
+  That@325.99 means@326.05 people@326.18 are@326.45 buying@326.60 and@326.79 selling.@327.00
+  He's@327.84 sweeping@328.12 in@328.41 the@328.58 gas@328.71 fees,@328.92 dropping@329.42 them@330.03
+  to@330.24 those@330.41 of@330.58 us@330.71 that@330.87 own@331.08 the@331.34 token.@331.61
+  So@332.09 number@332.16 one@332.33 is@332.50

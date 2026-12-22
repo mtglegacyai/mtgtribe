@@ -12,6 +12,10 @@ else:
     SITE, BASE = 'https://mtgtribe.com', '/bw/'   # BASE: prod path prefix
 HOST = SITE.split('//', 1)[1]
 SITE_LABEL = HOST + BASE.rstrip('/')               # mtgtribe.com/bw or bitcoinwealthpays.com
+# Search engines see ONE address per page (Google Search Console, 30 Nov 2026: "Duplicate, Google chose different canonical than
+# user" on mtgtribe.com): bitcoinwealthpays.com, the guide's own domain. Every mtgtribe.com/bw page names its bitcoinwealthpays.com
+# twin as canonical (visitors still see /bw unchanged), and /bw's sitemap lists nothing.
+CANON_SITE = 'https://bitcoinwealthpays.com'
 BWP_REPO = '/home/user/bitcoinwealthpays'          # the bitcoinwealthpays.com repo, when it is cloned here
 NAME = 'Bitcoin Wealth Guide by MTG'
 TODAY = '2026-11-22'
@@ -39,7 +43,7 @@ WA_MTG = 'https://wa.me/27721714626'
 WA_NUM = '072 171 4626'
 WA_MTG_MSG = f'Hi MTG, I found your Bitcoin Wealth guide on {SITE_LABEL} and I have a question.'
 GROUP = 'https://mtgtribe.com/group/'      # MTG TRIBE WhatsApp group (Zoom links are shared there)
-TIKTOK = 'https://www.tiktok.com/@joinmtgtribe'
+TIKTOK = 'https://www.tiktok.com/@musathegiant'
 YOUTUBE = 'https://www.youtube.com/@mtgtribe'
 FACEBOOK = 'https://www.facebook.com/mtgtribe'
 TELEGRAM = 'https://t.me/mtgtribe'
@@ -50,10 +54,12 @@ ORDER = '/bwcopy/'                          # order form for your own Bitcoin We
 JETUP_GUIDE = 'https://mtgtribe.com/jetup/'   # MTG's JetUP and TAG Markets guide (lower case: the address is case-sensitive)
 CBP_SITE = 'https://clickbaitpaysus.com'
 AUREUS = 'https://www.aureus.africa/mtglegacy'   # Aureus Alliance: a gold mining company that sells gold mining shares (MTG, 24 Nov 2026); MTG's link
-PRENET = 'https://prenet.world/ref/mtg'          # PRENET: MTG's newest income stream (MTG, 26 Nov 2026); his referral link, guide coming at mtgtribe.com/prenet
+PRENET = 'https://mtgtribe.com/prenet/what-is-prenet/'   # PRENET: MTG's guide What Is PRENET? (MTG, 4 Dec 2026: the menu item links here)
+PARITY = 'https://mtgtribe.com/parity/'             # Parity Arbitrage: MTG's #2 stream since 15 Dec 2026, right below PRENET
+MOVEMINT = 'https://mtgtribe.com/mint/'           # MoveMint (MINT on Solana): MTG's guide, right below PRENET in his order (MTG, 28 Nov 2026)
 # menu items that lead to MTG's other sites (MTG, 22 Nov 2026: "After Crypto Card, add: JetUp ... then ClickBaitPays")
-MENU_EXT = {'card': CARD_GUIDE, 'jetup': JETUP_GUIDE, 'aureus': AUREUS, 'prenet': PRENET, 'cbp': CBP_SITE}
-MENU_REF = {'aureus', 'prenet'}   # menu items that are MTG's referral links straight to the program: rel="sponsored"
+MENU_EXT = {'card': CARD_GUIDE, 'jetup': JETUP_GUIDE, 'aureus': AUREUS, 'prenet': PRENET, 'movemint': MOVEMINT, 'cbp': CBP_SITE}
+MENU_REF = {'aureus'}   # menu items that are MTG's referral links straight to the program: rel="sponsored"
 
 # on-chain facts (read from BNB Smart Chain on 14 Nov 2026; see mtg-studio ONCHAIN-CHECK-2026-11-14.md)
 CONTRACT = '0x1ad09b043E0Fe59243C9a18ee1c855bd7792Cd29'
@@ -242,13 +248,17 @@ NAV = [
     ('faq', 'dashboard/faq/', 'FAQ', 'Straight answers', 'circle-help', 'Help'),
     ('gloss', 'dashboard/glossary/', 'Glossary', 'Crypto words, plain English', 'book-open-text', 'Help'),
     ('safe', 'dashboard/safety/', 'Safety Centre', 'Protect your wallet', 'shield-check', 'Help'),
-    # More From MTG 👑, in MTG's order of his income streams (26 Nov 2026: Bellver, PRENET, Aureus Alliance, ClickBaitPays,
-    # Bitcoin Wealth, JetUP; Bitcoin Wealth is this guide itself), then Join The MTG TRIBE
-    ('card', 'dashboard/crypto-card/', 'Bellver Card', 'Spend your crypto', 'credit-card', 'More From MTG 👑'),
-    ('prenet', PRENET, 'PRENET', 'New: guide coming soon', 'sparkles', 'More From MTG 👑'),
-    ('aureus', AUREUS, 'Aureus Alliance', 'Gold mining shares', 'pickaxe', 'More From MTG 👑'),
+    # More From MTG 👑, in MTG's order of his income streams (27 Nov 2026: "BELLVER CARDS (cards is plural because they offer
+    # different cards), CLICKBAITPAYS, PRENET, BITCOIN WEALTH, JETUP - TAG MARKETS, AUREUS ALLIANCE"; 28 Nov 2026: MoveMint right below
+    # PRENET; Bitcoin Wealth is this guide itself). 10 Dec 2026: PRENET is #1, first, with one animated trophy (TOPMOJI in core.py).
+    # 15 Dec 2026: Parity Arbitrage is #2, right below PRENET; Bitcoin Wealth is no longer in MTG's stream lists elsewhere (it keeps this guide).
+    ('prenet', PRENET, 'PRENET', 'Join free, get in early', 'sparkles', 'More From MTG 👑'),
+    ('parity', PARITY, 'Parity Arbitrage', 'AI arbitrage, by invitation', 'scan-search', 'More From MTG 👑'),   # MTG, 15 Dec 2026: #2
+    ('card', 'dashboard/crypto-card/', 'Bellver Cards', 'Spend your crypto', 'credit-card', 'More From MTG 👑'),
     ('cbp', CBP_SITE, 'ClickBaitPays', 'Got a link? Get it seen', 'mouse-pointer-click', 'More From MTG 👑'),
+    ('movemint', MOVEMINT, 'MoveMint', 'Stocks dropped in your wallet', 'trending-up', 'More From MTG 👑'),
     ('jetup', JETUP_GUIDE, 'JetUP', 'Sonic AI copy trading', 'plane-takeoff', 'More From MTG 👑'),
+    ('aureus', AUREUS, 'Aureus Alliance', 'Gold mining shares', 'pickaxe', 'More From MTG 👑'),
     ('tribe', 'dashboard/tribe/', 'Join The MTG TRIBE', 'WhatsApp community', 'message-circle', 'More From MTG 👑'),
 ]
 EXTRA = [('disc', 'dashboard/disclaimer/', 'Disclaimer', 'Independent, educational', 'info', 'More From MTG 👑')]

@@ -1,0 +1,466 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- PRENET promo 4 "150,000+ In 30 Days. Final Phase Of Prelaunch." (MTG, 21 Dec 2026, from PRENET's own announcement and poster),
+     built on promo 3: MTG on camera in the gold circle, PRENET's navy, blue and gold, one scene per idea on his words, word captions, the
+     two addresses. The first promo under the living-characters rule (MTG, 18 Dec 2026): little emoji people (mixed skin tones) walk in,
+     hop, wave, line up and take their place; nothing is a dot. Three sizes: ?L=v 1080 x 1920, ?L=f 1080 x 1350 (WhatsApp status),
+     ?L=h 1920 x 1080. Every element is a function of time: window.R(t). -->
+<style>
+@font-face{font-family:'Anton';src:url(fonts/Anton-Regular.ttf)}
+@font-face{font-family:'Man';font-weight:200 800;src:url(fonts/Manrope.ttf)}
+@font-face{font-family:'Mont';font-weight:900;src:url(fonts/montserrat-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow:hidden;background:#050a1e}
+body{position:relative;color:#fff;font-family:'Man','Noto Color Emoji',sans-serif}
+body.v{width:1080px;height:1920px}body.h{width:1920px;height:1080px}body.f{width:1080px;height:1350px}
+.e{font-family:'Noto Color Emoji';font-weight:400;-webkit-text-fill-color:initial}
+.A{font-family:'Anton','Noto Color Emoji';text-transform:uppercase;letter-spacing:.5px;line-height:1}
+.gold{background:linear-gradient(180deg,#fff6cf,#ffd955 42%,#f5b60f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.org{background:linear-gradient(180deg,#ffd38a,#ff9a2e 50%,#ff7a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+#bg{position:absolute;inset:0;background:radial-gradient(60% 45% at 85% 10%,rgba(47,107,255,.45),transparent 70%),radial-gradient(55% 40% at 0% 100%,rgba(255,122,0,.22),transparent 70%),linear-gradient(180deg,#081236 0%,#0a1440 45%,#050a1e 100%)}
+#net{position:absolute;inset:0}
+/* header */
+#hdr{position:absolute;display:flex;align-items:center;justify-content:space-between}
+.v #hdr{left:60px;right:60px;top:58px;height:70px}.h #hdr{left:70px;right:70px;top:26px;height:64px}
+#hdr img{height:54px}.h #hdr img{height:48px}
+.pill-s{display:flex;align-items:center;gap:12px;padding:10px 22px;border-radius:999px;border:2px solid rgba(245,192,42,.7);background:rgba(8,14,40,.75);font:800 30px 'Man';color:#ffe29a}
+.pill-s i{width:12px;height:12px;border-radius:50%;background:#f5c02a;box-shadow:0 0 12px #f5c02a}
+/* the avatar card */
+/* MTG in a circle (MTG, 4 Dec 2026: "my avatar to be in a circle ... a good headroom"): the frames carry 160 px of extended ceiling
+   above his head (frames.sh), so the circle has space all round; a gold rim, a thin outer ring with a slow gold arc */
+#avw{position:absolute}
+.v #avw{left:150px;top:172px;width:780px;height:780px}.h #avw{left:80px;top:130px;width:840px;height:840px}
+#avc{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:6px solid transparent;background:linear-gradient(160deg,#fff1b8,#f5c02a 35%,#b97c00 70%,#ffd955) border-box;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 70px rgba(245,192,42,.18)}
+#av{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+#orb{position:absolute;left:-30px;top:-30px;width:calc(100% + 60px);height:calc(100% + 60px);overflow:visible}
+#tag{position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:12px;padding:12px 24px 12px 14px;border-radius:999px;background:rgba(5,10,30,.78);border:2px solid rgba(245,192,42,.6);font:800 30px 'Man'}
+#tag img{width:48px;height:48px;border-radius:50%;border:2px solid #f5c02a}
+#tag .bar{display:inline-block;width:2px;height:28px;background:rgba(255,255,255,.6);margin:0 4px;vertical-align:-5px}
+#endov{position:absolute;inset:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(5,10,30,.62);opacity:0}
+#endov .l1{font-size:68px;white-space:nowrap}
+#endov .l2{font:800 34px 'Man';color:#fff}
+/* captions */
+#cap{position:absolute;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:20px;row-gap:6px;text-align:center}
+.v #cap{left:90px;width:900px;top:968px;height:140px}.h #cap{left:1000px;width:860px;top:880px;height:150px}
+#cap span{font:900 60px/1.1 'Mont';color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.55),0 8px 24px rgba(0,0,0,.6);display:inline-block;transform-origin:50% 70%}
+.h #cap span{font-size:54px}
+#cap span.k{color:#ffd955}
+#cap span.u{color:#1b1300;background:linear-gradient(180deg,#ffe58a,#f5b60f);padding:6px 22px 10px;border-radius:16px;text-shadow:none;text-transform:lowercase;font-size:56px}
+.h #cap span.u{font-size:48px}
+.v #cap.sm span{font-size:52px}.v #cap.sm span.u{font-size:50px}
+/* the graphics box: 900 x 560, scaled into each layout */
+#gz{position:absolute;width:900px;height:560px;transform-origin:0 0}
+.sc{position:absolute;inset:0;opacity:0}
+.ctr{position:absolute;left:0;width:900px;text-align:center}
+.chip{position:absolute;display:flex;align-items:center;gap:16px;padding:14px 28px;border-radius:999px;background:rgba(10,18,52,.92);border:2px solid rgba(160,205,255,.35);font:800 40px 'Man';white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.chip .e{font-size:40px}
+.lbl{font:800 30px 'Man';letter-spacing:6px;text-transform:uppercase;color:#a3bcdf}
+
+/* little people (living characters): an emoji person, its sparkle above the head; feet at (x, y) */
+.pp{position:absolute;left:0;top:0;font-family:'Noto Color Emoji';line-height:1;transform-origin:50% 100%;white-space:nowrap;opacity:0}
+.pp b{display:block;font-weight:400}
+.pp i{position:absolute;left:50%;top:-30px;margin-left:-15px;font-style:normal;font-size:30px;opacity:0}
+.crowd{position:absolute;left:0;top:0;width:900px;height:560px;pointer-events:none}
+/* 1 hook */
+#hn{top:0;font-size:190px}
+#hd{top:196px;font:400 76px 'Anton';text-transform:uppercase;letter-spacing:1px}
+#hp{position:absolute;left:50%;top:448px;display:flex;align-items:center;gap:14px;padding:14px 40px;border-radius:14px;background:linear-gradient(180deg,#ffe58a,#ffd955 40%,#f5b60f);color:#1b1300;font:400 58px 'Anton';text-transform:uppercase;letter-spacing:1px;white-space:nowrap;box-shadow:0 18px 50px rgba(245,192,42,.45)}
+/* 2 the latest news */
+#nw{position:absolute;left:50%;top:40px;font-size:150px;margin-left:-75px;font-family:'Noto Color Emoji';line-height:1}
+/* 3 the numbers */
+#gl{position:absolute;left:390px;top:262px;font-size:120px;font-family:'Noto Color Emoji';line-height:1;filter:drop-shadow(0 0 30px rgba(79,195,255,.55))}
+#gr{position:absolute;left:150px;top:300px;width:600px;height:60px;border-radius:50%;border:2px dashed rgba(143,193,255,.35)}
+#nc{position:absolute;left:50%;top:462px;display:flex;align-items:center;gap:14px;padding:12px 30px;border-radius:999px;background:rgba(10,18,52,.92);border:2px solid #4fc3ff;font:800 40px 'Man';white-space:nowrap;box-shadow:0 0 30px -6px #4fc3ff}
+#stamp{position:absolute;left:650px;top:130px;padding:10px 22px;border:5px solid #ff7a00;border-radius:16px;color:#ff9a2e;font:400 46px 'Anton';text-transform:uppercase;letter-spacing:2px;white-space:nowrap;background:rgba(10,18,52,.85)}
+/* 4 the final phase */
+#trk{position:absolute;left:40px;top:250px;width:820px;height:64px;border-radius:32px;background:rgba(10,18,52,.92);border:2px solid rgba(160,205,255,.35);overflow:hidden}
+#fill{position:absolute;left:0;top:0;bottom:0;width:100%;background:linear-gradient(90deg,#2f6bff,#4fc3ff 55%,#ffd955 80%,#ff7a00);transform-origin:0 50%}
+#trk .tl{position:absolute;left:28px;top:0;line-height:60px;font:400 34px 'Anton';letter-spacing:4px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+#fz{position:absolute;left:655px;top:236px;width:205px;height:92px;border-radius:24px;border:4px solid #ff9a2e;box-shadow:0 0 40px -4px #ff7a00}
+#lch{position:absolute;left:820px;top:246px;font-size:64px;font-family:'Noto Color Emoji';line-height:1}
+#src{position:absolute;left:0;top:520px;width:900px;text-align:center;font:700 26px 'Man';color:#8fa3c8}
+/* 5 the doors */
+#door{position:absolute;left:345px;top:84px;width:210px;height:336px;border-radius:105px 105px 0 0;background:radial-gradient(70% 60% at 50% 70%,#fff6cf,#ffd955 45%,#f5a50f);box-shadow:0 0 80px rgba(255,217,85,.55),inset 0 0 40px rgba(255,255,255,.6);border:6px solid #b97c00;border-bottom:none}
+#leaf{position:absolute;left:-6px;top:-6px;width:210px;height:336px;border-radius:105px 105px 0 0;background:linear-gradient(90deg,#3b2a6e,#2a1d55);border:6px solid #6b5bb0;border-bottom:none;transform-origin:0 50%}
+#leaf b{position:absolute;right:26px;top:180px;width:18px;height:18px;border-radius:50%;background:#ffd955}
+#floor{position:absolute;left:30px;right:30px;top:420px;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,217,85,.6),transparent)}
+.mc{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 24px;border-radius:999px;background:rgba(10,18,52,.95);border:2px solid rgba(160,205,255,.4);font:800 34px 'Man';white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.mc.gr{border-color:#1fd17a;box-shadow:0 0 26px -6px #1fd17a}
+/* 6 the line */
+#you{position:absolute;left:36px;top:196px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1b8,#f5c02a 50%,#b97c00);display:grid;place-items:center;font:400 40px 'Anton';color:#1b1300;box-shadow:0 0 40px rgba(245,192,42,.6)}
+#lineb{position:absolute;left:170px;right:20px;top:318px;height:4px;background:linear-gradient(90deg,#f5c02a,rgba(143,193,255,.2));transform-origin:0 50%}
+/* 7 more is coming: the phone, the cards, the languages */
+#ph{position:absolute;left:40px;top:96px;width:236px;height:404px;border-radius:40px;background:#05081a;border:3px solid #c9a24a;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 2px #000 inset}
+#scr{position:absolute;left:12px;top:12px;right:12px;bottom:12px;border-radius:30px;overflow:hidden;background:linear-gradient(180deg,#0f2a7a,#081236)}
+.scv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.scv img{width:150px}
+.play{width:84px;height:84px;border-radius:50%;background:linear-gradient(180deg,#ffe58a,#f5b60f);display:grid;place-items:center;box-shadow:0 0 30px rgba(245,192,42,.6)}
+.play:after{content:'';margin-left:8px;border-left:30px solid #1b1300;border-top:18px solid transparent;border-bottom:18px solid transparent}
+#ntag{padding:8px 16px;border-radius:12px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);font:800 24px 'Man';white-space:nowrap}
+.fc{position:absolute;left:0;top:0;width:60px;height:44px;border-radius:10px;background:linear-gradient(180deg,#ffe58a,#f5b60f);display:grid;place-items:center;opacity:0;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.fc:after{content:'';margin-left:4px;border-left:16px solid #1b1300;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.bub{position:absolute;padding:10px 22px;border-radius:24px 24px 24px 6px;background:#fff;color:#0a1440;font:800 32px 'Man';white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.4);opacity:0}
+.bub.r{border-radius:24px 24px 6px 24px}
+#cchip{position:absolute;left:320px;top:470px}
+/* 8 the gift */
+#gb{position:absolute;left:330px;top:250px;width:240px;height:170px}
+#gbody{position:absolute;left:0;top:50px;width:240px;height:150px;border-radius:12px;background:linear-gradient(180deg,#e8424f,#b81f2e);box-shadow:0 20px 40px rgba(0,0,0,.45)}
+#gbody:before{content:'';position:absolute;left:100px;top:0;width:40px;height:100%;background:linear-gradient(90deg,#f5b60f,#ffe58a,#f5b60f)}
+#glid{position:absolute;left:-14px;top:14px;width:268px;height:50px;border-radius:10px;background:linear-gradient(180deg,#f0505c,#c42634);transform-origin:50% 100%;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+#glid:before{content:'';position:absolute;left:114px;top:0;width:40px;height:100%;background:linear-gradient(90deg,#f5b60f,#ffe58a,#f5b60f)}
+#glid:after{content:'🎀';position:absolute;left:94px;top:-58px;font:72px/1 'Noto Color Emoji'}
+#tkt{position:absolute;left:50%;top:150px;display:flex;align-items:center;gap:16px;padding:16px 36px;border-radius:16px;background:linear-gradient(180deg,#ffe58a,#ffd955 40%,#f5b60f);color:#1b1300;font:400 50px 'Anton';text-transform:uppercase;letter-spacing:1px;white-space:nowrap;box-shadow:0 0 60px rgba(245,192,42,.6);opacity:0}
+#conf{position:absolute;left:0;top:0;width:900px;height:560px}
+/* 6 honest */
+.np{position:absolute;display:flex;align-items:center;gap:16px;padding:18px 32px;border-radius:999px;background:rgba(10,18,52,.92);border:2px solid #ff5a4f;font:400 56px 'Anton';text-transform:uppercase;white-space:nowrap;color:#dfe8ff}
+.np .x{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(255,90,79,.18);border:2px solid #ff5a4f;color:#ff8a80;font:900 30px 'Mont'}
+#lf{top:230px;font-size:112px;line-height:1.02}
+.fact{position:absolute;left:170px;display:flex;align-items:center;gap:18px;font:800 40px 'Man';color:#eaf2ff;white-space:nowrap}
+.tk{display:inline-grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#1fd17a;color:#04210f;font:900 30px 'Mont'}
+#edc{position:absolute;left:50%;top:494px;display:flex;align-items:center;gap:12px;padding:10px 24px;border-radius:999px;background:rgba(10,18,52,.95);border:2px solid #f5c02a;font:800 30px 'Man';white-space:nowrap;color:#ffe29a}
+/* 6 to 8 addresses */
+.url{position:absolute;left:50%;display:flex;align-items:center;gap:20px;padding:26px 46px;border-radius:999px;font:800 64px 'Man';white-space:nowrap;transform:translateX(-50%)}
+.url.g{background:linear-gradient(180deg,#ffe58a,#ffd955 40%,#f5b60f);color:#1b1300;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 18px 50px rgba(245,192,42,.45)}
+.url.w{background:linear-gradient(180deg,#3fe28a,#1fbf5f);color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 18px 50px rgba(37,211,102,.35)}
+.url svg{width:62px;height:62px;flex:none}
+.url .seg{transition:none}
+.ulbl{position:absolute;left:0;width:900px;text-align:center;font:400 54px 'Anton';text-transform:uppercase}
+.wchip{position:absolute;display:flex;align-items:center;gap:12px;padding:14px 26px;border-radius:999px;background:rgba(10,30,24,.92);border:2px solid rgba(37,211,102,.6);font:800 38px 'Man';white-space:nowrap}
+.e2{position:absolute;left:0;width:900px;display:flex;align-items:center;justify-content:center;gap:16px}
+.e2 .num{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;font:400 32px 'Anton';color:#1b1300;background:#fff}
+.e2 .t{font:800 30px 'Man';letter-spacing:3px;text-transform:uppercase;color:#cfe0ff}
+
+/* 4:5 (WhatsApp status) */
+.f #hdr{left:50px;right:50px;top:24px;height:60px}.f #hdr img{height:46px}.f .pill-s{font-size:26px;padding:8px 18px}
+.f #avw{left:310px;top:92px;width:460px;height:460px}
+.f #tag{top:-24px;font-size:22px;padding:8px 18px 8px 10px;gap:8px}.f #tag img{width:34px;height:34px}.f #tag .bar{height:22px}
+.f #endov .l1{font-size:38px}.f #endov .l2{font-size:20px}
+.f #cap{left:70px;width:940px;top:572px;height:120px}.f #cap span{font-size:56px}.f #cap span.u{font-size:50px}.f #cap.sm span{font-size:50px}.f #cap.sm span.u{font-size:46px}
+</style></head>
+<body>
+<div id="bg"></div><canvas id="net"></canvas>
+<div id="hdr"><img id="logo" src="prenet-logo.webp" alt=""><div class="pill-s" id="hpill"><i></i>mtgtribe.com/prenet</div></div>
+<div id="avw"><svg id="orb" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="none" stroke="rgba(143,193,255,.30)" stroke-width=".22"/><g id="arcs"><circle cx="50" cy="50" r="49" fill="none" stroke="#ffd955" stroke-width=".55" stroke-linecap="round" stroke-dasharray="26 128"/></g></svg>
+  <div id="avc"><img id="av" src="av/f00000.jpg" alt="">
+  <div id="endov"><div class="l1 A gold">Let's Get This Crypto! <span class="e">💪</span></div><div class="l2">MTG 👑 <i class="bar" style="display:inline-block;width:3px;height:34px;background:rgba(255,255,255,.7);margin:0 6px;vertical-align:-6px"></i> Your Digital Architect</div></div>
+  </div>
+  <div id="tag"><img src="mtg-tribe-logo.webp" alt=""><span>MTG 👑 <i class="bar"></i> Your Digital Architect</span></div>
+</div>
+<div id="cap"></div>
+<div id="gz">
+  <!-- 1 hook (frame 0 shows it all: the preview): 150,000+ in 30 days, still in prelaunch; little people walk in and cheer -->
+  <div class="sc" id="s1">
+    <div class="ctr A gold" id="hn">150,000+</div>
+    <div class="ctr" id="hd">In Just <span class="gold">30 Days</span></div>
+    <div class="crowd" id="cr1"></div>
+    <div id="hp">Still In Prelaunch <span class="e">🚀</span></div>
+  </div>
+  <!-- 2 the latest news -->
+  <div class="sc" id="s2">
+    <div id="nw">📰</div>
+    <div class="ctr A" id="m1" style="top:210px;font-size:84px">The Latest</div>
+    <div class="ctr A" id="m2" style="top:304px;font-size:130px"><span class="gold">PRENET News</span></div>
+  </div>
+  <!-- 3 the numbers: the counter climbs to 150,000+, people pop up around the turning globe -->
+  <div class="sc" id="s3">
+    <div class="ctr A gold" id="n1" style="top:0;font-size:156px">150,000+</div>
+    <div class="ctr" id="n2" style="top:164px;font:400 52px 'Anton';text-transform:uppercase;letter-spacing:1px">Members <span class="e">🎉</span></div>
+    <div id="gr"></div><div id="gl">🌍</div>
+    <div class="crowd" id="cr3"></div>
+    <div id="nc"><span class="e">🌍</span><span id="ncn">235</span> countries and territories</div>
+    <div id="stamp">Month 1 <span class="e">🗓️</span></div>
+  </div>
+  <!-- 4 the final phase: the bar fills, a runner reaches the final stretch -->
+  <div class="sc" id="s4">
+    <div class="ctr A" id="b0" style="top:0;font-size:84px">The Big One <span class="e">👀</span></div>
+    <div class="ctr" id="b1" style="top:110px;font:800 40px 'Man';color:#cfe0ff">PRENET says it is now entering</div>
+    <div id="trk"><div id="fill"></div><div class="tl">Prelaunch</div></div>
+    <div id="fz"></div><div id="lch">🚀</div>
+    <div class="crowd" id="cr4"></div>
+    <div class="ctr A" id="b2" style="top:370px;font-size:96px"><span class="gold">The Final Phase</span> <span class="e">🔥</span></div>
+    <div id="src">Source: PRENET's announcement</div>
+  </div>
+  <!-- 5 prelaunch means the doors are open: the door swings open, people walk in -->
+  <div class="sc" id="s5">
+    <div class="ctr A gold" id="d0" style="top:0;font-size:70px">The Doors Are Open</div>
+    <div id="door"><div id="leaf"><b></b></div></div>
+    <div id="floor"></div>
+    <div class="crowd" id="cr5"></div>
+    <div class="mc" id="d1" style="left:20px;top:460px"><span class="e">🧩</span>Projects Start Later</div>
+    <div class="mc gr" id="d2" style="left:500px;top:460px"><span class="tk">✓</span>Free To Register</div>
+  </div>
+  <!-- 6 everyone who joins after you is placed after you: they walk in and line up behind YOU -->
+  <div class="sc" id="s6">
+    <div class="ctr A" id="q0" style="top:0;font-size:70px">Everyone Who Joins After You</div>
+    <div class="ctr A gold" id="q1" style="top:84px;font-size:76px">Is Placed After You</div>
+    <div id="lineb"></div><div id="you">YOU</div>
+    <div class="crowd" id="cr6"></div>
+  </div>
+  <!-- 7 more is coming: personalised videos shared with your contacts, a Christmas video in several languages -->
+  <div class="sc" id="s7">
+    <div class="ctr A" id="c0" style="top:0;font-size:70px">More Is Coming <span class="e">🎬</span></div>
+    <div id="ph"><div id="scr">
+      <div class="scv" id="sv1"><img src="prenet-logo.webp" alt=""><div class="play"></div><div id="ntag">Explained Simply</div></div>
+      <div class="scv" id="sv2" style="opacity:0"><div style="font:110px/1 'Noto Color Emoji'">🎄</div><div style="font:400 34px 'Anton';text-transform:uppercase;letter-spacing:1px;text-align:center;line-height:1.1">Christmas<br><span class="gold">Video</span></div></div>
+    </div></div>
+    <div class="crowd" id="cr7"></div>
+    <div class="fc" id="fc0"></div><div class="fc" id="fc1"></div><div class="fc" id="fc2"></div>
+    <div class="bub" id="lg0" style="left:330px;top:96px">Merry Christmas</div>
+    <div class="bub r" id="lg1" style="left:580px;top:152px">Feliz Navidad</div>
+    <div class="bub" id="lg2" style="left:340px;top:208px">Joyeux Noël</div>
+    <div class="bub r" id="lg3" style="left:540px;top:264px">Frohe Weihnachten</div>
+    <div class="mc" id="cc1" style="left:320px;top:470px"><span class="e">✏️</span>Personalize And Share</div>
+    <div class="mc" id="cc2" style="left:320px;top:470px"><span class="e">🌐</span>In Several Languages</div>
+  </div>
+  <!-- 8 the gift: the box shakes, opens, your free place rises out -->
+  <div class="sc" id="s8">
+    <div class="ctr A" id="g0" style="top:0;font-size:70px">This Festive Season <span class="e">🎄</span></div>
+    <div id="gb"><div id="gbody"></div><div id="glid"></div></div>
+    <canvas id="conf" width="900" height="560"></canvas>
+    <div id="tkt"><span class="e">🎟️</span>Your Free Place</div>
+    <div class="mc gr" id="g1" style="left:50%;top:470px"><span class="tk">✓</span>Costs Nothing</div>
+    <div class="crowd" id="cr8"></div>
+  </div>
+  <!-- 9 honest -->
+  <div class="sc" id="s9">
+    <div class="np" id="h_1" style="left:30px;top:20px"><span class="x">✕</span>No Pressure</div>
+    <div class="np" id="h_2" style="left:460px;top:20px"><span class="x">✕</span>No Promises</div>
+    <div class="ctr A" id="lf" style="top:190px"><span class="gold">Learn First,</span><br>Then Decide <span class="e">🧠</span></div>
+  </div>
+  <!-- 10 claim -->
+  <div class="sc" id="s10">
+    <div class="ulbl gold" style="top:36px;font-size:62px">Step 1: Claim Your Free Place</div>
+    <div class="url g" id="u1" style="top:150px"><span><span id="u1a">mtgtribe</span><span id="u1b">.com</span><span id="u1c">/prenet</span></span></div>
+    <div class="fact" id="f1" style="top:330px"><span class="tk">✓</span>Free registration</div>
+    <div class="fact" id="f2" style="top:400px"><span class="tk">✓</span>Takes about 2 minutes</div>
+    <div class="fact" id="f3" style="top:470px"><span class="tk">✓</span>Your place counts once you register</div>
+  </div>
+  <!-- 11 the group -->
+  <div class="sc" id="s11">
+    <div class="ulbl" style="top:20px">Step 2: Join My <span style="color:#3fe28a">WhatsApp</span> Group</div>
+    <div class="url w" id="u2" style="top:120px"><svg viewBox="0 0 24 24" fill="#fff"><path id="wa1" d=""/></svg><span><span id="u2a">mtgtribe.com</span><span id="u2b">/group</span></span></div>
+    <div class="wchip" id="w1" style="left:50%;top:300px"><span class="e">🎥</span>Daily Zoom presentations</div>
+    <div class="wchip" id="w2" style="left:50%;top:410px"><span class="e">📣</span>PRENET updates</div>
+  </div>
+  <!-- 12 both addresses to the last frame -->
+  <div class="sc" id="s12">
+    <div class="e2" style="top:6px"><span class="num" style="background:#ffd955">1</span><span class="t">Claim your free place</span></div>
+    <div class="url g" id="e1" style="top:60px"><span>mtgtribe.com/prenet</span></div>
+    <div class="e2" style="top:262px"><span class="num" style="background:#3fe28a">2</span><span class="t">Join the group for the Zoom link</span></div>
+    <div class="url w" id="e2u" style="top:316px;font-size:56px;padding:20px 40px"><svg viewBox="0 0 24 24" fill="#fff"><path id="wa2" d=""/></svg><span>mtgtribe.com/group</span></div>
+    <div id="edc"><span class="e">🔥</span>Final phase. Don't watch from outside.</div>
+  </div>
+</div>
+<script src="timeline.js"></script>
+<script>
+(function () {
+const L = new URLSearchParams(location.search).get('L') || 'v';
+document.body.className = L;
+const WW = L === 'h' ? 1920 : 1080, HH = L === 'v' ? 1920 : (L === 'f' ? 1350 : 1080);
+const C = TL.cue, FPS = TL.fps;
+const $ = id => document.getElementById(id);
+// WhatsApp mark (simple-icons, CC0)
+const WA = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z';
+$('wa1').setAttribute('d', WA); $('wa2').setAttribute('d', WA);
+// background network: slow drifting dots, a function of time
+const cv = $('net'); cv.width = WW; cv.height = HH; const cx2 = cv.getContext('2d');
+const pts = []; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 70; i++) pts.push({ x: rnd() * WW, y: rnd() * HH, vx: (rnd() - .5) * 14, vy: (rnd() - .5) * 14, r: 1 + rnd() * 2.4 });
+function net(t) {
+  cx2.clearRect(0, 0, WW, HH);
+  const P = pts.map(p => ({ x: ((p.x + p.vx * t) % WW + WW) % WW, y: ((p.y + p.vy * t) % HH + HH) % HH, r: p.r }));
+  cx2.lineWidth = 1;
+  for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const d = Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y); if (d < 190) { cx2.strokeStyle = `rgba(143,193,255,${(0.16 * (1 - d / 190)).toFixed(3)})`; cx2.beginPath(); cx2.moveTo(P[i].x, P[i].y); cx2.lineTo(P[j].x, P[j].y); cx2.stroke(); } }
+  P.forEach(p => { cx2.fillStyle = 'rgba(255,217,85,.55)'; cx2.beginPath(); cx2.arc(p.x, p.y, p.r, 0, 7); cx2.fill(); });
+  // soft snowfall while he talks about the Christmas video and the festive gift
+  const k = Math.max(0, Math.min(1, (t - (C.christmas - 0.6)) / 0.8)) * (1 - Math.max(0, Math.min(1, (t - (C.giftOut - 0.6)) / 0.8)));
+  if (k > 0) flakes.forEach(f => { const y = ((f.y + f.v * t) % (HH + 40)) - 20, x = f.x + 26 * Math.sin(t * f.w + f.p);
+    cx2.fillStyle = `rgba(255,255,255,${(f.a * k).toFixed(3)})`; cx2.beginPath(); cx2.arc(x, y, f.r, 0, 7); cx2.fill(); });
+}
+const flakes = []; for (let i = 0; i < 90; i++) flakes.push({ x: rnd() * WW, y: rnd() * HH, v: 40 + rnd() * 70, w: 0.6 + rnd() * 1.2, p: rnd() * 6.3, r: 2 + rnd() * 4, a: 0.35 + rnd() * 0.45 });
+// layout of the graphics box
+const gz = $('gz');
+if (L === 'v') { const s = Math.min(880 / 900, 540 / 560); gz.style.left = (520 - 450 * s) + 'px'; gz.style.top = '1112px'; gz.style.transform = `scale(${s})`; }
+else if (L === 'f') { const s = Math.min(900 / 900, 600 / 560) * .98; gz.style.left = (540 - 450 * s) + 'px'; gz.style.top = '712px'; gz.style.transform = `scale(${s})`; }
+else { const s = Math.min(860 / 900, 700 / 560); gz.style.left = (1000 + (860 - 900 * s) / 2) + 'px'; gz.style.top = (140 + (700 - 560 * s) / 2) + 'px'; gz.style.transform = `scale(${s})`; }
+// motion helpers
+const cl = x => Math.max(0, Math.min(1, x));
+const eo = x => 1 - Math.pow(1 - cl(x), 3);
+const back = x => { x = cl(x); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function pop(t, t0, d = 0.38) { const q = (t - t0) / d; return { o: cl(q * 2), s: q <= 0 ? 0.6 : 0.6 + 0.4 * back(q) }; }
+function win(t, a, b, fi = 0.3, fo = 0.3) { return cl((t - a) / fi) * (1 - cl((t - (b - fo)) / fo)); }
+function css(el, o, extra) { el.style.opacity = o; if (extra !== undefined) el.style.transform = extra; }
+// captions
+const cap = $('cap'); let capI = -1;
+function captions(t) {
+  let i = TL.caps.findIndex(c => t >= c.t0 && t < c.t1);
+  if (t >= C.url3 - 0.05) i = -1;                              // the closing line keeps its caption; the end card carries the addresses
+  if (i !== capI) { capI = i; cap.innerHTML = i < 0 ? '' : TL.caps[i].w.map(w => `<span class="${w.url ? 'u' : (w.k ? 'k' : '')}">${w.w}</span>`).join(''); cap.classList.toggle('sm', i >= 0 && TL.caps[i].w.map(w => w.w).join(' ').length > 23); }
+  if (i < 0) return;
+  [...cap.children].forEach((sp, j) => { const w = TL.caps[i].w[j]; const q = (t - w.a) / 0.18; sp.style.opacity = t < w.a - 0.02 ? 0.28 : 1; sp.style.transform = `scale(${q > 0 && q < 1 ? 1 + 0.07 * Math.sin(q * Math.PI) : 1})`; });
+}
+// little people (living characters, MTG 18 Dec 2026): they walk in with a bob and a lean, hop when they arrive, a sparkle over the head
+const TONES = ['🏻', '🏼', '🏽', '🏾', '🏿'], ZW = '\u200d';
+const tone = i => TONES[(i * 3 + 2) % 5];
+const WALK = (i, run) => (run ? '🏃' : '🚶') + tone(i) + (i % 2 ? ZW + '♀️' : '');
+const STAND = i => '🧍' + tone(i) + (i % 2 ? ZW + '♀️' : '');
+const DANCE = i => (i % 2 ? '💃' : '🕺') + tone(i);
+const PEOPLE = [];
+function mk(host, o) { const el = document.createElement('span'); el.className = 'pp'; el.innerHTML = '<b></b><i>✨</i>'; el.style.fontSize = (o.size || 60) + 'px';
+  $(host).appendChild(el); Object.assign(o, { el, b: el.firstChild, sp: el.lastChild, cur: '' }); PEOPLE.push(o); return o; }
+const hop1 = a => a >= 0 && a < 0.62 ? 26 * Math.abs(Math.sin(a / 0.31 * Math.PI)) : 0;      // two happy hops
+function drawP(o, t, fin) {
+  const size = o.size || 60, dir = o.x1 >= o.x0 ? 1 : -1, face = dir > 0 ? -1 : 1;        // Noto's walkers face left: mirror them to walk right
+  const q = fin ? 9 : (t - o.t0) / o.d;
+  let x, y = o.y, rot = 0, sx = 1, sy = 1, op = 1, emo = o.w, sp = 0;
+  if (q < 0 || (o.until && t > o.until)) { o.el.style.opacity = 0; return; }
+  if (q < 1) { x = o.x0 + (o.x1 - o.x0) * q; const ph = (t - o.t0) * (o.run ? 3.2 : 2.4);
+    y -= (o.run ? 12 : 8) * Math.abs(Math.sin(ph * Math.PI)); rot = (o.run ? 8 : 4) * dir + 2 * Math.sin(ph * Math.PI * 2); sx = face; op = cl(q * 6); }
+  else { const a = fin ? 3 : t - o.t0 - o.d; x = o.x1;
+    if (o.enter) { const e = cl(a / 0.45); op = 1 - e; sx = face * (1 - 0.4 * e); sy = 1 - 0.4 * e; y -= 16 * e; }       // walks in through the door
+    else { emo = o.s || o.w; sx = o.s ? 1 : face;
+      let h = hop1(a), s0 = a; (o.ev || []).forEach(ev => { if (t >= ev && t - ev < 0.62) { h = Math.max(h, hop1(t - ev)); s0 = Math.min(s0, t - ev); } });
+      if (!fin) h = Math.max(h, 12 * Math.pow(Math.max(0, Math.sin((a * 0.6 + (o.ph || 0)) * Math.PI * 2)), 14));    // a little excited bounce now and then
+      y -= h; const land = s0 < 0.62 ? Math.pow(Math.cos(s0 / 0.31 * Math.PI), 10) : 0; sy = 1 - 0.08 * land; sx *= 1 + 0.05 * land;
+      if (o.pop && a < 0.25 && !fin) { const k = 0.3 + 0.7 * back(a / 0.25); sx *= k; sy *= k; }
+      if (o.sway) rot = 7 * Math.sin(t * 4 + (o.ph || 0) * 6);
+      sp = !fin && s0 < 0.6 ? 1 - s0 / 0.6 : 0; } }
+  if (o.cur !== emo) { o.cur = emo; o.b.textContent = emo; }
+  o.el.style.opacity = op * (o.op === undefined ? 1 : o.op);
+  o.el.style.transform = `translate(${(x - size / 2).toFixed(1)}px,${(y - size).toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
+  o.sp.style.opacity = sp.toFixed(3); o.sp.style.transform = `translateY(${(-16 * (1 - sp)).toFixed(1)}px) scale(${(0.6 + 0.7 * (1 - sp)).toFixed(2)})`;
+}
+// 1 hook: a crowd walks in from both sides (back row smaller), they stand, some dance
+const H1 = [];
+for (let i = 0; i < 9; i++) { const x1 = 95 + i * 89, left = i < 4.5; H1.push(mk('cr1', { w: WALK(i + 3), s: i % 3 === 1 ? DANCE(i + 3) : STAND(i + 3), sway: i % 3 === 1, size: 50, op: 0.78, y: 396,
+  x0: left ? -60 - i * 20 : 960 + (8 - i) * 20, x1, t0: 0.5 + (left ? (4 - i) : (i - 4)) * 0.16, d: 1.5, ph: i * 0.37 })); }
+for (let i = 0; i < 8; i++) { const x1 = 115 + i * 96, left = i < 4; H1.push(mk('cr1', { w: WALK(i, i % 4 === 0), run: i % 4 === 0, s: i % 3 === 0 ? DANCE(i) : STAND(i), sway: i % 3 === 0, size: 72, y: 440,
+  x0: left ? -80 - i * 30 : 980 + (7 - i) * 30, x1, t0: 0.35 + (left ? (3 - i) : (i - 4)) * 0.2, d: 1.7, ph: i * 0.29, ev: [C.days - 0.1] })); }
+// 3 the numbers: people pop up around the globe as the counter climbs
+const N3 = [[175, 352, 60], [265, 360, 60], [345, 366, 60], [560, 366, 60], [640, 360, 60], [728, 352, 60], [215, 318, 44], [300, 312, 44], [605, 312, 44], [692, 318, 44]];
+N3.forEach(([x, y, sz], i) => mk('cr3', { w: STAND(i + 1), s: i === 2 || i === 7 ? DANCE(i) : STAND(i + 1), sway: i === 2 || i === 7, size: sz, op: sz < 50 ? 0.8 : 1, y, x0: x, x1: x,
+  t0: C.thousand2 + 0.15 + [0, 6, 2, 8, 4, 1, 7, 3, 9, 5][i] * 0.27, d: 0.01, pop: 1, ph: i * 0.31 }));
+// 4 the final phase: a runner on the bar reaches the final stretch, then cheers
+const R4 = mk('cr4', { w: WALK(2, true), run: 1, s: DANCE(1), sway: 1, size: 74, y: 250, x0: 70, x1: 715, t0: C.says - 0.1, d: C.finalw - C.says + 0.15 });
+// 5 the doors: they walk in through the open door
+const D5 = []; for (let i = 0; i < 6; i++) { const left = i % 2 === 0; D5.push(mk('cr5', { w: WALK(i + 1, i === 3), run: i === 3, size: 74, y: 420, x0: left ? -70 : 970, x1: 450, enter: 1,
+  t0: C.openw + 0.05 + i * 0.3, d: 1.35 })); }
+// 6 everyone who joins after you is placed after you: they walk in and line up behind YOU
+const L6 = []; for (let i = 0; i < 8; i++) L6.push(mk('cr6', { w: WALK(i + 2, i % 3 === 2), run: i % 3 === 2, s: STAND(i + 2), size: 72, y: 318, x0: 960 + i * 24, x1: 222 + i * 80,
+  t0: C.everyone + 0.15 + i * 0.13, d: 0.95 + i * 0.03, ph: i * 0.23 }));
+// 7 more is coming: three friends walk in, each receives the shared video and hops; the languages pop over them at Christmas
+const P7 = [440, 610, 780].map((x, i) => mk('cr7', { w: WALK(i + 4), s: STAND(i + 4), size: 86, y: 446, x0: 960 + i * 60, x1: x, t0: C.videos + 0.2 + i * 0.25, d: 1.3, ph: i * 0.4,
+  ev: [C.share + 0.55 + i * 0.18, [C.christmas + 0.25, C.christmas + 0.6, C.languages - 0.15][i]] }));
+// 8 the gift: two friends wait by the box and celebrate when it opens
+const G8 = [mk('cr8', { w: WALK(5), s: STAND(5), size: 84, y: 450, x0: -70, x1: 190, t0: C.festive, d: 1.2, ev: [C.freeg - 0.05], ph: 0.2 }),
+            mk('cr8', { w: WALK(6), s: DANCE(6), sway: 1, size: 84, y: 450, x0: 970, x1: 710, t0: C.festive + 0.3, d: 1.2, ev: [C.freeg + 0.05], ph: 0.6 })];
+// confetti for the gift (deterministic)
+const cf = $('conf').getContext('2d'); const CONF = []; for (let i = 0; i < 70; i++) { const a = -Math.PI / 2 + (rnd() - 0.5) * 2.4, v = 380 + rnd() * 420;
+  CONF.push({ vx: Math.cos(a) * v, vy: Math.sin(a) * v, c: ['#ffd955', '#ff5a4f', '#4fc3ff', '#1fd17a', '#ff9a2e', '#ffffff'][i % 6], s: 6 + rnd() * 8, r: rnd() * 6, w: 4 + rnd() * 8 }); }
+function confetti(t) { cf.clearRect(0, 0, 900, 560); const a = t - (C.freeg - 0.05); if (a < 0 || a > 2.2) return;
+  CONF.forEach(p => { const x = 450 + p.vx * a, y = 300 + p.vy * a + 520 * a * a; cf.save(); cf.globalAlpha = Math.max(0, 1 - a / 2.2); cf.translate(x, y); cf.rotate(p.r + p.w * a);
+    cf.fillStyle = p.c; cf.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cf.restore(); }); }
+// the avatar frames
+const av = $('av'); let avF = -1; const AVN = TL.avn || 1;
+window.R = function (t) {
+  net(t);
+  const f = Math.max(0, Math.min(AVN - 1, Math.round((t - TL.lead) * FPS)));
+  if (f !== avF) { avF = f; av.src = `av/f${String(f).padStart(5, '0')}.jpg`; }
+  // header pill rests while the big addresses are on
+  $('hpill').style.opacity = t < C.cta10 - 0.2 ? 1 : 0;
+  css($('tag'), win(t, 0.4, C.meOut + 0.4, 0.35, 0.35));
+  const eo1 = cl((t - (C.endVo + 0.25)) / 0.5); css($('endov'), eo1);
+  $('arcs').setAttribute('transform', `rotate(${(-90 + t * 14).toFixed(2)} 50 50)`);
+  captions(t);
+  const f0 = t < 0.05, X = 'translateX(-50%) ';
+  const show = (id, t0, d = 0.42, tx = X) => { const p = pop(t, t0, d); css($(id), p.o, tx + `scale(${p.s})`); };
+  // 1 hook (frame 0 shows it all: the preview); the counter climbs as he says the number
+  css($('s1'), f0 ? 1 : win(t, -1, C.hookOut + 0.3));
+  H1.forEach(o => drawP(o, t, f0));
+  if (f0) { $('hn').textContent = '150,000+'; css($('hn'), 1, 'scale(1)'); css($('hd'), 1, 'scale(1)'); css($('hp'), 1, X + 'rotate(-2deg) scale(1)'); }
+  else { const q = eo((t - 0.3) / (C.thousand + 0.45 - 0.3)); $('hn').textContent = q >= 1 ? '150,000+' : (Math.round(150000 * q / 1000) * 1000).toLocaleString('en-US');
+    css($('hn'), 1, `scale(${1 + 0.07 * Math.exp(-Math.pow((t - C.thousand - 0.5) * 5, 2))})`);
+    const hd = pop(t, C.days - 0.75, 0.42); css($('hd'), hd.o, `scale(${hd.s})`);
+    const hp = pop(t, C.launched - 0.3, 0.45); css($('hp'), hp.o, X + `rotate(-2deg) scale(${hp.s * (1 + 0.03 * Math.sin(t * 6))})`); }
+  // 2 the latest news: the paper spins in
+  css($('s2'), win(t, C.me0 + 1.2, C.meOut + 0.3));
+  const nq = cl((t - (C.latest - 1.0)) / 0.9); css($('nw'), cl(nq * 4), `rotate(${(720 * (1 - eo(nq))).toFixed(1)}deg) scale(${(0.15 + 0.85 * eo(nq)) * (1 + 0.06 * Math.exp(-Math.pow((t - C.latest + 0.05) * 6, 2)))})`);
+  const m1 = pop(t, C.latest - 0.1, 0.4); css($('m1'), m1.o, `scale(${m1.s})`);
+  const m2 = pop(t, C.news - 0.1, 0.45); css($('m2'), m2.o, `scale(${m2.s})`);
+  // 3 the numbers
+  css($('s3'), win(t, C.num0 - 0.15, C.numOut + 0.3));
+  const cq = eo((t - (C.one2 - 0.1)) / (C.thousand2 + 0.4 - C.one2)); $('n1').textContent = cq >= 1 ? '150,000+' : (Math.round(150000 * cq / 1000) * 1000).toLocaleString('en-US');
+  css($('n1'), cl((t - (C.one2 - 0.15)) / 0.25), `scale(${1 + 0.08 * Math.exp(-Math.pow((t - C.thousand2 - 0.45) * 5, 2))})`);
+  const n2 = pop(t, C.members - 0.1, 0.4); css($('n2'), n2.o, `scale(${n2.s})`);
+  const gq = pop(t, C.num0 + 0.2, 0.5); css($('gl'), gq.o, `scale(${gq.s})`); $('gl').textContent = ['🌍', '🌎', '🌏'][Math.floor(t / 0.45) % 3]; css($('gr'), gq.o);
+  N3.forEach((_, i) => drawP(PEOPLE[H1.length + i], t, false));
+  show('nc', C.two - 0.25); const kq = eo((t - (C.two - 0.15)) / (C.countries - C.two + 0.3)); $('ncn').textContent = Math.round(235 * kq);
+  const st = cl((t - (C.month - 0.3)) / 0.28); css($('stamp'), st > 0 ? 1 : 0, `rotate(-9deg) scale(${(2.2 - 1.2 * eo(st)).toFixed(3)})`);
+  // 4 the final phase
+  css($('s4'), win(t, C.final0 - 0.15, C.finalOut + 0.3));
+  const b0 = pop(t, C.big - 0.25, 0.42); css($('b0'), b0.o, `scale(${b0.s})`);
+  const b1 = pop(t, C.says - 0.35, 0.4); css($('b1'), b1.o, `scale(${b1.s})`);
+  css($('trk'), cl((t - (C.says - 0.4)) / 0.3)); $('fill').style.transform = `scaleX(${(0.03 + 0.8 * eo((t - C.says + 0.1) / (C.finalw - C.says + 0.15))).toFixed(4)})`;
+  const fz = cl((t - (C.finalw - 0.1)) / 0.3); css($('fz'), fz * (0.75 + 0.25 * Math.sin(t * 7)));
+  css($('lch'), cl((t - (C.says - 0.3)) / 0.3), `translateY(${(-4 * Math.abs(Math.sin(t * 3))).toFixed(1)}px)`);
+  drawP(R4, t, false);
+  const b2 = pop(t, C.phase - 0.1, 0.45); css($('b2'), b2.o, `scale(${b2.s})`); css($('src'), cl((t - C.phase) / 0.4) * 0.9);
+  // 5 the doors open, people walk in
+  css($('s5'), win(t, C.mean0 - 0.15, C.everyone - 0.1, 0.3, 0.3));
+  const d0 = pop(t, C.doors - 0.35, 0.42); css($('d0'), d0.o, `scale(${d0.s})`);
+  css($('door'), cl((t - (C.mean0 - 0.1)) / 0.3)); $('leaf').style.transform = `perspective(900px) rotateY(${(-80 * eo((t - C.doors) / 0.7)).toFixed(2)}deg)`;
+  show('d1', C.projects - 0.2, 0.42, ''); show('d2', C.regw - 0.15, 0.42, ''); D5.forEach(o => drawP(o, t, false));
+  // 6 the line behind YOU
+  css($('s6'), win(t, C.everyone - 0.2, C.meanOut + 0.3));
+  const q0 = pop(t, C.everyone - 0.15, 0.42); css($('q0'), q0.o, `scale(${q0.s})`);
+  const q1 = pop(t, C.placed - 0.2, 0.42); css($('q1'), q1.o, `scale(${q1.s})`);
+  const yu = pop(t, C.everyone, 0.42); css($('you'), yu.o, `scale(${yu.s * (1 + 0.05 * Math.exp(-Math.pow((t - C.after - 0.1) * 5, 2)))})`);
+  $('lineb').style.transform = `scaleX(${eo((t - C.everyone - 0.1) / 1.2)})`; L6.forEach(o => drawP(o, t, false));
+  // 7 more is coming
+  css($('s7'), win(t, C.coming0 - 0.15, C.comingOut + 0.3));
+  const c0 = pop(t, C.coming - 0.35, 0.42); css($('c0'), c0.o, `scale(${c0.s})`);
+  const pq = pop(t, C.videos - 0.2, 0.45); css($('ph'), pq.o, `scale(${pq.s})`);
+  const xm = cl((t - (C.christmas - 0.35)) / 0.35); css($('sv1'), 1 - xm); css($('sv2'), xm, `scale(${0.8 + 0.2 * back(xm)})`);
+  const nt = $('ntag'), named = t >= C.personalize - 0.05; if (nt.dataset.n !== String(named)) { nt.dataset.n = named; nt.innerHTML = named ? '<span class="e">✏️</span> Your Name' : 'Explained Simply'; }
+  nt.style.background = named ? 'rgba(255,217,85,.95)' : 'rgba(255,255,255,.12)'; nt.style.color = named ? '#1b1300' : '#fff';
+  nt.style.transform = `scale(${1 + 0.12 * Math.exp(-Math.pow((t - C.personalize - 0.1) * 6, 2))})`;
+  [0, 1, 2].forEach(i => { const t0 = C.share + 0.05 + i * 0.18, a = (t - t0) / 0.55, el = $('fc' + i), x1 = [440, 610, 780][i] - 30, y1 = 330;
+    if (a < 0 || a > 1.15) { el.style.opacity = 0; return; } const e = eo(Math.min(a, 1)); const x = 128 + (x1 - 128) * e, y = 280 + (y1 - 280) * e - 120 * Math.sin(Math.PI * Math.min(a, 1));
+    el.style.opacity = a > 1 ? 1 - (a - 1) / 0.15 : 1; el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(-20 + 20 * e).toFixed(1)}deg)`; });
+  P7.forEach(o => drawP(o, t, false));
+  [C.christmas + 0.2, C.christmas + 0.55, C.languages - 0.2, C.languages + 0.15].forEach((t0, i) => { const p = pop(t, t0, 0.4); css($('lg' + i), p.o, `scale(${p.s})`); });
+  const cc = cl((t - (C.languages - 0.45)) / 0.25); const c1 = pop(t, C.personalize - 0.1, 0.42); css($('cc1'), c1.o * (1 - cc), `scale(${c1.s})`); css($('cc2'), cc, `scale(${0.7 + 0.3 * back(cc)})`);
+  // 8 the gift: it shakes, the lid flies, your free place rises out
+  css($('s8'), win(t, C.gift0 - 0.15, C.giftOut + 0.3));
+  const g0 = pop(t, C.festive - 0.35, 0.42); css($('g0'), g0.o, `scale(${g0.s})`);
+  const gbq = pop(t, C.festive + 0.25, 0.45); const sh = t > C.gift - 0.05 && t < C.gift + 0.65 ? 7 * Math.sin((t - C.gift) * 40) * (1 - (t - C.gift) / 0.7) : 0;
+  css($('gb'), gbq.o, `rotate(${sh.toFixed(2)}deg) scale(${gbq.s})`);
+  const lq = cl((t - (C.freeg - 0.15)) / 0.5); css($('glid'), 1 - cl((lq - 0.45) / 0.4), `translate(${(-330 * eo(lq)).toFixed(1)}px,${(-110 * Math.sin(Math.PI * lq * 0.8)).toFixed(1)}px) rotate(${(-75 * lq).toFixed(1)}deg)`);
+  const tq = cl((t - (C.freeg - 0.05)) / 0.6); css($('tkt'), cl(tq * 3), X + `translateY(${(110 * (1 - eo(tq))).toFixed(1)}px) scale(${(0.5 + 0.5 * back(tq)) * (1 + 0.03 * Math.sin(t * 5) * (tq >= 1))})`);
+  confetti(t);
+  show('g1', C.nothing - 0.25); G8.forEach(o => drawP(o, t, false));
+  // 9 honest
+  css($('s9'), win(t, C.honest0 - 0.15, C.honestOut + 0.3));
+  [['h_1', C.pressure], ['h_2', C.promises]].forEach(([id, t0]) => show(id, t0 - 0.2, 0.4, ''));
+  const lf = pop(t, C.learnw - 0.15, 0.45); css($('lf'), lf.o, `scale(${lf.s})`);
+  // 10 claim: the address lights up as he says it
+  css($('s10'), win(t, C.cta10 - 0.1, C.group0 + 0.2));
+  const u1 = pop(t, C.url1 - 0.1, 0.45); css($('u1'), u1.o, X + `scale(${u1.s})`);
+  const ug = (t0) => t >= t0 ? '1' : '0.45';
+  $('u1a').style.opacity = ug(C.url1 - 0.05); $('u1b').style.opacity = ug(C.url1 + 0.55); $('u1c').style.opacity = ug(C.url1end - 0.55);
+  [['f1', C.url1 + 0.55], ['f2', C.url1 + 0.95], ['f3', C.url1 + 1.35]].forEach(([id, t0]) => { const p = pop(t, t0, 0.35); css($(id), p.o, `translateX(${(1 - eo((t - t0) / 0.35)) * -40}px)`); });
+  // 11 the group
+  css($('s11'), win(t, C.group0 - 0.1, C.cta20 + 0.05, 0.3, 0.25));
+  const u2 = pop(t, C.url2 - 0.1, 0.45); css($('u2'), u2.o, X + `scale(${u2.s})`);
+  $('u2a').style.opacity = ug(C.url2 - 0.05); $('u2b').style.opacity = ug(C.url2 + 1.0);
+  [['w1', C.zl - 0.3], ['w2', C.zl + 0.5]].forEach(([id, t0]) => show(id, t0 - 0.08, 0.4));
+  // 12 both addresses to the last frame
+  css($('s12'), cl((t - (C.cta20 + 0.05)) / 0.35));
+  const e1 = pop(t, C.cta20 + 0.6, 0.45); css($('e1'), e1.o, X + `scale(${e1.s * (1 + 0.04 * Math.sin(cl((t - C.url3) / 0.5) * Math.PI))})`);
+  const e2 = pop(t, C.cta20 + 0.9, 0.45); css($('e2u'), e2.o, X + `scale(${e2.s})`);
+  const ec = pop(t, C.outside - 0.2, 0.42); css($('edc'), ec.o, X + `scale(${ec.s})`);
+};
+document.fonts.ready.then(() => { window.R(0); window.READY = true; });
+})();
+</script>
+</body></html>

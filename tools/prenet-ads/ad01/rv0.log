@@ -1,0 +1,16 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.goto: net::ERR_INVALID_URL at file://./stage/stage.html?L=v
+Call log:
+[2m  - navigating to "file://./stage/stage.html?L=v", waiting until "load"[22m
+
+    at /home/user/mtgtribe/tools/prenet-ads/ad01/render.js:11:11 {
+  log: [
+    '  - navigating to "file://./stage/stage.html?L=v", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v22.23.5

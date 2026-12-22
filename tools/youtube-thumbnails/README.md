@@ -22,3 +22,13 @@ a generic one ("JetUp Global Call": "boring ... you can do 100x better"). Start 
 ## Make one
 Copy a folder, change the words and the visual in thumb.html, then:
 `node tools/youtube-thumbnails/shoot.js tools/youtube-thumbnails/<folder>` (writes thumbnail.jpg and thumbnail-320.png).
+
+## What the free ChatGPT did better (MTG, 1 Dec 2026: the site tour thumbnail, "beating you 10/10")
+
+Same brief, same layout, but it won on impact. Learn from it on every thumbnail and cover:
+- The headline fills the width: heavy italic condensed caps with depth (bevel, shadow), not flat upright text.
+- Cards and their words are bigger and bolder (condensed type, strong contrast), with almost no empty space left.
+- The visual looks real and premium: a glossy phone with a glowing gold rim and an address bar showing the domain.
+- Light does the framing: gold light swooshes and glowing dots, a bigger logo with a bright gold ring.
+- Its phone screen was an invented menu, not his real one: fine on a thumbnail, never inside a tutorial.
+File: `tools/site-tour/cover/chatgpt/`. Before showing MTG a thumbnail, compare it with this one.

@@ -1,0 +1,218 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<style>
+@font-face{font-family:'Anton';src:url(Anton-Regular.ttf)}
+@font-face{font-family:'Pop';font-weight:700;src:url(Poppins-Bold.ttf)}
+@font-face{font-family:'Pop';font-weight:600;src:url(Poppins-SemiBold.ttf)}
+@font-face{font-family:'Mont';font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#020807}
+body{position:relative;color:#fff;font-family:'Pop','Noto Color Emoji',sans-serif}
+.e{font-family:'Noto Color Emoji';font-weight:400}
+#bgb{position:absolute;left:0;top:0;width:108px;height:192px;transform-origin:0 0;transform:scale(10);filter:blur(2.2px) brightness(.42) saturate(1.2)}
+#fw{position:absolute;left:40px;top:142px;width:935px;height:1676px;overflow:hidden;border-radius:0}
+#fr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 55%;filter:brightness(1.16) contrast(1.06) saturate(1.05)}
+#fw:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 60px 30px rgba(2,8,7,.85)}
+#grade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,10,8,.9) 0,rgba(2,10,8,.74) 270px,rgba(2,10,8,.32) 470px,rgba(2,10,8,0) 600px,rgba(2,10,8,0) 1060px,rgba(2,10,8,.5) 1220px,rgba(2,10,8,.82) 1520px,rgba(2,10,8,.92) 1920px)}
+#cut{position:absolute;inset:0;opacity:0;background:radial-gradient(700px 520px at 50% 52%,rgba(64,228,168,.26),transparent 70%),radial-gradient(600px 500px at 50% 80%,rgba(255,213,107,.14),transparent 70%),linear-gradient(180deg,#041a15,#020807)}
+#cut:before{content:'';position:absolute;inset:0;opacity:.09;background-image:linear-gradient(rgba(64,228,168,1) 1px,transparent 1px),linear-gradient(90deg,rgba(64,228,168,1) 1px,transparent 1px);background-size:54px 54px;-webkit-mask-image:radial-gradient(ellipse at 50% 60%,#000 25%,transparent 70%)}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
+#tz{position:absolute;left:0;top:288px;width:1008px;height:176px;perspective:900px}
+#tz .st{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform-origin:50% 50%}
+.l1,.l2,.big{font-family:'Anton','Noto Color Emoji';text-transform:uppercase;white-space:nowrap;line-height:1}
+.l1{font-size:76px;color:#fff;text-shadow:0 6px 22px rgba(0,0,0,.7)}
+.l2{font-size:76px;margin-top:8px}
+.gr{background:linear-gradient(90deg,#40e4a8,#cbfb61 55%,#ffd56b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.l1 m{color:#40e4a8;font-style:normal}
+.big{font-size:150px}
+.sm{font:700 36px 'Pop';color:#cbfb61;letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;text-shadow:0 0 12px #000,0 3px 10px #000}
+.big .e,.l2 .e{-webkit-text-fill-color:initial;display:inline-block;margin-left:14px}
+.big .e{font-size:118px;vertical-align:8px}.l2 .e{font-size:66px;vertical-align:6px}
+#hook{position:absolute;left:0;top:292px;width:1008px;text-align:center}
+#hook div{font-family:'Anton','Noto Color Emoji';text-transform:uppercase;white-space:nowrap;line-height:1.02;text-shadow:0 8px 30px rgba(0,0,0,.75)}
+#hook .h1{font-size:112px;color:#fff}#hook .h1 m{color:#40e4a8;font-style:normal}
+#hook .h2{font-size:108px;color:#fff}#hook .h2 m{color:#ff6b7a;font-style:normal}
+#hook .h3{font-size:108px}#hook .h3 .e{font-size:84px;-webkit-text-fill-color:initial;display:inline-block;margin-left:12px;vertical-align:6px}
+#pillw{position:absolute;left:0;top:0;display:flex;align-items:center;gap:12px;transform-origin:50% 50%}
+#hand{font-size:64px;line-height:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+#pill{position:relative;border-radius:999px;padding:4px;background:linear-gradient(90deg,#40e4a8,#cbfb61 50%,#ffd56b)}
+#pin{position:relative;overflow:hidden;border-radius:999px;background:linear-gradient(180deg,#0b2a24,#04120f);padding:10px 34px 13px;font:700 48px 'Pop';white-space:nowrap}
+#pin i{font-style:normal;color:#cbfb61}
+#shine{position:absolute;top:-20%;bottom:-20%;width:120px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg)}
+#ripple{position:absolute;left:50%;top:50%;border-radius:999px;border:4px solid #cbfb61;opacity:0}
+#cap{position:absolute;left:120px;width:660px;bottom:672px;text-align:center;white-space:nowrap}
+#cap .w{display:inline-block;font:900 78px/1 'Mont';text-transform:uppercase;color:#fff;-webkit-text-stroke:13px #021310;paint-order:stroke fill;text-shadow:0 8px 24px rgba(0,0,0,.7);margin:0 17px;transform-origin:50% 80%}
+#cap .w.k{color:#ffd56b}#cap .w.on{color:#cbfb61}
+#cap .em{display:inline-block;font:400 70px 'Noto Color Emoji';margin-left:-2px;vertical-align:4px}
+#stamp{position:absolute;left:0;top:760px;width:1080px;text-align:center;opacity:0}
+#stamp .s1{display:inline-block;padding:18px 44px;border:12px solid #ff3b4e;border-radius:28px;font:400 190px/0.95 'Anton';color:#ff3b4e;letter-spacing:4px;text-transform:uppercase;background:rgba(20,2,4,.55);box-shadow:0 0 60px rgba(255,59,78,.45);transform:rotate(-8deg)}
+#stamp .s2{margin-top:34px;font:400 104px/1 'Anton','Noto Color Emoji';color:#fff;text-transform:uppercase;text-shadow:0 8px 30px rgba(0,0,0,.8)}
+#stamp .s2 b{font-weight:400;color:#ffd56b}
+#def{position:absolute;left:70px;width:940px;top:1150px;padding:30px 38px 34px;border-radius:36px;background:linear-gradient(180deg,rgba(28,6,9,.94),rgba(12,3,5,.94));border:3px solid rgba(255,59,78,.75);box-shadow:0 0 50px rgba(255,59,78,.35),0 20px 50px rgba(0,0,0,.6);opacity:0}
+#def .w{font:400 76px/1 'Anton';color:#ff6b7a;text-transform:uppercase;letter-spacing:2px}
+#def .w i{font:italic 600 34px 'Pop';color:#ffb3bb;text-transform:none;letter-spacing:0;margin-left:14px}
+#def .d{margin-top:14px;font:600 42px/1.25 'Pop';color:#f3e6e7}
+#kw,#kn{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
+#kw .pre{position:absolute;left:0;width:1080px;top:760px;text-align:center;font:700 54px 'Pop';color:#cbfb61;letter-spacing:8px;text-transform:uppercase}
+.big8{position:absolute;left:0;width:1080px;top:850px;text-align:center;white-space:nowrap}
+.big8 span{display:inline-block;font:400 200px/1 'Anton';text-transform:uppercase;background:linear-gradient(180deg,#fff6d8,#ffd56b 45%,#c98e2a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 12px 30px rgba(0,0,0,.7));transform-origin:50% 60%}
+.big8 span.mint{background:linear-gradient(180deg,#e6fff5,#40e4a8 50%,#18a874);-webkit-background-clip:text;background-clip:text}
+#kw .lit{position:absolute;left:0;width:1080px;top:1110px;text-align:center;font:400 96px 'Anton';color:#fff;letter-spacing:6px;text-transform:uppercase;opacity:0}
+#ring2{position:absolute;left:540px;top:960px;border-radius:50%;border:6px solid rgba(255,213,107,.8);opacity:0}
+#kn .eq{position:absolute;left:0;width:1080px;top:1110px;text-align:center;font:700 64px 'Pop';color:#fff;opacity:0}
+#kn .eq b{display:inline-block;padding:8px 30px;border-radius:999px;margin:0 10px}
+#kn .eq .m1{background:#ffd56b;color:#03110d}#kn .eq .m2{background:#40e4a8;color:#03110d}
+#kn .ul{position:absolute;top:1068px;height:12px;border-radius:6px;background:#40e4a8;box-shadow:0 0 24px #40e4a8;transform-origin:0 50%}
+#tint{position:absolute;inset:0;pointer-events:none;opacity:0}
+#grain{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:.075;mix-blend-mode:overlay;pointer-events:none}
+#end{position:absolute;inset:0;opacity:0}
+#ph{position:absolute;left:158px;top:636px;width:692px;height:1500px;border-radius:92px;padding:5px;background:linear-gradient(145deg,#f3dfa6,#b98d3d 30%,#f6e4b0 52%,#a8792c 78%,#e9cf8e);box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 50px rgba(255,213,107,.28)}
+#ph .bz{position:relative;width:100%;height:100%;border-radius:87px;background:#000;padding:7px}
+#ph .sc{position:relative;width:668px;height:100%;border-radius:80px;overflow:hidden;background:#0b0f10}
+#ph .sbar{position:absolute;left:0;top:0;width:100%;height:88px;display:flex;align-items:center;justify-content:space-between;padding:10px 56px 0 64px;font:700 30px 'Pop';color:#e9eef0}
+#ph .isl{position:absolute;left:50%;top:18px;width:170px;height:46px;margin-left:-85px;border-radius:23px;background:#000;z-index:3}
+#ph .abar{position:absolute;left:0;top:88px;width:100%;height:93px;display:flex;align-items:center;gap:18px;padding:0 26px 10px 26px}
+#ph .url{flex:1;height:70px;border-radius:35px;background:#2a2e33;display:flex;align-items:center;gap:14px;padding:0 26px;font:600 33px 'Pop';color:#eef1f4;letter-spacing:.2px}
+#ph .url svg{flex:none}
+#ph .vp{position:absolute;left:0;top:181px;width:668px;height:1090px;overflow:hidden;background:#04120f}
+#ph .vp img{position:absolute;left:0;top:0;width:668px}
+#ph .hb{position:absolute;left:0;top:0;width:668px;height:122px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#ph .b1,#ph .b2,#ph .b3{position:absolute;width:5px;border-radius:3px;background:#c9a256}
+#ph .b1{left:-5px;top:300px;height:110px}#ph .b2{left:-5px;top:440px;height:110px}#ph .b3{right:-5px;top:370px;height:170px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style></head><body>
+<img id="bgb" alt=""><div id="fw"><img id="fr" alt=""></div><div id="grade"></div>
+<div id="cut"></div><canvas id="gl" width="1080" height="1920"></canvas>
+<div id="stamp"><div class="s1">Scammed</div><div class="s2"><b>A Million</b> Times</div></div>
+<div id="def"><div class="w">Rug Pull<i>(noun)</i></div><div class="d">When the people behind a coin take the money and disappear.</div></div>
+<div id="kw"><div class="pre">It Needs A</div><div class="big8" id="kwb"></div><div class="lit">Literally.</div><div id="ring2"></div></div>
+<div id="kn"><div class="big8" id="knb"></div><div class="ul" id="knul"></div><div class="eq"><b class="m1">MOVE</b> + <b class="m2">MINT</b></div></div>
+<div id="end"><div id="ph"><span class="b1"></span><span class="b2"></span><span class="b3"></span><div class="bz"><div class="sc"><span class="isl"></span><div class="sbar"><span>9:41</span><i><svg width="128" height="26" viewBox="0 0 78 16" fill="#fff"><rect x="0" y="10" width="3.5" height="5" rx="1"/><rect x="5.5" y="7.5" width="3.5" height="7.5" rx="1"/><rect x="11" y="5" width="3.5" height="10" rx="1"/><rect x="16.5" y="2" width="3.5" height="13" rx="1"/><path d="M34 5.2a9 9 0 0 1 12 0l-1.6 1.7a6.6 6.6 0 0 0-8.8 0zM36.6 8a5.2 5.2 0 0 1 6.8 0L40 11.6z"/><rect x="51" y="2.5" width="23" height="11" rx="3" fill="none" stroke="#fff" stroke-width="1.4"/><rect x="53" y="4.5" width="17" height="7" rx="1.6"/><rect x="75" y="6" width="2" height="4" rx="1"/></svg></i></div><div class="abar"><div class="url"><svg width="26" height="30" viewBox="0 0 26 30" fill="none" stroke="#cfd6dc" stroke-width="3"><rect x="3" y="13" width="20" height="15" rx="3"/><path d="M7 13V9a6 6 0 0 1 12 0v4"/></svg>mtgtribe.com/mint</div><svg width="14" height="46" viewBox="0 0 14 46" fill="#cfd6dc"><circle cx="7" cy="8" r="5"/><circle cx="7" cy="23" r="5"/><circle cx="7" cy="38" r="5"/></svg></div><div class="vp"><img id="pc" src="site/content.png" alt=""><div class="hb"></div><img src="site/header.png" alt="" style="width:668px"><img src="site/bottom.png" alt="" style="width:668px"></div></div></div></div>
+</div>
+<div id="tz"></div>
+<div id="hook"><div class="h1">He Got</div><div class="h2"><m>Rug Pulled.</m></div><div class="h3"><span class="gr">So He Built This</span><span class="e">👇</span></div></div>
+<div id="cap"></div>
+<div id="pillw"><span class="e" id="hand">👉</span><div id="pill"><div id="pin">mtgtribe.com<i>/mint</i><span id="shine"></span></div><span id="ripple"></span></div></div>
+<div id="tint"></div><canvas id="grain" width="540" height="960"></canvas><div id="flash"></div>
+<script src="timeline.js"></script>
+<script type="module">
+import { createWorld } from './scene_c5.js';
+const L = window.TL, $ = s => document.querySelector(s);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const eo = x => 1 - Math.pow(1 - cl(x), 3);
+const eio = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eb = x => { x = cl(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+await document.fonts.load('400 40px Anton'); await document.fonts.load('700 40px Pop'); await document.fonts.load('600 40px Pop'); await document.fonts.load('900 40px Mont'); await document.fonts.load('40px "Noto Color Emoji"');
+const world = createWorld($('#gl'));
+const talkEnd = L.segs.length ? L.end - 0.08 : 0;
+function srcFrame(t) {
+  let k = 0; for (let i = 0; i < L.segs.length; i++) if (t >= L.segs[i][0]) k = i;
+  const [o0, a, b, vmin] = L.segs[k]; const s = Math.min(b - 0.001, Math.max(vmin ?? a, a + (t - o0) * L.speed));
+  return Math.floor(s * L.srcfps + 1e-6);
+}
+function fit(el, max) { el.style.transform = ''; const w = el.scrollWidth; if (w > max) el.style.transform = `scale(${(max / w).toFixed(3)})`; }
+// title zone states
+const tzEls = L.tz.map(([t, s]) => { const d = document.createElement('div'); d.className = 'st';
+  if (s.big) d.innerHTML = (s.small ? `<div class="sm">${s.small}</div>` : '') + `<div class="big"><span class="gr">${s.big}</span>${s.e ? `<span class="e">${s.e}</span>` : ''}</div>`;
+  else d.innerHTML = `<div class="l1">${s.l1}</div><div class="l2"><span class="gr">${s.l2}</span>${s.e ? `<span class="e">${s.e}</span>` : ''}</div>`;
+  $('#tz').appendChild(d); d.style.opacity = 0; [...d.children].forEach(c => fit(c, 790)); return { t, d }; });
+[...$('#hook').children].forEach(c => fit(c, 790));
+let lastSrc = '', lastChunk = -1;
+const W8 = 'MOVEMENT'.split(''); $('#kwb').innerHTML = W8.map(ch => `<span>${ch}</span>`).join(''); $('#knb').innerHTML = W8.map(ch => `<span>${ch}</span>`).join('');
+[$('#kwb'), $('#knb')].forEach(el => fit(el, 1000));
+const gc = $('#grain').getContext('2d'), GI = []; for (let k = 0; k < 6; k++) { const im = gc.createImageData(540, 960); for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } GI.push(im); }
+const capEl = $('#cap');
+const BL = [[-1, L.B.rug[1]], L.B.word, L.B.name], B3 = [[-1, L.B.rug[1]]];
+const bEdge = t => { let e = 9; BL.forEach(([a, b]) => { e = Math.min(e, Math.abs(t - a), Math.abs(t - b)); }); return e; };
+const win = (t, [a, b], f = 0.14) => cl((t - a) / f) * (1 - cl((t - b) / f));
+const P = (a, b, q) => [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q];
+window.R = async function (t) {
+  const talking = t < L.end;
+  const n = srcFrame(Math.min(t, L.end - 0.1)); const src = '../card/s' + String(n).padStart(6, '0') + '.jpg';
+  if (src !== lastSrc) { const im = [$('#fr'), $('#bgb')]; im.forEach(i => i.src = src); lastSrc = src; await Promise.all(im.map(i => i.decode().catch(() => {}))); }
+  // founder: a punch in on each cut and on the words that matter, a slow push in between
+  let pk = -1; L.punch.forEach((p, i) => { if (t >= p) pk = i; });
+  const pt = pk >= 0 ? t - L.punch[pk] : t, base = pk % 2 ? 1.055 : 1.0, imp = pk >= 0 ? 0.03 * Math.max(0, 1 - pt / 0.2) : 0;
+  $('#fr').style.transform = `scale(${(base + imp + 0.012 * cl(pt / 3)).toFixed(4)})`;
+  // cutaways: the 3D world takes the stage
+  let cut = 0; BL.forEach(w => { cut = Math.max(cut, win(t, w)); }); let cut3 = 0; B3.forEach(w => { cut3 = Math.max(cut3, win(t, w)); });
+  const endE = eo((t - L.end) / 0.4);
+  $('#cut').style.opacity = Math.max(cut, 0.96 * endE).toFixed(3);
+  const glOn = t < L.B.rug[1] + 0.2;
+  $('#gl').style.opacity = cut3.toFixed(3); if (glOn) world.render(t);
+  // flash on the way into and out of each cutaway
+  const fe = bEdge(t); $('#flash').style.opacity = (fe < 0.1 ? 0.35 * (1 - fe / 0.1) : 0).toFixed(3);
+  // hook (frame 0 is the thumbnail), then it becomes the title
+  const hk = eio((t - L.hookEnd) / 0.42);
+  const hookEl = $('#hook'); hookEl.style.opacity = (1 - cl((t - L.hookEnd) / 0.12)).toFixed(2);
+  hookEl.style.transform = `translateY(${(-30 * hk).toFixed(1)}px) scale(${(1 - 0.35 * hk).toFixed(3)})`;
+  [...hookEl.children].forEach((c, i) => { const bob = t < L.hookEnd ? Math.sin(t * 3 + i) * 3 : 0; c.style.translate = `0 ${bob.toFixed(1)}px`; });
+  // title zone: flips to whatever matters right now
+  let zi = -1; tzEls.forEach((z, i) => { if (t >= z.t) zi = i; });
+  tzEls.forEach((z, i) => { if (i !== zi) { z.d.style.opacity = 0; return; } const d = t - z.t, q = eb(d / 0.3), f = cl(d / 0.12);
+    z.d.style.opacity = f.toFixed(2); z.d.style.transform = `rotateX(${(70 * (1 - eo(d / 0.28))).toFixed(1)}deg) scale(${(0.82 + 0.18 * q).toFixed(3)})`; });
+  // the address: bottom band during the hook, then it rises under the title and stays; the finger never stops pointing
+  const ux = 504, uy = 550, bx = 450, by = 1196, pq = eio((t - L.hookEnd - 0.05) / 0.45);
+  const pw = $('#pillw'); const W = pw.offsetWidth, H = pw.offsetHeight;
+  const cx = bx + (ux - bx) * pq, cy = by + (uy - by) * pq;
+  const tap = t - L.tap, tapIn = tap > -0.3 && tap < 0.3 ? 1 - Math.abs(tap) / 0.3 : 0;
+  const endScale = 1 + 0.08 * endE;
+  pw.style.transform = `translate(${(cx - W / 2).toFixed(1)}px,${(cy - H / 2).toFixed(1)}px) scale(${(endScale - 0.05 * cl(1 - Math.abs(tap) / 0.1)).toFixed(3)})`;
+  const bounce = 15 * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / 0.8));
+  $('#hand').style.transform = `translateX(${(bounce + 20 * tapIn).toFixed(1)}px)`;
+  $('#shine').style.left = (-30 + 140 * cl(((t + 0.3) % 2.4) / 0.7)) + '%';
+  const glow = 0.5 + 0.5 * Math.sin(t * 4.4);
+  $('#pill').style.boxShadow = `0 0 ${(24 + 28 * glow).toFixed(0)}px rgba(203,251,97,${(0.35 + 0.3 * glow).toFixed(2)}),0 12px 30px rgba(0,0,0,.6)`;
+  const rp = $('#ripple'); if (tap >= 0 && tap < 0.6) { const q = tap / 0.6, w = $('#pill').offsetWidth, h = $('#pill').offsetHeight;
+    rp.style.width = w * (1 + .25 * q) + 'px'; rp.style.height = h * (1 + .7 * q) + 'px'; rp.style.marginLeft = -w * (1 + .25 * q) / 2 + 'px'; rp.style.marginTop = -h * (1 + .7 * q) / 2 + 'px'; rp.style.opacity = (1 - q).toFixed(2); } else rp.style.opacity = 0;
+  // kinetic captions: each word lands as it is said
+  let ci = -1; L.chunks.forEach((c, i) => { if (t >= c.t0 - 0.03 && t < c.t1) ci = i; });
+  if (ci !== lastChunk) { capEl.innerHTML = ci < 0 ? '' : L.chunks[ci].w.map(w => `<span class="w${w[3] ? ' k' : ''}">${w[2]}</span>${w[4] ? `<span class="em">${w[4]}</span>` : ''}`).join(''); lastChunk = ci;
+    capEl.style.transform = ''; if (ci >= 0) { const sw = capEl.scrollWidth; capEl.dataset.s = sw > 660 ? (660 / sw).toFixed(3) : '1'; } }
+  if (ci >= 0) { const c = L.chunks[ci], ws = [...capEl.querySelectorAll('.w')], es = [...capEl.querySelectorAll('.em')]; let ei = 0;
+    capEl.style.transform = `scale(${capEl.dataset.s})`; capEl.style.transformOrigin = '50% 100%';
+    ws.forEach((s, j) => { const w = c.w[j], d = t - w[0] + 0.03, on = d >= 0, lit = on && (j === c.w.length - 1 || t < c.w[j + 1][0] - 0.03);
+      s.style.opacity = on ? 1 : 0; s.classList.toggle('on', lit && !w[3]); s.style.transform = on ? `scale(${(0.55 + 0.45 * eb(d / 0.14) + (lit ? 0.06 : 0)).toFixed(3)}) translateY(${lit ? -3 : 0}px)` : 'scale(.5)';
+      if (w[4]) { const e = es[ei++]; const de = d - 0.08; e.style.opacity = de >= 0 ? 1 : 0; e.style.transform = de >= 0 ? `scale(${(0.3 + 0.7 * eb(de / 0.2)).toFixed(3)}) rotate(${(-25 * (1 - eo(de / 0.3))).toFixed(1)}deg)` : 'scale(0)'; } });
+  }
+  // the stamp: SCAMMED slams, then A MILLION TIMES (inside the cold open)
+  const sd = t - L.rug.stamp, md = t - L.rug.million, st = $('#stamp'), ro = L.B.rug[1];
+  st.style.opacity = sd >= 0 && t < ro + 0.1 ? (1 - cl((t - ro + 0.15) / 0.15)).toFixed(2) : 0;
+  st.querySelector('.s1').style.transform = `rotate(-8deg) scale(${sd >= 0 ? (2.2 - 1.2 * eo(sd / 0.14)).toFixed(3) : 2.2})`;
+  const s2 = st.querySelector('.s2'); s2.style.opacity = md >= 0 ? 1 : 0; s2.style.transform = `scale(${md >= 0 ? (0.6 + 0.4 * eb(md / 0.25)).toFixed(3) : 0.6})`;
+  // the rug-pull definition card, like a dictionary entry, while he says "stop rug pulling"
+  const dw = win(t, L.deff, 0.18), de = $('#def'); de.style.opacity = dw.toFixed(3); de.style.transform = `translateY(${(50 * (1 - eo((t - L.deff[0]) / 0.35))).toFixed(1)}px)`;
+  // MOVEMENT: the letters drop in on the word, LITERALLY lands under it
+  const kw = win(t, L.B.word), kwe = $('#kw'); kwe.style.opacity = kw.toFixed(3);
+  if (kw > 0) { [...$('#kwb').children].forEach((sp, i) => { const d = t - L.word.slam - i * 0.035; sp.style.opacity = d >= 0 ? 1 : 0;
+      sp.style.transform = `translateY(${(d >= 0 ? -120 * (1 - eb(d / 0.28)) : -120).toFixed(1)}px) scale(${(d >= 0 ? 1 + 0.25 * Math.max(0, 1 - d / 0.2) : 1).toFixed(3)})`; });
+    const rd = t - L.word.slam - 0.25, rg = $('#ring2'); if (rd >= 0 && rd < 0.8) { const R = 120 + 900 * eo(rd / 0.8); rg.style.width = rg.style.height = 2 * R + 'px'; rg.style.marginLeft = rg.style.marginTop = -R + 'px'; rg.style.opacity = (1 - rd / 0.8).toFixed(2); } else rg.style.opacity = 0;
+    const ld = t - L.word.lit, li = kwe.querySelector('.lit'); li.style.opacity = ld >= 0 ? 1 : 0; li.style.transform = `scale(${ld >= 0 ? (1.8 - 0.8 * eo(ld / 0.16)).toFixed(3) : 1.8})`;
+    kwe.querySelector('.pre').style.opacity = cl((t - L.B.word[0]) / 0.2).toFixed(2); }
+  // MOVEMENT becomes MOVEMINT: the second E turns over into an I, MINT lights up, MOVE + MINT
+  const kn = win(t, L.B.name), kne = $('#kn'); kne.style.opacity = kn.toFixed(3);
+  if (kn > 0) { const sp = [...$('#knb').children], fd = t - L.name.flip;
+    sp.forEach((s1, i) => { s1.style.opacity = 1; s1.style.transform = ''; s1.classList.toggle('mint', i >= 4 && fd >= 0.2); });
+    const e = sp[5], half = cl(fd / 0.18); if (fd < 0) { e.textContent = 'E'; e.style.transform = ''; }
+    else if (fd < 0.18) { e.textContent = 'E'; e.style.transform = `rotateX(${(90 * half).toFixed(1)}deg)`; }
+    else { e.textContent = 'I'; e.style.transform = `rotateX(${(90 * (1 - cl((fd - 0.18) / 0.18))).toFixed(1)}deg) scale(${(1 + 0.2 * Math.max(0, 1 - (fd - 0.18) / 0.3)).toFixed(3)})`; }
+    const box = $('#knb').getBoundingClientRect(), a = sp[4].getBoundingClientRect(), b = sp[7].getBoundingClientRect(), ul = $('#knul');
+    ul.style.left = a.left + 'px'; ul.style.width = (b.right - a.left) + 'px'; ul.style.transform = `scaleX(${cl((fd - 0.3) / 0.3).toFixed(3)})`;
+    const pd = t - L.name.plus, eq = kne.querySelector('.eq'); eq.style.opacity = cl(pd / 0.2).toFixed(2); eq.style.transform = `translateY(${(30 * (1 - eo(pd / 0.3))).toFixed(1)}px)`; }
+  // mood: a red cast while he talks about being scammed, warm gold on "I'm building for someone"
+  const redA = 0.22 * (1 - cl((t - 6.3) / 0.8)), warmA = 0.2 * cl((t - L.warm[0]) / 1.2) * (1 - cl((t - L.end) / 0.4)), ti = $('#tint');
+  ti.style.background = redA > warmA ? 'radial-gradient(ellipse at 50% 45%,rgba(255,40,60,.15),rgba(120,0,10,.9))' : 'radial-gradient(ellipse at 50% 40%,rgba(255,200,110,.25),rgba(120,70,10,.85))';
+  ti.style.mixBlendMode = 'soft-light'; ti.style.opacity = Math.max(redA, warmA).toFixed(3) * 3;
+  gc.putImageData(GI[Math.floor(t * 24) % GI.length], 0, 0);
+  // end card: the reward first (the real page, scrolling), then the slogan and the small print
+  $('#fw').style.filter = endE > 0 ? `blur(${(10 * endE).toFixed(1)}px)` : 'none';
+  $('#end').style.opacity = endE.toFixed(3);
+  const ed = t - L.end;
+  $('#ph').style.transform = `translateY(${(260 * (1 - eo(ed / 0.7))).toFixed(1)}px)`; $('#ph').style.opacity = cl(ed / 0.25).toFixed(2);
+  $('#pc').style.transform = `translateY(${(-L.scrollPx * 1.9031 * eio((t - L.scrollFrom) / L.scrollDur)).toFixed(2)}px)`;
+};
+await window.R(0);
+window.READY = true;
+</script>
+</body></html>

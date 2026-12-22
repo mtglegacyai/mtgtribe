@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Site tour thumbnail</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@600;700;800&display=block">
+<!-- The site tour's horizontal thumbnail (MTG, 1 Dec 2026: "a beautiful horizontal thumbnail ... the vertical one would take too
+     much space"). The idea in one glance: the website is a map. The phone in the middle shows the real menu, gold routes run
+     from it to four places you can find in seconds, each ticked off. The middle stays clear for the site's pulsing play button.
+     ?v=site (website cover: no button, the page draws it)  ?v=yt (YouTube: a gold play button on the phone) -->
+<style>
+:root{--gold:#f2ad3c;--gold-hi:#ffd98e;--lime:#cbfb61;--red:#ff3b5c;--ink:#151008;--f-d:'Anton',Impact,sans-serif;--f-b:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#070503}
+#c{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:var(--f-b);color:#fff;
+  background:radial-gradient(760px 620px at 50% 62%,rgba(242,173,60,.34),transparent 70%),radial-gradient(1400px 700px at 50% -20%,rgba(242,173,60,.16),transparent 65%),
+  radial-gradient(900px 500px at 0% 100%,rgba(201,122,30,.18),transparent 70%),radial-gradient(900px 500px at 100% 100%,rgba(201,122,30,.18),transparent 70%),#080604}
+/* a faint street map under everything */
+#map{position:absolute;inset:0;opacity:.55;-webkit-mask:radial-gradient(1000px 700px at 50% 58%,#000 25%,transparent 80%);mask:radial-gradient(1000px 700px at 50% 58%,#000 25%,transparent 80%)}
+.abs{position:absolute}
+.pill{display:inline-flex;align-items:center;gap:14px;padding:14px 26px;border-radius:999px;background:var(--red);font:800 30px/1 var(--f-b);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 12px 30px rgba(255,59,92,.35)}
+.pill i{width:12px;height:12px;border-radius:50%;background:#fff}
+h1{margin:0;font:400 142px/.9 var(--f-d);text-transform:uppercase;letter-spacing:.005em;white-space:nowrap;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+h1 b{font-weight:400;color:var(--lime);text-shadow:0 0 40px rgba(203,251,97,.35),0 10px 40px rgba(0,0,0,.6)}
+.disc{border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px #1a140b,0 0 0 12px #e2a843,0 0 0 14px rgba(255,236,190,.6),0 0 60px rgba(242,173,60,.5)}
+.disc img{width:100%;height:100%;display:block;object-fit:cover}
+/* the phone */
+.phone{position:absolute;left:740px;top:300px;width:440px;height:900px;border-radius:64px;padding:12px;
+  background:linear-gradient(145deg,#f6dca0,#b98a3c 28%,#e9c47a 50%,#8a6224 74%,#d9b46b);box-shadow:0 50px 110px rgba(0,0,0,.85),0 0 0 1px rgba(255,236,190,.5),0 0 120px rgba(242,173,60,.35)}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:53px;overflow:hidden;background:#000;box-shadow:0 0 0 4px #050505}
+.phone .scr img{width:100%;display:block;margin-top:62px}
+.phone .scr:before{content:"9:41";position:absolute;left:54px;top:20px;font:800 24px/1 var(--f-b);color:#e9e3d6;z-index:2}
+.phone .scr:after{content:"";position:absolute;inset:0;background:radial-gradient(260px 220px at 50% 27%,rgba(0,0,0,.55),transparent 75%)}
+.phone .cam{position:absolute;left:50%;top:24px;width:110px;height:30px;margin-left:-55px;border-radius:16px;background:#000;z-index:2}
+/* destination cards (white, like the approved thumbnails) */
+.card{position:absolute;display:flex;align-items:center;gap:22px;width:560px;padding:22px 24px;border-radius:30px;background:#fff;color:var(--ink);
+  box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 3px rgba(255,217,142,.35)}
+.card .ic{flex:none;width:96px;height:96px;border-radius:24px;display:grid;place-items:center;font-size:58px;line-height:1}
+.card .tx{min-width:0;flex:1}
+.card b{display:block;font:800 44px/1.02 var(--f-b);letter-spacing:-.01em}
+.card small{display:block;margin-top:8px;font:800 21px/1 var(--f-b);letter-spacing:.12em;text-transform:uppercase;color:#7a6a52}
+.card .ok{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--lime);box-shadow:0 0 0 5px rgba(203,251,97,.25)}
+.card .ok svg{width:32px;height:32px}
+#routes{position:absolute;inset:0;z-index:3}
+.under{font:800 46px/1 var(--f-b);text-shadow:0 6px 24px rgba(0,0,0,.7)}
+.under b{color:var(--gold-hi)}
+.play{position:absolute;left:845px;top:425px;width:230px;height:230px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 34% 28%,#fff3c4 0,#ffd257 34%,#ffa101 72%,#e07f00 100%);box-shadow:0 0 0 18px rgba(255,214,110,.22),0 0 0 36px rgba(255,214,110,.1),0 0 90px rgba(255,170,30,.7)}
+.play:after{content:"";margin-left:22px;border-style:solid;border-width:48px 0 48px 80px;border-color:transparent transparent transparent #2a1802}
+</style></head><body><div id="c">
+<canvas id="map" width="1920" height="1080"></canvas>
+<svg id="routes" viewBox="0 0 1920 1080"></svg>
+<div class="abs" style="left:64px;top:52px"><span class="pill"><i></i>MTG TRIBE · WEBSITE TOUR</span></div>
+<div class="abs disc" style="right:56px;top:34px;width:104px;height:104px"><img src="../stage/logo-512.png" alt=""></div>
+<div class="abs" style="left:0;right:0;top:136px;text-align:center"><h1>Find anything <b>in seconds</b></h1></div>
+<div class="phone"><i class="cam"></i><div class="scr"><img src="menu.jpg" alt=""></div></div>
+<div id="cards"></div>
+<div class="abs under" style="left:64px;bottom:58px">Tap by tap, <b>top to bottom</b></div>
+</div>
+<script>
+const q = new URLSearchParams(location.search), V = q.get('v') || 'site';
+const OK = '<svg viewBox="0 0 24 24" fill="none" stroke="#1a2400" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const C = [ // [emoji, tile gradient, title, sub, x, y, side]
+  ['🏆', 'linear-gradient(160deg,#ffe7a6,#f2ad3c)', 'Income streams', 'Ranked from #1', 90, 380, 'l'],
+  ['🎬', 'linear-gradient(160deg,#ffd0d8,#ff5c7a)', 'Video tutorials', 'Every tap shown', 90, 640, 'l'],
+  ['🧮', 'linear-gradient(160deg,#d3e6ff,#5aa0ff)', 'Tools & calculators', 'Each on its own page', 1270, 380, 'r'],
+  ['📈', 'linear-gradient(160deg,#dcffc0,#7fd94a)', 'Live crypto prices', '7 day trends', 1270, 640, 'r']];
+const host = document.getElementById('cards'); let svg = '';
+for (const [em, bg, t, s, x, y, side] of C) {
+  const d = document.createElement('div'); d.className = 'card'; d.style.left = x + 'px'; d.style.top = y + 'px';
+  d.innerHTML = `<span class="ic" style="background:${bg}">${em}</span><span class="tx"><b>${t}</b><small>${s}</small></span><span class="ok">${OK}</span>`;
+  host.appendChild(d);
+  // a gold route from the phone's edge to the card, ending in a glowing dot
+  const cy = y + 70, px = side === 'l' ? 752 : 1168, cx = side === 'l' ? x + 560 : x, mx = (px + cx) / 2;
+  const py = cy + (y < 500 ? 60 : -40);
+  svg += `<path d="M${px} ${py} C ${mx} ${py}, ${mx} ${cy}, ${cx} ${cy}" fill="none" stroke="#cbfb61" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 17" opacity="1"/>`;
+  svg += `<circle cx="${px}" cy="${py}" r="11" fill="#cbfb61"/><circle cx="${px}" cy="${py}" r="22" fill="none" stroke="#cbfb61" stroke-width="3" opacity=".45"/>`;
+}
+document.getElementById('routes').innerHTML = svg;
+if (V === 'yt') { const p = document.createElement('div'); p.className = 'play'; document.getElementById('c').appendChild(p); }
+// the street map: a fixed pattern of soft gold streets and blocks
+const g = document.getElementById('map').getContext('2d'); let a = 7;
+const r = () => { a = (a * 16807) % 2147483647; return a / 2147483647; };
+g.strokeStyle = 'rgba(255,217,142,.09)'; g.lineWidth = 2;
+for (let x = 0; x < 1920; x += 96) { g.beginPath(); g.moveTo(x + r() * 20, 0); g.lineTo(x + r() * 20, 1080); g.stroke(); }
+for (let y = 0; y < 1080; y += 96) { g.beginPath(); g.moveTo(0, y + r() * 20); g.lineTo(1920, y + r() * 20); g.stroke(); }
+g.strokeStyle = 'rgba(255,217,142,.16)'; g.lineWidth = 7;
+[[0, 520, 1920, 470], [0, 860, 1920, 900], [430, 0, 520, 1080], [1460, 0, 1380, 1080]].forEach(([x1, y1, x2, y2]) => { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); });
+window.READY = Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode().catch(() => 0))]);
+</script></body></html>

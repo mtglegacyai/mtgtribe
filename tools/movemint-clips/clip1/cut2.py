@@ -1,0 +1,19 @@
+# Sample 2 edit: tighter (pauses and "you know" cut), 6% faster. Writes talk_raw.wav (already sped up), segs.json, and the
+# full founder tile frames (192x344) for every source frame the edit uses, named by source frame number.
+import json, subprocess, os, numpy as np
+from scipy.io import wavfile
+E = json.load(open('edl.json')); SRC = '../src/founder.mp4'; SPEED = 1.06; FPS = 25
+os.makedirs('seg', exist_ok=True); os.makedirs('raw', exist_ok=True)
+parts = []; segs = []; c = 0.0
+for k, (i, o) in enumerate(E):
+    d = o - i; a = f'seg/a{k}.wav'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{i:.3f}', '-i', SRC, '-t', f'{d:.3f}', '-vn', '-ac', '1', '-ar', '48000',
+                    '-af', f'afade=t=in:d=0.015,afade=t=out:st={d - 0.015:.3f}:d=0.015', a], check=True)
+    parts.append(wavfile.read(a)[1]); segs.append([round(c / SPEED, 4), i, o]); c += d
+    f0, f1 = int(np.floor(i * FPS)), int(np.ceil(o * FPS))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{f0 / FPS:.3f}', '-i', SRC, '-frames:v', str(f1 - f0 + 1), '-vf', 'crop=192:344:223:0',
+                    '-start_number', str(f0), 'raw/s%06d.png'], check=True)
+x = np.concatenate(parts); wavfile.write('cat.wav', 48000, x)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'cat.wav', '-af', f'atempo={SPEED}', 'talk_raw.wav'], check=True)
+json.dump({'speed': SPEED, 'fps': FPS, 'segs': segs, 'T': round(c / SPEED, 4)}, open('segs.json', 'w'))
+print('edit', round(c, 2), 's at 1x,', round(c / SPEED, 2), 's at', SPEED, '; frames', len(os.listdir('raw')))

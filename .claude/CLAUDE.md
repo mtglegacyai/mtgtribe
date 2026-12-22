@@ -740,6 +740,15 @@ links, canonical kept on mtgtribe.com, no sitemap entry; it is in its dashboard 
 llms.txt. So change the radar here only. Private preview of any musathegiant.com change: `python3 tools/cf-site/musathegiant_preview.py`
 (https://preview.musathegiant.com, changed files over the live site, never indexed).
 
+## Quantum Resistant Coins Radar follows Path to $1 (MTG, 22 Dec 2026)
+
+"Make this page: mtgtribe.com/quantum-resistant look, behave, and be arranged like this one: mtgtribe.com/path-to-1 and publish." So
+/quantum-resistant/ loads Path to $1's own stylesheet (`/path-to-1/p1.css`; `qr.css` holds only the extras) and keeps its order and behaviour:
+live KPIs, The road to $1, the coin cards (logo, rank, 7 day chart, distance to $1, ATH and ATL tiles, tokenomics, lift and hold), Size check, Dates
+to watch, then the lists, the picture and Please read, with the $ and R switch. A look change on Path to $1 reaches both pages: bump `P1_CSS_V` in
+`quantum-resistant/_build/build.py` too, and check both. Facts live in `_build/data.py`; never edit its index.html by hand. The 12 by default coins
+show first; the filter opens the 21 opt-in ones.
+
 ## The favicon is the MTG TRIBE logo (MTG, 28 Nov 2026)
 
 "Change the favicon of mtgtribe.com and musathegiant.com from the king emoji to my MTG tribe logo." mtgtribe.com:

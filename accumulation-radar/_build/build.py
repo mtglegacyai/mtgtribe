@@ -15,7 +15,7 @@ import datetime, html, json, math, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
 URL = 'https://mtgtribe.com/accumulation-radar/'
-CSS_V, JS_V, OG_V, P1_CSS_V = 1, 1, 1, 9
+CSS_V, JS_V, OG_V, P1_CSS_V = 2, 2, 1, 9
 ASOF = '22 Dec 2026'
 TODAY = datetime.date(2026, 12, 22)
 
@@ -316,10 +316,10 @@ def build():
  </div>
  <div class="panel ladder road">
   <div class="ph"><h2>The road back to the peak</h2><span class="hint">Closest first. Tap a coin to open its card</span></div>
+  <p class="rkey"><span><i class="kd" aria-hidden="true"></i>Price today</span> <span><b>Left end</b> = $0</span> <span><b aria-hidden="true">👑</b><b class="vh">Crown</b> = all-time high</span></p>
   <div id="ladder" class="rungs">
 {chr(10).join(rung(c) for c in near)}
   </div>
-  <div class="axis" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>Peak</span></div>
  </div>
 </section>
 

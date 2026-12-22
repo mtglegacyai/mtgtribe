@@ -35,6 +35,8 @@ h1,h2,h3{color:var(--ink);margin:0}p{margin:0 0 12px}
 @media(max-width:560px){.live span{display:none}.brand b{font-size:18px}}
 /* the bar stays one line with a phone's larger text, so it never grows over the section buttons (MTG, 22 Dec 2026) */
 .brand img,.ccy,.rf{flex:none}.brand b,.ccy button{white-space:nowrap}
+.brand small{white-space:nowrap}.live{min-width:0}.live i{flex:none}.live span{overflow:hidden;text-overflow:ellipsis}
+@media(min-width:561px){.brand{flex:none}}
 @media(max-width:560px){.brand .wide{display:none}.ccy button{padding:7px 9px}}
 @media(max-width:360px){.bar,.brand{gap:7px}.brand b{font-size:15px}.ccy button{padding:7px 6px;font-size:12px}}
 @media(max-width:340px){.brand img{width:30px;height:30px}.brand b{font-size:14px}.ccy button{padding:7px 4px}.rf{width:36px;height:36px}}

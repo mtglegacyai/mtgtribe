@@ -16,8 +16,8 @@ import data as D  # noqa: E402
 
 OUT = os.path.dirname(HERE)
 URL = 'https://mtgtribe.com/quantum-resistant/'
-CSS_V, JS_V, OG_V = 3, 2, 1
-P1_CSS_V = 11  # the page wears Path to $1 Radar's own stylesheet, so the two always look the same
+CSS_V, JS_V, OG_V = 3, 3, 1
+P1_CSS_V = 12  # the page wears Path to $1 Radar's own stylesheet, so the two always look the same
 
 # CoinGecko page name -> the id its price API uses, where the two differ
 API_ID = {'avalanche': 'avalanche-2', 'bnb': 'binancecoin', 'hedera': 'hedera-hashgraph', 'toncoin': 'the-open-network',

@@ -611,8 +611,10 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   driven ... tease them ... to connect with me directly, so that I can send them the information"; for Parity "and maybe even other systems, unless if I say
   otherwise"):** no company or product name, no "prediction market", no numbers of any kind (members, profits), no profit claims. The call to action is to
   message MTG (WhatsApp), his avatar included; he then sends the website. For promos this replaces the address on the end card. Explainers and tutorials still name
-  Parity. **Keep every teaser honest:** true statements only, say it is an opportunity he earns from when people join, and the first reply names Parity and its
-  risk. A teaser is a style, never a way past a platform's rules. **TikTok: nothing for Parity or any referral programme, named or not:** its rules
+  Parity. **No risk warning and no "I earn if you join" line in a
+  teaser** (MTG, 22 Dec 2026, on our first example: "It is scaring my prospects ... this is not entirely true, I earned $16 today, and nobody joined me yet!"):
+  curiosity only, true statements only, no earnings, nothing about what he made. The facts come in his first reply: it names Parity, the $1,000 minimum and
+  the page, with one calm phrase ("the costs and the risks, all on one page"). A teaser is a style, never a way past a platform's rules. **TikTok: nothing for Parity or any referral programme, named or not:** its rules
   (effective 24 Sep 2026) list multi-level marketing as not allowed, require the commercial content disclosure, and say that when someone dodges
   enforcement "we may ban all of their accounts, including associated accounts". So @musathegiant stays clear of it.
   **Paid ads:** check each platform's own current policy before making any (Meta, OpenAI and Telegram all restrict financial or crypto ads).

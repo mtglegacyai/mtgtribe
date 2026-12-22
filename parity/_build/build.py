@@ -39,7 +39,7 @@ def med(f):
         _MED[f] = MEDIA + f + ('' if LOCAL or not os.path.isfile(q) else '?v=' + hashlib.md5(open(q, 'rb').read()).hexdigest()[:8])
     return _MED[f]
 PUBLISHED = '2026-12-15'
-MODIFIED = '2026-12-21'
+MODIFIED = '2026-12-22'
 UPLOADED = '2026-12-15T09:00:00+02:00'
 PRIVACY = 'https://www.musathegiant.com/privacy-policy.html'
 MIN = '$1,000'                                             # MTG: "the minimum to get started with Parity is $1,000"

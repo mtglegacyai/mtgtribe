@@ -495,9 +495,12 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   only add room. Gone: the two-column hero, Crypto Trading beside Prediction Market Arbitrage, the three-column timeline, cycle and terms, the
   two-column eligibility card, the timing table with its labels on the left, the dashboard's two-column hero and three-column cards. The small rows
   the phone itself has stay (the three hero tiles, the stats, Platform A + B, the four day cells). The hero tiles have the phone's look everywhere
-  (no icons). Because a laptop's page is short (about 650 to 950px), the hero is sized by the height on wide screens (the block at the end of
-  parity.css: `--hx`, the headline's first two lines on one line, the video between 280 and 620px wide), so the headline, the video, the gold button
-  and the minimum stay above the bottom bar; checked at 390x844, 768x1024, 1024x768, 1366x657, 1440x790, 1536x740, 1920x950 and 2560x1300. The sky's
+  (no icons). **The hero video keeps a real size on laptops (MTG, 22 Dec 2026, with screen recordings: on his laptop it was "this small ... only on a laptop
+  ... other videos are looking normal", and the Join button looked too big next to it):** it is never squeezed to fit the fold again. On wide screens
+  (the block at the end of parity.css) it is the full 620px wherever its laptop fits above the bottom bar, and never under 480px; on a window 680px
+  tall or less the headline goes on one line (1.75rem) to give the video the room. On a short laptop the gold button and tiles sit just under the
+  video (the bottom bar's Join is always on screen). Checked: his window (about 1257x580) 486px, 1366x657 620px, 1280x720 and up 620px, the whole
+  laptop clear of the bottom bar from 580px tall; phones unchanged. The sky's
   globe sits high on the right of the column on every screen (sky.js). /paritycopy/ was already one column.
 - **Room under the top bar (MTG, 21 Dec 2026: "on mobile devices and smaller screens, the space between the top-navigation menu and the hero section
   is too small, making them too tight ... maybe a very thin line can be inserted between the top-navigation menu and the hero section"):** the hero
@@ -558,7 +561,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
      compensation plan video's "fund your account with at least one thousand dollars" and its end card, the eligibility card `ELIG`).
   The game video ("Everybody Sees The Game") stays as it is (MTG: "That one is perfect. Don't mess with that one").
 - **The sales pass (MTG, 21 Dec 2026: "/ultrasales mtgtribe.com/parity"; that command is not installed, so it was done as a plain request;
-  built on the branch and shown on the private preview first, live only after his OK):** the close is an offer, "With MTG As Your Inviter" (`.perks`:
+  shown on the private preview first, then "Put it live": live since 22 Dec 2026):** the close is an offer, "With MTG As Your Inviter" (`.perks`:
   every step on video, his own $1,000 deposit with its Watch button, a real person on WhatsApp) above the gold button; the eligibility card gained
   "Not a member yet? Join first, then fund your account to qualify." and a Join button (the page had no Join between step 1 and the last card, about
   9 phone screens); step 1 says "create your free account in a few minutes, and fund it when you're ready"; Quick Answers gained "Is Parity Arbitrage

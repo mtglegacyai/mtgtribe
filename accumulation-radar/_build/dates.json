@@ -1,0 +1,66 @@
+[
+ {
+  "d": "2027-01-03",
+  "approx": false,
+  "kind": "Rules",
+  "t": "US crypto law (CLARITY Act) expires if not passed",
+  "s": "The bill would set clear US rules for crypto. It passed the House in July 2025, but a Senate vote to start debate failed 49 to 50 on 15 September 2026 and no new vote is scheduled. If nothing changes, a new Congress must start again.",
+  "source": "https://defirate.com/odds/clarity-act/"
+ },
+ {
+  "d": "2027-01-18",
+  "approx": false,
+  "kind": "Rules",
+  "t": "US stablecoin law (GENIUS Act) takes effect",
+  "s": "The first full US law for digital dollars such as USDC starts to apply. Issuers need approval and must hold proper reserves. Stablecoins are the money most crypto trading runs on.",
+  "source": "https://www.fdic.gov/news/press-releases/2026/fdic-board-approves-final-rule-implementing-genius-act"
+ },
+ {
+  "d": "2027-01-27",
+  "approx": false,
+  "kind": "Event",
+  "t": "US Federal Reserve interest rate decision",
+  "s": "The first decision of 2027. The Fed raised its rate to between 4.00% and 4.25% on 9 December 2026. Higher rates often weigh on crypto, lower rates often help it.",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+ },
+ {
+  "d": "2027-03-01",
+  "approx": false,
+  "kind": "Rules",
+  "t": "South Africa: draft SARS rules on every local crypto trade",
+  "s": "Draft rules of 4 December 2026 would make local crypto platforms report each trade by South African tax residents to SARS from this day. Still a draft: comments close on 29 January 2027.",
+  "source": "https://techcentral.co.za/sars-crypto-trade-reporting-draft-regulations/289344/"
+ },
+ {
+  "d": "2027-03-17",
+  "approx": false,
+  "kind": "Event",
+  "t": "US Federal Reserve decision, with new forecasts",
+  "s": "The Fed also publishes where its members expect rates to go. That forecast often moves the whole crypto market.",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+ },
+ {
+  "d": "2027-04-28",
+  "approx": false,
+  "kind": "Event",
+  "t": "US Federal Reserve interest rate decision",
+  "s": "The third rate decision of 2027. A surprise in either direction can move Bitcoin and the smaller coins the same evening.",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+ },
+ {
+  "d": "2027-05-31",
+  "approx": false,
+  "kind": "Rules",
+  "t": "South Africa: first crypto reports due at SARS",
+  "s": "Crypto platforms must send SARS their first report under the global crypto reporting system, for 1 March 2026 to 28 February 2027. Countries start sharing this information in September 2027.",
+  "source": "https://www.sars.gov.za/businesses-and-employers/third-party-data/crypto-asset-reporting-framework-carf/"
+ },
+ {
+  "d": "2027-06-09",
+  "approx": false,
+  "kind": "Event",
+  "t": "US Federal Reserve decision, with new forecasts",
+  "s": "The last rate decision of the first half of 2027, again with fresh forecasts from the members.",
+  "source": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+ }
+]

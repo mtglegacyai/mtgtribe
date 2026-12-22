@@ -301,6 +301,24 @@ def hero_crypto_report():
  <p style="font:800 15px/1 'Manrope';letter-spacing:.16em;color:#f3d27a;margin:0 0 4px 6px">CHECKED FOR EVERY COMPANY</p>{r}</div>
 <div class="chip" style="left:60px;top:486px"><span class="e">📡</span>Plus a live dashboard</div>'''
 
+def hero_accumulation():
+    # the Accumulation Radar (22 Dec 2026): one picture, the old peak, today, and the dotted road back up. No prices (they change)
+    line = 'M20 330 C70 320 90 250 130 230 S180 60 215 62 S262 210 300 236 S350 300 372 322'
+    return f'''<div class="card" style="left:0;top:24px;width:500px;height:410px;padding:0;overflow:hidden">
+ <svg viewBox="0 0 500 410" width="500" height="410" style="display:block">
+  <defs><linearGradient id="acg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d27a" stop-opacity=".45"/><stop offset="1" stop-color="#f3d27a" stop-opacity="0"/></linearGradient></defs>
+  <g stroke="rgba(243,210,122,.13)" stroke-width="1.5"><path d="M0 110H500M0 190H500M0 270H500M0 350H500"/></g>
+  <path d="{line} V410 H20 Z" fill="url(#acg)"/>
+  <path d="{line}" fill="none" stroke="#f3d27a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M215 62 H476" stroke="#fffaf0" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 8"/>
+  <path d="M372 322 C410 300 420 190 456 84" fill="none" stroke="#7ee0a3" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 16"/>
+  <path d="M436 92 L459 66 L474 98" fill="none" stroke="#7ee0a3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="215" cy="62" r="12" fill="#fffaf0"/><circle cx="372" cy="322" r="24" fill="#f3d27a" opacity=".25"/><circle cx="372" cy="322" r="13" fill="#ffe9a8"/>
+  <text x="215" y="36" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="23" fill="#fffaf0">OLD PEAK</text>
+  <text x="372" y="378" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="23" fill="#ffe9a8">TODAY</text>
+ </svg></div>
+<div class="chip" style="left:10px;top:462px"><span class="e">🟢</span>Live prices and charts</div>'''
+
 SPECS = [
  dict(slug='jetup-home', fam='jetup', page='/jetup/', eb='JETUP + TAG MARKETS', h='Check first.<br><em>Then start.</em>', hs=112,
       sub='How it works, the risks and every step, in plain English.', url='mtgtribe.com/jetup', hero=hero_jetup_home,
@@ -368,6 +386,9 @@ SPECS = [
  dict(slug='crypto-stocks-report', fam='tribe', page='/cryptostocks/report/', eb='THE FULL RESEARCH · DEC 2026', h='Small crypto<br>stocks,<br><span class="g">checked.</span>', hs=108,
       sub='What could lift them, what could sink them, how to buy from SA.', url='mtgtribe.com/cryptostocks/report', hero=hero_crypto_report,
       alt='Small crypto stocks 2026, the full research by MTG'),
+ dict(slug='accumulation-radar', fam='tribe', page='/accumulation-radar/', eb='ACCUMULATION RADAR', h='21 coins.<br>How far from<br><span class="g">the peak?</span>', hs=92,
+      sub='Prices, supply, unlocks and dates to watch.', url='mtgtribe.com/accumulation-radar', hero=hero_accumulation,
+      alt='Accumulation Radar by MTG: 21 coins, live, and how far each one is from its peak'),
 ]
 
 def page_html(s):

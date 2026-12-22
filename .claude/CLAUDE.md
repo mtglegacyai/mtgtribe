@@ -749,6 +749,20 @@ to watch, then the lists, the picture and Please read, with the $ and R switch. 
 `quantum-resistant/_build/build.py` too, and check both. Facts live in `_build/data.py`; never edit its index.html by hand. The 12 by default coins
 show first; the filter opens the 21 opt-in ones.
 
+## Accumulation Radar, mtgtribe.com/accumulation-radar (MTG, 22 Dec 2026)
+
+MTG: "the list of the cryptocurrency coins that I would accumulate if I had the means ... format it and lay it out like the path to $1 page". His 21
+coins, in his order: BTC, ETH, ZEC, SOL, BNB, HYPE, SUI, NEAR, TAO, VVV, LINK, ONDO, AAVE, MORPHO, ENA, ETHFI, LIT, UNI, JUP, AERO, PUMP. **Live since
+22 Dec 2026** (MTG: "Publish with 21 coins"). It is also on musathegiant.com (`TOOLS` in its sync.py, Tools in its dashboard.html).
+- It loads Path to $1's stylesheet (`/path-to-1/p1.css`, bump `P1_CSS_V` in all three builders when it changes); `ar.css` holds only the extras, `ar.js` the live layer.
+  Facts: `accumulation-radar/_build/facts.json` (one entry per coin, sources and open questions in `unsure`), `dates.json` (whole market dates),
+  `snapshot.json` (CoinGecko on the research day). Run `python3 accumulation-radar/_build/build.py`; never edit index.html or coins.json by hand.
+- Prices every 60 seconds from CoinGecko; when it is busy, DefiLlama (prices, 24h, 7d). Charts: Binance, then DefiLlama, then CoinGecko, always
+  price-matched (Binance's LIT is Litentry, not Lighter: never give LIT a Binance pair).
+- The peak is CoinGecko's ATH except `peak` in facts.json: Zcash $1,698 (CoinGecko's $3,192 is a 2016 launch day spike) and Aero $2.32 (the old AERO; the
+  new coin `aero` swaps 1 for 1 since October 2026).
+- Facts age: after a passed date, an unlock or a vote, update facts.json and `ASOF`. Coins MTG has not approved stay off the page.
+
 ## The favicon is the MTG TRIBE logo (MTG, 28 Nov 2026)
 
 "Change the favicon of mtgtribe.com and musathegiant.com from the king emoji to my MTG tribe logo." mtgtribe.com:

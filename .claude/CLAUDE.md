@@ -592,6 +592,14 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   ours, "The Gap" and "The Living Market", were dropped: never bring them back. Lesson: when he shows the exact look he wants, give him that look.
   **The crowd background (the game video's celebration as a silent loop, 22 Dec 2026): passed on for now** ("great on mobile phones, but not so great on
   bigger screens ... until you design something truly breathtaking"). Never live; kept in `tools/parity/theme/crowd/`. A next idea for big screens is made wide from the start.
+- **The next level (MTG, 22 Dec 2026): the brief for the redesign and every new video.** "I'm still not happy with the design ... with the layout ... I envision
+  a layout ... so gorgeous, so fluid, so fast, so professional ... premium, decent, 3D, HD ... that I have never seen before"; the videos "are good, but I
+  don't feel like they are great" (tutorials, explainers and promos); **"Keep the theme colors"** (Parity's own). Copy, scripts and ads that stop the scroll,
+  educate, empower and lead to action. The voice may change, male or female, if it serves the video. **The plan:** he sends skills videos one at a time (from
+  23 Dec 2026); each goes through mtg-skill-library's intake (find the real source, read it, judge it; nothing third-party runs or gets connected before he
+  has seen what it does and said yes). Then the redesign as a private preview, never straight to live. Open question to him: may big screens get a
+  layout of their own (it would replace his one-column rule of 21 Dec 2026)? Until he answers, that rule stands.
+  **Paid ads:** check each platform's own current policy before making any (Meta, OpenAI and Telegram all restrict financial or crypto ads).
 - **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,

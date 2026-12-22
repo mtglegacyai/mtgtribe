@@ -752,8 +752,8 @@ show first; the filter opens the 21 opt-in ones.
 ## Accumulation Radar, mtgtribe.com/accumulation-radar (MTG, 22 Dec 2026)
 
 MTG: "the list of the cryptocurrency coins that I would accumulate if I had the means ... format it and lay it out like the path to $1 page". His 21
-coins, in his order: BTC, ETH, ZEC, SOL, BNB, HYPE, SUI, NEAR, TAO, VVV, LINK, ONDO, AAVE, MORPHO, ENA, ETHFI, LIT, UNI, JUP, AERO, PUMP. **Built, waiting for
-his approval; not live until he says so.** On going live also add it to musathegiant.com (`TOOLS` in its sync.py, Tools in its dashboard.html).
+coins, in his order: BTC, ETH, ZEC, SOL, BNB, HYPE, SUI, NEAR, TAO, VVV, LINK, ONDO, AAVE, MORPHO, ENA, ETHFI, LIT, UNI, JUP, AERO, PUMP. **Live since
+22 Dec 2026** (MTG: "Publish with 21 coins"). It is also on musathegiant.com (`TOOLS` in its sync.py, Tools in its dashboard.html).
 - It loads Path to $1's stylesheet (`/path-to-1/p1.css`, bump `P1_CSS_V` in all three builders when it changes); `ar.css` holds only the extras, `ar.js` the live layer.
   Facts: `accumulation-radar/_build/facts.json` (one entry per coin, sources and open questions in `unsure`), `dates.json` (whole market dates),
   `snapshot.json` (CoinGecko on the research day). Run `python3 accumulation-radar/_build/build.py`; never edit index.html or coins.json by hand.

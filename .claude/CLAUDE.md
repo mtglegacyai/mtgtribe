@@ -378,6 +378,10 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   scrolling past on the end card, no address. The card "Your First Week, Step By Step" at the top of #start and the FAQ "When will my deposit show, and when
   does it start trading?" open it in the pop-up phone (`VIDEOS['week']`); its own page /parity/videos/how-to-start-parity-arbitrage/ (9 videos on the hub);
   builders' copies play the same cut.
+  **Promo 1, "Spot The Difference" (MTG, 22 Dec 2026: "Cook a short, punchy, educational, sales, promo video"):** 59.5 s, 9:16 and a 4:5 for his WhatsApp
+  status, for the socials (never TikTok), ending on mtgtribe.com/parity: two identical cinemas, one question, only the price differs (46¢ + 52¢ = 98¢, one side
+  settles at $1.00), Leo and Papi, Parity's own moving background. Kit and posting pack `tools/parity-explainers/promo01/`, README "Promo 1", finished cuts
+  privately on R2 (`prenet-media/parity-explainers/promo01/`). 57 credits (374 left on 22 Dec 2026). On no page.
   **"Everybody Sees The Game" video (MTG, 18 Dec 2026: "converted into a video, no need to use my voice ... no need for my theme music ...
   make the viewer feel like they are seeing real action, live and in person!"):** 36.3 s, 9:16, neutral (no voice, no MTG), from Parity's own
   picture: AI key frames and shots (Kling 4.5 for the ball, HeyGen Video 1 for the crowd), the freeze on the music's silence, the price boards,

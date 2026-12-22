@@ -1,0 +1,1637 @@
+[
+ {
+  "sym": "BTC",
+  "name": "Bitcoin",
+  "tag": "The first cryptocurrency: digital money with a fixed limit of 21 million coins (2009)",
+  "group": "Money",
+  "why": "Running since 2009, still the largest coin by value, with US spot ETFs holding about $52.5 billion in mid December 2026.",
+  "warn": "Its signatures need a quantum-safe upgrade, and no activation date is agreed. That worry hit the price in December 2026.",
+  "max_supply_rule": "Fixed at 21 million",
+  "inflation": "About 0.8% a year: 3.125 new BTC per block, about 164,000 BTC a year. The reward halves again around April 2028.",
+  "buyback": {
+   "status": "no",
+   "note": "No company or treasury runs Bitcoin, so there are no buybacks."
+  },
+  "burn": {
+   "status": "no",
+   "note": "No burn. Scarcity comes from the 21 million limit and the halvings."
+  },
+  "holder_value": "No: fees and new coins go to miners. Holders get no yield, only the price of the coin itself.",
+  "earns": {
+   "what": "Fees users paid on the network, last 12 months (paid to miners)",
+   "usd": 75569537,
+   "period": "12 months",
+   "source": "https://api.llama.fi/summary/fees/bitcoin?dataType=dailyFees"
+  },
+  "vesting": "None. Every coin is mined, there was no presale or team allocation.",
+  "next_unlock": null,
+  "next_unlock_note": "None: every coin is mined, nothing is locked. About 95.8% of the 21 million already exist.",
+  "tge": "2009-01-03",
+  "lift": [
+   "Only about 875,600 BTC are left to be mined, and the next halving cuts new supply in half around April 2028.",
+   "Dec 2026: ten Bitcoin developers posted draft quantum-safe signature plans, with formal proposals due by end January 2027.",
+   "US spot ETFs have still taken in about $49 billion net since January 2024, even after the 2026 selling."
+  ],
+  "hold": [
+   "US spot Bitcoin ETFs lost about $7.55 billion net in 2026 to 18 December, their first year of net outflows.",
+   "Quantum fears helped push BTC down to about $41,000 in early December 2026. The fix still needs wide agreement.",
+   "Mt. Gox still held about 34,400 BTC in October 2026 that must go back to creditors, who may sell."
+  ],
+  "dates": [
+   {
+    "d": "2027-01-31",
+    "approx": true,
+    "kind": "Upgrade",
+    "t": "Quantum-safe signature proposals due",
+    "s": "Bitcoin developers aim to publish formal proposals for quantum-safe signatures by the end of January 2027. It is a plan on paper: users must still agree before anything changes.",
+    "source": "https://www.cryptobriefing.com/bitcoin-core-devs-accelerate-post-quantum-upgrade-plans/"
+   },
+   {
+    "d": "2027-10-31",
+    "approx": false,
+    "kind": "Event",
+    "t": "Mt. Gox repayment deadline",
+    "s": "New court approved deadline to repay creditors of the failed Mt. Gox exchange. About 34,400 BTC was still held in October 2026, and it has been postponed several times before.",
+    "source": "https://cointelegraph.com/news/mt-gox-creditor-repayment-deadline-extended-2027"
+   },
+   {
+    "d": "2028-04-17",
+    "approx": true,
+    "kind": "Halving",
+    "t": "Next Bitcoin halving, block 1,050,000",
+    "s": "New coins per block drop from 3.125 to 1.5625 BTC. Estimates run from mid April to May 2028, because the date depends on how fast blocks are found.",
+    "source": "https://www.coingecko.com/explain/bitcoin_halving"
+   }
+  ],
+  "ath_note": "",
+  "sources": [
+   "https://cryptobriefing.com/spot-bitcoin-etfs-net-outflows-2026/",
+   "https://cointelegraph.com/magazine/bitcoins-race-to-pqai-will-it-upgrade-in-time",
+   "https://cointelegraph.com/news/mt-gox-creditor-repayment-deadline-extended-2027",
+   "https://cryptobriefing.com/bitcoin-halving-70000-blocks-remaining",
+   "https://mempool.space/api/blocks/tip/height"
+  ],
+  "unsure": [
+   "Halving day: CoinGecko says 17 April 2028, others say April to May. My own sum from block 981,140 (22 Dec 2026) gives 13 April at 10 minute blocks, about 8 May at the current slower pace.",
+   "The early December 2026 low is reported differently (about $40,800 to $41,400), so say about $41,000.",
+   "US market structure bill (CLARITY Act): failed a Senate vote on 15 Sept 2026. No new vote date found, so it is not in dates."
+  ]
+ },
+ {
+  "sym": "ETH",
+  "name": "Ethereum",
+  "tag": "The biggest smart contract chain, home of most stablecoins and DeFi (2015)",
+  "group": "Smart contract chains",
+  "why": "Holds about $129 billion in stablecoins, about 46% of the world total, and about $32 billion in DeFi (DefiLlama, December 2026).",
+  "warn": "The burn is now smaller than new issuance, so supply is growing, and most activity has moved to cheaper chains built on top.",
+  "max_supply_rule": "No max supply",
+  "inflation": "About 0.9% a year before burning (about 1.09 million ETH). After the burn, supply grew at about 0.84% a year over the last 30 days.",
+  "buyback": {
+   "status": "no",
+   "note": "No buyback. The protocol burns part of the fees instead."
+  },
+  "burn": {
+   "status": "yes",
+   "note": "Base fees and blob fees are burned on every block since August 2021: about $55 million worth in the last 12 months."
+  },
+  "holder_value": "Partly: burned fees reduce supply for all holders, and people who stake earn new ETH plus tips.",
+  "earns": {
+   "what": "Fees users paid on the main chain, last 12 months",
+   "usd": 174151751,
+   "period": "12 months",
+   "source": "https://api.llama.fi/summary/fees/ethereum?dataType=dailyFees"
+  },
+  "vesting": "None known. Presale and early contributor coins were released years ago. The Ethereum Foundation still holds and sometimes sells ETH.",
+  "next_unlock": null,
+  "next_unlock_note": "None: no locked team or investor coins are left. New ETH comes only from staking rewards.",
+  "tge": "2015-07-30",
+  "lift": [
+   "The Glamsterdam upgrade went live on the last test network on 15 Dec 2026. Main network target: 26 January 2027.",
+   "BlackRock launched a staked Ethereum ETF (ETHB) in March 2026, so US investors can earn staking rewards in a fund.",
+   "About 44.3 million ETH, about 36% of supply, is staked as of 22 December 2026."
+  ],
+  "hold": [
+   "Main chain fees are low: about $174 million in 12 months, so the burn no longer cancels out new coins.",
+   "Upgrades slip: Glamsterdam was first expected in 2026 and moved to January 2027, and that date is still tentative.",
+   "Full quantum safety is only a December 2029 target. The first steps are planned for the Hegota upgrade in 2027."
+  ],
+  "dates": [
+   {
+    "d": "2027-01-26",
+    "approx": true,
+    "kind": "Upgrade",
+    "t": "Glamsterdam upgrade (tentative date)",
+    "s": "Ethereum's next big upgrade: it lets the network handle more transactions per block and builds block making into the protocol. Holders do not need to do anything.",
+    "source": "https://ethereum.org/roadmap/glamsterdam/"
+   },
+   {
+    "d": "2027-06-30",
+    "approx": true,
+    "kind": "Upgrade",
+    "t": "Hegota upgrade (goal: first half of 2027)",
+    "s": "The upgrade after Glamsterdam, with first steps toward quantum safety and easier wallets. The Ethereum Foundation wants the first quarter, the roadmap page says second quarter. Nothing is confirmed.",
+    "source": "https://ethereum.org/roadmap/hegota/"
+   }
+  ],
+  "ath_note": "",
+  "sources": [
+   "https://ethereum.org/roadmap/glamsterdam/",
+   "https://ethereum.org/roadmap/hegota/",
+   "https://www.ethereuminstitutional.org/insights/glamsterdam-keeps-january-target",
+   "https://coinranking.com/news/ethereum-glamsterdam-upgrade-goes-live-hoodi-testnet-december-15",
+   "https://ultrasound.money"
+  ],
+  "unsure": [
+   "26 January 2027 is still tentative. I found no developer decision published after the 15 December Hoodi test (it finalized, with some missed slots).",
+   "Hegota timing: sources disagree (Q1 goal against Q2 on the roadmap page).",
+   "Early contributor coins: DefiLlama assumes they were released over 4 years, the exact old terms were not found.",
+   "2026 total ETF flows for Ethereum: no reliable figure found, so none is given."
+  ]
+ },
+ {
+  "sym": "ZEC",
+  "name": "Zcash",
+  "tag": "Private digital money with a fixed supply like Bitcoin's (2016)",
+  "group": "Privacy",
+  "why": "Running since 2016 with the same 21 million cap as Bitcoin, and a US spot ETF (ZCSH) has traded on NYSE Arca since 25 Aug 2026.",
+  "warn": "A serious bug sat in its private pool from 2022 to June 2026, and EU exchanges face a ban on privacy coins from 10 July 2027.",
+  "max_supply_rule": "Fixed at 21 million",
+  "inflation": "About 1,800 new ZEC a day (0.52 ZEC every 25 seconds), about 3.8% a year. It halves around 24 Nov 2028.",
+  "buyback": {
+   "status": "no",
+   "note": "None. No company or fund uses fees to buy ZEC."
+  },
+  "burn": {
+   "status": "no",
+   "note": "No permanent burn. Since 6 Nov 2026, 60% of fees go into a reserve that is paid out again as block rewards from about 2031."
+  },
+  "holder_value": "No. Holders get nothing from the fees: miners keep 40% and 60% goes into the reserve for future block rewards.",
+  "earns": {
+   "what": "Transaction fees paid by users (the network has no other revenue)",
+   "usd": 553450,
+   "period": "12 months",
+   "source": "https://defillama.com/protocol/zcash"
+  },
+  "vesting": "None. Every coin is mined. Part of each block reward goes to a development lockbox.",
+  "next_unlock": null,
+  "next_unlock_note": "None: every coin is mined, nothing is locked for a team or investors.",
+  "tge": "2016-10-28",
+  "lift": [
+   "17 Dec 2026: the NU8 upgrade added optional addresses built to resist quantum computers",
+   "25 Aug 2026: the first US spot Zcash ETF (ZCSH) started trading on NYSE Arca",
+   "6 Nov 2026: NU7 made blocks three times faster (25 seconds), with the 21 million cap unchanged"
+  ],
+  "hold": [
+   "June 2026: a bug that could have allowed fake ZEC was fixed. No abuse was found, but it cannot be fully ruled out",
+   "EU rules from 10 July 2027 stop regulated exchanges from handling privacy coins",
+   "The private pools are not fully quantum safe yet: only coins moved to the new addresses are covered"
+  ],
+  "dates": [
+   {
+    "d": "2027-07-10",
+    "approx": false,
+    "kind": "Rules",
+    "t": "EU rules on privacy coins start",
+    "s": "The EU's anti money laundering regulation begins to apply. Regulated exchanges in the EU may no longer handle privacy coins, which can mean delistings there. Reports say owning ZEC yourself stays legal.",
+    "source": "https://blockspot.io/are-privacy-coins-being-banned-in-europe/"
+   },
+   {
+    "d": "2028-11-24",
+    "approx": true,
+    "kind": "Halving",
+    "t": "Third Zcash halving (block 6,132,390)",
+    "s": "New coins fall from about 1,800 to about 900 ZEC a day. The day is an estimate and moves with the real speed of the blocks.",
+    "source": "https://pro.edgex.exchange/en-US/news/article/next-zcash-halving-date-countdown"
+   }
+  ],
+  "ath_note": "CoinGecko's ATH of $3,191.93 is a launch day spike from 2016, when almost no coins existed. This page measures from about $1,698, the highest price since then (Binance, 26 Sep 2026).",
+  "sources": [
+   "https://zechub.wiki/zcash-tech/nu8",
+   "https://www.theblock.co/news/defi/2026-11-06-zcashs-nu7-goes-live-435807",
+   "https://cointelegraph.com/magazine/why-zec-fell-after-zcash-orchard-bug-fix",
+   "https://www.sec.gov/Archives/edgar/data/0001720265/000119312526364568/zcsh__424b3_08.25.2026.htm",
+   "https://pro.edgex.exchange/en-US/news/article/next-zcash-halving-date-countdown"
+  ],
+  "unsure": [
+   "The high after launch ($1,698 on Binance, $1,695 on Kraken, both 26 Sep 2026) was read by us from the exchanges' own daily price data. 'After launch' means from mid November 2016: prices were still over $1,000 in the first two weeks.",
+   "quantum.json still says 1.5625 ZEC a block. That is out of date since NU7: it is 0.52083333 ZEC every 25 seconds, the same amount per day.",
+   "CoinMarketCap says an Ironwood upgrade against quantum counterfeiting is targeted for January 2027, with no confirmed date. No second source found, so it is not in dates.",
+   "The bigger blocks and Tachyon pool have no activation date. They were first proposed for late January 2027, but NU8 went live on 17 Dec 2026 without them.",
+   "The Orchard fix is dated 1 June 2026 or early June in different reports. Some sources give 5 Nov instead of 6 Nov for NU7 (time zones).",
+   "The EU regulation itself was not opened, only articles about it. Some of them say 1 July instead of 10 July 2027.",
+   "The third halving (Nov 2028) is a little past the mid 2028 window, kept because it is the main scheduled event."
+  ],
+  "peak": {
+   "p": 1698,
+   "d": "2026-09-26",
+   "ignore": true
+  }
+ },
+ {
+  "sym": "SOL",
+  "name": "Solana",
+  "tag": "A very fast, low cost chain for trading, payments and apps (2020)",
+  "group": "Smart contract chains",
+  "why": "Users paid about $221 million in fees in 12 months, more than on Ethereum's main chain, and US spot ETFs hold SOL.",
+  "warn": "New SOL is still created at about 3.5% a year, so holders who do not stake are slowly diluted.",
+  "max_supply_rule": "No max supply",
+  "inflation": "About 3.5% a year now, about 22 million SOL, falling 15% each year to a floor of 1.5%. A faster cut (30% a year) was voted in but is not switched on yet.",
+  "buyback": {
+   "status": "no",
+   "note": "No protocol buyback."
+  },
+  "burn": {
+   "status": "yes",
+   "note": "Small: about 900 to 1,000 SOL a day in December 2026, far less than the about 61,000 new SOL a day."
+  },
+  "holder_value": "Stakers earn new SOL plus a share of what validators choose to pass on from fees and tips. Holders who do not stake get only the small burn.",
+  "earns": {
+   "what": "Fees users paid on the chain, last 12 months",
+   "usd": 221205993,
+   "period": "12 months",
+   "source": "https://api.llama.fi/summary/fees/solana?dataType=dailyFees"
+  },
+  "vesting": "Most launch coins are released. SOL once sold to FTX and Alameda, partly resold to funds, unlocks monthly until January 2028.",
+  "next_unlock": null,
+  "next_unlock_note": "Small monthly releases of the old FTX and Alameda coins until January 2028. The amount still locked is not confirmed.",
+  "tge": "2020-03-24",
+  "lift": [
+   "21 Oct 2026: the Alpenglow upgrade went live, aiming to make payments final in about 0.15 seconds instead of about 12.8.",
+   "28 Aug 2026: a vote passed with 67% to cut new SOL twice as fast, about 18.9 million fewer SOL over six years.",
+   "12 Nov 2026: DTCC, the US securities clearing house, said it will bring tokenized securities to Solana in late 2027."
+  ],
+  "hold": [
+   "The voted inflation cut is still not active: the chain itself still showed the old schedule on 22 December 2026.",
+   "Solana addresses show their public key, so quantum safety matters here. The fix is a February 2027 target, not yet live.",
+   "US spot Solana ETFs had six losing weeks in a row in October and November 2026, about $197 million out."
+  ],
+  "dates": [
+   {
+    "d": "2027-02-28",
+    "approx": true,
+    "kind": "Upgrade",
+    "t": "Quantum-safe signing on the main network (target)",
+    "s": "Developers moved this target forward to February 2027. It would let users protect wallets with quantum-safe keys. The proposals are still in review.",
+    "source": "https://solana.com/news/solana-accelerates-post-quantum-roadmap-to-february-including-consensus"
+   },
+   {
+    "d": "2027-09-08",
+    "approx": false,
+    "kind": "Event",
+    "t": "Solana Breakpoint 2027, San Francisco",
+    "s": "Solana's yearly main conference, 8 to 10 September 2027, its first in the US. Big product news is often announced here.",
+    "source": "https://www.webull.com/news/15939190195209216"
+   },
+   {
+    "d": "2027-12-31",
+    "approx": true,
+    "kind": "Launch",
+    "t": "DTCC tokenized securities on Solana (second half 2027)",
+    "s": "The company that settles most US securities plans to make tokenized versions available on Solana between July and December 2027.",
+    "source": "https://theblock.co/news/business/2026-11-12-dtcc-plans-bring-tokenized-securities-solana-second-half-2027-438559"
+   },
+   {
+    "d": "2028-01-31",
+    "approx": true,
+    "kind": "Unlock",
+    "t": "Last of the old FTX and Alameda SOL unlocks",
+    "s": "The monthly release of SOL sold to FTX and Alameda in 2021 is scheduled to end in January 2028. After that, new supply comes only from staking rewards.",
+    "source": "https://solana.com/news/solana-facts-ftx-bankruptcy"
+   }
+  ],
+  "ath_note": "",
+  "sources": [
+   "https://decrypt.co/376825/solana-sol-disinflation-vote-passes",
+   "https://docs.chainstack.com/docs/solana-alpenglow-consensus",
+   "https://phemex.com/blogs/solana-disinflation-feature-gate-status-dec-2026",
+   "https://www.helius.dev/blog/solana-quantum-readiness",
+   "https://solana.com/news/solana-facts-ftx-bankruptcy"
+  ],
+  "unsure": [
+   "Start date of the faster inflation cut (SIMD-0550): voted 28 August 2026, earliest date was 14 December, still inactive on 17 December, and the network still reported 3.50% with the 15% schedule on 22 December. No new date found.",
+   "Exact amount of old FTX and Alameda SOL still locked: not confirmed.",
+   "Firedancer: live on the main network, but its current share of stake is not confirmed (the last figure, about 21% in April 2026, was for the hybrid version), so it is not in the public fields.",
+   "Launch date used is the public CoinList auction (24 March 2020). Exchange trading began around 10 April 2020.",
+   "Alpenglow's 0.15 seconds is the developers' target, not a measured figure."
+  ]
+ },
+ {
+  "sym": "BNB",
+  "name": "Binance Coin",
+  "tag": "The coin of BNB Chain and the Binance exchange, used for fees and discounts (2017)",
+  "group": "Smart contract chains",
+  "why": "37 quarterly burns in a row have helped cut supply from 200 million to about 131.5 million, and a US spot ETF launched in May 2026.",
+  "warn": "BNB leans on one company: Binance lost about $6.3 billion in an October 2026 hack and has had EU licence trouble.",
+  "max_supply_rule": "200 million at launch, being burned down toward 100 million",
+  "inflation": "None: no new BNB is created. Supply shrinks by about 1.6 million BNB a quarter, about 5% a year at the 2026 pace.",
+  "buyback": {
+   "status": "no",
+   "note": "Burns do not use market buybacks: a formula based on price and blocks decides how much BNB is destroyed."
+  },
+  "burn": {
+   "status": "yes",
+   "note": "37th quarterly burn on 19 October 2026: 1,646,196 BNB, about $1.2 billion. A small part of every gas fee is burned too."
+  },
+  "holder_value": "Mostly through the shrinking supply. People who stake BNB with validators also earn a share of the chain's fees.",
+  "earns": {
+   "what": "Fees users paid on BNB Smart Chain, last 12 months",
+   "usd": 155137562,
+   "period": "12 months",
+   "source": "https://api.llama.fi/summary/fees/bsc?dataType=dailyFees"
+  },
+  "vesting": "No unlock schedule found. CoinGecko counts the whole remaining supply as circulating.",
+  "next_unlock": null,
+  "next_unlock_note": "None: all remaining BNB is counted as circulating, and supply goes down with every burn.",
+  "tge": "2017-07-03",
+  "lift": [
+   "The four burns of 2026 destroyed about 6.2 million BNB, close to 5% of the coins that are left.",
+   "28 May 2026: VanEck launched the first US spot BNB ETF (VBNB) on Nasdaq.",
+   "The Hooke upgrade, with optional quantum-safe signatures, targets the main network in mid to late January 2027."
+  ],
+  "hold": [
+   "29 Oct 2026: hackers took about $6.3 billion from Binance. It covered customers, but BNB fell about 9% in an hour.",
+   "Binance withdrew its EU licence bid in Greece in June 2026 and cut back services for EU clients from July.",
+   "Only 45 validators are active at a time, and in November 2026 the top 21 held about 86% of the staked BNB."
+  ],
+  "dates": [
+   {
+    "d": "2027-01-20",
+    "approx": true,
+    "kind": "Event",
+    "t": "38th quarterly BNB burn (expected)",
+    "s": "BNB is burned every quarter, and past January burns came around the middle of the month. The amount depends on the price and the number of blocks. No official date yet.",
+    "source": "https://www.bnbchain.org/en/blog/35th-bnb-burn"
+   },
+   {
+    "d": "2027-01-25",
+    "approx": true,
+    "kind": "Upgrade",
+    "t": "Hooke upgrade on the main network (target)",
+    "s": "Adds support for quantum-safe signatures on BNB Smart Chain. BNB Chain targets mid to late January 2027. Holders do not need to move coins.",
+    "source": "https://coinranking.com/news/bnb-chain-hooke-upgrade-adds-post-quantum-signatures-testnet-december"
+   },
+   {
+    "d": "2027-03-31",
+    "approx": true,
+    "kind": "Launch",
+    "t": "BNB Chain's new high speed chain (early 2027 plan)",
+    "s": "BNB Chain plans to launch a new, much faster main chain in early 2027, after a test version. It is a goal and can move.",
+    "source": "https://www.bnbchain.org/en/blog/bnb-chain-h2-2026-tech-roadmap-doubling-down-on-speed"
+   }
+  ],
+  "ath_note": "",
+  "sources": [
+   "https://www.bnbchain.org/en/blog/35th-bnb-burn",
+   "https://blockonomi.com/bnb-chain-completes-37th-bnb-burn-removing-1-65m-bnb-from-supply/",
+   "https://theblock.co/research/intelligence/binance-security-incident-response-market-resilience-448082",
+   "https://coinpaprika.com/education/bnb-chain-ecosystem",
+   "https://www.theblock.co/post/402874/vaneck-debuts-first-us-spot-bnb-etf-latest-crypto-investment-product-expansion"
+  ],
+  "unsure": [
+   "The 38th burn has no official date or amount. One tracker estimated about 1.5 million BNB at the higher October price.",
+   "Binance's EU licence status after July 2026: not confirmed.",
+   "BNB launch date: the 2017 public sale ran from about 26 June to 3 July 2017, sources differ by a few days.",
+   "The Block page on the hack is marked as commissioned by Binance. The size of the hack is also reported by several independent outlets."
+  ],
+  "burnt": true
+ },
+ {
+  "sym": "HYPE",
+  "name": "Hyperliquid",
+  "tag": "Its own blockchain with a large on-chain exchange for futures trading (2024)",
+  "group": "Trading",
+  "why": "The exchange took about $924 million in fees over the last 12 months, and most of it buys HYPE and burns it.",
+  "warn": "About 24% of the supply belongs to the team, with no public release schedule, so future selling is hard to predict.",
+  "max_supply_rule": "1 billion at most, now lower because bought back coins are burned",
+  "inflation": "Staking pays about 2.2% a year in new coins from a reserve. That reserve still holds about 409 million HYPE for future rewards.",
+  "buyback": {
+   "status": "yes",
+   "note": "Automatic and daily: the Assistance Fund bought about $88.6 million of HYPE in the 30 days to 20 Dec 2026."
+  },
+  "burn": {
+   "status": "yes",
+   "note": "85% of voting stake agreed in Dec 2025 that Assistance Fund coins count as burned: about 50.5 million HYPE on 22 Dec 2026."
+  },
+  "holder_value": "Indirectly: fees buy and burn HYPE. Stakers get new coins and 5% to 40% off trading fees, not a cash share of fees.",
+  "earns": {
+   "what": "Revenue used to buy HYPE (fees after the shares of partners and liquidity providers)",
+   "usd": 728622214,
+   "period": "12 months",
+   "source": "https://defillama.com/protocol/hyperliquid"
+  },
+  "vesting": "The team holds 23.8% of the original supply (about 238 million). No full schedule is public: releases, if any, come on the 6th of each month.",
+  "next_unlock": null,
+  "next_unlock_note": "Possible team release on 6 Jan 2027, amount not announced. Trackers show 9.92 million, but the team released only 60,000 on 6 Dec 2026.",
+  "tge": "2024-11-29",
+  "lift": [
+   "About $729 million of revenue went to buying HYPE in the last 12 months",
+   "Three US spot HYPE ETFs launched in 2026. They held about $286 million on 16 Dec 2026",
+   "Nov 2026: the head of the US regulator CFTC described two legal routes into the US market"
+  ],
+  "hold": [
+   "No US approval yet: the CFTC chair said on-chain exchanges get no special exemption",
+   "The team can release more at any time: 3.75 million HYPE were sold to one buyer in October 2026",
+   "Buybacks depend on trading fees, so they shrink when trading slows down"
+  ],
+  "dates": [
+   {
+    "d": "2027-01-06",
+    "approx": false,
+    "kind": "Unlock",
+    "t": "Monthly team release day",
+    "s": "Team coins, if any, are released on the 6th of the month. Trackers list 9.92 million HYPE, but recent releases were far smaller: 180,000 in November and 60,000 in December 2026.",
+    "source": "https://trustswap.com/blog/hyperliquids-november-unlock-is-923-million-on-one-tracker-the-team-says-15-million"
+   },
+   {
+    "d": "2027-03-31",
+    "approx": true,
+    "kind": "Upgrade",
+    "t": "Plan for quantum resistant signatures due (Q1 2027)",
+    "s": "Hyperliquid said on 4 Dec 2026 that it will publish its technical proposal in the first quarter of 2027. Going live comes later, with no date yet.",
+    "source": "https://cointelegraph.com/news/hyperliquid-post-quantum-technical-proposal-q1-2027"
+   }
+  ],
+  "ath_note": "",
+  "sources": [
+   "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees",
+   "https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/staking",
+   "https://coinlaw.io/hype-token-burn-validator-vote/",
+   "https://trustswap.com/blog/hyperliquids-november-unlock-is-923-million-on-one-tracker-the-team-says-15-million",
+   "https://www.coindesk.com/markets/2026/11/20/cftc-tells-hyperliquid-and-crypto-rivals-no-special-rules-for-onchain-trading"
+  ],
+  "unsure": [
+   "Circulating supply differs: CoinGecko 235 million, Hyperliquid's own API 300 million (22 Dec 2026). So the market cap differs by source too.",
+   "The January 2027 team amount was not announced in anything found. next_unlock is empty for that reason: do not show the tracker's 9.92 million as a fact (quantum.json does).",
+   "The burned total (50.46 million), the reward reserve and the 2.2% staking rate were read from Hyperliquid's public API on 22 Dec 2026.",
+   "One site says the burn vote was proposed on 23 Nov 2026. The other sources date it to December 2025, and the burn rule is in the official docs.",
+   "One report says five HYPE ETFs exist. Three (BHYP, HYPG, THYP) are named in several sources.",
+   "HIP-3 (markets built by outsiders) is in the official docs. HIP-4 prediction markets have one report, with no date. No dated HIP upgrade was found."
+  ]
+ },
+ {
+  "sym": "SUI",
+  "name": "Sui",
+  "tag": "A newer, fast smart contract chain built by Mysten Labs (2023)",
+  "group": "Smart contract chains",
+  "why": "Big investor unlocks are finished, three US spot SUI ETFs launched in February 2026, and quantum-safe keys went live in December.",
+  "warn": "About 58% of all SUI is not in circulation yet, and new coins arrive every month until at least 2030.",
+  "max_supply_rule": "Fixed at 10 billion",
+  "inflation": "About 5% more coins over the next 12 months, about 208 million SUI from unlocks and staking rewards.",
+  "buyback": {
+   "status": "yes",
+   "note": "Tiny: the Sui Foundation uses USDsui stablecoin income to buy SUI, about $2,000 at a time. Bought coins are handed out again, not burned."
+  },
+  "burn": {
+   "status": "no",
+   "note": "No burn of SUI. Part of the storage fees stays locked in a storage fund."
+  },
+  "holder_value": "Stakers earn transaction fees plus new SUI. Fees are now so small that almost all of the reward is new coins.",
+  "earns": {
+   "what": "Fees users paid on the chain, last 12 months",
+   "usd": 2070330,
+   "period": "12 months",
+   "source": "https://api.llama.fi/summary/fees/sui?dataType=dailyFees"
+  },
+  "vesting": "Investor rounds are fully unlocked. Early contributors, the Mysten Labs treasury, the community reserve and staking rewards run to 2030 and beyond.",
+  "next_unlock": {
+   "date": "2027-01-01",
+   "amount": 19724038,
+   "pct_circ": 0.47,
+   "who": "Early contributors, staking rewards, community reserve, Mysten Labs (30 Dec to 1 Jan)"
+  },
+  "next_unlock_note": "",
+  "tge": "2023-05-03",
+  "lift": [
+   "8 Dec 2026: Sui switched on optional quantum-safe signatures for normal accounts, without changing addresses.",
+   "November 2026: Hashi went live, letting people use Bitcoin as collateral on Sui, with 20 plus partners.",
+   "Monthly unlocks are far smaller now: about 20 million SUI a month, about 0.5% of the coins in circulation."
+  ],
+  "hold": [
+   "The network stopped for hours in January 2026 and three more times on 28 and 29 May 2026. No funds were lost.",
+   "Fees fell to about $122,000 in the last 30 days, so the chain earns very little for its size.",
+   "About $333 million sits in Sui's DeFi apps, against about $4 billion on Solana (DefiLlama, December 2026)."
+  ],
+  "dates": [
+   {
+    "d": "2027-01-01",
+    "approx": false,
+    "kind": "Unlock",
+    "t": "Monthly unlock: about 19.7 million SUI",
+    "s": "About 0.47% of circulating coins are released between 30 December and 1 January, to early contributors, stakers, the community reserve and Mysten Labs.",
+    "source": "https://defillama.com/unlocks/sui-foundation"
+   },
+   {
+    "d": "2027-01-31",
+    "approx": true,
+    "kind": "Upgrade",
+    "t": "Quantum-safe keys by default in new wallets (January)",
+    "s": "New wallets from supported apps such as Slush are planned to use quantum-safe keys by default from January 2027. Older wallets keep working and can switch.",
+    "source": "https://cryptobriefing.com/sui-wallets-quantum-resistant-keys-default/"
+   },
+   {
+    "d": "2027-01-31",
+    "approx": false,
+    "kind": "Unlock",
+    "t": "Monthly unlock: about 19.4 million SUI",
+    "s": "The next monthly release, about 0.47% of circulating coins. The same pattern repeats around every month end, slowly getting smaller.",
+    "source": "https://defillama.com/unlocks/sui-foundation"
+   }
+  ],
+  "ath_note": "",
+  "sources": [
+   "https://coinranking.com/news/suis-december-vesting-unlock-releases-about-14-million-sui",
+   "https://www.coinglass.com/currencies/SUI/vesting",
+   "https://www.sui.io/buybacks",
+   "https://docs.sui.io/learn/tokenomics",
+   "https://www.theblock.co/post/403124/sui-traces-three-mainnet-halts-to-upgrade-bugs-including-a-fix-it-knew-carried-halt-risk"
+  ],
+  "unsure": [
+   "Unlock sizes: DefiLlama gives about 19.7 million SUI for the turn of the year, CoinGlass 20.47 million dated 3 January. DefiLlama's figures are read from the chart in Sui's own schedule.",
+   "DefiLlama has an older second page for Sui (dataset 'sui') that still shows about 82 million a month. Do not use it, use 'sui-foundation'.",
+   "Total SUI bought back: Sui's page shows 23,800 SUI for the year, a news summary says over 1.1 million. Not confirmed.",
+   "Release schedule after 2030: not confirmed.",
+   "The last Sui fee figures (30 days) may be low partly because stablecoin transfers became free in 2026. No confirmed cause found."
+  ]
+ },
+ {
+  "sym": "NEAR",
+  "name": "NEAR Protocol",
+  "tag": "Fast smart contract network that also swaps coins across many chains (2020)",
+  "group": "Smart contract chains",
+  "why": "Live since 2020, with about $60 million in swap fees on NEAR Intents over 12 months and a US spot ETF since 29 Sep 2026.",
+  "warn": "There is no supply cap: new coins are still created every year, and buybacks are smaller than that.",
+  "max_supply_rule": "No max supply",
+  "inflation": "Capped at 2.5% a year (2.45% measured in Sept 2026). Holders voted to bring the cap down to 1.6% over 24 months, starting in early 2027.",
+  "buyback": {
+   "status": "yes",
+   "note": "Since 23 Feb 2026, NEAR's share of Intents fees buys NEAR on the open market: about $10.7 million so far. These coins are kept, not burned."
+  },
+  "burn": {
+   "status": "yes",
+   "note": "All network fees are burned since 4 Nov 2026 (about 70% before). It is small: about $75,000 in the last 30 days."
+  },
+  "holder_value": "Indirectly: Intents fees buy NEAR and network fees are burned. Stakers are paid in new coins (90% of new issuance), not in fees.",
+  "earns": {
+   "what": "NEAR's own share of Intents fees plus burned network fees",
+   "usd": 11893714,
+   "period": "12 months",
+   "source": "https://defillama.com/protocol/near-protocol"
+  },
+  "vesting": "The original team, backer and foundation schedules are all finished. New supply now comes from staking rewards.",
+  "next_unlock": null,
+  "next_unlock_note": "None scheduled: the launch allocations are fully released. Only yearly issuance adds coins.",
+  "tge": "2020-10-13",
+  "lift": [
+   "16 Nov 2026: the plan to cut the yearly issuance cap from 2.5% to 1.6% was ratified",
+   "29 Sep 2026: Bitwise launched the first US spot NEAR ETF (ticker NRR) on NYSE Arca",
+   "Swap fees on NEAR Intents were about $10.9 million in the last 30 days"
+  ],
+  "hold": [
+   "No max supply, and the issuance cut only starts once validators adopt the upgrade",
+   "19 and 20 Dec 2026: two emergency security updates after flaws in how validators send and receive messages",
+   "Most Intents fees go to partner apps: NEAR kept about $2.1 million of $10.9 million in 30 days"
+  ],
+  "dates": [
+   {
+    "d": "2027-02-07",
+    "approx": true,
+    "kind": "Upgrade",
+    "t": "Validators get quantum resistant keys (nearcore 2.16)",
+    "s": "Validators can add a second key type that resists quantum computers. The target is early February 2027, and using both keys is planned to become mandatory in March.",
+    "source": "https://www.kucoin.com/news/flash/near-protocol-adds-quantum-resistant-signatures-aims-for-hybrid-consensus-by-2027"
+   },
+   {
+    "d": "2027-02-16",
+    "approx": true,
+    "kind": "Upgrade",
+    "t": "Yearly issuance cap starts falling from 2.5% to 1.6%",
+    "s": "The start is planned one quarter after the vote was ratified on 16 Nov 2026. Validators must adopt the upgrade first, and NEAR One still has to publish the exact date.",
+    "source": "https://near.org/blog/near-inflation-rate-reducing-to-1-6-percent"
+   },
+   {
+    "d": "2027-12-31",
+    "approx": true,
+    "kind": "Upgrade",
+    "t": "Target: full quantum resistant consensus",
+    "s": "The team aims for the whole validator system to use quantum resistant signatures in late 2027.",
+    "source": "https://www.kucoin.com/news/flash/near-protocol-adds-quantum-resistant-signatures-aims-for-hybrid-consensus-by-2027"
+   }
+  ],
+  "ath_note": "",
+  "sources": [
+   "https://near.org/blog/near-inflation-rate-reducing-to-1-6-percent",
+   "https://gov.near.org/t/hsp-029-establish-a-24-month-issuance-ramp-to-a-1-6-target-rate-of-near-token-emissions/42644",
+   "https://defillama.com/protocol/near-intents",
+   "https://bitwiseinvestments.com/newsroom/the-bitwise-near-etf-nrr-launches-as-first-spot-near-etp-in-the-us",
+   "https://github.com/near/nearcore/releases"
+  ],
+  "unsure": [
+   "16 Feb 2027 for the issuance cut comes from one news report and matches the one quarter rule. NEAR's own pages give no calendar date.",
+   "DefiLlama counts $10.7 million of buybacks since 23 Feb 2026. News articles say about $8 million or 1.84 million NEAR at earlier dates.",
+   "CoinMarketCap reports a denial of service attack that slowed blocks on 18 and 19 Dec 2026. GitHub confirms the two emergency releases, not the attack itself.",
+   "Launch date used: 13 Oct 2020, when transfers were switched on. The mainnet genesis was 22 Apr 2020 (DefiLlama counts from then). The October date was not opened on a page.",
+   "Grayscale's NEAR trust (GSNR) had not been converted to an ETF at the last report found (Sept 2026)."
+  ]
+ },
+ {
+  "sym": "TAO",
+  "name": "Bittensor",
+  "tag": "A network that pays people in TAO for running useful AI services (2021)",
+  "group": "AI",
+  "why": "Running since 2021 with a 21 million cap, halvings and no early sale. One index counts 24 of its AI projects with paying customers.",
+  "warn": "A small group still controls key decisions, and supply still grows by about 8% to 11% a year.",
+  "max_supply_rule": "Fixed at 21 million, with halvings",
+  "inflation": "About 3,600 new TAO a day since the 15 Dec 2025 halving (about 11% a year), or about 2,600 a day after the new burn (about 8%). Next halving: about 12 Dec 2029.",
+  "buyback": {
+   "status": "no",
+   "note": "The network does not buy TAO. Some of its projects (14 of 24 in one report) use income to buy their own project tokens."
+  },
+  "burn": {
+   "status": "yes",
+   "note": "New since 16 Dec 2026: about 1,000 TAO a day is burned from project liquidity pools. Governance can change the rate."
+  },
+  "holder_value": "No fee income. Stakers are paid in newly created coins, so rewards come from inflation.",
+  "earns": {
+   "what": "Not available: no tracker publishes confirmed network revenue. Estimates of customer income across its projects run from $28 million to $70 million a year.",
+   "usd": null,
+   "period": "12 months",
+   "source": "https://cryptobriefing.com/bittensor-revenue-run-rate-70m/"
+  },
+  "vesting": "None. No early sale and no team allocation: every TAO is earned from the network.",
+  "next_unlock": null,
+  "next_unlock_note": "None: coins are only created as rewards, nothing is locked for a team or investors.",
+  "tge": "2021-01-03",
+  "lift": [
+   "16 Dec 2026: a daily burn of about 1,000 TAO started, cutting supply growth by about 28%",
+   "17 Dec 2026: all 20 block producing seats moved to quantum resistant signatures",
+   "23 Oct 2026: Grayscale updated its filing to turn its TAO trust (GTAO) into an ETF on NYSE Arca"
+  ],
+  "hold": [
+   "April 2026: Covenant AI, a top builder, left and called it 'decentralization theatre'. TAO fell 15% or more",
+   "Customer income is far below the value of new TAO paid out to its projects",
+   "No US spot ETF is trading yet, and the Grayscale filing gives no launch date"
+  ],
+  "dates": [
+   {
+    "d": "2027-12-31",
+    "approx": true,
+    "kind": "Event",
+    "t": "Target: control handed over to the community",
+    "s": "Co-founder Jacob Steeves published a plan to fully decentralize Bittensor by about December 2027. It answers the biggest complaint about the network, but it is a target, not a promise.",
+    "source": "https://cryptobriefing.com/bittensor-decentralization-roadmap-18-months/"
+   }
+  ],
+  "ath_note": "",
+  "sources": [
+   "https://taostats.io/tokenomics",
+   "https://www.coingabbar.com/en/bittensor-v508-tao-burn-1000-daily-supply-growth",
+   "https://www.theblock.co/news/ecosystems/2026-04-09-covenant-ai-exits-bittensor-tao-396959",
+   "https://www.sec.gov/Archives/edgar/data/0002029297/000119312526430543/gtao_s-1_amendment_2.htm",
+   "https://cryptobriefing.com/bittensor-decentralization-roadmap-18-months/"
+  ],
+  "unsure": [
+   "Next halving: Taostats says 12 Dec 2029, DefiLlama 15 Dec 2029. It is triggered at 15.75 million TAO issued, not by date. It is outside the dates window, so it sits in the inflation line only. One blog says 14 Dec 2026: that is wrong.",
+   "The burn of 1,000 TAO a day is the foundation's own estimate. One analysis counted 3,761 TAO burned from 16 to 20 Dec 2026, with the pace easing slightly.",
+   "Whether the max supply is now below 21 million after burns: the foundation says so, no figure is published.",
+   "Customer revenue figures come from SubConnect and are estimates, not audited.",
+   "ETF: no source shows a spot TAO ETF trading by 22 Dec 2026, but nothing newer than late October was found about the filing.",
+   "The launch date 3 Jan 2021 is DefiLlama's start of mining rewards. Other pages only say January 2021."
+  ]
+ },
+ {
+  "sym": "VVV",
+  "name": "Venice AI",
+  "tag": "Token of Venice, a private AI app. Staking it gives AI credits (2025)",
+  "group": "AI",
+  "why": "Venice has paying customers, raised $65 million at a $1 billion valuation in July 2026, and has burned VVV every month since Dec 2025.",
+  "warn": "The company alone sets the supply rules, and VVV gives no ownership, vote or legal claim on Venice's income.",
+  "max_supply_rule": "No max supply (100 million at launch, about 81.4 million now)",
+  "inflation": "2 million new VVV a year (about 2.5% of total supply). Falls to 1.8 million on 5 Jan, 1.5 million on 5 Feb and 1 million on 5 Mar 2027.",
+  "buyback": {
+   "status": "yes",
+   "note": "Venice uses part of its revenue to buy VVV and burn it: 22,127 VVV (about $535,000) on 7 Dec 2026, the seventh record month in a row."
+  },
+  "burn": {
+   "status": "yes",
+   "note": "About 34 million VVV burned so far, but 33.5 million of that was one burn in March 2025, mostly unclaimed airdrop coins."
+  },
+  "holder_value": "Partly: stakers get newly created VVV and can lock it to mint DIEM, worth $1 of AI credit a day. Revenue only reaches holders through burns.",
+  "earns": {
+   "what": "Value of VVV bought and burned on chain. Venice's own sales are private and not included.",
+   "usd": 6417052,
+   "period": "12 months",
+   "source": "https://defillama.com/protocol/venice"
+  },
+  "vesting": "Team coins finish on 27 Jan 2027. July 2026 investors hold 1.5 million VVV plus rights to buy 5 million, locked until about July 2027.",
+  "next_unlock": {
+   "date": "2027-01-27",
+   "amount": 360000,
+   "pct_circ": 0.72,
+   "who": "Team: the last part of a daily release (about 10,300 a day) that ends on this date"
+  },
+  "next_unlock_note": "",
+  "tge": "2025-01-27",
+  "lift": [
+   "10 Dec 2026: Venice announced it will halve new VVV from 2 million to 1 million a year by 5 March 2027",
+   "7 Dec 2026: record monthly burn of 22,127 VVV, worth about $535,000",
+   "24 Nov 2026: the founder said yearly revenue pace passed $200 million (company figure, not audited)"
+  ],
+  "hold": [
+   "About 167,000 new VVV are created a month, more than is burned (about $1.5 million worth in 30 days)",
+   "The company holds over 30 million VVV, more than a third of all coins",
+   "Up to 6.5 million investor VVV can start to arrive from about July 2027, over three years"
+  ],
+  "dates": [
+   {
+    "d": "2027-01-05",
+    "approx": false,
+    "kind": "Upgrade",
+    "t": "New VVV cut to 1.8 million a year",
+    "s": "The first of three planned cuts, down from 2 million. Fewer new coins means less dilution, but also lower staking rewards.",
+    "source": "https://www.kucoin.com/news/flash/venice-to-reduce-vvv-annual-supply-in-three-stages"
+   },
+   {
+    "d": "2027-01-27",
+    "approx": false,
+    "kind": "Unlock",
+    "t": "Team coins finish unlocking",
+    "s": "The two year daily release of team coins ends. About 360,000 VVV (0.7% of circulating coins) are left to come out before then.",
+    "source": "https://defillama.com/unlocks/venice"
+   },
+   {
+    "d": "2027-03-05",
+    "approx": false,
+    "kind": "Upgrade",
+    "t": "New VVV cut to 1 million a year",
+    "s": "The last of the three cuts, after a step to 1.5 million on 5 February. It halves the rate of late 2026.",
+    "source": "https://www.kucoin.com/news/flash/venice-to-reduce-vvv-annual-supply-in-three-stages"
+   },
+   {
+    "d": "2027-07-01",
+    "approx": true,
+    "kind": "Unlock",
+    "t": "Investor VVV starts unlocking",
+    "s": "The one year lock on the July 2026 investors ends. Up to about 6,000 VVV a day could follow over three years, if they also use their right to buy more.",
+    "source": "https://www.theblock.co/post/406934"
+   }
+  ],
+  "ath_note": "",
+  "sources": [
+   "https://www.kucoin.com/news/flash/venice-to-reduce-vvv-annual-supply-in-three-stages",
+   "https://whatisvenice.com/",
+   "https://venice.ai/blog/tokenomics-update-credit-burns-and-diem-supply-expansion",
+   "https://www.theblock.co/post/406934",
+   "https://finance.yahoo.com/markets/crypto/articles/venice-notches-seventh-straight-record-193146905.html"
+  ],
+  "unsure": [
+   "The emission cuts of Jan, Feb and Mar 2027 are confirmed by several news outlets. Venice's own post was not opened. Each step needs a transaction by Venice.",
+   "The team unlock amount is what DefiLlama shows as left on 22 Dec 2026. It is a daily stream, not one release on 27 Jan.",
+   "Investor vesting: The Block says one year locked, then three years. Cryptonews says four years locked. 1 July 2027 is one year after the announcement, not a published date.",
+   "Revenue of $200 million a year is Venice's own claim. A Venice executive estimated about 10% of revenue goes to buying and burning VVV.",
+   "The burned coins are already out of the 81.4 million total supply."
+  ]
+ },
+ {
+  "sym": "LINK",
+  "name": "Chainlink",
+  "tag": "The network that feeds real world prices and data to blockchains (2017)",
+  "group": "DeFi",
+  "why": "It guards about three fifths of all value that relies on price feeds, and it earned about $58.6 million in the last 12 months.",
+  "warn": "About 70 million new LINK a year reach the market from the team's reserves, far more than the Chainlink Reserve buys.",
+  "max_supply_rule": "Fixed at 1 billion",
+  "inflation": "About 70 million LINK a year (around 9% of the coins in circulation) released in four batches. About 222 million are still held back.",
+  "buyback": {
+   "status": "yes",
+   "note": "The Chainlink Reserve turns network income into LINK every Thursday. It held 7,365,606 LINK on 17 December 2026, with no withdrawals reported."
+  },
+  "burn": {
+   "status": "no",
+   "note": "No burn. LINK in the Reserve is stored, not destroyed."
+  },
+  "holder_value": "Fee income is turned into LINK for the Reserve, not paid to holders. Stakers earn a base reward of about 4.5% a year from a pool capped at 45 million LINK.",
+  "earns": {
+   "what": "Revenue",
+   "usd": 58598986,
+   "period": "12 months",
+   "source": "https://defillama.com/protocol/chainlink"
+  },
+  "vesting": "About 222 million LINK sit in the team's non circulating wallets. At today's pace they would last about 3 more years. There is no published timetable.",
+  "next_unlock": null,
+  "next_unlock_note": "No published date. Releases come about every 3 months: the last was 11.25 million LINK on 18 December 2026, and the first of 2026 was 19 million on 3 April.",
+  "tge": "2017-09-19",
+  "lift": [
+   "The Reserve bought 438,396 LINK in the first 3 weeks of December 2026, after 452,134 in all of November.",
+   "Two US spot LINK funds already trade (Grayscale and Bitwise). Fidelity filed for a third on 25 November 2026.",
+   "DTCC, which settles US share trades, is building a collateral platform with Chainlink, now planned for early 2027."
+  ],
+  "hold": [
+   "70 million LINK were released in 2026. In November the Reserve bought less than 0.5 million.",
+   "On 19 December 2026 a team reserve wallet moved 4 million LINK (about $31 million) to Coinbase. No reason was given.",
+   "Big names testing Chainlink does not automatically lift LINK: the price is lower than a year ago while adoption grew."
+  ],
+  "dates": [
+   {
+    "d": "2027-03-31",
+    "approx": true,
+    "kind": "Launch",
+    "t": "DTCC Collateral AppChain, built with Chainlink",
+    "s": "DTCC and Chainlink plan to open this platform for moving collateral around the clock in the first quarter of 2027. It was first planned for late 2026, so it can move again.",
+    "source": "https://www.tokenpost.com/news/business/29205"
+   }
+  ],
+  "ath_note": "",
+  "sources": [
+   "https://cryptoticker.io/en/chainlink-reserve-adds-151576-link-price-recovers/",
+   "https://cryptobriefing.com/chainlink-reserve-adds-452134-link-november/",
+   "https://defillama.com/unlocks/chainlink",
+   "https://alearesearch.substack.com/p/chainlink-swift-dtcc",
+   "https://247wallst.com/investing/cryptocurrency/2026/12/06/is-chainlinks-growing-link-reserve-enough-to-offset-new-token-supply/"
+  ],
+  "unsure": [
+   "Next quarterly release has no published date. In past years the first one fell between 2 February (2024), 14 March (2025) and 3 April (2026).",
+   "24/7 Wall St. wrote that the September and December 2026 releases were not confirmed. DefiLlama shows 18.75 million on 9 October and 11.25 million on 18 December 2026, and CoinGecko's circulating supply matches that total.",
+   "No launch date for the Fidelity fund (proposed ticker FLNK).",
+   "No date found for SmartCon 2027 (Chainlink says there was none in 2026).",
+   "About 3 years left for the non circulating supply is our own sum: 222 million divided by 70 million a year.",
+   "tge is the public sale date."
+  ]
+ },
+ {
+  "sym": "ONDO",
+  "name": "Ondo Finance",
+  "tag": "Voting coin of Ondo, which puts US Treasuries and stocks on blockchains (2024)",
+  "group": "Real world assets",
+  "why": "Ondo reports about $4 billion in assets and more than 500,000 holders across its tokenized Treasuries and stocks.",
+  "warn": "A court fight over who runs Ondo and a very large unlock both land in January 2027, and the coin earns nothing from fees.",
+  "max_supply_rule": "10 billion, no planned inflation",
+  "inflation": "One big release every January: about 1.71 billion ONDO in 2027, equal to about 35% of the coins in circulation. The same again in 2028 and 2029.",
+  "buyback": {
+   "status": "no",
+   "note": "None found. Ondo's income goes to the company, not to buying ONDO."
+  },
+  "burn": {
+   "status": "no",
+   "note": "None found."
+  },
+  "holder_value": "No. ONDO gives voting rights only: no share of fees, no staking reward and no buyback.",
+  "earns": {
+   "what": "Fees, almost all of it interest passed on to holders of Ondo's dollar products, not to ONDO holders",
+   "usd": 74871265,
+   "period": "12 months",
+   "source": "https://defillama.com/protocol/ondo-finance"
+  },
+  "vesting": "Ecosystem fund, core team (5 year lock) and early investors: one release every January until January 2029.",
+  "next_unlock": {
+   "date": "2027-01-18",
+   "amount": 1710101380,
+   "pct_circ": 35.1,
+   "who": "Ecosystem fund 792 million, team 660 million, early investors 258 million"
+  },
+  "next_unlock_note": "",
+  "tge": "2024-01-18",
+  "lift": [
+   "Assets on the platform passed $4 billion in June 2026, up from about $1.95 billion at the start of the year.",
+   "Its tokenized stocks arm passed $1 billion on 11 May 2026, a first for tokenized stocks according to Ondo.",
+   "In December 2026 it signed an early stage deal with South Korea's Hanwha Asset Management on tokenized funds."
+  ],
+  "hold": [
+   "After its founder's death in 2026, a Delaware court case is deciding who runs Ondo. More claims go to trial in late January.",
+   "The founder's estate, much of it in ONDO, may face a tax bill in February 2027. Sales are possible, not confirmed.",
+   "In July 2026 Ondo dropped its own blockchain plan, one of the uses people had hoped for from the coin."
+  ],
+  "dates": [
+   {
+    "d": "2027-01-18",
+    "approx": false,
+    "kind": "Unlock",
+    "t": "About 1.71 billion ONDO unlock (35% of circulation)",
+    "s": "The yearly January release for the ecosystem fund, the team and early investors. Some trackers say 1.94 billion. Unlocked does not mean sold, but it adds a lot of supply at once.",
+    "source": "https://defillama.com/unlocks/ondo-finance"
+   },
+   {
+    "d": "2027-01-31",
+    "approx": true,
+    "kind": "Event",
+    "t": "Trial over control of Ondo Finance",
+    "s": "After the founder died in 2026, the family and the acting CEO took their dispute to court. The remaining claims go to trial in Delaware in late January. The result can decide who runs the company.",
+    "source": "https://www.theblock.co/news/ecosystems/2026-12-20-late-ondo-founders-mother-wins-delaware-ruling-in-fight-for-control-of-tokenization-firm-wsj-456249"
+   },
+   {
+    "d": "2027-02-28",
+    "approx": true,
+    "kind": "Event",
+    "t": "Possible sale of the late founder's ONDO",
+    "s": "The founder's estate may owe more than $500 million in tax in February. It could ask for more time or pay in parts, so a sale of ONDO is possible but not confirmed.",
+    "source": "https://news.bitcoin.com/featured/ondo-price-crashes-battle-over-late-founders-1-1-billion-estate-intensifies/"
+   },
+   {
+    "d": "2028-01-18",
+    "approx": false,
+    "kind": "Unlock",
+    "t": "Another 1.71 billion ONDO unlock",
+    "s": "The same yearly release again, for the ecosystem fund, the team and early investors. The last one is due in January 2029.",
+    "source": "https://defillama.com/unlocks/ondo-finance"
+   }
+  ],
+  "ath_note": "",
+  "sources": [
+   "https://www.theblock.co/news/ecosystems/2026-12-20-late-ondo-founders-mother-wins-delaware-ruling-in-fight-for-control-of-tokenization-firm-wsj-456249",
+   "https://docs.ondo.foundation/ondo-token",
+   "https://defillama.com/unlocks/ondo-finance",
+   "https://www.coindaro.com/events/ondo-unlock-january-2027/",
+   "https://www.duvqor.com/en/posts/ondo-token-value-accrual-fee-switch/"
+  ],
+  "unsure": [
+   "Unlock size: DefiLlama and Tokenomics.com say 1.71 billion, Tokenomist and the original vesting chart say 1.94 billion. Ondo has not said which. We used 1.71 billion because CoinGecko's 4.869 billion circulating supply matches DefiLlama's running total.",
+   "Unlock day: DefiLlama says 17 January, Tokenomist and Tokenomics.com say 18 January.",
+   "Exact trial day and exact tax day were not found, only late January and February.",
+   "How many ONDO the estate holds, and whether they are part of the January unlock, is not confirmed.",
+   "A vote on sharing fees with holders was reported as planned for the second half of 2026. No result was found.",
+   "Who is CEO is still moving: Ian De Bode is acting CEO under a September court order, while the 18 December ruling says Kathleen Allman validly appointed herself.",
+   "The $4 billion and 500,000 holders are Ondo's own figures, as reported by The Block."
+  ]
+ },
+ {
+  "sym": "AAVE",
+  "name": "Aave",
+  "tag": "The largest crypto lending app: deposit to earn, or borrow against coins (2020)",
+  "group": "DeFi",
+  "why": "It holds more than $24 billion in deposits and took in $108.9 million in revenue from 1 January to 14 December 2026.",
+  "warn": "Buybacks have been off since 19 April 2026, after a hack at another project left a big hole in Aave's lending pools.",
+  "max_supply_rule": "Fixed at 16 million",
+  "inflation": "Very low: about 150 AAVE a day go to stakers, roughly 55,000 a year or 0.4% of circulation, paid from coins that already exist.",
+  "buyback": {
+   "status": "paused",
+   "note": "$46 million bought about 250,000 AAVE from April 2025 to April 2026. Paused since 19 April 2026. A restart is promised in Aavenomics 3.0, not yet voted on."
+  },
+  "burn": {
+   "status": "proposed",
+   "note": "The founder said on 23 October 2026 that Aavenomics 3.0 will include burning. No amount or start date yet."
+  },
+  "holder_value": "Not directly right now: fees go to the Aave treasury, stakers get AAVE rewards, and buybacks, the main link from fees to holders, are paused.",
+  "earns": {
+   "what": "Revenue kept by the protocol",
+   "usd": 99064981,
+   "period": "12 months",
+   "source": "https://defillama.com/protocol/aave"
+  },
+  "vesting": "None. Almost all coins are out. The Aave treasury itself holds about 884,000 AAVE.",
+  "next_unlock": null,
+  "next_unlock_note": "None: there is no unlock timetable. About 97% of all AAVE already circulates.",
+  "tge": "2020-10-02",
+  "lift": [
+   "Aave V4 went live on 30 March 2026 and held $1.75 billion in deposits by 8 November.",
+   "Handled over $370 million of forced repayments in the 4 to 5 December 2026 crash, earning $10.5 million in two days.",
+   "A 17 December 2026 plan would close the last $71 million hole in its main market without selling any AAVE."
+  ],
+  "hold": [
+   "The April 2026 hole was 52,964 ETH in the main market. Aave's treasury would pay up to 39,639 ETH, about $53 million.",
+   "Since the October 2026 Binance hack, USDT and USDC could not back new loans on Aave V3 (still so on 4 December).",
+   "Key builders BGD Labs left in April 2026 after a long fight over money and control between Aave Labs and the community."
+  ],
+  "dates": [
+   {
+    "d": "2026-12-31",
+    "approx": true,
+    "kind": "Vote",
+    "t": "Vote to close the April bad debt in Aave's main market",
+    "s": "The plan uses up to 39,639 ETH from the treasury plus partner money so that the main market ends 2026 with no bad debt. The date is the target, not a promise.",
+    "source": "https://governance.aave.com/t/26798"
+   },
+   {
+    "d": "2027-01-31",
+    "approx": true,
+    "kind": "Vote",
+    "t": "Aavenomics 3.0: plan to bring AAVE buybacks back",
+    "s": "On 17 December 2026 the community was told the new plan for buybacks and staking rewards will be presented in the coming weeks. No exact day is set.",
+    "source": "https://governance.aave.com/t/26798"
+   }
+  ],
+  "ath_note": "",
+  "sources": [
+   "https://governance.aave.com/t/26798",
+   "https://alearesearch.substack.com/p/aave-lends-behind-other-brands",
+   "https://governance.aave.com/t/arfc-pause-aave-buybacks/24686",
+   "https://www.theblock.co/news/defi/2026-03-30-aave-v4-launches-ethereum-mainnet-395617",
+   "https://governance.aave.com/t/26662"
+  ],
+  "unsure": [
+   "Some June 2026 articles said automatic buybacks were already live. That is wrong or premature: DefiLlama shows $0 bought since May 2026, and on 6 December 2026 the founder still wrote that he looks forward to buybacks being back.",
+   "The Aavenomics 3.0 date (end of January 2027) is our reading of 'in the coming weeks', not a published date.",
+   "Whether the bad debt vote has started or finished was not confirmed. The forum post is from 17 December 2026.",
+   "Aave on Arbitrum has a separate hole of 29,835 ETH, waiting for a New York court to release frozen funds. No date.",
+   "Whether USDT and USDC can back new loans again after 4 December 2026 is not confirmed.",
+   "Revenue: DefiLlama shows $99.1 million for 12 months, Aave's own service provider says $108.9 million for 1 January to 14 December 2026.",
+   "Grayscale filed for an AAVE fund on 13 February 2026. No approval or launch was found.",
+   "tge is the day LEND started changing into AAVE. The older LEND coin dates from 2017."
+  ]
+ },
+ {
+  "sym": "MORPHO",
+  "name": "Morpho",
+  "tag": "Open lending network where others build loan markets and vaults (token 2024)",
+  "group": "DeFi",
+  "why": "About $13 billion is deposited and $4.2 billion lent out, and Coinbase uses Morpho for its crypto backed loans.",
+  "warn": "Morpho keeps none of the fees today, so the coin earns nothing, while about 9 million new coins come out every month.",
+  "max_supply_rule": "Fixed at 1 billion",
+  "inflation": "About 100 million MORPHO over 2027, roughly 14% of the coins in circulation, released a little every day.",
+  "buyback": {
+   "status": "no",
+   "note": "None. The December 2026 fee idea would put any income back into growth, not into buying MORPHO."
+  },
+  "burn": {
+   "status": "no",
+   "note": "None found."
+  },
+  "holder_value": "Nothing yet: holders can vote, but the protocol fee is switched off and no payout or buyback to holders is planned.",
+  "earns": {
+   "what": "Interest paid by borrowers. All of it goes to lenders and vault managers, Morpho keeps $0",
+   "usd": 243786044,
+   "period": "12 months",
+   "source": "https://defillama.com/protocol/morpho"
+  },
+  "vesting": "Partners until November 2027, founders until May 2028 at the latest, some contributors and the community reserve until about 2030.",
+  "next_unlock": null,
+  "next_unlock_note": "No single big date: about 9 million MORPHO (1.2% of circulation) are released bit by bit each month.",
+  "tge": "2024-11-21",
+  "lift": [
+   "On 7 December 2026 its co founder opened talks on switching on three protocol fees for the first time. No vote date.",
+   "Fixed rate loans (Morpho Midnight) went live on 21 July 2026, and Coinbase launched loans on it in September.",
+   "In February 2026 Apollo, a giant asset manager, agreed it may buy up to 90 million MORPHO over 4 years."
+  ],
+  "hold": [
+   "Turning on fees would cut what lenders earn, and the plan so far gives MORPHO holders no direct share.",
+   "In March 2026 the hack of the USR stablecoin hit about 15 Morpho vaults: each vault is only as safe as its manager.",
+   "The community reserve is large: 150 million MORPHO were requested for the Morpho Association for 2026 to 2030."
+  ],
+  "dates": [
+   {
+    "d": "2027-11-21",
+    "approx": false,
+    "kind": "Unlock",
+    "t": "Early partners' MORPHO fully released",
+    "s": "The last group of strategic partners (6.7% of all coins) finishes its two year release on this day at the latest. After it, fewer new coins come out each month.",
+    "source": "https://docs.morpho.org/learn/governance/morpho-token/"
+   },
+   {
+    "d": "2028-05-17",
+    "approx": false,
+    "kind": "Unlock",
+    "t": "Founders' MORPHO fully released, at the latest",
+    "s": "The founders hold 15.2% of all coins. Morpho's own documents say their release ends on this day at the latest.",
+    "source": "https://docs.morpho.org/learn/governance/morpho-token/"
+   }
+  ],
+  "ath_note": "",
+  "sources": [
+   "https://castlelabs.io/research/morpho",
+   "https://docs.morpho.org/learn/governance/morpho-token/",
+   "https://finance.biggo.com/news/80dde7bd-a5eb-4c3f-b33e-79339d5c645d",
+   "https://defillama.com/unlocks/morpho",
+   "https://forum.morpho.org/t/2246"
+  ],
+  "unsure": [
+   "No date for the fee vote. The Morpho Association has set no timetable.",
+   "Founder coins: Morpho's documents say released by 17 May 2028 at the latest, DefiLlama counts them all as already unlocked.",
+   "Circulating supply differs: CoinGecko 710 million, DefiLlama's schedule about 680 million for December 2026.",
+   "A forum user counted 117 million MORPHO paid from the community treasury to five wallets since 24 October 2026 and asked what they are for. No answer was posted when we looked.",
+   "The 150 million MORPHO grant (MIP 131): DefiLlama lists the vote of 27 to 30 April 2026 as closed with 100% for. Not checked on the voting site itself.",
+   "Some sites list monthly unlock days (1st or 21st). They disagree with each other, so no day is given.",
+   "Total loss in Morpho vaults from the USR hack is not confirmed."
+  ]
+ },
+ {
+  "sym": "ENA",
+  "name": "Ethena",
+  "tag": "Voting coin of Ethena, the project behind the digital dollar USDe (2024)",
+  "group": "DeFi",
+  "why": "Its digital dollar USDe holds about $4.9 billion, and Tether announced a planned investment in Ethena Labs on 8 December 2026.",
+  "warn": "Holding ENA pays nothing today: buybacks were approved but only start when USDe averages $7.5 billion.",
+  "max_supply_rule": "Fixed at 15 billion",
+  "inflation": "About 1.1 billion team coins a year still unlock (93.75 million a month), about 8% of the coins in circulation.",
+  "buyback": {
+   "status": "no",
+   "note": "Approved by vote on 2 September 2026, not started. It begins when USDe averages $7.5 billion over 14 days. USDe is near $4.9 billion."
+  },
+  "burn": {
+   "status": "no",
+   "note": "No burn. Ethena has not said whether coins bought back later would be burned."
+  },
+  "holder_value": "Not yet: fees go to USDe savers and partners, and ENA only benefits once the approved buyback switches on.",
+  "earns": {
+   "what": "Revenue kept by the protocol, last 12 months. Total fees were about $225 million, most of it paid out to USDe savers and partners",
+   "usd": 4105576,
+   "period": "12 months",
+   "source": "https://api.llama.fi/summary/fees/ethena?dataType=dailyRevenue"
+  },
+  "vesting": "Only the team: about 1.41 billion coins left, released monthly until 5 March 2028. Investors were fully unlocked on 5 October 2026.",
+  "next_unlock": {
+   "date": "2027-01-05",
+   "amount": 93750000,
+   "pct_circ": 0.69,
+   "who": "Team"
+  },
+  "next_unlock_note": "",
+  "tge": "2024-04-02",
+  "lift": [
+   "The monthly investor unlocks are over: the last investor coins were released in one step on 5 October 2026.",
+   "8 December 2026: Tether announced a planned investment in Ethena Labs. The amount was not disclosed.",
+   "A buyback is already voted in: 5% of protocol revenue at $7.5 billion of USDe, rising in steps to 20% at $20 billion."
+  ],
+  "hold": [
+   "USDe shrank from about $14 billion in September 2025 to about $4.9 billion in December 2026.",
+   "Team coins keep unlocking every month until March 2028, about 93.75 million each time.",
+   "USDe is not backed by dollars in a bank: it uses crypto lending, trading positions and other stablecoins."
+  ],
+  "dates": [
+   {
+    "d": "2027-01-05",
+    "approx": false,
+    "kind": "Unlock",
+    "t": "93.75 million ENA unlock for the team",
+    "s": "About 0.7% of the coins in circulation are released to the team. The same amount follows on the 5th of every month until March 2028.",
+    "source": "https://vestingschedule.ethena.fi/api/data?period=34"
+   },
+   {
+    "d": "2027-03-31",
+    "approx": true,
+    "kind": "Launch",
+    "t": "Ethena starts lending USDT to institutions (planned)",
+    "s": "Ethena plans to open a lending business called USDTe in the first quarter of 2027, with loans backed by Bitcoin, Ether and gold. It would be a new source of income.",
+    "source": "https://theblock.co/news/business/2026-12-08-ethena-to-lend-usdt-against-bitcoin-ether-and-gold-as-tether-plans-investment-451491"
+   },
+   {
+    "d": "2028-03-05",
+    "approx": false,
+    "kind": "Unlock",
+    "t": "Last ENA unlock: all 15 billion coins released",
+    "s": "The final team coins are released. After this date the published schedule has nothing left to unlock.",
+    "source": "https://defillama-datasets.llama.fi/emissions/ethena"
+   }
+  ],
+  "ath_note": "The $1.52 high came nine days after launch in April 2024, when only about 1 in 10 coins was in circulation. Today about 9 in 10 are.",
+  "sources": [
+   "https://vestingschedule.ethena.fi/api/data?period=34",
+   "https://gov.ethenafoundation.com/t/830",
+   "https://gov.ethenafoundation.com/t/893",
+   "https://www.theblock.co/news/ecosystems/2026-08-27-ethena-foundation-proposes-fee-switch-ena-token-buybacks-other-updates-412951",
+   "https://theblock.co/news/business/2026-12-08-ethena-to-lend-usdt-against-bitcoin-ether-and-gold-as-tether-plans-investment-451491"
+  ],
+  "unsure": [
+   "Several news sites say Tether gets an option to acquire up to 3% of ENA within a year. Altcoin Buzz (9 Dec 2026) says neither company confirmed it. Left out of the public fields.",
+   "The Block (27 Aug 2026) said about 12% of ENA would stay locked for team, ecosystem and foundation, and that StablecoinX holds about 20% of supply under a separate lockup. Ethena's own schedule now shows ecosystem and foundation at 100% released, so 'in circulation' may include coins the Foundation and StablecoinX still hold. StablecoinX lockup dates not confirmed.",
+   "Some trackers (Tokenomics) list bigger unlocks on the 1st of the month (275 million). Ethena's own schedule was used instead.",
+   "USDe supply differs by source: DefiLlama $4.94 billion on 22 Dec 2026, CoinPedia $4.76 billion on 20 Dec 2026.",
+   "Whether a spot ENA ETF is filed or approved was not checked: the search budget ran out."
+  ]
+ },
+ {
+  "sym": "ETHFI",
+  "name": "ether.fi",
+  "tag": "Coin of ether.fi, an Ethereum staking service with its own Visa crypto card (2024)",
+  "group": "DeFi",
+  "why": "People spent about $149 million with its card in November 2026, and about $3.3 billion is deposited in its products.",
+  "warn": "The coins it buys back are paid out again as card cashback, so buybacks do not shrink the supply.",
+  "max_supply_rule": "Fixed: 1 billion were made, no more can be issued",
+  "inflation": "No new coins. The last team coins, roughly 1 million a week, finish unlocking in mid March 2027.",
+  "buyback": {
+   "status": "yes",
+   "note": "Weekly since September 2026: about 4.6 million ETHFI for $2.8 million by 29 November 2026, nearly all handed to card users as cashback."
+  },
+  "burn": {
+   "status": "one-off",
+   "note": "About 1.46 million ETHFI burned in August and September 2025. No regular burn."
+  },
+  "holder_value": "Very little today: DefiLlama counts $0 going to holders since May 2026. Staking ETHFI raises your card membership level.",
+  "earns": {
+   "what": "Revenue kept by ether.fi, last 12 months. The card brought in about 61% of it",
+   "usd": 26109992,
+   "period": "12 months",
+   "source": "https://api.llama.fi/summary/fees/ether.fi?dataType=dailyRevenue"
+  },
+  "vesting": "Investors are fully unlocked. Only a small last part of the team's coins is still locked, until mid March 2027.",
+  "next_unlock": null,
+  "next_unlock_note": "No big unlock ahead: nearly every coin is already out. Small team releases, roughly 1 million a week, end in mid March 2027.",
+  "tge": "2024-03-18",
+  "lift": [
+   "Card spending grew every month from June ($83 million) to November 2026 ($149 million).",
+   "More than 95% of all coins are already unlocked, so no large release is still ahead.",
+   "A vote that closed on 3 September 2026 set automatic weekly buying of ETHFI with part of the income."
+  ],
+  "hold": [
+   "Bought coins go back out as cashback, and card users can sell them after a seven day lock.",
+   "Monthly revenue fell from $6.9 million in August 2025 to about $4 million in October 2026, as Ether's price fell.",
+   "It relies on other projects (Ethereum, EigenLayer, Aave), whose problems can spread to it."
+  ],
+  "dates": [
+   {
+    "d": "2027-03-15",
+    "approx": true,
+    "kind": "Unlock",
+    "t": "Last ether.fi team coins unlock",
+    "s": "The team's three year schedule ends in mid March 2027. After that no ETHFI is locked, so there are no more unlocks to watch.",
+    "source": "https://defillama-datasets.llama.fi/emissions/ether.fi"
+   }
+  ],
+  "ath_note": "The $8.53 high came nine days after launch in March 2024, when all investor and team coins were still locked. Today nearly all coins are out.",
+  "sources": [
+   "https://etherfi.gitbook.io/gov/ethfi-allocations",
+   "https://snapshot.org/#/etherfi-dao.eth",
+   "https://paymentscan.xyz/cards/etherfi",
+   "https://www.kucoin.com/news/insight/ETHFI/6b0c89a5fe5fdf0007d5f201",
+   "https://mrnasdog.com/research/ethfi"
+  ],
+  "unsure": [
+   "How the last team coins are released: DefiLlama says about 1.02 million a week with about 11.8 million left. MrNasdog says about 8.95 million on the 15th of each month until 15 March 2027. Both end mid March 2027. CoinGecko already counts all of them as circulating.",
+   "Revenue figures differ: DefiLlama's API gives $26.1 million for 12 months today. A late November post quoting DefiLlama gave $42.8 million. The counting method may have changed, not confirmed. Card revenue is DefiLlama's estimate (1.38% of card spending).",
+   "The $50 million treasury buyback approved in late 2025: DefiLlama shows buying until about April 2026 and nothing since May 2026. Total spent not confirmed.",
+   "ether.fi's gitbook says buybacks go to ETHFI stakers. That conflicts with the September 2026 vote (cashback) and with DefiLlama's $0 to holders since May 2026.",
+   "No published dates for product launches or votes in 2027 were found."
+  ]
+ },
+ {
+  "sym": "LIT",
+  "name": "Lighter",
+  "tag": "Coin of Lighter, a low fee futures trading exchange built on Ethereum (2025)",
+  "group": "Trading",
+  "why": "It handled $137.7 billion of trading in the third quarter of 2026, and Robinhood Wallet uses it for futures trading.",
+  "warn": "Half of all coins (team and investors) start unlocking on 29 January 2027: 500 million, against 250 million out today.",
+  "max_supply_rule": "1 billion made at launch, shrinking through burns",
+  "inflation": "None until 29 January 2027. Then about 167 million coins a year for 3 years, about 67% of today's circulating coins in year one.",
+  "buyback": {
+   "status": "yes",
+   "note": "Uses 100% of trading revenue to buy LIT. About $41.7 million spent since January 2026."
+  },
+  "burn": {
+   "status": "yes",
+   "note": "Bought coins are burned since July 2026: about 18.1 million LIT, 7% of the coins released at launch, by the end of September 2026."
+  },
+  "holder_value": "Yes: trading revenue buys LIT and burns it, and stakers earn a fixed 6% a year in LIT plus access to the exchange's own fund.",
+  "earns": {
+   "what": "Revenue kept by Lighter, last 12 months",
+   "usd": 44243080,
+   "period": "12 months",
+   "source": "https://api.llama.fi/summary/fees/lighter?dataType=dailyRevenue"
+  },
+  "vesting": "Team (260 million) and investors (240 million) are fully locked. Release starts 29 January 2027 and runs evenly over 36 months.",
+  "next_unlock": {
+   "date": "2027-01-29",
+   "amount": 13888889,
+   "pct_circ": 5.56,
+   "who": "Team and investors"
+  },
+  "next_unlock_note": "Trackers disagree on the first day: 27 December, 30 December or 28 January. This is the date the founder gave.",
+  "tge": "2025-12-30",
+  "lift": [
+   "Robinhood Wallet added Lighter futures trading in July 2026, and the two split those fees 50/50.",
+   "All trading revenue buys LIT, and those coins are burned: about 18.1 million by 30 September 2026.",
+   "In October 2026 Lighter said it would apply for two United States licences. No public filing was seen by 30 November."
+  ],
+  "hold": [
+   "Unlocks are far bigger than burns: about 167 million coins a year, against about 18 million burned so far.",
+   "November 2026: a trader's leaked key led to a reported $15.5 million theft. Withdrawals were paused for hours.",
+   "The coin is only one year old, and another 250 million coins are kept for rewards with no release dates."
+  ],
+  "dates": [
+   {
+    "d": "2027-01-29",
+    "approx": false,
+    "kind": "Unlock",
+    "t": "First LIT unlock for team and investors",
+    "s": "The founder gave this day on the October 2026 investor call. About 500 million coins are then released evenly over 36 months, against 250 million in circulation today.",
+    "source": "https://www.htx.com/en-us/news/521175"
+   }
+  ],
+  "ath_note": "The $7.86 high is a launch day spike on 30 December 2025. The airdrop coins were released at about $2.73 that day, so treat $7.86 with care.",
+  "sources": [
+   "https://www.htx.com/en-us/news/521175",
+   "https://docs.lighter.xyz/about-lighter/lit-utility",
+   "https://insights.unlocks.app/lighter-lit-tokenomics-robinhood-hype-a-real-burn-and-the-december-2026-cliff-2/",
+   "https://www.theblock.co/news/defi/2026-11-17-lighter-reopens-withdrawals-after-traders-api-key-leak-returns-about-5-million-in-usdc-442113",
+   "https://en.cryptonomist.ch/2026/11/30/lighter-token-rise/"
+  ],
+  "unsure": [
+   "UNLOCK DATE: sources disagree. The founder on the 21 Oct 2026 investor call (as compiled by Odaily, on HTX): 29 January 2027, no cliff, linear over 36 months. DefiLlama, Tokenomics and Vylos show 28 January 2027. Tokenomist says 27 December 2026, and Blockworks, Coinglass and CoinLaunch are quoted with 30 December 2026. We used the founder's date. Lighter's docs give no date.",
+   "The first amount (13.89 million) is our sum: 500 million divided by 36 months. Whether coins are released monthly or continuously is not confirmed.",
+   "CoinGecko shows 250 million circulating and does not subtract the burned coins. After the burns about 232 million are left, so the first month would be about 6.0% instead of 5.56%.",
+   "Whether the CFTC applications (DCM and DCO) were filed in December 2026 is not confirmed, so no decision date is listed.",
+   "Loss in the November incident: about $15.5 million by researchers, $10.39 million seen on chain, about $5 million returned. Lighter has not confirmed a total.",
+   "Traditional options (end of 2026) and quantum resistant API signatures (end of January 2027) are planned according to a CoinMarketCap AI summary only, so they are not in dates.",
+   "The ticker LIT was also used by Litentry. Use CoinGecko id 'lighter' only."
+  ]
+ },
+ {
+  "sym": "UNI",
+  "name": "Uniswap",
+  "tag": "Voting coin of Uniswap, a leading exchange that runs on its own code (2020)",
+  "group": "DeFi",
+  "why": "Its coin has been live since 2020, and traders paid about $904 million in fees on Uniswap in the last 12 months.",
+  "warn": "Only a small part of the fees burns UNI. Most still goes to the people who supply the coins for trading.",
+  "max_supply_rule": "1 billion made. A vote could add up to 2% a year, never used",
+  "inflation": "No new coins are made. Up to 20 million UNI a year come out of the project's treasury for growth, about 3.3% of circulating coins.",
+  "buyback": {
+   "status": "no",
+   "note": "No direct buyback. To claim the collected fees, traders must burn UNI, which has a similar effect."
+  },
+  "burn": {
+   "status": "yes",
+   "note": "100 million burned on 27 December 2025, plus about 16.1 million through fees since then (counted on 22 December 2026)."
+  },
+  "holder_value": "Yes, indirectly: a share of trading fees is used to burn UNI. Holders receive no payments, but they vote on the rules.",
+  "earns": {
+   "what": "Protocol share of trading fees, all used to burn UNI, last 12 months",
+   "usd": 72406919,
+   "period": "12 months",
+   "source": "https://api.llama.fi/summary/fees/uniswap?dataType=dailyHoldersRevenue"
+  },
+  "vesting": "Team, investor and adviser coins finished unlocking in September 2024. The treasury still holds about 262 million UNI.",
+  "next_unlock": {
+   "date": "2027-01-01",
+   "amount": 5000000,
+   "pct_circ": 0.83,
+   "who": "Uniswap Labs growth budget, from the treasury"
+  },
+  "next_unlock_note": "",
+  "tge": "2020-09-16",
+  "lift": [
+   "About 116 million UNI, 11.6% of all coins, are burned: 100 million in one go, the rest through fees.",
+   "17 December 2026: votes took effect that spread the newest version's fee to five more networks, 13 in total.",
+   "SMBC Nikko, a Japanese broker, signed on 2 October 2026 to develop a trading gateway on Uniswap."
+  ],
+  "hold": [
+   "The growth budget releases 20 million UNI a year, more than the 16 million burned through fees in the first year.",
+   "Burns depend on trading: protocol income fell from $15.3 million in September to $6.4 million in November 2026.",
+   "UNI is about 91% below its 2021 high, five and a half years later."
+  ],
+  "dates": [
+   {
+    "d": "2027-01-01",
+    "approx": false,
+    "kind": "Unlock",
+    "t": "5 million UNI released for growth spending",
+    "s": "Every quarter Uniswap Labs can take 5 million UNI from the treasury to fund growth. It is about 0.8% of the coins in circulation.",
+    "source": "https://gov.uniswap.org/t/unification-proposal/25881"
+   },
+   {
+    "d": "2027-01-11",
+    "approx": true,
+    "kind": "Upgrade",
+    "t": "Lagoon upgrade links Unichain with OP Mainnet",
+    "s": "Uniswap's own network, Unichain, should be able to exchange messages directly with OP Mainnet. The date still needs Optimism governance approval.",
+    "source": "https://docs.optimism.io/op-stack/protocol/hardforks/lagoon"
+   },
+   {
+    "d": "2027-06-30",
+    "approx": true,
+    "kind": "Launch",
+    "t": "Japan gateway with SMBC Nikko (target mid 2027)",
+    "s": "SMBC Nikko, Nethermind and Uniswap Labs plan to finish a trading gateway for Japanese investors around mid 2027. It is a plan, not a promise.",
+    "source": "https://www.smbcnikko.co.jp/en/news/2026/pdf/261002_01e.pdf"
+   },
+   {
+    "d": "2027-10-01",
+    "approx": false,
+    "kind": "Unlock",
+    "t": "Last approved release of the 2 year growth budget",
+    "s": "The approved 40 million UNI budget runs out with this release. More would need a new vote by UNI holders.",
+    "source": "https://gov.uniswap.org/t/unification-proposal/25881"
+   }
+  ],
+  "ath_note": "",
+  "sources": [
+   "https://gov.uniswap.org/t/unification-proposal/25881",
+   "https://gov.uniswap.org/t/26349",
+   "https://gov.uniswap.org/t/26348",
+   "https://blockworks.com/insights/uniswap-data-dashboard-primer",
+   "https://docs.optimism.io/notices/upgrade-22"
+  ],
+  "unsure": [
+   "Burn totals were read from the Ethereum chain on 22 Dec 2026: 116,181,735 UNI at the burn address, treasury 262.3 million, growth budget contract with 20 million of 40 million still to be released (its last release date reads 1 Oct 2026). The 1 January and 1 October 2027 dates follow its quarterly rule, they were not read from an announcement.",
+   "The burned UNI still shows in the token's own total supply (exactly 1 billion). CoinGecko subtracts it.",
+   "Whether the first step of Optimism's Upgrade 22 (planned 14 December 2026) was approved and done is not confirmed, so the 11 January date could move.",
+   "Bitwise filed for a spot Uniswap ETF on 5 February 2026. The SEC list we opened shows no newer filing. No approval found and no decision date, so it is not in dates.",
+   "The SMBC Nikko document was quoted by search results, not opened.",
+   "Unichain's own income is tiny: about $155,000 in 12 months on DefiLlama."
+  ],
+  "burnt": true
+ },
+ {
+  "sym": "JUP",
+  "name": "Jupiter",
+  "tag": "Swaps, trading and lending app on the Solana network (2024)",
+  "group": "Trading",
+  "why": "Traders paid about $256 million in fees across its products in the last 12 months, and its buybacks ran right through 2026.",
+  "warn": "About half of all JUP sits in reserves outside the market. A new vote could release it, and staking rewards still add coins people can sell.",
+  "max_supply_rule": "No new coins planned: 10 billion at launch, about 6.86 billion left after burns",
+  "inflation": "About 0% new coins since the February 2026 net zero vote. Stakers still get 200 million JUP a year, paid from coins that already exist.",
+  "buyback": {
+   "status": "yes",
+   "note": "Half of onchain revenue buys JUP. 33 million JUP bought in the 90 days to 19 Dec 2026. A plan for 70% is only a forum idea, with no vote found."
+  },
+  "burn": {
+   "status": "one-off",
+   "note": "3 billion JUP burned in Jan 2025 and 134.5 million in Nov 2025. Coins bought since then are held in a trust (about 204 million), not burned."
+  },
+  "holder_value": "Stakers share 50 million JUP every quarter, paid in JUP and not in fees. The fees help holders only through the buybacks.",
+  "earns": {
+   "what": "Revenue Jupiter keeps, last 12 months",
+   "usd": 86367710,
+   "period": "12 months",
+   "source": "https://api.llama.fi/summary/fees/jupiter?dataType=dailyRevenue"
+  },
+  "vesting": "New team releases are paused since February 2026 with no restart date. About 3.5 billion JUP sits in community and team reserves.",
+  "next_unlock": {
+   "date": "2027-01-31",
+   "amount": 234900000,
+   "pct_circ": 6.9,
+   "who": "Mostly wallets that got team coins in 2025 and chose to lock them again"
+  },
+  "next_unlock_note": "This is a self-chosen lock that ends between 31 Jan and 3 Feb 2027, not a new release of coins. No other release is scheduled.",
+  "tge": "2024-01-31",
+  "lift": [
+   "Feb 2026: holders voted (about 75% in favour) to stop new coins and postpone the 700 million JUP airdrop.",
+   "Buybacks are still on in Dec 2026: half of onchain revenue goes to buying JUP on the open market.",
+   "Earns from several products: swaps, leveraged trading and lending. About $1.36 billion is deposited (22 Dec 2026)."
+  ],
+  "hold": [
+   "The postponed airdrop coins were not burned. A later vote could still hand them out.",
+   "Fees depend on how busy Solana trading is. When trading slows, the buybacks shrink too.",
+   "No Jupuary airdrop is scheduled for 2027, so treat any 'claim Jupuary 2027' page as a scam."
+  ],
+  "dates": [
+   {
+    "d": "2027-01-15",
+    "approx": true,
+    "kind": "Event",
+    "t": "Next staking rewards round (about 50 million JUP)",
+    "s": "Jupiter shares 50 million JUP with stakers every quarter. The last round opened in mid October 2026, so the next one is expected around mid January. Jupiter has not published the exact day.",
+    "source": "https://mrnasdog.com/research/jup/inflation"
+   },
+   {
+    "d": "2027-01-31",
+    "approx": false,
+    "kind": "Unlock",
+    "t": "About 234.9 million JUP leaves a self-chosen lock",
+    "s": "Coins that were locked again by choice in 2025 open between 31 January and 3 February 2027. The owners may keep, stake or sell them, so it is a date to watch.",
+    "source": "https://www.tokenpost.com/news/business/73939"
+   }
+  ],
+  "ath_note": "The $2.00 high is from launch day, 31 Jan 2024, when first prices jump around a lot.",
+  "sources": [
+   "https://discuss.jup.ag/t/proposal-net-zero-emissions/39948",
+   "https://mrnasdog.com/research/jup/inflation",
+   "https://www.tokenpost.com/news/business/73939",
+   "https://discuss.jup.ag/t/increase-the-litterbox-buyback-allocation-from-50-to-70/40136",
+   "https://defillama-datasets.llama.fi/emissions/jupiter"
+  ],
+  "unsure": [
+   "Jupnet (Jupiter's own cross-chain network): no confirmed mainnet launch or date found, so it is left out.",
+   "The self-lock ending 31 Jan 2027 is 234.9 million JUP at TokenPost and MrNasdog, but 200 million at CoinMarketCal. DefiLlama lists no upcoming unlock.",
+   "Those self-locked coins are probably already counted in the circulating supply. Not confirmed.",
+   "CoinGecko's circulating supply moved from about 3.32 billion (mid December) to 3.40 billion (22 Dec 2026). The reason was not found.",
+   "CoinGecko still shows a 10 billion max supply. DefiLlama's notes (data from the Jupiter team) say it was cut to 7 billion in Jan 2025.",
+   "DefiLlama shows $0 of buybacks for 20 and 21 Dec 2026. This looks like late data, not a stop, but that is not confirmed.",
+   "The 75% vote result comes from news reports quoting Jupiter's account. The voting record itself was not opened."
+  ],
+  "burnt": true
+ },
+ {
+  "sym": "AERO",
+  "name": "Aero (Aerodrome)",
+  "tag": "Coin exchange on Base and six other networks, formerly Aerodrome Finance (2023)",
+  "group": "DeFi",
+  "why": "It handled about two thirds of coin swaps on the Base network in Q3 2026 (Blockworks), and traders paid about $120 million in fees in 12 months.",
+  "warn": "The coin changed on 22 Oct 2026. Old AERO does not turn into new AERO by itself: owners must swap it, 1 for 1, on the official site.",
+  "max_supply_rule": "No fixed maximum: about 2.18 billion exist and new ones are made weekly",
+  "inflation": "About 4 million new AERO a week in Dec 2026, roughly 9.5% a year. Aero's own estimate is 8% to 11%.",
+  "buyback": {
+   "status": "yes",
+   "note": "Irregular and small: the Momentum Fund bought 294,000 AERO (about $164,000) in the week of 11 Nov 2026 and staked it. There is no fixed schedule."
+  },
+  "burn": {
+   "status": "yes",
+   "note": "Very small: about 408,000 AERO bought and burned in total by 21 Dec 2026, far less than one week of new coins."
+  },
+  "holder_value": "Yes, if you stake: people who lock AERO (called sAERO) share 100% of the exchange's revenue. Unstaked AERO gets nothing.",
+  "earns": {
+   "what": "Revenue paid to stakers, last 12 months (includes Aerodrome and Velodrome before the merger)",
+   "usd": 85219095,
+   "period": "12 months",
+   "source": "https://api.llama.fi/summary/fees/aero?dataType=dailyHoldersRevenue"
+  },
+  "vesting": "No investor or sale coins. About half of all AERO (1.10 billion) is staked, each stake with its own end date, from 6 months to 4 years.",
+  "next_unlock": null,
+  "next_unlock_note": "No single unlock date: every staker has their own end date. New coins come weekly instead.",
+  "tge": "2026-10-22",
+  "lift": [
+   "22 Oct 2026: Aerodrome and Velodrome became one exchange, Aero, with one coin on seven networks.",
+   "All exchange revenue goes to stakers: about $21.2 million from 1 Oct to 21 Dec 2026.",
+   "New coins are now capped per pool by the revenue it is expected to earn. Coins above the cap are never made."
+  ],
+  "hold": [
+   "New coins every week (about 4 million) water down anyone who does not stake.",
+   "Staking locks your coins for 6 months to 4 years, with no early way out.",
+   "In Nov 2025 thieves hijacked the website address and users lost money. Always check the address before you connect."
+  ],
+  "dates": [],
+  "ath_note": "The new coin started trading in October 2026, so its own ATH is short history. The old AERO reached $2.32 on 7 Dec 2024 and swaps 1 for 1, so this page measures from $2.32.",
+  "sources": [
+   "https://aero.xyz/aero-upgrade/",
+   "https://aero.xyz/economics/metrics/",
+   "https://aero.xyz/articles/the-aero-economy/",
+   "https://support.kraken.com/articles/aero-migration",
+   "https://blockworks.com/api/investor-report/aerodrome-token-holder-report-q3-2026/pdf"
+  ],
+  "unsure": [
+   "Swap facts: 1 old AERO becomes 1 new AERO, 1 VELO becomes about 0.044 new AERO. Aero says there is no set deadline, but the old websites may close later. A swap cannot be reversed.",
+   "Coinbase (2 to 4 Nov) and Kraken (2 to 6 Nov 2026) announced automatic swaps. Exchanges warn that old AERO sent to them now may be lost. No Binance swap notice was found.",
+   "No dated future event was found for AERO, so dates is empty.",
+   "tge is the new coin's launch. The original Aerodrome coin launched at the end of August 2023.",
+   "Total supply: 2.18 billion on Aero's own page and on the Base network (read 22 Dec 2026), 2.136 billion at CoinGecko.",
+   "Old coin's tiny circulating supply: the old contract shows 2.01 billion coins on the network, 1.81 billion of them still inside the old veAERO lock contract. Only about 197 million are outside it, close to CoinGecko's 171 million. CoinGecko's old total of 2.69 billion does not match the network.",
+   "Weekly 4 million new coins is one week (17 Dec 2026). The supply grew faster than that in the first weeks after launch.",
+   "Reports of user losses in the Nov 2025 website attack differ, from about $700,000 to over $1 million."
+  ],
+  "peak": {
+   "p": 2.32,
+   "d": "2024-12-07"
+  }
+ },
+ {
+  "sym": "PUMP",
+  "name": "Pump.fun",
+  "tag": "The coin of the Solana app where anyone can launch a memecoin (2025)",
+  "group": "Trading",
+  "why": "The app kept about $486 million in revenue over the last 12 months, and half of its net revenue now buys and burns the coin every day.",
+  "warn": "The team and early investors receive about 6.9 billion more PUMP every month until July 2029, and a US court case continues.",
+  "max_supply_rule": "1 trillion made at launch, about 816 billion left after burns",
+  "inflation": "No new coins are made, but 6.875 billion locked PUMP is released each month, about 2% of the circulating supply.",
+  "buyback": {
+   "status": "yes",
+   "note": "Half of net revenue, locked in for one year from 28 April 2026. $402,000 was spent on 21 Dec 2026, and about $525 million in total since launch."
+  },
+  "burn": {
+   "status": "yes",
+   "note": "184 billion PUMP burned by 21 Dec 2026, about 18% of the original supply. Every coin bought back is now burned."
+  },
+  "holder_value": "No share of the fees and no staking income. Holders gain only indirectly, because the coins bought back are destroyed.",
+  "earns": {
+   "what": "Revenue Pump.fun keeps across all its products, last 12 months",
+   "usd": 486287877,
+   "period": "12 months",
+   "source": "https://api.llama.fi/summary/fees/pump?dataType=dailyRevenue"
+  },
+  "vesting": "About 213 billion PUMP is still locked for the team and early investors, released monthly until July 2029.",
+  "next_unlock": {
+   "date": "2027-01-11",
+   "amount": 6875000000,
+   "pct_circ": 1.98,
+   "who": "Team (4.17 billion) and early investors (2.71 billion)"
+  },
+  "next_unlock_note": "",
+  "tge": "2025-07-12",
+  "lift": [
+   "28 Apr 2026: all coins bought back until then were burned, worth about $370 million.",
+   "Half of net revenue buys and burns PUMP daily: 135 to 202 million coins a day in mid December 2026.",
+   "Since Dec 2026, half of a new fee on trades made in the same block as a coin's launch is meant for buying and burning."
+  ],
+  "hold": [
+   "The locked one-year buyback promise ends around 28 April 2027. The team has not said what follows.",
+   "31 Aug 2026: a US judge let racketeering claims against Pump.fun's company and founders go ahead.",
+   "Income depends on the memecoin craze. PumpSwap trading fell 38% in the 30 days to 19 Dec 2026."
+  ],
+  "dates": [
+   {
+    "d": "2027-01-11",
+    "approx": false,
+    "kind": "Unlock",
+    "t": "6.875 billion PUMP unlocks for team and investors",
+    "s": "About 2% of the circulating supply is released to the team and early investors. The same amount follows every month, around the 10th to 13th, until July 2029.",
+    "source": "https://defillama-datasets.llama.fi/emissions/pump"
+   },
+   {
+    "d": "2027-04-28",
+    "approx": true,
+    "kind": "Event",
+    "t": "The one-year buyback and burn promise ends",
+    "s": "Pump.fun locked in half of its net revenue for buying and burning PUMP for one year from 28 April 2026. Watch for news on whether it is extended, made smaller or stopped.",
+    "source": "https://www.theblock.co/post/399288/pump-fun-burns-370-million-pump"
+   }
+  ],
+  "ath_note": "",
+  "sources": [
+   "https://pump.fun/pump-token",
+   "https://www.theblock.co/post/399288/pump-fun-burns-370-million-pump",
+   "https://defillama-datasets.llama.fi/emissions/pump",
+   "https://solanafloor.com/news/all-claims-against-solana-labs-and-foundation-dismissed"
+  ],
+  "unsure": [
+   "The monthly unlock day differs slightly: DefiLlama says 11 December, news reports said 11 to 14 December 2026.",
+   "The new Block0 fee: start date (4 December) comes from news reports. The rate is unclear, 1% in one report and zero in Pump.fun's documents.",
+   "240 billion PUMP (24%) set aside for the community did not follow its schedule, and part is undistributed as of July 2026 (DefiLlama). No airdrop date exists.",
+   "Buyback total since launch: $525 million on Pump.fun's page, $487 million at DefiLlama.",
+   "No trial date or 2027 court deadline was found for the US case (Aguilar v. Baton Corporation)."
+  ],
+  "burnt": true
+ }
+]

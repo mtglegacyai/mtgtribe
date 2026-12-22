@@ -40,7 +40,7 @@ def med(f):
         _MED[f] = MEDIA + f + ('' if LOCAL or not os.path.isfile(q) else '?v=' + hashlib.md5(open(q, 'rb').read()).hexdigest()[:8])
     return _MED[f]
 PUBLISHED = '2026-12-15'
-MODIFIED = '2026-12-21'
+MODIFIED = '2026-12-22'
 UPLOADED = '2026-12-15T09:00:00+02:00'
 PRIVACY = 'https://www.musathegiant.com/privacy-policy.html'
 MIN = '$1,000'                                             # MTG: "the minimum to get started with Parity is $1,000"
@@ -464,7 +464,8 @@ KEYWORDS = ['Parity Arbitrage', 'Parity Club', 'parity.club', 'what is Parity Ar
             'Parity Arbitrage withdrawal', 'Parity Arbitrage fees', 'Parity Arbitrage USDT deposit', 'Parity deposit verification', 'Parity transaction hash', 'Parity proof of payment', 'Parity Arbitrage 90 day hold',
             'prediction market arbitrage vs crypto trading', 'Parity Arbitrage $10,000', 'Parity Arbitrage compensation plan', 'Parity commission eligibility', 'Parity deposit posting time', 'Parity trading cycle', 'Parity 7 PM cutoff', 'Parity Panama time', 'when do Parity results post', 'Parity automatic compounding', 'Parity minimum trading balance', 'Parity referral commission requirements', 'Parity comp plan', 'Parity referral bonus', 'Parity Arbitrage 2FA', 'Parity Arbitrage login', 'what is a prediction market', 'prediction markets explained', 'parity.club account', 'Parity Arbitrage $5,000', 'Parity Panama Leaders Summit', 'prediction market arbitrage', 'Polymarket Kalshi arbitrage',
             'AI arbitrage platform', 'cross-platform arbitrage', 'JD Osorio', 'Eduardo Castillo', 'who is behind Parity Arbitrage', 'Parity Arbitrage founder', 'Parity Arbitrage CEO', 'Parity Arbitrage founder and CEO', 'Parity Arbitrage owner', 'who owns Parity Arbitrage', 'JD Osorio Parity Arbitrage', 'Parity Club founder', 'Parity Arbitrage CTO',
-            'prediction market growth 2026', 'prediction market volume', 'MTG']
+            'prediction market growth 2026', 'prediction market volume', 'is Parity Arbitrage legit', 'Parity Arbitrage review', 'Parity Arbitrage legit or not',
+            'do I have to recruit Parity', 'how to buy USDT for Parity', 'MTG']
 # the link preview's words (MTG, 22 Dec 2026: the "Watches The Gap" version; tools/parity/covers.py OG draws its picture)
 OG_T = 'Everyone Watches The Game. Parity Watches The Gap.'
 OG_D = 'AI that spots price gaps between prediction markets. Not crypto trading. $1,000 to start, by invitation. See how it works in 2 minutes.'
@@ -588,6 +589,35 @@ FAQ = [
  ('Can I talk to someone first?',
   "Yes. Message MTG on WhatsApp and he will walk you through it, step by step."),
 ]
+# The sales pass (MTG, 21 Dec 2026, "/ultrasales mtgtribe.com/parity"): the three questions a visitor asks before tapping Join that had no answer,
+# then every answer in the order a buyer asks: what it is, the cost, is it legit, can a beginner do it, must I recruit, joining and money, then
+# the how-it-works answers. Calm facts only (no critic links, no warnings: MTG, 11 Dec 2026), each one Parity's or MTG's own. The FAQPage
+# structured data follows this list.
+FAQ += [
+ ('Is Parity Arbitrage legit?',
+  "Here are the facts. Parity names the people behind it: JD Osorio, founder and CEO (his photo is on this page), and Eduardo Castillo, "
+  "co-founder and CTO. Parity says the team traded its own capital first, from August 2026, before it opened the platform to members in October "
+  "2026, and that no commissions are paid from member deposits. Withdrawals are protected by 2FA and, under Parity's terms, processed in up to "
+  "48 hours. Panama is the planned jurisdiction of incorporation. And MTG made his own $1,000 deposit and shows it on this page, from Binance "
+  "to his credited balance. Questions first? MTG is one WhatsApp message away."),
+ ("I've never bought crypto. Can I still join?",
+  "Yes. Parity takes USDT or USDC, digital dollars (1 USDT is worth about $1), which you can get on an exchange such as Binance. From there, "
+  "MTG's real deposit video walks you through it: the network to choose, why $1,001 was sent, the transaction hash and the proof of payment. "
+  "Stuck on a step? MTG is one WhatsApp message away."),
+ ('Do I have to recruit anyone?',
+  "No. Building a team is optional: you can take part without inviting anyone. If you choose to share Parity, the 3-level plan pays referral "
+  f"bonuses daily, and commissions need a {ELIG} trading balance in your own account."),
+]
+FAQ_ORDER = ['What is Parity Arbitrage?', 'How much do I need to start?', 'Is Parity Arbitrage legit?', "I've never bought crypto. Can I still join?",
+             'Do I have to recruit anyone?', 'How do I join Parity?', 'How do deposits and withdrawals work?',
+             'How does prediction market arbitrage work?', 'What is a prediction market?', 'Is Parity crypto trading?',
+             'Who is the founder and CEO of Parity Arbitrage?', 'How big are prediction markets?',
+             'What are the minimum deposit and withdrawal amounts?', 'Do I earn commissions just by sharing my link?',
+             'How do I submit my proof of payment?', 'When will my deposit show, and when does it start trading?',
+             'How is my account protected?', 'Are returns guaranteed?', 'When does Parity launch?',
+             'I already have an account. Where do I log in?', 'Can I talk to someone first?']
+assert sorted(FAQ_ORDER) == sorted(q for q, _ in FAQ), 'every question in FAQ_ORDER once'
+FAQ.sort(key=lambda qa: FAQ_ORDER.index(qa[0]))
 
 def page(readable=False):
     css = open(os.path.join(HERE, 'parity.css')).read()
@@ -662,7 +692,7 @@ def page(readable=False):
                   + (f' <button type="button" class="inl" data-play="twofa">{ic("pf")}Watch The 2FA Video ({VIDEOS["twofa"]["d"]})</button>' if 'every tap' in ans else '')
                   + (f' <button type="button" class="inl" data-play="predict">{ic("pf")}Watch: What Is A Prediction Market? ({VIDEOS["predict"]["d"]})</button>' if q == 'What is a prediction market?' else '')
                   + (f' <button type="button" class="inl" data-play="diff">{ic("pf")}Watch: Is Parity Crypto Trading? ({VIDEOS["diff"]["d"]})</button>' if q == 'Is Parity crypto trading?' else '')
-                  + (f' <button type="button" class="inl" data-play="deposit">{ic("pf")}Watch: How To Deposit, Step By Step ({VIDEOS["deposit"]["d"]})</button>' if q == 'How do deposits and withdrawals work?' else '')
+                  + (f' <button type="button" class="inl" data-play="deposit">{ic("pf")}Watch: How To Deposit, Step By Step ({VIDEOS["deposit"]["d"]})</button>' if q in ('How do deposits and withdrawals work?', "I've never bought crypto. Can I still join?") else '')
                   + (f' <button type="button" class="inl" data-play="week">{ic("pf")}Watch: Your First Week With Parity ({VIDEOS["week"]["d"]})</button>' if q.startswith('When will my deposit show') else '')
                   + (f' <a class="inl wa" {W}>{wav(30)}WhatsApp MTG</a>' if q.startswith('Can I talk') else '')
                   + (f' <a class="inl" {L}>{ic("login")}Log In To Parity{NT}</a>' if q.startswith('I already') else '')
@@ -786,7 +816,7 @@ def page(readable=False):
   <p class="pms">From your invitation to your first results: the 3 steps, when your deposit starts trading, withdrawals and the 90-day hold.</p>
   <button type="button" class="mini ghost" data-play="week">{ic('pf')}Watch Your First Week ({VIDEOS['week']['d']})</button></div>
  <ol class="steps">
-  <li class="rv"><span class="n">1</span><div><p class="t">Tap Join Parity Now</p><p>Parity joins by personal invitation. MTG's link is your invitation: create your account in a few minutes.</p></div>
+  <li class="rv"><span class="n">1</span><div><p class="t">Tap Join Parity Now</p><p>Parity joins by personal invitation. MTG's link is your invitation: create your free account in a few minutes, and fund it when you're ready.</p></div>
    <a class="cta" {R}>Join Parity Now{NT} {ic('arrow', 'go')}</a></li>
   <li class="rv"><span class="n">2</span><div><p class="t">Turn On 2FA</p><p>Two-factor authentication protects your withdrawals. It takes a minute with Google Authenticator.</p>
    <button type="button" class="mini ghost" data-play="twofa">{ic('pf')}Watch How ({VIDEOS['twofa']['d']})</button></div></li>
@@ -853,6 +883,8 @@ def page(readable=False):
   </ul>
   <p class="eln">Registered but not funded yet, or below {ELIG}? Go to <b>Funds</b>, the Deposit section of your dashboard, when you're ready. Parity's support team is there to help you get started.</p>
   <button type="button" class="mini ghost" data-play="deposit">{ic('pf')}Watch How To Deposit ({VIDEOS['deposit']['d']})</button>
+  <p class="elj">Not a member yet? Join first, then fund your account to qualify.</p>
+  <a class="cta" {R}>Join Parity Now{NT} {ic('arrow', 'go')}</a>
   <p class="tsrc">From Parity's commission eligibility notice, December 2026. Commission eligibility is subject to the club's terms and conditions.</p>
  </div>
 </section>
@@ -867,6 +899,12 @@ def page(readable=False):
  <div class="end rv">
   <span class="endmk">{mark('mk')}</span>
   <h2 id="h-join">Your Invitation Is Ready.</h2>
+  <p class="pk">With MTG As Your Inviter</p>
+  <ul class="perks">
+   <li>{ic('check')}<span><b>Every Step On Video</b>2FA, your deposit and the proof of payment, in plain words.</span></li>
+   <li>{ic('check')}<span><b>MTG's Own $1,000 Deposit</b>Filmed start to finish, from Binance to the credited balance. <button type="button" class="inl" data-play="deposit">{ic('pf')}Watch ({VIDEOS['deposit']['d']})</button></span></li>
+   <li>{ic('check')}<span><b>A Real Person On WhatsApp</b>Help until you're set up, one message away.</span></li>
+  </ul>
   <p>The minimum to start is {MIN} today and is expected to rise to {RISE}. Tap the button, and MTG is with you every step of the way.</p>
   <a class="cta" {R}>Join While It's {MIN}{NT} {ic('arrow', 'go')}</a>
   <p class="meta"><span class="min">{ic('wallet')}Minimum To Start: <b>{MIN}</b></span><span class="rise">{ic('trend')}<span class="rl">Expected To Rise:</span><span class="rs">Expected:</span> <b>{RISE_PILL}</b></span><span>{ic('lock')}2FA Protected</span></p>

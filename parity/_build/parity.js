@@ -68,6 +68,10 @@
   /* the app bar (MTG, 18 Dec 2026): glass once you scroll; it slides away while you read down and comes back the moment you scroll up.
      The left and right arrow keys go to the previous and the next part. Up and Down stay with updown.js; the bottom bar does the rest
      (the section strip and the side rail were removed the same day: "we overdid the navigation"). */
+  /* the Up and Down check below, reachable from the gold buttons' observer further down: a scroll that brings a Join button on screen runs the
+     check before the observer has marked that button .vis, so the observer runs it again once it has (21 Dec 2026: at one scroll stop on a
+     360 x 700 phone, Down lay on step 1's button until the next scroll; the video pages' UD_JS already did this) */
+  var udCheck = function () {};
   (function () {
     var bar = d.getElementById('appbar'), hero = d.getElementById('top');
     var ids = ['top', 'how', 'diff', 'now', 'start', 'timing', 'plan', 'faq', 'join'].filter(function (k) { return d.getElementById(k); });
@@ -106,6 +110,7 @@
       });
       html.classList.toggle('ud-off', hit);
     }
+    udCheck = clearUD;
     w.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { paint(); clearUD(); }); } }, { passive: true });
     paint();
     w.addEventListener('load', function () { setTimeout(clearUD, 60); }); w.addEventListener('resize', clearUD);
@@ -146,7 +151,7 @@
   /* the gold buttons' shine runs only on the buttons on screen (21 Dec 2026: every Join button is the same button now, so there are more of them) */
   if ('IntersectionObserver' in w) {
     html.classList.add('cta-io');
-    var cio = new IntersectionObserver(function (es) { es.forEach(function (en) { en.target.classList.toggle('vis', en.isIntersecting); }); });
+    var cio = new IntersectionObserver(function (es) { es.forEach(function (en) { en.target.classList.toggle('vis', en.isIntersecting); }); udCheck(); });
     $$('.cta').forEach(function (x) { cio.observe(x); });
   }
 

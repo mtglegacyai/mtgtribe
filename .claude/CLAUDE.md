@@ -560,6 +560,17 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
      update every place they feed (hero tile, Why Now, step 3, FAQ, last card, social preview, the Why Now video's lines on the minimum, the
      compensation plan video's "fund your account with at least one thousand dollars" and its end card, the eligibility card `ELIG`).
   The game video ("Everybody Sees The Game") stays as it is (MTG: "That one is perfect. Don't mess with that one").
+- **The sales pass (MTG, 21 Dec 2026: "/ultrasales mtgtribe.com/parity"; that command is not installed, so it was done as a plain request;
+  shown on the private preview first, then "Put it live": live since 22 Dec 2026):** the close is an offer, "With MTG As Your Inviter" (`.perks`:
+  every step on video, his own $1,000 deposit with its Watch button, a real person on WhatsApp) above the gold button; the eligibility card gained
+  "Not a member yet? Join first, then fund your account to qualify." and a Join button (the page had no Join between step 1 and the last card, about
+  9 phone screens); step 1 says "create your free account in a few minutes, and fund it when you're ready"; Quick Answers gained "Is Parity Arbitrage
+  legit?" (facts only, each Parity's or MTG's own, no warnings), "I've never bought crypto. Can I still join?" and "Do I have to recruit anyone?", and
+  run in the order a buyer asks (`FAQ_ORDER` in build.py: a new question goes into it too). On client copies the deposit is "a real deposit", never
+  "my" deposit (copykit; the step 3 button said "Watch My Real Deposit" on copies before). Found on the way: the Up and Down buttons could stay on a
+  Join button after a scroll until the next one (parity.js re-checks when a gold button comes on screen, `udCheck`), and `tools/parity/qa/faq.js`
+  measured Playwright's own scroll (a trial click first now). Answers never contain "every tap" unless the 2FA video belongs there (the builder
+  adds its button to any answer with those words).
 - **The link preview (MTG, 22 Dec 2026: "the thumbnail or image that appears when I share my Parity page on socials and statuses is not
   compelling at all ... strong branding, strong hook, strong short description, and strong CTA"; two versions shown, he chose "the Watches The Gap
   version", live the same day):** `OG` in `tools/parity/covers.py` (`python3 tools/parity/covers.py og`), centred: Parity's mark and PARITY ARBITRAGE
@@ -728,6 +739,29 @@ Under every card, on the tokenized cards, in the profile and in the report. Neve
 links, canonical kept on mtgtribe.com, no sitemap entry; it is in its dashboard menu (Tools), /tools/ (#5), the home page Free Tools and
 llms.txt. So change the radar here only. Private preview of any musathegiant.com change: `python3 tools/cf-site/musathegiant_preview.py`
 (https://preview.musathegiant.com, changed files over the live site, never indexed).
+
+## Quantum Resistant Coins Radar follows Path to $1 (MTG, 22 Dec 2026)
+
+"Make this page: mtgtribe.com/quantum-resistant look, behave, and be arranged like this one: mtgtribe.com/path-to-1 and publish." So
+/quantum-resistant/ loads Path to $1's own stylesheet (`/path-to-1/p1.css`; `qr.css` holds only the extras) and keeps its order and behaviour:
+live KPIs, The road to $1, the coin cards (logo, rank, 7 day chart, distance to $1, ATH and ATL tiles, tokenomics, lift and hold), Size check, Dates
+to watch, then the lists, the picture and Please read, with the $ and R switch. A look change on Path to $1 reaches both pages: bump `P1_CSS_V` in
+`quantum-resistant/_build/build.py` too, and check both. Facts live in `_build/data.py`; never edit its index.html by hand. The 12 by default coins
+show first; the filter opens the 21 opt-in ones.
+
+## Accumulation Radar, mtgtribe.com/accumulation-radar (MTG, 22 Dec 2026)
+
+MTG: "the list of the cryptocurrency coins that I would accumulate if I had the means ... format it and lay it out like the path to $1 page". His 21
+coins, in his order: BTC, ETH, ZEC, SOL, BNB, HYPE, SUI, NEAR, TAO, VVV, LINK, ONDO, AAVE, MORPHO, ENA, ETHFI, LIT, UNI, JUP, AERO, PUMP. **Live since
+22 Dec 2026** (MTG: "Publish with 21 coins"). It is also on musathegiant.com (`TOOLS` in its sync.py, Tools in its dashboard.html).
+- It loads Path to $1's stylesheet (`/path-to-1/p1.css`, bump `P1_CSS_V` in all three builders when it changes); `ar.css` holds only the extras, `ar.js` the live layer.
+  Facts: `accumulation-radar/_build/facts.json` (one entry per coin, sources and open questions in `unsure`), `dates.json` (whole market dates),
+  `snapshot.json` (CoinGecko on the research day). Run `python3 accumulation-radar/_build/build.py`; never edit index.html or coins.json by hand.
+- Prices every 60 seconds from CoinGecko; when it is busy, DefiLlama (prices, 24h, 7d). Charts: Binance, then DefiLlama, then CoinGecko, always
+  price-matched (Binance's LIT is Litentry, not Lighter: never give LIT a Binance pair).
+- The peak is CoinGecko's ATH except `peak` in facts.json: Zcash $1,698 (CoinGecko's $3,192 is a 2016 launch day spike) and Aero $2.32 (the old AERO; the
+  new coin `aero` swaps 1 for 1 since October 2026).
+- Facts age: after a passed date, an unlock or a vote, update facts.json and `ASOF`. Coins MTG has not approved stay off the page.
 
 ## The favicon is the MTG TRIBE logo (MTG, 28 Nov 2026)
 

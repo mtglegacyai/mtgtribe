@@ -18,6 +18,9 @@ const PAGE = process.env.PAGE || '/parity/';
       if (i >= n) continue;
       const sm = (await pg.$$('#faq details > summary'))[i];
       await sm.evaluate((e, k) => { const h = document.documentElement; h.style.scrollBehavior = 'auto'; window.scrollBy(0, e.getBoundingClientRect().top - (110 + (k * 97) % Math.max(60, innerHeight - 330))); h.style.scrollBehavior = ''; }, i); await pg.waitForTimeout(250);
+      // Playwright's own click scrolls the page first where it judges the question not clear to tap (about 100px, on the live page too, 21 Dec
+      // 2026): a trial click lets it do that before the place is measured, so the check measures the page, not the tool. A finger never scrolls.
+      await sm.click({ trial: true }); await pg.waitForTimeout(250);
       const y0 = await sm.evaluate(e => e.getBoundingClientRect().top);
       await sm.click();
       // watch the question's place through the whole movement

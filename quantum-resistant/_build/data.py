@@ -436,3 +436,86 @@ SOURCES = [
  ('Unlocks', [('Aptos', 'https://tokenomist.ai/aptos'), ('Starknet', 'https://tokenomist.ai/starknet'), ('Sei', 'https://tokenomist.ai/sei-network'), ('Hyperliquid', 'https://tokenomist.ai/hyperliquid')]),
  ('December 2026 context', [('Cointelegraph', 'https://cointelegraph.com/news/crypto-protocols-accelerate-post-quantum-upgrades-nsa-warning'), ("The Block on Bitcoin's proposal", 'https://theblock.co/news/ecosystems/2026-12-17-bitcoin-developers-revise-post-quantum-upgrade-proposal-456053'), ('Blockonomi on Canton', 'https://blockonomi.com/canton-network-activates-quantum-resistant-ml-dsa-65-signatures-on-mainnet/')]),
 ]
+
+
+# ---- the coin cards in the Path to $1 layout (22 Dec 2026) ---------------------------------------------------------------
+# What could lift it and what could hold it back, for the coins that had none above. Every line restates a fact already
+# stored in this file: nothing new was researched for them.
+LIFT_HOLD = {
+ 'Q': (['Uses ML-DSA and SLH-DSA, the NIST standard signatures, with ML-KEM between nodes', 'Its max supply is fixed'],
+       ['Began as Doge Protocol, a meme origin', 'Trades on XT.COM only, and no audit was seen', 'With 100 trillion coins, $1 would mean a $100 trillion FDV']),
+ 'SOQ': (['ML-DSA-44 signatures on its own chain since 13 Oct 2026', 'No premine and nothing to unlock: every coin was mined'],
+         ['No max supply: 2,500 SOQ a block keep coming forever after three halvings', 'A Dogecoin code fork, backed by its own site only']),
+ 'QBT': (['SLH-DSA on every spend, and merge mined with Bitcoin', 'Fixed max supply of 210 million, with no premine'],
+         ['Only the ERC-20 wrapper (WQBT) trades, and that is a classical token', 'The wrapper fell about two thirds in four days in December 2026']),
+ 'NOID': (['No signatures to break: ownership is proved with hash based proofs'],
+          ['No max supply is stated', 'Novel and unaudited, and it trades on SafeTrade only']),
+ 'NPT': (['Fixed max supply of 42 million, with a halving about every 3 years', 'Small premine of 1.98%'],
+         ['About $1K of daily volume, on SafeTrade only', 'The project does not name its algorithm, and most coins are still to be mined']),
+ 'XNT': (['Same privacy technology family as Neptune Cash', 'New coins per block fall every month until the 1 coin tail'],
+         ['No max supply: the 1 coin tail never ends', 'A very small market cap, and no algorithm is named']),
+ 'MRV': (['ML-DSA-65 on every account of its own chain since 4 Dec 2026', '70% of each base fee is burned'],
+         ['The token you can buy is an ERC-20 on Robinhood Chain', 'Only weeks old, with a market cap of about $24K at research time']),
+ 'ZEC': (['Hash based outputs went live on 17 Dec 2026', 'Fixed max supply of 21 million, and the next halving is due in late 2028'],
+         ['Its shielded pools and older outputs are still classical', 'You have to move your own coins to the new outputs']),
+ 'ALGO': (['Falcon accounts have been on mainnet since August 2026', 'About 91% of the max supply already circulates, and the plan to raise the cap was dropped in November 2026'],
+          ['Default accounts and consensus still use classical keys', 'At $1 its FDV would be $10 billion', 'It hit its all-time low on 21 Nov 2026']),
+ 'NEAR': (['ML-DSA-65 access keys since July 2026', 'Fees are burned, and NEAR Intents revenue pays for buybacks'],
+          ['No max supply: issuance of up to 2.5% a year', 'Validators still use classical keys']),
+ 'SUI': (['ML-DSA-65 accounts since 9 Dec 2026, and you keep the same address', 'Fixed max supply of 10 billion'],
+         ['About 58% of the supply is still locked and unlocks every month', 'Validators and zkLogin are still classical']),
+ 'XLM': (['ML-DSA works for smart contract accounts since November 2026', 'No new XLM has been issued since October 2019'],
+         ['Classic accounts, the ones most people use, are targeted for Q1 2027', 'The foundation still holds about 15.56 billion XLM']),
+ 'TAO': (['All 20 consensus seats moved to ML-DSA-44 on 17 Dec 2026', 'Fixed max supply of 21 million, and listed on Coinbase, Binance and Kraken'],
+         ['Holders who do not migrate their wallet stay on classical keys', 'Only a little over half of the max supply circulates']),
+ 'CC': (['ML-DSA-65 for wallets and validators since 19 Dec 2026', 'All network fees are burned, so more usage means more burn', 'No premine and no presale'],
+        ['No max supply (unlimited supply): new CC keep being minted', 'You must move to a compatible wallet, and switching existing wallets comes in Q1 2027']),
+ 'STRK': (['A Falcon-512 account has been on mainnet since July 2026', 'Its proofs are hash based already, and its unlocks end on 15 Mar 2027'],
+          ['The Falcon account is experimental and unaudited', 'No max supply, and 127 million STRK unlock on 15 Jan 2027']),
+ 'CKB': (['Its SPHINCS+ lock was audited by ScaleBit', 'Fully vested, so there are no unlocks left', 'Listed on Binance and Upbit'],
+         ['No max supply: 1.344 billion CKB a year with no cap', 'Every address not moved to the new lock stays classical']),
+ 'PRL': (['XMSS checks are in its consensus already', 'Listed on Coinbase and Kraken, with a fixed max supply of 2.1 billion'],
+         ['No wallet supports the quantum path yet', 'About 1.02 million new PRL are mined every day']),
+ 'VERONA': (['ML-DSA-65 accounts since 28 Oct 2026, with SLH-DSA for treasuries', 'Listed on Bybit, KuCoin, Kraken and Upbit'],
+            ['No max supply', 'It hit its all-time low on 5 Dec 2026, and validators are still classical']),
+ 'NAORIS': (['Fixed max supply of 4 billion', 'Decrypt and CoinDesk reported its mainnet launch in April 2026'],
+            ['The token you can buy sits on Ethereum and BNB Chain, which are classical', 'Only about 14% of the supply circulates, with vesting until 2030']),
+ 'QOR': (['ML-DSA-87 is required beside the classical signature on native transactions', '30% of gas fees are burned'],
+         ['Only about 3% of the supply circulates', 'One exchange and a very small market cap', 'The team starts to unlock around August 2027']),
+ 'MMUI': (['Falcon-512 hard fork on 13 Sep 2026', 'Fixed max supply of 1 billion'],
+          ['The fork is known from a press release only', 'The token on Avalanche is classical, and it trades on LBank only']),
+ 'CELL': (['Dilithium or Falcon wallets on its own chain since April 2022'],
+          ['The CELL that trades is an ERC-20 and BEP-20, both classical', 'No max supply: about 3 million CELL a year planned']),
+ 'KEL': (['Runs on the same quantum resistant stack as Cellframe', 'Max supply of only 100 million'],
+         ['The token that trades is classical, on PancakeSwap only', 'Its market is close to dead']),
+ 'NXS': (['Falcon signing is available as a setting', 'About 95% of the max supply already circulates'],
+         ['The default signing is classical', 'Trades on Dex-Trade only, with a market close to dead']),
+ 'DIAM': (["CertiK's tracker notes Dilithium on its mainnet", 'Fixed max supply of 10 billion'],
+          ['The token that trades is a BEP-20, which is classical', 'At $1 its FDV would be $10 billion']),
+ 'TSC': (['Fixed max supply of about 21 million, with no premine', 'Nothing to unlock: every coin was mined'],
+         ['Its quantum protection rests on one third party review', 'Only $558 of daily volume at research time']),
+ 'ZAMA': (['All protocol fees are burned', 'Listed on Binance, OKX, Bybit, Coinbase and Kraken'],
+          ['Only its encryption is post-quantum: token signatures target Q1 2027', 'No max supply: 5% staking inflation to start']),
+ 'ARC': (["Circle's own chain, with SLH-DSA checks that smart contract wallets can call"],
+         ['No public token yet, and the vesting is unpublished', 'Native signing and validators are still classical']),
+}
+for c in DEFAULT + OPTIN:
+    if c['sym'] in LIFT_HOLD:
+        c['lift'], c['hold'] = LIFT_HOLD[c['sym']]
+    assert c['lift'] and c['hold'], c['sym']
+
+# (date, ticker, only an approximate date, title, one line). Every date is already named in the research above.
+DATES = [
+ ('2027-01-01', 'XRP', False, 'Escrow release: 1 billion XRP', 'The monthly release from escrow. XRP is planned for ML-DSA-44 by 2028.'),
+ ('2027-01-06', 'HYPE', False, 'Hyperliquid unlock: about 9.92 million HYPE', 'HYPE unlocks every month. Its technical proposal on quantum resistance is due in Q1 2027.'),
+ ('2027-01-11', 'APT', False, 'Aptos unlock: about 4.54 million APT', 'SLH-DSA has been on its testnet since 9 Dec 2026, but the mainnet switch is still off.'),
+ ('2027-01-15', 'STRK', False, 'Starknet unlock: about 127 million STRK', 'Its unlocks end on 15 Mar 2027.'),
+ ('2027-01-15', 'SEI', False, 'Sei unlock: about 55.56 million SEI', 'Its ML-DSA roadmap of 10 Dec 2026 has no dates yet.'),
+ ('2027-01-24', 'AVAX', False, 'Avalanche unlock: about 1.67 million AVAX', 'ML-DSA smart accounts are on a test chain, with a target of Q1 2027.'),
+ ('2027-01-31', 'BTC', True, 'Bitcoin: formal quantum proposals due (end of January)', 'Drafts only so far. No activation date exists.'),
+ ('2027-03-31', 'SOL', False, 'Solana: post-quantum target date', "The project's own target. A public test cluster opened on 17 Dec 2026."),
+ ('2027-03-31', 'CC', True, 'Canton: switching existing wallets (by end of Q1)', 'Until then you must move assets to a compatible wallet to use ML-DSA-65.'),
+ ('2027-03-31', 'XLM', True, 'Stellar: ML-DSA for classic accounts (by end of Q1)', 'The target for the accounts most people use. Smart contract accounts have it already.'),
+ ('2027-08-20', 'QOR', True, 'QoreChain: first team unlock (around August)', 'The team has a 12 month cliff, and only about 3% of the supply circulates today.'),
+ ('2027-09-09', 'QTC', True, 'Quantus: first insider unlock (around 9 September)', 'Roughly 152 thousand QTC a month after that, calculated from the whitepaper terms.'),
+]

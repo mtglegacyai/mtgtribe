@@ -65,7 +65,7 @@ function take(rows) {
 /* ---------- cards ---------- */
 function logo(box, c) {
  const l = $('.logo', box); if (!l || !/^https:\/\//.test(c.img || '')) return;
- const i = new Image(44, 44); i.alt = ''; i.loading = 'lazy'; i.src = c.img; i.onerror = () => i.replaceWith(l); l.replaceWith(i);
+ const i = new Image(44, 44); i.alt = ''; if (c.sym === 'ONDO') i.className = 'dk'; i.loading = 'lazy'; i.src = c.img; i.onerror = () => i.replaceWith(l); l.replaceWith(i);
 }
 function vsBig(v) { // how big an amount is, in words anyone can picture
  const r = S.ref, T = [['all the gold in the world', r.gold], ['Bitcoin today', r.btc], ['Ethereum today', r.eth], ['Solana today', r.sol]];

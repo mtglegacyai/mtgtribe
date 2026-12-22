@@ -1,12 +1,12 @@
 """Parity promo 1: the timeline. python3 gen_tl.py WORK VARIANT (mtg | neutral | site)  ->  stage/timeline-VARIANT.js, WORK/timeline-VARIANT.json
-Leo's paragraphs are cut where the take really falls silent (never on HeyGen's end times), and his pauses inside a paragraph are capped (advert
-pace): every word stays whole, only silence goes. No em or en dashes."""
+Leo's paragraphs are cut where the take really falls silent (never on HeyGen's end times), and only a long silence inside a paragraph is trimmed:
+his speed and his natural pauses stay as recorded. No em or en dashes."""
 import json, os, re, sys
 import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from script import PARAS, CTA, PAPI, SEQ
 W, VAR = os.path.abspath(sys.argv[1]), sys.argv[2]
-FPS, LEAD, TAIL, TEMPO = 30, .2, 2.0, 1.15     # Leo a touch faster, pitch kept (episode 2 used 1.06)
+FPS, LEAD, TAIL, TEMPO = 30, .2, 2.0, 1.0      # Leo exactly as recorded: never sped up (MTG, 22 Dec 2026)
 norm = lambda s: re.sub(r"[^a-z0-9']", '', s.lower())
 raw = [w for w in json.load(open(os.path.join(W, 'voice-raw.json')))['original_words'] if norm(w['text'])]
 x, sr = sf.read(os.path.join(W, 'voice-take.wav')); x = x.mean(1) if x.ndim > 1 else x
@@ -14,13 +14,14 @@ h = sr // 100; m = len(x) // h; env = 20 * np.log10(np.sqrt((x[:m * h].reshape(m
 quiet = lambda a, b: (env[int(a * 100):max(int(a * 100) + 1, int(b * 100))] < -46).all()
 P, r = [], 0
 for tag, t in PARAS:
-    assert norm(raw[r]['text']) == tag; tag_end = raw[r]['end_time']; r += 1
+    
+    for g in tag.split(): assert norm(raw[r]['text']) == g; r += 1
     ws = []
     for want in t.split():
         got, a = '', raw[r]['start_time']
         while norm(got) != norm(want): got += raw[r]['text']; b = raw[r]['end_time']; r += 1; assert norm(want).startswith(norm(got)), (want, got)
         ws.append((want, a, b))
-    P.append([w for w in ws if w[0] != 'Watch.'])
+    P.append(ws)
 assert r == len(raw)
 starts = [p[0][1] for p in P] + [len(x) / sr]
 def pieces(k):
@@ -29,7 +30,7 @@ def pieces(k):
     i = int(P[k][-1][2] * 100)
     while i < int(end * 100) and not (env[i:i + 14] < -48).all(): i += 1
     b = min(end, i / 100 + .03)
-    cap = .20 if k else .36            # the countdown breathes
+    cap = .46                          # his natural pauses stay; only a long gap is trimmed
     out, s, i = [], a, int(a * 100) + 12
     while i < int(b * 100) - 6:
         if env[i] < -42:
@@ -39,7 +40,7 @@ def pieces(k):
             i = j
         else: i += 1
     return out + [(s, b)]
-GAP = {'found': .02, 1: .10, 2: .20, 3: .14, 'twocents': .06, 4: .10, 5: .24, 6: .28, 7: .26, 'imin': .06, 'CTA': .12}
+GAP = {'found': .10, 1: .18, 2: .34, 3: .30, 'twocents': .12, 4: .18, 5: .36, 6: .40, 7: .40, 'imin': .12, 'CTA': .20}
 voice, cw, papi, t = [], [], [], LEAD
 def place(segs, words, kind, key, file):
     global t
@@ -106,7 +107,8 @@ def flush(ws):
         c = [(abs(L(ws[i0:j]) - per) - (5 if ws[j - 1]['w'][-1] == ',' else 0), j) for j in range(i0 + 1, len(ws)) if L(ws[i0:j]) <= 25]
         if not c: break
         j = min(c)[1]; caps.append(ws[i0:j]); i0 = j
-    caps.append(ws[i0:])
+    if L(ws[i0:]) > 25 and i0: flush(ws[i0:])
+    else: caps.append(ws[i0:])
 for i, z in enumerate(toks):
     cur.append(z)
     if z['w'][-1] in '.?!:' or i + 1 == len(toks) or toks[i + 1]['p'] != z['p']: flush(cur); cur = []

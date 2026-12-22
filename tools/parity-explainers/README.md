@@ -368,7 +368,7 @@ deposit show, and when does it start trading?" and its own page /parity/videos/h
 
 ## Promo 1: Spot The Difference (`promo01/`, 22 Dec 2026, MTG: "Cook a short, punchy, educational, sales, promo video")
 
-59.5 s, 9:16 (and 4:5, 1080 x 1350, for his WhatsApp status), for the socials, never TikTok: his cut, ending on mtgtribe.com/parity. Leo narrates (one
+76 s, 9:16 (and 4:5, 1080 x 1350, for his WhatsApp status), for the socials, never TikTok: his cut, ending on mtgtribe.com/parity. Leo narrates (one
 request, his three calls to action in the same take: his, neutral, page), Papi has three lines in his own voice. Not on any page.
 
 The whole idea is a game: two living cinemas with the same queue and the same question on the marquee (will this movie break the record?), and only the
@@ -379,10 +379,13 @@ ticket (pre-launch, by personal invitation, $1,000 to start today), an owl with 
 
 - **Used pictures, never again:** spot the difference, the cinema premiere and its marquee, the usher and his cat, the wall of question tiles, the crossed out
   dice, the film reel, the ADMIT ONE ticket, the owl, 46c + 52c = 98c. Never write "98c in, $1.00 back": it reads like a promised return.
-- Pace: Leo at 1.15 (`rubberband`, padded first: without the pad the filter drops the last instants of a short piece), pauses capped, each paragraph cut where
-  the sound truly stops (140 ms of silence), which can be up to 0.9 s after HeyGen's end time.
+- **Never speed Leo up, never tag every line `[excited]`** (MTG, 22 Dec 2026, on the first take: "It's no longer the same Leo that I know. It just sounds
+  awkward. Fix that."). That take had HeyGen's `speed` 1.08, a further 1.15 stretch, almost only `[excited]` and pauses cut to 0.2 s, to fit 60 seconds: his
+  pitch rose to 128 Hz against 107 to 113 in episodes 5 and 6. The second take: no `speed`, no stretch, `[deep voice]`, `[warm]` and `[serious]`, his natural
+  pauses (trimmed only above 0.46 s): 109 Hz. If a video runs long, cut words, never his speed. Measure the take's median pitch against ep05 and ep06 first.
+- Each paragraph is cut where the sound truly stops (140 ms of silence), which can be up to 0.9 s after HeyGen's end time.
 - Build: `promo01/gen_tl.py WORK mtg`, `mix.py WORK mtg`, `render.js mtg range FROM TO OUT` (`WIDE=1` for the 4:5 cut), `posting/thumbs.py WORK`. WORK is `pp01`
   (private copy in R2 `prenet-media/parity-explainers/promo01/`): `clips/` (cinema, record, norecord, found, twocents, catch), `pf/`, `fr/`, the takes.
 - Posting pack: `promo01/posting/` (Pinterest, Facebook, Telegram, Instagram, YouTube, X, WhatsApp status text).
 
-Credits: 57 (431 before, 374 after).
+Credits: 58 (431 before, 373 after: 57 for the first version, 1 for the second Leo take). The second take is in `take2/` in the private copy.

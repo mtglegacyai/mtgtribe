@@ -58,6 +58,8 @@ Never reuse old explainer lines as a promo: they explain but don't invite.
   cost credits, so state the estimate (about 2 credits per 500 characters) and generate the agreed script once.
 - **Pronunciation:** write names the way they must be said. "Jet Up" as two words (screens show JetUP), "MTG tribe dot com
   slash jet up zoom", "P M", numbers in words.
+- **Leo (the Parity videos) is never sped up** (MTG, 22 Dec 2026: "It's no longer the same Leo that I know. It just sounds awkward"): no `speed`, no
+  tempo stretch, no `[excited]` on most lines, his natural pauses kept. The advert pace below is for MTG Master Voice V3 only.
 - **Advert pace:** speed about 1.08, short sentences, exclamation marks for energy, break tags of 0.1 to 0.3 s only.
   After generating, cap pauses at about 0.32 s inside a section and 0.42 s between sections.
 - Measure word timings from the audio (forced alignment per sentence), not only from HeyGen's estimates, and check a
@@ -65,7 +67,7 @@ Never reuse old explainer lines as a promo: they explain but don't invite.
 
 ## 3. Look and motion
 
-- **Vertical 9:16 first** (WhatsApp status, TikTok, Reels), under 60 seconds so it fits one WhatsApp status.
+- **Vertical 9:16 first** (WhatsApp status, TikTok, Reels), under 90 seconds so it fits one WhatsApp status (WhatsApp allows 90).
 - **Living characters, never plain dots (MTG, 18 Dec 2026):** every person, animal, bird, tree, raindrop or object the words name appears as
   the thing itself and acts it out on its word: small people (emoji people with mixed skin tones, or little characters drawn in code) walk in,
   hop with excitement, wave, cheer and take their seats; never dots or circles standing in for people. Walk cycles, hops on arrival, squash and
@@ -101,7 +103,7 @@ on scene changes, pops and ticks on reveals, coin clinks on coins. Master to abo
 - Speech-to-text on the finished file: every line heard as written, nothing clipped.
 - Frames pulled at the key words: each visual lands on its word.
 - A brightness scan over all frames: only the planned flashes jump.
-- Length under 60 s, the first frame reads well, no dashes, brand line and slogan exact.
+- Length: 60 s is the aim, 90 s the most; too long means fewer words, never a faster voice. The first frame reads well, no dashes, brand line and slogan exact.
 - Send the video, a cover image, the script and the credits used. Never publish it yourself.
 
 Keep the build files in the repository (`tools/<project>-promo/`, not published) and new voice lines in the voice bank.

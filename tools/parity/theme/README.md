@@ -4,8 +4,8 @@ MTG sent a recording of Parity's own sign-in screen: "use the exact same backgro
 preview, then: "Put this one live ... the others you created are boring and meaningless."
 
 - **Where:** the main page, the video dashboard, every video page, the downloads page, and every client copy (hosted and standalone).
-- **Files:** `parity/img/parity-background.mp4` (0.35 MB, a 12.76 s loop, no sound) and `.webp` (12 KB, the still that shows first). `bg.mp4` and
-  `bg.webp` here are the same. The loop was lifted from his recording with `clean.py` (the sign-in words painted out); parity.club refuses automated
+- **Files:** `parity/img/parity-background.mp4` (0.35 MB, a 12.76 s loop, no sound) and `.webp` (12 KB, the still that shows first).
+  The loop was lifted from his recording with `clean.py` (the sign-in words painted out); parity.club refuses automated
   visits, so the recording is the source (862x800). A clean file from Parity would be sharper: replace the two files under the same names, rebuild.
 - **Code:** `SKY` and `NAVY` in `parity/_build/build.py`, `sky.js`, `.sky` in `parity.css`. The page's old slate-teal became the sign-in screen's
   navy everywhere in parity.css.

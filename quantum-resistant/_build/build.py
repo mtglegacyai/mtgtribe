@@ -17,7 +17,7 @@ import data as D  # noqa: E402
 OUT = os.path.dirname(HERE)
 URL = 'https://mtgtribe.com/quantum-resistant/'
 CSS_V, JS_V, OG_V = 3, 2, 1
-P1_CSS_V = 9  # the page wears Path to $1 Radar's own stylesheet, so the two always look the same
+P1_CSS_V = 10  # the page wears Path to $1 Radar's own stylesheet, so the two always look the same
 
 # CoinGecko page name -> the id its price API uses, where the two differ
 API_ID = {'avalanche': 'avalanche-2', 'bnb': 'binancecoin', 'hedera': 'hedera-hashgraph', 'toncoin': 'the-open-network',
@@ -434,11 +434,11 @@ def build():
   <div class="kpi"><div class="l">Next date to watch</div><div class="v" id="k-d">{e(D.DATES[0][1])}</div><div class="s mu" id="k-ds">{e(D.DATES[0][3].split(':')[0])}</div></div>
  </div>
  <div class="panel ladder" aria-label="Distance to $1 for each coin">
-  <div class="ph"><h2>The road to $1</h2><span class="hint">Scale: $0.001 to $1, each step is 10 times</span></div>
+  <div class="ph"><h2>The road to $1</h2><span class="hint">Closest first</span></div>
+  <p class="rkey"><span><i class="kd" aria-hidden="true"></i>Price today</span> <span><b>Left end</b> = $0.001</span> <span><b aria-hidden="true">👑</b><b class="vh">Crown</b> = $1</span> <span><b>Each line</b> = 10x more</span></p>
   <div id="ladder">
 {ladder()}
   </div>
-  <div class="axis" aria-hidden="true"><span>$0.001</span><span>$0.01</span><span>$0.10</span><span>$1</span></div>
   <p class="note">These are the coins with quantum protection live, a fixed max supply and a price under $1. Canton Coin has no max supply (unlimited supply) and is here by MTG's own pick. For Qbit (QBT) the price is its wrapper, WQBT.</p>
  </div>
 </section>

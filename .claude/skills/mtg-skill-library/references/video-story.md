@@ -51,6 +51,23 @@ passes mtg-scriptforge's compliance gate first, and the reward must be real (his
   ends. This applies to the address, the call to action and MTG's signature line.
 - Frame 0 is the thumbnail and the hook: never black, never a logo alone.
 
+## Show what is real, on screen (from video #003, 22 Dec 2026)
+
+The "Find Skills" reel earns trust in 73 seconds with small, quiet labels, and they fit MTG's honesty rules exactly:
+
+- **Every real number carries its source and date** in a small line under it: "real figure · skills.sh · Oct 19, 2026".
+  For MTG: "on chain · BscScan · 22 Dec 2026", "his own account · 22 Dec 2026, private details hidden".
+- **Every mock-up says what it is:** "illustration, not to scale", "illustrative · recreated chat". A recreated screen
+  or a drawn diagram is never passed off as a real one.
+- **Four acts, named on screen:** THE SKILL (what it is), THE PROBLEM (the pain, in a picture), HOW IT WORKS (steps
+  as icons), THE PROOF (the real figures). A small label at the top says which act we are in.
+- **A thin top bar shows where the viewer is** (here "find-skills", then "next skill"): one persistent world
+  (see below), and a promise of what comes next.
+- Captions in short boxes with one key word in the brand colour, one card at a time, everything else quiet.
+
+The figures still have to be true on the day the video is published: the reel said "almost 4 million installs", and a
+month later the page showed 4.9 million. Date every number, and re-check numbers before reposting an old video.
+
 ## Explainers: one world the camera moves through
 
 - **One persistent world.** The video lives in one space that never resets. What has been drawn stays where it was; new

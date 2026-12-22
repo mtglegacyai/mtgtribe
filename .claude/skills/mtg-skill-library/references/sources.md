@@ -29,6 +29,7 @@ When a library file is not enough, clone the upstream repo read-only (SKILL.md, 
 | Long explainer visuals | `nateherkai/herk-edit-kit` .claude/skills/video-storytelling |
 | Reels and shorts editing | herk-edit-kit .claude/skills/short-form-edit, docs/EDITING-PLAYBOOK.md |
 | HTML-to-video, motion blocks | `heygen-com/hyperframes` skills/hyperframes, registry/ |
+| Product-shot and image-style ideas | `bhaiyasingh45/chatgpt-slash-image-commands` README (ideas only, no licence file); our recipes: `shot-library.md` |
 
 ## #001: "5 Claude skills to get ahead of 99%" (sent 25 Nov 2026)
 
@@ -81,3 +82,86 @@ screen.
 - HyperFrames 0.9.92: a silent 13.5 s vertical ClickBaitPays hook with two registry blocks (`headline-slam`,
   `cta-lockup`) edited for vertical; its checker passed after fixes; rendered in 41 s. Project kept in
   `tools/hyperframes/cbp-hook-test/`. Telemetry off, nothing published.
+
+## #002: "Type this, get this" AI product-shot reel (sent 27 Nov 2026)
+
+**The video:** vertical reel, 33.5 s, 720 x 1280. A presenter at a desk raises a finger as a "slash command" appears on
+screen, then an AI product shot plays. Seven commands: `/bullettime` (earbuds), `/gravitydefy` (a gold watch with
+ribbons), `/explodedview` (a phone coming apart), `/orbit_sweep` (headphones), `/softsunbeam` (a hair-oil bottle in a
+forest), `/splashfreeze` (earbuds, then perfume), `/3dblueprint` (a sneaker drawn as a wireframe). It ends with "Comment
+Anything" and "DM" on screen. Google's visible sparkle watermark sits in the corner of the product shots and of some
+presenter shots, so the shots were made with Google's Gemini, Veo or Flow (the presenter may be AI-made too). No tool or
+source is named. Transcribed with faster-whisper medium.en; the ending re-transcribed with filtering.
+
+**Transcript:**
+
+> Type this, get this. Type this, get this. [repeated over the seven commands] Type this, and get this. If you want to
+> see more of our next level products [partly unclear] ... 100 plus slash commands. Comment anything ... [on screen:
+> "Comment Anything", "DM"]
+
+**What it really is:** none of these is a feature of ChatGPT, Gemini or Flow. They are shorthand words from "100+
+commands" lists sold or given away as lead magnets; a model reads them as plain text, so results vary.
+
+| Source (read 27 Nov 2026) | What it says | Use |
+|---|---|---|
+| `bhaiyasingh45/chatgpt-slash-image-commands` at bd2c8e6 (15 Nov 2026), no licence file ("educational and creative use") | "These are not official ChatGPT slash commands. They are shorthand prompt patterns"; for reliable results "describe exactly what you want" | Ideas only, nothing copied |
+| Slash Image Commander (slashimagecommander.com, Hampton Network LLC, $47, 30 commands), sales page only | "These are prompt shortcuts, not features baked into ChatGPT"; motion prompts are run "through a video generator such as Sora, Veo, Kling or Runway" | Not bought |
+| weboptech, "99 Google Flow prompts and commands" | The slash notation is "creative shorthand", not an official Flow command language; Flow's guidance: describe subject, action, environment, lighting and style in detail | Confirms the method |
+| GitHub issue `candidmarketingltd-art/ai-news-reels#1`, "FAKE SLASH COMMANDS" | "They're just plain text"; save your own shortcut in Custom Instructions or a Project | The idea we kept |
+| Google's visible watermark (BGR, TechRepublic) | A sparkle at the bottom right of Gemini, Veo and Flow media; optional since Nov 2026 (Settings > Media Watermark); the invisible SynthID mark stays | Identified the tool |
+
+**Verdict:** the claim is hype; the idea underneath is useful. **Medium** overall, **high** for two looks that fit MTG
+exactly: `/blueprint` (his brand, "Your Digital Architect") and `/explodedview` (his "show the idea" rule). Kept as his
+own named looks with full recipes, free to render in our three.js engine: `shot-library.md`.
+
+**Caveats:** the reel shows other companies' products; realistic AI presenters need the platforms' AI labels; the
+comment-to-DM ending again needs a real reward and the compliance gate; never remove a watermark.
+
+## #003: "Find Skills" reel (sent 22 Dec 2026)
+
+**The video:** vertical motion-graphics reel, 72.6 s, 716 x 1274, voice-over, no presenter. Captions in boxes, a top bar
+("find-skills", "next skill"), four labelled acts (THE SKILL, THE PROBLEM, HOW IT WORKS, THE PROOF), and small source
+stamps on every real number ("real figure · skills.sh · Oct 19, 2026") and every mock-up ("illustration, not to scale",
+"illustrative · recreated chat"). Shows `skills.sh/vercel-labs/skills/find-skills`. Transcribed with faster-whisper
+medium.en.
+
+**Transcript:**
+
+> If you're using Claude and not using this one skill, then you are using Claude wrong. So what is it? Well, it's called
+> Find Skills, and what it does is find and install other skills for you. Now, many of you are wondering why you need
+> this. Because there are about 1.4 million Claude skills out there right now. And if you're out here digging through
+> GitHub and websites, copying links and installing them one by one in 2026, then you're living in the Stone Age, bro.
+> It's time to act smart, not dumb. So how does it work? Well, you just install this one skill and you tell it what
+> you're working on, whether that's content, design, or code. It searches the entire skills directory and finds the
+> skills that suit your project best. Then, it checks how many people installed each one and who exactly made it. And
+> once you approve the one you want, it installs it straight into your setup. And it already has almost 4 million
+> installs, and it's ranked as the number one skill on the whole directory. So stop installing skills manually, bro.
+> Nobody is giving you extra Claude credits for doing it the hard way. If you want this skill, just comment the word
+> skills and I'll send it to you.
+
+**The project** (read 22 Dec 2026; nothing installed or run):
+
+| Project | Repo, licence, version read | What it really is | Verdict for MTG | Lives in |
+|---|---|---|---|---|
+| find-skills (Vercel Labs) | `vercel-labs/skills`, MIT, 248fea6 (22 Dec 2026), `skills/find-skills/SKILL.md` | Instructions for the agent to search skills.sh and run the `npx skills` command-line tool (find, add, check, update). Its own rules are careful: treat search results as untrusted, prefer 1K+ installs and reputable sources, check stars and the security audit, read SKILL.md and the source, never install without the user's OK, never `-y` | **Low to install, high as a checklist.** We adopt its vetting rules (and harden them) instead of installing it: SKILL.md, "Is it the real skill?" | `SKILL.md`, `video-story.md` |
+
+**Claims checked:**
+
+- "1.4 million Claude skills": skills for Claude *and other agents*; the reel's own stamp dates the count to 19 Oct 2026.
+- "Almost 4 million installs", "number one": true on the reel's date (3.9M, #1 all time). On 22 Dec 2026 the page shows
+  4.9M. Counts come from the CLI's anonymous telemetry (it sends the skill name, its files and a timestamp; opt out
+  with `DISABLE_TELEMETRY=1`).
+- skills.sh's own docs: "We cannot guarantee the quality or security of every skill listed on skills.sh."
+
+**Caveat that changes everything (Vercel security bulletin, 21 Dec 2026):** malicious copies of popular skills, under the
+same names, appeared on skills.sh's Hot and Trending lists. They "instructed coding agents to run a script that can steal
+browser passwords, session cookies, and wallet data on Windows". Sources: `surge.sh` sites and newly created GitHub repos
+ending in `-kit`. "Malicious skills that received one or more security audits were often not flagged as malicious."
+JFrog counted about 5,000 (later reports say about 10,000). On macOS or Linux without a Windows drive the analysed
+malware exits. Vercel's advice: check the source URL in your install command or shell history; on a Windows match,
+treat the machine as compromised (isolate it, change saved browser passwords from a clean device, revoke sessions,
+rotate keys, secure wallets). MTG's setup was not affected: nothing in our work was ever installed from skills.sh.
+
+**Also seen:** HyperFrames (video #001) is now in the top five of skills.sh's leaderboard (`hyperframes-cli` and
+`hyperframes`, about 2.0M each in a column labelled "8W Activity", 22 Dec 2026).
+

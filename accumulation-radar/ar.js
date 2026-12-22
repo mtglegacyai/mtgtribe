@@ -319,6 +319,23 @@ if ('IntersectionObserver' in window) {
  }), { rootMargin: '-45% 0px -50% 0px' });
  $$('main > section').forEach((s) => io.observe(s));
 }
+/* the page name shrinks just enough to stay clear of the live dot when a phone's text is set very large (MTG, 22 Dec 2026) */
+{
+ const b = $('.brand b'), dot = $('#live i'); let was = null;
+ const fit = () => {
+  if (was !== null) b.style.fontSize = was;
+  was = b.style.fontSize;
+  const g = d.createRange(); g.selectNodeContents(b);
+  for (let i = 0; i < 3; i++) {
+   const n = g.getBoundingClientRect(), room = dot.getBoundingClientRect().left - 6 - n.left;
+   if (n.width <= room || room < 40) break;
+   b.style.fontSize = parseFloat(getComputedStyle(b).fontSize) * (room - 1) / n.width + 'px';
+  }
+ };
+ fit(); addEventListener('resize', fit);
+ if (d.fonts) d.fonts.ready.then(fit);
+ if ('ResizeObserver' in window) { const ro = new ResizeObserver(fit); ro.observe($('.ccy')); ro.observe($('#live')); }
+}
 dates(); road(); sizes(); toHash(); load(); mood();
 setInterval(() => { if (!d.hidden) { dates(); load(); } }, 60000);
 d.addEventListener('visibilitychange', () => { if (!d.hidden && (!S.t || Date.now() - S.t > 55000)) load(); });

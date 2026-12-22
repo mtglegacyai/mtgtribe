@@ -5,6 +5,7 @@ background (theme.css, theme.js). PARITY_THEME_BASE is where bg.mp4 and bg.webp 
 import os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ON = bool(os.environ.get('PARITY_THEME'))
+GAP = os.environ.get('PARITY_THEME') == 'gap'          # the third look: the story of the gap, drawn in code (theme-gap.*)
 BASE = os.environ.get('PARITY_THEME_BASE', '/parity/img/theme/')
 
 # the page's slate-teal, colour by colour, to the sign-in screen's navy (sampled from the recording: #040b17 top, #08121a, #08111e)
@@ -28,10 +29,11 @@ def read(name):
 
 def apply(html):
     """The built page, in the sign-in screen's look."""
-    head, style = html, read('theme.css')
+    head, style = html, read('theme-gap.css' if GAP else 'theme.css')
     head, n1 = re.subn(r'(<style>@font-face\{font-family:Manrope.*?)(</style>)', lambda m: colors(m.group(1)) + style + m.group(2), head, count=1, flags=re.S)
     sky = (f'<div class="sky" aria-hidden="true"><video muted loop playsinline preload="none" disableremoteplayback '
            f'poster="{BASE}bg.webp" data-src="{BASE}bg.mp4"></video></div>')
+    if GAP: sky = '<div class="sky" aria-hidden="true"><canvas></canvas></div>'     # its own canvas, drawn by theme-gap.js
     head, n2 = re.subn(r'<div class="sky" aria-hidden="true"><canvas></canvas></div>', sky, head)
     head = head.replace('<meta name="theme-color" content="#071821">', '<meta name="theme-color" content="#040b17">')
     assert n1 == 1 and n2 == 1, f'theme: the page changed ({n1}, {n2})'
@@ -39,4 +41,4 @@ def apply(html):
 
 
 def script():
-    return read('theme.js')
+    return read('theme-gap.js' if GAP else 'theme.js')

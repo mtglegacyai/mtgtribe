@@ -11,3 +11,12 @@ show me the preview if it looks better than the current one ... if not then we'l
   `mtgtribe-site`, then `git checkout` the built files. Link: https://preview.mtgtribe.com/parity-theme/ (the next standby sync removes it).
 - **Yes:** copy the two files to `parity/img/theme/`, make the theme the default in theme.py, carry the colours to the video pages,
   downloads page and client copies, run the checks, publish. **No:** delete this folder and the three theme files.
+
+## The third look, "The Gap" (22 Dec 2026)
+
+MTG: "I am undecided between these two themes ... do you think that you can do 10 times better than both themes?" `PARITY_THEME=gap`
+(`theme-gap.js`, `theme-gap.css`): the sign-in screen's navy with a background that acts out the headline, drawn in code. Platform A and
+Platform B, two price streams between them, a scanning light, the gap locks in gold (YES 41c, NO 55c, THE GAP 4c), then it closes; it
+alternates sides every 7 seconds. On a phone it runs level under the top bar. Same manners as sky.js (still for reduced motion and Data
+Saver, rests while scrolling); measured on a phone screen it costs about the same as the live page's sky. No artwork of Parity's in it.
+Preview: https://preview.mtgtribe.com/parity-gap/ (build with `PARITY_THEME=gap PARITY_COPIES=0`, then as above).

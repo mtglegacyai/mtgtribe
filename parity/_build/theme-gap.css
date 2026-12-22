@@ -1,0 +1,5 @@
+/* "The Gap" (theme-gap.js): the sign-in screen's navy, a teal light at Platform A's side, a sage and gold one at Platform B's */
+.sky{background:radial-gradient(46% 42% at 6% 30%,rgba(60,140,165,.24),transparent 70%),radial-gradient(46% 42% at 96% 68%,rgba(120,160,130,.18),transparent 70%),
+  radial-gradient(60% 40% at 50% 108%,rgba(233,189,102,.10),transparent 70%),linear-gradient(180deg,#040b17 0%,#08111e 62%,#0b1220 100%)}
+.sky:before{display:none}
+.tag{background:#0b1526}

@@ -19,6 +19,7 @@ income promises; Parity's figures are named as Parity's; the risk lives in one F
 Videos: parity/media/ (kept in the repo, left out of the website by _config.yml) play from https://media.mtgtribe.com/parity/media/
 (R2 bucket mtgtribe-media): run `python3 tools/media/r2media.py sync` after a video changes. Covers: tools/parity/covers.py.
 No em or en dashes anywhere."""
+import theme
 import hashlib, html, json, os, re, subprocess, sys, tempfile, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -593,6 +594,7 @@ def page(readable=False):
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S); css = re.sub(r'\s*\n\s*', '', css)
     js = open(os.path.join(HERE, 'parity.js')).read()
     sky = open(os.path.join(HERE, 'sky.js')).read()
+    if theme.ON: sky = theme.script()          # PARITY_THEME: the sign-in background instead of the drawn sky (theme.py)
     if not readable: js, sky = minjs(js), minjs(sky)
     R = f'href="{REF}" target="_blank" rel="sponsored noopener"'                   # MTG, 15 Dec 2026: Join and Log In always open in a new tab
     L = f'href="{LOGIN}" target="_blank" rel="noopener"'
@@ -1028,6 +1030,7 @@ def update_sitemap(watch_entries=()):
 
 if __name__ == '__main__':
     out = page()
+    if theme.ON: out = theme.apply(out)
     bad = [c for c in ('\u2014', '\u2013') if c in out]
     if bad: sys.exit('em or en dash found in the page: ' + repr(bad))
     open(os.path.join(REPO, 'parity', 'index.html'), 'w').write(out)

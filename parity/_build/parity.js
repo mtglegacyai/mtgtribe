@@ -152,7 +152,7 @@
 
   /* a playing video hides the bar (nothing may lie on the picture); pause or the end brings it back */
   var sync = function () {
-    var on = $$('video').some(function (v) { return !v.paused && !v.ended; });
+    var on = $$('video').some(function (v) { return !v.paused && !v.ended && !v.closest('.sky'); });   // the background clip never counts
     html.classList.toggle('vid-on', on);
   };
   ['play', 'playing', 'pause', 'ended', 'emptied'].forEach(function (t) { d.addEventListener(t, function (e) { if (e.target.tagName === 'VIDEO') sync(); }, true); });

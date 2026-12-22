@@ -1,0 +1,6 @@
+/* the sign-in screen's background (see theme.py): the moving picture behind everything, still when motion is reduced or data is saved */
+.sky{background:linear-gradient(180deg,#040b17 0%,#08111e 62%,#0b1220 100%)}
+.sky:before{display:none}
+.sky video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+/* a tall screen: the picture fills the top and melts into the navy, like the foot of the sign-in screen */
+@media (orientation:portrait){.sky video{height:76%;object-position:68% 0;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}}

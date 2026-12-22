@@ -621,22 +621,15 @@ FAQ.sort(key=lambda qa: FAQ_ORDER.index(qa[0]))
 # the moving background behind every Parity page (tools/parity/theme/README.md): the still first, the clip after the page has loaded (sky.js)
 SKY = ('<div class="sky" aria-hidden="true"><video muted loop playsinline preload="none" disableremoteplayback '
        f'poster="{a("/parity/img/parity-background.webp")}" data-src="{a("/parity/img/parity-background.mp4")}"></video></div>')
-# the crowd (MTG, 22 Dec 2026, a private preview until he says yes): the game video's celebration, silent, behind the page. Off unless PARITY_SKY=crowd.
-CROWD = os.environ.get('PARITY_SKY') == 'crowd'
-SKY_CSS = open(os.path.join(HERE, 'crowd.css')).read() if CROWD else ''
-if CROWD:
-    cw = lambda n: (f'<div class="cw {n}" style="background-image:url({a(f"/parity/img/crowd-{n}.webp")})"><video muted loop playsinline preload="none" disableremoteplayback tabindex="-1" '
-                    f'data-src="{a(f"/parity/img/crowd-{n}.mp4")}"></video></div>')
-    SKY = '<div class="sky crowd" aria-hidden="true">' + cw('phone') + cw('left') + cw('right') + '</div>'
-def sky_js(): return minjs(open(os.path.join(HERE, 'crowd.js' if CROWD else 'sky.js')).read())
+def sky_js(): return minjs(open(os.path.join(HERE, 'sky.js')).read())
 NAVY = '#040b17'                                                  # its top edge: the phone's own bar around the page
 
 
 def page(readable=False):
-    css = open(os.path.join(HERE, 'parity.css')).read() + SKY_CSS
+    css = open(os.path.join(HERE, 'parity.css')).read()
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S); css = re.sub(r'\s*\n\s*', '', css)
     js = open(os.path.join(HERE, 'parity.js')).read()
-    sky = open(os.path.join(HERE, 'crowd.js' if CROWD else 'sky.js')).read()
+    sky = open(os.path.join(HERE, 'sky.js')).read()
     if not readable: js, sky = minjs(js), minjs(sky)
     R = f'href="{REF}" target="_blank" rel="sponsored noopener"'                   # MTG, 15 Dec 2026: Join and Log In always open in a new tab
     L = f'href="{LOGIN}" target="_blank" rel="noopener"'

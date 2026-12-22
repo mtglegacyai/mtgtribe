@@ -590,6 +590,8 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   main page, the video dashboard and pages, downloads, every client copy) and its dark navy in place of the old slate-teal and the drawn globe.
   `SKY` and `NAVY` in build.py, `sky.js`, `parity/img/parity-background.{mp4,webp}`; how it behaves: `tools/parity/theme/README.md`. Two ideas of
   ours, "The Gap" and "The Living Market", were dropped: never bring them back. Lesson: when he shows the exact look he wants, give him that look.
+  **The crowd background (the game video's celebration as a silent loop, 22 Dec 2026): passed on for now** ("great on mobile phones, but not so great on
+  bigger screens ... until you design something truly breathtaking"). Never live; kept in `tools/parity/theme/crowd/`. A next idea for big screens is made wide from the start.
 - **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,

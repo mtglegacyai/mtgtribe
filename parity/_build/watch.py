@@ -248,7 +248,7 @@ var q=/[?&]t=(\\d+)/.exec(location.search);if(q)m.addEventListener('click',funct
 def write_all(B):
     """Writes parity/videos/index.html and parity/videos/<slug>/index.html; returns their sitemap <url> entries."""
     esc, ic, a = B.esc, B.ic, B.a
-    css = open(os.path.join(B.HERE, 'parity.css')).read() + B.SKY_CSS + WCSS
+    css = open(os.path.join(B.HERE, 'parity.css')).read() + WCSS
     css = B.re.sub(r'/\*.*?\*/', '', css, flags=B.re.S); css = B.re.sub(r'\s*\n\s*', '', css)
     R = f'href="{B.REF}" target="_blank" rel="sponsored noopener"'
     L = f'href="{B.LOGIN}" target="_blank" rel="noopener"'

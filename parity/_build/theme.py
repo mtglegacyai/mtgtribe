@@ -5,6 +5,7 @@ background (theme.css, theme.js). PARITY_THEME_BASE is where bg.mp4 and bg.webp 
 import os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 ON = bool(os.environ.get('PARITY_THEME'))
+MARKET = os.environ.get('PARITY_THEME') == 'market'    # the fourth look: the Living Market, a real 3D scene (tools/parity/theme/market.py)
 GAP = os.environ.get('PARITY_THEME') == 'gap'          # the third look: the story of the gap, drawn in code (theme-gap.*)
 BASE = os.environ.get('PARITY_THEME_BASE', '/parity/img/theme/')
 
@@ -29,10 +30,14 @@ def read(name):
 
 def apply(html):
     """The built page, in the sign-in screen's look."""
-    head, style = html, read('theme-gap.css' if GAP else 'theme.css')
+    head, style = html, read('theme-gap.css' if GAP else 'theme-market.css' if MARKET else 'theme.css')
+    style = style.replace('BASE/', BASE)
     head, n1 = re.subn(r'(<style>@font-face\{font-family:Manrope.*?)(</style>)', lambda m: colors(m.group(1)) + style + m.group(2), head, count=1, flags=re.S)
     sky = (f'<div class="sky" aria-hidden="true"><video muted loop playsinline preload="none" disableremoteplayback '
            f'poster="{BASE}bg.webp" data-src="{BASE}bg.mp4"></video></div>')
+    if MARKET:
+        sky = (f'<div class="sky" aria-hidden="true"><video muted loop playsinline preload="none" disableremoteplayback '
+               f'data-wide="{BASE}market-wide.mp4" data-tall="{BASE}market-tall.mp4"></video></div>')
     if GAP: sky = '<div class="sky" aria-hidden="true"><canvas></canvas></div>'     # its own canvas, drawn by theme-gap.js
     head, n2 = re.subn(r'<div class="sky" aria-hidden="true"><canvas></canvas></div>', sky, head)
     head = head.replace('<meta name="theme-color" content="#071821">', '<meta name="theme-color" content="#040b17">')
@@ -41,4 +46,4 @@ def apply(html):
 
 
 def script():
-    return read('theme-gap.js' if GAP else 'theme.js')
+    return read('theme-gap.js' if GAP else 'theme-market.js' if MARKET else 'theme.js')

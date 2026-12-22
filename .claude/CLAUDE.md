@@ -560,6 +560,17 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
      update every place they feed (hero tile, Why Now, step 3, FAQ, last card, social preview, the Why Now video's lines on the minimum, the
      compensation plan video's "fund your account with at least one thousand dollars" and its end card, the eligibility card `ELIG`).
   The game video ("Everybody Sees The Game") stays as it is (MTG: "That one is perfect. Don't mess with that one").
+- **The sales pass (MTG, 21 Dec 2026: "/ultrasales mtgtribe.com/parity"; that command is not installed, so it was done as a plain request;
+  shown on the private preview first, then "Put it live": live since 22 Dec 2026):** the close is an offer, "With MTG As Your Inviter" (`.perks`:
+  every step on video, his own $1,000 deposit with its Watch button, a real person on WhatsApp) above the gold button; the eligibility card gained
+  "Not a member yet? Join first, then fund your account to qualify." and a Join button (the page had no Join between step 1 and the last card, about
+  9 phone screens); step 1 says "create your free account in a few minutes, and fund it when you're ready"; Quick Answers gained "Is Parity Arbitrage
+  legit?" (facts only, each Parity's or MTG's own, no warnings), "I've never bought crypto. Can I still join?" and "Do I have to recruit anyone?", and
+  run in the order a buyer asks (`FAQ_ORDER` in build.py: a new question goes into it too). On client copies the deposit is "a real deposit", never
+  "my" deposit (copykit; the step 3 button said "Watch My Real Deposit" on copies before). Found on the way: the Up and Down buttons could stay on a
+  Join button after a scroll until the next one (parity.js re-checks when a gold button comes on screen, `udCheck`), and `tools/parity/qa/faq.js`
+  measured Playwright's own scroll (a trial click first now). Answers never contain "every tap" unless the 2FA video belongs there (the builder
+  adds its button to any answer with those words).
 - **The link preview (MTG, 22 Dec 2026: "the thumbnail or image that appears when I share my Parity page on socials and statuses is not
   compelling at all ... strong branding, strong hook, strong short description, and strong CTA"; two versions shown, he chose "the Watches The Gap
   version", live the same day):** `OG` in `tools/parity/covers.py` (`python3 tools/parity/covers.py og`), centred: Parity's mark and PARITY ARBITRAGE

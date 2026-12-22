@@ -174,7 +174,16 @@ def personalise(s, c, mode):
              f'Message {N} on WhatsApp, and you&#x27;ll be guided through it, step by step.', 1),
             ('and MTG is with you every step of the way.', f'and {N} is with you every step of the way.', 1),
             ("<footer class=\"foot\"><p>MTG's own page", f"<footer class=\"foot\"><p>{N}'s own page", 1),
-            ('<p class="mtg">MTG 👑 | Your Digital Architect</p>', f'<p class="mtg">{N}</p>', 1)]:
+            ('<p class="mtg">MTG 👑 | Your Digital Architect</p>', f'<p class="mtg">{N}</p>', 1),
+            # the sales pass (21 Dec 2026): the close's offer and the new answers. The deposit on video is MTG's, so on a copy it is "a real
+            # deposit", never "my" deposit (the step 3 button said "Watch My Real Deposit" on copies before this)
+            ('With MTG As Your Inviter', f'With {N} As Your Inviter', 1),
+            ("<b>MTG's Own $1,000 Deposit</b>", '<b>A Real $1,000 Deposit</b>', 1),
+            ('Watch My Real Deposit', 'Watch A Real Deposit', 1),
+            ('And MTG made his own $1,000 deposit and shows it on this page, from Binance to his credited balance.',
+             'And this page shows a real $1,000 deposit, from Binance to the credited balance.', 1),
+            ('MTG&#x27;s real deposit video walks you through it', 'the real deposit video walks you through it', 1),
+            ('MTG is one WhatsApp message away', f'{N} is one WhatsApp message away', 2)]:
         s = sub(s, old, new, n)
     s = sub(s, MTG_REF, c['ref'])
     # (their initial is styled by the page's own .pf.ini rule since 21 Dec 2026)

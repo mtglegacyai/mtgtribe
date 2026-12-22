@@ -117,3 +117,51 @@ own named looks with full recipes, free to render in our three.js engine: `shot-
 **Caveats:** the reel shows other companies' products; realistic AI presenters need the platforms' AI labels; the
 comment-to-DM ending again needs a real reward and the compliance gate; never remove a watermark.
 
+## #003: "Find Skills" reel (sent 22 Dec 2026)
+
+**The video:** vertical motion-graphics reel, 72.6 s, 716 x 1274, voice-over, no presenter. Captions in boxes, a top bar
+("find-skills", "next skill"), four labelled acts (THE SKILL, THE PROBLEM, HOW IT WORKS, THE PROOF), and small source
+stamps on every real number ("real figure · skills.sh · Oct 19, 2026") and every mock-up ("illustration, not to scale",
+"illustrative · recreated chat"). Shows `skills.sh/vercel-labs/skills/find-skills`. Transcribed with faster-whisper
+medium.en.
+
+**Transcript:**
+
+> If you're using Claude and not using this one skill, then you are using Claude wrong. So what is it? Well, it's called
+> Find Skills, and what it does is find and install other skills for you. Now, many of you are wondering why you need
+> this. Because there are about 1.4 million Claude skills out there right now. And if you're out here digging through
+> GitHub and websites, copying links and installing them one by one in 2026, then you're living in the Stone Age, bro.
+> It's time to act smart, not dumb. So how does it work? Well, you just install this one skill and you tell it what
+> you're working on, whether that's content, design, or code. It searches the entire skills directory and finds the
+> skills that suit your project best. Then, it checks how many people installed each one and who exactly made it. And
+> once you approve the one you want, it installs it straight into your setup. And it already has almost 4 million
+> installs, and it's ranked as the number one skill on the whole directory. So stop installing skills manually, bro.
+> Nobody is giving you extra Claude credits for doing it the hard way. If you want this skill, just comment the word
+> skills and I'll send it to you.
+
+**The project** (read 22 Dec 2026; nothing installed or run):
+
+| Project | Repo, licence, version read | What it really is | Verdict for MTG | Lives in |
+|---|---|---|---|---|
+| find-skills (Vercel Labs) | `vercel-labs/skills`, MIT, 248fea6 (22 Dec 2026), `skills/find-skills/SKILL.md` | Instructions for the agent to search skills.sh and run the `npx skills` command-line tool (find, add, check, update). Its own rules are careful: treat search results as untrusted, prefer 1K+ installs and reputable sources, check stars and the security audit, read SKILL.md and the source, never install without the user's OK, never `-y` | **Low to install, high as a checklist.** We adopt its vetting rules (and harden them) instead of installing it: SKILL.md, "Is it the real skill?" | `SKILL.md`, `video-story.md` |
+
+**Claims checked:**
+
+- "1.4 million Claude skills": skills for Claude *and other agents*; the reel's own stamp dates the count to 19 Oct 2026.
+- "Almost 4 million installs", "number one": true on the reel's date (3.9M, #1 all time). On 22 Dec 2026 the page shows
+  4.9M. Counts come from the CLI's anonymous telemetry (it sends the skill name, its files and a timestamp; opt out
+  with `DISABLE_TELEMETRY=1`).
+- skills.sh's own docs: "We cannot guarantee the quality or security of every skill listed on skills.sh."
+
+**Caveat that changes everything (Vercel security bulletin, 21 Dec 2026):** malicious copies of popular skills, under the
+same names, appeared on skills.sh's Hot and Trending lists. They "instructed coding agents to run a script that can steal
+browser passwords, session cookies, and wallet data on Windows". Sources: `surge.sh` sites and newly created GitHub repos
+ending in `-kit`. "Malicious skills that received one or more security audits were often not flagged as malicious."
+JFrog counted about 5,000 (later reports say about 10,000). On macOS or Linux without a Windows drive the analysed
+malware exits. Vercel's advice: check the source URL in your install command or shell history; on a Windows match,
+treat the machine as compromised (isolate it, change saved browser passwords from a clean device, revoke sessions,
+rotate keys, secure wallets). MTG's setup was not affected: nothing in our work was ever installed from skills.sh.
+
+**Also seen:** HyperFrames (video #001) is now in the top five of skills.sh's leaderboard (`hyperframes-cli` and
+`hyperframes`, about 2.0M each in a column labelled "8W Activity", 22 Dec 2026).
+

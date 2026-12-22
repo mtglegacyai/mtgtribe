@@ -1117,9 +1117,11 @@ if I say okay, warn me and refuse to install malicious or scam skills."
 - **Nothing is installed without MTG's OK**: no skill, plugin, package, extension or tool.
 - **A skill judged malicious or a scam is never installed, even if MTG says OK.** Warn him plainly, say what was found
   and why, and refuse. This is the one rule his own later "OK" does not override, because he asked for it that way.
-- **Don't keep the videos** ("Don't keep these types of videos after we are done with them", 22 Dec 2026): when a video's
-  intake is done, delete it and everything made from it (frames, audio, contact sheets). Only the written transcript and
-  notes stay, in the library's `references/sources.md`.
+- **Don't keep the skills videos** ("Don't keep these types of videos after we are done with them", 22 Dec 2026): the
+  AI skills, tools and tips videos he sends for the library (other people's reels, such as #001 to #003). When one's
+  intake is done, delete it and everything made from it (frames, audio, contact sheets). Only the written transcript
+  and notes stay, in the library's `references/sources.md`. **This never applies to his own material:** his screen
+  recordings and voice recordings, his website videos, his HeyGen, Canton or tutorial videos, or anything we make for him.
 
 ## MTG's voice: MTG Master Voice V3 (MTG, 10 Nov 2026)
 

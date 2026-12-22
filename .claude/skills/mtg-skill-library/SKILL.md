@@ -54,7 +54,8 @@ Do all of it, in this order, and do not make him repeat any of it.
 1. **Note the source, keep only words.** Note the upload path. The video never goes in the repository; its transcript
    and details go in `references/sources.md`. **When the intake is done, delete the video and everything made from it**
    (frames, audio, contact sheets), from the uploads folder and the scratchpad (MTG, 22 Dec 2026: "Don't keep these
-   types of videos after we are done with them"). Only the written transcript and notes stay.
+   types of videos after we are done with them"). Only the written transcript and notes stay. This is only for the
+   skills and tips videos sent for this library, never for MTG's own recordings, website videos or our renders.
 2. **Watch and listen.** `python3 .claude/skills/mtg-skill-library/scripts/intake_video.py <video> <out dir>` writes the
    timed transcript (faster-whisper, local, free) and contact sheets of one frame per second. It installs
    faster-whisper on first run. Look at every contact sheet: names, repo pages, commands and star counts are on screen,

@@ -79,3 +79,8 @@ shows the real share and the token side by side, live (the token's Yahoo symbol 
 #s-QNTB opens Quantinuum. Tokenized stocks are not crypto companies: `core()` leaves them out of the "small crypto stocks"
 counts. The Binance account button uses MTG's invite link (sponsored). To add another bStock, add a stock with `g: "tokenized"`
 and a `tok` object.
+22 Dec 2026 (MTG: "Add Cerebras, Nebius, AMD and Anthropic, then put them live"): CBRSB, AMDB and ANTB added, and Nebius, already in the
+AI miners, got its token NBISB the way CoreWeave has CRWVB. Before adding a stock, check it is not already in data.json: then add only
+its `tok`. A new bStock counts only when its contract points to the official beacon (0x156d6dce9a4f6139a3406f1f021f1a4880de93a3) and its
+on-chain symbol matches; several unofficial tokens use Anthropic's name. Every new stock also needs its facts.json and platforms.json
+entries, then rank.py, platforms.py and report.py. Scores always come from rank.py, never by hand.

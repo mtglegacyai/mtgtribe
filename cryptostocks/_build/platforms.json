@@ -832,5 +832,41 @@
    "name": "Stablecoinx Inc",
    "note": "Page is the stock (not Ethena's USDe coin)"
   }
+ },
+ "CBRS": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/cbrs",
+   "name": "Cerebras Systems, Inc",
+   "note": "Checked 22 Dec 2026"
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/cbrs-us",
+   "name": "Cerebras Systems",
+   "note": "Checked 22 Dec 2026"
+  }
+ },
+ "AMD": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/amd",
+   "name": "Advanced Micro Devices Inc",
+   "note": "Checked 22 Dec 2026"
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/amd",
+   "name": "Advanced Micro Devices Inc",
+   "note": "Checked 22 Dec 2026"
+  }
+ },
+ "ANT": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/ant",
+   "name": "Anthropic, PBC",
+   "note": "Checked 22 Dec 2026"
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/ant-us",
+   "name": "Anthropic PBC - class A",
+   "note": "Checked 22 Dec 2026"
+  }
  }
 }

@@ -2543,5 +2543,83 @@
    "src": "Panabee summary of Q3 2026 results",
    "u": "https://www.panabee.com/news/stablecoinx-earnings-q3-2026"
   }
+ },
+ "CBRS": {
+  "ath": {
+   "p": 311.07,
+   "d": "2026-05-14",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/cbrs-all-time-high"
+  },
+  "atl": {
+   "p": 81.71,
+   "d": "2026-11-05",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/cbrs-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 7360000000,
+   "debt": 1450000000,
+   "rev": 755770000,
+   "revG": 72.6,
+   "ni": -639560000,
+   "src": "Stock Analysis (last 12 months); growth is the first nine months of 2026 against 2025, from the 10-Q",
+   "u": "https://stockanalysis.com/stocks/cbrs/statistics/"
+  }
+ },
+ "AMD": {
+  "ath": {
+   "p": 649.42,
+   "d": "2026-10-06",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/amd-all-time-high"
+  },
+  "atl": {
+   "p": 1.62,
+   "d": "2015-07-27",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/amd-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-26",
+   "cash": 15780000000,
+   "debt": 9210000000,
+   "rev": 45436000000,
+   "revG": 41.9,
+   "ni": 7620000000,
+   "src": "Stock Analysis (statistics and quarterly income statement, last 12 months)",
+   "u": "https://stockanalysis.com/stocks/amd/statistics/"
+  }
+ },
+ "ANT": {
+  "ath": {
+   "p": 155.07,
+   "d": "2026-12-18",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/ant-all-time-high"
+  },
+  "atl": {
+   "p": 81.91,
+   "d": "2026-11-24",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/ant-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 131850000000,
+   "debt": 134990000000,
+   "rev": 35282000000,
+   "revG": 1206,
+   "ni": -120900000000,
+   "src": "Stock Analysis (last 12 months); growth is the first nine months of 2026 against 2025, from the prospectus",
+   "u": "https://stockanalysis.com/stocks/ant/statistics/"
+  }
  }
 }

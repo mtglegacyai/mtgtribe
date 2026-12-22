@@ -15,7 +15,7 @@ import datetime, html, json, math, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
 URL = 'https://mtgtribe.com/accumulation-radar/'
-CSS_V, JS_V, OG_V, P1_CSS_V = 2, 2, 1, 9
+CSS_V, JS_V, OG_V, P1_CSS_V = 3, 2, 1, 10
 ASOF = '22 Dec 2026'
 TODAY = datetime.date(2026, 12, 22)
 

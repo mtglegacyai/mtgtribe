@@ -1,18 +1,18 @@
 #!/bin/bash
-# loop.sh FRAMES_DIR OUT_NAME CRF: the rendered frames (every 3rd of 240) with a soft glow, made smooth (24 a second) and closed into a 10 second loop
+# loop.sh FRAMES_DIR OUT_NAME CRF: the rendered frames (every 3rd of 240), the pictures in between (smooth.py), a soft glow, one closed 10 second loop
+# (every picture gets the same quality, so the join cannot be seen)  PY = a python with opencv, numpy and pillow
 set -e
 here=$(cd "$(dirname "$0")" && pwd); src=$1; out=$2; crf=${3:-29}; tmp=$(mktemp -d)
-python3 - "$here" "$src" "$tmp" <<'PY'
-import sys, os, shutil
+${PY:-python3} - "$here" "$src" "$tmp" <<'PYEOF'
+import sys, os, cv2
 from concurrent.futures import ProcessPoolExecutor
-sys.path.insert(0, sys.argv[1]); from bloom import bloom; from PIL import Image
-src, tmp = sys.argv[2:4]; fs = [f'{i:04d}.png' for i in range(0, 240, 3)]
-def one(a): bloom(Image.open(os.path.join(src, a[1]))).save(os.path.join(tmp, f'{a[0]:04d}.png'))
-with ProcessPoolExecutor(4) as ex: list(ex.map(one, enumerate(fs, 2)))
-n = len(fs)                                                       # two frames of run-up and run-out, so the seam is smoothed like the rest
-for k, j in ((0, n - 2), (1, n - 1), (n + 2, 0), (n + 3, 1)): shutil.copy(os.path.join(tmp, f'{j + 2:04d}.png'), os.path.join(tmp, f'{k:04d}.png'))
-PY
-ffmpeg -v error -y -framerate 8 -i "$tmp/%04d.png" -vf "minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none,trim=start_frame=6:end_frame=246,setpts=PTS-STARTPTS,format=yuv420p" \
-  -an -c:v libx264 -preset slow -crf "$crf" -g 240 -movflags +faststart "$out.mp4"
-python3 -c "import sys;from PIL import Image;Image.open(sys.argv[1]).save(sys.argv[2],quality=80,method=6)" "$tmp/0002.png" "$out.webp"
+sys.path.insert(0, sys.argv[1]); from bloom import bloom; from smooth import flows, between; from PIL import Image
+src, tmp = sys.argv[2:4]; cv2.setNumThreads(1)
+def one(i):
+    a, b = (cv2.imread(os.path.join(src, f'{n % 240:04d}.png')) for n in (i, i + 3)); F = flows(a, b)
+    for k in range(3): bloom(Image.fromarray(cv2.cvtColor(a if k == 0 else between(a, b, k / 3, F), cv2.COLOR_BGR2RGB))).save(os.path.join(tmp, f'{i + k:04d}.png'), compress_level=1)
+with ProcessPoolExecutor(4) as ex: list(ex.map(one, range(0, 240, 3)))
+PYEOF
+ffmpeg -v error -y -framerate 24 -i "$tmp/%04d.png" -vf format=yuv420p -an -c:v libx264 -preset slow -crf "$crf" -g 240 -x264-params ipratio=1.0:pbratio=1.0:mbtree=0:scenecut=0:zones=0,3,q=20/216,239,q=20 -movflags +faststart "$out.mp4"
+python3 -c "import sys;from PIL import Image;Image.open(sys.argv[1]).save(sys.argv[2],quality=80,method=6)" "$tmp/0000.png" "$out.webp"
 rm -r -- "$tmp"; ls -l "$out.mp4" "$out.webp"

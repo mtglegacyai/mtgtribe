@@ -11,12 +11,14 @@ const PAGE = process.env.PAGE || '/parity/';
     await pg.evaluate(() => { const e = document.getElementById('faq'); document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, e.getBoundingClientRect().top + scrollY - 80); document.documentElement.style.scrollBehavior = ''; });
     await pg.waitForTimeout(700);
     const n = await pg.$$eval('#faq details', a => a.length);
+    // the questions sit under topic chips (23 Dec 2026): show the topic a question is in, as a visitor would
+    const topic = e => e.evaluate(x => { const p = x.closest('.qp'); if (p) document.getElementById('tq' + p.className.match(/qp(\d)/)[1]).click(); });
     let worst = 0, multi = 0;
     // open the questions in a mixed order: down the list, then jumping back up, the long answers too
     const order = [0, 1, 2, 5, 8, 9, 3, 12, 4, n - 1, n - 3, 0];
     for (const i of order) {
       if (i >= n) continue;
-      const sm = (await pg.$$('#faq details > summary'))[i];
+      const sm = (await pg.$$('#faq details > summary'))[i]; await topic(sm);
       await sm.evaluate((e, k) => { const h = document.documentElement; h.style.scrollBehavior = 'auto'; window.scrollBy(0, e.getBoundingClientRect().top - (110 + (k * 97) % Math.max(60, innerHeight - 330))); h.style.scrollBehavior = ''; }, i); await pg.waitForTimeout(250);
       // Playwright's own click scrolls the page first where it judges the question not clear to tap (about 100px, on the live page too, 21 Dec
       // 2026): a trial click lets it do that before the place is measured, so the check measures the page, not the tool. A finger never scrolls.
@@ -35,7 +37,7 @@ const PAGE = process.env.PAGE || '/parity/';
     const none = await pg.$$eval('#faq details[open]', a => a.length);
     // keyboard: Enter on a focused question opens it and closes the other
     const s1 = (await pg.$$('#faq details > summary'))[1], s2 = (await pg.$$('#faq details > summary'))[2];
-    await s1.focus(); await pg.keyboard.press('Enter'); await pg.waitForTimeout(300); await s2.focus(); await pg.keyboard.press('Enter'); await pg.waitForTimeout(600);
+    await topic(s1); await s1.focus(); await pg.keyboard.press('Enter'); await pg.waitForTimeout(300); await topic(s2); await s2.focus(); await pg.keyboard.press('Enter'); await pg.waitForTimeout(600);
     const kb = await pg.evaluate(() => [...document.querySelectorAll('#faq details')].map((x, i) => x.open ? i : -1).filter(i => i >= 0));
     const sb = await pg.evaluate(() => document.documentElement.style.scrollBehavior);
     const ok = !multi && worst <= 2 && none === 0 && kb.length === 1 && kb[0] === 2 && !errs.length && sb === '';

@@ -606,6 +606,15 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   dropped: never bring them back. Lesson: when he shows the exact look he wants, give him that look, exactly.
   **The crowd background (the game video's celebration as a silent loop, 22 Dec 2026): passed on for now** ("great on mobile phones, but not so great on
   bigger screens ... until you design something truly breathtaking"). Never live; kept in `tools/parity/theme/crowd/`. A next idea for big screens is made wide from the start.
+- **The facelift (MTG, 23 Dec 2026: "I just want the entire website now, the entire Parity website to look just amazing, breathtaking ... show me the previews before
+  you put anything on the internet", then "Put the Parity facelift live"):** the main page below the hero, the ten video pages and /paritycopy were redrawn; the hero, the
+  globe, the menu, the video dashboard and the downloads page kept their exact look (he loves those two: compare them with the live ones after any shared CSS change; the
+  spacing they need is `BASE` in dash.py). **Where things live now:** the main page's sections are in `parity/_build/sections.py` (markup) and `sections.css`; words, numbers and FAQ stay
+  in build.py. The design: one accent per section (teal `s-te`, gold `s-go`), big centred titles, no box inside a box, videos as small laptops (`.vcd`), every idea drawn: picture
+  doors (`DOORS`), the gap as a 3D tower to scale (`tower()`), one question two answers (`DUEL`), two globes to scale, the steps as a gold road, the terms as one list (`TERMS`),
+  a calendar the visitor taps (`TIMING`, radio buttons, no script), people level by level, four question topics (`TOPICS`: a new FAQ question goes into one), the invitation in its
+  envelope. Video pages: `VCSS` and `write_all` in watch.py (dashboard numbers, key moments you tap, Up Next, the envelope, transcript folded). /paritycopy shows the visitor's own page live as
+  they type; its WhatsApp message is unchanged. Client copies follow by themselves (copykit: 7 faces, the All Videos link removed).
 - **The next level (MTG, 22 Dec 2026): the brief for the redesign and every new video.** "I'm still not happy with the design ... with the layout ... I envision
   a layout ... so gorgeous, so fluid, so fast, so professional ... premium, decent, 3D, HD ... that I have never seen before"; the videos "are good, but I
   don't feel like they are great" (tutorials, explainers and promos); **"Keep the theme colors"** (Parity's own). Copy, scripts and ads that stop the scroll,

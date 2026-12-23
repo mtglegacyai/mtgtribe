@@ -86,7 +86,8 @@ def base(mod=None):
     finally:
         mod.VIDEOS.clear(); mod.VIDEOS.update(keep)
     s = rsub(s, r'<script type="application/ld\+json">.*?</script>\n?', '', flags=re.S)
-    s = rsub(s, r'<p class="vids">.*?</p>', '', 1)                        # the video pages are MTG's own: a copy is one page
+    s = rsub(s, r'<a class="vall".*?</a>', '', 1)                       # the video dashboard is MTG's own too
+    s = rsub(s, r'<nav class="vids".*?</nav>', '', 1)                        # the video pages are MTG's own: a copy is one page
     s = rsub(s, r'<script type="speculationrules">.*?</script>\n?', '', 1, flags=re.S)   # and so there is no next page to load ahead
     # the menu's first tile opens MTG's video dashboard on his page; on a copy it plays the explainer, as it did before 21 Dec 2026
     s = sub(s, '<a class="dt" href="/parity/videos/" style="--i:0">', '<button class="dt" type="button" data-watch style="--i:0">', 1)
@@ -159,7 +160,7 @@ def personalise(s, c, mode):
         if c['photo']:
             return f'<img class="pf" src="{p96}" srcset="{p96} 96w, {p192} 192w" sizes="{n}px" width="{n}" height="{n}"{lazy} decoding="async" alt="">'
         return f'<span class="pf ini" aria-hidden="true">{html.escape(c["name"][0].upper())}</span>'
-    s = rsub(s, r'<img class="pf" src="[^"]*mtg-face-96\.webp[^>]*? width="(\d+)" height="\d+"[^>]*>', theirs, 6)
+    s = rsub(s, r'<img class="pf" src="[^"]*mtg-face-96\.webp[^>]*? width="(\d+)" height="\d+"[^>]*>', theirs, 7)
     s = sub(s, '<span class="it">Invited By </span><b>MTG</b>', f'<span class="it">Invited By </span><b>{N}</b>', 1)
     s = rsub(s, r'https://wa\.me/' + MTG_WA + r'\?text=[^"\']*', WA.replace('\\', '\\\\'))
     for old, new, n in [

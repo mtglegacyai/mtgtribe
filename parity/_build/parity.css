@@ -153,79 +153,9 @@ h1 .g{display:block}
 
 /* the parts below the hero */
 .sec{width:min(100% - 32px,1060px);margin:0 auto;padding:62px 0 8px}
-.eb{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 10px;font:700 .74rem/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#a7bccb}
-.eb span{color:var(--gold)}
-.eb:before,.eb:after{content:"";width:26px;height:1px;background:linear-gradient(90deg,transparent,rgba(233,189,102,.7))}
-.eb:after{transform:scaleX(-1)}
 h2{margin:0 auto;max-width:20em;font-weight:800;font-size:clamp(1.75rem,6vw,2.6rem);line-height:1.1;letter-spacing:-.025em;text-align:center;text-wrap:balance}
 .sub{margin:14px auto 0;max-width:36em;text-align:center;color:var(--soft);font-size:1.04rem;text-wrap:pretty}
 
-/* 01 the gap, drawn from the video's own example */
-.gap{position:relative;margin:28px auto 0;max-width:760px;padding:22px 18px 18px;border-radius:24px;
-  background:linear-gradient(180deg,rgba(17,44,56,.62),rgba(5,19,26,.72));box-shadow:inset 0 0 0 1px var(--line2),0 30px 70px -30px rgba(0,0,0,.8)}
-.gap:before,.gap:after{content:"";position:absolute;width:22px;height:22px;border:2px solid rgba(233,189,102,.7);pointer-events:none}
-.gap:before{left:-1px;top:-1px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
-.gap:after{right:-1px;bottom:-1px;border-left:0;border-top:0;border-radius:0 0 14px 0}
-.mk2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
-.pc{position:relative;display:grid;gap:4px;padding:14px 14px 12px;border-radius:18px;background:rgba(4,12,24,.6);box-shadow:inset 0 0 0 1px var(--line2);text-align:left}
-.pp{font-weight:800;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#a7bccb;white-space:nowrap}
-.pr{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
-.ch{flex:none;padding:3px 8px;border-radius:7px;font-weight:800;font-size:.7rem;letter-spacing:.08em}
-.yes{color:var(--yes);box-shadow:inset 0 0 0 1.5px rgba(70,224,168,.6);background:rgba(70,224,168,.1)}
-.no{color:var(--no);box-shadow:inset 0 0 0 1.5px rgba(255,123,123,.6);background:rgba(255,123,123,.1)}
-.pv{font-weight:800;font-size:clamp(2.1rem,10vw,3.6rem);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.plus{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,#ffe08a,#e9b04a);color:#1d1400}
-.plus .ic{width:20px;height:20px;stroke-width:3}
-.bar{margin:20px 2px 0}
-.trk{position:relative;display:flex;height:40px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line)}
-.trk i{position:relative;display:flex;align-items:center;justify-content:center;width:var(--w);height:100%;font-style:normal;transform-origin:left;transition:transform 1s var(--ease)}
-.trk span{font-weight:800;font-size:.86rem;color:#04121c}
-.trk .s1{background:linear-gradient(180deg,#9bd9e5,#5e9ba9)}
-.trk .s2{background:linear-gradient(180deg,#c6dccb,#8fb196);box-shadow:inset 2px 0 0 rgba(4,17,23,.5)}
-.trk .s3{background:repeating-linear-gradient(135deg,#ffe08a 0 6px,#e9b04a 6px 12px);box-shadow:0 0 18px rgba(233,189,102,.9),inset 2px 0 0 rgba(4,17,23,.5);animation:gapglow 2.4s ease-in-out infinite}
-@keyframes gapglow{50%{filter:brightness(1.25)}}
-.js .gap:not(.in) .trk i{transform:scaleX(0)}
-.gap.in .trk .s2{transition-delay:.45s}.gap.in .trk .s3{transition-delay:.95s}
-.scale{display:flex;justify-content:space-between;margin-top:7px;font:600 .74rem/1 var(--mono);color:#8ea4b4}
-.scale .pay{color:var(--teal);font-weight:800}
-.sum{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
-.sum span{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(4,12,24,.6);box-shadow:inset 0 0 0 1px var(--line2);
-  font-weight:700;font-size:.9rem;color:var(--soft)}
-.sum b{color:#fff;font-weight:800}.sum .tq{color:var(--teal)}
-.sum .gp{background:linear-gradient(180deg,#ffe08a,#e9b04a);box-shadow:none;color:#1d1400}.sum .gp b{color:#1d1400}
-.note{margin:14px 4px 0;font-size:.8rem;line-height:1.5;color:var(--muted);text-align:center;text-wrap:pretty}
-@media (max-width:420px){.gap{padding:18px 12px 14px}.mk2{gap:6px}.plus{width:30px;height:30px}.plus .ic{width:16px;height:16px}.pc{padding:11px 10px 10px}
-  .pp{font-size:.62rem;letter-spacing:.08em}.pr{flex-wrap:wrap;row-gap:6px}.ch{font-size:.64rem;padding:2px 6px}}
-@media (min-width:760px){.gap{padding:30px 30px 22px}.mk2{gap:22px}.pc{padding:18px 18px 16px}}
-.qt{margin:30px auto 0;max-width:680px;padding:0 8px;text-align:center}
-.qt p{margin:0;font-weight:700;font-size:clamp(1.1rem,4.2vw,1.4rem);line-height:1.4;font-style:italic;color:#fff;text-wrap:balance}
-.qt cite{display:block;margin-top:10px;font-style:normal;font-weight:800;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-
-/* 02 the difference: this is not crypto trading (MTG, 15 Dec 2026). A muted card for crypto trading, Parity's way in a gold frame */
-.vs{position:relative;display:grid;gap:14px;max-width:880px;margin:28px auto 0}
-.vc{position:relative;padding:20px 18px 16px;border-radius:22px}
-.vc ul{display:grid;gap:12px;margin:0;padding:0;list-style:none}
-.vc li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;align-items:start;font-size:.96rem;line-height:1.45}
-.vc li .ic{width:16px;height:16px;padding:5px;box-sizing:content-box;border-radius:50%;stroke-width:3;margin-top:1px}
-.vh{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-weight:800;font-size:1.2rem;line-height:1.2}
-.vh .ic{width:18px;height:18px;padding:6px;box-sizing:content-box;border-radius:50%;stroke-width:3}
-.vno{background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line)}
-.vno .vh{color:#c9d5de}.vno li{color:#a9bac7}
-.vno .ic{color:var(--no);background:rgba(255,123,123,.12)}
-.vyes{margin-top:8px;background:radial-gradient(90% 70% at 100% 0,rgba(233,189,102,.14),transparent 60%),linear-gradient(180deg,rgba(17,44,56,.75),rgba(5,19,26,.82));
-  box-shadow:inset 0 0 0 1.5px rgba(233,189,102,.75),0 30px 60px -30px rgba(0,0,0,.8),0 0 50px -20px rgba(233,189,102,.45)}
-.vyes li{color:var(--soft)}.vyes li b{color:#fff}
-.vyes .ic{color:#04131a;background:var(--yes)}
-.vyes .vh .ic{background:linear-gradient(180deg,#ffe08a,#e9b04a);color:#1d1400}
-.vbadge{position:absolute;right:16px;top:-13px;padding:5px 12px;border-radius:999px;background:linear-gradient(180deg,#ffe08a,#e9b04a);color:#1d1400;
-  font-weight:800;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 8px 20px rgba(233,176,74,.35)}
-.vsd{display:none}
-
-/* 03 why now: three figures and the road to launch */
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:820px;margin:26px auto 0}
-.st{display:grid;align-content:start;gap:6px;padding:16px 10px;border-radius:18px;text-align:center;background:linear-gradient(180deg,rgba(17,44,56,.55),rgba(5,19,26,.6));box-shadow:inset 0 0 0 1px var(--line2)}
-.st b{font-weight:800;font-size:clamp(1.45rem,7vw,2.5rem);line-height:1;letter-spacing:-.03em;color:var(--gold2);font-variant-numeric:tabular-nums}
-.st span{font-size:.8rem;line-height:1.35;font-weight:600;color:var(--soft)}
 .src{margin:10px 0 0;text-align:center;font-size:.76rem;color:var(--muted)}
 .tl{position:relative;display:grid;gap:0;max-width:820px;margin:28px auto 0;padding:0;list-style:none}
 .tl li{position:relative;padding:0 0 22px 40px}
@@ -239,43 +169,6 @@ h2{margin:0 auto;max-width:20em;font-weight:800;font-size:clamp(1.75rem,6vw,2.6r
 .when{font:800 .74rem/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .what{margin-top:4px!important;font-weight:800;font-size:1.1rem;line-height:1.25}
 .how{margin-top:4px!important;font-size:.92rem;color:var(--soft)}
-.by{display:flex;align-items:flex-start;justify-content:center;gap:10px;max-width:640px;margin:10px auto 0;padding:14px 16px;border-radius:16px;
-  background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line);font-size:.92rem;color:var(--soft);text-align:left}
-.by .ic{margin-top:2px;color:var(--teal)}
-/* 03 Why Now: the prediction market explosion and who is behind Parity (Parity's presentation, 18 Dec 2026). One series, Parity's gold;
-   the first and last bars carry their value, every bar shows it on hover or tap. Bars grow once, on reveal (transform only). */
-.boom{max-width:820px;margin:30px auto 0;padding:20px 16px 16px;border-radius:22px;background:radial-gradient(100% 60% at 50% 0,rgba(233,189,102,.1),transparent 70%),rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line2)}
-.bk,.wk,.tlh{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;font:800 .74rem/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.bh{margin:8px 0 0;text-align:center;font-size:clamp(1.25rem,5vw,1.6rem);line-height:1.2}
-.vol{margin:18px 0 0}
-.vol .vcap{margin:0;font-weight:700;font-size:.86rem;color:var(--soft)}
-.vol .vcap span{color:var(--muted);font-weight:600}
-.vplot{position:relative;height:190px;margin:28px 0 30px;border-bottom:1px solid var(--line2)}
-.vg{position:absolute;left:0;right:0;bottom:var(--y);height:1px;background:var(--line)}
-.vbars{position:absolute;inset:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
-.vbars li{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;outline:none}
-.vbars i{display:block;width:min(100%,34px);height:var(--h);border-radius:4px 4px 0 0;background:linear-gradient(180deg,#f3d48d,#c99a45);transform-origin:50% 100%}
-.vbars li:last-child i{background:linear-gradient(180deg,#ffe08a,#e9b04a);box-shadow:0 0 22px rgba(233,189,102,.4)}
-.vbars li:focus-visible i{box-shadow:0 0 0 2px #fff}
-.vbars b{position:absolute;bottom:calc(var(--h) + 6px);font-size:.72rem;font-weight:800;color:#fff;white-space:nowrap;opacity:0;transition:opacity .2s}
-.vbars li.lab b,.vbars li:hover b,.vbars li:focus b{opacity:1}
-.vbars span{position:absolute;bottom:-22px;font-size:.7rem;font-weight:700;color:var(--muted)}
-.js .boom.rv .vbars i{transform:scaleY(.03)}
-.js .boom.rv.in .vbars i{transform:none;transition:transform .9s var(--ease) calc(var(--k) * 70ms + .2s)}
-.grw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.grw .gt{padding:13px 8px 12px;border-radius:16px;text-align:center;background:rgba(5,19,26,.55);box-shadow:inset 0 2px 0 var(--gold),inset 0 0 0 1px var(--line2)}
-.grw .gt b{display:block;font-weight:800;font-size:clamp(1.3rem,6vw,2rem);line-height:1;letter-spacing:-.02em;color:var(--gold2);font-variant-numeric:tabular-nums}
-.grw .gt p{margin:8px 0 0;font-weight:800;font-size:.8rem;line-height:1.25}
-.grw .gt span{display:block;margin-top:4px;font-size:.72rem;line-height:1.35;color:var(--soft)}
-.b2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
-.bb,.grw .gt{min-width:0;overflow-wrap:break-word}
-@media (max-width:359px){.b2{grid-template-columns:1fr}}
-.bb{padding:14px 12px;border-radius:16px;background:rgba(5,19,26,.55);box-shadow:inset 0 0 0 1px var(--line2)}
-.bb b{display:block;font-weight:800;font-size:clamp(1.5rem,7vw,2.3rem);line-height:1;letter-spacing:-.02em;color:var(--gold2)}
-.bb span{display:block;margin-top:6px;font-size:.78rem;line-height:1.35;color:var(--soft)}
-.bline{margin:16px 0 0;text-align:center;font-size:.98rem;line-height:1.5;color:var(--soft)}
-.bline b{color:var(--gold2)}
-.boom .tsrc{margin:10px 0 0}
 .who{max-width:820px;margin:14px auto 0;padding:16px 16px 14px;border-radius:20px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line)}
 .wk{justify-content:flex-start}
 .jd{display:flex;align-items:center;gap:16px;margin:12px 0 0}
@@ -287,31 +180,8 @@ h2{margin:0 auto;max-width:20em;font-weight:800;font-size:clamp(1.75rem,6vw,2.6r
 .wt b{color:#fff}
 .ws{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:.86rem;line-height:1.45;color:var(--muted)}
 .ws .ic{color:var(--teal);margin-top:2px;flex:none}
-.tlh{margin:28px 0 0;color:var(--muted)}
-.tl6{margin-top:16px}
 .tl li.past .dot{background:#1d4b5a;box-shadow:inset 0 0 0 2px var(--teal)}
 .tl li.past .when{color:var(--teal)}
-@media (min-width:760px){.boom{padding:24px 24px 18px}.vplot{height:230px}}
-.by b{color:#fff}
-
-/* 04 the steps */
-.steps{display:grid;gap:12px;max-width:760px;margin:26px auto 0;padding:0;list-style:none}
-.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:18px 16px;border-radius:20px;background:linear-gradient(180deg,rgba(17,44,56,.55),rgba(5,19,26,.65));
-  box-shadow:inset 0 0 0 1px var(--line2)}
-.steps .n{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(124,197,212,.14);box-shadow:inset 0 0 0 1.5px var(--teal);
-  font-weight:800;font-size:1.15rem;color:#fff}
-.steps p{margin:0;color:var(--soft);font-size:.95rem}
-.steps .t{margin:0 0 4px;color:#fff;font-weight:800;font-size:1.14rem;line-height:1.25}
-.steps b{color:#fff}
-.steps li>.cta{grid-column:1/-1;justify-self:center;margin-top:2px}
-@media (min-width:560px){.steps li>.cta{grid-column:2;justify-self:start;margin-top:0}}
-.steps li.big{box-shadow:inset 0 0 0 1.5px rgba(233,189,102,.75),0 0 40px -14px rgba(233,189,102,.5);background:linear-gradient(180deg,rgba(60,48,20,.45),rgba(10,16,30,.7))}
-.steps li.big .n{background:linear-gradient(180deg,#ffe08a,#e9b04a);box-shadow:none;color:#1d1400}
-/* step 3's proof of payment (MTG, 15 Dec 2026): one line and the Watch How button; the tutorial (tools/parity-proof/) shows every tap */
-.proof{grid-column:1/-1;margin-top:2px;padding:16px 16px 18px;border-radius:16px;background:rgba(3,14,19,.6);box-shadow:inset 0 0 0 1px rgba(233,189,102,.38)}
-.steps .proof .pt{display:flex;align-items:flex-start;gap:10px;margin:0 0 6px;color:#fff;font-weight:800;font-size:1.06rem;line-height:1.3}
-.proof .pt .ic{width:22px;height:22px;margin-top:1px;color:var(--gold)}
-.proof .must{display:inline-block;margin-left:4px;vertical-align:2px;white-space:nowrap;padding:3px 10px;border-radius:999px;background:rgba(233,189,102,.14);box-shadow:inset 0 0 0 1px rgba(233,189,102,.6);color:var(--gold2);font-size:.74rem;font-weight:800;letter-spacing:.04em}
 .psteps .pn{display:grid;place-items:center;width:26px;height:26px;margin-top:1px;border-radius:50%;background:rgba(124,197,212,.14);box-shadow:inset 0 0 0 1.5px var(--teal);
   color:#fff;font-weight:800;font-size:.85rem}
 .mini{display:inline-flex;align-items:center;gap:8px;min-height:46px;margin-top:12px;padding:10px 18px;border:0;border-radius:999px;cursor:pointer;
@@ -321,83 +191,7 @@ h2{margin:0 auto;max-width:20em;font-weight:800;font-size:clamp(1.75rem,6vw,2.6r
 .mini:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .mini.ghost{background:rgba(124,197,212,.12);box-shadow:inset 0 0 0 1.5px var(--teal);color:#fff}
 .mini.ghost .ic{color:var(--teal)}
-/* 01: the first-time viewer's start (explainer 1, MTG 19 Dec 2026): a still gauge, no loop (the speed rules) */
-.pm101{display:grid;grid-template-columns:68px 1fr;align-items:center;column-gap:16px;margin:18px 0 4px;padding:16px 18px;border-radius:20px;background:rgba(124,197,212,.08);box-shadow:inset 0 0 0 1.5px rgba(124,197,212,.38)}
-.pmg{grid-row:1/span 3;display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:conic-gradient(var(--gold) 0 70%,rgba(255,255,255,.12) 0)}
-.pmg b{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#0b2230;color:var(--gold2);font-weight:800;font-size:.88rem}
-.pmt{margin:0;color:#fff;font-weight:800;font-size:1.08rem;line-height:1.25}
-.pms{margin:4px 0 0;color:var(--muted);font-size:.92rem;line-height:1.4}
-.pmw{background:conic-gradient(var(--gold) 0 100%,rgba(255,255,255,.12) 0)}
-.wn{max-width:820px;margin:20px auto 4px}
-.pm101 .pmt,.pm101 .pms,.pm101 .mini{grid-column:2}.pm101 .mini{justify-self:start;margin-top:10px}
-@media (max-width:560px){.pm101{grid-template-columns:56px 1fr;column-gap:14px}.pmg{grid-row:1;width:56px;height:56px}.pmg b{width:43px;height:43px;font-size:.78rem}
-.pm101 .pms,.pm101 .mini{grid-column:1/-1}.pm101 .mini{justify-self:stretch;justify-content:center}}
-.help{display:grid;justify-items:center;gap:8px;margin:18px 0 0;text-align:center;color:var(--muted);font-weight:600}
-.help a{display:inline-flex;align-items:center;gap:13px;padding:4px 10px 4px 4px;color:#fff;font-weight:800;text-decoration:none;-webkit-tap-highlight-color:transparent}
-.help a>span:last-child{text-decoration:underline;text-decoration-color:rgba(37,211,102,.6);text-underline-offset:5px}
-.help a:hover>span:last-child{text-decoration-color:#25d366}
-.help a:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:999px}
-
-/* 05 for builders: the compensation plan (MTG, 15 Dec 2026), optional. You, then the 3 levels in Parity's gold, teal and sage, each bar as
-   long as its share (9, 4, 2), then Parity's own $100 example as a sum */
-.comp{--c:var(--gold);max-width:760px;margin:26px auto 0}
-.you{display:flex;align-items:center;gap:9px;width:max-content;margin:0 0 0 2px;padding:6px 14px 6px 6px;border-radius:999px;
-  background:rgba(233,189,102,.12);box-shadow:inset 0 0 0 1.5px rgba(233,189,102,.6);font-weight:800;font-size:.95rem}
-.you .ic{width:20px;height:20px;padding:6px;box-sizing:content-box;border-radius:50%;color:#1d1400;background:linear-gradient(180deg,#ffe08a,#e9b04a)}
-.lv{position:relative;display:grid;gap:10px;margin:0;padding:12px 0 0 26px;list-style:none}
-.lv:before{content:"";position:absolute;left:17px;top:0;bottom:30px;width:2px;background:linear-gradient(180deg,rgba(233,189,102,.8),rgba(153,183,157,.35))}
-.lv li{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:12px;row-gap:10px;padding:14px 16px;border-radius:18px;
-  background:linear-gradient(180deg,rgba(17,44,56,.6),rgba(5,19,26,.7));box-shadow:inset 0 0 0 1px var(--line2)}
-.lv li:before{content:"";position:absolute;left:-9px;top:50%;width:9px;height:2px;background:rgba(233,189,102,.6)}
-.lv .l1{--c:#e9bd66;box-shadow:inset 0 0 0 1.5px rgba(233,189,102,.75),0 0 36px -14px rgba(233,189,102,.55)}
-.lv .l2{--c:#7cc5d4}
-.lv .l3{--c:#99b79d}
-.lnum{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-weight:800;font-size:1.05rem;color:#04131a;background:var(--c)}
-.lt{display:grid;min-width:0;line-height:1.3}
-.lt b{font-weight:800;font-size:1.06rem}
-.lt span{font-size:.88rem;color:var(--soft)}
-.lpc{font-weight:800;font-size:clamp(2rem,9vw,2.6rem);line-height:1;letter-spacing:-.03em;color:var(--c);font-variant-numeric:tabular-nums}
-.lb{grid-column:1/-1;display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
-.lb i{display:block;width:var(--w);height:100%;border-radius:99px;background:var(--c);box-shadow:0 0 14px var(--c);transform-origin:left;transition:transform 1s var(--ease)}
-.js .comp:not(.in) .lb i{transform:scaleX(0)}
-.comp.in .l2 .lb i{transition-delay:.25s}.comp.in .l3 .lb i{transition-delay:.5s}
-.ex{margin:16px 0 0;padding:16px;border-radius:18px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line)}
-.exh{margin:0;font-weight:800;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:#a7bccb}
-.ext{margin:6px 0 12px;color:#fff;font-weight:700}
-.eq{display:flex;align-items:stretch;justify-content:center;gap:8px}
-.eq span{flex:1 1 0;display:grid;align-content:start;justify-items:center;gap:4px;min-width:0;padding:10px 6px;border-radius:14px;background:rgba(4,12,24,.6);
-  box-shadow:inset 0 0 0 1px var(--line2);text-align:center}
-.eq b{font-weight:800;font-size:clamp(1.3rem,6vw,1.7rem);line-height:1;font-variant-numeric:tabular-nums}
-.eq small{font-size:.74rem;line-height:1.3;color:var(--muted)}
-.eq i{align-self:center;font-style:normal;font-weight:800;font-size:1.2rem;color:var(--gold)}
-.eq .res{background:linear-gradient(180deg,rgba(233,189,102,.22),rgba(233,189,102,.08));box-shadow:inset 0 0 0 1.5px rgba(233,189,102,.7)}
-.eq .res b{color:var(--gold2)}
-.exn{margin:10px 0 0;font-size:.8rem;color:var(--muted);text-align:center}
-.cq{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 0;padding:0;list-style:none}
-.cq li{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line2);
-  font-weight:700;font-size:.86rem;line-height:1.3}
-.cq .ic{width:16px;height:16px;color:var(--teal);stroke-width:2.6}
-.cq li:last-child{color:#ffe3a3;box-shadow:inset 0 0 0 1px rgba(233,189,102,.55)}
-.cq li:last-child .ic{color:var(--gold);stroke-width:2.2}
-.cq a{color:inherit;text-decoration:none}
-/* commission eligibility (Parity's notice, 17 Dec 2026): who qualifies, in one look */
-.elig{max-width:760px;margin:22px auto 0;padding:22px 18px 18px;border-radius:22px;text-align:center;scroll-margin-top:84px;
-  background:radial-gradient(90% 70% at 50% 0,rgba(233,189,102,.13),transparent 62%),linear-gradient(180deg,rgba(17,44,56,.72),rgba(5,19,26,.82));box-shadow:inset 0 0 0 1.5px rgba(233,189,102,.5)}
-.elk{display:inline-flex;align-items:center;gap:7px;margin:0;padding:5px 12px;border-radius:999px;background:rgba(233,189,102,.12);color:var(--gold2);font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.elk .ic{width:15px;height:15px}
-.elh{margin:12px 0 6px;font-weight:800;font-size:clamp(1.35rem,4.8vw,1.7rem);letter-spacing:-.015em}
-.ell{margin:0 auto;max-width:520px;color:var(--soft)}
-.elr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin:16px 0 0;padding:14px 16px;border-radius:18px;text-align:left;background:rgba(3,14,19,.55);box-shadow:inset 0 0 0 1px var(--line2)}
-.elr b{font-size:clamp(1.7rem,7vw,2.2rem);font-weight:800;line-height:1;background:linear-gradient(180deg,#ffe08a,#e9b04a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.elr span{font-size:.93rem;line-height:1.45;color:var(--soft)}.elr strong{color:#fff}
-.elx{display:grid;gap:10px;margin:12px 0 0;padding:0;list-style:none;text-align:left}
-.elx li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;align-items:center;padding:12px 14px;border-radius:16px}
-.elx li span{display:grid;gap:2px;font-size:.9rem;color:var(--soft)}.elx li b{font-size:.98rem;color:#fff}
-.elx .ic{width:16px;height:16px;padding:6px;box-sizing:content-box;border-radius:50%;stroke-width:3}
-.elx .ok{box-shadow:inset 0 0 0 1.5px rgba(70,224,168,.45);background:rgba(70,224,168,.06)}.elx .ok .ic{color:#04131a;background:var(--yes)}
-.elx .no{box-shadow:inset 0 0 0 1px var(--line);background:rgba(255,255,255,.03)}.elx .no .ic{color:var(--no);background:rgba(255,123,123,.12)}
-.eln{margin:14px auto 0;max-width:560px;font-size:.93rem;color:var(--soft)}.eln b{color:#fff}
-.elig .tsrc{margin-top:12px}
+.tsrc{margin-top:12px}
 @media (min-width:640px){.elig{padding:26px 24px 20px}}
 @media (min-width:760px){.lv li{padding:16px 20px}.ex{padding:18px 22px}}
 
@@ -413,50 +207,6 @@ h2{margin:0 auto;max-width:20em;font-weight:800;font-size:clamp(1.75rem,6vw,2.6r
 .tg li:nth-child(3){box-shadow:inset 0 0 0 1.5px rgba(233,189,102,.6)}
 .tg li:nth-child(3) .ic{color:var(--gold);background:rgba(233,189,102,.14)}
 .tsrc{margin:10px 0 0;text-align:center;font-size:.76rem;color:var(--muted)}
-/* 05 Timing Is Everything (Parity Essentials, 18 Dec 2026): posted (teal), trades (sage), results (gold); the rows light up day by day */
-#timing{--po:#7cc5d4;--tr:#99b79d;--re:#e9bd66}
-.cyc{display:grid;gap:10px;max-width:900px;margin:26px auto 0;padding:0;list-style:none;counter-reset:none}
-.cyc li{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;row-gap:2px;align-items:center;
-  padding:14px 16px;border-radius:18px;background:linear-gradient(180deg,rgba(17,44,56,.6),rgba(5,19,26,.7));box-shadow:inset 0 0 0 1px var(--line2)}
-.cyc .cn{position:absolute;top:-9px;left:14px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font:800 .72rem/1 var(--font);color:#04131a;background:var(--c)}
-.cyc .ic{grid-row:1/3;width:22px;height:22px;padding:9px;box-sizing:content-box;border-radius:14px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
-.cyc b{font-weight:800;font-size:1.02rem;color:#fff}
-.cyc small{font-size:.86rem;line-height:1.4;color:var(--soft)}
-.cyc .post{--c:var(--po)}.cyc .trade{--c:var(--tr)}.cyc .res{--c:var(--re)}
-.tmx{max-width:900px;margin:22px auto 0;display:grid;gap:12px}
-.tmh{display:none;margin:0}
-.tmr{padding:14px 12px 12px;border-radius:20px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line)}
-.tml{display:grid;gap:2px;margin:0 2px 10px}
-.tml b{font-weight:800;font-size:1rem;color:#fff}
-.tml small{font-size:.82rem;color:var(--muted)}
-.tmd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
-.tmd li{display:grid;align-content:start;gap:5px;min-height:74px;padding:8px 6px 9px;border-radius:13px;text-align:center;
-  background:color-mix(in srgb,var(--c) 15%,rgba(5,19,26,.7));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 55%,transparent)}
-.tmd .dn{font:700 .66rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 80%,#fff)}
-.tmd .dx{font-weight:700;font-size:.8rem;line-height:1.25;color:#fff;overflow-wrap:anywhere}
-.tmd .post{--c:var(--po)}.tmd .trade{--c:var(--tr)}.tmd .res{--c:var(--re)}.tmd .sent{--c:#9db3c3}
-.tmd .res{box-shadow:inset 0 0 0 1.5px var(--re),0 0 22px -8px rgba(233,189,102,.7)}
-.tmd .off{--c:#9db3c3;background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}.tmd .off .dn{opacity:.45}
-.js .tmx.rv .tmd li{opacity:.25;transform:translateY(6px);transition:opacity .45s var(--ease),transform .45s var(--ease);transition-delay:calc(var(--r,0) * .25s + var(--d,0) * .14s + .15s)}
-.js .tmx.rv.in .tmd li{opacity:1;transform:none}
-.js .tmx.rv.in .tmd .off{opacity:.6}
-.cut{max-width:900px;margin:14px auto 0;padding:16px 16px;border-radius:20px;text-align:center;
-  background:radial-gradient(90% 80% at 50% 0,rgba(233,189,102,.12),transparent 62%),linear-gradient(180deg,rgba(17,44,56,.7),rgba(5,19,26,.8));box-shadow:inset 0 0 0 1.5px rgba(233,189,102,.5)}
-.cut p{margin:8px auto 0;max-width:640px;color:var(--soft);font-size:.95rem}.cut b{color:#fff}
-.cut .cutk{display:inline-flex;align-items:center;gap:9px;margin:0;color:#fff;font-size:1.06rem}
-.cut .cutk .ic{width:20px;height:20px;color:var(--gold)}.cut .cutk b{font-weight:800}
-.cut .yt{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 14px;border-radius:999px;background:rgba(124,197,212,.1);box-shadow:inset 0 0 0 1px rgba(124,197,212,.4);font-size:.9rem}
-.cut .yt .ic{width:17px;height:17px;color:var(--teal);flex:none}.cut .yt b{color:var(--gold2)}
-.cut .yt[hidden]{display:none}
-.rule{max-width:760px;margin:16px auto 0;text-align:center;font-size:1.02rem;color:var(--soft);text-wrap:pretty}
-.rule b{color:var(--gold2)}
-#timing .tsrc{max-width:820px;margin:12px auto 0}
-@media (prefers-reduced-motion:reduce){.js .tmx.rv .tmd li{transition:none;opacity:1;transform:none}}
-/* the two terms Parity changed on 21 Dec 2026 ("More Flexibility"): a small gold New badge beside the title */
-.tg li b em{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:linear-gradient(180deg,#ffe08a,#e9b04a);color:#1d1400;
-  font:800 .62rem/1.5 var(--font);letter-spacing:.1em;text-transform:uppercase;vertical-align:2px}
-.tg li.nw{box-shadow:inset 0 0 0 1.5px rgba(124,197,212,.55)}
-
 /* 06 quick answers */
 .faq{display:grid;gap:10px;max-width:760px;margin:26px auto 0}
 .qa{border-radius:18px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line);transition:background-color .2s}
@@ -519,7 +269,6 @@ h2{margin:0 auto;max-width:20em;font-weight:800;font-size:clamp(1.75rem,6vw,2.6r
 .foot p{margin:0;font-size:.76rem;line-height:1.55;color:var(--muted);text-wrap:pretty}
 .foot a{color:var(--soft)}
 .foot .mtg{margin-top:8px;font-weight:700;font-size:.8rem}
-.foot .vids{margin:0 0 10px;font-size:.8rem;line-height:1.7}.foot .vids .ic{width:15px;height:15px;margin-right:6px;vertical-align:-2px;color:var(--gold)}.foot .vids a{color:var(--soft);text-decoration:none;font-weight:600}.foot .vids a:hover{color:#fff;text-decoration:underline}
 .foot .mtg a{color:#ffe3a3}
 
 /* sections rise into view */
@@ -617,26 +366,6 @@ html.vid-on .dock{transform:translateY(120%);opacity:0;pointer-events:none}
 @media (min-width:821px){.mtg-ud.mtg-up{bottom:24px!important}}
 @media print{.dock,.sky,.tape{display:none}}
 
-/* 01 "Everybody Sees The Game" (Parity's story, 18 Dec 2026): the buzzer-beater, tied to the 41 + 55 cents example; no picture, a scoreboard drawn in code */
-.game{max-width:760px;margin:16px auto 0;padding:18px 16px 16px;border-radius:22px;text-align:center;
-  background:radial-gradient(90% 70% at 50% 0,rgba(255,92,92,.08),transparent 60%),linear-gradient(180deg,rgba(17,44,56,.6),rgba(5,19,26,.75));box-shadow:inset 0 0 0 1px var(--line2)}
-.game .gk{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0;font-size:1.08rem;line-height:1.3;color:#fff}
-.game .gk b{font-weight:800;text-wrap:balance}
-.clk{display:inline-grid;place-items:center;min-width:76px;height:38px;padding:0 12px;border-radius:9px;background:#120607;box-shadow:inset 0 0 0 2px #3a1416,0 0 22px rgba(255,70,70,.25);
-  font:800 1.3rem/1 var(--mono);letter-spacing:.08em;color:#ff5a4e;text-shadow:0 0 10px rgba(255,90,78,.8)}
-.js .game.rv .clk{animation:clk 2.4s steps(1) infinite}
-@keyframes clk{0%,60%{opacity:1}80%{opacity:.35}}
-.game .gl{margin:12px auto 0;max-width:600px;font-size:.95rem;color:var(--soft);text-wrap:pretty}
-.game .gv{margin:14px auto 0;max-width:700px;text-align:left}
-.gx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 0}
-.gx .gout{display:grid;justify-items:center;gap:4px;margin:0;padding:12px 8px;border-radius:16px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line2)}
-.gx .gout .ic{width:16px;height:16px;padding:5px;box-sizing:content-box;border-radius:50%;color:#04101e;background:var(--yes);stroke-width:3}
-.gx .gout span{font-weight:800;font-size:.95rem;color:#fff}
-.gx .gout b{font-weight:700;font-size:.82rem;line-height:1.3;color:var(--soft)}
-.gx .gin{box-shadow:inset 0 0 0 1.5px rgba(70,224,168,.45)}.gx .gmi{box-shadow:inset 0 0 0 1.5px rgba(124,197,212,.45)}.gx .gmi .ic{background:var(--teal)}
-.game .gq{margin:14px 0 0;font-weight:800;font-size:1.04rem;color:var(--gold2);text-wrap:balance}
-@media (prefers-reduced-motion:reduce){.js .game.rv .clk{animation:none}}
-
 /* ================= 18 Dec 2026: the app (MTG: "look, feel, behave and function like a professional, premium app") ================= */
 html,body{-webkit-tap-highlight-color:transparent}
 a,button,summary{touch-action:manipulation}
@@ -715,7 +444,7 @@ html .mtg-ud.mtg-on{transition:opacity .3s,bottom .35s cubic-bezier(.16,1,.3,1),
 /* speed (MTG, 18 Dec 2026: "loads very, very fast across all devices"): the looping decorations rest while the page scrolls (html.scrl),
    and the hero's once the hero and the tape are out of view (html.hero-off); parity.js sets both. Nothing changes on screen at rest. */
 .scrl .tag i:after,.scrl .cta:before,.scrl .tw,.scrl .vplay .pbtn,.scrl .vplay .pbtn:before,.scrl .vplay .pbtn:after,.scrl .tl li.on .dot:after,
-.scrl .dock .go .disc:after,.scrl .trk .s3,.scrl .game .clk,
+.scrl .dock .go .disc:after,.scrl .tw3 .lid,
 .hero-off .tag i:after,.hero-off #top .cta:before,.hero-off .tw,.hero-off #top .vplay .pbtn,.hero-off #top .vplay .pbtn:before,.hero-off #top .vplay .pbtn:after{animation-play-state:paused}
 
 /* ================= 21 Dec 2026: one column on every screen (MTG: "a top to bottom layout, just like on the mobile phone, across all devices") =================

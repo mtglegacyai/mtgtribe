@@ -95,3 +95,6 @@ AI miners, got its token NBISB the way CoreWeave has CRWVB. Before adding a stoc
 its `tok`. A new bStock counts only when its contract points to the official beacon (0x156d6dce9a4f6139a3406f1f021f1a4880de93a3) and its
 on-chain symbol matches; several unofficial tokens use Anthropic's name. Every new stock also needs its facts.json and platforms.json
 entries, then rank.py, platforms.py and report.py. Scores always come from rank.py, never by hand.
+23 Dec 2026 (MTG: BNCB, "if it's true, add it to my tokenized stocks page, and put it live"): BNC (BNB Standard, formerly CEA Industries) got its
+`tok` BNCB; on chain it still says CEA Industries. When BscScan blocks the browser, bsctrace.com shows the contract code with the beacon
+address. A stock that gets a `tok` also needs `res`, `cash` and `hi52` (or `ipo`): its Tokenized card shows all three.

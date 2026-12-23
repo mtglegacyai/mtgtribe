@@ -770,6 +770,10 @@ the same order at the 11 Dec prices (`report.md` by hand, `report.py` sorts the 
 **Shares outstanding on every stock (MTG, 17 Dec 2026: "Include shares outstanding on all the radar stocks, and put it live"):** `so` in
 data.json (count, date, source, the count about a year earlier and the change), shown in the Screener, on every card, in the drawer and in the
 report's Shares section, so heavy dilution stands out. Details in `tools/quotes/README.md`; update `so` after each quarterly filing.
+**X's to ATH on every stock (MTG, 23 Dec 2026: "if the stock all-time high is $50, but currently it's at $2, I want to know how many X's
+will it be for it to get to its all-time high again"):** ATH divided by the live price (`xAth` in radar.js), on every ranking row, card, Screener
+row and profile, and in the report at research prices. Like the X's to $1 on /path-to-1. No multiple where the ATH is not confirmed. It is
+arithmetic, not a forecast, and the page says so. A stock with a coming reverse split needs `rs` in facts.json, or its multiple is wrong.
 **Buy buttons for the real share (MTG, 20 Dec 2026: "include the buy button or buttons for where real stocks can be purchased, besides on
 Binance ... on 2 or up to 3 platforms ... just do that and publish"):** `real` in data.json from `cryptostocks/_build/platforms.json` via
 `_build/platforms.py`: EasyEquities, eToro, XTB, at most 3, only where the platform's own page shows that company (checked 20 Dec 2026).

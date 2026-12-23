@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://quotes.mtgtribe.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/cryptostocks/radar.css?v=10">
+<link rel="stylesheet" href="/cryptostocks/radar.css?v=11">
 <script>if(location.protocol==='http:'&&location.hostname==='mtgtribe.com')location.replace('https:'+location.href.slice(5));</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mtgtribe.com/cryptostocks/#webpage","url":"https://mtgtribe.com/cryptostocks/","name":"Crypto Stocks Radar","description":"Live dashboard of small listed crypto companies: AI miners, exchanges, crypto treasury companies and the JSE option, with live prices, market values, warning signs and how to buy from South Africa.","inLanguage":"en-ZA","isPartOf":{"@type":"WebSite","name":"MTG TRIBE","url":"https://mtgtribe.com/"},"author":{"@type":"Person","name":"MTG","url":"https://mtgtribe.com/"},"dateModified":"2026-12-12","hasPart":{"@type":"Article","headline":"Bear Market Shrinks Crypto Stocks, Not Their Risks","url":"https://mtgtribe.com/cryptostocks/report/"}}]}</script>
 </head>
@@ -67,7 +67,8 @@
  <div class="kpis" id="kpis"></div>
  <section class="card rank" aria-labelledby="rankh">
   <h2 id="rankh">🏆 Every stock, strongest to riskiest</h2>
-  <p class="cap">Ranked by the Radar score out of 100: money and debt, business results, size, new shares and catalysts, minus warning points. Tap a stock for its ATH, ATL, key facts and score. Every group page uses the same order.</p>
+  <p class="cap">Ranked by the Radar score out of 100: money and debt, business results, size, new shares and catalysts, minus warning points. Tap a stock for its key facts and score. Every group page uses the same order.</p>
+  <p class="xkey"><b>25x to ATH</b><span>means the price would have to grow 25 times to reach its all-time high again (for example, from $2 to $50). It is arithmetic on the live price, not a forecast. Many very big numbers come from reverse splits and lots of new shares, and some old highs may never return.</span></p>
   <div class="rksum" id="rksum"></div>
   <ol class="rkl2" id="ranklist"></ol>
   <button type="button" class="btn gh" id="rkmore" aria-controls="ranklist" aria-expanded="false">Show all stocks</button>
@@ -109,16 +110,16 @@
 <section class="view" id="v-screener" data-t="Screener" data-sub="Every company, sorted your way" hidden>
  <div class="tools">
   <label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search a name or ticker" autocomplete="off" aria-label="Search a name or ticker"></label>
-  <label class="sel">Sort <select id="sort" aria-label="Sort by"><option value="rk">Score, strongest first</option><option value="ath">Furthest below ATH</option><option value="p">Price, cheapest first</option><option value="pd">Price, highest first</option><option value="mc">Market value</option><option value="ch">Latest session</option><option value="si">Since 11 Dec</option><option value="sh">New shares in a year, most first</option><option value="m">Key number</option><option value="n">Name</option></select></label>
+  <label class="sel">Sort <select id="sort" aria-label="Sort by"><option value="rk">Score, strongest first</option><option value="ath">X's to ATH, most first</option><option value="athl">X's to ATH, fewest first</option><option value="p">Price, cheapest first</option><option value="pd">Price, highest first</option><option value="mc">Market value</option><option value="ch">Latest session</option><option value="si">Since 11 Dec</option><option value="sh">New shares in a year, most first</option><option value="m">Key number</option><option value="n">Name</option></select></label>
  </div>
  <div class="chips" id="gchips" role="group" aria-label="Group"></div>
  <div class="chips" id="fchips" role="group" aria-label="Filter"></div>
  <p class="cap" id="count"></p>
  <div class="tw"><table class="grid" id="tbl"><thead><tr>
-  <th><button type="button" data-k="n">Company</button></th><th class="r"><button type="button" data-k="rk">Score</button></th><th class="r"><button type="button" data-k="p">Price</button></th><th class="r"><button type="button" data-k="ch">Day</button></th><th class="r"><button type="button" data-k="si">Since 11 Dec</button></th><th class="r"><button type="button" data-k="mc">Market value</button></th><th class="r"><button type="button" data-k="ath">From ATH and ATL</button></th><th class="r"><button type="button" data-k="sh">Shares</button></th><th><button type="button" data-k="m">Key number</button></th><th>Signs</th>
+  <th><button type="button" data-k="n">Company</button></th><th class="r"><button type="button" data-k="rk">Score</button></th><th class="r"><button type="button" data-k="p">Price</button></th><th class="r"><button type="button" data-k="ath">X's to ATH</button></th><th class="r"><span class="thp">ATH and ATL</span></th><th class="r"><button type="button" data-k="ch">Day</button></th><th class="r"><button type="button" data-k="si">Since 11 Dec</button></th><th class="r"><button type="button" data-k="mc">Market value</button></th><th class="r"><button type="button" data-k="sh">Shares</button></th><th><button type="button" data-k="m">Key number</button></th><th>Signs</th>
  </tr></thead><tbody id="rows"></tbody></table></div>
  <div class="cards" id="mcards"></div>
- <p class="cap">Score = the Radar score out of 100 (see "How the score works" on the Overview). From ATH and ATL = how far the price is below its all-time high and above its all-time low. Day = the change in the latest trading session. Market value = live price times the share count on 11 Dec 2026, so new shares issued since then are not included. Shares = shares outstanding from the latest filing, and how much the count grew in about a year (red = 20% or more new shares, which shrinks each old share's slice; green = fewer shares after buybacks). Tap any company for its full profile and the source.</p>
+ <p class="cap">Score = the Radar score out of 100 (see "How the score works" on the Overview). X's to ATH = the ATH divided by the live price: at $2 with an ATH of $50, that is 25x. It is arithmetic, not a forecast. ATH and ATL = the highest and lowest prices so far, with how far below or above them it trades now. Day = the change in the latest trading session. Market value = live price times the share count on 11 Dec 2026, so new shares issued since then are not included. Shares = shares outstanding from the latest filing, and how much the count grew in about a year (red = 20% or more new shares, which shrinks each old share's slice; green = fewer shares after buybacks). Tap any company for its full profile and the source.</p>
 </section>
 
 <!-- MINERS -->
@@ -301,6 +302,7 @@
    <dt>mNAV</dt><dd>Live market value divided by coins held times the live coin price, using the last reported holdings. TON Strategy shows its research figure because the GRAM price feed is unreliable since the rename.</dd>
    <dt>Research facts</dt><dd>Company facts, contracts, cash and debt come from the research of 11 to 12 December 2026, with a source link on every company. They update when the research is refreshed.</dd>
    <dt>ATH and ATL</dt><dd>All-time high and all-time low share prices, adjusted for splits, mostly daily closes (StatMuse, Stock Analysis and others; intraday or monthly figures are marked). Companies that changed business count from the change, with the older record shown as a note. The live price is checked against them, so a new high or low shows at once.</dd>
+   <dt>X's to ATH</dt><dd>The ATH divided by the live price, in the share's own currency, adjusted for splits. It shows how many times the price would have to grow to reach its old high again. It is not a forecast: a company with many more shares than before would also need a much bigger market value to get there. Where the ATH is not confirmed, no multiple is shown.</dd>
    <dt>Radar score</dt><dd>Five parts of up to 20 points, minus warning points, from each company's latest filing (cash, debt, revenue, profit, new shares). The method is on the Overview, under "How the score works". Research of 18 to 20 December 2026.</dd>
    <dt>Not advice</dt><dd>General information for education, not a recommendation to buy or sell any share.</dd>
   </dl>
@@ -324,7 +326,7 @@
  <div class="db" id="db"></div>
 </aside>
 
-<script src="/cryptostocks/radar.js?v=21" defer></script>
+<script src="/cryptostocks/radar.js?v=22" defer></script>
 <script src="/assets/tribe/bottom-nav.js?v=1" defer></script>
 </body>
 </html>

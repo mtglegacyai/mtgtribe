@@ -422,15 +422,15 @@ table.grid{border-collapse:collapse;width:100%;font-size:14.5px}
 @media(max-width:600px){.qb .btn,.dact .btn,.ds .gl .btn{flex:1 1 100%}}
 
 /* tokenized stocks (MTG, 16 Dec 2026) */
-.tw{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-items:stretch;margin:12px 0}
-@media(min-width:700px){.tw{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}}
-.tw>div{border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
-.tw>div.tk{border-color:var(--lg);background:rgba(242,173,60,.07)}
-.tw small{display:block;font-size:12px;color:var(--muted);font-weight:700}
-.tw .pz{font:400 clamp(28px,3.2vw,38px)/1.1 var(--d);color:var(--ink);letter-spacing:.4px;margin:6px 0 2px}
-.tw .tk .pz{color:var(--hi)}
-.tw .gap{display:grid;place-items:center;text-align:center;background:none;border:0;padding:0;font-size:13px;color:var(--muted)}
-.tw .gap b{display:block;font-size:18px;color:var(--ink)}
+.tkw{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-items:stretch;margin:12px 0}
+@media(min-width:700px){.tkw{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}}
+.tkw>div{border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.tkw>div.tk{border-color:var(--lg);background:rgba(242,173,60,.07)}
+.tkw small{display:block;font-size:12px;color:var(--muted);font-weight:700}
+.tkw .pz{font:400 clamp(28px,3.2vw,38px)/1.1 var(--d);color:var(--ink);letter-spacing:.4px;margin:6px 0 2px}
+.tkw .tk .pz{color:var(--hi)}
+.tkw .gap{display:grid;place-items:center;text-align:center;background:none;border:0;padding:0;font-size:13px;color:var(--muted)}
+.tkw .gap b{display:block;font-size:18px;color:var(--ink)}
 .tkt{display:grid;gap:10px;justify-items:center;padding:8px 0}
 .tkt>div{width:min(100%,240px);border-radius:12px;padding:12px 14px;text-align:center;background:#120e09;border:1px solid var(--line2)}
 .tkt .tk-b{border:2px dashed var(--gold);background:linear-gradient(160deg,#3a2a12,#1a1208)}
@@ -471,7 +471,8 @@ button.cacode small{display:block;margin-top:4px;font:700 12px/1.3 var(--b, inhe
 .xc{display:inline-block;text-align:right;font:400 22px/1 var(--d);color:var(--hi)}
 .xc small{display:block;font:700 11px/1.3 var(--b);color:var(--muted)}
 .xkey{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px 13px;border-radius:14px;background:rgba(242,173,60,.08);border:1px solid var(--lg);font-size:13.5px;line-height:1.45}
-.xkey b{flex:none;font:400 20px/1 var(--d);color:var(--hi);max-width:74px;text-align:center}
+.xkey b{flex:none;font:400 24px/1 var(--d);color:var(--hi);text-align:right}
+.xkey b small{display:block;font:700 11px/1.3 var(--b);color:var(--muted)}
 .thp{display:block;color:var(--gold);font-weight:800;font-size:13px;padding:12px;white-space:nowrap}
 .xt{padding:9px 11px;border-radius:13px;background:rgba(255,255,255,.03);border:1.5px solid var(--gold);min-width:0}
 .xt .l{font-size:11.5px;font-weight:800;color:var(--hi)}

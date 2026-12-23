@@ -130,7 +130,7 @@ for g in GN:
 # real stocks can be purchased, besides on Binance"); the same "real" field draws the dashboard's buttons (see platforms.py)
 RPN = {"ee": "EasyEquities", "etoro": "eToro", "xtb": "XTB"}
 W += ["### Buy the real share: platforms checked " + dd(D["realChecked"]), "",
-      "Each company's real share (not a token or CFD) on the platforms whose own page lists it, checked on " + dd(D["realChecked"]) + ". "
+      "Each company's real share (not a token or CFD) on the platforms whose own page lists it, checked on " + dd(D["realChecked"]) + " (Agility Robotics, WeRide, AEVEX, Hesai, Geek+ and Kraken Robotics on 23 Dec 2026). "
       "EasyEquities has no public page per share, so it is named only where its own posts name the share. These are third-party "
       "platforms: availability depends on your country, and this is not financial advice.", "",
       "| # | Company | Ticker and exchange | Buy the real share on |", "|---|---|---|---|"]

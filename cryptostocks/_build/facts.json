@@ -2663,5 +2663,172 @@
    "d": "2027-01-06",
    "w": "First public showing of a Digit 5 prototype, at CES in Las Vegas (6 to 9 Jan). The share lock could end early from 8 Jan. No date found yet for the next results"
   }
+ },
+ "2590": {
+  "ath": {
+   "p": 33.38,
+   "d": "2026-01-23",
+   "b": "c",
+   "src": "Yahoo Finance daily closes",
+   "u": "https://finance.yahoo.com/quote/2590.HK/history/"
+  },
+  "atl": {
+   "p": 5.06,
+   "d": "2026-11-25",
+   "b": "c",
+   "src": "Stock Analysis daily history",
+   "u": "https://stockanalysis.com/quote/hkg/2590/history/"
+  },
+  "fin": {
+   "q": "2026-06-30",
+   "cash": 328125438,
+   "debt": 9754642,
+   "rev": 511596689,
+   "revG": 25.3,
+   "ni": -20730853,
+   "src": "First half 2026 results (HKEX) and Stock Analysis (last 12 months)",
+   "u": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082803684.pdf",
+   "note": "Converted at RMB 6.7045 to the dollar. Growth is the first half of 2026 against the first half of 2025"
+  },
+  "nx": {
+   "d": "2027-03-30",
+   "w": "FY2026 annual results (estimated, not announced)"
+  }
+ },
+ "WRD": {
+  "ath": {
+   "p": 40.4,
+   "d": "2025-02-18",
+   "b": "c",
+   "src": "Macrotrends",
+   "u": "https://www.macrotrends.net/stocks/charts/WRD/weride/stock-price-history"
+  },
+  "atl": {
+   "p": 2.71,
+   "d": "2026-12-16",
+   "b": "c",
+   "src": "Yahoo Finance daily closes",
+   "u": "https://finance.yahoo.com/quote/WRD/history/"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 695500000,
+   "debt": 91500000,
+   "rev": 146381982,
+   "revG": 91.9,
+   "ni": -247016183,
+   "src": "Third quarter 2026 results and Stock Analysis (2025 figures)",
+   "u": "https://ir.weride.ai/news-releases/news-release-details/overseas-revenue-1715-yoy-contributing-nearly-half-total-revenue",
+   "note": "Converted at RMB 6.7045 to the dollar. Last 12 months worked out from the 2025 year and the nine month figures"
+  },
+  "nx": {
+   "d": "2027-03-23",
+   "w": "Q4 and full year 2026 results (our estimate from last year's date, not announced)"
+  }
+ },
+ "AVEX": {
+  "ath": {
+   "p": 40.48,
+   "d": "2026-05-28",
+   "b": "c",
+   "src": "Yahoo Finance daily closes",
+   "u": "https://finance.yahoo.com/quote/AVEX/history/"
+  },
+  "atl": {
+   "p": 9.26,
+   "d": "2026-11-05",
+   "b": "c",
+   "src": "Yahoo Finance daily closes",
+   "u": "https://finance.yahoo.com/quote/AVEX/history/"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 78643000,
+   "debt": 172497000,
+   "rev": 765490000,
+   "revG": 120.7,
+   "ni": 11700000,
+   "src": "Third quarter 2026 results and Stock Analysis (last 12 months of sales)",
+   "u": "https://www.businesswire.com/news/home/20261111533507/en/AEVEX-Corp.-Announces-Financial-Results-for-Third-Quarter-2026",
+   "note": "Profit is the part that belongs to AEVEX Corp., added up from its last four quarters. Stock Analysis shows a loss of $11.3m for the same 12 months, so treat it as close to break-even. Growth is the first nine months of 2026 against 2025, helped by companies it bought"
+  }
+ },
+ "PNG": {
+  "ath": {
+   "p": 10.23,
+   "d": "2026-03-10",
+   "b": "c",
+   "src": "Yahoo Finance daily closes",
+   "u": "https://finance.yahoo.com/quote/PNG.V/history/"
+  },
+  "atl": {
+   "p": 0.12,
+   "d": "2016-10",
+   "b": "m",
+   "src": "Digrin (monthly closes)",
+   "u": "https://www.digrin.com/stocks/detail/PNG.V/price"
+  },
+  "era": {
+   "d": "2015-02",
+   "w": "became Kraken by merging into an empty listed company"
+  },
+  "all": {
+   "atl": {
+    "p": 0.02,
+    "d": "2014-05-28"
+   },
+   "w": "the empty listed company it merged with"
+  },
+  "spl": [
+   [
+    "2015-02-24",
+    "1 for 2.25 reverse split"
+   ]
+  ],
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 111451389,
+   "debt": 103267361,
+   "rev": 124722222,
+   "revG": 76.2,
+   "ni": -19888889,
+   "src": "Management report, third quarter 2026, and Stock Analysis (last 12 months of sales)",
+   "u": "https://www.krakenrobotics.com/wp-content/uploads/2026/11/Kraken-MDA-Q3-2026.pdf",
+   "note": "Converted at C$1.44 to the dollar. Debt is loans only; leases add about $17m. Much of the growth comes from buying Covelya in July 2026"
+  },
+  "nx": {
+   "d": "2027-01-14",
+   "w": "Presents at the Needham Growth Conference. Its firm 2027 forecast is due between January and March"
+  }
+ },
+ "HSAI": {
+  "ath": {
+   "p": 29.8,
+   "d": "2025-09-15",
+   "b": "c",
+   "src": "Macrotrends",
+   "u": "https://www.macrotrends.net/stocks/charts/HSAI/hesai-group/stock-price-history"
+  },
+  "atl": {
+   "p": 3.55,
+   "d": "2024-08-09",
+   "b": "c",
+   "src": "Yahoo Finance daily closes",
+   "u": "https://finance.yahoo.com/quote/HSAI/history/"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 1040700000,
+   "debt": 136487000,
+   "rev": 538200000,
+   "revG": 31.4,
+   "ni": 48130000,
+   "src": "Third quarter 2026 results and Stock Analysis (last 12 months)",
+   "u": "https://www.globenewswire.com/news-release/2026/11/10/3399191/0/en/hesai-group-reports-third-quarter-2026-unaudited-financial-results.html"
+  },
+  "nx": {
+   "d": "2027-01-15",
+   "w": "Shareholders vote on its sales to Sharpa, a company its founders control. Next results: no date found"
+  }
  }
 }

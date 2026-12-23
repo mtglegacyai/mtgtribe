@@ -20,6 +20,8 @@ ORDER = ["ee", "etoro", "xtb"]
 for s in D["stocks"]:
     e = P.get(s["t"], {})
     s["real"] = [[k, e[k]["u"]] + ([e[k]["label"]] if e[k].get("label") else []) for k in ORDER if k in e][:3]   # label: a note on the button, like an OTC line
+    if e.get("_checked"): s["realChecked"] = e["_checked"]   # added after the main check: its own date
+    else: s.pop("realChecked", None)
 D["realChecked"] = P["_checked"]
 
 def dump(d):

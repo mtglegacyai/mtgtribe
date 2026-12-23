@@ -1,4 +1,12 @@
-# The background of the Parity pages (live since 22 Dec 2026)
+# The backgrounds of the Parity pages
+
+**Live today: the globe with its orbits, in slate-teal and gold** (MTG, 23 Dec 2026, with a screenshot of it: "Restore this background"). It is drawn in
+code: `parity/_build/sky.js` and `.sky` in parity.css. Nothing in this folder is used by the website; it keeps the two others.
+
+## The sign-in screen (live on 22 Dec 2026 only)
+
+To bring it back: `git apply tools/parity/theme/signin/switch.patch`, move `signin/parity-background.{mp4,webp}` to `parity/img/`, run build.py.
+The notes below describe it as it was live.
 
 MTG sent a recording of Parity's own sign-in screen: "use the exact same background ... the same colors, not everything else"; shown as a
 preview, then: "Put this one live ... the others you created are boring and meaningless."
@@ -17,9 +25,9 @@ preview, then: "Put this one live ... the others you created are boring and mean
 ## The crowd (MTG, 22 Dec 2026): passed on for now, never live
 
 **MTG's verdict, the same day: "it looks great on mobile phones, but not so great on bigger screens, so I'll pass on it for now, until you design something
-truly breathtaking for me."** So the sign-in background stays everywhere. The phone version is the part he liked: start from it. Do not show him the two tall
+truly breathtaking for me."** The phone version is the part he liked: start from it. Do not show him the two tall
 side pictures on a wide screen again: a big screen needs a scene made wide from the start.
-Everything is kept here in `crowd/`, off the website; `git apply crowd/switch.patch` brings the preview switch back (then crowd.css and crowd.js go to
+Everything is kept here in `crowd/`, off the website; `git apply crowd/switch.patch` (made on top of the sign-in screen: apply that patch first) brings the preview switch back (then crowd.css and crowd.js go to
 `parity/_build/`, the six crowd-* files to `parity/img/`).
 
 MTG: "the celebratory, exciting, emotional, shocking" moments of the game video as "a silent background video that will be playing over and over ... look its best

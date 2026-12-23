@@ -4,7 +4,7 @@ const BASE = process.env.BASE || 'http://localhost:8765';
 const PAGES = (process.env.PAGES || '/parity/,/parity/videos/,/parity/videos/parity-arbitrage-explained/,/parity/videos/how-to-deposit-on-parity-arbitrage/').split(',');
 (async () => {
   const b = await chromium.launch(); let fails = 0;
-  for (const p of PAGES) for (const [w, h] of [[360, 700], [390, 844], [768, 1024], [1440, 790]]) {
+  for (const p of PAGES) await Promise.all([[360, 700], [390, 844], [768, 1024], [1440, 790]].map(async ([w, h]) => {   // the sizes side by side
     const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: w < 800 });
     const pg = await c.newPage(); const errs = [], bad = [];
     pg.on('pageerror', e => errs.push(e.message)); pg.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
@@ -34,6 +34,6 @@ const PAGES = (process.env.PAGES || '/parity/,/parity/videos/,/parity/videos/par
     if (!ok) fails++;
     console.log(`${p} ${w}x${h}: errors ${errs.length} ${errs.slice(0, 2).join(' | ')} failed ${bad.length} ${bad.slice(0, 2).join(' ')} sideways ${r.hscroll} | Up/Down at top ${r.ud0} (lies on hero ${r.lies0}, while scrolling ${r.liesScroll}), further down ${r.udLater} | ${r.copy ? 'a copy: no search data ' + (r.ld === 0) : 'search data last ' + r.ldLast} | line ${r.line} ${ok ? 'OK' : 'FAIL'}`);
     await c.close();
-  }
+  }));
   await b.close(); process.exit(fails ? 1 : 0);
 })();

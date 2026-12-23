@@ -4,7 +4,7 @@ const BASE = process.env.BASE || 'http://localhost:8765';
 const PAGES = (process.env.PAGES || '/parity/,/parity/videos/,/parity/videos/founder-ceo-jd-osorio/,/parity/videos/what-is-a-prediction-market/,/parity/thandi/').split(',');
 (async () => {
   const b = await chromium.launch(); let fails = 0;
-  for (const p of PAGES) for (const [w, h] of [[360, 700], [390, 844], [412, 915]]) {
+  for (const p of PAGES) await Promise.all([[360, 700], [390, 844], [412, 915]].map(async ([w, h]) => {   // the sizes side by side
     const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true });
     const pg = await c.newPage(); const errs = []; pg.on('pageerror', e => errs.push(e.message));
     await pg.goto(BASE + p, { waitUntil: 'load' }); await pg.waitForTimeout(900);
@@ -21,6 +21,6 @@ const PAGES = (process.env.PAGES || '/parity/,/parity/videos/,/parity/videos/fou
     if (!ok) fails++;
     console.log(`${p} ${w}x${h}: ${r.seen} scroll stops, a button on a gold Join button at ${r.bad}, Up or Down showing at ${r.shown}, errors ${errs.length} ${ok ? 'OK' : 'FAIL'}`);
     await c.close();
-  }
+  }));
   await b.close(); process.exit(fails ? 1 : 0);
 })();

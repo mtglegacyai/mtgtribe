@@ -11,7 +11,7 @@ make this page too big or too long ... that orbiting thing ... and then that web
 So: the hero is one screen (headline, one line, Parity's 2:18 explainer in the laptop, the gold Join button to REF, the $1,000 minimum
 right under it, WhatsApp MTG), then four short parts: how the gap works (drawn, from the video's own example), why now (pre-launch,
 the dates), the 3 steps (with the 2FA tutorial in the pop-up phone), quick answers, and one last call to action. No pictures on the
-page apart from the video's cover. The background is the one of Parity's own sign-in screen (sky.js, SKY).
+page apart from the video's cover. The sky is the PRENET page's, in Parity's colours (sky.js).
 
 Honest, and calm (MTG's rules): no returns, rates or ROI figures (Parity labels its own as internally reported and unverified), no
 income promises; Parity's figures are named as Parity's; the risk lives in one FAQ answer and one footer line.
@@ -39,7 +39,7 @@ def med(f):
         _MED[f] = MEDIA + f + ('' if LOCAL or not os.path.isfile(q) else '?v=' + hashlib.md5(open(q, 'rb').read()).hexdigest()[:8])
     return _MED[f]
 PUBLISHED = '2026-12-15'
-MODIFIED = '2026-12-22'
+MODIFIED = '2026-12-23'
 UPLOADED = '2026-12-15T09:00:00+02:00'
 PRIVACY = 'https://www.musathegiant.com/privacy-policy.html'
 MIN = '$1,000'                                             # MTG: "the minimum to get started with Parity is $1,000"
@@ -618,13 +618,6 @@ FAQ_ORDER = ['What is Parity Arbitrage?', 'How much do I need to start?', 'Is Pa
 assert sorted(FAQ_ORDER) == sorted(q for q, _ in FAQ), 'every question in FAQ_ORDER once'
 FAQ.sort(key=lambda qa: FAQ_ORDER.index(qa[0]))
 
-# the moving background behind every Parity page (tools/parity/theme/README.md): the still first, the clip after the page has loaded (sky.js)
-SKY = ('<div class="sky" aria-hidden="true"><video muted loop playsinline preload="none" disableremoteplayback '
-       f'poster="{a("/parity/img/parity-background.webp")}" data-src="{a("/parity/img/parity-background.mp4")}"></video></div>')
-def sky_js(): return minjs(open(os.path.join(HERE, 'sky.js')).read())
-NAVY = '#040b17'                                                  # its top edge: the phone's own bar around the page
-
-
 def page(readable=False):
     css = open(os.path.join(HERE, 'parity.css')).read()
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S); css = re.sub(r'\s*\n\s*', '', css)
@@ -703,7 +696,7 @@ def page(readable=False):
                   + (f' <a class="inl" {L}>{ic("login")}Log In To Parity{NT}</a>' if q.startswith('I already') else '')
                   + '</p></details>' for q, ans in FAQ)
     body = f'''<a class="skip" href="#top">Skip to the page</a>
-{SKY}
+<div class="sky" aria-hidden="true"><canvas></canvas></div>
 {SPRITE}
 <div class="appbar" id="appbar">
 <header class="top">
@@ -940,7 +933,7 @@ def page(readable=False):
 <meta name="author" content="MTG">
 <link rel="canonical" href="{URL}">
 <link rel="alternate" hreflang="en" href="{URL}"><link rel="alternate" hreflang="x-default" href="{URL}">
-<meta name="theme-color" content="{NAVY}">
+<meta name="theme-color" content="#071821">
 <link rel="manifest" href="/parity/manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">

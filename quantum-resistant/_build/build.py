@@ -16,7 +16,7 @@ import data as D  # noqa: E402
 
 OUT = os.path.dirname(HERE)
 URL = 'https://mtgtribe.com/quantum-resistant/'
-CSS_V, JS_V, OG_V = 3, 3, 1
+CSS_V, JS_V, OG_V = 3, 3, 2
 P1_CSS_V = 12  # the page wears Path to $1 Radar's own stylesheet, so the two always look the same
 
 # CoinGecko page name -> the id its price API uses, where the two differ
@@ -205,7 +205,9 @@ def card(c):
          ('Circulating supply', e(c['circ'])), ('Launch', e(c['launch'])), ('Inflation / emissions', e(c.get('emission') or D.NC)),
          ('Buyback and burn', burn_status(c)), ('Vesting and unlocks', e(c.get('unlock') or D.NC)),
          ('Where it trades', e(c.get('trades', ''))), ('24h volume', m_(c.get('vol', '')))]
-    h.append('<div class="tok"><h4>Tokenomics</h4>%s<p class="tsrc">Checked 20 to 21 Dec 2026. <a href="#read">Sources</a></p></div>' % rows_dl(t))
+    if c.get('links'):
+        t.append(('Official links', ', '.join('<a href="%s" rel="nofollow noopener" target="_blank">%s</a>' % (e(u), e(n)) for n, u in c['links'])))
+    h.append('<div class="tok"><h4>Tokenomics</h4>%s<p class="tsrc">Checked %s. <a href="#read">Sources</a></p></div>' % (rows_dl(t), e(c.get('checked', '20 to 21 Dec 2026'))))
     h.append(blk('What could lift it', c['lift']) + blk('What could hold it back', c['hold'], True))
     if c.get('cg'):
         h.append('<a class="more" href="%s" rel="nofollow noopener" target="_blank">See %s on CoinGecko</a>' % (cg_link(c['cg']), e(sym)))
@@ -304,7 +306,7 @@ def ladder():
         p, w = c['p'], pos(c['p'])
         syms = [c['sym']] + [c[k] for k in ('api_sym', 'livesym') if c.get(k)]
         h.append('<div class="rung"%s data-name="%s"><div class="who">%s%s</div><div class="track" role="img" aria-label="%s needs %s times to reach $1"><div class="fill" style="width:%.1f%%"></div><div class="dot" style="left:%.1f%%"></div><span class="goal" aria-hidden="true">👑</span></div><div class="x"><span class="xv">%sx</span><small>to $1</small></div><div class="pr"><span class="lp">%s</span> today <span class="lc"></span></div></div>' % (
-            live_attrs(c.get('live', c.get('cg')), syms, p), e(c['name']), logo(c['sym']), e(c['sym']), e(c['name']), fmt_x(p), w, w, fmt_x(p), m_('$' + ('%f' % p).rstrip('0'))))
+            live_attrs(c.get('live', c.get('cg')), syms, p) or ' data-p="%r"' % float(p), e(c['name']), logo(c['sym']), e(c['sym']), e(c['name']), fmt_x(p), w, w, fmt_x(p), m_('$' + ('%f' % p).rstrip('0'))))
     return '\n'.join(h)
 
 
@@ -358,14 +360,14 @@ def build():
     nocoin = ''.join('<li><b>%s:</b> %s</li>' % (e(a), e(b)) for a, b in D.NO_COIN)
     fails = ''.join('<li><b>%s:</b> %s</li>' % (e(a), e(b)) for a, b in D.FAILS)
 
-    desc = ('About 100 coins checked on 20 and 21 December 2026. 12 are quantum resistant by default, 21 are opt-in or partial, and the rest are on testnet, '
+    desc = (f'About 100 coins checked on 20 to 23 December 2026. {len(D.DEFAULT)} are quantum resistant by default, {len(D.OPTIN)} are opt-in or partial, and the rest are on testnet, '
             'on a roadmap or unverified. Signature scheme, live price, ATH, ATL, max supply, circulating supply and tokenomics for each. Research, not advice.')
-    ogd = ('12 coins are quantum resistant by default, 21 are opt-in or partial, and no top 100 coin protects its holders by default yet. '
+    ogd = (f'{len(D.DEFAULT)} coins are quantum resistant by default, {len(D.OPTIN)} are opt-in or partial, and no top 100 coin protects its holders by default yet. '
            'Scheme, live price, ATH, ATL, max supply and tokenomics for each.')
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": URL + "#webpage", "url": URL, "name": "Quantum Resistant Coins Radar",
          "description": "Which cryptocurrencies are quantum resistant today, which are opt-in, and which only have a plan, with tokenomics for each.",
-         "inLanguage": "en-ZA", "datePublished": "2026-12-21", "dateModified": "2026-12-22",
+         "inLanguage": "en-ZA", "datePublished": "2026-12-21", "dateModified": "2026-12-23",
          "isPartOf": {"@type": "WebSite", "name": "MTG TRIBE", "url": "https://mtgtribe.com/"},
          "author": {"@type": "Person", "name": "MTG", "url": "https://musathegiant.com/"},
          "primaryImageOfPage": {"@type": "ImageObject", "url": "https://mtgtribe.com/assets/og/quantum-resistant.jpg", "width": 1200, "height": 630}},
@@ -423,7 +425,7 @@ def build():
 
 <section id="overview" class="hero">
  <div class="hero-copy">
-  <p class="kick">Research: 20 to 21 Dec 2026 · Prices: live</p>
+  <p class="kick">Research: 20 to 23 Dec 2026 · Prices: live</p>
   <h1>Which coins are quantum resistant today?<br><span>And how far is each from $1?</span></h1>
   <p class="lede">About 100 coins checked, and {n_live} have quantum protection live on mainnet: {len(D.DEFAULT)} protect every holder by default, and {len(D.OPTIN)} have it as an opt-in or on part of the chain. Every coin shows its signature scheme and its tokenomics: max supply, circulating supply, burns, inflation and unlocks. Each bar starts at today's price and ends at $1. The number on the right is how many times the price would have to grow. Smaller is closer.</p>
  </div>
@@ -473,7 +475,7 @@ def build():
 <section id="stand" class="panel">
  <div class="ph"><h2>Where all {total} coins stand</h2><span class="hint">Tap a row to jump to its coins</span></div>
  {counts}
- <p class="note">No top 100 coin protects its holders by default yet: DefiLlama tracks 60 chains, and none has it as the mainnet default. The coins that do are small: QRL was about $110M in market cap at research time, and the other eleven were under $10M each. Six more projects have no coin trading yet. They are listed under Planned.</p>
+ <p class="note">No top 100 coin protects its holders by default yet: DefiLlama tracks 60 chains, and none has it as the mainnet default. The coins that do are small: QRL was about $110M in market cap at research time, and the other twelve were under $10M each. Six more projects have no coin trading yet. They are listed under Planned.</p>
 </section>
 
 <section id="planned" class="panel">
@@ -506,7 +508,7 @@ def build():
   <div class="rule"><b>2. Newer coin</b><span>Started trading after the April 2024 Bitcoin halving, so the 2028 halving will be its first</span></div>
   <div class="rule"><b>3. No meme coins</b><span>Including coins that began as one</span></div>
  </div>
- <p class="lead2">Only <b>Quantus (QTC)</b> meets all three rules with verified, by default protection. Nine more meet the three rules with weaker or no protection yet.</p>
+ <p class="lead2">Only <b>Quantus (QTC)</b> meets all three rules with verified, by default protection. Ten more meet the three rules with weaker, unverified or no protection yet.</p>
  {simple_table(['Coin', 'Quantum status', 'Max supply', 'Started', 'Price and distance to $1', 'The catch'], fit_rows, 't-fit')}
  <h3 class="sub">Coins that miss one rule</h3>
  <ul class="plain">{fails}</ul>
@@ -553,7 +555,7 @@ def build():
         f.write(page)
 
     keep = ('sym', 'name', 'cg', 'tag', 'scheme', 'since', 'confirm', 'caveat', 'live_what', 'classical', 'ptxt', 'mcap', 'vol', 'ath', 'atl',
-            'maxs', 'fixed', 'circ', 'launch', 'newer', 'meme', 'emission', 'burns', 'unlock', 'trades', 'lift', 'hold', 'note')
+            'maxs', 'fixed', 'circ', 'launch', 'newer', 'meme', 'emission', 'burns', 'unlock', 'trades', 'lift', 'hold', 'note', 'checked', 'links')
     slim = lambda c: {k: c[k] for k in keep if c.get(k) not in (None, [], '')}
     rows = lambda rs, keys: [dict(zip(keys, r)) for r in rs]
     pk = ('coin', 'coingecko_page', 'status', 'price', 'ath_atl', 'max_supply', 'notes')

@@ -67,7 +67,12 @@ python3 tools/quotes/deploy.py test
   moves (`NOTCRYPTO` in radar.js). AGLT has no buy button: on 23 Dec 2026 eToro and XTB had no page for it and EasyEquities was not confirmed;
   Interactive Brokers' own US stock list shows it, so `ib: true` and `buyNote` name that route on the card and in the profile. When eToro, XTB
   or EasyEquities lists it, add it to platforms.json and run platforms.py. AGLT's 64.9m cash is before about $334.1m from its 4 Nov merger:
-  update `fin` and `so` after its next quarterly filing.
+  update `fin` and `so` after its next quarterly filing. MTG then picked five more ("All five", 23 Dec 2026): Geek+ 2590, WeRide WRD, AEVEX AVEX,
+  Kraken Robotics PNG (not the crypto exchange: say so wherever it is named) and Hesai HSAI. WRD and HSAI count shares in US shares (one is 3 and
+  8 ordinary shares). Results in RMB are converted at 6.7045 and in C$ at 1.44. A stock checked after the main platform check has its own
+  `_checked` in platforms.json, shown as its date.
+- The quote service returns Yahoo's `fulldayPrice`, which includes trading after the US close, so out of hours a price can differ from
+  the official close (AGLT 22 Dec 2026: close $15.82, shown $15.50).
 - GRAM (Toncoin) has no reliable Yahoo feed: `noLive` in data.json, TONX shows its research mNAV.
 
 ## Peaks never go stale (MTG, 12 Dec 2026)

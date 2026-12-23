@@ -871,5 +871,50 @@
  },
  "AGLT": {
   "_none": "Checked 23 Dec 2026: etoro.com/markets/aglt and xtb.com/int/stocks/aglt-us have no page for it (both send you to their general stocks page), and EasyEquities' newest listings post does not name it. Interactive Brokers' own US stock list shows AGLT, Agility Robotics Inc, but has no page per share, so it is named in the profile (ib and buyNote in data.json), not as a button."
+ },
+ "WRD": {
+  "_checked": "2026-12-23",
+  "etoro": {
+   "u": "https://www.etoro.com/markets/wrd",
+   "name": "WeRide Inc",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/wrd-us",
+   "name": "WeRide Inc",
+   "note": "Page headed \"Invest in WRD.US stock\""
+  }
+ },
+ "AVEX": {
+  "_checked": "2026-12-23",
+  "etoro": {
+   "u": "https://www.etoro.com/markets/avex",
+   "name": "AEVEX Corp",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/avex-us",
+   "name": "AEVEX Corp",
+   "note": "Page headed \"Invest in AVEX.US stock\""
+  }
+ },
+ "HSAI": {
+  "_checked": "2026-12-23",
+  "etoro": {
+   "u": "https://www.etoro.com/markets/hsai",
+   "name": "Hesai Group",
+   "note": ""
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/hsai-us",
+   "name": "Hesai Group",
+   "note": "Page headed \"Invest in HSAI.US stock\""
+  }
+ },
+ "2590": {
+  "_none": "Checked 23 Dec 2026: no eToro or XTB page found by search. IG South Africa has a CFD page only. EasyEquities not confirmed. Interactive Brokers trades on the Hong Kong exchange, 2590 not seen by name."
+ },
+ "PNG": {
+  "_none": "Checked 23 Dec 2026: no eToro or XTB page found by search. EasyEquities not confirmed. Interactive Brokers trades on the TSX Venture Exchange, PNG not seen by name."
  }
 }

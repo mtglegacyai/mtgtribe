@@ -101,7 +101,7 @@ RK = ["", "## Every stock ranked, with its ATH and ATL", "",
       "gives up to 20 points each for money and debt, business results, size, new shares and catalysts, minus warning points (going concern "
       "warning, governance trouble, a share under $1, a recent reverse split, mining costs above the bitcoin price, costly preferred dividends, "
       "trading near its ATL). ATH and ATL are all-time high and low share prices, adjusted for splits, mostly daily closes; for a company that "
-      "changed business they count from the change. Research of 18 to 20 December 2026, with every source on the dashboard. "
+      "changed business they count from the change. Research of 18 to 20 December 2026 (stocks added later carry their own dates), with every source on the dashboard. "
       "Research, not financial advice: a high score means stronger finances today, not that the price will rise.", "",
       "| # | Company | Score | ATH | ATL | Cash minus debt | Profit or loss, 12 months |", "|---|---|---|---|---|---|---|"]
 for x in sorted(D["stocks"], key=cheap):

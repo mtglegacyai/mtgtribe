@@ -62,6 +62,12 @@ python3 tools/quotes/deploy.py test
   The Screener has a Shares column (sort "New shares in a year, most first"), every card a Shares outstanding line (red at 20% a year or
   more, green when the count fell), the drawer the count, the change and the source, and the report a Shares section (report.py).
   After each quarterly filing, update `so` for that company. `so` does not change the market value, which still uses `mc` / `px`.
+- **Robotics (MTG, 23 Dec 2026: Agility Robotics, "Put it on my stocks radar page"):** group `robotics` in data.json, its own view (#robotics),
+  for robot makers with no crypto business. Labelled "not crypto stocks" on the page and left out of the crypto counts, averages and biggest
+  moves (`NOTCRYPTO` in radar.js). AGLT has no buy button: on 23 Dec 2026 eToro and XTB had no page for it and EasyEquities was not confirmed;
+  Interactive Brokers' own US stock list shows it, so `ib: true` and `buyNote` name that route on the card and in the profile. When eToro, XTB
+  or EasyEquities lists it, add it to platforms.json and run platforms.py. AGLT's 64.9m cash is before about $334.1m from its 4 Nov merger:
+  update `fin` and `so` after its next quarterly filing.
 - GRAM (Toncoin) has no reliable Yahoo feed: `noLive` in data.json, TONX shows its research mNAV.
 
 ## Peaks never go stale (MTG, 12 Dec 2026)
@@ -79,3 +85,8 @@ shows the real share and the token side by side, live (the token's Yahoo symbol 
 #s-QNTB opens Quantinuum. Tokenized stocks are not crypto companies: `core()` leaves them out of the "small crypto stocks"
 counts. The Binance account button uses MTG's invite link (sponsored). To add another bStock, add a stock with `g: "tokenized"`
 and a `tok` object.
+22 Dec 2026 (MTG: "Add Cerebras, Nebius, AMD and Anthropic, then put them live"): CBRSB, AMDB and ANTB added, and Nebius, already in the
+AI miners, got its token NBISB the way CoreWeave has CRWVB. Before adding a stock, check it is not already in data.json: then add only
+its `tok`. A new bStock counts only when its contract points to the official beacon (0x156d6dce9a4f6139a3406f1f021f1a4880de93a3) and its
+on-chain symbol matches; several unofficial tokens use Anthropic's name. Every new stock also needs its facts.json and platforms.json
+entries, then rank.py, platforms.py and report.py. Scores always come from rank.py, never by hand.

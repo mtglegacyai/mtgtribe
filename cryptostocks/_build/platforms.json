@@ -832,5 +832,44 @@
    "name": "Stablecoinx Inc",
    "note": "Page is the stock (not Ethena's USDe coin)"
   }
+ },
+ "CBRS": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/cbrs",
+   "name": "Cerebras Systems, Inc",
+   "note": "Checked 22 Dec 2026"
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/cbrs-us",
+   "name": "Cerebras Systems",
+   "note": "Checked 22 Dec 2026"
+  }
+ },
+ "AMD": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/amd",
+   "name": "Advanced Micro Devices Inc",
+   "note": "Checked 22 Dec 2026"
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/amd",
+   "name": "Advanced Micro Devices Inc",
+   "note": "Checked 22 Dec 2026"
+  }
+ },
+ "ANT": {
+  "etoro": {
+   "u": "https://www.etoro.com/markets/ant",
+   "name": "Anthropic, PBC",
+   "note": "Checked 22 Dec 2026"
+  },
+  "xtb": {
+   "u": "https://www.xtb.com/int/stocks/ant-us",
+   "name": "Anthropic PBC - class A",
+   "note": "Checked 22 Dec 2026"
+  }
+ },
+ "AGLT": {
+  "_none": "Checked 23 Dec 2026: etoro.com/markets/aglt and xtb.com/int/stocks/aglt-us have no page for it (both send you to their general stocks page), and EasyEquities' newest listings post does not name it. Interactive Brokers' own US stock list shows AGLT, Agility Robotics Inc, but has no page per share, so it is named in the profile (ib and buyNote in data.json), not as a button."
  }
 }

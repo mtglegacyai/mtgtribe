@@ -2543,5 +2543,125 @@
    "src": "Panabee summary of Q3 2026 results",
    "u": "https://www.panabee.com/news/stablecoinx-earnings-q3-2026"
   }
+ },
+ "CBRS": {
+  "ath": {
+   "p": 311.07,
+   "d": "2026-05-14",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/cbrs-all-time-high"
+  },
+  "atl": {
+   "p": 81.71,
+   "d": "2026-11-05",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/cbrs-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 7360000000,
+   "debt": 1450000000,
+   "rev": 755770000,
+   "revG": 72.6,
+   "ni": -639560000,
+   "src": "Stock Analysis (last 12 months); growth is the first nine months of 2026 against 2025, from the 10-Q",
+   "u": "https://stockanalysis.com/stocks/cbrs/statistics/"
+  }
+ },
+ "AMD": {
+  "ath": {
+   "p": 649.42,
+   "d": "2026-10-06",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/amd-all-time-high"
+  },
+  "atl": {
+   "p": 1.62,
+   "d": "2015-07-27",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/amd-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-26",
+   "cash": 15780000000,
+   "debt": 9210000000,
+   "rev": 45436000000,
+   "revG": 41.9,
+   "ni": 7620000000,
+   "src": "Stock Analysis (statistics and quarterly income statement, last 12 months)",
+   "u": "https://stockanalysis.com/stocks/amd/statistics/"
+  }
+ },
+ "ANT": {
+  "ath": {
+   "p": 155.07,
+   "d": "2026-12-18",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/ant-all-time-high"
+  },
+  "atl": {
+   "p": 81.91,
+   "d": "2026-11-24",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/ant-all-time-low"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 131850000000,
+   "debt": 134990000000,
+   "rev": 35282000000,
+   "revG": 1206,
+   "ni": -120900000000,
+   "src": "Stock Analysis (last 12 months); growth is the first nine months of 2026 against 2025, from the prospectus",
+   "u": "https://stockanalysis.com/stocks/ant/statistics/"
+  }
+ },
+ "AGLT": {
+  "ath": {
+   "p": 16.17,
+   "d": "2026-12-21",
+   "b": "c",
+   "src": "Stock Analysis daily history",
+   "u": "https://stockanalysis.com/stocks/aglt/history/"
+  },
+  "atl": {
+   "p": 5.39,
+   "d": "2026-11-24",
+   "b": "c",
+   "src": "Stock Analysis daily history",
+   "u": "https://stockanalysis.com/stocks/aglt/history/"
+  },
+  "era": {
+   "d": "2026-11-05",
+   "w": "began trading as Agility Robotics after the merger"
+  },
+  "all": {
+   "ath": {
+    "p": 19.1,
+    "d": "2026-07-02"
+   },
+   "w": "Churchill Capital Corp XI, the empty listed company it merged with"
+  },
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 64903899,
+   "debt": 0,
+   "rev": 403370,
+   "revG": -79.3,
+   "ni": -499130000,
+   "src": "Nine month results (8-K/A) and Stock Analysis (last 12 months)",
+   "u": "https://www.stocktitan.net/sec-filings/AGLT/8-k-a-agility-robotics-inc-amends-material-event-report-e4a695ce145e.html",
+   "note": "Cash is before about $334.1m net from the 4 Nov 2026 merger. Growth is the first nine months of 2026 against 2025. Earlier filings warned it might not keep going; after the merger, management said that doubt was removed"
+  },
+  "nx": {
+   "d": "2027-01-06",
+   "w": "First public showing of a Digit 5 prototype, at CES in Las Vegas (6 to 9 Jan). The share lock could end early from 8 Jan. No date found yet for the next results"
+  }
  }
 }

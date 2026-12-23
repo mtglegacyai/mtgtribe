@@ -20,6 +20,7 @@ const VIEWS = [
   ['exchanges', 'Exchanges', '<path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/>'],
   ['treasury', 'Treasuries', '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>'],
   ['tokenized', 'Tokenized', '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M15 6v12" stroke-dasharray="2 2"/><path d="M7 10h4M7 14h3"/>'],
+  ['robotics', 'Robotics', '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><path d="M9 13v2M15 13v2M2 13v3M22 13v3"/>'],
   ['etfs', 'ETFs', '<path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>'],
   ['buy', 'Buy from SA', '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>'],
   ['risk', 'Risk check', '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/>'],
@@ -199,8 +200,9 @@ function px(s, p = price(s)) {
 }
 const tags = (s) => s.flags.map((f) => FLAGS[f] ? `<span class="tag ${FLAGS[f][1]}">${FLAGS[f][0]}</span>` : '').join('');
 const list = () => D.stocks;
-const core = () => D.stocks.filter((s) => !s.ref && s.g !== 'tokenized');   /* tokenized stocks are not crypto companies */
-const inGroup = (g) => (g === 'tokenized' ? D.stocks.filter((s) => s.tok) : core().filter((s) => s.g === g));
+const NOTCRYPTO = ['tokenized', 'robotics'];   /* not crypto companies: left out of the "small crypto stocks" counts and averages */
+const core = () => D.stocks.filter((s) => !s.ref && !NOTCRYPTO.includes(s.g));
+const inGroup = (g) => (g === 'tokenized' ? D.stocks.filter((s) => s.tok) : NOTCRYPTO.includes(g) ? D.stocks.filter((s) => s.g === g) : core().filter((s) => s.g === g));
 /* outside links: official websites, platforms, exchanges (MTG, 12 Dec 2026: "make it easy to go to the buy page") */
 const PLAT = {
   ee: ['EasyEquities', 'https://www.easyequities.co.za/'],
@@ -221,12 +223,12 @@ const REALNOTE = 'Links to third-party platforms. Availability depends on your c
 /* under every company card (the card itself is a button, so the links sit just below it) */
 function realRow(s) {
   const r = realOf(s);
-  return `<div class="pbuy">${r.length ? `<span class="pbl">🛒 Buy the real share on</span><div class="gl">${realBtns(s, 'btn gh')}</div>` : `<span class="pbl">🛒 No platform we checked lists the real share yet: <a href="#s-${esc(s.t)}">other routes in the profile</a></span>`}</div>`;
+  return `<div class="pbuy">${r.length ? `<span class="pbl">🛒 Buy the real share on</span><div class="gl">${realBtns(s, 'btn gh')}</div>` : `<span class="pbl">${s.ib ? `🛒 Interactive Brokers lists the real share: <a href="#s-${esc(s.t)}">how to buy, in the profile</a>` : `🛒 No platform we checked lists the real share yet: <a href="#s-${esc(s.t)}">other routes in the profile</a>`}</span>`}</div>`;
 }
 function plats(s) {
   if (s.g === 'jse') return [PLAT.ee, PLAT.absa];
   if (/Hong Kong|TSX Venture|Tokyo|London/.test(s.x)) return [PLAT.ib];
-  return [PLAT.ee, PLAT.ib];
+  return s.ib ? [PLAT.ib, PLAT.ee] : [PLAT.ee, PLAT.ib];   /* ib: confirmed on Interactive Brokers' own stock list, EasyEquities not */
 }
 
 /* ---------- navigation ---------- */
@@ -255,7 +257,7 @@ function route() {
 /* ---------- renderers ---------- */
 function renderAll() {
   if (!D) return;
-  focus(); overview(); ranking(); screener(); miners(); exchanges(); treasury(); tokenized(); etfs(); buy(); risk(); research();
+  focus(); overview(); ranking(); screener(); miners(); exchanges(); treasury(); tokenized(); robotics(); etfs(); buy(); risk(); research();
   if (S.open) fillStock(S.open, true);
   ['USD', 'ZAR'].forEach((c) => $('#c-' + c.toLowerCase()).setAttribute('aria-pressed', S.ccy === c));
 }
@@ -322,7 +324,7 @@ function overview() {
   const row = (s) => `<button type="button" class="mvr" data-s="${s.t}"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${px(s)}</small></span>${pctPill(day(s))}</button>`;
   $('#movers').innerHTML = withDay.length ? `<div class="mcols"><div><h3>Up the most</h3><div class="mv">${withDay.slice(0, 4).map(row).join('')}</div></div><div><h3>Down the most</h3><div class="mv">${withDay.slice(-4).reverse().map(row).join('')}</div></div></div>` : '<p class="cap">Waiting for live prices.</p>';
 
-  const rows = Object.keys(D.groups).map((g) => { const m = inGroup(g).filter((s) => !s.pxd); return [D.groups[g].n, m.reduce((a, s) => a + since(s), 0) / m.length]; });
+  const rows = Object.keys(D.groups).map((g) => { const m = inGroup(g).filter((s) => !s.pxd); return [D.groups[g].n, m.length ? m.reduce((a, s) => a + since(s), 0) / m.length : null]; }).filter((r) => r[1] != null);   /* a group with no 11 Dec prices has no average */
   rows.push(['Bitcoin', (b / coin('BTC').px - 1) * 100]);
   const mx = Math.max(5, ...rows.map((r) => Math.abs(r[1])));
   $('#since').innerHTML = `<div class="bars">${rows.map(([n, v]) => divBar(n, v, mx, n === 'Bitcoin')).join('')}</div>`;
@@ -449,6 +451,11 @@ function treasury() {
   $('#g-treasury').innerHTML = ts.sort(byRank).map((s) => pcard(s, `<p class="mu" style="font-size:13px">${s.held.toLocaleString('en-US')} ${esc(s.coin)} (${esc(s.heldDate)}). ${esc(s.debt)}</p>`)).join('');
 }
 
+/* robot makers (MTG, 23 Dec 2026: Agility Robotics, "Put it on my stocks radar page"): not crypto companies, and labelled so */
+function robotics() {
+  $('#g-robotics').innerHTML = D.stocks.filter((s) => s.g === 'robotics').sort(byRank).map((s) => pcard(s, s.res ? `<p class="mu" style="font-size:13px">${esc(s.res)}</p>` : '')).join('');
+}
+
 function etfs() {
   const ep = (e) => { const l = live(e.t); return l ? l.p : Infinity; };
   $('#g-etfs').innerHTML = D.etfs.slice().sort((a, b) => ep(a) - ep(b)).map((e) => { const l = live(e.t); return `<div class="pc etf" style="cursor:default"><div class="t"><span><b>${esc(e.t)}</b><small>${esc(e.n)}</small></span><span class="pr"><b>${l ? '$' + l.p.toFixed(2) : 'n/a'}</b><br>${pctPill(l ? l.ch : null)}</span></div><p>${esc(e.holds)}</p><div class="st"><div><span>Yearly fee</span><b>${esc(e.fee)}</b></div><div style="grid-column:span 2"><span>2026 data point</span><b style="font-size:13.5px">${esc(e.pt)}</b></div></div><p class="shl"><span>Fund shares outstanding</span> <b>${e.so && e.so.n ? cnt(e.so.n) : 'n/a'}</b> · ${e.so && e.so.n ? `${dLong(e.so.d)}, <a href="${esc(e.so.u)}" target="_blank" rel="noopener">${esc(e.so.src)}</a>` : esc(e.so && e.so.na || 'not found')}</p><div class="eb2">${e.web ? out(e.web, 'Fund website') : ''}${out(PLAT.ee[1], 'Buy on EasyEquities')}${out(PLAT.ib[1], 'Interactive Brokers')}</div><a class="more" href="https://finance.yahoo.com/quote/${encodeURIComponent(e.t)}/" target="_blank" rel="noopener">Live quote on Yahoo Finance</a></div>`; }).join('');
@@ -516,6 +523,7 @@ function closeStock(push = true) {
   if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
 function buyHow(s) {
+  if (s.buyNote) return s.buyNote;
   if (s.tok) return `Two ways. The token: ${s.tok.t} on ${s.tok.on} with USDT, 24/7, if your country is eligible (never US persons). The real share: ${s.t} through an EasyEquities USD account (if it is missing, use the share request form) or Interactive Brokers, with the W-8BEN filled in first and a limit order.`;
   if (s.g === 'jse') return 'Any JSE broker, in rand (no offshore allowance used). Use a limit order: only a few thousand shares trade a week. Confirm the share code on SENS first.';
   if (/Hong Kong/.test(s.x)) return 'Hong Kong shares: access from South Africa was not confirmed for any route in our research. Check with Interactive Brokers inside the account.';
@@ -550,7 +558,7 @@ ${s.sc ? `<div class="ds"><h3>🏁 Radar score: ${s.sc.s}/100, ${esc(s.sc.l)} ${
 <div class="ds"><h3>What it does</h3><p>${esc(s.what)}</p></div>
 <div class="ds up2"><h3>What could lift it</h3><ul>${s.up.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
 <div class="ds dn2"><h3>What could sink it</h3><ul>${s.down.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-<div class="ds" id="dbuy"><h3>🛒 Buy the real ${esc(s.t)} share</h3>${realOf(s).length ? `<p class="cap">${realOf(s).length === 1 ? 'This platform lists' : `These ${realOf(s).length} platforms list`} the real share (checked ${esc(realChk())} on each platform's own page):</p><div class="gl">${realBtns(s)}</div>` : `<p class="cap">None of the platforms we checked (EasyEquities, eToro, XTB) lists this share yet. The route below is the one to check.</p>`}<p class="rnote">${esc(REALNOTE)}</p>
+<div class="ds" id="dbuy"><h3>🛒 Buy the real ${esc(s.t)} share</h3>${realOf(s).length ? `<p class="cap">${realOf(s).length === 1 ? 'This platform lists' : `These ${realOf(s).length} platforms list`} the real share (checked ${esc(realChk())} on each platform's own page):</p><div class="gl">${realBtns(s)}</div>` : `<p class="cap">${s.ib ? 'No direct link to this share yet: eToro and XTB have no page for it, and EasyEquities is not confirmed. Interactive Brokers does list it, see below.' : 'None of the platforms we checked (EasyEquities, eToro, XTB) lists this share yet. The route below is the one to check.'}</p>`}<p class="rnote">${esc(REALNOTE)}</p>
 <h3 class="dbh">${s.tok ? `Or the ${esc(s.tok.t)} token, and every route from South Africa` : `Every route from South Africa`}</h3><p>${esc(buyHow(s))}</p><div class="gl">${s.tok ? tokBtns(s) : ''}${(s.guide || []).map((g, i) => linkBtn(g, i ? 'btn gh' : 'btn')).join('')}${plats(s).filter(([n]) => !realOf(s).some(([k]) => RP[k] === n)).map(([n, u], i) => out(u, 'Open ' + n, i || s.guide || s.tok || realOf(s).length ? 'btn gh' : 'btn')).join('')}<button type="button" class="btn gh" data-copy="${esc(s.t)}">Copy ticker ${esc(s.t)}</button><a class="btn gh" href="#buy">Costs, tax and every step</a></div>${s.tok ? caBox(s) : ''}</div>
 <div class="ds"><h3>Sources</h3><div class="srcs">${s.web ? `<a href="${esc(s.web)}" target="_blank" rel="noopener">Official website</a>` : ''}${s.src.map(([n, u]) => `<a href="${esc(u)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${esc(n)}</a>`).join('')}${s.so && s.so.u ? `<a href="${esc(s.so.u)}" target="_blank" rel="noopener">Share count: ${esc(s.so.src)}</a>` : ''}<a href="https://finance.yahoo.com/quote/${encodeURIComponent(s.y)}/" target="_blank" rel="noopener">Live quote</a></div></div>
 <p class="cap">General information, not a recommendation. Market value uses the ${esc(base(s))} 2026 share count.</p>`;

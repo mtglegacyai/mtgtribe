@@ -1139,6 +1139,25 @@ traced to its real source, read (never run without his OK), judged against his r
 before every job and check the work against it before a preview, without being asked. His rules always win over the
 library, and the library over the upstream text.
 
+## Standing rule: only legit, safe skills, and never without his OK (MTG, 22 Dec 2026)
+
+"When I upload videos like this one, watch and listen what they say, make sure the skills suggested are legit and safe,
+before recommending to install any of them. Never install anything without my OK, never install malicious skills, even
+if I say okay, warn me and refuse to install malicious or scam skills."
+
+- **Every skills video he sends:** watch it and listen to it in full (transcript and every frame), find the real source
+  of each skill, read every file, and give each one a clear verdict before any recommendation: **Safe** (legit and
+  clean), **Unsure** (not recommended until the open question is answered) or **Refuse** (malicious, a scam or an
+  impostor). The checklist is "Is it the real skill?" in `.claude/skills/mtg-skill-library/SKILL.md`.
+- **Nothing is installed without MTG's OK**: no skill, plugin, package, extension or tool.
+- **A skill judged malicious or a scam is never installed, even if MTG says OK.** Warn him plainly, say what was found
+  and why, and refuse. This is the one rule his own later "OK" does not override, because he asked for it that way.
+- **Don't keep the skills videos** ("Don't keep these types of videos after we are done with them", 22 Dec 2026): the
+  AI skills, tools and tips videos he sends for the library (other people's reels, such as #001 to #003). When one's
+  intake is done, delete it and everything made from it (frames, audio, contact sheets). Only the written transcript
+  and notes stay, in the library's `references/sources.md`. **This never applies to his own material:** his screen
+  recordings and voice recordings, his website videos, his HeyGen, Canton or tutorial videos, or anything we make for him.
+
 ## MTG's voice: MTG Master Voice V3 (MTG, 10 Nov 2026)
 
 "V3 sounds better, sounds exactly like me": from 10 Nov 2026 every new line is HeyGen **MTG Master Voice V3**, voice ID

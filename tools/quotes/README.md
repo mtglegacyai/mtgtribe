@@ -62,6 +62,12 @@ python3 tools/quotes/deploy.py test
   The Screener has a Shares column (sort "New shares in a year, most first"), every card a Shares outstanding line (red at 20% a year or
   more, green when the count fell), the drawer the count, the change and the source, and the report a Shares section (report.py).
   After each quarterly filing, update `so` for that company. `so` does not change the market value, which still uses `mc` / `px`.
+- **Robotics (MTG, 23 Dec 2026: Agility Robotics, "Put it on my stocks radar page"):** group `robotics` in data.json, its own view (#robotics),
+  for robot makers with no crypto business. Labelled "not crypto stocks" on the page and left out of the crypto counts, averages and biggest
+  moves (`NOTCRYPTO` in radar.js). AGLT has no buy button: on 23 Dec 2026 eToro and XTB had no page for it and EasyEquities was not confirmed;
+  Interactive Brokers' own US stock list shows it, so `ib: true` and `buyNote` name that route on the card and in the profile. When eToro, XTB
+  or EasyEquities lists it, add it to platforms.json and run platforms.py. AGLT's 64.9m cash is before about $334.1m from its 4 Nov merger:
+  update `fin` and `so` after its next quarterly filing.
 - GRAM (Toncoin) has no reliable Yahoo feed: `noLive` in data.json, TONX shows its research mNAV.
 
 ## Peaks never go stale (MTG, 12 Dec 2026)

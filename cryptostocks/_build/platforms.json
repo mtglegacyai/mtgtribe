@@ -868,5 +868,8 @@
    "name": "Anthropic PBC - class A",
    "note": "Checked 22 Dec 2026"
   }
+ },
+ "AGLT": {
+  "_none": "Checked 23 Dec 2026: etoro.com/markets/aglt and xtb.com/int/stocks/aglt-us have no page for it (both send you to their general stocks page), and EasyEquities' newest listings post does not name it. Interactive Brokers' own US stock list shows AGLT, Agility Robotics Inc, but has no page per share, so it is named in the profile (ib and buyNote in data.json), not as a button."
  }
 }

@@ -124,19 +124,7 @@ ART['downloads'] = dict(eye='DOWNLOADS &middot; 10 VIDEOS', og=['Download', 'The
                         fan=['parity-arbitrage-2fa-setup-tutorial-poster.webp', 'is-parity-arbitrage-crypto-trading-poster.webp', 'how-to-start-parity-arbitrage-first-week-poster.webp'],
                         url='mtgtribe.com/parity/downloads', og_file='og-parity-downloads.jpg')
 
-# The video dashboard, mtgtribe.com/parity/videos/ (MTG, 21 Dec 2026: "The pull-down menu has a button that says 'Watch the video' I want that
-# button to link to a clean video dashboard ... list all the videos, starting with the step by step tutorial videos, then the explainer videos, or the
-# other way around, depending on the order you see fit"). The menu is on the page people read before they join, so the dashboard follows the visitor's
-# road: understand Parity first, then every step to get started (in the order you do them), then the plan for builders. Every video plays right on
-# the dashboard (the pop-up phone; the wide explainer in its own laptop, in place); its own page keeps the key moments and the transcript. The visitor's own
-# progress (watched, up next) is kept in this browser only (localStorage), never sent anywhere.
-GROUPS = [
- ('learn', 'understand', 'Understand Parity', 'Start here: what Parity is, how it works, and why now.',
-  ['explainer', 'predict', 'diff', 'game', 'whynow', 'week']),
- ('steps', 'step-by-step', 'Step By Step', "Every tap shown, in MTG's voice: secure your account, make your deposit, submit your proof of payment.",
-  ['twofa', 'deposit', 'proof']),
- ('build', 'for-builders', 'For Builders', 'Optional: how the 3-level plan adds up, and how to lead your team.', ['plan']),
-]
+# The titles of the videos on the dashboard (dash.py: its sections, order and one line per video) and on the downloads page (downloads.py).
 CARD = {
  'explainer': ('Parity Arbitrage Explained', "Parity's own explainer: one event, two prices, and the gap Parity's technology looks for.", "Parity's Own Video"),
  'predict': ('What Is A Prediction Market?', 'YES or NO on real questions, priced between $0 and $1.00: the market Parity works in, explained simply.', 'Explainer'),
@@ -149,7 +137,7 @@ CARD = {
  'proof': ('Submit Your Proof Of Payment', 'Amount sent and your transaction hash, so Parity can verify and credit your deposit.', 'Tutorial'),
  'plan': ('The Compensation Plan', "9%, 4% and 2% on 3 levels, worked out with Parity's own $100 example. An example, not a promise.", 'For Builders'),
 }
-assert sorted(k for g in GROUPS for k in g[4]) == sorted(SLUG), 'every video on the dashboard, once'
+assert sorted(CARD) == sorted(SLUG), 'every video has its title'
 
 def mmss(s): return f'{s // 60}:{s % 60:02d}'
 
@@ -184,62 +172,6 @@ WCSS = """
 .hubl img{width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;object-fit:cover}
 .hubl h2{margin:0;max-width:none;font-size:1.08rem;line-height:1.3;text-align:left}.hubl p{margin:6px 0 0;font-size:.88rem;line-height:1.5;color:var(--soft)}
 .hubl .du{display:inline-block;margin-top:8px;font:800 .72rem/1 var(--mono);letter-spacing:.1em;color:var(--gold)}
-.vd-hero{margin:16px 0 0;padding:22px 18px 20px;border-radius:26px;background:radial-gradient(120% 90% at 0% 0%,rgba(233,189,102,.12),transparent 55%),
- linear-gradient(160deg,rgba(20,56,68,.78),rgba(7,24,33,.9));box-shadow:inset 0 0 0 1px var(--line),0 24px 60px rgba(0,0,0,.35)}
-.vd-hero .eb{justify-content:flex-start;margin:0}
-.vd-hero h1{margin:10px 0 0}
-.vd-hero .wl{margin-top:10px}
-.vd-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 0;padding:0;list-style:none}
-.vd-stats li{padding:12px 8px;border-radius:16px;text-align:center;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line)}
-.vd-stats b{display:block;font-size:1.65rem;line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}
-.vd-stats span{display:block;margin-top:4px;font:700 .66rem/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.vd-prog{margin:18px 0 0;padding:14px;border-radius:18px;background:rgba(3,12,18,.45);box-shadow:inset 0 0 0 1px var(--line)}
-.vd-prog[hidden]{display:none}
-.vd-pt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:0;font-size:.9rem;color:var(--soft)}
-.vd-pt b{color:#fff;font-variant-numeric:tabular-nums}
-.vd-reset{border:0;background:none;padding:6px 2px;cursor:pointer;font:600 .8rem/1 inherit;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
-.vd-bar{height:8px;margin:10px 0 0;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.08)}
-.vd-bar i{display:block;width:var(--p,0%);height:100%;border-radius:inherit;background:linear-gradient(90deg,#c9963f,var(--gold),#f6d48c);transition:width .6s ease}
-.vd-prog .mini{width:100%;justify-content:center;margin-top:14px;text-align:center}
-.vd-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
-.vd-tabs button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:0;border-radius:999px;cursor:pointer;font:700 .9rem/1.2 inherit;color:var(--soft);
- background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line)}
-.vd-tabs button i{font-style:normal;font:700 .72rem/1 var(--mono);padding:4px 7px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--muted)}
-.vd-tabs button[aria-pressed="true"]{color:#1d1400;background:linear-gradient(180deg,#f6d48c,var(--gold));box-shadow:none}
-.vd-tabs button[aria-pressed="true"] i{background:rgba(29,20,0,.14);color:#1d1400}
-.vd-tabs button:focus-visible,.vd-reset:focus-visible,.vd-more:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.vd-grp{margin:28px 0 0;scroll-margin-top:84px}
-.vd-grp[hidden]{display:none}
-.vd-gh{display:flex;align-items:center;gap:14px}
-.vd-gh .n{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:15px;font:800 1rem/1 var(--mono);color:#1d1400;background:linear-gradient(180deg,#f6d48c,var(--gold))}
-.wv .vd-gh h2{margin:0;font-size:1.32rem;line-height:1.2;text-align:left;max-width:none}
-.vd-gh p{margin:4px 0 0;font-size:.92rem;line-height:1.45;color:var(--soft)}
-.vd-grid{display:grid;grid-template-columns:1fr;gap:16px;margin:16px 0 0;padding:0;list-style:none}
-.vd-card{position:relative;display:flex;flex-direction:column;padding:12px 12px 14px;border-radius:22px;background:rgba(255,255,255,.035);
- box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .35s ease,background .35s ease}
-.vd-card .pl{margin:0}
-.vd-card.next{background:rgba(233,189,102,.06);box-shadow:inset 0 0 0 2px rgba(233,189,102,.85),0 0 34px rgba(233,189,102,.14)}
-.vd-flag{position:absolute;top:-10px;left:16px;z-index:5;display:none;padding:5px 11px;border-radius:99px;font:800 .66rem/1 var(--mono);letter-spacing:.14em;
- text-transform:uppercase;color:#1d1400;background:linear-gradient(180deg,#f6d48c,var(--gold));box-shadow:0 6px 16px rgba(0,0,0,.4)}
-.vd-card.next .vd-flag{display:block}
-.vd-tag{display:flex;align-items:center;gap:8px;margin:14px 0 0;font:700 .68rem/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
-.vd-tag .vd-no{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:.72rem;letter-spacing:0;color:#fff;background:rgba(124,197,212,.16);
- box-shadow:inset 0 0 0 1px rgba(124,197,212,.5)}
-.vd-tag .vd-d{margin-left:auto;color:var(--gold)}
-.wv .vd-card h3{margin:8px 0 0;font-size:1.13rem;line-height:1.28;letter-spacing:-.01em}
-.vd-l{flex:1;margin:6px 0 0;font-size:.9rem;line-height:1.5;color:var(--soft)}
-.vd-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px}
-.vd-act .mini{margin-top:0}
-.vd-more{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:.86rem;font-weight:700;color:var(--soft);text-decoration:none}
-.vd-more:hover{color:#fff}
-.vd-more .ic{width:15px;height:15px;color:var(--teal)}
-.vd-dl{margin:6px 0 0}
-.vd-done{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:800;color:#c9ff4d}
-.vd-done[hidden]{display:none}
-.vd-done .ic{width:16px;height:16px}
-.vd-card.seen .pl-scr img{filter:saturate(.75) brightness(.86)}
-@media (max-width:420px){.vd-stats b{font-size:1.4rem}.vd-hero{padding:18px 14px}}
-@media (min-width:760px){.vd-hero{padding:28px 30px}.vd-grid{gap:18px}.vd-card{padding:16px 16px 18px}}
 """
 
 SEEK = """(function(){var d=document,m=d.querySelector('#v-main .vplay');if(!m)return;
@@ -405,9 +337,11 @@ def write_all(B):
 
     # the video dashboard: its design, words and script are in dash.py (MTG, 23 Dec 2026)
     import dash
-    body, dock, dv, dash_js, dorder = dash.build(B, _sys.modules[__name__], dict(cover_img=cover_img, lite_of=lite_of, R=R, NT=NT, join=join))
+    global H                                          # the page's parts, for downloads.py
+    H = dict(cover_img=cover_img, lite_of=lite_of, head=head, tail=tail, foot=foot, sheet=sheet, join=join, R=R, L=L, NT=NT, tribe=tribe, parity=parity)
+    body, dock, dv, dash_js, dorder = dash.build(B, _sys.modules[__name__], H)
     cards_n = len(dorder)
-    dcss = '<style>' + B.re.sub(r'\s*\n\s*', '', B.re.sub(r'/\*.*?\*/', '', dash.CSS, flags=B.re.S)) + '</style>\n</head>'
+    dcss = '<style>' + dash.squeeze(B, dash.CSS) + '</style>\n</head>'
     hl = 'Parity Arbitrage Videos: Every Tutorial And Explainer In One Place'
     hst = 'Parity Arbitrage Videos: Every Tutorial And Explainer'
     hsd = (f'All {cards_n} Parity Arbitrage videos in one place: how it works, prediction markets explained, the 2FA, deposit and proof of payment '

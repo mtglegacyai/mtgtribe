@@ -132,6 +132,15 @@ body{padding-bottom:calc(var(--foot) + env(safe-area-inset-bottom,0px) + 26px)}
 @media print{.dock{display:none}}
 """
 
+# the bottom bar lights up the section on screen, the sky rests while a video plays or the page scrolls (the downloads page uses it too)
+NAV = """function busy(){h.classList.toggle('vid-on',A.call(d.querySelectorAll('video')).some(function(v){return !v.paused&&!v.ended}))}
+['play','playing','pause','ended','emptied'].forEach(function(t){d.addEventListener(t,function(e){if(e.target.tagName==='VIDEO')busy()},true)});
+var tabs=A.call(d.querySelectorAll('.dock a[data-k]')),t=0,last=0;
+function spot(){t=0;var y=w.pageYOffset||0,k='';tabs.forEach(function(a){var s=d.getElementById(a.getAttribute('data-k')),r=s.getBoundingClientRect();if(r.top<=innerHeight*.45&&r.bottom>innerHeight*.2)k=a.getAttribute('data-k')});
+tabs.forEach(function(a){var on=a.getAttribute('data-k')===k;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+h.classList.toggle('scrolled',y>8)}
+w.addEventListener('scroll',function(){h.classList.add('scrl');clearTimeout(last);last=setTimeout(function(){h.classList.remove('scrl')},160);if(!t){t=1;requestAnimationFrame(spot)}},{passive:true});w.addEventListener('resize',spot);"""
+
 JS = """(function(){var d=document,w=window,h=d.documentElement,K='parity-videos-watched',W={},cur=null;try{W=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
 var A=[].slice,T=__T__,items=A.call(d.querySelectorAll('[data-k][data-i]')),cont=d.getElementById('cont'),go=d.getElementById('vgo'),gt=d.getElementById('vgo-t');
 function save(){try{localStorage.setItem(K,JSON.stringify(W))}catch(e){}}
@@ -147,22 +156,21 @@ if(c){var r=c.getBoundingClientRect();scrollBy(0,r.top+r.height/2-innerHeight/2)
 function mark(e){var v=e.target;if(!cur||!v||v.tagName!=='VIDEO')return;if(e.type==='ended'||(v.duration&&v.currentTime/v.duration>.9)){if(!W[cur]){W[cur]=1;save();paint()}}}
 d.addEventListener('timeupdate',mark,true);d.addEventListener('ended',mark,true);
 d.getElementById('vreset').addEventListener('click',function(){W={};save();paint();var m=d.getElementById('h-dash');m.setAttribute('tabindex','-1');m.focus({preventScroll:true})});
-function busy(){h.classList.toggle('vid-on',A.call(d.querySelectorAll('video')).some(function(v){return !v.paused&&!v.ended}))}
-['play','playing','pause','ended','emptied'].forEach(function(t){d.addEventListener(t,function(e){if(e.target.tagName==='VIDEO')busy()},true)});
-var tabs=A.call(d.querySelectorAll('.dock a[data-k]')),t=0,last=0;
-function spot(){t=0;var y=w.pageYOffset||0,k='';tabs.forEach(function(a){var s=d.getElementById(a.getAttribute('data-k')),r=s.getBoundingClientRect();if(r.top<=innerHeight*.45&&r.bottom>innerHeight*.2)k=a.getAttribute('data-k')});
-tabs.forEach(function(a){var on=a.getAttribute('data-k')===k;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
-h.classList.toggle('scrolled',y>8)}
-w.addEventListener('scroll',function(){h.classList.add('scrl');clearTimeout(last);last=setTimeout(function(){h.classList.remove('scrl')},160);if(!t){t=1;requestAnimationFrame(spot)}},{passive:true});w.addEventListener('resize',spot);
+__NAV__
 paint();spot()})();"""
+
+
+# a phone with a check: the tutorials
+PHONE = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="m9.4 12.2 1.9 1.9 3.5-3.9"/></svg>'
+
+def squeeze(B, css): return B.re.sub(r'\s*\n\s*', '', B.re.sub(r'/\*.*?\*/', '', css, flags=B.re.S))
 
 
 def build(B, W, H):
     """H: the helpers of watch.write_all. Returns (body, window.MTGV entries, script, the order of the videos, minutes)."""
     esc, ic, a = B.esc, B.ic, B.a
     nh = lambda s: s.get('nh') or esc(s['name'])
-    ph = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="m9.4 12.2 1.9 1.9 3.5-3.9"/></svg>'
-    sic = lambda s: ph if s['c'] == 'tu' else ic(s['icon'])
+    sic = lambda s: PHONE if s['c'] == 'tu' else ic(s['icon'])
     order = [k for s in SECTIONS for k in s['keys']]
     assert sorted(order) == sorted(W.SLUG), 'every video on the dashboard, once'
     mins = lambda ks: round(sum(B.VIDEOS[k]['sec'] for k in ks) / 60)
@@ -220,5 +228,5 @@ def build(B, W, H):
             f'<a class="go" {H["R"]} aria-label="Join Parity: opens Parity\'s sign-up page in a new tab"><span class="disc">{ic("userplus")}</span><span>Join</span></a>'
             f'<a href="#{t["id"]}" data-k="{t["id"]}">{sic(t)}<span>{t["tab"]}</span></a>'
             f'<a href="/parity/downloads/">{ic("download")}<span>Download</span></a></nav>')
-    js = JS.replace('__T__', json.dumps({k: [W.CARD[k][0], B.VIDEOS[k]['d'], B.VIDEOS[k]['o']] for k in order}, separators=(',', ':')))
+    js = JS.replace('__NAV__', NAV).replace('__T__', json.dumps({k: [W.CARD[k][0], B.VIDEOS[k]['d'], B.VIDEOS[k]['o']] for k in order}, separators=(',', ':')))
     return hero + secs[0] + hand + secs[1] + H['join'] + links, dock, dv, js, order

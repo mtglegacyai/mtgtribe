@@ -475,7 +475,6 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   length, one line, Watch (plays right there: the pop-up phone; the wide explainer in its own laptop, in place) and Key Moments & Transcript (its own page). A video
   watched to 90% or the end is ticked Watched and the next one is marked Up Next. One column on every screen since 21 Dec 2026 (see "One column on every screen" below; it was three columns for an hour). The menu's first tile is now "Watch
   The Videos" and opens it; **client copies keep "Watch The Video" playing the explainer** (`copykit.base()`), since the dashboard is MTG's own.
-  A new video goes into `GROUPS` and `CARD` too (an assert stops the build if a video is missing).
   **Second design (MTG, 23 Dec 2026: "much more easier to see video 1, 2, 3, 4, 5 ... the top section that lists all the explainer videos, and then the
   second section with the big title, will list the step-by-step tutorial videos ... easy to navigate between the sections, between the videos, and up and
   down"; he saw the private preview first, then "Put the new video dashboard live": live since 23 Dec 2026):** `parity/_build/dash.py` (sections, words, styles, script; watch.py calls it). Two doors at the top
@@ -483,7 +482,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   builders") and **Step-By-Step Tutorials** (gold, Step 1 to 3). The first video of each section in the big laptop, the rest as rows: number, a small laptop with its
   own picture, title, length; the whole row plays it. The main page's bottom bar (Parity, Explainers, Join, Tutorials, Download) and its globe. A new
   video: its key in `SECTIONS`, a line in `SHORT`, a picture in `SCENES` (`python3 tools/parity/covers.py small`, pieces in `tools/parity/dash-art/`), and
-  still `GROUPS` and `CARD` for the downloads page.
+  its title in `CARD` (watch.py) and its files in `DL` (downloads.py).
 - **The downloads page, mtgtribe.com/parity/downloads (MTG, 21 Dec 2026: "create and design a downloads page that will allow the downloading of all the
   videos and also the PDF presentation slides that I will upload once they become available ... my visitors, my clients ... Even myself, when I want to
   download some of the videos and post them on my socials"; asked which videos: "Parity videos only"):** `parity/_build/downloads.py`, built by build.py
@@ -501,6 +500,13 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   Its social preview: `python3 tools/parity/covers.py watch downloads` (`ART['downloads']` in watch.py).
   **Live since 21 Dec 2026**, published together with the audit below, whose standards it follows: its Download button is the site's one gold
   button (`.cta`, with the file's size on it), its title tag and description tag are the short ones (`st`, `sd` in downloads.py), the search data is last.
+  **Second design, the dashboard's (MTG, 23 Dec 2026: "I really like the dashboard you created for me for the other videos, and I want you to do the same
+  thing for the downloads page videos as well, and publish"; live the same day):** `downloads.py` now takes its sections, order, numbers, one line per video,
+  pictures and styles from `dash.py`, so the two pages always match (change them there). Two doors and a slim Presentation Slides card at the top, Explainer Videos 1 to 7, Step-By-Step
+  Tutorials Step 1 to 3, Presentation Slides, Where Did My Video Go?, the Join card, the bottom bar (its last button is Watch). Every video: tap the picture to
+  watch it right there, one filled **Download** button (Full HD and its size) and one outlined **Smaller File** button; a downloaded video gets a tick, kept in the
+  visitor's browser only (`parity-videos-downloaded`). `GROUPS` is gone from watch.py. Found on the way and fixed for every site page that loads it:
+  `/assets/video-return.js` pulled the page back to the video for 3 seconds after its end even when the visitor had tapped a link or Up and Down.
 - **One column on every screen (MTG, 21 Dec 2026: "I want my parity website to look the same across all the devices and screen sizes ... it must
   read from top to bottom, no left and right arrangement on bigger screens ... example: heading or paragraph on the left and video on the right, no, I
   want a top to bottom layout, just like on the mobile phone, across all devices, screen sizes, and operating systems ... clean, fresh, elegant,

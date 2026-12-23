@@ -130,7 +130,7 @@ const soLine = (s) => `<p class="shl"><span>Shares outstanding</span> <b>${soNow
    so a new high or low shows the moment it happens. Companies that changed business count from the change (s.era); the older record
    of the same listing (s.all) came from the earlier business and is shown as a note. */
 /* a researched price in the share's own money, with thousands separators (old records can run to $24,480) */
-const pxR = (s, v) => (['USD', 'HKD', 'CAD'].includes(s.cur) && v >= 1000 ? SYM[s.cur] + v.toLocaleString('en-US', { maximumFractionDigits: v >= 10000 ? 0 : 2 }) : px(s, v));
+const pxR = (s, v) => (['USD', 'HKD', 'CAD'].includes(s.cur) && v >= 1000 ? SYM[s.cur] + v.toLocaleString('en-US', { minimumFractionDigits: v >= 10000 ? 0 : 2, maximumFractionDigits: v >= 10000 ? 0 : 2 }) : px(s, v));
 const dOf = (d) => (!d ? '' : d.length === 7 ? mShort(d + '-01') : d.length === 4 ? d : dLong(d));
 const yOf = (d) => (d ? d.slice(0, 4) : '');
 const farTxt = (p, ref) => { const v = Math.abs((p / ref - 1) * 100); return v >= 99.5 && p < ref ? 'over 99%' : (v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(v < 10 ? 1 : 0)) + '%'; };
@@ -389,7 +389,7 @@ function screener() {
 }
 function athAtlCell(s) {
   const a = athOf(s), l = atlOf(s);
-  return `${a ? `<small class="mu">ATH</small> <b>${pxR(s, a.v)}</b> <small class="${a.isNew ? 'up' : 'mu'}">${a.isNew ? 'new' : '−' + farTxt(a.p, a.v)}</small>` : '<small class="mu">ATH n/a</small>'}<br>${l ? `<small class="mu">ATL</small> <b>${pxR(s, l.v)}</b> <small class="${l.isNew ? 'dn' : 'mu'}">${l.isNew ? 'new' : '+' + farTxt(l.p, l.v)}</small>` : '<small class="mu">ATL n/a</small>'}`;
+  return `${a ? `<small class="mu">ATH</small> <b>${pxR(s, a.v)}</b> <small class="${a.isNew ? 'up' : 'mu'}">${a.isNew ? 'new' : ('−' + farTxt(a.p, a.v)).replace('−over ', 'over −')}</small>` : '<small class="mu">ATH n/a</small>'}<br>${l ? `<small class="mu">ATL</small> <b>${pxR(s, l.v)}</b> <small class="${l.isNew ? 'dn' : 'mu'}">${l.isNew ? 'new' : '+' + farTxt(l.p, l.v)}</small>` : '<small class="mu">ATL n/a</small>'}`;
 }
 function chipsInit() {
   const g = [['all', 'All']].concat(Object.entries(D.groups).map(([k, v]) => [k, v.n]));
@@ -420,7 +420,7 @@ function tokenized() {
   $('#catable').innerHTML = `<h2>All official contracts (BNB Chain)</h2><p class="cap">Tap an address to copy it. Each one was checked on the blockchain: it belongs to Binance's official bStocks family. Tokens with the same name made by others exist, so paste the address in your wallet rather than searching by name.</p><div class="calist">${ts.map((s) => `<div><b>${esc(s.tok.t)}<small>${esc(s.n)}</small></b>${caBtn(s.tok.ca)}<div class="gl">${out('https://bscscan.com/token/' + s.tok.ca, 'BscScan')}</div></div>`).join('')}</div>`;
   el.innerHTML = tokOrder().map((s) => { const k = tokNow(s), sl = live(s.y);
     return `<div class="card"><h2>${esc(s.n)}: ${esc(s.tok.t)} on ${esc(s.tok.on)}</h2><div class="rkl">${rkBadge(s)}</div><p class="cap">${esc(s.focus || s.what)}</p><div class="ext" style="margin-bottom:12px">${extTiles(s)}</div>
-<div class="tw"><div><small>The real share, ${esc(s.t)} (${esc(s.x)})</small><div class="pz">${money(price(s), S.ccy, 2)}</div>${pctPill(day(s))} <small style="display:inline">${sl ? 'last trade ' + new Date(sl.t * 1000).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }) : 'research price'}</small></div>
+<div class="tkw"><div><small>The real share, ${esc(s.t)} (${esc(s.x)})</small><div class="pz">${money(price(s), S.ccy, 2)}</div>${pctPill(day(s))} <small style="display:inline">${sl ? 'last trade ' + new Date(sl.t * 1000).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }) : 'research price'}</small></div>
 <div class="gap"><span>Token vs share<b>${s.tok.y ? gapTxt(k.gap) : 'on Binance'}</b>1 token = 1 share</span></div>
 <div class="tk"><small>The token, ${esc(s.tok.t)} (${esc(s.tok.on)}, 24/7)</small>${s.tok.y ? `<div class="pz">${k.p == null ? 'n/a' : money(k.p, S.ccy, 2)}</div>${pctPill(k.ch)} <small style="display:inline">on ${esc(s.tok.on)} since ${esc(s.tok.since)}</small>` : `<div class="pz" style="font-size:22px">Price on ${esc(s.tok.on)}</div><small>No reliable live feed for this token: check its price on ${esc(s.tok.on)}. 1 token follows 1 share.</small>`}</div></div>
 <div class="kv"><div><span>Market value, live</span><b>${big(mcUSD(s))}</b></div>${s.ipo ? `<div><span>Vs $${s.ipo} IPO price</span><b>${sign((price(s) / s.ipo - 1) * 100)}%</b></div>` : `<div><span>Vs $${s.hi52.toLocaleString('en-US', { minimumFractionDigits: s.hi52 % 1 ? 2 : 0, maximumFractionDigits: 2 })} 52-week high</span><b>${sign((price(s) / s.hi52 - 1) * 100)}%</b></div>`}${s.cash ? `<div><span>${s.debtUsd === undefined ? 'Cash' : 'Cash and debt'}</span><b>${esc(s.cashShort || s.cash)} cash${s.debtUsd > 0 ? ', ' + big(s.debtUsd) + ' debt' : s.debtUsd === 0 ? ', no borrowing' : ''}</b></div>` : ''}<div><span>Since 11 Dec</span>${pctTxt(since(s))}</div>${s.coin ? `<div><span>Its ${s.held >= 1e6 ? (s.held / 1e6).toFixed(2) + 'm' : (s.held / 1e3).toFixed(1) + 'k'} ${esc(s.coin)}, live</span><b>${big(coinUSD(s))}</b></div><div><span>mNAV (value ÷ coins)</span><b>${esc(metric(s).h)}</b></div>` : ''}<div class="w"><span>${s.coin ? 'Latest holdings' : 'Latest results'}</span><b>${esc(s.res)}</b></div></div>

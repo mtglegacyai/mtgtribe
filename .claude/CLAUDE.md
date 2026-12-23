@@ -478,7 +478,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   A new video goes into `GROUPS` and `CARD` too (an assert stops the build if a video is missing).
   **Second design (MTG, 23 Dec 2026: "much more easier to see video 1, 2, 3, 4, 5 ... the top section that lists all the explainer videos, and then the
   second section with the big title, will list the step-by-step tutorial videos ... easy to navigate between the sections, between the videos, and up and
-  down"; private preview first, live only after his OK):** `parity/_build/dash.py` (sections, words, styles, script; watch.py calls it). Two doors at the top
+  down"; he saw the private preview first, then "Put the new video dashboard live": live since 23 Dec 2026):** `parity/_build/dash.py` (sections, words, styles, script; watch.py calls it). Two doors at the top
   (one per section, with their count and what was watched), then two big-title panels: **Explainer Videos** (teal, 1 to 7, the compensation plan last, "Optional, for
   builders") and **Step-By-Step Tutorials** (gold, Step 1 to 3). The first video of each section in the big laptop, the rest as rows: number, a small laptop with its
   own picture, title, length; the whole row plays it. The main page's bottom bar (Parity, Explainers, Join, Tutorials, Download) and its globe. A new

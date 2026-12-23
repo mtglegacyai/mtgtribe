@@ -11,6 +11,7 @@ gold Join button, the other videos, and a VideoObject as the page's main entity.
 The covers and social previews are drawn by tools/parity/covers.py watch (it reads ART below). Built by build.py (write_all), never by hand.
 These pages are MTG's own: the standalone copies for other builders do not get them. No em or en dashes."""
 import html, json, os
+import sys as _sys
 
 SLUG = {'explainer': 'parity-arbitrage-explained', 'predict': 'what-is-a-prediction-market', 'game': 'everybody-sees-the-game',
         'diff': 'is-parity-arbitrage-crypto-trading', 'whynow': 'founder-ceo-jd-osorio', 'week': 'how-to-start-parity-arbitrage', 'plan': 'compensation-plan',
@@ -111,6 +112,9 @@ ART = {
              sub='Understand Parity, then every step: 2FA, a real $1,000 deposit, your proof of payment.',
              fan=['what-is-a-prediction-market-parity-arbitrage-poster.webp', 'how-to-deposit-on-parity-arbitrage-from-binance-poster.webp', 'parity-arbitrage-why-now-founder-ceo-jd-osorio-poster.webp']),
 }
+# the dashboard's small pictures (python3 tools/parity/covers.py small): 400 wide covers for the rows, 171 wide phone screens for the two doors
+THUMBS = {k: f'dash-{s}-400.webp' for k, s in SLUG.items()}
+FANS = {k: f'dash-{s}-171.webp' for k, s in SLUG.items()}
 for k, s in SLUG.items():
     ART[k].update(url='mtgtribe.com/parity/videos/' + s, og_file='og-parity-video-' + s + '.jpg')
 ART['hub'].update(url='mtgtribe.com/parity/videos', og_file='og-parity-videos.jpg')
@@ -399,66 +403,11 @@ def write_all(B):
                        + f'<video:duration>{v["sec"]}</video:duration><video:publication_date>{v.get("up", B.UPLOADED)}</video:publication_date><video:family_friendly>yes</video:family_friendly>'
                        + ''.join(f'<video:tag>{x(t)}</video:tag>' for t in v['tags']) + '</video:video></url>')
 
-    # the video dashboard (MTG, 21 Dec 2026): every video plays right here; GROUPS says the order, CARD the words
-    def vbtn(k, cls, inner, label):
-        return f'<button type="button" class="{cls}" data-play="{k}" aria-label="{esc(label)}">{inner}</button>'
-    dv, cards_n, secs = {}, 0, 0
-    groups = []
-    for gi, (gk, gid, gname, gline, keys) in enumerate(GROUPS):
-        cards = []
-        for k in keys:
-            v = B.VIDEOS[k]; title, line, tag = CARD[k]; cards_n += 1; secs += v['sec']
-            im, c1280 = cover_img(k, '(max-width:760px) 92vw, 690px', cards_n <= 2, f'{title}: the video cover')
-            if v['o'] == 'v': dv[k] = {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': 'v', 's': B.med(v['file']), 'h': B.med(v['hd']), 'p': a(B.poster(v)), **lite_of(v)}
-            else: dv[k] = {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': 'h', 's': B.med(v['file']), 'h': B.med(v['hd']), 'p': a(c1280), **lite_of(v)}
-            if v['o'] == 'v':       # a vertical video: its cover opens the pop-up phone (MTG, 17 Nov 2026)
-                play = vbtn(k, 'vplay pulse', f'<span class="pbtn">{ic("pf")}</span>', f'Play: {title} ({v["d"]})')
-                watch = vbtn(k, 'mini', f'{ic("pf")}Watch ({v["d"]})', f'Watch {title} ({v["d"]})')
-            else:                   # a wide video plays in its own laptop, in place; its Watch button presses that cover
-                play = (f'<button type="button" class="vplay pulse" data-code="{k}" data-src="{B.med(v["file"])}" data-src-hd="{B.med(v["hd"])}"{B.lite_attr(v["file"])} '
-                        f'aria-label="{esc("Play: " + title + " (" + v["d"] + ")")}"><span class="pbtn">{ic("pf")}</span></button>')
-                watch = (f'<button type="button" class="mini" data-start="{k}" aria-label="{esc("Watch " + title + " (" + v["d"] + ")")}">'
-                         f'{ic("pf")}Watch ({v["d"]})</button>')
-            cards.append(f'<li class="vd-card" data-k="{k}"><span class="vd-flag" aria-hidden="true">Up Next</span>'
-                         f'<div class="pl pl-h"><div class="pl-dev">{B.bar(v["bar"], v["d"])}<div class="pl-scr">{im}{play}</div></div><i class="pl-deck" aria-hidden="true"><i></i></i></div>'
-                         f'<p class="vd-tag"><span class="vd-no">{cards_n}</span>{esc(tag)}<span class="vd-d">{v["d"]}</span></p>'
-                         f'<h3>{esc(title)}</h3><p class="vd-l">{esc(line)}</p>'
-                         f'<div class="vd-act">' + watch
-                         + f'<a class="vd-more" href="/parity/videos/{SLUG[k]}/">Key Moments &amp; Transcript{ic("arrow")}</a>'
-                         f'<span class="vd-done" hidden>{ic("check")}Watched</span></div></li>')
-        groups.append(f'<section class="vd-grp" data-g="{gk}" id="{gid}" aria-labelledby="h-{gid}"><div class="vd-gh"><span class="n" aria-hidden="true">0{gi + 1}</span>'
-                      f'<div><h2 id="h-{gid}">{esc(gname)}</h2><p>{esc(gline)}</p></div></div><ol class="vd-grid">' + ''.join(cards) + '</ol></section>')
-    mins = round(secs / 60)
-    tabs = (f'<nav class="vd-tabs" aria-label="Show the videos"><button type="button" data-f="all" aria-pressed="true">All Videos <i>{cards_n}</i></button>'
-            + ''.join(f'<button type="button" data-f="{gk}" aria-pressed="false">{esc(gname)} <i>{len(keys)}</i></button>' for gk, gid, gname, gline, keys in GROUPS) + '</nav>')
-    first = GROUPS[0][4][0]
-    hero = (f'<section class="vd-hero" aria-labelledby="h-dash"><p class="eb"><span>&#9654;</span>Video Dashboard</p>'
-            f'<h1 id="h-dash">Parity Arbitrage Videos</h1>'
-            f'<p class="wl">Everything you need, in short videos: understand Parity first, then every step to get started, shown tap by tap. Tap any video to watch it right here.</p>'
-            f'<ul class="vd-stats"><li><b>{cards_n}</b><span>Videos</span></li><li><b>{mins}</b><span>Minutes In All</span></li>'
-            f'<li><b>{len(GROUPS[1][4])}</b><span>Step By Step</span></li></ul>'
-            f'<div class="vd-prog" id="vd-prog" hidden><p class="vd-pt"><span><b id="vd-n">0</b> of {cards_n} videos watched</span>'
-            f'<button type="button" class="vd-reset" id="vd-reset" hidden>Start over</button></p><div class="vd-bar" aria-hidden="true"><i id="vd-bar"></i></div>'
-            f'<button type="button" class="mini" id="vd-go" {"data-start" if B.VIDEOS[first]["o"] == "h" else "data-play"}="{first}">{ic("pf")}<span id="vd-go-t">Start Here: {esc(CARD[first][0])} ({B.VIDEOS[first]["d"]})</span></button></div>'
-            f'<p class="vd-dl"><a class="vd-more" href="/parity/downloads/">{ic("download")}Download The Videos{ic("arrow")}</a></p></section>')
-    dash_js = ("(function(){var d=document,K='parity-videos-watched',W={},cur=null;try{W=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}"
-               "var cards=[].slice.call(d.querySelectorAll('.vd-card')),T=" + json.dumps({k: [CARD[k][0], B.VIDEOS[k]['d'], B.VIDEOS[k]['o']] for k in SLUG}) + ";"
-               "var prog=d.getElementById('vd-prog'),go=d.getElementById('vd-go'),gt=d.getElementById('vd-go-t'),rs=d.getElementById('vd-reset');"
-               "function save(){try{localStorage.setItem(K,JSON.stringify(W))}catch(e){}}"
-               "function paint(){var n=0,nx=null;cards.forEach(function(c){var k=c.getAttribute('data-k'),w=!!W[k];if(w)n++;c.classList.toggle('seen',w);"
-               "c.querySelector('.vd-done').hidden=!w;c.classList.remove('next');if(!w&&!nx)nx=c});if(nx&&n)nx.classList.add('next');"
-               "d.getElementById('vd-n').textContent=n;d.getElementById('vd-bar').style.setProperty('--p',Math.round(n/cards.length*100)+'%');rs.hidden=!n;"
-               "var k=nx?nx.getAttribute('data-k'):cards[0].getAttribute('data-k');go.removeAttribute(T[k][2]==='h'?'data-play':'data-start');go.setAttribute(T[k][2]==='h'?'data-start':'data-play',k);"
-               "gt.textContent=(nx?(n?'Up Next: ':'Start Here: '):'All watched. Watch again: ')+T[k][0]+' ('+T[k][1]+')'}"
-               "d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-play],[data-start],.vplay[data-code]');if(b)cur=b.getAttribute('data-play')||b.getAttribute('data-start')||b.getAttribute('data-code')},true);"
-               "d.addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('[data-start]');if(!s)return;var c=d.querySelector('.vd-card[data-k=\"'+s.getAttribute('data-start')+'\"] .vplay');"
-               "if(c){if(s.id==='vd-go'){var r=c.getBoundingClientRect();scrollBy(0,r.top+r.height/2-innerHeight/2)}c.click()}});"
-               "function mark(e){var v=e.target;if(!cur||!v||v.tagName!=='VIDEO')return;if(e.type==='ended'||(v.duration&&v.currentTime/v.duration>.9)){if(!W[cur]){W[cur]=1;save();paint()}}}"
-               "d.addEventListener('timeupdate',mark,true);d.addEventListener('ended',mark,true);"
-               "rs.addEventListener('click',function(){W={};save();paint()});"
-               "var tabs=[].slice.call(d.querySelectorAll('.vd-tabs button'));tabs.forEach(function(t){t.addEventListener('click',function(){var f=t.getAttribute('data-f');"
-               "tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t?'true':'false')});[].forEach.call(d.querySelectorAll('.vd-grp'),function(g){g.hidden=f!=='all'&&g.getAttribute('data-g')!==f})})});"
-               "prog.hidden=false;paint()})();")
+    # the video dashboard: its design, words and script are in dash.py (MTG, 23 Dec 2026)
+    import dash
+    body, dock, dv, dash_js, dorder = dash.build(B, _sys.modules[__name__], dict(cover_img=cover_img, lite_of=lite_of, R=R, NT=NT, join=join))
+    cards_n = len(dorder)
+    dcss = '<style>' + B.re.sub(r'\s*\n\s*', '', B.re.sub(r'/\*.*?\*/', '', dash.CSS, flags=B.re.S)) + '</style>\n</head>'
     hl = 'Parity Arbitrage Videos: Every Tutorial And Explainer In One Place'
     hst = 'Parity Arbitrage Videos: Every Tutorial And Explainer'
     hsd = (f'All {cards_n} Parity Arbitrage videos in one place: how it works, prediction markets explained, the 2FA, deposit and proof of payment '
@@ -469,19 +418,18 @@ def write_all(B):
     hub_ld = [{'@type': 'CollectionPage', '@id': HUB + '#webpage', 'url': HUB, 'name': hl, 'description': hd, 'inLanguage': 'en', 'isPartOf': {'@id': B.SITE + '/#website'},
                'about': {'@id': B.URL + '#parity'}, 'breadcrumb': {'@id': HUB + '#breadcrumb'}, 'dateModified': B.MODIFIED,
                'mainEntity': {'@type': 'ItemList', 'numberOfItems': cards_n, 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': HUB + SLUG[k] + '/', 'name': PAGES[k]['h1']}
-                                                                                               for i, k in enumerate(k for g in GROUPS for k in g[4])]}},
+                                                                                               for i, k in enumerate(dorder)]}},
               {'@type': 'BreadcrumbList', '@id': HUB + '#breadcrumb', 'itemListElement': [
                   {'@type': 'ListItem', 'position': 1, 'name': 'MTG TRIBE', 'item': B.SITE + '/'},
                   {'@type': 'ListItem', 'position': 2, 'name': 'Parity Arbitrage', 'item': B.URL},
                   {'@type': 'ListItem', 'position': 3, 'name': 'Parity Arbitrage Videos', 'item': HUB}]},
               {'@type': 'WebSite', '@id': B.SITE + '/#website', 'url': B.SITE + '/', 'name': 'MTG TRIBE'}, tribe, parity]
+    # the video pages' head, with the app's bottom bar and the living sky of the main page
     out[''] = (head(hst, hsd, HUB, ART['hub']['og_file'], 'The Parity Arbitrage video dashboard: every tutorial and explainer', ogt=hl, ogd=hd)
-               + '<ol class="crumb"><li><a href="/">MTG TRIBE</a></li><li><a href="/parity/">Parity Arbitrage</a></li><li aria-current="page">Videos</li></ol>'
-               + hero + tabs + ''.join(groups) + join
-               + f'<a class="back" href="/parity/downloads/">{ic("download")}Download the videos to keep or share</a>'
-               + f'<a class="back" href="/parity/">{ic("arrow")}Back to the full Parity Arbitrage page</a>' + foot + sheet
+               .replace('</head>', dcss, 1).replace('<main id="main" class="wv">', '<div class="sky" aria-hidden="true"><canvas></canvas></div>\n<main id="main" class="wv vb mtgp">', 1)
+               + body + foot + dock + sheet
                + f'\n<script>window.MTGV={json.dumps(dv, separators=(",", ":"))};{B.SLOW_JS}</script>\n<script src="{a("/assets/tribe/mtg-player.js")}" defer></script>'
-               + f'\n<script>{dash_js}{B.UD_JS}</script>\n<script src="{a("/assets/video-return.js")}" defer></script>' + tail(hub_ld) + '\n</body>\n</html>\n')
+               + f'\n<script>{dash_js}{B.UD_JS}</script>\n<script>{B.minjs(open(os.path.join(B.HERE, "sky.js")).read())}</script>\n<script src="{a("/assets/video-return.js")}" defer></script>' + tail(hub_ld) + '\n</body>\n</html>\n')
     x = lambda s: html.escape(s, quote=False)
     entries.insert(0, f'<url><loc>{HUB}</loc><lastmod>{B.MODIFIED}</lastmod><image:image><image:loc>{B.SITE}/parity/img/{ART["hub"]["og_file"]}</image:loc>'
                       f'<image:title>Parity Arbitrage videos</image:title></image:image></url>')

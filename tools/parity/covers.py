@@ -268,6 +268,49 @@ def watch(only=None):
             if os.path.getsize(p) < 200 * 1024: break
         print(p, os.path.getsize(p) // 1024, 'KB')
 
+# The rows of the video dashboard (dash.py, 23 Dec 2026): a picture per video that the eye can tell apart at 118 pixels, two things from the video itself left
+# and right, the middle clear for the play button. The pieces in tools/parity/dash-art/ are cut from the videos.
+def _art(name): return 'file://' + os.path.join(REPO, 'tools', 'parity', 'dash-art', name + '.webp')
+def _pc(name, x, y, w, h): return f'<i class="pc" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background-image:url({_art(name)})"></i>'
+SCENES = {
+ 'predict': '<i class="em" style="left:52px;top:96px;font-size:230px">&#9748;</i><b class="yn y" style="top:88px">YES</b><b class="yn n" style="top:242px">NO</b>',
+ 'diff': _pc('ball', 14, 36, 330, 381) + _pc('tape', 455, 120, 345, 176),
+ 'game': f'<i class="full" style="background-image:url({_art("court")})"></i>',
+ 'whynow': '<i class="jdr" style="background-image:url(JDPHOTO)"></i><i class="bars">' + ''.join(f'<u style="height:{h}px"></u>' for h in (70, 96, 150, 205, 300)) + '</i>',
+ 'week': _pc('papi-letter', -6, 22, 304, 435) + _pc('invited', 452, 98, 350, 215),
+ 'plan': _pc('papi-wow', -14, 26, 355, 422) + _pc('team', 466, 58, 330, 330).replace('"pc"', '"pc rd"'),
+ 'deposit': '<i class="coin" style="left:58px">&#8366;</i><i class="dots"></i><i class="pm" style="left:528px">MARK</i>',
+ 'proof': '<i class="slip"><u></u><u></u><u class="s"></u><b>SENT</b></i><i class="okc">&#10003;</i>',
+}
+SCENE_CSS = """<style>
+.sc{position:relative;width:800px;height:450px;overflow:hidden;font-family:Manrope;background:radial-gradient(70% 90% at 50% 40%,#0d3448,#071d2b 78%)}
+.sc i,.sc b,.sc u{font-style:normal;text-decoration:none;position:absolute;display:block}
+.sc.predict{background:radial-gradient(80% 100% at 26% 40%,#25628f,#0a2336 75%)}.sc.deposit{background:radial-gradient(80% 100% at 24% 45%,#0f6b57,#06251f 78%)}.sc.proof{background:radial-gradient(80% 100% at 78% 45%,#5b4516,#1a1408 80%)}.sc.whynow{background:radial-gradient(80% 100% at 78% 60%,#4d3c18,#0b1a22 78%)}
+.pc{background-size:100% 100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 9%,#000 92%,transparent);-webkit-mask-composite:source-in}
+.pc.rd{-webkit-mask-image:radial-gradient(circle,#000 62%,transparent 69%);-webkit-mask-composite:add}
+.full{inset:0;background-size:cover;background-position:center}
+.yn{left:528px;width:226px;height:122px;border-radius:26px;display:grid!important;place-items:center;font-weight:800;font-size:76px;letter-spacing:.02em}
+.y{color:#04261a;background:linear-gradient(180deg,#7df5c6,#2fcf93)}.n{color:#3a0708;background:linear-gradient(180deg,#ffb0a8,#ff7b7b)}
+.jdr{left:36px;top:85px;width:280px;height:280px;border-radius:50%;background-size:cover;box-shadow:0 0 0 9px #e9bd66,0 24px 40px rgba(0,0,0,.5)}
+.bars{left:500px;bottom:70px;width:262px;height:310px;display:flex!important;align-items:flex-end;gap:13px}.bars u{position:static;flex:1;border-radius:9px 9px 3px 3px;background:linear-gradient(180deg,#ffe08a,#d2953a)}
+.coin{top:118px;width:214px;height:214px;border-radius:50%;display:grid!important;place-items:center;font-weight:800;font-size:138px;color:#fff;background:radial-gradient(circle at 34% 26%,#6fe3c2,#26a17b 62%);box-shadow:0 0 0 9px rgba(255,255,255,.22),0 24px 40px rgba(0,0,0,.5)}
+.dots{left:286px;top:221px;width:228px;height:8px;background:repeating-linear-gradient(90deg,#fff 0 16px,transparent 16px 34px);opacity:.75}
+.pm{top:118px;width:214px;height:214px;border-radius:50px;display:grid!important;place-items:center;background:#0b2430;box-shadow:0 0 0 7px #e9bd66,0 24px 40px rgba(0,0,0,.5)}.pm svg{width:138px;height:138px}
+.slip{left:62px;top:62px;width:220px;height:326px;border-radius:18px;background:#f6fbfd;transform:rotate(-6deg);box-shadow:0 26px 44px rgba(0,0,0,.55)}.slip u{left:26px;height:22px;border-radius:9px;background:#c4d3db}.slip u:nth-child(1){top:36px;width:120px;background:#0b2430}.slip u:nth-child(2){top:88px;width:168px}.slip u.s{top:126px;width:140px}.slip b{left:26px;right:26px;bottom:34px;height:76px;border-radius:16px;display:grid!important;place-items:center;font-size:38px;font-weight:800;color:#fff;background:#1f9d57}
+.okc{left:532px;top:118px;width:214px;height:214px;border-radius:50%;display:grid!important;place-items:center;font-weight:800;font-size:140px;color:#04261a;background:linear-gradient(180deg,#8df7cf,#2fcf93);box-shadow:0 24px 40px rgba(0,0,0,.5)}
+</style>"""
+
+def small():
+    """The video dashboard's small pictures (dash.py): the scenes above for its rows, and a 171 wide phone screen of the vertical videos on its two doors."""
+    sys.path.insert(0, os.path.join(REPO, 'parity', '_build'))
+    import watch as W, dash
+    for k, sc in SCENES.items():
+        im = shoot(SCENE_CSS + f'<div class="sc {k}">' + sc.replace('JDPHOTO', JD).replace('MARK', mark()) + '</div>', 800, 450, 1)
+        im.convert('RGB').resize((400, 225), Image.LANCZOS).save(os.path.join(IMG, W.THUMBS[k]), 'WEBP', quality=82, method=6)
+    for k in [k for s in dash.SECTIONS for k in s['fan']]:
+        im = Image.open(os.path.join(IMG, W.ART[k]['poster'])).convert('RGB')
+        im.resize((171, 304), Image.LANCZOS).save(os.path.join(IMG, W.FANS[k]), 'WEBP', quality=82, method=6)
+
 if __name__ == '__main__':
     os.makedirs(IMG, exist_ok=True)
     want = sys.argv[1:] or ['cover', 'poster', 'og']

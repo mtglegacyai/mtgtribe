@@ -463,6 +463,16 @@ button.cacode small{display:block;margin-top:4px;font:700 12px/1.3 var(--b, inhe
 
 /* ATH and ATL tiles, score badges and the ranking (20 Dec 2026), in the style of the coins page (/path-to-1) */
 .ext{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+/* X's to ATH (MTG, 23 Dec 2026), in the style of the X's to $1 on /path-to-1 */
+.xa{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:9px 13px;border-radius:14px;background:rgba(242,173,60,.08);border:1px solid var(--lg);min-width:0}
+.xa .n{flex:none;font:400 30px/1 var(--d);color:var(--hi)}
+.xa p{margin:0;font-size:13.5px;line-height:1.35;color:var(--body);min-width:0;overflow-wrap:anywhere}
+.xa.na .n,.xc.na{color:var(--muted)}.xa.na .n{font-size:22px}
+.xc{display:inline-block;text-align:right;font:400 22px/1 var(--d);color:var(--hi)}
+.xc small{display:block;font:700 11px/1.3 var(--b);color:var(--muted)}
+.xkey{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px 13px;border-radius:14px;background:rgba(242,173,60,.08);border:1px solid var(--lg);font-size:13.5px;line-height:1.45}
+.xkey b{flex:none;font:400 20px/1 var(--d);color:var(--hi);max-width:74px;text-align:center}
+.thp{display:block;color:var(--gold);font-weight:800;font-size:13px;padding:12px;white-space:nowrap}
 .xt{padding:9px 11px;border-radius:13px;background:rgba(255,255,255,.03);border:1.5px solid var(--gold);min-width:0}
 .xt .l{font-size:11.5px;font-weight:800;color:var(--hi)}
 .xt .v{font-weight:800;color:var(--ink);font-size:15.5px;overflow-wrap:anywhere}
@@ -479,7 +489,7 @@ button.cacode small{display:block;margin-top:4px;font:700 12px/1.3 var(--b, inhe
 .rank h2{margin-bottom:6px}
 .rksum{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .rkl2{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
-.rr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;grid-template-areas:"no nm rk" "no pq pq" "no ea ea";gap:4px 10px;align-items:center;width:100%;text-align:left;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--body);min-height:44px}
+.rr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;grid-template-areas:"no nm rk" "no pq xc" "no ea xc";gap:4px 10px;align-items:center;width:100%;text-align:left;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--body);min-height:44px}
 .rr:hover{border-color:var(--lg)}
 .rr .no{grid-area:no;font:400 20px/1 var(--d);color:var(--gold);text-align:center;align-self:start;padding-top:2px}
 .rr .nm{grid-area:nm;min-width:0}
@@ -487,9 +497,10 @@ button.cacode small{display:block;margin-top:4px;font:700 12px/1.3 var(--b, inhe
 .rr .nm small{font-size:12px;color:var(--muted)}
 .rr .rk{grid-area:rk}
 .rr .pq{grid-area:pq;display:flex;gap:8px;align-items:center;font-size:14px}
-.rr .ea{grid-area:ea;font-size:12.5px;color:var(--muted)}
+.rr .ea{grid-area:ea;display:flex;flex-wrap:wrap;gap:0 12px;font-size:12.5px;color:var(--muted)}
+.rr .xc{grid-area:xc;align-self:center}
 .rr .ea b{color:var(--body)}
-@media (min-width:860px){.rr{grid-template-columns:34px minmax(0,1.6fr) auto minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:"no nm rk pq ea"}}
+@media (min-width:860px){.rr{grid-template-columns:34px minmax(0,1.6fr) 74px minmax(0,1fr) minmax(0,1.3fr) 84px;grid-template-areas:"no nm rk pq ea xc"}}
 .how{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
 .how summary{cursor:pointer;font-weight:800;color:var(--gold);min-height:44px;display:flex;align-items:center}
 .how ul{padding-left:18px;margin:6px 0}

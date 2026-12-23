@@ -975,7 +975,7 @@
   }
  },
  "BTCS": {
-  "ath": null,
+  "ath": {"p": 8.92, "d": "2021-11-10", "b": "x", "src": "Stockscan", "u": "https://stockscan.io/stocks/BTCS/price-history"},
   "atl": {
    "p": 0.48,
    "d": "2026-12-16",
@@ -1003,7 +1003,7 @@
    "d": "2021-09-14",
    "w": "moved up to Nasdaq"
   },
-  "athNote": "Not confirmed: price sites mix BTCS up with bitcoin. The older split-adjusted record (2010 shell company) is not meaningful."
+  "athNote": "Counted since it moved to Nasdaq, from one price site, so treat it as approximate. In 2021 the company itself sold shares at $6.38 on average (its 10-K). Its older prices, from before Nasdaq, are not counted."
  },
  "FLD": {
   "ath": {

@@ -136,6 +136,16 @@ const yOf = (d) => (d ? d.slice(0, 4) : '');
 const farTxt = (p, ref) => { const v = Math.abs((p / ref - 1) * 100); return v >= 99.5 && p < ref ? 'over 99%' : (v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(v < 10 ? 1 : 0)) + '%'; };
 const athOf = (s) => { if (!s.ath) return null; const p = price(s); return { v: Math.max(s.ath.p, p), isNew: p > s.ath.p, p, r: s.ath }; };
 const atlOf = (s) => { if (!s.atl) return null; const p = price(s); return { v: Math.min(s.atl.p, p), isNew: p < s.atl.p, p, r: s.atl }; };
+/* X's to ATH (MTG, 23 Dec 2026: "if the stock all-time high is $50, but currently it's at $2, I want to know how many X's will it be for
+   it to get to its all-time high again"): ATH divided by the live price, both in the share's own money and both split-adjusted, like the
+   X's to $1 on /path-to-1. Null when the ATH is not confirmed: never show a guess. */
+const xAth = (s) => { const a = athOf(s); return a && a.p > 0 ? a.v / a.p : null; };
+const xTxt = (v) => (v >= 100 ? Math.round(v).toLocaleString('en-US') : v >= 1.1 || v === 1 ? v.toFixed(1) : v.toFixed(2)) + 'x';
+const xBox = (s) => { const x = xAth(s), a = athOf(s);   /* the strip on every card */
+  return x == null ? `<div class="xa na"><div class="n">n/a</div><p>X's to ATH: its ATH is <b>not confirmed yet</b>, so no multiple is shown.</p></div>`
+    : a.isNew || x === 1 ? `<div class="xa"><div class="n">1.0x</div><p><b>At its ATH now</b>, at ${px(s)}.</p></div>`
+    : `<div class="xa"><div class="n">${xTxt(x)}</div><p><b>X's to ATH:</b> from ${px(s)} now back to its ATH of ${pxR(s, a.v)}.</p></div>`; };
+const xCol = (s) => { const x = xAth(s); return x == null ? '<span class="xc na">n/a<small>to ATH</small></span>' : `<span class="xc">${xTxt(x)}<small>${x === 1 ? 'at ATH' : 'to ATH'}</small></span>`; };
 const fromAth = (s) => { const a = athOf(s); return a ? (a.p / a.v - 1) * 100 : null; };
 const BASIS = { c: 'close', i: 'intraday', m: 'monthly close', x: 'approximate' };   /* said on every tile: the chart's 52-week range uses intraday prices */
 function extTiles(s, full) {
@@ -144,7 +154,7 @@ function extTiles(s, full) {
   const line = (o, hi) => !o ? `<small class="mu">Not confirmed yet</small>` : `${pxR(s, o.v)}<small class="mu ext-s">${o.isNew ? `<b class="${hi ? 'up' : 'dn'}">New ${hi ? 'ATH' : 'ATL'} now</b>` : `${farTxt(o.p, o.v)} ${hi ? 'below' : 'above'} it now`} · ${o.isNew ? 'live price' : when(o.r)}</small>`;
   const src = (o) => (full && o && !o.isNew && o.r.u ? `<a class="ext-s" href="${esc(o.r.u)}" target="_blank" rel="noopener">${esc(o.r.src)}</a>` : '');
   const note = (n) => (full && n ? `<small class="ext-s mu">${esc(n)}</small>` : '');
-  return `<div class="xt"><div class="l">ATH · All-time high</div><div class="v">${line(a, true)}${src(a)}${note(s.athNote)}</div></div><div class="xt"><div class="l">ATL · All-time low</div><div class="v">${line(l, false)}${src(l)}${note(s.atlNote)}</div></div>`;
+  return `${xBox(s)}<div class="xt"><div class="l">ATH · All-time high</div><div class="v">${line(a, true)}${src(a)}${note(s.athNote)}</div></div><div class="xt"><div class="l">ATL · All-time low</div><div class="v">${line(l, false)}${src(l)}${note(s.atlNote)}</div></div>`;
 }
 function eraNote(s) {
   if (!s.era) return '';
@@ -354,7 +364,7 @@ function ranking() {
   const el = $('#ranklist'); if (!el) return;
   const all = D.stocks.slice().sort(byRank), rows = S.rkAll ? all : all.slice(0, 10);
   el.innerHTML = rows.map((s) => { const a = athOf(s), l = atlOf(s);
-    return `<li><button type="button" class="rr" data-s="${s.t}"><span class="no">${s.sc.n}</span><span class="nm"><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(D.groups[s.g].n)}</small></span><span class="rk ${TIER[s.sc.l]}" title="${esc(s.sc.l)}">${TEMO[s.sc.l]} <b>${s.sc.s}</b></span><span class="pq"><b>${px(s)}</b>${pctPill(day(s))}</span><span class="ea">${a ? (a.isNew ? '<b class="up">New ATH</b>' : `ATH <b>−${farTxt(a.p, a.v)}</b>`) : 'ATH n/a'} · ${l ? (l.isNew ? '<b class="dn">New ATL</b>' : `ATL <b>+${farTxt(l.p, l.v)}</b>`) : 'ATL n/a'}</span></button></li>`; }).join('');
+    return `<li><button type="button" class="rr" data-s="${s.t}"><span class="no">${s.sc.n}</span><span class="nm"><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(D.groups[s.g].n)}</small></span><span class="rk ${TIER[s.sc.l]}" title="${esc(s.sc.l)}">${TEMO[s.sc.l]} <b>${s.sc.s}</b></span><span class="pq"><b>${px(s)}</b>${pctPill(day(s))}</span><span class="ea"><span>${a ? (a.isNew ? '<b class="up">New ATH now</b>' : `ATH <b>${pxR(s, a.v)}</b>`) : 'ATH n/a'}</span> <span>${l ? (l.isNew ? '<b class="dn">New ATL now</b>' : `ATL <b>${pxR(s, l.v)}</b>`) : 'ATL n/a'}</span></span>${xCol(s)}</button></li>`; }).join('');
   const b = $('#rkmore'); b.textContent = S.rkAll ? 'Show the top 10 only' : `Show all ${all.length} stocks`; b.setAttribute('aria-expanded', String(S.rkAll));
   const cnt = {}; all.forEach((s) => { cnt[s.sc.l] = (cnt[s.sc.l] || 0) + 1; });
   $('#rksum').innerHTML = Object.keys(TIER).map((k) => `<span class="rk ${TIER[k]}">${TEMO[k]} ${esc(k)} <b>${cnt[k] || 0}</b></span>`).join('');
@@ -370,16 +380,16 @@ function divBar(n, v, mx, btc) {
 function screener() {
   const q = S.search.trim().toLowerCase();
   let rows = list().filter((s) => (S.grp === 'all' || (S.grp === 'tokenized' ? !!s.tok : s.g === S.grp)) && (!S.flt || s.flags.includes(S.flt)) && (!q || (s.n + ' ' + s.t + ' ' + s.y + ' ' + s.x + (s.tok ? ' ' + s.tok.t + ' ' + s.tok.n : '')).toLowerCase().includes(q)));
-  const key = { rk: (s) => (s.sc ? s.sc.n : 999), ath: (s) => fromAth(s) ?? 1e9, n: (s) => s.n.toLowerCase(), p: usdPx, ch: (s) => day(s) ?? -1e9, si: since, mc: mcUSD, sh: (s) => soG(s) ?? -1e9, m: (s) => metric(s).v ?? -1e9 }[S.sort];
+  const key = { rk: (s) => (s.sc ? s.sc.n : 999), ath: (s) => xAth(s) ?? (S.dir < 0 ? -1 : 1e9), n: (s) => s.n.toLowerCase(), p: usdPx, ch: (s) => day(s) ?? -1e9, si: since, mc: mcUSD, sh: (s) => soG(s) ?? -1e9, m: (s) => metric(s).v ?? -1e9 }[S.sort];
   rows.sort((a, b) => { const x = key(a), y = key(b); return (x > y ? 1 : x < y ? -1 : 0) * (S.sort === 'n' ? -S.dir : S.dir); });
   $('#count').textContent = `${rows.length} of ${list().length} companies` + (S.ok ? '' : ' (research prices)');
   document.querySelectorAll('#tbl th').forEach((th) => { const b = th.querySelector('button'); if (b && b.dataset.k === S.sort) th.setAttribute('aria-sort', (S.sort === 'n' ? -S.dir : S.dir) > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); });
-  $('#rows').innerHTML = rows.map((s) => { const m = metric(s); return `<tr data-s="${s.t}" tabindex="0"><td class="co"><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)} · ${esc(D.groups[s.g].n)}</small></td><td class="r">${rkBadge(s, true)}<br><small class="mu">#${s.sc ? s.sc.n : ''} ${s.sc ? esc(s.sc.l) : ''}</small></td><td class="r"><b>${px(s)}</b>${usdNote(s)}${isLive(s) ? '' : '<br><small class="mu">research</small>'}</td><td class="r">${pctPill(day(s))}</td><td class="r">${pctTxt(since(s))}${s.pxd ? `<br><small class="mu">since ${esc(s.pxd)}</small>` : ''}</td><td class="r"><b>${big(mcUSD(s))}</b></td><td class="r">${athAtlCell(s)}</td><td class="r"><b>${soNow(s)}</b>${soSince(s) ? `<br><small class="mu">${soSince(s)}</small>` : ''}</td><td class="km"><b>${esc(m.h)}</b><small>${esc(m.l)}</small></td><td>${tags(s)}</td></tr>`; }).join('') || '<tr><td colspan="10" class="mu">No company matches. Clear the search or the filters.</td></tr>';
+  $('#rows').innerHTML = rows.map((s) => { const m = metric(s); return `<tr data-s="${s.t}" tabindex="0"><td class="co"><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)} · ${esc(D.groups[s.g].n)}</small></td><td class="r">${rkBadge(s, true)}<br><small class="mu">#${s.sc ? s.sc.n : ''} ${s.sc ? esc(s.sc.l) : ''}</small></td><td class="r"><b>${px(s)}</b>${usdNote(s)}${isLive(s) ? '' : '<br><small class="mu">research</small>'}</td><td class="r">${xCol(s)}</td><td class="r">${athAtlCell(s)}</td><td class="r">${pctPill(day(s))}</td><td class="r">${pctTxt(since(s))}${s.pxd ? `<br><small class="mu">since ${esc(s.pxd)}</small>` : ''}</td><td class="r"><b>${big(mcUSD(s))}</b></td><td class="r"><b>${soNow(s)}</b>${soSince(s) ? `<br><small class="mu">${soSince(s)}</small>` : ''}</td><td class="km"><b>${esc(m.h)}</b><small>${esc(m.l)}</small></td><td>${tags(s)}</td></tr>`; }).join('') || '<tr><td colspan="11" class="mu">No company matches. Clear the search or the filters.</td></tr>';
   $('#mcards').innerHTML = rows.map((s) => { const m = metric(s); return `<button type="button" class="sc" data-s="${s.t}"><div class="t"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)}</small></span><span class="pr"><b>${px(s)}</b><br>${pctPill(day(s))}${usdNote(s)}</span></div><div class="rkl">${rkBadge(s)}</div><div class="st"><div><span>Market value</span><b>${big(mcUSD(s))}</b></div><div><span>Since ${esc(base(s))}</span>${pctTxt(since(s))}</div><div><span>${esc(m.l)}</span><b>${esc(m.h)}</b></div></div><div class="ext">${extTiles(s)}</div>${soLine(s)}<div>${tags(s)}</div></button>`; }).join('') || '<p class="cap">No company matches. Clear the search or the filters.</p>';
 }
 function athAtlCell(s) {
   const a = athOf(s), l = atlOf(s);
-  return `${a ? `<small class="mu">ATH</small> <b>${a.isNew ? '<span class="up">New</span>' : '−' + farTxt(a.p, a.v)}</b>` : '<small class="mu">ATH n/a</small>'}<br>${l ? `<small class="mu">ATL</small> <b>${l.isNew ? '<span class="dn">New</span>' : '+' + farTxt(l.p, l.v)}</b>` : '<small class="mu">ATL n/a</small>'}`;
+  return `${a ? `<small class="mu">ATH</small> <b>${pxR(s, a.v)}</b> <small class="${a.isNew ? 'up' : 'mu'}">${a.isNew ? 'new' : '−' + farTxt(a.p, a.v)}</small>` : '<small class="mu">ATH n/a</small>'}<br>${l ? `<small class="mu">ATL</small> <b>${pxR(s, l.v)}</b> <small class="${l.isNew ? 'dn' : 'mu'}">${l.isNew ? 'new' : '+' + farTxt(l.p, l.v)}</small>` : '<small class="mu">ATL n/a</small>'}`;
 }
 function chipsInit() {
   const g = [['all', 'All']].concat(Object.entries(D.groups).map(([k, v]) => [k, v.n]));
@@ -601,6 +611,9 @@ async function refresh(manual) {
     clearTimeout(tm);
     const ok = js.filter((j) => j && j.q);
     if (!ok.length) throw new Error('no prices');
+    /* on the day of a reverse split the feed keeps the last price from before it until the first new trade: put that price on the new
+       basis too (US open, 14:30 UTC), or the share would look r times too cheap next to its adjusted ATH, ATL and market value */
+    ok.forEach((j) => D.stocks.forEach((s) => { const l = j.q[s.y]; if (s.rsOn && l && typeof l.p === 'number' && l.t && l.t < Date.parse(s.rs.d + 'T14:30:00Z') / 1000) { l.p *= s.rs.r; if (l.pc) l.pc *= s.rs.r; } }));
     S.q = Object.assign({}, S.q, ...ok.map((j) => j.q)); S.asOf = new Date(ok[0].asOf || Date.now()); S.ok = true;
     setLive('on', 'Live · ' + S.asOf.toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
   } catch (e) {
@@ -640,7 +653,7 @@ document.addEventListener('click', (e) => {
   const st = e.target.closest('[data-s]'); if (st) { e.preventDefault(); openStock(st.dataset.s); return; }
   const g = e.target.closest('[data-g]'); if (g) { S.grp = g.dataset.g; chipsInit(); screener(); return; }
   const f = e.target.closest('[data-f]'); if (f) { S.flt = S.flt === f.dataset.f ? '' : f.dataset.f; chipsInit(); screener(); return; }
-  const k = e.target.closest('#tbl th button'); if (k) { const n = k.dataset.k; if (S.sort === n) S.dir = -S.dir; else { S.sort = n; S.dir = ['p', 'rk', 'ath'].includes(n) ? 1 : -1; } $('#sort').value = n === 'p' && S.dir < 0 ? 'pd' : ['rk', 'ath', 'p', 'mc', 'ch', 'si', 'sh', 'm', 'n'].includes(n) ? n : 'rk'; screener(); return; }
+  const k = e.target.closest('#tbl th button'); if (k) { const n = k.dataset.k; if (S.sort === n) S.dir = -S.dir; else { S.sort = n; S.dir = ['p', 'rk'].includes(n) ? 1 : -1; } $('#sort').value = n === 'p' && S.dir < 0 ? 'pd' : n === 'ath' && S.dir > 0 ? 'athl' : ['rk', 'ath', 'p', 'mc', 'ch', 'si', 'sh', 'm', 'n'].includes(n) ? n : 'rk'; screener(); return; }
   const c = e.target.closest('.ccy button'); if (c) { S.ccy = c.dataset.c; store.set('ccy', S.ccy); renderAll(); return; }
   const r = e.target.closest('#chartbox .rg button'); if (r) { S.range = r.dataset.r; $('#chartbox').querySelectorAll('.rg button').forEach((b) => b.setAttribute('aria-pressed', String(b === r))); loadChart(D.stocks.find((x) => x.t === S.open)); return; }
   const p = e.target.closest('#presets button'); if (p) { $('#amt').value = p.dataset.a; buy(); return; }
@@ -652,7 +665,7 @@ document.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr[data-s]')) { e.preventDefault(); openStock(e.target.dataset.s); }
 });
 $('#q').addEventListener('input', (e) => { S.search = e.target.value; screener(); });
-$('#sort').addEventListener('change', (e) => { const v = e.target.value; S.sort = v === 'pd' ? 'p' : v; S.dir = ['p', 'rk', 'ath'].includes(v) ? 1 : -1; screener(); });
+$('#sort').addEventListener('change', (e) => { const v = e.target.value; S.sort = v === 'pd' ? 'p' : v === 'athl' ? 'ath' : v; S.dir = ['p', 'rk', 'athl'].includes(v) ? 1 : -1; screener(); });
 ['#amt', '#lim', '#thr'].forEach((id) => $(id).addEventListener('input', buy));
 window.addEventListener('hashchange', route);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.asOf && Date.now() - S.asOf > 55000) refresh(); });
@@ -663,7 +676,7 @@ ro.observe(document.body);
 nav(); route();
 fetch('/cryptostocks/data.json?v=' + Date.now().toString().slice(0, 7), { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
   const today = new Date().toISOString().slice(0, 10);
-  d.stocks.forEach((s) => { if (s.rs && today >= s.rs.d) { const r = s.rs.r; s.px *= r; ['ath', 'atl'].forEach((k) => { if (s[k]) s[k].p *= r; }); if (s.hi52) s.hi52 *= r; if (s.ipo) s.ipo *= r; } });
+  d.stocks.forEach((s) => { if (s.rs && today >= s.rs.d) { const r = s.rs.r; s.rsOn = true; s.px *= r; ['ath', 'atl'].forEach((k) => { if (s[k]) s[k].p *= r; }); if (s.hi52) s.hi52 *= r; if (s.ipo) s.ipo *= r; } });
   D = d; nav(); chipsInit(); route(); renderAll(); refresh(); schedule();
   /* the highest weekly close in 5 years, so a new peak is remembered for every visitor (coins with a Yahoo chart) */
   D.coins.filter((c) => c.peak && !c.noLive && c.y && c.src !== 'Kraken').forEach((c) => fetch(`${API}/chart?s=${encodeURIComponent(c.y)}&r=5y`).then((r) => r.ok ? r.json() : null).then((j) => {

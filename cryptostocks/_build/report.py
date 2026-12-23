@@ -81,7 +81,7 @@ def pr(x, v):
     if c == "ZAR": return f"R{v/100:,.2f}"
     if c == "JPY": return f"¥{v:,.0f}"
     sym = {"USD": "$", "HKD": "HK$", "CAD": "C$"}[c]
-    return sym + (f"{v:,.0f}" if v >= 10000 else f"{v:,.2f}" if v >= 1 else f"{v:.4f}".rstrip("0"))
+    return sym + (f"{v:,.0f}" if v >= 10000 else f"{v:,.2f}" if v >= 1 else re.sub(r"(\.\d\d\d*?)0+$", r"\1", f"{v:.4f}"))
 def dd(d):
     if not d: return "date not confirmed"
     if len(d) == 7: return MON[int(d[5:])-1] + " " + d[:4]
@@ -100,15 +100,21 @@ RK = ["", "## Every stock ranked, with its ATH and ATL", "",
       "Every stock on the radar, from the strongest finances and potential at the top to the riskiest at the bottom. The Radar score "
       "gives up to 20 points each for money and debt, business results, size, new shares and catalysts, minus warning points (going concern "
       "warning, governance trouble, a share under $1, a recent reverse split, mining costs above the bitcoin price, costly preferred dividends, "
-      "trading near its ATL). ATH and ATL are all-time high and low share prices, adjusted for splits, mostly daily closes; for a company that "
+      "trading near its ATL). X's to ATH is the ATH divided by the research price: how many times the price would have to grow to reach its old high again. "
+      "It is arithmetic, not a forecast, and the dashboard shows it on the live price. ATH and ATL are all-time high and low share prices, adjusted for splits, mostly daily closes; for a company that "
       "changed business they count from the change. Research of 18 to 20 December 2026 (stocks added later carry their own dates), with every source on the dashboard. "
       "Research, not financial advice: a high score means stronger finances today, not that the price will rise.", "",
-      "| # | Company | Score | ATH | ATL | Cash minus debt | Profit or loss, 12 months |", "|---|---|---|---|---|---|---|"]
+      "| # | Company | Score | X's to ATH | Price used | ATH | ATL | Cash minus debt | Profit or loss, 12 months |", "|---|---|---|---|---|---|---|---|---|"]
+def xs(x):
+    if not x.get("ath"): return "n/a, ATH not confirmed"
+    v = max(1, x["ath"]["p"] / x["px"])
+    return (f"{v:,.0f}" if v >= 100 else f"{v:.1f}" if v >= 1.1 else f"{v:.2f}") + "x"
 for x in sorted(D["stocks"], key=cheap):
     f = x.get("fin") or {}
     net = f["cash"] - f["debt"] if f.get("cash") is not None and f.get("debt") is not None else None
     era = f" Counted from {dd(x['era']['d'])}." if x.get("era") else ""
-    RK.append(f"| {x['sc']['n']} | {x['n']} ({x['t']}){era} | {EMO[x['sc']['l']]} {x['sc']['s']}, {x['sc']['l']} | {ext(x, 'ath')} | {ext(x, 'atl')} | {usd(net)} | {usd(f.get('ni'))} |")
+    if x.get("rs"): era += f" Prices are from before its 1 for {x['rs']['r']} reverse split of {dd(x['rs']['d'])}."
+    RK.append(f"| {x['sc']['n']} | {x['n']} ({x['t']}){era} | {EMO[x['sc']['l']]} {x['sc']['s']}, {x['sc']['l']} | {xs(x)} | {pr(x, x['px'])} ({x.get('pxd') or '11 Dec'}) | {ext(x, 'ath')} | {ext(x, 'atl')} | {usd(net)} | {usd(f.get('ni'))} |")
 RK.append("")
 W = ["", "## Official websites, and where to buy each one", "",
      "Every company's own website, its investor relations page where it has one, and the simplest route from South Africa. "

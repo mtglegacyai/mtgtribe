@@ -1,6 +1,6 @@
 {
  "page": "https://mtgtribe.com/quantum-resistant/",
- "researched": "20 and 21 December 2026",
+ "researched": "20 and 21 December 2026 (Tenrai and Aptos on 23 December)",
  "note": "Research, not financial advice. Prices are research copies from 18 to 21 Dec 2026 unless a date is given. \"Not confirmed\" means the figure was not found on a page that was opened.",
  "by_default": [
   {
@@ -405,6 +405,75 @@
     "Only weeks old, with a market cap of about $24K at research time"
    ],
    "support": "own word"
+  },
+  {
+   "sym": "TRAI",
+   "name": "Tenrai",
+   "tag": "New chain with mining and staking, live since 17 Dec 2026",
+   "scheme": "ML-DSA-65 on every signature, with no classical fallback",
+   "since": "17 Dec 2026, from the first block",
+   "confirm": "Project docs only; not on DefiLlama, QR Index or CoinGecko yet",
+   "caveat": "Days old, no named team, no audit found, and 10% of the max supply went to the project at the start",
+   "ptxt": "$0.0311 (23 Dec)",
+   "mcap": "$0.73M (all issued coins)",
+   "vol": "Not confirmed",
+   "ath": "$0.095 (about 18 Dec 2026)",
+   "atl": "$0.02798 (23 Dec 2026)",
+   "maxs": "200M",
+   "fixed": true,
+   "circ": "19.6M (23.3M issued, 3.4M of it staked)",
+   "launch": "Mainnet 17 Dec 2026; trading from the same day",
+   "newer": true,
+   "meme": false,
+   "emission": "540,000 TRAI on day one, then 0.3% less every day for about 34.6 years; half to miners, half to stakers",
+   "burns": "Half of each private payment fee is burned (41 TRAI so far). No buybacks found",
+   "unlock": "20M TRAI (10%) created at the start: 12M for six developers, 8M for marketing, exchange listings and costs. No lock-up is stated",
+   "trades": "SafeTrade only (TRAI/USDT). The TRAI on other exchanges is Trackgood AI, a different coin",
+   "lift": [
+    "Every signature uses ML-DSA-65, the NIST standard, since the first block",
+    "Fixed max supply of 200 million, and its node code is public under an open licence"
+   ],
+   "hold": [
+    "Its website says 20M TRAI (10%) was set aside at the start; on launch day its forum account said only 1M (0.5%)",
+    "Only 4 validators, and one mining address (possibly a pool) found 64% of the blocks in 24 hours",
+    "Down about 67% from its ATH within a week, with about 530,000 new TRAI a day and one small exchange"
+   ],
+   "checked": "23 Dec 2026",
+   "links": [
+    [
+     "Website",
+     "https://tenrai-technologies.org/"
+    ],
+    [
+     "Tokenomics",
+     "https://tenrai-technologies.org/economics/"
+    ],
+    [
+     "Price",
+     "https://tenrai-technologies.org/get-trai/"
+    ],
+    [
+     "Docs",
+     "https://docs.tenrai-technologies.org/"
+    ],
+    [
+     "Explorer",
+     "https://explorer.tenrai-technologies.org/"
+    ],
+    [
+     "GitHub",
+     "https://github.com/Tenrai-Technologies-Official"
+    ],
+    [
+     "X",
+     "https://x.com/tenrai_tech"
+    ],
+    [
+     "Discord",
+     "https://discord.tenrai-technologies.org/"
+    ]
+   ],
+   "support": "own word"
   }
  ],
  "opt_in_or_partial": [
@@ -527,6 +596,57 @@
    "hold": [
     "About 58% of the supply is still locked and unlocks every month",
     "Validators and zkLogin are still classical"
+   ]
+  },
+  {
+   "sym": "APT",
+   "name": "Aptos",
+   "cg": "aptos",
+   "tag": "Opt-in SLH-DSA accounts since 21 Dec 2026",
+   "since": "21 Dec 2026",
+   "live_what": "SLH-DSA account signatures (hash based), opt-in, same address",
+   "classical": "Validators, and every account that has not switched",
+   "ptxt": "$0.3406 (23 Dec)",
+   "mcap": "$304.9M",
+   "ath": "$19.90 (30 Jan 2023)",
+   "atl": "$0.2918 (5 Dec 2026)",
+   "maxs": "2.1B (cap voted in, 9 Mar 2026)",
+   "fixed": true,
+   "circ": "895.4M (total 1.21B)",
+   "launch": "Mainnet October 2022",
+   "newer": false,
+   "meme": false,
+   "emission": "Staking rewards mint new APT up to the cap; the rate was cut from 5.19% to 2.6% a year in 2026",
+   "burns": "100% of gas fees burned",
+   "unlock": "11 Jan 2027: about 4.54M APT; the schedule runs to 2051",
+   "trades": "Binance, Coinbase, OKX, Bybit, Bitget and Gate",
+   "lift": [
+    "SLH-DSA accounts went live on mainnet on 21 Dec 2026, and you keep the same address",
+    "Max supply capped at 2.1 billion since March 2026, and all gas fees are burned"
+   ],
+   "hold": [
+    "No wallet with the new signatures was found yet, and each one is over 100 times bigger than today's",
+    "Only about 43% of the max supply circulates, and it hit its all-time low on 5 Dec 2026"
+   ],
+   "note": "Holders voted it in with 309.9M APT for and none against (proposal 208). Your wallet has to add it before you can use it, and no wallet with it was found on 23 Dec 2026.",
+   "checked": "23 Dec 2026",
+   "links": [
+    [
+     "Website",
+     "https://aptosfoundation.org/"
+    ],
+    [
+     "Governance vote",
+     "https://governance.aptosfoundation.org/proposal/208"
+    ],
+    [
+     "GitHub",
+     "https://github.com/aptos-labs"
+    ],
+    [
+     "X",
+     "https://x.com/Aptos"
+    ]
    ]
   },
   {
@@ -1092,15 +1212,6 @@
    "notes": "95.09B circulating; fee burns, net inflationary in Q3 2026"
   },
   {
-   "coin": "Aptos (APT)",
-   "coingecko_page": "aptos",
-   "status": "SLH-DSA on testnet 9 Dec 2026; mainnet switch still off",
-   "price": "$0.3526",
-   "ath_atl": "ATH $19.90 (30 Jan 2023); ATL $0.2918 (5 Dec 2026)",
-   "max_supply": "2.1B (cap approved 2026)",
-   "notes": "895M circulating; 100% of gas burned; next unlock 11 Jan 2027, 4.54M APT"
-  },
-  {
    "coin": "Avalanche (AVAX)",
    "coingecko_page": "avalanche",
    "status": "ML-DSA smart accounts on a test chain since 17 Dec 2026; target Q1 2027",
@@ -1553,6 +1664,14 @@
    "catch": "Thin liquidity, no major exchange, insider unlocks from Sep 2027"
   },
   {
+   "coin": "Tenrai (TRAI)",
+   "status": "By default, own word",
+   "max_supply": "200M",
+   "started": "Dec 2026",
+   "price": "$0.0311, needs 32x; $200M value at $1",
+   "catch": "Days old: no named team, no audit found, 4 validators, 10% of supply to the project"
+  },
+  {
    "coin": "Pearl (PRL)",
    "status": "Experimental",
    "max_supply": "2.1B",
@@ -1645,7 +1764,7 @@
    "coin": "APT",
    "approximate": false,
    "title": "Aptos unlock: about 4.54 million APT",
-   "detail": "SLH-DSA has been on its testnet since 9 Dec 2026, but the mainnet switch is still off."
+   "detail": "SLH-DSA accounts have been opt-in on its mainnet since 21 Dec 2026."
   },
   {
    "date": "2027-01-15",
@@ -1718,7 +1837,7 @@
   },
   {
    "topic": "ATH and ATL dates",
-   "detail": "not confirmed for Tidecoin, KelVPN, Bittensor, MetaMUI, TensorCash, Injective, Casper, Concordium, Soqucoin, Qbit, Parano1d, Neptune Cash, Neptune Privacy, Minerva and QoreChain's ATL."
+   "detail": "not confirmed for Tidecoin, KelVPN, Bittensor, MetaMUI, TensorCash, Injective, Casper, Concordium, Soqucoin, Qbit, Parano1d, Neptune Cash, Neptune Privacy, Minerva and QoreChain's ATL. Tenrai's ATH date is read off its own chart."
   },
   {
    "topic": "ATH and ATL values that differ between CoinGecko and CoinMarketCap",
@@ -1730,11 +1849,19 @@
   },
   {
    "topic": "Max supply conflicts",
-   "detail": "Monad (no maximum supply against 114.17B), BNB (200M against 131.5M), QoreChain (5.01B against 4.5B), Aptos and Stellar on some sites."
+   "detail": "Monad (no maximum supply against 114.17B), BNB (200M against 131.5M), QoreChain (5.01B against 4.5B) and Stellar on some sites."
   },
   {
    "topic": "Quantus",
    "detail": "who its investors are, and why total supply (5.86M) is far above circulating (about 410K). The likely answer is the locked 27% genesis allocation."
+  },
+  {
+   "topic": "Tenrai",
+   "detail": "who the six developers are, whether their coins are locked, who runs the validators, its daily volume, and why its forum account gave 1M TRAI at launch when its website says 20M. SafeTrade could not be opened, so its price, ATH and ATL come from its own website."
+  },
+  {
+   "topic": "Aptos",
+   "detail": "which wallets support its new signatures."
   },
   {
    "topic": "Naoris",
@@ -1742,7 +1869,7 @@
   },
   {
    "topic": "Independent checks",
-   "detail": "no independent audit or tracker entry was found for QoreChain, TensorCash, MetaMUI, Diamante, Soqucoin, Qbit, Parano1d, Neptune Cash, Neptune Privacy or Minerva."
+   "detail": "no independent audit or tracker entry was found for QoreChain, TensorCash, MetaMUI, Diamante, Soqucoin, Qbit, Parano1d, Neptune Cash, Neptune Privacy, Minerva or Tenrai."
   },
   {
    "topic": "Very recent launches",

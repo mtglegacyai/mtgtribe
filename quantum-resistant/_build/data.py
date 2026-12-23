@@ -1,16 +1,18 @@
 """Research data for mtgtribe.com/quantum-resistant/ (MTG, 21 Dec 2026: "Put it live on it's own page").
 
 Read on 20 and 21 December 2026. Prices and supply: each coin's CoinGecko page (stored copies 18 to 21 Dec 2026 unless a
-date is given). ATH and ATL dates: CoinMarketCap, because CoinGecko's pages did not show dates. Quantum status: project
+date is given). Tenrai (added) and Aptos (moved from testnet to opt-in) were read on 23 December 2026. ATH and ATL dates: CoinMarketCap, because CoinGecko's pages did not show dates. Quantum status: project
 docs, DefiLlama Quantum Readiness, the Blockchain Quantum Readiness Index (QR Index) and CertiK's post-quantum tracker.
 "Not confirmed" means the figure was not found on a page that was actually opened. No em or en dashes anywhere.
 
 cg  = the coin's CoinGecko page name (used for the link and for the live price request)
 p   = research price in USD (number), used for the live price sanity check and the distance to $1
 cap = max supply as a number when it is fixed (for the value at $1), else None
+checked, links = optional: the date a coin was read when it is not 20 to 21 Dec, and its official pages (text, address)
+Tenrai has cg=None on purpose: CoinGecko's TRAI is Trackgood AI, a different coin, so a live price must never be asked for.
 """
 
-RESEARCH = '20 and 21 December 2026'
+RESEARCH = '20 and 21 December 2026 (Tenrai and Aptos on 23 December)'
 RESEARCH_SHORT = '21 Dec 2026'
 NC = 'Not confirmed'
 
@@ -136,6 +138,25 @@ DEFAULT = [
       launch='4 Dec 2026', newer=True, meme=False,
       emission='1 MRV a block, halving every 10.5M blocks', burns='70% of each base fee burned', unlock=NC,
       trades='Pons V2 and Uniswap V4 on Robinhood Chain', lift=[], hold=[]),
+ dict(sym='TRAI', name='Tenrai', cg=None, group='own', checked='23 Dec 2026',
+      tag='New chain with mining and staking, live since 17 Dec 2026',
+      scheme='ML-DSA-65 on every signature, with no classical fallback', since='17 Dec 2026, from the first block',
+      confirm='Project docs only; not on DefiLlama, QR Index or CoinGecko yet',
+      caveat='Days old, no named team, no audit found, and 10% of the max supply went to the project at the start',
+      p=0.0311, ptxt='$0.0311 (23 Dec)', mcap='$0.73M (all issued coins)', vol='Not confirmed',
+      ath='$0.095 (about 18 Dec 2026)', atl='$0.02798 (23 Dec 2026)',
+      maxs='200M', fixed=True, cap=200e6, circ='19.6M (23.3M issued, 3.4M of it staked)', launch='Mainnet 17 Dec 2026; trading from the same day', newer=True, meme=False,
+      emission='540,000 TRAI on day one, then 0.3% less every day for about 34.6 years; half to miners, half to stakers',
+      burns='Half of each private payment fee is burned (41 TRAI so far). No buybacks found',
+      unlock='20M TRAI (10%) created at the start: 12M for six developers, 8M for marketing, exchange listings and costs. No lock-up is stated',
+      trades='SafeTrade only (TRAI/USDT). The TRAI on other exchanges is Trackgood AI, a different coin',
+      links=[('Website', 'https://tenrai-technologies.org/'), ('Tokenomics', 'https://tenrai-technologies.org/economics/'), ('Price', 'https://tenrai-technologies.org/get-trai/'),
+             ('Docs', 'https://docs.tenrai-technologies.org/'), ('Explorer', 'https://explorer.tenrai-technologies.org/'), ('GitHub', 'https://github.com/Tenrai-Technologies-Official'),
+             ('X', 'https://x.com/tenrai_tech'), ('Discord', 'https://discord.tenrai-technologies.org/')],
+      lift=['Every signature uses ML-DSA-65, the NIST standard, since the first block', 'Fixed max supply of 200 million, and its node code is public under an open licence'],
+      hold=['Its website says 20M TRAI (10%) was set aside at the start; on launch day its forum account said only 1M (0.5%)',
+            'Only 4 validators, and one mining address (possibly a pool) found 64% of the blocks in 24 hours',
+            'Down about 67% from its ATH within a week, with about 530,000 new TRAI a day and one small exchange']),
 ]
 
 # ---- group 2: live on mainnet, but opt-in or partial -----------------------------------------------------------------
@@ -165,6 +186,16 @@ OPTIN = [
       maxs='10B', fixed=True, cap=10e9, circ='4.16B', launch='2023', newer=False,
       emission='Fixed supply released on a schedule; about 58% still locked', burns='None listed',
       unlock='Monthly; next date not confirmed'),
+ dict(sym='APT', name='Aptos', cg='aptos', tag='Opt-in SLH-DSA accounts since 21 Dec 2026', checked='23 Dec 2026',
+      live_what='SLH-DSA account signatures (hash based), opt-in, same address', since='21 Dec 2026',
+      classical='Validators, and every account that has not switched',
+      p=0.3406, ptxt='$0.3406 (23 Dec)', mcap='$304.9M', ath='$19.90 (30 Jan 2023)', atl='$0.2918 (5 Dec 2026)',
+      maxs='2.1B (cap voted in, 9 Mar 2026)', fixed=True, cap=2.1e9, circ='895.4M (total 1.21B)', launch='Mainnet October 2022', newer=False,
+      emission='Staking rewards mint new APT up to the cap; the rate was cut from 5.19% to 2.6% a year in 2026', burns='100% of gas fees burned',
+      unlock='11 Jan 2027: about 4.54M APT; the schedule runs to 2051', trades='Binance, Coinbase, OKX, Bybit, Bitget and Gate',
+      links=[('Website', 'https://aptosfoundation.org/'), ('Governance vote', 'https://governance.aptosfoundation.org/proposal/208'),
+             ('GitHub', 'https://github.com/aptos-labs'), ('X', 'https://x.com/Aptos')],
+      note='Holders voted it in with 309.9M APT for and none against (proposal 208). Your wallet has to add it before you can use it, and no wallet with it was found on 23 Dec 2026.'),
  dict(sym='XLM', name='Stellar', cg='stellar', tag='ML-DSA for smart contract accounts since November 2026',
       live_what='ML-DSA checks for Soroban contract accounts only', since='Nov 2026', classical='Classic accounts (target Q1 2027)',
       p=0.1144, ptxt='$0.1144', mcap='$4.08B', ath='$0.9381 (4 Jan 2018)', atl='$0.001227 (18 Nov 2014)',
@@ -284,7 +315,6 @@ TESTNET = [
  ('Solana (SOL)', 'solana', 'Public post-quantum test cluster opened 17 Dec 2026; target 31 Mar 2027', '$59.20', 'ATH $294.33 (19 Jan 2025); ATL $0.5052 (11 May 2020)', 'No maximum supply', '595.9M circulating; inflation about 3.5%, falling'),
  ('XRP', 'ripple', 'ML-DSA-44 on AlphaNet; target 2028', '$0.7679', 'ATH $3.84 (4 Jan 2018); ATL $0.002802 (7 Jul 2014)', '100B (fixed)', '63.75B circulating; next escrow release 1 Jan 2027, 1B XRP'),
  ('TRON (TRX)', 'tron', 'Falcon-512 and ML-DSA-44 on Nile testnet; founder target Q1 2027', '$0.2803', 'ATH $0.4407 (3 Dec 2024); ATL $0.001091 (15 Sep 2017)', 'No maximum supply', '95.09B circulating; fee burns, net inflationary in Q3 2026'),
- ('Aptos (APT)', 'aptos', 'SLH-DSA on testnet 9 Dec 2026; mainnet switch still off', '$0.3526', 'ATH $19.90 (30 Jan 2023); ATL $0.2918 (5 Dec 2026)', '2.1B (cap approved 2026)', '895M circulating; 100% of gas burned; next unlock 11 Jan 2027, 4.54M APT'),
  ('Avalanche (AVAX)', 'avalanche', 'ML-DSA smart accounts on a test chain since 17 Dec 2026; target Q1 2027', '$5.97', 'ATH $146.22 (21 Nov 2021); ATL $2.79 (31 Dec 2020)', '720M (fixed)', '447M circulating; all fees burned; next unlock 24 Jan 2027, 1.67M AVAX'),
  ('QANplatform (QANX)', 'qanplatform', 'ML-DSA-65 on testnet; mainnet code declared complete 20 Nov 2026, audit pending, no date', '$0.01612', 'ATH $0.3878 (18 Jan 2022); ATL $0.00001217 (23 Feb 2023)', '3.333B', '1.7B to 1.84B circulating; the token is an ERC-20 and BEP-20; 2022 bridge hack'),
 ]
@@ -365,6 +395,7 @@ RULED_NOTES = [
  ('No token at all', 'Project Eleven (raised $20M in January 2026) and Pauli Group sell quantum security services and have no coin.'),
  ('Ticker collision', '"Quack AI (Q)" on MEXC\'s quantum page is not Quantum Coin. QTC is used by both Quantus (about $24) and Qubitcoin by Superquantum (about $0.35).'),
  ('Name-only coins not confirmed at a source', 'Qtum, Qubetics, Constellation, Zenon, Hacash, Tectum, Radix, IoTeX, ILCoin and Shield appear on none of the five quantum category lists with a price. Their individual reasons could not be checked, so treat them as unverified, not disproved.'),
+ ('Two coins called TRAI', 'Tenrai trades on SafeTrade only. The TRAI on other exchanges and on CoinGecko is Trackgood AI, which has nothing to do with it. That is why Tenrai shows a dated price here and not a live one.'),
  ('Meme tokens', 'Solana tokens named "Bitcoin Post-Quantum" or "BPQ" are unrelated to the abandoned 2018 project.'),
 ]
 
@@ -372,6 +403,7 @@ RULED_NOTES = [
 # (coin, status class, status text, max supply, started, price and distance, the catch)
 FITS = [
  ('Quantus (QTC)', 'y', 'By default, verified', '21M', 'Sep 2026', '$24.03, already above $1; about $504M value at max supply', 'Thin liquidity, no major exchange, insider unlocks from Sep 2027'),
+ ('Tenrai (TRAI)', 'p', 'By default, own word', '200M', 'Dec 2026', '$0.0311, needs 32x; $200M value at $1', 'Days old: no named team, no audit found, 4 validators, 10% of supply to the project'),
  ('Pearl (PRL)', 'p', 'Experimental', '2.1B', 'Apr 2026', '$1.53, already above $1; about $3.2B value at max supply', 'No wallet can use the post-quantum path yet; about 1.02M new PRL a day'),
  ('Naoris (NAORIS)', 'p', 'Claimed live, token classical', '4B', 'Jul 2025', '$0.01694, needs 59x; $4B value at $1', 'Mainnet not publicly verifiable; 86% of supply still to unlock'),
  ('QoreChain (QOR)', 'p', 'Hybrid, partial', '5.01B', 'Aug 2026', '$0.003944, needs 254x; $5.01B value at $1', '$0.6M market cap, one exchange, 97% of supply not circulating'),
@@ -383,7 +415,7 @@ FITS = [
  ('Hyperliquid (HYPE)', 'n', 'Research', '1B', 'Nov 2024', '$66.44, already above $1', 'Nothing shipped; 9.9M HYPE unlock monthly'),
 ]
 FAILS = [
- ('Fixed max supply, but an older coin', 'QRL (2018), Mochimo (2018), Tidecoin (2020), Abelian (mainnet 2022), Neptune Cash (launch date not confirmed), Zcash (2016), Algorand (2019), Bittensor, Sui (2023), MetaMUI, XRP, Bitcoin, Cardano, Hedera, Kaspa'),
+ ('Fixed max supply, but an older coin', 'QRL (2018), Mochimo (2018), Tidecoin (2020), Abelian (mainnet 2022), Neptune Cash (launch date not confirmed), Zcash (2016), Algorand (2019), Bittensor, Aptos (2022), Sui (2023), MetaMUI, XRP, Bitcoin, Cardano, Hedera, Kaspa'),
  ('Newer, but no maximum supply (unlimited supply)', "Canton Coin (Jul 2024), Starknet (Feb 2024), Verona (Dec 2024), Zama (2026), Soqucoin (Oct 2026), Neptune Privacy; Monad's cap is disputed"),
  ('Meme coin or meme origin', 'Dogecoin; Quantum Coin (began as Doge Protocol); Soqucoin is a Dogecoin code fork'),
 ]
@@ -420,19 +452,22 @@ WATCH = [
 
 NOT_CONFIRMED = [
  ('Next unlock dates and vesting', 'not confirmed for Naoris, Quantus (calculated only), QoreChain (calculated only), qONE, QANplatform, Sui, Zama, Verona, Monad, Aztec, Optimism and most very small coins. Confirmed ones are Starknet, Aptos, Sei, Avalanche, Hyperliquid and XRP.'),
- ('ATH and ATL dates', "not confirmed for Tidecoin, KelVPN, Bittensor, MetaMUI, TensorCash, Injective, Casper, Concordium, Soqucoin, Qbit, Parano1d, Neptune Cash, Neptune Privacy, Minerva and QoreChain's ATL."),
+ ('ATH and ATL dates', "not confirmed for Tidecoin, KelVPN, Bittensor, MetaMUI, TensorCash, Injective, Casper, Concordium, Soqucoin, Qbit, Parano1d, Neptune Cash, Neptune Privacy, Minerva and QoreChain's ATL. Tenrai's ATH date is read off its own chart."),
  ('ATH and ATL values that differ between CoinGecko and CoinMarketCap', "Quantus ($186.19 against $97.22), Midnight ($0.1185 against $1.81), Zcash ($3,191.93 against $5,941.80), Naoris, qONE, Verona, Starknet and Sei's ATL. Neither figure was checked against exchange data."),
  ('Circulating supply conflicts', 'SEALCOIN QAIT (500M against 4.45B), Ozone Chain (99.99M against 437M), Naoris, Sei, Hyperliquid and Abelian.'),
- ('Max supply conflicts', 'Monad (no maximum supply against 114.17B), BNB (200M against 131.5M), QoreChain (5.01B against 4.5B), Aptos and Stellar on some sites.'),
+ ('Max supply conflicts', 'Monad (no maximum supply against 114.17B), BNB (200M against 131.5M), QoreChain (5.01B against 4.5B) and Stellar on some sites.'),
  ('Quantus', 'who its investors are, and why total supply (5.86M) is far above circulating (about 410K). The likely answer is the locked 27% genesis allocation.'),
+ ('Tenrai', 'who the six developers are, whether their coins are locked, who runs the validators, its daily volume, and why its forum account gave 1M TRAI at launch when its website says 20M. SafeTrade could not be opened, so its price, ATH and ATL come from its own website.'),
+ ('Aptos', 'which wallets support its new signatures.'),
  ('Naoris', 'whether its mainnet is now open to the public with an explorer.'),
- ('Independent checks', 'no independent audit or tracker entry was found for QoreChain, TensorCash, MetaMUI, Diamante, Soqucoin, Qbit, Parano1d, Neptune Cash, Neptune Privacy or Minerva.'),
+ ('Independent checks', 'no independent audit or tracker entry was found for QoreChain, TensorCash, MetaMUI, Diamante, Soqucoin, Qbit, Parano1d, Neptune Cash, Neptune Privacy, Minerva or Tenrai.'),
  ('Very recent launches', 'the last sweep for December 2026 launches was cut short, so a launch from the past few days could be missing.'),
 ]
 SOURCES = [
  ('Category lists', [('CoinGecko Quantum-Resistant', 'https://www.coingecko.com/en/categories/quantum-resistant'), ('CoinMarketCap', 'https://coinmarketcap.com/view/quantum-resistant'), ('CryptoSlate', 'https://cryptoslate.com/cryptos/post-quantum/'), ('Coinranking', 'https://coinranking.com/coins/quantum-resistant')]),
  ('Independent trackers', [('DefiLlama Quantum Readiness', 'https://defillama.com/quantum-readiness'), ('QR Index', 'https://qrindex.org/'), ('CertiK post-quantum changelog', 'https://www.certik.com/post-quantum/changelog')]),
  ('Project pages', [('QRL tokenomics', 'https://www.theqrl.org/tokenomics'), ('Quantus whitepaper', 'https://www.quantus.com/whitepaper/'), ('Tidecoin', 'https://tidecoin.org'), ('Abelian', 'https://pqabelian.io/en'), ('Nervos docs', 'https://docs.nervos.org/docs/ckb-features/native-quantum-resistance'), ('Algorand roadmap', 'https://algorand.co/blog/algorand-post-quantum-cryptography-roadmap'), ('Canton announcement', 'https://www.canton.network/news/canton-network-fast-tracks-its-first-post-quantum-upgrade'), ('Arc docs', 'https://docs.arc.io/arc/concepts/post-quantum-security'), ('Monad', 'https://monad.xyz/post-quantum'), ('Zama litepaper', 'https://docs.zama.org/protocol/zama-protocol-litepaper')]),
+ ('Added on 23 December 2026', [('Tenrai economics', 'https://tenrai-technologies.org/economics/'), ('Tenrai cryptography docs', 'https://docs.tenrai-technologies.org/understand/cryptography/'), ('Tenrai price and chart', 'https://tenrai-technologies.org/get-trai/'), ('TraiTrack (independent Tenrai tracker)', 'https://traitrack.xyz/validators'), ('Tenrai launch thread', 'https://bitcointalk.org/index.php?topic=5602841.msg67443483'), ('Aptos proposal 208', 'https://governance.aptosfoundation.org/proposal/208'), ('Aptos supply cap, proposal 183', 'https://governance.aptosfoundation.org/proposal/183'), ('AIP-137', 'https://github.com/aptos-foundation/AIPs/blob/main/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md')]),
  ('Unlocks', [('Aptos', 'https://tokenomist.ai/aptos'), ('Starknet', 'https://tokenomist.ai/starknet'), ('Sei', 'https://tokenomist.ai/sei-network'), ('Hyperliquid', 'https://tokenomist.ai/hyperliquid')]),
  ('December 2026 context', [('Cointelegraph', 'https://cointelegraph.com/news/crypto-protocols-accelerate-post-quantum-upgrades-nsa-warning'), ("The Block on Bitcoin's proposal", 'https://theblock.co/news/ecosystems/2026-12-17-bitcoin-developers-revise-post-quantum-upgrade-proposal-456053'), ('Blockonomi on Canton', 'https://blockonomi.com/canton-network-activates-quantum-resistant-ml-dsa-65-signatures-on-mainnet/')]),
 ]
@@ -464,6 +499,8 @@ LIFT_HOLD = {
           ['No max supply: issuance of up to 2.5% a year', 'Validators still use classical keys']),
  'SUI': (['ML-DSA-65 accounts since 9 Dec 2026, and you keep the same address', 'Fixed max supply of 10 billion'],
          ['About 58% of the supply is still locked and unlocks every month', 'Validators and zkLogin are still classical']),
+ 'APT': (['SLH-DSA accounts went live on mainnet on 21 Dec 2026, and you keep the same address', 'Max supply capped at 2.1 billion since March 2026, and all gas fees are burned'],
+         ['No wallet with the new signatures was found yet, and each one is over 100 times bigger than today\'s', 'Only about 43% of the max supply circulates, and it hit its all-time low on 5 Dec 2026']),
  'XLM': (['ML-DSA works for smart contract accounts since November 2026', 'No new XLM has been issued since October 2019'],
          ['Classic accounts, the ones most people use, are targeted for Q1 2027', 'The foundation still holds about 15.56 billion XLM']),
  'TAO': (['All 20 consensus seats moved to ML-DSA-44 on 17 Dec 2026', 'Fixed max supply of 21 million, and listed on Coinbase, Binance and Kraken'],
@@ -508,7 +545,7 @@ for c in DEFAULT + OPTIN:
 DATES = [
  ('2027-01-01', 'XRP', False, 'Escrow release: 1 billion XRP', 'The monthly release from escrow. XRP is planned for ML-DSA-44 by 2028.'),
  ('2027-01-06', 'HYPE', False, 'Hyperliquid unlock: about 9.92 million HYPE', 'HYPE unlocks every month. Its technical proposal on quantum resistance is due in Q1 2027.'),
- ('2027-01-11', 'APT', False, 'Aptos unlock: about 4.54 million APT', 'SLH-DSA has been on its testnet since 9 Dec 2026, but the mainnet switch is still off.'),
+ ('2027-01-11', 'APT', False, 'Aptos unlock: about 4.54 million APT', 'SLH-DSA accounts have been opt-in on its mainnet since 21 Dec 2026.'),
  ('2027-01-15', 'STRK', False, 'Starknet unlock: about 127 million STRK', 'Its unlocks end on 15 Mar 2027.'),
  ('2027-01-15', 'SEI', False, 'Sei unlock: about 55.56 million SEI', 'Its ML-DSA roadmap of 10 Dec 2026 has no dates yet.'),
  ('2027-01-24', 'AVAX', False, 'Avalanche unlock: about 1.67 million AVAX', 'ML-DSA smart accounts are on a test chain, with a target of Q1 2027.'),

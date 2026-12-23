@@ -790,8 +790,8 @@ llms.txt. So change the radar here only. Private preview of any musathegiant.com
 /quantum-resistant/ loads Path to $1's own stylesheet (`/path-to-1/p1.css`; `qr.css` holds only the extras) and keeps its order and behaviour:
 live KPIs, The road to $1, the coin cards (logo, rank, 7 day chart, distance to $1, ATH and ATL tiles, tokenomics, lift and hold), Size check, Dates
 to watch, then the lists, the picture and Please read, with the $ and R switch. A look change on Path to $1 reaches both pages: bump `P1_CSS_V` in
-`quantum-resistant/_build/build.py` too, and check both. Facts live in `_build/data.py`; never edit its index.html by hand. The 12 by default coins
-show first; the filter opens the 21 opt-in ones.
+`quantum-resistant/_build/build.py` too, and check both. Facts live in `_build/data.py`; never edit its index.html by hand. The 13 by default coins
+show first; the filter opens the 22 opt-in ones. Tenrai (TRAI) keeps `cg=None`: CoinGecko's TRAI is Trackgood AI, another coin.
 
 ## Accumulation Radar, mtgtribe.com/accumulation-radar (MTG, 22 Dec 2026)
 

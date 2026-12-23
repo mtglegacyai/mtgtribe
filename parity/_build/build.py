@@ -128,7 +128,7 @@ UD_JS = ("(function(){var d=document,h=d.documentElement,g=[].slice.call(d.query
          "if(w&&l<a.right&&l+w>a.left&&p<a.bottom&&p+q>a.top)hit=true})});h.classList.toggle('ud-off',hit)}"
          "var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('vis',e.isIntersecting)});run()});"
          "g.forEach(function(x){io.observe(x)});"
-         "addEventListener('scroll',function(){if(!t){t=1;requestAnimationFrame(function(){t=0;run()})}},{passive:true});"
+         "var z;addEventListener('scroll',function(){clearTimeout(z);z=setTimeout(run,430);if(!t){t=1;requestAnimationFrame(function(){t=0;run()})}},{passive:true});"
          "addEventListener('resize',run);addEventListener('load',function(){setTimeout(run,300)})})();")
 def lite_attr(f): return f' data-src-lite="{lite(f)}"' if lite(f) else ''
 # The faces (MTG, 21 Dec 2026: "make the profile pictures a little bit bigger, such that it is easy to see the face, clearly ... the one at the

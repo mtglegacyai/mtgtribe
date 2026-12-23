@@ -476,6 +476,14 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   watched to 90% or the end is ticked Watched and the next one is marked Up Next. One column on every screen since 21 Dec 2026 (see "One column on every screen" below; it was three columns for an hour). The menu's first tile is now "Watch
   The Videos" and opens it; **client copies keep "Watch The Video" playing the explainer** (`copykit.base()`), since the dashboard is MTG's own.
   A new video goes into `GROUPS` and `CARD` too (an assert stops the build if a video is missing).
+  **Second design (MTG, 23 Dec 2026: "much more easier to see video 1, 2, 3, 4, 5 ... the top section that lists all the explainer videos, and then the
+  second section with the big title, will list the step-by-step tutorial videos ... easy to navigate between the sections, between the videos, and up and
+  down"; private preview first, live only after his OK):** `parity/_build/dash.py` (sections, words, styles, script; watch.py calls it). Two doors at the top
+  (one per section, with their count and what was watched), then two big-title panels: **Explainer Videos** (teal, 1 to 7, the compensation plan last, "Optional, for
+  builders") and **Step-By-Step Tutorials** (gold, Step 1 to 3). The first video of each section in the big laptop, the rest as rows: number, a small laptop with its
+  own picture, title, length; the whole row plays it. The main page's bottom bar (Parity, Explainers, Join, Tutorials, Download) and its globe. A new
+  video: its key in `SECTIONS`, a line in `SHORT`, a picture in `SCENES` (`python3 tools/parity/covers.py small`, pieces in `tools/parity/dash-art/`), and
+  still `GROUPS` and `CARD` for the downloads page.
 - **The downloads page, mtgtribe.com/parity/downloads (MTG, 21 Dec 2026: "create and design a downloads page that will allow the downloading of all the
   videos and also the PDF presentation slides that I will upload once they become available ... my visitors, my clients ... Even myself, when I want to
   download some of the videos and post them on my socials"; asked which videos: "Parity videos only"):** `parity/_build/downloads.py`, built by build.py

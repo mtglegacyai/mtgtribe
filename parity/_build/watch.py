@@ -144,34 +144,59 @@ def mmss(s): return f'{s // 60}:{s % 60:02d}'
 WCSS = """
 .appbar:before{opacity:1}
 .wv{width:min(100% - 32px,var(--col));margin:0 auto;padding:22px 0 30px}
-.crumb{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none;font-size:.8rem;color:var(--muted)}
-.crumb li+li::before{content:"\\203A";margin-right:6px;color:var(--muted)}
-.crumb a{color:var(--soft);text-decoration:none}.crumb a:hover{color:#fff}
-.wv h1{margin:12px 0 0;font-size:clamp(1.55rem,5.2vw,2.45rem);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
-.wv .wl{margin:12px 0 0;color:var(--soft);font-size:1.02rem;line-height:1.6;max-width:760px}
-.wv .vid{margin:18px auto 0;max-width:760px}
-.wv>h2{margin:30px 0 0;max-width:none;font-size:1.25rem;letter-spacing:-.01em;text-align:left}
-.wv .jd .jdn{margin:0;max-width:none;font-size:1.18rem;text-align:left}
-.km{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
-.km button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:0;border-radius:999px;cursor:pointer;font:600 .88rem/1.3 inherit;color:#fff;
- text-align:left;background:rgba(124,197,212,.1);box-shadow:inset 0 0 0 1px rgba(124,197,212,.45)}
-.km button b{color:var(--gold);font-variant-numeric:tabular-nums}
-.km button:hover{background:rgba(124,197,212,.2)}.km button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.wv .faq{margin-top:12px}
-.tx{white-space:pre-line}
-.wv .end{margin-top:26px}
-.mv{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0 0;padding:0;list-style:none}
-.mv a{display:flex;gap:12px;align-items:center;height:100%;padding:10px;border-radius:16px;text-decoration:none;color:#fff;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line)}
-.mv a:hover{background:rgba(255,255,255,.07)}
-.mv img{flex:none;width:96px;height:54px;border-radius:9px;object-fit:cover}
-.mv b{display:block;font-size:.92rem;line-height:1.3}.mv span{display:block;margin-top:3px;font-size:.78rem;color:var(--muted)}
+.wv .wl{color:var(--soft);font-size:1.02rem;line-height:1.6}
 .wv .back{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:var(--soft);font-weight:700}
-.hubl{display:grid;gap:14px;margin:18px 0 0;padding:0;list-style:none}
-.hubl a{display:grid;grid-template-columns:1fr;gap:16px;align-items:center;padding:12px;border-radius:18px;text-decoration:none;color:#fff;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line)}
-.hubl a:hover{background:rgba(255,255,255,.07)}
-.hubl img{width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;object-fit:cover}
-.hubl h2{margin:0;max-width:none;font-size:1.08rem;line-height:1.3;text-align:left}.hubl p{margin:6px 0 0;font-size:.88rem;line-height:1.5;color:var(--soft)}
-.hubl .du{display:inline-block;margin-top:8px;font:800 .72rem/1 var(--mono);letter-spacing:.1em;color:var(--gold)}
+.wv .end{margin-top:26px}
+"""
+# a video's own page (the facelift, MTG, 23 Dec 2026): the dashboard's look (dash.CSS comes first), its number, the key moments as a timeline you tap
+VCSS = """
+.wp{--c:var(--teal)}.wp.tu{--c:var(--gold)}
+.wv.wp{padding-top:14px}
+.trail{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0}
+.trail a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--soft);font-weight:700;font-size:.92rem;text-decoration:none}.trail a:hover{color:#fff}
+.trail a .ic{width:17px;height:17px;transform:rotate(180deg)}
+.trail .num{padding:7px 14px;border-radius:99px;font-weight:800;font-size:.84rem;line-height:1.1;color:var(--c);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 55%,transparent)}
+.wh{padding:16px 0 0;text-align:center}
+.wv .wh h1{margin:0;font-size:clamp(1.85rem,8vw,3.1rem);line-height:1.05;letter-spacing:-.035em;text-wrap:balance}
+.wh h1 span{display:block;margin-top:10px;font-size:.52em;line-height:1.22;letter-spacing:-.015em;color:var(--c)}
+.wh .wl{margin:14px auto 0;max-width:34em;text-wrap:pretty}
+.wp .vid{margin:22px auto 0;max-width:none}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px;margin:18px 0 0}
+.acts a{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:700;font-size:.95rem;color:#fff;text-decoration:none}.acts a:hover{text-decoration:underline;text-underline-offset:5px}
+.acts .ic{width:18px;height:18px;color:var(--c)}
+.wp .vs{--c:inherit;margin-top:30px;padding-bottom:24px}
+.wp .vsh h2{font-size:clamp(1.8rem,7.6vw,2.7rem)}
+.kl{position:relative;margin:18px 0 0;padding:0;list-style:none}
+.kl button{position:relative;display:grid;grid-template-columns:3.1rem 13px minmax(0,1fr);gap:0 13px;align-items:center;width:100%;min-height:52px;margin:0;padding:9px 8px 9px 4px;border:0;border-radius:14px;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer;
+ -webkit-tap-highlight-color:transparent;transition:background-color .2s}
+.kl button:hover{background:color-mix(in srgb,var(--c) 13%,transparent)}.kl button:focus-visible{outline:3px solid #fff;outline-offset:-2px}
+.kl b{font-weight:800;font-size:1rem;text-align:right;color:var(--c);font-variant-numeric:tabular-nums}
+.kl i{position:relative;z-index:1;display:block;width:13px;height:13px;border-radius:50%;background:#0a222d;box-shadow:inset 0 0 0 3px var(--c);transition:transform .2s var(--ease)}
+.kl button:hover i{transform:scale(1.35)}
+.kl li{position:relative}.kl li:before{content:"";position:absolute;left:calc(4px + 3.1rem + 13px + 5.5px);top:0;bottom:0;width:2px;background:color-mix(in srgb,var(--c) 38%,transparent)}
+.kl.a li:first-child:before{top:50%}.kl.z li:last-child:before{bottom:50%}
+.kl button>span{font-weight:600;font-size:1.01rem;line-height:1.32}
+.km2>.kl{margin:0}.km2 summary,.txd summary{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;margin:12px 0 0;border-radius:99px;cursor:pointer;list-style:none;font-weight:800;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 55%,transparent);-webkit-tap-highlight-color:transparent}
+.km2 summary::-webkit-details-marker,.txd summary::-webkit-details-marker{display:none}
+.km2 summary:focus-visible,.txd summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.km2 summary .ic,.txd summary .ic{width:19px;height:19px;color:var(--c);transition:transform .3s var(--ease)}.txd[open] summary .ic{transform:rotate(180deg)}
+.km2[open] summary{display:none}
+.txd{margin-top:16px}.txd p{margin:16px 4px 0;font-size:1.03rem;line-height:1.7;color:var(--soft)}
+.upn{margin:30px 0 0}
+.upn>p{margin:0 0 12px;text-align:center;font-weight:800;font-size:1.25rem;letter-spacing:-.015em}
+.upn a{display:grid;grid-template-columns:minmax(110px,42%) minmax(0,1fr);gap:0 18px;align-items:center;padding:14px 16px 18px 14px;border-radius:24px;color:#fff;text-decoration:none;background:color-mix(in srgb,var(--c) 12%,#0a222d);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 60%,transparent),0 26px 44px -26px rgba(0,0,0,.95)}
+.upn a:hover{background:color-mix(in srgb,var(--c) 20%,#0a222d)}.upn a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.upn b{display:block;margin:3px 0;font-size:1.18rem;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}.upn .k{font-weight:800;font-size:.84rem;color:var(--c)}.upn .l{font-size:.9rem;line-height:1.4;color:var(--soft)}
+.vr h3 a{color:inherit;text-decoration:none}.vr h3 a:after{content:"";position:absolute;inset:0;z-index:1;border-radius:14px}.vr h3 a:focus-visible{outline:none}.vr h3 a:focus-visible:after{outline:3px solid #fff;outline-offset:-3px}
+.sg{margin:26px 0 0;text-align:center;font-weight:800;font-size:1.12rem;color:var(--c)}
+.wp .vs .vl{margin-top:12px}.wp .xp{--c:var(--teal)}.wp .tu{--c:var(--gold)}.wp .xp .no{color:#fff;background:#0b2430;box-shadow:inset 0 0 0 2px var(--c)}.wp .xp .vr:before{display:none}
+.wp .who{max-width:none;margin:34px 0 0;padding:0;border-radius:0;background:none;box-shadow:none;text-align:center}
+.wp .jd{display:grid;justify-items:center;gap:16px;margin:0}.wp .jdp{width:168px;height:168px;padding:4px;box-shadow:0 0 0 7px rgba(233,189,102,.12),0 24px 44px -14px rgba(0,0,0,.9),0 0 60px -6px rgba(233,189,102,.4)}
+.wp .jd .jdn{margin:0;max-width:none;font-size:clamp(1.9rem,8vw,2.6rem);line-height:1.05;letter-spacing:-.035em}.wp .jdr{margin:7px 0 0;font:800 1rem/1.3 var(--font);letter-spacing:0;text-transform:none}
+.wk{margin:0 0 6px;font-weight:700;font-size:.95rem;color:var(--soft)}
+.wp .wt{margin:14px auto 0;max-width:34em;font-size:1rem;line-height:1.6;text-wrap:pretty}
+.wp .env{margin-top:38px}.wp .env .card{padding-bottom:86px}
+@media (min-width:600px){.upn a{grid-template-columns:250px minmax(0,1fr);gap:0 26px;padding:20px 24px 24px 20px}.upn b{font-size:1.5rem}.upn .l{font-size:1.02rem}.kl button>span{font-size:1.1rem}.wh{padding-top:24px}}
 """
 
 SEEK = """(function(){var d=document,m=d.querySelector('#v-main .vplay');if(!m)return;
@@ -186,6 +211,9 @@ def write_all(B):
     esc, ic, a = B.esc, B.ic, B.a
     css = open(os.path.join(B.HERE, 'parity.css')).read() + WCSS
     css = B.re.sub(r'/\*.*?\*/', '', css, flags=B.re.S); css = B.re.sub(r'\s*\n\s*', '', css)
+    import dash
+    env = open(os.path.join(B.HERE, 'sections.css')).read().split('/* @env', 1)[1].split('*/', 1)[1].split('/* @end */', 1)[0]   # the invitation's envelope
+    vcss = '<style>' + dash.squeeze(B, dash.CSS + VCSS + env) + '</style>\n</head>'
     R = f'href="{B.REF}" target="_blank" rel="sponsored noopener"'
     L = f'href="{B.LOGIN}" target="_blank" rel="noopener"'
     NT = '<span class="sr"> (opens in a new tab)</span>'
@@ -265,14 +293,27 @@ def write_all(B):
     sheet = (f'<div class="sheet player" id="player" role="dialog" aria-modal="true" aria-label="Video player" hidden><div class="sheet-in"><div class="pl pl-h" id="pl-pop">'
              f'<div class="pl-dev">{B.bar("", "")}<div class="pl-scr"></div></div><i class="pl-deck" aria-hidden="true"><i></i></i></div></div></div>')
 
+    vorder = [k for sc in dash.SECTIONS for k in sc['keys']]            # the dashboard's order and numbers
+    sect = {k: sc for sc in dash.SECTIONS for k in sc['keys']}
+    number = lambda k: sect[k]['keys'].index(k) + 1
+
+    def thumb(k): return (f'<span class="th" aria-hidden="true"><img src="{a("/parity/img/" + THUMBS[k])}" width="400" height="225" loading="lazy" decoding="async" alt=""><i>{ic("pf")}</i></span>')
+
     def more(skip):
-        items = []
-        for k in ORDER:
-            if k == skip: continue
-            v = B.VIDEOS[k]; im, _ = cover_img(k, '96px', False, v['name'])
-            im = im.replace('width="1280" height="720"', 'width="96" height="54"')
-            items.append(f'<li><a href="/parity/videos/{SLUG[k]}/">{im}<span><b>{esc(PAGES[k]["h1"])}</b><span>{v["d"]}</span></span></a></li>')
-        return '<ul class="mv">' + ''.join(items) + '</ul>'
+        """every other video, as the dashboard's rows, section by section; the whole row opens that video's page"""
+        h = ''
+        for sc in dash.SECTIONS:
+            rows = ''.join(f'<li class="vr"><span class="no" aria-hidden="true">{number(k)}</span>{thumb(k)}<div class="vr-t"><h3><a href="/parity/videos/{SLUG[k]}/">{esc(CARD[k][0])}</a></h3>'
+                           f'<div class="vm"><span class="du">{ic("pf")}{B.VIDEOS[k]["d"]}</span></div></div></li>' for k in sc['keys'] if k != skip)
+            h += f'<div class="{sc["c"]}"><p class="sg">{sc["name"]}</p><ul class="vl">{rows}</ul></div>'
+        return h
+
+    invite = (f'<div class="env"><span class="flap" aria-hidden="true"></span><div class="card"><p class="cb">{B.mark("mk")}<span>Parity Arbitrage</span></p><h2>Your Invitation Is Ready.</h2>'
+              f'<p class="by1">{B.face(64, True)}<span>With MTG As Your Inviter</span></p></div><div class="pocket"><p class="pmin">Minimum To Start<b>{B.MIN}</b></p><p>Parity joins by personal invitation. The minimum is expected to rise to {B.RISE}.</p>'
+              f'<a class="cta" {R}>Join Parity Now{NT} {ic("arrow", "go")}</a><p class="mem">Already a member? <a {L}>{ic("login")}Log In To Parity{NT}</a></p></div></div>')
+    sky = B.minjs(open(os.path.join(B.HERE, "sky.js")).read())
+    global H                                          # the page's parts, for the dashboard's bar and downloads.py
+    H = dict(cover_img=cover_img, lite_of=lite_of, head=head, tail=tail, foot=foot, sheet=sheet, join=join, R=R, L=L, NT=NT, tribe=tribe, parity=parity)
 
     out, entries = {}, []
     for k in ORDER:
@@ -286,19 +327,32 @@ def write_all(B):
             btn = (f'<button type="button" class="vplay pulse" data-play="{k}" aria-label="{esc("Play: " + v["t"] + " (" + v["d"] + ")")}"><span class="pbtn">{ic("pf")}</span></button>')
         fig = (f'<figure class="vid mtgp" id="v-main"><div class="pl pl-h"><div class="pl-dev">{B.bar(v["bar"], v["d"])}<div class="pl-scr">{img}{btn}</div></div>'
                '<i class="pl-deck" aria-hidden="true"><i></i></i></div></figure>')
-        ms = v['moments']
-        km = ('<h2>Key Moments</h2><ul class="km">' + ''.join(f'<li><button type="button" data-at="{s}"><b>{mmss(s)}</b>{esc(t)}</button></li>' for s, t in ms) + '</ul>') if ms else ''
+        ms = v['moments']; sc = sect[k]
+        row = lambda m: f'<li><button type="button" data-at="{m[0]}"><b>{mmss(m[0])}</b><i aria-hidden="true"></i><span>{esc(m[1])}</span></button></li>'
+        cut = 7 if len(ms) > 9 else len(ms)                    # a long video shows its first moments and opens the rest on a tap
+        km = ''
+        if ms:
+            km = (f'<section class="vs" id="moments" aria-labelledby="h-km"><div class="vsh"><h2 id="h-km">Key Moments</h2><p class="sl">Tap a time and the video starts right there.</p></div>'
+                  f'<ol class="kl a{"" if len(ms) > cut else " z"}">' + ''.join(map(row, ms[:cut])) + '</ol>'
+                  + (f'<details class="km2"><summary>Show {len(ms) - cut} More Moments{ic("chev")}</summary><ol class="kl z">' + ''.join(map(row, ms[cut:])) + '</ol></details>' if len(ms) > cut else '') + '</section>')
         jdcard = ''
         if k == 'whynow':
-            jdcard = ('<div class="who"><p class="wk">' + ic('user') + 'The Man Behind Parity Arbitrage</p>'
-                      f'<figure class="jd">{B.JD_IMG}<figcaption><h2 class="jdn">JD Osorio</h2><p class="jdr">Founder &amp; CEO, Parity Arbitrage</p></figcaption></figure>'
-                      f'<p class="wt">{esc(B.FOUNDER)}</p></div>')
-        tx = (f'<h2>Transcript</h2><div class="faq"><details class="qa"><summary><span>Read Every Word Of This Video</span>{ic("chev")}</summary>'
-              f'<p class="tx">{esc(v["transcript"])}</p></details></div>')
-        sec = f'<a class="back" href="/parity/{P["sec"][0]}">{ic("arrow")}Read more on the Parity page: {esc(P["sec"][1])}</a>'
-        sec += f'<a class="back" href="/parity/downloads/#dl-{SLUG[k]}">{ic("download")}Download this video</a>'   # downloads.py (MTG, 21 Dec 2026)
-        crumb = (f'<ol class="crumb"><li><a href="/">MTG TRIBE</a></li><li><a href="/parity/">Parity Arbitrage</a></li><li><a href="/parity/videos/">Videos</a></li>'
-                 f'<li aria-current="page">{esc(P.get("crumb", v["t"]))}</li></ol>')
+            jdcard = (f'<div class="who"><figure class="jd">{B.JD_IMG.replace(B.JD_SIZE, B.JD_SIZE.replace("112", "168"))}<figcaption><p class="wk">The Man Behind Parity Arbitrage</p><h2 class="jdn">JD Osorio</h2>'
+                      f'<p class="jdr">Founder &amp; CEO, Parity Arbitrage</p></figcaption></figure><p class="wt">{esc(B.FOUNDER).replace("co-founder", "co&#8209;founder")}</p></div>')
+        sent = B.re.split(r'(?<=[.!?])\s+(?=[A-Z"\'$0-9])', v['transcript'])
+        paras = [' '.join(sent[n:n + 5]) for n in range(0, len(sent), 5)]                    # short paragraphs: the words are the video's own
+        tx = (f'<section class="vs" id="transcript" aria-labelledby="h-tx"><div class="vsh"><h2 id="h-tx">Transcript</h2><p class="sl">Prefer to read? Here is every word of this video.</p></div>'
+              f'<details class="txd"><summary>Read The Transcript{ic("chev")}</summary>' + ''.join(f'<p>{esc(t)}</p>' for t in paras) + '</details></section>')
+        nx = vorder[(vorder.index(k) + 1) % len(vorder)]
+        upn = (f'<nav class="upn {sect[nx]["c"]}" aria-label="Up next"><p>Up Next</p><a href="/parity/videos/{SLUG[nx]}/">{thumb(nx)}<span><span class="k">{sect[nx]["unit"]} {number(nx)} of {len(sect[nx]["keys"])}, {B.VIDEOS[nx]["d"]}</span>'
+               f'<b>{esc(CARD[nx][0])}</b><span class="l">{esc(dash.SHORT[nx])}</span></span></a></nav>')
+        m = B.re.match(r'(.+?\?|.+?(?=:)):?\s+(.+)$', P['h1'])
+        h1 = f'{esc(m.group(1))}{"" if m.group(1).endswith("?") else "<span class=\"sr\">:</span>"} <span>{esc(m.group(2))}</span>' if m else esc(P['h1'])
+        top = (f'<div class="trail"><a href="/parity/videos/#{sc["id"]}">{ic("arrow")}All Videos</a><span class="num">{sc["unit"]} {number(k)} of {len(sc["keys"])}</span></div>'
+               f'<header class="wh"><h1>{h1}</h1><p class="wl">{esc(P["lead"])}</p></header>')
+        acts = ('<p class="acts">' + (f'<a href="#moments">{ic("clock")}Key Moments</a>' if ms else f'<a href="#transcript">{ic("file")}Transcript</a>')
+                + f'<a href="/parity/downloads/#dl-{SLUG[k]}">{ic("download")}Download</a></p>')
+        sec = f'<p class="acts"><a href="/parity/{P["sec"][0]}">{ic("home")}Read more on the Parity page: {esc(P["sec"][1])}</a></p>'
         thumbs = [B.SITE + c1280, B.SITE + '/parity/img/' + A['og_file']] + ([B.SITE + B.poster(v)] if v['o'] == 'v' else [])
         vid = {'@type': 'VideoObject', '@id': url + '#video', 'name': v['name'], 'description': v['desc'], 'thumbnailUrl': thumbs,
                'uploadDate': v.get('up', B.UPLOADED), 'duration': v['iso'], 'contentUrl': 'https://media.mtgtribe.com/parity/media/' + v['file'], 'embedUrl': url,
@@ -321,11 +375,13 @@ def write_all(B):
               {'@type': 'WebSite', '@id': B.SITE + '/#website', 'url': B.SITE + '/', 'name': 'MTG TRIBE'}, tribe, mtg, parity] + ([jd] if k == 'whynow' else [])
         mtgv = {k: {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': 'v', 's': B.med(v['file']), 'h': B.med(v['hd']), 'p': a(B.poster(v)), **lite_of(v)}} if v['o'] == 'v' else {}
         pre = f'\n<link rel="preload" as="image" fetchpriority="high" href="{a(c1280.replace("1280", "640"))}">'
-        doc = (head(P.get('st', P['title']), P.get('sd', P['lead']), url, A['og_file'], P['h1'], pre, ogt=P['title'], ogd=P['lead']) + crumb + f'<h1>{esc(P["h1"])}</h1><p class="wl">{esc(P["lead"])}</p>' + fig
-               + km + jdcard + join + tx + sec + '<h2>More Parity Arbitrage Videos</h2>' + more(k)
-               + f'<a class="back" href="/parity/videos/">{ic("play")}All Parity Arbitrage videos</a>' + foot + sheet
+        doc = (head(P.get('st', P['title']), P.get('sd', P['lead']), url, A['og_file'], P['h1'], pre, ogt=P['title'], ogd=P['lead'])
+               .replace('</head>', vcss, 1).replace('<main id="main" class="wv">', f'<div class="sky" aria-hidden="true"><canvas></canvas></div>\n<main id="main" class="wv vb wp {sc["c"]}">', 1)
+               + top + fig + acts + km + jdcard + upn + invite + tx + sec
+               + '<section class="vs" aria-labelledby="h-more"><div class="vsh"><h2 id="h-more">More Parity Videos</h2></div>' + more(k) + '</section>'
+               + foot + dash.dock(B, H, '/parity/videos/', sc['id']) + sheet
                + f'\n<script>window.MTGV={json.dumps(mtgv, separators=(",", ":"))};{B.SLOW_JS}</script>\n<script src="{a("/assets/tribe/mtg-player.js")}" defer></script>'
-               + f'\n<script>{SEEK}{B.UD_JS}</script>\n<script src="{a("/assets/video-return.js")}" defer></script>' + tail(ld) + '\n</body>\n</html>\n')
+               + f'\n<script>(function(){{var d=document,w=window,h=d.documentElement,A=[].slice;{dash.NAV}spot()}})();{SEEK}{B.UD_JS}</script>\n<script>{sky}</script>\n<script src="{a("/assets/video-return.js")}" defer></script>' + tail(ld) + '\n</body>\n</html>\n')
         out[SLUG[k]] = doc
         x = lambda s: html.escape(s, quote=False)
         entries.append(f'<url><loc>{url}</loc><lastmod>{B.MODIFIED}</lastmod><image:image><image:loc>{B.SITE}{c1280}</image:loc><image:title>{x(P["h1"])}</image:title></image:image>'
@@ -336,9 +392,6 @@ def write_all(B):
                        + ''.join(f'<video:tag>{x(t)}</video:tag>' for t in v['tags']) + '</video:video></url>')
 
     # the video dashboard: its design, words and script are in dash.py (MTG, 23 Dec 2026)
-    import dash
-    global H                                          # the page's parts, for downloads.py
-    H = dict(cover_img=cover_img, lite_of=lite_of, head=head, tail=tail, foot=foot, sheet=sheet, join=join, R=R, L=L, NT=NT, tribe=tribe, parity=parity)
     body, dock, dv, dash_js, dorder = dash.build(B, _sys.modules[__name__], H)
     cards_n = len(dorder)
     dcss = '<style>' + dash.squeeze(B, dash.CSS) + '</style>\n</head>'
@@ -363,7 +416,7 @@ def write_all(B):
                .replace('</head>', dcss, 1).replace('<main id="main" class="wv">', '<div class="sky" aria-hidden="true"><canvas></canvas></div>\n<main id="main" class="wv vb mtgp">', 1)
                + body + foot + dock + sheet
                + f'\n<script>window.MTGV={json.dumps(dv, separators=(",", ":"))};{B.SLOW_JS}</script>\n<script src="{a("/assets/tribe/mtg-player.js")}" defer></script>'
-               + f'\n<script>{dash_js}{B.UD_JS}</script>\n<script>{B.minjs(open(os.path.join(B.HERE, "sky.js")).read())}</script>\n<script src="{a("/assets/video-return.js")}" defer></script>' + tail(hub_ld) + '\n</body>\n</html>\n')
+               + f'\n<script>{dash_js}{B.UD_JS}</script>\n<script>{sky}</script>\n<script src="{a("/assets/video-return.js")}" defer></script>' + tail(hub_ld) + '\n</body>\n</html>\n')
     x = lambda s: html.escape(s, quote=False)
     entries.insert(0, f'<url><loc>{HUB}</loc><lastmod>{B.MODIFIED}</lastmod><image:image><image:loc>{B.SITE}/parity/img/{ART["hub"]["og_file"]}</image:loc>'
                       f'<image:title>Parity Arbitrage videos</image:title></image:image></url>')

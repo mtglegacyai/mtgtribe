@@ -273,7 +273,9 @@ def watch(only=None):
 def _art(name): return 'file://' + os.path.join(REPO, 'tools', 'parity', 'dash-art', name + '.webp')
 def _pc(name, x, y, w, h): return f'<i class="pc" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background-image:url({_art(name)})"></i>'
 SCENES = {
+ 'explainer': '<i class="tk2" style="left:46px"><u>41&#162;</u><b class="y">YES</b></i><i class="tk2" style="left:530px"><u>55&#162;</u><b class="n">NO</b></i><i class="gp2"></i>',
  'predict': '<i class="em" style="left:52px;top:96px;font-size:230px">&#9748;</i><b class="yn y" style="top:88px">YES</b><b class="yn n" style="top:242px">NO</b>',
+ 'twofa': '<i class="ph2"><u></u><b>482 913</b><i class="cd"></i></i><i class="shd">SHIELD</i>',
  'diff': _pc('ball', 14, 36, 330, 381) + _pc('tape', 455, 120, 345, 176),
  'game': f'<i class="full" style="background-image:url({_art("court")})"></i>',
  'whynow': '<i class="jdr" style="background-image:url(JDPHOTO)"></i><i class="bars">' + ''.join(f'<u style="height:{h}px"></u>' for h in (70, 96, 150, 205, 300)) + '</i>',
@@ -298,21 +300,31 @@ SCENE_CSS = """<style>
 .pm{top:118px;width:214px;height:214px;border-radius:50px;display:grid!important;place-items:center;background:#0b2430;box-shadow:0 0 0 7px #e9bd66,0 24px 40px rgba(0,0,0,.5)}.pm svg{width:138px;height:138px}
 .slip{left:62px;top:62px;width:220px;height:326px;border-radius:18px;background:#f6fbfd;transform:rotate(-6deg);box-shadow:0 26px 44px rgba(0,0,0,.55)}.slip u{left:26px;height:22px;border-radius:9px;background:#c4d3db}.slip u:nth-child(1){top:36px;width:120px;background:#0b2430}.slip u:nth-child(2){top:88px;width:168px}.slip u.s{top:126px;width:140px}.slip b{left:26px;right:26px;bottom:34px;height:76px;border-radius:16px;display:grid!important;place-items:center;font-size:38px;font-weight:800;color:#fff;background:#1f9d57}
 .okc{left:532px;top:118px;width:214px;height:214px;border-radius:50%;display:grid!important;place-items:center;font-weight:800;font-size:140px;color:#04261a;background:linear-gradient(180deg,#8df7cf,#2fcf93);box-shadow:0 24px 40px rgba(0,0,0,.5)}
+.tk2{top:88px;width:224px;height:274px;border-radius:34px;background:linear-gradient(180deg,#17465a,#0a2532);box-shadow:inset 0 0 0 3px rgba(124,197,212,.6),0 26px 44px rgba(0,0,0,.55)}.tk2 u{left:0;right:0;top:44px;text-align:center;font-size:92px;font-weight:800;letter-spacing:-.04em;color:#fff}.tk2 b{left:40px;right:40px;bottom:34px;height:66px;border-radius:18px;display:grid!important;place-items:center;font-size:42px;font-weight:800}
+.gp2{left:270px;top:219px;width:260px;height:12px;background:linear-gradient(90deg,#ffe08a,#e9b04a);box-shadow:0 0 34px rgba(233,189,102,.8)}
+.sc.twofa{background:radial-gradient(80% 100% at 76% 45%,#1d5f74,#08202b 78%)}
+.ph2{left:80px;top:34px;width:214px;height:382px;border-radius:38px;background:linear-gradient(180deg,#103141,#071a23);box-shadow:0 0 0 8px #05090c,0 0 0 11px #e9bd66,0 26px 44px rgba(0,0,0,.6)}.ph2 u{left:74px;top:18px;width:66px;height:16px;border-radius:9px;background:#05090c}.ph2 b{left:0;right:0;top:112px;text-align:center;font-size:47px;font-weight:800;letter-spacing:-.01em;color:#fff}.ph2 .cd{left:63px;top:206px;width:88px;height:88px;border-radius:50%;background:conic-gradient(#7cc5d4 0 68%,rgba(255,255,255,.14) 0);-webkit-mask:radial-gradient(circle,transparent 54%,#000 56%)}
+.shd{left:486px;top:78px;width:270px;height:290px}.shd svg{width:100%;height:100%;filter:drop-shadow(0 22px 30px rgba(0,0,0,.55))}
 </style>"""
 
-def small():
+SHIELD = ('<svg viewBox="0 0 100 108"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a6"/><stop offset=".55" stop-color="#e9b04a"/><stop offset="1" stop-color="#b97c22"/></linearGradient></defs>'
+          '<path d="M50 3 92 18v32c0 27-18 46-42 55C26 96 8 77 8 50V18z" fill="url(#g)"/><path d="M50 13 83 25v25c0 21-14 36-33 44-19-8-33-23-33-44V25z" fill="#0c2a38"/><path d="m33 52 13 13 23-26" fill="none" stroke="#8df7cf" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+def small(*only):
     """The video dashboard's small pictures (dash.py): the scenes above for its rows, and a 171 wide phone screen of the vertical videos on its two doors."""
     sys.path.insert(0, os.path.join(REPO, 'parity', '_build'))
     import watch as W, dash
     for k, sc in SCENES.items():
-        im = shoot(SCENE_CSS + f'<div class="sc {k}">' + sc.replace('JDPHOTO', JD).replace('MARK', mark()) + '</div>', 800, 450, 1)
+        if only and k not in only: continue
+        im = shoot(SCENE_CSS + f'<div class="sc {k}">' + sc.replace('JDPHOTO', JD).replace('MARK', mark()).replace('SHIELD', SHIELD) + '</div>', 800, 450, 1)
         im.convert('RGB').resize((400, 225), Image.LANCZOS).save(os.path.join(IMG, W.THUMBS[k]), 'WEBP', quality=82, method=6)
-    for k in [k for s in dash.SECTIONS for k in s['fan']]:
+    for k in [] if only else [k for s in dash.SECTIONS for k in s['fan']]:
         im = Image.open(os.path.join(IMG, W.ART[k]['poster'])).convert('RGB')
         im.resize((171, 304), Image.LANCZOS).save(os.path.join(IMG, W.FANS[k]), 'WEBP', quality=82, method=6)
 
 if __name__ == '__main__':
     os.makedirs(IMG, exist_ok=True)
     want = sys.argv[1:] or ['cover', 'poster', 'og']
+    if want[:1] == ['small']: small(*want[1:]); sys.exit()
     if want[:1] == ['watch']: watch(want[1:]); sys.exit()
     for k in want: globals()[k]()

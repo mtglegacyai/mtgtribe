@@ -150,6 +150,8 @@ def wav(n, lazy=True): return f'<span class="wav" data-overlay style="--pf:{n}px
 JD_IMG = ('<img class="jdp" src="/parity/img/parity-arbitrage-founder-ceo-jd-osorio-192.webp" srcset="/parity/img/parity-arbitrage-founder-ceo-jd-osorio-96.webp 96w, '
           '/parity/img/parity-arbitrage-founder-ceo-jd-osorio-192.webp 192w, /parity/img/parity-arbitrage-founder-ceo-jd-osorio-384.webp 384w" sizes="112px" '
           'width="112" height="112" loading="lazy" decoding="async" alt="JD Osorio, founder and CEO of Parity Arbitrage">')
+JD_SIZE = 'sizes="112px" width="112" height="112"'    # the page draws him at 168 (sections.py, watch.py)
+assert JD_SIZE in JD_IMG
 # moving between the Parity pages starts loading the next one the moment a link is hovered or touched (browsers that can; the others as before)
 SPEC = '<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/parity/*"},"eagerness":"moderate"}]}</script>'
 # every video's own page, for the footer of the main page (all ten: three were missing before 21 Dec 2026)
@@ -161,6 +163,7 @@ VIDEO_LINKS = [('parity-arbitrage-explained', 'Parity Explained'), ('what-is-a-p
 
 # ------------------------------------------------------------------ icons (lucide, ISC licence), plus the player's own
 ICONS = {
+ 'plane': '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
  'arrow': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
  'check': '<path d="M20 6 9 17l-5-5"/>',
  'menu': '<line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>',
@@ -476,21 +479,15 @@ TAPE = [('S&amp;P 500 &gt; 7,400', '47&cent;', 'up', '0.8'), ('NBA FINALS · GAM
 
 # The terms, up front (MTG, 15 Dec 2026: "make my page more compelling, more clearer ... optimised for conversions and rankings", from Parity's
 # program materials in his screenshots). Never the program's daily payout range (1.2% to 2.3%): a return figure, like the ROI.
-# A fourth value 'new' puts the small gold New badge on a tile (the two terms Parity changed on 21 Dec 2026).
-TERMS = [('gift', 'Free Account', 'No joining fee and no monthly fee. Creating your account costs nothing.'),
-         ('wallet', 'USDT Or USDC', 'Deposit on ERC20 or BEP20, with no deposit fee.'),
-         ('trend', f'{MIN} To Start, For Now', f'Your first deposit. The minimum is expected to rise to {RISE}.'),
-         ('plus', f'Add More From {ADD_MIN}', f'Already funded? Additional deposits now start at {ADD_MIN}.', 'new'),
-         ('clock', f'Withdraw From {WD_MIN}', f'The minimum withdrawal is {WD_MIN}, in every withdrawal category. Processed in up to 48 hours, with a 1% fee.', 'new'),
-         ('hourglass', 'A 90-Day Hold', 'From each deposit. Taking trading funds out early costs an extra 5% (6% in total); after 90 days, no early charge.'),
-         ('coins', 'Commissions Any Time', f'No 90-day rule on commissions. The {WD_MIN} minimum withdrawal applies.')]
-# This is not crypto trading (the same screenshots, in our own words)
-VS_NO = ['You bet on direction: up or down, you are guessing.', 'One bad headline can put your position underwater.',
-         'You stay glued to charts, news and hype.', 'Emotions run the account: fear sells low, greed buys high.']
-VS_YES = ["You don't predict the outcome: you target the <b>price gap</b> between platforms.",
-          'Both sides of the same event, priced differently: <b>maths, not opinion</b>.',
-          'Hands-off: technology watches prices around the clock, because gaps vanish in milliseconds.',
-          'Every opportunity is checked for costs, liquidity and execution risk first.']
+# (icon, term, its value, the detail); a fifth value 'new' puts the small gold New badge on a tile (the two terms Parity changed on 21 Dec 2026).
+TERMS = [('gift', 'Joining Fee', 'Free', 'No monthly fee either. Creating your account costs nothing.'),
+         ('wallet', 'Deposit In', 'USDT Or USDC', 'On ERC20 or BEP20, with no deposit fee.'),
+         ('trend', 'First Deposit', MIN, f'The minimum, for now. It is expected to rise to {RISE}.'),
+         ('plus', 'Adding More', f'From {ADD_MIN}', 'Once your account is funded.', 'new'),
+         ('clock', 'Withdrawals', f'From {WD_MIN}', 'In every withdrawal category. Processed in up to 48 hours, with a 1% fee.', 'new'),
+         ('hourglass', 'Hold Period', '90 Days', 'From each deposit. Taking trading funds out early costs an extra 5% (6% in total); after 90 days, no early charge.'),
+         ('coins', 'Commissions', 'Any Time', f'No 90-day rule. The {WD_MIN} minimum withdrawal applies.')]
+# crypto trading against prediction market arbitrage, the topics of Quick Answers and the doors: sections.py
 
 # The compensation plan (MTG, 15 Dec 2026: "a small, compelling Compensation Plan section for those who are interested in building, which is
 # optional"), from Parity's own plan: 3 levels on the referrals' daily income, paid daily; recruiting optional; commissions need a $1,000
@@ -514,12 +511,9 @@ PROOF_TEXT = (f'{PROOF_LEAD} Under Funds in your dashboard: ' + ' '.join(f'{i}. 
 # Parity's presentation (MTG's screenshots of the 18 Dec 2026 call, slides "parity / EXPLAINED"): market volume, the prediction market explosion,
 # who is behind Parity, the compensation plan. Parity's figures, named as Parity's; notional volume is face value, not deposits, revenue or profits.
 VOL = [('Jan', 27), ('Feb', 22.9), ('Mar', 26.6), ('Apr', 30.1), ('May', 31.3), ('Jun', 53.2), ('Jul', 58.2), ('Aug', 52), ('Sep', 79.5)]
-GROWTH = [('24.2&times;', 'Daily Trading Activity', '99.4 million to 2.41 billion contracts a day'),
-          ('10.3&times;', 'Market Participation', '660,000 to 6.8 million traders'),
-          ('+65.6%', 'Quarterly Volume Growth', 'Q3 2026 against Q2 2026')]
-STORY = [('Mar 2026', 'Development Begins', 'JD Osorio began developing Parity.'),
-         ('Aug 2026', 'Trading Its Own Capital', 'The team began trading with its own capital first.'),
-         ('Oct 2026', 'Open To Members', 'Parity launched its platform for members.')]
+STORY = [('Mar 2026', 'Development Begins', 'JD Osorio starts building Parity.'),
+         ('Aug 2026', 'Own Capital First', 'The team trades its own money first.'),
+         ('Oct 2026', 'Open To Members', 'The platform launches for members.')]
 FOUNDER = ("JD Osorio is the founder, owner and CEO of Parity Arbitrage: a mechanical engineer and technology entrepreneur who, Parity says, worked with Binance "
            "as a technology contractor. Eduardo Castillo is co-founder and CTO.")
 
@@ -619,7 +613,7 @@ assert sorted(FAQ_ORDER) == sorted(q for q, _ in FAQ), 'every question in FAQ_OR
 FAQ.sort(key=lambda qa: FAQ_ORDER.index(qa[0]))
 
 def page(readable=False):
-    css = open(os.path.join(HERE, 'parity.css')).read()
+    css = open(os.path.join(HERE, 'parity.css')).read() + open(os.path.join(HERE, 'sections.css')).read()
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S); css = re.sub(r'\s*\n\s*', '', css)
     js = open(os.path.join(HERE, 'parity.js')).read()
     sky = open(os.path.join(HERE, 'sky.js')).read()
@@ -631,14 +625,13 @@ def page(readable=False):
     mtgv = {k: {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': 'v', 's': med(v['file']), 'h': med(v['hd']), 'p': a(poster(v)),
                 **({'l': lite(v['file'])} if lite(v['file']) else {})}
             for k, v in VIDEOS.items() if v['o'] == 'v'}
-    vlinks = ' · '.join(f'<a href="/parity/videos/{sl}/">{lb}</a>' for sl, lb in VIDEO_LINKS)
+    vlinks = ''.join(f'<a href="/parity/videos/{sl}/">{lb}</a>' for sl, lb in VIDEO_LINKS)
     vmax = max(v for _, v in VOL)
     LAB = ' class="lab"'
     vol_bars = ''.join(f'<li tabindex="0" style="--h:{v / vmax * 100:.1f}%;--k:{k}"{LAB if k in (0, len(VOL) - 1) else ""}><b>${v:g}B</b><i></i><span>{m}</span></li>'
                        for k, (m, v) in enumerate(VOL))
     vol_aria = 'Monthly prediction market trading volume in 2026, in billions of dollars: ' + ', '.join(f'{m} {v:g}' for m, v in VOL) + '.'
-    growth = ''.join(f'<div class="gt"><b>{x}</b><p>{t}</p><span>{d}</span></div>' for x, t, d in GROWTH)
-    story = ''.join(f'<li class="past"><span class="dot" aria-hidden="true"></span><p class="when">{w}</p><p class="what">{t}</p><p class="how">{h}</p></li>' for w, t, h in STORY)
+    story = ''.join(f'<li>{ic("check")}<p class="when">{w}</p><b>{t}</b><small>{h}</small></li>' for w, t, h in STORY)
     tape = ''.join(f'<span class="tk"><b>{n}</b><em>{p}</em><i class="{d}">{"&#9650;" if d == "up" else "&#9660;"}{c}</i></span>' for n, p, d, c in TAPE)
     tiles = [('play', 'Watch The Videos', 'href="/parity/videos/"'), ('scale', 'How It Works', 'href="#how"'), ('zap', 'Not Crypto Trading', 'href="#diff"'),
              ('clock', 'Why Now', 'href="#now"'), ('steps', '3 Simple Steps', 'href="#start"'), ('file', 'The Terms', 'href="#terms"'),
@@ -662,7 +655,7 @@ def page(readable=False):
             f'<a class="go" {R} aria-label="Join Parity: opens Parity\'s sign-up page in a new tab"><span class="disc">{ic("userplus")}</span><span>Join</span></a>'
             f'<a href="#start" data-k="start">{ic("steps")}<span>Steps</span></a><a href="#faq" data-k="faq">{ic("help")}<span>FAQ</span></a></nav>')
     game_card = (f''' <div class="game rv" id="game">
-  <p class="gk"><span class="clk" aria-hidden="true">0.0</span><b>Everybody Sees The Game. Not Everybody Sees The Market.</b></p>
+  <h3 class="gk"><span class="clk" aria-hidden="true">0.0</span>Everybody Sees The Game. Not Everybody Sees The Market.</h3>
   <div class="gv">{game_video()}</div>
   <p class="gl">One shot, two prices: see why Parity looks at the gap between the prices, not at the outcome of the game.</p>
   <p class="gq">Let the fans predict the outcome. Let the AI find the inefficiencies.</p>
@@ -670,23 +663,13 @@ def page(readable=False):
 ''' if GAME_CARD else '')
     proof_list = ('<ol class="psteps">' + ''.join(f'<li><span class="pn" aria-hidden="true">{l}</span><p>{rich(t)}</p></li>'
                                                 for l, t in zip('abc', PROOF_STEPS)) + '</ol>')
-    vs_no = ''.join(f'<li>{ic("x")}<span>{t}</span></li>' for t in VS_NO)
-    vs_yes = ''.join(f'<li>{ic("check")}<span>{t}</span></li>' for t in VS_YES)
-    tracks = ''.join(f'<div class="tmr" style="--r:{r}"><p class="tml"><b>{esc(lab)}</b><small>{esc(sub)}</small></p><ol class="tmd">'
-                     + ''.join(f'<li class="{k or "off"}" style="--d:{i}"><span class="dn">{d}</span><span class="dx">{esc(x) if x else "&nbsp;"}</span></li>'
-                               if k else f'<li class="off" aria-hidden="true"><span class="dn">{d}</span></li>' for i, (d, k, x) in enumerate(days))
-                     + '</ol></div>' for r, (lab, sub, days) in enumerate(TIMING))
-    terms = ''.join(f'<li{" class=\"nw\"" if nw else ""}>{ic(i)}<span><b>{esc(t)}{"<em>New</em>" if nw else ""}</b>{esc(x)}</span></li>' for i, t, x, *nw in TERMS)
-    levels = ''.join(f'<li class="l{n}"><span class="lnum">{n}</span><span class="lt"><b>Level {n}</b><span>{esc(who)}</span></span>'
-                     f'<b class="lpc" data-to="{v}" data-suf="%">{pc}</b><span class="lb" aria-hidden="true"><i style="--w:{v / 9 * 100:.1f}%"></i></span></li>'
-                     for n, pc, v, who in LEVELS)
     def answer(q, ans):
         if ans == PROOF_TEXT:
             return (f'<p>{esc(PROOF_LEAD)} Under <b>Funds</b> in your dashboard:</p>{proof_list}'
                     f'<p class="pnote">{ic("hash")}<span>{rich(PROOF_HASH)}</span></p><p class="pnote">{ic("shield")}<span>{esc(PROOF_KEEP)}</span></p>'
                     f'<p><button type="button" class="inl" data-play="proof">{ic("pf")}Watch How ({VIDEOS["proof"]["d"]})</button>')
         return f'<p>{esc(ans)}'
-    faq = ''.join(f'<details class="qa rv" name="faq"><summary><span>{esc(q)}</span>{ic("chev")}</summary>{answer(q, ans)}'
+    faq = {q: (f'<details class="qa" name="faq"><summary><span>{esc(q)}</span>{ic("chev")}</summary>{answer(q, ans)}'
                   + (f' <button type="button" class="inl" data-play="twofa">{ic("pf")}Watch The 2FA Video ({VIDEOS["twofa"]["d"]})</button>' if 'every tap' in ans else '')
                   + (f' <button type="button" class="inl" data-play="predict">{ic("pf")}Watch: What Is A Prediction Market? ({VIDEOS["predict"]["d"]})</button>' if q == 'What is a prediction market?' else '')
                   + (f' <button type="button" class="inl" data-play="diff">{ic("pf")}Watch: Is Parity Crypto Trading? ({VIDEOS["diff"]["d"]})</button>' if q == 'Is Parity crypto trading?' else '')
@@ -694,7 +677,9 @@ def page(readable=False):
                   + (f' <button type="button" class="inl" data-play="week">{ic("pf")}Watch: Your First Week With Parity ({VIDEOS["week"]["d"]})</button>' if q.startswith('When will my deposit show') else '')
                   + (f' <a class="inl wa" {W}>{wav(30)}WhatsApp MTG</a>' if q.startswith('Can I talk') else '')
                   + (f' <a class="inl" {L}>{ic("login")}Log In To Parity{NT}</a>' if q.startswith('I already') else '')
-                  + '</p></details>' for q, ans in FAQ)
+                  + '</p></details>') for q, ans in FAQ}
+    import sections as SEC                             # the page from the doors to the invitation (the facelift, 23 Dec 2026)
+    X = dict(R=R, L=L, NT=NT, W=W, faq=faq, game_card=game_card, vol_bars=vol_bars, vol_aria=vol_aria, story=story)
     body = f'''<a class="skip" href="#top">Skip to the page</a>
 <div class="sky" aria-hidden="true"><canvas></canvas></div>
 {SPRITE}
@@ -726,193 +711,10 @@ def page(readable=False):
 
 <div class="tape" aria-hidden="true"><span class="tlb">Sample prices</span><div class="tt"><div class="tw">{tape}{tape}</div></div></div>
 
-<section class="sec" id="how" aria-labelledby="h-how">
- <p class="eb rv"><span>01</span>The Gap</p>
- <h2 id="h-how" class="rv">How Parity Finds The Gap</h2>
- <p class="sub rv">Think of two shops selling the same item at different prices. Parity looks for that difference across prediction markets like Polymarket and Kalshi, where each platform sets its own prices.</p>
- <div class="pm101 rv"><span class="pmg" aria-hidden="true"><b>70%</b></span><p class="pmt">New To Prediction Markets?</p>
-  <p class="pms">What they are, how the price works, and why the same question can carry two prices.</p>
-  <button type="button" class="mini ghost" data-play="predict">{ic('pf')}Watch This First ({VIDEOS['predict']['d']})</button></div>
- <div class="gap rv" id="gapviz">
-  <div class="mk2">
-   <div class="pc"><span class="pp">Platform A</span><span class="pr"><b class="pv">41&cent;</b><span class="ch yes">YES</span></span></div>
-   <span class="plus" aria-hidden="true">{ic('plus')}</span>
-   <div class="pc"><span class="pp">Platform B</span><span class="pr"><b class="pv">55&cent;</b><span class="ch no">NO</span></span></div>
-  </div>
-  <div class="bar" role="img" aria-label="41 cents plus 55 cents is 96 cents. One side pays $1.00, so 4 cents is the gap before costs.">
-   <div class="trk"><i class="s1" style="--w:41%"><span>41&cent;</span></i><i class="s2" style="--w:55%"><span>55&cent;</span></i><i class="s3" style="--w:4%"></i></div>
-   <div class="scale"><span>0&cent;</span><span class="pay">Pays $1.00</span></div>
-  </div>
-  <div class="sum"><span>Together <b>96&cent;</b></span><span>Pays <b class="tq">$1.00</b></span><span class="gp">The Gap: <b>4&cent;</b> before costs</span></div>
-  <p class="note">The example from Parity's video. Gaps like this can close in milliseconds, so every one is checked before Parity acts.</p>
- </div>
-{game_card}</section>
-
-<section class="sec" id="diff" aria-labelledby="h-diff">
- <p class="eb rv"><span>02</span>The Difference</p>
- <h2 id="h-diff" class="rv">Let's Be Clear: This Is Not Crypto Trading</h2>
- <p class="sub rv">No charts to stare at, no coin to pray over, no buying the dip and hoping. Prediction market arbitrage works in a different way.</p>
- <div class="pm101 rv"><span class="pmg" aria-hidden="true"><b>3&cent;</b></span><p class="pmt">Crystal Ball Or Measuring Tape?</p>
-  <p class="pms">The difference in pictures: crypto trading guesses up or down, Parity measures a price gap that is already there.</p>
-  <button type="button" class="mini ghost" data-play="diff">{ic('pf')}Watch The Difference ({VIDEOS['diff']['d']})</button></div>
- <div class="vs rv">
-  <div class="vc vno"><p class="vh">{ic('x')}Crypto Trading</p><ul>{vs_no}</ul></div>
-  <span class="vsd" aria-hidden="true">VS</span>
-  <div class="vc vyes"><span class="vbadge">The Arbitrage Way</span><p class="vh">{ic('check')}Prediction Market Arbitrage</p><ul>{vs_yes}</ul></div>
- </div>
- <blockquote class="qt rv"><p>&ldquo;We're not trying to predict the future. We're identifying inefficiencies in how markets price it.&rdquo;</p><cite>Parity Arbitrage</cite></blockquote>
-</section>
-
-<section class="sec" id="now" aria-labelledby="h-now">
- <p class="eb rv"><span>03</span>Why Now</p>
- <h2 id="h-now" class="rv">A Booming Market. An Early Start.</h2>
- <p class="sub rv">Prediction markets are one of the fastest growing markets in the world, and Parity is still in pre-launch.</p>
- <div class="pm101 wn rv"><span class="pmg pmw" aria-hidden="true"><b>3&times;</b></span><p class="pmt">Why Now, Explained</p>
-  <p class="pms">The market explosion, who is behind Parity, and why the timing matters, in plain words.</p>
-  <button type="button" class="mini ghost" data-play="whynow">{ic('pf')}Watch The Explainer ({VIDEOS['whynow']['d']})</button></div>
- <div class="stats rv">
-  <div class="st"><b data-to="50" data-pre="$" data-suf="B+">$50B+</b><span>Traded in 2025</span></div>
-  <div class="st"><b data-to="640" data-pre="$" data-suf="B+">$640B+</b><span>Traded in 2026 so far</span></div>
-  <div class="st"><b>24/7</b><span>Open around the clock</span></div>
- </div>
- <p class="src rv">Industry figures from Parity's video.</p>
- <div class="boom rv" id="boom">
-  <p class="bk">{ic('rocket')}The Prediction Market Explosion</p>
-  <h3 class="bh">Trading Volume Is Scaling Fast</h3>
-  <div class="vol" role="img" aria-label="{vol_aria}">
-   <p class="vcap">Monthly trading volume, 2026 <span>($ billions)</span></p>
-   <div class="vplot"><i class="vg" style="--y:25%"></i><i class="vg" style="--y:50%"></i><i class="vg" style="--y:75%"></i><ol class="vbars">{vol_bars}</ol></div>
-  </div>
-  <div class="grw">{growth}</div>
-  <div class="b2">
-   <div class="bb"><b>$410B+</b><span>Traded in 2026 to October, on CFTC&#8209;registered markets alone</span></div>
-   <div class="bb fc"><b>$10T</b><span>Yearly volume forecast for 2035 (Bernstein, not guaranteed)</span></div>
-  </div>
-  <p class="bline">More activity can create more price differences between platforms. <b>More gaps for Parity to find.</b></p>
-  <p class="tsrc">From Parity's presentation, December 2026. Volume is notional: the contracts' face value, not deposits, revenue or profits. Coverage differs by source.</p>
- </div>
- <div class="who rv" id="who">
-  <p class="wk">{ic('user')}Who Is Behind Parity?</p>
-  <figure class="jd">{JD_IMG}
-   <figcaption><h3 class="jdn">JD Osorio</h3><p class="jdr">Founder &amp; CEO, Parity Arbitrage</p></figcaption></figure>
-  <p class="wt">{esc(FOUNDER).replace('JD Osorio', '<b>JD Osorio</b>', 1).replace('Eduardo Castillo', '<b>Eduardo Castillo</b>', 1)}</p>
-  <p class="ws">{ic('pin')}<span>Panama is the planned jurisdiction of incorporation. Built in Latin America, for a global market.</span></p>
- </div>
- <p class="tlh rv">The Story So Far, And What&#x27;s Next</p>
- <ol class="tl tl6 rv">
-  {story}
-  <li class="on"><span class="dot" aria-hidden="true"></span><p class="when">Now</p><p class="what">Pre-Launch, {MIN} To Start</p><p class="how">The platform is live while Parity refines the back office, onboarding and reporting. The minimum is expected to rise to {RISE}, so early members start at {MIN}.</p></li>
-  <li><span class="dot" aria-hidden="true"></span><p class="when">22 To 24 Jan 2027</p><p class="what">Parity Panama Leaders Summit</p><p class="how">Parity's first leadership gathering, in Panama City, for qualifying members.</p></li>
-  <li><span class="dot" aria-hidden="true"></span><p class="when">About 15 Feb 2027</p><p class="what">Official Launch (Expected)</p><p class="how">The end of pre-launch, as Parity has announced it.</p></li>
- </ol>
-</section>
-
-<section class="sec" id="start" aria-labelledby="h-start">
- <p class="eb rv"><span>04</span>Get Started</p>
- <h2 id="h-start" class="rv">Start In 3 Simple Steps</h2>
- <div class="pm101 rv"><span class="pmg" aria-hidden="true"><b>7</b></span><p class="pmt">Your First Week, Step By Step</p>
-  <p class="pms">From your invitation to your first results: the 3 steps, when your deposit starts trading, withdrawals and the 90-day hold.</p>
-  <button type="button" class="mini ghost" data-play="week">{ic('pf')}Watch Your First Week ({VIDEOS['week']['d']})</button></div>
- <ol class="steps">
-  <li class="rv"><span class="n">1</span><div><p class="t">Tap Join Parity Now</p><p>Parity joins by personal invitation. MTG's link is your invitation: create your free account in a few minutes, and fund it when you're ready.</p></div>
-   <a class="cta" {R}>Join Parity Now{NT} {ic('arrow', 'go')}</a></li>
-  <li class="rv"><span class="n">2</span><div><p class="t">Turn On 2FA</p><p>Two-factor authentication protects your withdrawals. It takes a minute with Google Authenticator.</p>
-   <button type="button" class="mini ghost" data-play="twofa">{ic('pf')}Watch How ({VIDEOS['twofa']['d']})</button></div></li>
-  <li class="rv big"><span class="n">3</span><div><p class="t">Add Funds: <span class="g">{MIN} To Start</span></p><p>In your dashboard, tap <b>Funds</b>: USDT or USDC on ERC20 or BEP20, no deposit fee. {MIN} is today's minimum, and a {ELIG} trading balance is what qualifies you for commissions. It is expected to rise to <b>{RISE}</b>, so now is the time to start. Already funded? Add more from <b>{ADD_MIN}</b>.</p>
-   <button type="button" class="mini ghost" data-play="deposit">{ic('pf')}Watch My Real Deposit ({VIDEOS['deposit']['d']})</button></div>
-   <div class="proof" id="proof">
-    <p class="pt">{ic('receipt')}<span>Then Submit Your Proof Of Payment <span class="must">Must Do</span></span></p>
-    <p>{esc(PROOF_LEAD)} Under <b>Funds</b>, fill in <b>Amount sent / to send</b> and your <b>Transaction hash</b>, then tap <b>Submit payment for verification</b>.</p>
-    <button type="button" class="mini ghost" data-play="proof">{ic('pf')}Watch How ({VIDEOS['proof']['d']})</button>
-   </div></li>
- </ol>
- <p class="help rv">Stuck on a step? <a {W}>{wav(44)}<span>MTG is one message away</span></a></p>
- <div class="terms rv" id="terms"><h3 class="tth">The Terms, Up Front</h3><ul class="tg">{terms}</ul>
-  <p class="tsrc">From Parity's program materials, December 2026. Parity may change its terms.</p></div>
-</section>
-
-<section class="sec" id="timing" aria-labelledby="h-timing">
- <p class="eb rv"><span>05</span>Parity Essentials</p>
- <h2 id="h-timing" class="rv">Timing Is Everything</h2>
- <p class="sub rv">Every trading cycle has three stages. Here is when your deposit, your trading and your results show in your dashboard.</p>
- <ol class="cyc rv" aria-label="The three stages of every trading cycle">
-  <li class="post"><span class="cn">1</span>{ic('wallet')}<b>Funds Are Posted</b><small>Your deposit or your profits land in your dashboard</small></li>
-  <li class="trade"><span class="cn">2</span>{ic('trend')}<b>Funds Trade</b><small>The day after they are posted</small></li>
-  <li class="res"><span class="cn">3</span>{ic('chart')}<b>Results Are Reported</b><small>The day after that, with any resulting profits available to withdraw</small></li>
- </ol>
- <div class="tmx rv">
-  <p class="tmh" aria-hidden="true"><span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span></p>{tracks}
- </div>
- <div class="cut rv">
-  <p class="cutk">{ic('clock')}<b>The Daily Cutoff: 7 PM Panama Time</b></p>
-  <p>New deposits sent <b>before 7 PM</b> are generally posted the same day; <b>after 7 PM</b>, typically the next day. Posting can take up to 24 hours, though it is usually much sooner.</p>
-  <p class="yt" id="yourtime" hidden>{ic('globe')}<span>On your clock, the 7 PM cutoff is <b data-cut></b>.</span></p>
- </div>
- <p class="rule rv"><b>The principle is simple:</b> funds trade the day after they are posted. Results, and any resulting profits available to withdraw, are reported the day after that.</p>
- <p class="tsrc rv">From Parity's "Timing Is Everything" guide, December 2026. Examples. Trading cycles run from 12:01 AM to 11:59 PM each calendar day, Panama time (UTC-5), the same clock as Panama City, Bogotá, Lima, Quito and New York in standard time. Withdrawals are subject to platform terms and processing times.</p>
-</section>
-
-<section class="sec" id="plan" aria-labelledby="h-plan">
- <p class="eb rv"><span>06</span>For Builders</p>
- <h2 id="h-plan" class="rv">The Compensation Plan, Plain And Simple</h2>
- <p class="sub rv">Building a team is optional: you can take part without inviting anyone. If you do share Parity, a simple 3&#8209;level plan pays referral bonuses <b>daily</b>, calculated on your team's daily income.</p>
- <div class="pm101 rv"><span class="pmg" aria-hidden="true"><b>10</b></span><p class="pmt">See It In Numbers</p>
-  <p class="pms">You, 10, 100, 1,000: how the 3 levels add up, worked out with Parity's own $100 example. For builders.</p>
-  <button type="button" class="mini ghost" data-play="plan">{ic('pf')}Watch The Compensation Plan ({VIDEOS['plan']['d']})</button></div>
- <div class="comp rv" id="compviz">
-  <p class="you">{ic('user')}<span>You</span></p>
-  <ol class="lv">{levels}</ol>
-  <div class="ex">
-   <p class="exh">How To Read It</p>
-   <p class="ext">Percentages are calculated on daily earnings. <span class="g">No commissions are paid from member deposits.</span></p>
-   <div class="eq" role="img" aria-label="Example only: if a direct referral had $100 of daily income on a given day, a 9% Level 1 bonus would be $9 for that day."><span><b>$100</b><small>A direct referral's daily income</small></span><i aria-hidden="true">&times;</i><span><b>9%</b><small>Level 1</small></span><i aria-hidden="true">=</i><span class="res"><b>$9</b><small>Your bonus that day</small></span></div>
-   <p class="exn">Example only. Daily income varies, can be lower and is not guaranteed, so bonuses vary too.</p>
-  </div>
-  <ul class="cq"><li>{ic('check')}Optional</li><li>{ic('check')}Paid Daily</li><li>{ic('wallet')}<a href="#eligible">Commissions Need A {ELIG} Trading Balance</a></li></ul>
- </div>
- <div class="elig rv" id="eligible">
-  <p class="elk">{ic('shield')}Commission Eligibility</p>
-  <h3 class="elh">Ready When You Are.</h3>
-  <p class="ell">Good things are worth sharing. Just make sure you're eligible to receive the commissions.</p>
-  <div class="elr"><b>{ELIG}</b><span>The minimum <strong>trading balance</strong> to keep in your own Parity account, to qualify for commissions from your personal referral link.</span></div>
-  <ul class="elx">
-   <li class="ok">{ic('check')}<span><b>Funded With {ELIG} Or More</b>Eligible for commissions</span></li>
-   <li class="no">{ic('x')}<span><b>Registered And Sharing Only</b>Not eligible yet</span></li>
-  </ul>
-  <p class="eln">Registered but not funded yet, or below {ELIG}? Go to <b>Funds</b>, the Deposit section of your dashboard, when you're ready. Parity's support team is there to help you get started.</p>
-  <button type="button" class="mini ghost" data-play="deposit">{ic('pf')}Watch How To Deposit ({VIDEOS['deposit']['d']})</button>
-  <p class="elj">Not a member yet? Join first, then fund your account to qualify.</p>
-  <a class="cta" {R}>Join Parity Now{NT} {ic('arrow', 'go')}</a>
-  <p class="tsrc">From Parity's commission eligibility notice, December 2026. Commission eligibility is subject to the club's terms and conditions.</p>
- </div>
-</section>
-
-<section class="sec" id="faq" aria-labelledby="h-faq">
- <p class="eb rv"><span>07</span>Questions</p>
- <h2 id="h-faq" class="rv">Quick Answers</h2>
- <div class="faq">{faq}</div>
-</section>
-
-<section class="sec last" id="join" aria-labelledby="h-join">
- <div class="end rv">
-  <span class="endmk">{mark('mk')}</span>
-  <h2 id="h-join">Your Invitation Is Ready.</h2>
-  <p class="pk">With MTG As Your Inviter</p>
-  <ul class="perks">
-   <li>{ic('check')}<span><b>Every Step On Video</b>2FA, your deposit and the proof of payment, in plain words.</span></li>
-   <li>{ic('check')}<span><b>MTG's Own $1,000 Deposit</b>Filmed start to finish, from Binance to the credited balance. <button type="button" class="inl" data-play="deposit">{ic('pf')}Watch ({VIDEOS['deposit']['d']})</button></span></li>
-   <li>{ic('check')}<span><b>A Real Person On WhatsApp</b>Help until you're set up, one message away.</span></li>
-  </ul>
-  <p>The minimum to start is {MIN} today and is expected to rise to {RISE}. Tap the button, and MTG is with you every step of the way.</p>
-  <a class="cta" {R}>Join While It's {MIN}{NT} {ic('arrow', 'go')}</a>
-  <p class="meta"><span class="min">{ic('wallet')}Minimum To Start: <b>{MIN}</b></span><span class="rise">{ic('trend')}<span class="rl">Expected To Rise:</span><span class="rs">Expected:</span> <b>{RISE_PILL}</b></span><span>{ic('lock')}2FA Protected</span></p>
-  <a class="alt" {W}>{wav(44)}<span>Questions? Chat With MTG</span></a>
-  <p class="mem">Already a member? <a {L}>{ic('login')}Log In To Parity{NT}</a></p>
- </div>
-</section>
+{SEC.build(sys.modules[__name__], X)}
 </main>
 
-<footer class="foot"><p class="vids">{ic('play')}<a href="/parity/videos/">Parity Arbitrage Videos</a>: {vlinks}</p><p>MTG's own page as an independent Parity member, not Parity's official website (parity.club). Invited by someone else? Please use their link. Trading and arbitrage involve risk, including loss of capital, and returns are not guaranteed. <a href="{PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p><p class="mtg">MTG 👑 | Your Digital Architect</p></footer>
+<footer class="foot"><nav class="vids" aria-label="Parity Arbitrage videos"><p>Parity Arbitrage Videos</p>{vlinks}<a class="all" href="/parity/videos/">All Videos</a><a class="all" href="/parity/downloads/">Downloads</a></nav><p>MTG's own page as an independent Parity member, not Parity's official website (parity.club). Invited by someone else? Please use their link. Trading and arbitrage involve risk, including loss of capital, and returns are not guaranteed. <a href="{PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p><p class="mtg">MTG 👑 | Your Digital Architect</p></footer>
 
 <div class="sheet player" id="player" role="dialog" aria-modal="true" aria-label="Video player" hidden><div class="sheet-in"><div class="pl pl-h" id="pl-pop"><div class="pl-dev">{bar('', '')}<div class="pl-scr"></div></div><i class="pl-deck" aria-hidden="true"><i></i></i></div></div></div>
 <script>window.MTGV={json.dumps(mtgv, separators=(',', ':'))};{SLOW_JS}</script>

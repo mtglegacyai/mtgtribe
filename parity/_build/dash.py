@@ -166,6 +166,16 @@ PHONE = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 def squeeze(B, css): return B.re.sub(r'\s*\n\s*', '', B.re.sub(r'/\*.*?\*/', '', css, flags=B.re.S))
 
 
+def dock(B, H, base='', here=''):
+    """the dashboard's bottom bar; on a video's own page it leads to the dashboard's sections (base) and lights up the one the video is in (here)"""
+    ic = B.ic; e, t = SECTIONS
+    def tab(s): return (f'<a href="{base}#{s["id"]}"' + ('' if base else f' data-k="{s["id"]}"') + (' class="on"' if here == s['id'] else '')
+                        + f'>{PHONE if s["c"] == "tu" else ic(s["icon"])}<span>{s["tab"]}</span></a>')
+    return (f'<nav class="dock" aria-label="Quick links"><a href="/parity/">{ic("home")}<span>Parity</span></a>{tab(e)}'
+            f'<a class="go" {H["R"]} aria-label="Join Parity: opens Parity\'s sign-up page in a new tab"><span class="disc">{ic("userplus")}</span><span>Join</span></a>'
+            f'{tab(t)}<a href="/parity/downloads/">{ic("download")}<span>Download</span></a></nav>')
+
+
 def build(B, W, H):
     """H: the helpers of watch.write_all. Returns (body, window.MTGV entries, script, the order of the videos, minutes)."""
     esc, ic, a = B.esc, B.ic, B.a
@@ -222,11 +232,6 @@ def build(B, W, H):
             f'<a class="cta" {H["R"]}>Join Parity Now{H["NT"]} {ic("arrow", "go")}</a></div>')
     links = (f'<div class="vlinks"><a class="back" href="/parity/downloads/">{ic("download")}Download the videos to keep or share</a>'
              f'<a class="back" href="/parity/">{ic("home")}Back to the full Parity Arbitrage page</a></div>')
-    e, t = SECTIONS
-    dock = (f'<nav class="dock" aria-label="Quick links"><a href="/parity/">{ic("home")}<span>Parity</span></a>'
-            f'<a href="#{e["id"]}" data-k="{e["id"]}">{ic(e["icon"])}<span>{e["tab"]}</span></a>'
-            f'<a class="go" {H["R"]} aria-label="Join Parity: opens Parity\'s sign-up page in a new tab"><span class="disc">{ic("userplus")}</span><span>Join</span></a>'
-            f'<a href="#{t["id"]}" data-k="{t["id"]}">{sic(t)}<span>{t["tab"]}</span></a>'
-            f'<a href="/parity/downloads/">{ic("download")}<span>Download</span></a></nav>')
+    dock_ = dock(B, H)
     js = JS.replace('__NAV__', NAV).replace('__T__', json.dumps({k: [W.CARD[k][0], B.VIDEOS[k]['d'], B.VIDEOS[k]['o']] for k in order}, separators=(',', ':')))
-    return hero + secs[0] + hand + secs[1] + H['join'] + links, dock, dv, js, order
+    return hero + secs[0] + hand + secs[1] + H['join'] + links, dock_, dv, js, order

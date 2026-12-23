@@ -365,3 +365,27 @@ and create your account." **Live in 04 Get Started since 20 Dec 2026** (MTG: "Pu
 `parity/media/how-to-start-parity-arbitrage-first-week-9x16.mp4` (720p) and `-1080p.mp4`, poster frame 0; the card at the top of #start, the FAQ "When will my
 deposit show, and when does it start trading?" and its own page /parity/videos/how-to-start-parity-arbitrage/ (`VIDEOS['week']` in build.py, `SLUG`,
 `ORDER`, `PAGES`, `ART` in watch.py, covers by `tools/parity/covers.py watch week hub`).
+
+## Promo 1: Spot The Difference (`promo01/`, 22 Dec 2026, MTG: "Cook a short, punchy, educational, sales, promo video")
+
+76 s, 9:16 (and 4:5, 1080 x 1350, for his WhatsApp status), for the socials, never TikTok: his cut, ending on mtgtribe.com/parity. Leo narrates (one
+request, his three calls to action in the same take: his, neutral, page), Papi has three lines in his own voice. Not on any page.
+
+The whole idea is a game: two living cinemas with the same queue and the same question on the marquee (will this movie break the record?), and only the
+price is different. 3, 2, 1, Papi finds it, and that difference is the gap Parity looks for: YES 46c on Platform A, NO 52c on Platform B, together 98c; the
+record breaks (fireworks) or it does not (an usher, a cat): one side settles at $1.00. "Two cents? That's it?" Then a wall of thousands of questions, day and
+night, where gaps light up and snap shut (Papi jumps, claps, opens his hands: nothing), Find, Check, Act fast, the reel of the page's own videos, the golden
+ticket (pre-launch, by personal invitation, $1,000 to start today), an owl with a book (learn first, then decide), "Okay, I'm in!", the end card.
+
+- **Used pictures, never again:** spot the difference, the cinema premiere and its marquee, the usher and his cat, the wall of question tiles, the crossed out
+  dice, the film reel, the ADMIT ONE ticket, the owl, 46c + 52c = 98c. Never write "98c in, $1.00 back": it reads like a promised return.
+- **Never speed Leo up, never tag every line `[excited]`** (MTG, 22 Dec 2026, on the first take: "It's no longer the same Leo that I know. It just sounds
+  awkward. Fix that."). That take had HeyGen's `speed` 1.08, a further 1.15 stretch, almost only `[excited]` and pauses cut to 0.2 s, to fit 60 seconds: his
+  pitch rose to 128 Hz against 107 to 113 in episodes 5 and 6. The second take: no `speed`, no stretch, `[deep voice]`, `[warm]` and `[serious]`, his natural
+  pauses (trimmed only above 0.46 s): 109 Hz. If a video runs long, cut words, never his speed. Measure the take's median pitch against ep05 and ep06 first.
+- Each paragraph is cut where the sound truly stops (140 ms of silence), which can be up to 0.9 s after HeyGen's end time.
+- Build: `promo01/gen_tl.py WORK mtg`, `mix.py WORK mtg`, `render.js mtg range FROM TO OUT` (`WIDE=1` for the 4:5 cut), `posting/thumbs.py WORK`. WORK is `pp01`
+  (private copy in R2 `prenet-media/parity-explainers/promo01/`): `clips/` (cinema, record, norecord, found, twocents, catch), `pf/`, `fr/`, the takes.
+- Posting pack: `promo01/posting/` (Pinterest, Facebook, Telegram, Instagram, YouTube, X, WhatsApp status text).
+
+Credits: 58 (431 before, 373 after: 57 for the first version, 1 for the second Leo take). The second take is in `take2/` in the private copy.

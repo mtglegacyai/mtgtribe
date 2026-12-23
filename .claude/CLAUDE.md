@@ -211,7 +211,7 @@ MTG joined Parity (Parity Arbitrage, parity.club, prediction market arbitrage, p
 mtgtribe.com/prenet ... very, very compelling because I'll be promoting it on ClickBaitPays ... put it live already". **Live since 15 Dec 2026.**
 His invitation link (every Join button, `rel="sponsored noopener"`): https://parity.club/join?ref=64A37BC04B7F. Parity joins by personal invitation.
 - Built by `parity/_build/build.py` (words, FAQ, structured data, sitemap entry; its opening comment has the rules), `parity.css`, `parity.js`,
-  `sky.js` (until 22 Dec 2026 the PRENET sky in Parity's navy, gold and teal: MTG asked for "that orbiting thing ... and then that web thing ... in the colors of Parity").
+  `sky.js` (the PRENET sky in Parity's navy, gold and teal: MTG asked for "that orbiting thing ... and then that web thing ... in the colors of Parity").
   `PARITY_LOCAL=1` builds a copy that plays the videos from the repo, for local checks only; build without it before publishing.
 - MTG's rules for this page: hero above the fold (headline, Parity's 2:18 explainer in the laptop, the gold Join button, **"Minimum To Start: $1,000"**
   right under it: "upfront and crystal clear"), WhatsApp MTG, **no pictures on the page** (his flyers were only for content, logo and colours; the
@@ -378,6 +378,13 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   scrolling past on the end card, no address. The card "Your First Week, Step By Step" at the top of #start and the FAQ "When will my deposit show, and when
   does it start trading?" open it in the pop-up phone (`VIDEOS['week']`); its own page /parity/videos/how-to-start-parity-arbitrage/ (9 videos on the hub);
   builders' copies play the same cut.
+  **Promo 1, "Spot The Difference" (MTG, 22 Dec 2026: "Cook a short, punchy, educational, sales, promo video"):** 76 s, 9:16 and a 4:5 for his WhatsApp
+  status, for the socials (never TikTok), ending on mtgtribe.com/parity: two identical cinemas, one question, only the price differs (46¢ + 52¢ = 98¢, one side
+  settles at $1.00), Leo and Papi, Parity's own moving background. Kit and posting pack `tools/parity-explainers/promo01/`, README "Promo 1", finished cuts
+  privately on R2 (`prenet-media/parity-explainers/promo01/`). 58 credits (373 left on 22 Dec 2026). On no page.
+  **Leo always sounds like Leo (MTG, 22 Dec 2026, on promo 1's first take: "It's no longer the same Leo that I know. It just sounds awkward"):** never
+  HeyGen's `speed`, never a tempo stretch, never `[excited]` on most lines; his usual `[deep voice]`, `[warm]`, `[serious]` and natural pauses, and the take's
+  median pitch checked against episodes 5 and 6 (107 to 113 Hz). A video that runs long loses words, never his pace.
   **"Everybody Sees The Game" video (MTG, 18 Dec 2026: "converted into a video, no need to use my voice ... no need for my theme music ...
   make the viewer feel like they are seeing real action, live and in person!"):** 36.3 s, 9:16, neutral (no voice, no MTG), from Parity's own
   picture: AI key frames and shots (Kling 4.5 for the ball, HeyGen Video 1 for the crowd), the freeze on the music's silence, the price boards,
@@ -578,11 +585,39 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   = PAYS $1.00, the gold THE GAP 4c), "AI that spots price gaps between prediction markets. Not crypto trading.", the gold JOIN PARITY NOW button
   with mtgtribe.com/parity under it, MINIMUM TO START $1,000 bottom left, his face and INVITED BY MTG 👑 bottom right. `OG_T` and `OG_D` in build.py
   say the same in words. Every client copy gets it with their name and photo or initial (`copykit.og()`: keep its markers, noted above `OG`).
-- **The background is Parity's own sign-in screen (MTG, 22 Dec 2026, with a recording of it: "the exact same background ... and the same colors", then
-  "Put this one live ... the others you created are boring and meaningless"; live the same day):** its moving picture behind every Parity page (the
-  main page, the video dashboard and pages, downloads, every client copy) and its dark navy in place of the old slate-teal and the drawn globe.
-  `SKY` and `NAVY` in build.py, `sky.js`, `parity/img/parity-background.{mp4,webp}`; how it behaves: `tools/parity/theme/README.md`. Two ideas of
-  ours, "The Gap" and "The Living Market", were dropped: never bring them back. Lesson: when he shows the exact look he wants, give him that look.
+- **The background is the globe with its orbits, in Parity's slate-teal and gold (MTG, 23 Dec 2026, with a screenshot of it: "Restore this background ... and
+  publish when done"; live the same day):** `sky.js` and `.sky` in parity.css, on the main page; the video, dashboard and downloads pages carry the same slate-teal
+  without the globe, as before. For one day (22 Dec 2026) every page had the moving picture of Parity's own sign-in screen instead: it is kept off the
+  website in `tools/parity/theme/signin/`, ready to come back (`tools/parity/theme/README.md`). Two ideas of ours, "The Gap" and "The Living Market", were
+  dropped: never bring them back. Lesson: when he shows the exact look he wants, give him that look, exactly.
+  **The crowd background (the game video's celebration as a silent loop, 22 Dec 2026): passed on for now** ("great on mobile phones, but not so great on
+  bigger screens ... until you design something truly breathtaking"). Never live; kept in `tools/parity/theme/crowd/`. A next idea for big screens is made wide from the start.
+- **The next level (MTG, 22 Dec 2026): the brief for the redesign and every new video.** "I'm still not happy with the design ... with the layout ... I envision
+  a layout ... so gorgeous, so fluid, so fast, so professional ... premium, decent, 3D, HD ... that I have never seen before"; the videos "are good, but I
+  don't feel like they are great" (tutorials, explainers and promos); **"Keep the theme colors"** (Parity's own). Copy, scripts and ads that stop the scroll,
+  educate, empower and lead to action. The voice may change, male or female, if it serves the video. **The plan:** he sends skills videos one at a time (from
+  23 Dec 2026); each goes through mtg-skill-library's intake (find the real source, read it, judge it; nothing third-party runs or gets connected before he
+  has seen what it does and said yes). Then the redesign as a private preview, never straight to live. Open question to him: may big screens get a
+  layout of their own (it would replace his one-column rule of 21 Dec 2026)? Until he answers, that rule stands.
+  **Until his skills videos arrive, change nothing on the website** ("don't rush into changing anything ... Just wait for the videos"). He also asked us to suggest
+  skills and ask before installing. Suggested 22 Dec 2026, waiting for his OK: `greensock/gsap-skills` (official, scroll motion), `cloudai-x/threejs-skills`
+  (community, 3D), Anthropic's `frontend-design` in `anthropics/skills`. Already in the library: Impeccable, Marketing Skills, HyperFrames, Stop Slop, Herk Edit Kit.
+  **His goal:** qualify for the Parity Panama Leaders Summit (22 to 24 Jan 2027) and be at the launch. **The qualification rules are not in our files**: ask him for them,
+  never guess. **Voices:** his V3 voice stays on his step-by-step tutorials ("I want people to get used to my voice and my brand"); Leo may be replaced, by a
+  female voice too. Our advice: the same short video in two voices, compared on real watch time, before changing the series.
+  **The page keeps its labels** (Invited By MTG at the top; "independent Parity member, not Parity's official website" in the footer): it should be as good as an
+  official site, never pass for one ("it will be clear from the top ... that this is my affiliate website").
+- **Promo videos and flyers are curiosity teasers from now on (MTG, 22 Dec 2026: "avoid naming the company and the product on the promo videos ... curiosity
+  driven ... tease them ... to connect with me directly, so that I can send them the information"; for Parity "and maybe even other systems, unless if I say
+  otherwise"):** no company or product name, no "prediction market", no numbers of any kind (members, profits), no profit claims. The call to action is to
+  message MTG (WhatsApp), his avatar included; he then sends the website. For promos this replaces the address on the end card. Explainers and tutorials still name
+  Parity. **No risk warning and no "I earn if you join" line in a
+  teaser** (MTG, 22 Dec 2026, on our first example: "It is scaring my prospects ... this is not entirely true, I earned $16 today, and nobody joined me yet!"):
+  curiosity only, true statements only, no earnings, nothing about what he made. The facts come in his first reply: it names Parity, the $1,000 minimum and
+  the page, with one calm phrase ("the costs and the risks, all on one page"). A teaser is a style, never a way past a platform's rules. **TikTok: nothing for Parity or any referral programme, named or not:** its rules
+  (effective 24 Sep 2026) list multi-level marketing as not allowed, require the commercial content disclosure, and say that when someone dodges
+  enforcement "we may ban all of their accounts, including associated accounts". So @musathegiant stays clear of it.
+  **Paid ads:** check each platform's own current policy before making any (Meta, OpenAI and Telegram all restrict financial or crypto ads).
 - **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,

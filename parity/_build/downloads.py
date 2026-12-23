@@ -268,7 +268,7 @@ def write(B, W):
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="author" content="MTG">
 <link rel="canonical" href="{URL}">
-<meta name="theme-color" content="{B.NAVY}">
+<meta name="theme-color" content="#071821">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website"><meta property="og:site_name" content="MTG TRIBE"><meta property="og:locale" content="en_GB">
 <meta property="og:title" content="{esc(title)}">
@@ -287,7 +287,6 @@ def write(B, W):
 <style>@font-face{{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url({a('/prenet/fonts/manrope-latin.woff2')}) format('woff2')}}{css}</style>
 </head>
 <body>
-{B.SKY}
 <a class="skip" href="#main">Skip to the page</a>
 {B.SPRITE}
 <div class="appbar"><header class="top">
@@ -299,7 +298,7 @@ def write(B, W):
 {hero}{tabs}{''.join(groups)}{slides}{help_}{join}
 <div class="dl-links"><a class="back" href="/parity/videos/">{ic("play")}Watch the videos on the video dashboard</a>
 <a class="back" href="/parity/">{ic("arrow")}Back to the full Parity Arbitrage page</a></div>
-{foot}<script>{JS}{B.UD_JS}{B.sky_js()}</script>
+{foot}<script>{JS}{B.UD_JS}</script>
 <script src="/assets/updown.js?v=1" defer></script>
 {B.SPEC}
 <script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': ld}, ensure_ascii=False).replace('</', '<' + chr(92) + '/')}</script>

@@ -279,7 +279,7 @@ def write(B, W):
               {'@type': 'ListItem', 'position': 3, 'name': 'Downloads', 'item': URL}]},
           {'@type': 'WebSite', '@id': B.SITE + '/#website', 'url': B.SITE + '/', 'name': 'MTG TRIBE'}, H['tribe'], H['parity']]
     doc = (H['head'](st, sd, URL, OG, 'Download the Parity Arbitrage videos: every tutorial and explainer, one tap to save', ogt=title, ogd=desc)
-           .replace('</head>', '<style>' + D.squeeze(B, D.CSS + DCSS) + '</style>\n</head>', 1)
+           .replace('</head>', '<style>' + D.squeeze(B, D.BASE + D.CSS + DCSS) + '</style>\n</head>', 1)
            .replace('<main id="main" class="wv">', '<div class="sky" aria-hidden="true"><canvas></canvas></div>\n<main id="main" class="wv vb mtgp">', 1)
            + hero + secs[0] + secs[1] + slides + help_ + H['join'] + links + H['foot'] + dock + H['sheet']
            + f'\n<script>window.MTGV={json.dumps(dv, separators=(",", ":"))};{B.SLOW_JS}</script>\n<script src="{a("/assets/tribe/mtg-player.js")}" defer></script>'

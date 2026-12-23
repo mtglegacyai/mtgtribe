@@ -163,6 +163,15 @@ paint();spot()})();"""
 # a phone with a check: the tutorials
 PHONE = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="m9.4 12.2 1.9 1.9 3.5-3.9"/></svg>'
 
+# the dashboard's and the downloads page's own spacing: it used to reach them from the main page's old rules, which went with its facelift (23 Dec 2026)
+BASE = """
+.vh{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-weight:800;font-size:1.2rem;line-height:1.2}
+.vh .ic{width:18px;height:18px;padding:6px;box-sizing:content-box;border-radius:50%;stroke-width:3}
+.vs{position:relative;display:grid;gap:14px;max-width:880px;margin:28px auto 0}
+.faq{display:grid;gap:10px;max-width:760px;margin:12px auto 0}
+"""
+
+
 def squeeze(B, css): return B.re.sub(r'\s*\n\s*', '', B.re.sub(r'/\*.*?\*/', '', css, flags=B.re.S))
 
 

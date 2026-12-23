@@ -394,7 +394,7 @@ def write_all(B):
     # the video dashboard: its design, words and script are in dash.py (MTG, 23 Dec 2026)
     body, dock, dv, dash_js, dorder = dash.build(B, _sys.modules[__name__], H)
     cards_n = len(dorder)
-    dcss = '<style>' + dash.squeeze(B, dash.CSS) + '</style>\n</head>'
+    dcss = '<style>' + dash.squeeze(B, dash.BASE + dash.CSS) + '</style>\n</head>'
     hl = 'Parity Arbitrage Videos: Every Tutorial And Explainer In One Place'
     hst = 'Parity Arbitrage Videos: Every Tutorial And Explainer'
     hsd = (f'All {cards_n} Parity Arbitrage videos in one place: how it works, prediction markets explained, the 2FA, deposit and proof of payment '

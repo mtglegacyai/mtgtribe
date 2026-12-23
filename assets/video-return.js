@@ -89,6 +89,8 @@
     function stop() { moved = true; }
     // the visitor scrolls or swipes on purpose after the end: leave them be
     ['wheel', 'touchmove', 'keydown'].forEach(function (t) { d.addEventListener(t, stop, { capture: true, passive: true, once: true }); });
+    // so does a tap on a link (a menu or bottom bar jump) or on Up and Down: never pull the page back from where they chose to go
+    d.addEventListener('click', function (e) { var t = el(e.target); if (t && t.closest && t.closest('a[href],.mtg-ud')) stop(); }, true);
     function next() {
       if (i >= tries.length) return;
       setTimeout(function () {

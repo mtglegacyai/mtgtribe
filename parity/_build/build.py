@@ -121,7 +121,10 @@ SLOW_JS = ("(function(){var c=navigator.connection||navigator.mozConnection||nav
            "document.documentElement.classList.add('lite')})();")
 # The video pages and the dashboard have no parity.js: this is its Up and Down rule on its own (they step aside while they would lie on a gold
 # Join button, parity.css .ud-off) with the buttons' shine only on screen (.vis). The main page does both inside parity.js.
-UD_JS = ("(function(){var d=document,h=d.documentElement,g=[].slice.call(d.querySelectorAll('.cta')),u=[],t=0;"
+UD_JS = ("(function(){if(!('IntersectionObserver' in window))return;document.documentElement.classList.add('pb-io');"   # the play buttons move only on screen
+         "var o=new IntersectionObserver(function(e){e.forEach(function(n){n.target.classList.toggle('pv',n.isIntersecting)})});"
+         "[].forEach.call(document.querySelectorAll('.th,.vplay'),function(x){o.observe(x)})})();"
+         "(function(){var d=document,h=d.documentElement,g=[].slice.call(d.querySelectorAll('.cta')),u=[],t=0;"
          "if(!g.length||!('IntersectionObserver' in window))return;h.classList.add('cta-io');"
          "function run(){if(!u.length)u=[].slice.call(d.querySelectorAll('.mtg-ud'));var hit=false;g.forEach(function(x){if(!x.classList.contains('vis'))return;"
          "var a=x.getBoundingClientRect();u.forEach(function(b){var l=b.offsetLeft,p=b.offsetTop,w=b.offsetWidth,q=b.offsetHeight;"

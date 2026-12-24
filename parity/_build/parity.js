@@ -153,6 +153,10 @@
     html.classList.add('cta-io');
     var cio = new IntersectionObserver(function (es) { es.forEach(function (en) { en.target.classList.toggle('vis', en.isIntersecting); }); udCheck(); });
     $$('.cta').forEach(function (x) { cio.observe(x); });
+    /* and the play buttons move only while they are on screen (24 Dec 2026) */
+    html.classList.add('pb-io');
+    var pio = new IntersectionObserver(function (es) { es.forEach(function (en) { en.target.classList.toggle('pv', en.isIntersecting); }); });
+    $$('.th, .vplay').forEach(function (x) { pio.observe(x); });
   }
 
   /* a playing video hides the bar (nothing may lie on the picture); pause or the end brings it back */

@@ -463,3 +463,13 @@ html .mtg-ud.mtg-on{transition:opacity .3s,bottom .35s cubic-bezier(.16,1,.3,1),
 @media (min-width:720px) and (max-height:700px){.hero{gap:12px;padding:8px 0 20px}.lead{font-size:.95rem}}
 /* a short laptop window (680px of page or less): the headline on one line, so the video keeps its size and its whole laptop stays above the bottom bar */
 @media (min-width:720px) and (max-height:680px){h1{font-size:1.75rem}h1 .g{display:inline}.vidbox{max-width:clamp(480px,calc((100svh - 310px)*1.8),620px)}}
+
+/* the play buttons carry the Join button's ring (MTG, 24 Dec 2026: "the play buttons on the video thumbnails are just sitting there ... animate them ...
+   so that they capture attention"; of two versions he chose this one: "it is smooth and less intrusive"): the button stays still, a gold ring grows out
+   of it, the same on every picture, big and small. It rests while scrolling, off screen (html.pb-io, class pv from the scripts) and under reduced motion. */
+.vplay.pulse .pbtn{animation:none}
+.vplay.pulse .pbtn:after{display:none}
+.th i:before,.vplay.pulse .pbtn:before{content:"";position:absolute;inset:-6px;border:2px solid rgba(233,189,102,.7);border-radius:50%;animation:dkp 2.4s var(--ease) infinite;pointer-events:none}
+.vplay.pulse .pbtn:before{inset:-10%}
+.scrl .th i:before,.pb-io .th:not(.pv) i:before,.pb-io .vplay:not(.pv) .pbtn:before{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.th i:before,.vplay.pulse .pbtn:before{animation:none;opacity:0}}

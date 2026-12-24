@@ -13,6 +13,8 @@ Each prints one line per screen size and ends with exit code 1 when something is
 | `node smoke.js` | no script errors, no failed requests, no sideways scroll, Up and Down clear of the hero, the search data last in the page |
 | `node updown.js` | at every scroll stop of every page: a visible Up or Down button never lies on a gold Join button, and they still show elsewhere |
 | `node slow-connection.js` | the squeezed player styles mean what the written ones do; a 3G or Save-Data visitor gets the light cut (480p), a fast one the usual file |
+| `node app.js` | the app (/parity/app/): every screen at 11 sizes, the tabs and Back, the five ticks, The Gap, the search, the player, installing, offline, without scripts |
+| `node app-same.js` | the website's sections look the same inside the app (a style name used twice cannot spoil one unseen) |
 | `python3 seo.py /home/user/mtgtribe` | title tags (60), descriptions (160), one h1, canonical, previews, alt texts, structured data, sitemap, for all twelve pages |
 
 Then the site's own: `tools/qa/player-check.js` (PAGES with a leading slash, BASE without a trailing one), `tools/qa/hscroll.js` (BASE with a

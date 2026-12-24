@@ -615,6 +615,14 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   a calendar the visitor taps (`TIMING`, radio buttons, no script), people level by level, four question topics (`TOPICS`: a new FAQ question goes into one), the invitation in its
   envelope. Video pages: `VCSS` and `write_all` in watch.py (dashboard numbers, key moments you tap, Up Next, the envelope, transcript folded). /paritycopy shows the visitor's own page live as
   they type; its WhatsApp message is unchanged. Client copies follow by themselves (copykit: 7 faces, the All Videos link removed).
+- **The Parity app, mtgtribe.com/parity/app (MTG, 24 Dec 2026: "Yes, start with the website app", then "Put the Parity app live"; live the same day):** a website
+  app people keep on their home screen (no app store), called "Parity MTG" on the phone so it never passes for Parity's own app. `parity/_build/app.py` (screens), `app.css`,
+  `app.js`, `app-sw.js` (offline; it looks after /parity/app/ only, videos always need internet), run by build.py: words, answers, videos and sections come from the website, so
+  the two always match. Bottom bar: Home (the globe inside a dial of 5 steps), Watch, Join, Steps, Answers (search); Home opens The Gap (two prices to move, an example, never real
+  prices), Not Crypto Trading, Why Now, The Terms, Timing, For Builders; Install. Ticks and watched videos stay on the visitor's phone. noindex, not in the sitemap; linked from
+  the main page's menu ("Get The App") and footer; not in client copies (copykit takes the links out). The video dashboard's styles are kept to the Watch screen (`scoped()`): two
+  parts using one style name spoiled a row once. Preview card: `python3 tools/parity/covers.py appog`. Checks: `tools/parity/qa/app.js` and `app-same.js`. An app store
+  app would need his own Google and Apple developer accounts: only if he asks.
 - **The play buttons have the Join button's ring (MTG, 24 Dec 2026: "the play buttons on the video thumbnails are just sitting there ... animate them ... so
   that they capture attention"):** he compared two versions on the preview and chose this one, "smooth and less intrusive": the button stays still, a gold
   ring grows out of it (`dkp`, the last block of parity.css), on every thumbnail and cover, big and small. The other one (the button tapping itself, with

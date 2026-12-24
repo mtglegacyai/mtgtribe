@@ -42,6 +42,7 @@ hl([['The',S(119.1)],['objective',S(119.25),'g']],S(119.8));
 hl([['Not',S(119.92),'r'],['to',S(120.2)],['predict',S(120.45)],['the',S(120.68)],['future.',S(120.88)]],S(121.55));
 hl(WIDE?[['Mathematically',S(122.0),'g'],['identify',S(122.6)],['the',S(122.9)],['gaps',S(123.1),'g'],['|'],['and',S(123.36)],['systematically',S(123.74),'t'],['pursue',S(124.5)],['them.',S(125.08)]]
  :[['Identify',S(122.5),'g'],['the',S(122.9)],['gaps',S(123.1),'g'],['|'],['and',S(123.36)],['pursue',S(124.46),'t'],['them.',S(125.08)]],S(127.0));
+window.OLD=HL.map(h=>h.out);HL.forEach((h,i)=>{const n=HL[i+1];if(n)h.out=Math.min(h.out,n.ws[0][1]-.32)});   // a headline has left before the next one comes
 
 /* ---------- 0: a small stall on a small planet, then the whole planet lights up ---------- */
 const HAIR=['#1d1512','#4a2c18','#15100e','#7a5230','#241a16'];

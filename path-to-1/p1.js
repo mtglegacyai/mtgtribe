@@ -117,7 +117,7 @@ const REF = [
 const DATES = [
  { d: '2026-12-18', sym: 'BMT', t: 'Bubblemaps unlock: about 10 million BMT', s: 'About 1.2% of circulating supply for early investors. Small, because most of the max supply is already circulating.' },
  { d: '2026-12-19', sym: 'CC', t: 'Canton upgrade: post-quantum signing goes live', s: 'Canton\'s main network adds signing that is built to resist future quantum computers. A network upgrade, not an unlock.' },
- { d: '2026-12-20', sym: 'LISTA', t: 'Lista DAO unlock: 3.1 to 33.4 million LISTA', s: 'Trackers disagree: DefiLlama shows about 3.1 million to the DAO treasury, CoinGecko about 33.4 million (7.8% of circulating supply).' },
+ { d: '2027-03-20', sym: 'LISTA', t: 'Lista DAO unlock: about 25 to 33 million LISTA', s: 'Trackers disagree: Tokenomist shows 33.4 million (about 7.8% of circulating supply) on 20 Mar, DefiLlama about 24.7 million on 21 Mar. Investors, advisors, team and the DAO treasury.' },
  { d: '2026-12-25', sym: 'HANDL', t: 'HandlPay unlock: about 43 million HANDL', s: 'About 6.2% of circulating supply, for the community and private investors. Big for a small market cap.' },
  { d: '2026-12-26', sym: 'WAL', t: 'Walrus unlock: about 32.7 million WAL', s: 'About 1.2% of circulating supply, for the community reserve, subsidies and Mysten Labs. WAL unlocks every month until 2033.' },
  { d: '2026-12-28', sym: 'SIGN', t: 'Sign unlock: about 50 million SIGN', s: 'About 1.8% of circulating supply, for community incentives. Small.' },
@@ -326,7 +326,7 @@ if ('IntersectionObserver' in window) {
  document.querySelectorAll('main > section').forEach((s) => io.observe(s));
 }
 
-fetch('/path-to-1/tokenomics.json?v=5', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
+fetch('/path-to-1/tokenomics.json?v=6', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
  if (j && j.coins) { j.coins.forEach((x) => { TOK[x.sym] = x; }); TOKD = j.updated || ''; render(); }
 }).catch(() => { /* page works without the tokenomics file */ });
 render();

@@ -615,6 +615,10 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   a calendar the visitor taps (`TIMING`, radio buttons, no script), people level by level, four question topics (`TOPICS`: a new FAQ question goes into one), the invitation in its
   envelope. Video pages: `VCSS` and `write_all` in watch.py (dashboard numbers, key moments you tap, Up Next, the envelope, transcript folded). /paritycopy shows the visitor's own page live as
   they type; its WhatsApp message is unchanged. Client copies follow by themselves (copykit: 7 faces, the All Videos link removed).
+- **The play buttons have the Join button's ring (MTG, 24 Dec 2026: "the play buttons on the video thumbnails are just sitting there ... animate them ... so
+  that they capture attention"):** he compared two versions on the preview and chose this one, "smooth and less intrusive": the button stays still, a gold
+  ring grows out of it (`dkp`, the last block of parity.css), on every thumbnail and cover, big and small. The other one (the button tapping itself, with
+  waves) was dropped: his taste is calm, smooth motion. A new thumbnail (`.th i`) or cover (`.vplay.pulse`) has the ring by itself; it runs only on screen.
 - **The next level (MTG, 22 Dec 2026): the brief for the redesign and every new video.** "I'm still not happy with the design ... with the layout ... I envision
   a layout ... so gorgeous, so fluid, so fast, so professional ... premium, decent, 3D, HD ... that I have never seen before"; the videos "are good, but I
   don't feel like they are great" (tutorials, explainers and promos); **"Keep the theme colors"** (Parity's own). Copy, scripts and ads that stop the scroll,

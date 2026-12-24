@@ -1,0 +1,42 @@
+/* How Do I Start?: the headlines, the chapters and the closing card. */
+'use strict';
+hl('Start like you | g:catch g:a g:flight.',0,q('booking',3.8)-.35,{at0:1,fs:WIDE?100:TALL?106:90});
+hl('Five simple t:steps.',4.2,q('first',11.2)-.4);
+hl('First: your t:booking.',11.2,q('parity',12.7)-.25);
+hl('By g:invitation g:only.',13.1,q('open',17)-.35);
+hl('Create your t:account.',17.6,q("it's",19.2)-.3);
+hl('It\'s g:free.',19.2,q('next',22.8)-.4);
+hl('Next: g:passport g:control.',22.8,q('turn',25)-.35);
+hl('Turn on | t:two-factor t:authentication.=factor',25,q('it',28.9)-.35);
+hl('It g:protects your | withdrawals.',30.1,q('now',32.1)-.4);
+hl('Your luggage: | g:your g:funds.',32.5,q('in',34.4)-.35);
+hl('Dashboard, | then tap g:Funds.',34.6,q('send',36.6)-.3);
+hl('USDT=u or=or t:USDC.=u',37,q('on',40.8)-.25);
+hl('ERC20=e or=or t:BEP20.=b',41,q('choose',44.1)-.35);
+hl('Same network, | t:both t:sides.',44.4,q("there's",47.1)-.3);
+hl('No deposit fee. | g:Start g:with g:$1,000.=thousand',47.3,q('when',50.5)-.4);
+hl('You get a g:slip.',51.9,q('keep',53.6)-.3);
+hl('Keep g:it.',53.6,q('here',54.4)-.2);
+hl('Here: the | t:transaction t:hash.',54.4,q('fill',57.5)-.4);
+hl('Fill. Paste. g:Submit.',57.5,q("that's",62.4)-.35);
+hl('Parity knows | t:it\'s=is t:yours.',62.6,q('and',65.1)-.4);
+hl('While it\'s being | checked, g:wait.',65.1,q("don't",67.1)-.25);
+hl('Don\'t send a | r:second payment.',67.1,q('then',69)-.4);
+hl('Then you t:board.',69,q('the',72.3)-.35);
+hl('It g:trades. Then | you see t:results.',73,q('now',76.7)-.4);
+hl('One arrival time.',77.6,q('results',79.3)-.35);
+hl('Results t:change | every day.=day',79.4,q('and',82.5)-.25);
+hl('Never g:guaranteed.',82.7,q('what',84.4)-.4);
+hl('And coming t:home?',84.4,q('you',85.7)-.25);
+hl('Withdraw from | g:$20.=twenty',85.9,q('it',87.7)-.3);
+hl('48 hours,=forty g:1% g:fee.=percent',88.1,q('your',91.2)-.4);
+hl('A g:90=ninety g:day g:hold.',92.1,q('take',93.8)-.3);
+hl('Earlier costs | r:5%=five r:extra.',94.2,q('after',96.9)-.35);
+hl('After 90 days, | t:that\'s=that t:gone.',97,q('so',99.9)-.4);
+hl('So now you g:know.',99.9,q('create',101)-.25);
+hl('Four counters, | and you\'re t:on t:board.',105.9,tEnd-.35);
+CHN=[[0,'01','THE JOURNEY'],[q('first',11.2)-.3,'02','BOOKING'],[q('next',22.8)-.3,'03','PASSPORT'],[q('now',32.1)-.3,'04','LUGGAGE'],[q('when',50.5)-.3,'05','RECEIPT'],[q('then',69)-.3,'06','ON BOARD'],[q('what',84.4)-.3,'07','COMING HOME'],[q('so',99.9)-.3,'08','NOW YOU KNOW']];
+NOTE=t=>t>q('open',17)&&t<q('now',32.1)-.3||t>q('when',50.5)-.3&&t<q('and',65.1)-.3?'EXAMPLE SCREENS':t>q('now',76.7)&&t<q('what',84.4)-.3?'EXAMPLE CHART':'';
+{const a=tEnd;ending({a,ar:1,q:'HOW DO I START?',l1:'You\'re <u>ready.</u>',s:{n:'Every step has its own video',u:'Create your free account'},m:{n:'Every step has its own video',u:'Booking, passport, luggage, receipt.'},risk:'Results are never guaranteed. Prediction markets involve risk.|Terms as Parity publishes them today, they can change.',
+ t:site?[a+.05,q('every',113.4)-.1,a+.3,q('join',110.6),q('create',111.4)-.1,a+.9]:[a+.05,a+.2,q('mtg',111.1)-.3,q('mtg',111.1),q('slash',112.8)-.2,a+.9]})}
+START();

@@ -65,7 +65,7 @@ function Engine(cv,W,H,SM=2048){const gl=cv.getContext('webgl2',{antialias:false
   box(w,h,d,r,o){if(r>0){const q=G.px(r);r=q<.8?0:r;G.draw(rboxM(w,h,d,r,q<3?1:q<9?2:4),o)}else G.draw(rboxM(w,h,d,0),o)},
   ball(r,o,sy=1,sz=1){const k=m;const q=G.px(r);G.s(r,r*sy,r*sz);G.draw(q<9?S2:q<34?S1:sphere,o);m=k},
   cyl(r,h,o,e=.12,seg=28){const k=m,q=G.px(r);if(q<20)seg=Math.min(seg,14);G.s(r,h,r);G.draw(lathe('c'+e.toFixed(2)+seg,cylP(e),seg),o);m=k},
-  lathe(k,p,o,seg){G.draw(lathe(k,p,seg),o)},
+  lathe(k,p,o,seg){G.draw(lathe(k,p,seg),o)},mesh(k,f,o){G.draw(mesh(k,f),o)},
   ring(R,r,o){const k=m;G.s(R);G.draw(torus(+(r/R).toFixed(3)),o);m=k},
   flat(k,p,z,o){G.draw(flat(k,p,z),o)},
   quad(w,h,o){const k=m;G.s(w,h,1);G.draw(quad,o);m=k},

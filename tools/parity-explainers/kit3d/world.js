@@ -34,6 +34,7 @@ function man(o={}){const t=o.t||0,ph=o.walk,wk=ph!=null,sw=wk?sin(ph):0,bob=wk?M
  /* hair */const hr=m(o.hair||'#1d1410',{r:.95,k:.05}),hs=o.hs??(o.i||0)%4;if(hs!='x'){G.save();G.t(0,.02,-.018);G.rx(-.32);G.lathe('hair',[[.283,.0],[.287,.06],[.268,.14],[.21,.215],[.12,.262],[0,.283]],hr,26);G.restore();if(hs==1){G.save();G.t(0,.25,-.17);G.ball(.115,hr);G.restore()}if(hs==2){for(let i=0;i<9;i++){const a=i/9*PI*2;G.save();G.t(cos(a)*.17,.2,-.05+sin(a)*.15);G.ball(.125,hr);G.restore()}G.save();G.t(0,.27,-.05);G.ball(.15,hr);G.restore()}if(hs==3){for(const s of[-1,1]){G.save();G.t(.23*s,-.07,-.08);G.ball(.095,hr,1.7);G.restore()}}}
  if(o.cap){const cc=m(o.cap,{r:.8});G.save();G.t(0,.075,-.01);G.rx(-.1);G.lathe('cap',[[.29,0],[.295,.05],[.27,.13],[.2,.2],[.1,.235],[0,.243]],cc,26);G.save();G.t(0,.012,.27);G.box(.32,.03,.24,.015,cc);G.restore();G.restore()}
  if(o.hat){const cc=m(o.hat,{r:.8});G.save();G.t(0,.17,-.02);G.rx(-.12);G.cyl(.36,.035,cc);G.t(0,.12,0);G.cyl(.225,.24,cc,.2);G.t(0,-.07,0);G.cyl(.23,.05,m(C.gold));G.restore()}
+ if(o.toque){const cc=m('#fbfaf5',{r:.8,e:[1,1,1],es:.08});G.save();G.t(0,.16,-.03);G.rx(-.1);G.cyl(.25,.2,cc,.1);for(let i=0;i<7;i++){const a=i/7*PI*2;G.save();G.t(cos(a)*.15,.2,sin(a)*.15);G.ball(.15,cc);G.restore()}G.save();G.t(0,.27,0);G.ball(.17,cc);G.restore();G.restore()}
  if(o.mous){for(const s of[-1,1])G.rod([.008*s,-.068,.263],[.085*s,-.085,.236],.022,hr,.008)}
  G.restore();if(o.hold)o.hold(H2[0],H2[1]);G.restore();G.restore()}
 const HERO={i:0,co:'#e2a63a',sc:'#f6ead0',pt:'#22364f',sk:'#7a4a2e',hs:0,hair:'#17100c'};

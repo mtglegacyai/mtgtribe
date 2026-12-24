@@ -14,9 +14,9 @@ import html, json, os
 import sys as _sys
 
 SLUG = {'explainer': 'parity-arbitrage-explained', 'predict': 'what-is-a-prediction-market', 'arb': 'how-does-arbitrage-work', 'game': 'everybody-sees-the-game',
-        'diff': 'is-parity-arbitrage-crypto-trading', 'whynow': 'founder-ceo-jd-osorio', 'week': 'how-to-start-parity-arbitrage', 'plan': 'compensation-plan',
+        'diff': 'is-parity-arbitrage-crypto-trading', 'whynow': 'founder-ceo-jd-osorio', 'week': 'how-to-start-parity-arbitrage', 'timing': 'when-does-parity-start-trading', 'plan': 'compensation-plan',
         'deposit': 'how-to-deposit-on-parity-arbitrage', 'proof': 'proof-of-payment', 'twofa': '2fa-setup'}
-ORDER = ['explainer', 'predict', 'arb', 'game', 'diff', 'whynow', 'week', 'plan', 'deposit', 'proof', 'twofa']
+ORDER = ['explainer', 'predict', 'arb', 'game', 'diff', 'whynow', 'week', 'timing', 'plan', 'deposit', 'proof', 'twofa']
 TITLE_MAX, DESC_MAX = 60, 160
 HUB = 'https://mtgtribe.com/parity/videos/'
 
@@ -49,14 +49,19 @@ PAGES = {
               sec=('#diff', 'The Difference')),
  'whynow': dict(h1='Who Is The Founder And CEO Of Parity Arbitrage? Meet JD Osorio',
                 title='Parity Arbitrage Founder And CEO: JD Osorio (Video) | Why Now', st='Parity Arbitrage Founder And CEO: JD Osorio (Video)',
-                lead="JD Osorio is the founder and CEO of Parity Arbitrage. This 2:32 video shows who is behind Parity, the story so far, and why prediction markets are booming in 2026.",
-                 sd='JD Osorio is the founder and CEO of Parity Arbitrage. This 2:32 video shows who is behind Parity, the story so far, and why prediction markets are booming.',
+                lead="JD Osorio is the founder and CEO of Parity Arbitrage. This 1:55 video shows how prediction markets grew in 2026, who is behind Parity, the story so far, and what comes next.",
+                sd='JD Osorio is the founder and CEO of Parity Arbitrage. In 1:55: how prediction markets grew in 2026, who is behind Parity, and what comes next.',
                 sec=('#who', 'Who Is Behind Parity?'), crumb='Founder And CEO JD Osorio'),
- 'week': dict(h1='How To Start With Parity Arbitrage: Your First Week, Step By Step',
-              title='How To Start With Parity Arbitrage: Your First Week, Step By Step (Video)', st='How To Start With Parity Arbitrage: Your First Week (Video)',
-              lead="From your invitation to your first results: the 3 steps, adding more from $250, when your deposit starts trading, the 7 PM cutoff, withdrawals from $20 and the 90-day hold, in 3:00.",
-                 sd='From your invitation to your first results: the 3 steps, when your deposit starts trading, the 7 PM cutoff, withdrawals from $20 and the 90-day hold.',
+ 'week': dict(h1='How To Start With Parity Arbitrage: Step By Step, Like Catching A Flight',
+              title='How To Start With Parity Arbitrage, Step By Step (Video, 2 Minutes)', st='How To Start With Parity Arbitrage, Step By Step (Video)',
+              lead="If you can catch a flight, you can do this: your free account, two-factor authentication, your funds, your proof of payment, and how withdrawals and the 90-day hold work, in 1:58.",
+              sd='If you can catch a flight, you can do this: your free account, 2FA, your funds, your proof of payment, withdrawals and the 90-day hold. In 1:58.',
               sec=('#start', 'Start In 3 Simple Steps')),
+ 'timing': dict(h1='When Does My Parity Deposit Start Trading? Posted, Trades, Results',
+                title='When Does My Parity Arbitrage Deposit Start Trading? The 3 Days Explained (Video)', st='When Does My Parity Deposit Start Trading? (Video)',
+                lead="A bakery explains it: your deposit is posted today, trades tomorrow, and shows results the day after. Plus the 7 PM Panama cutoff, and how compounding works, in 1:39.",
+                sd='A bakery explains it: posted today, trades tomorrow, results the day after. Plus the 7 PM Panama time cutoff and how compounding works. In 1:39.',
+                sec=('#timing', 'Timing Is Everything')),
  'plan': dict(h1='Parity Arbitrage Compensation Plan Explained: 9%, 4% And 2% On 3 Levels',
               title='Parity Arbitrage Compensation Plan Explained (Video): 3 Levels, Worked Out With An Example', st='Parity Arbitrage Compensation Plan Explained (Video)',
               lead="For builders: how Parity's optional 3-level plan adds up, worked out with Parity's own $100 example: you, 10, 100, 1,000. An example, not a promise.",
@@ -89,13 +94,14 @@ ART = {
               sub="Prediction market arbitrage in one basketball shot.", wide='parity-arbitrage-everybody-sees-the-game-cover-1280.webp'),
  'diff': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:04', og=['Is Parity', '<span class="g">Crypto Trading?</span>', 'No. Here Is Why.'],
               sub='The rider guesses the next move. The engineer measures a price gap that is already there.', wide='is-parity-arbitrage-crypto-trading-explained-cover-1280.webp'),
- 'whynow': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:32', og=['Who Is The', '<span class="g">Founder &amp; CEO</span>', 'Of Parity Arbitrage?'], os=60,
-                sub='Meet JD Osorio, and see why prediction markets are booming in 2026.', poster='parity-arbitrage-why-now-founder-ceo-jd-osorio-poster.webp',
-                title='Meet The <span class="g">Founder &amp; CEO</span>', face=True, cover='parity-arbitrage-founder-ceo-jd-osorio-why-now-cover', d='2:32'),
- 'week': dict(eye='PARITY ARBITRAGE VIDEO &middot; 3:00', og=['Your First Week', '<span class="g">With Parity</span>', 'Step By Step'],
-              sub='Invitation, 2FA, funds and proof. Then posted, trades, results.', poster='how-to-start-parity-arbitrage-first-week-poster.webp',
-              title='Your First Week <span class="g">With Parity</span>', pts=['Join, 2FA, funds, proof', 'Posted, trades, results', 'Withdrawals, 90 days'],
-              cover='how-to-start-parity-arbitrage-first-week-cover', d='3:00'),
+ 'whynow': dict(eye='PARITY ARBITRAGE VIDEO &middot; 1:55', og=['Who Is The', '<span class="g">Founder &amp; CEO</span>', 'Of Parity Arbitrage?'], os=60,
+                sub='Meet JD Osorio, and see how prediction markets grew in 2026.', wide='parity-arbitrage-why-now-founder-ceo-jd-osorio-explained-cover-1280.webp',
+                poster='parity-arbitrage-why-now-founder-ceo-jd-osorio-explained-phone.webp', face=True),
+ 'week': dict(eye='PARITY ARBITRAGE VIDEO &middot; 1:58', og=['How Do I Start', '<span class="g">With Parity?</span>', 'Step By Step'],
+              sub='If you can catch a flight, you can do this: account, 2FA, funds and proof.', wide='how-to-start-parity-arbitrage-explained-cover-1280.webp',
+              poster='how-to-start-parity-arbitrage-explained-phone.webp'),
+ 'timing': dict(eye='PARITY ARBITRAGE VIDEO &middot; 1:39', og=['When Does', '<span class="g">My Deposit</span>', 'Start Trading?'],
+                sub='Posted, trades, results: three days, like a good bakery. And the 7 PM Panama cutoff.', wide='when-does-parity-arbitrage-start-trading-cover-1280.webp'),
  'plan': dict(eye='PARITY ARBITRAGE VIDEO &middot; 4:46', og=['The Parity', '<span class="g">Compensation</span>', '<span class="g">Plan</span>'],
               sub='You, 10, 100, 1,000: the 3 levels worked out, and how to lead your 10. An example, not a promise.', poster='parity-arbitrage-compensation-plan-poster.webp',
               title='The <span class="g">Compensation Plan</span>', pts=['9%, 4% and 2%, paid daily', 'You, 10, 100, 1,000', 'How to lead your 10'],
@@ -112,9 +118,9 @@ ART = {
                sub='Google Authenticator, the QR code, your 8 backup codes. Every tap shown.', poster='parity-arbitrage-2fa-setup-tutorial-poster.webp',
                title='Turn On <span class="g">2FA</span> Step By Step', pts=['Google Authenticator', 'Scan the QR code', 'Save 8 backup codes'],
                cover='parity-arbitrage-2fa-setup-tutorial-cover', d='2:35'),
- 'hub': dict(eye='VIDEO DASHBOARD &middot; 11 VIDEOS', og=['Parity Arbitrage', '<span class="g">Video</span>', '<span class="g">Dashboard</span>'], os=66,
+ 'hub': dict(eye='VIDEO DASHBOARD &middot; 12 VIDEOS', og=['Parity Arbitrage', '<span class="g">Video</span>', '<span class="g">Dashboard</span>'], os=66,
              sub='Understand Parity, then every step: 2FA, a real $1,000 deposit, your proof of payment.',
-             fan=['what-is-a-prediction-market-explained-phone.webp', 'how-to-deposit-on-parity-arbitrage-from-binance-poster.webp', 'parity-arbitrage-why-now-founder-ceo-jd-osorio-poster.webp']),
+             fan=['what-is-a-prediction-market-explained-phone.webp', 'how-to-deposit-on-parity-arbitrage-from-binance-poster.webp', 'parity-arbitrage-why-now-founder-ceo-jd-osorio-explained-phone.webp']),
 }
 # the dashboard's small pictures (python3 tools/parity/covers.py small): 400 wide covers for the rows, 171 wide phone screens for the two doors
 THUMBS = {k: f'dash-{s}-400.webp' for k, s in SLUG.items()}
@@ -123,9 +129,9 @@ for k, s in SLUG.items():
     ART[k].update(url='mtgtribe.com/parity/videos/' + s, og_file='og-parity-video-' + s + '.jpg')
 ART['hub'].update(url='mtgtribe.com/parity/videos', og_file='og-parity-videos.jpg')
 # the downloads page's social preview (downloads.py; drawn by `tools/parity/covers.py watch downloads`)
-ART['downloads'] = dict(eye='DOWNLOADS &middot; 11 VIDEOS', og=['Download', 'The <span class="g">Parity</span>', '<span class="g">Videos</span>'], os=76, subtop=372,
+ART['downloads'] = dict(eye='DOWNLOADS &middot; 12 VIDEOS', og=['Download', 'The <span class="g">Parity</span>', '<span class="g">Videos</span>'], os=76, subtop=372,
                         sub='Every tutorial and explainer in full HD. One tap saves it to your phone.',
-                        fan=['parity-arbitrage-2fa-setup-tutorial-poster.webp', 'what-is-a-prediction-market-explained-phone.webp', 'how-to-start-parity-arbitrage-first-week-poster.webp'],
+                        fan=['parity-arbitrage-2fa-setup-tutorial-poster.webp', 'what-is-a-prediction-market-explained-phone.webp', 'how-to-start-parity-arbitrage-explained-phone.webp'],
                         url='mtgtribe.com/parity/downloads', og_file='og-parity-downloads.jpg')
 
 # The titles of the videos on the dashboard (dash.py: its sections, order and one line per video) and on the downloads page (downloads.py).
@@ -135,8 +141,9 @@ CARD = {
  'arb': ('How Does Arbitrage Work?', 'The same thing, two prices: one street, one question on two platforms, and the 3 cent gap between them.', 'Explainer'),
  'diff': ('Is This Crypto Trading?', "No. Crypto trading guesses where a price goes; Parity measures a price gap that's already there.", 'Explainer'),
  'game': ('Everybody Sees The Game', "Parity's own story in one basketball shot: the opportunity is the gap between the prices, not the score.", 'Explainer'),
- 'whynow': ('Why Now: Meet The Founder', 'JD Osorio, founder and CEO, the story so far, and why prediction markets are booming in 2026.', 'Explainer'),
- 'week': ('Your First Week With Parity', 'From your invitation to your first results: the steps, the 7 PM cutoff, withdrawals and the 90-day hold.', 'Explainer'),
+ 'whynow': ('Why Now? Meet The Founder', 'The road that grew, JD Osorio, founder and CEO, and what comes next.', 'Explainer'),
+ 'week': ('How Do I Start?', 'If you can catch a flight, you can do this: your account, 2FA, your funds and your proof of payment.', 'Explainer'),
+ 'timing': ('When Does My Money Start Working?', 'Posted, trades, results: three days like a good bakery, and the 7 PM Panama time cutoff.', 'Explainer'),
  'twofa': ('Turn On 2FA', 'Protect your withdrawals with Google Authenticator: the QR code, your six-digit code, your backup codes.', 'Tutorial'),
  'deposit': ('Deposit From Binance', 'A real $1,000 deposit, every tap shown: your own address, the right network, and why you send $1,001.', 'Tutorial'),
  'proof': ('Submit Your Proof Of Payment', 'Amount sent and your transaction hash, so Parity can verify and credit your deposit.', 'Tutorial'),
@@ -191,7 +198,7 @@ VCSS = """
 .upn>p{margin:0 0 12px;text-align:center;font-weight:800;font-size:1.25rem;letter-spacing:-.015em}
 .upn a{display:grid;grid-template-columns:minmax(110px,42%) minmax(0,1fr);gap:0 18px;align-items:center;padding:14px 16px 18px 14px;border-radius:24px;color:#fff;text-decoration:none;background:color-mix(in srgb,var(--c) 12%,#0a222d);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 60%,transparent),0 26px 44px -26px rgba(0,0,0,.95)}
 .upn a:hover{background:color-mix(in srgb,var(--c) 20%,#0a222d)}.upn a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.upn b{display:block;margin:3px 0;font-size:1.18rem;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}.upn .k{font-weight:800;font-size:.84rem;color:var(--c)}.upn .l{font-size:.9rem;line-height:1.4;color:var(--soft)}
+.upn b{display:block;margin:3px 0;font-size:1.18rem;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}.upn .k{font-weight:800;font-size:.84rem;color:var(--c)}.upn .l{font-size:.9rem;line-height:1.4;color:var(--soft)}@media (max-width:359px){.upn a{grid-template-columns:92px minmax(0,1fr);gap:0 10px;padding:12px 10px 16px 12px}}.upn b{overflow-wrap:break-word}
 .vr h3 a{color:inherit;text-decoration:none}.vr h3 a:after{content:"";position:absolute;inset:0;z-index:1;border-radius:14px}.vr h3 a:focus-visible{outline:none}.vr h3 a:focus-visible:after{outline:3px solid #fff;outline-offset:-3px}
 .sg{margin:26px 0 0;text-align:center;font-weight:800;font-size:1.12rem;color:var(--c)}
 .wp .vs .vl{margin-top:12px}.wp .xp{--c:var(--teal)}.wp .tu{--c:var(--gold)}.wp .xp .no{color:#fff;background:#0b2430;box-shadow:inset 0 0 0 2px var(--c)}.wp .xp .vr:before{display:none}
@@ -405,7 +412,7 @@ def write_all(B):
     hsd = (f'All {cards_n} Parity Arbitrage videos in one place: how it works, prediction markets explained, the 2FA, deposit and proof of payment '
            'tutorials, and the plan.')
     hd = ('The Parity Arbitrage video dashboard: ' + str(cards_n) + ' short videos. Understand Parity (how it works, what a prediction market is, why it is not crypto '
-          'trading, the founder and CEO, your first week), then every step in MTG\'s voice (turn on 2FA, a real $1,000 deposit from Binance, your proof of payment), '
+          'trading, the founder and CEO, how to start, when your deposit starts trading), then every step in MTG\'s voice (turn on 2FA, a real $1,000 deposit from Binance, your proof of payment), '
           'and the compensation plan for builders.')
     hub_ld = [{'@type': 'CollectionPage', '@id': HUB + '#webpage', 'url': HUB, 'name': hl, 'description': hd, 'inLanguage': 'en', 'isPartOf': {'@id': B.SITE + '/#website'},
                'about': {'@id': B.URL + '#parity'}, 'breadcrumb': {'@id': HUB + '#breadcrumb'}, 'dateModified': B.MODIFIED,

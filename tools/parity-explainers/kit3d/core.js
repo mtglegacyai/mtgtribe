@@ -15,7 +15,7 @@ const at=(x,y,z,f,ry=0)=>{G.save();G.t(x,y,z);if(ry)G.ry(ry);f();G.restore()};
 const popIn=(p,f)=>{if(p<=0)return;G.save();G.s(Math.max(.01,bk(p)));f();G.restore()};
 const near=(cx,x,r=17)=>Math.abs(cx-x)<r;
 /* a bright label on a rounded block: lb('60¢',[1.3,.6],'#e7a93c','#2b1a05') */
-const lb=(s,[a,b],bg,fg,o={})=>{G.box(a,b,o.d||.14,Math.min(.14,b*.24),m(bg,{e:bg,es:o.es??.22,r:.5}));G.save();G.t(0,0,(o.d||.14)/2+.006);G.quad(a*.94,b*.9,{tx:T(`lb|${s}|${fg}|${a}|${b}|${o.fs||''}`,Math.round(341*Math.min(8,a/b)),Math.round(512/1.5),(x,q,h)=>{let fs=(o.fs||.68)*h;x.font=`800 ${fs}px ${F}`;const z=x.measureText(s).width;if(z>q*.94)fs*=q*.94/z;txt(x,s,q/2,h/2,fs,fg,{ls:.0})}),un:1,ns:1,c:[1,1,1]});G.restore()};
+const lb=(s,[a,b],bg,fg,o={})=>{G.box(a,b,o.d||.14,Math.min(.14,b*.24),m(bg,{e:bg,es:o.es??.22,r:.5,ns:o.ns??G.lbns}));G.save();G.t(0,0,(o.d||.14)/2+.006);G.quad(a*.94,b*.9,{tx:T(`lb|${s}|${fg}|${a}|${b}|${o.fs||''}`,Math.round(341*Math.min(8,a/b)),Math.round(512/1.5),(x,q,h)=>{let fs=(o.fs||.68)*h;x.font=`800 ${fs}px ${F}`;const z=x.measureText(s).width;if(z>q*.94)fs*=q*.94/z;txt(x,s,q/2,h/2,fs,fg,{ls:.0})}),un:1,ns:1,c:[1,1,1]});G.restore()};
 
 /* ---------- headlines. hl('t:Prediction markets: | the same g:street.', 18.1, out): every word lands when he says it; a word he does not say follows the one before.
    colours t teal, g gold, r red; '43¢=forty' shows 43¢ on the word forty; '|' new line on tall pictures, '||' on every picture ---------- */

@@ -1,6 +1,82 @@
-{"what01":{"t":9.5,"h":"What Is A [Prediction Market?]","fs":118,"s":"One jar of sweets explains it."},
- "diff03":{"t":112.6,"h":"Is This [Crypto Trading?]","fs":138,"s":"One rides the price. One measures the gap.","dk":1},
- "why04":{"t":16.6,"h":"[Why Now?]","fs":170,"s":"The road that grew, the people behind it, and what comes next."},
- "start05":{"t":8.2,"cam":[[0,2.3,12.8],[0.4,3.1,-1]],"h":"How Do I [Start?]","s":"If you can catch a flight, you can do this."},
- "timing06":{"t":19.9,"cam":[[60,2.5,15],[60,3.3,-1]],"h":"When Does My Money [Start?]","fs":126,"s":"Three days, just like a good bakery."},
- "plan07":{"t":117.3,"cam":[[0,11,40],[0,11.5,-6]],"h":"How Does [The Plan] Work?","fs":132,"s":"One voice teaches ten. How big is the choir?"}}
+{
+ "what01": {
+  "t": 9.5,
+  "h": "What Is A [Prediction Market?]",
+  "fs": 118,
+  "s": "One jar of sweets explains it."
+ },
+ "diff03": {
+  "t": 112.6,
+  "h": "Is This [Crypto Trading?]",
+  "fs": 138,
+  "s": "One rides the price. One measures the gap.",
+  "dk": 1
+ },
+ "why04": {
+  "t": 18.0,
+  "h": "[Why Now?]",
+  "fs": 140,
+  "s": "The road that grew, and the people behind it.",
+  "cam": [
+   [
+    70.3,
+    3.1,
+    17
+   ],
+   [
+    70.3,
+    3.35,
+    0
+   ]
+  ]
+ },
+ "start05": {
+  "t": 107.6,
+  "cam": [
+   [
+    366,
+    2.0,
+    15.6
+   ],
+   [
+    366,
+    2.15,
+    0
+   ]
+  ],
+  "h": "How Do I [Start?]",
+  "s": "If you can catch a flight, you can do this."
+ },
+ "timing06": {
+  "t": 42.55,
+  "cam": [
+   [
+    164.1,2.1,14.4
+   ],
+   [
+    164.1,2.42,0
+   ]
+  ],
+  "h": "When Does My Money [Start?]",
+  "fs": 126,
+  "s": "Three days, and why 7 PM matters."
+ },
+ "plan07": {
+  "t": 117.3,
+  "cam": [
+   [
+    0,
+    11,
+    40
+   ],
+   [
+    0,
+    11.5,
+    -6
+   ]
+  ],
+  "h": "How Does [The Plan] Work?",
+  "fs": 132,
+  "s": "One voice teaches ten. How big is the choir?"
+ }
+}

@@ -45,12 +45,14 @@ DL = {
          dict(hd='how-does-arbitrage-work-1080p.mp4', sd='how-does-arbitrage-work.mp4')],
  'diff': [dict(hd='is-parity-arbitrage-crypto-trading-explained-mtg-1080p.mp4', sd='is-parity-arbitrage-crypto-trading-explained-mtg.mp4', share=True),
           dict(hd='is-parity-arbitrage-crypto-trading-explained-1080p.mp4', sd='is-parity-arbitrage-crypto-trading-explained.mp4')],
- # episode 6 (the first week): its share cut (his address) is kept privately on R2 (prenet-media/parity-explainers/), not in parity/media/ yet.
  'game': [dict(hd='parity-everybody-sees-the-game-leo-9x16-1080p.mp4', sd='parity-everybody-sees-the-game-leo-9x16.mp4', share=True),
           dict(hd='parity-arbitrage-everybody-sees-the-game-9x16-1080p.mp4', sd='parity-arbitrage-everybody-sees-the-game-9x16.mp4')],
- 'whynow': [dict(hd='parity-arbitrage-why-now-founder-ceo-jd-osorio-9x16-1080p.mp4', sd='parity-arbitrage-why-now-founder-ceo-jd-osorio-9x16.mp4')],   # one cut only
- 'week': [dict(hd='how-to-start-parity-arbitrage-first-week-mtg-9x16-1080p.mp4', sd='how-to-start-parity-arbitrage-first-week-mtg-9x16.mp4', share=True),
-          dict(hd='how-to-start-parity-arbitrage-first-week-9x16-1080p.mp4', sd='how-to-start-parity-arbitrage-first-week-9x16.mp4')],
+ 'whynow': [dict(hd='parity-arbitrage-why-now-founder-ceo-jd-osorio-explained-mtg-1080p.mp4', sd='parity-arbitrage-why-now-founder-ceo-jd-osorio-explained-mtg.mp4', share=True),
+             dict(hd='parity-arbitrage-why-now-founder-ceo-jd-osorio-explained-1080p.mp4', sd='parity-arbitrage-why-now-founder-ceo-jd-osorio-explained.mp4')],
+ 'week': [dict(hd='how-to-start-parity-arbitrage-explained-mtg-1080p.mp4', sd='how-to-start-parity-arbitrage-explained-mtg.mp4', share=True),
+             dict(hd='how-to-start-parity-arbitrage-explained-1080p.mp4', sd='how-to-start-parity-arbitrage-explained.mp4')],
+ 'timing': [dict(hd='when-does-parity-arbitrage-start-trading-mtg-1080p.mp4', sd='when-does-parity-arbitrage-start-trading-mtg.mp4', share=True),
+             dict(hd='when-does-parity-arbitrage-start-trading-1080p.mp4', sd='when-does-parity-arbitrage-start-trading.mp4')],
  'twofa': [dict(hd='parity-arbitrage-2fa-setup-tutorial-1080p.mp4', sd='parity-arbitrage-2fa-setup-tutorial.mp4', share=True)],     # his tutorials end on his address
  'deposit': [dict(hd='how-to-deposit-on-parity-arbitrage-from-binance-1080p.mp4', sd='how-to-deposit-on-parity-arbitrage-from-binance.mp4', share=True)],
  'proof': [dict(hd='parity-arbitrage-proof-of-payment-deposit-tutorial-1080p.mp4', sd='parity-arbitrage-proof-of-payment-deposit-tutorial.mp4', share=True)],
@@ -267,7 +269,7 @@ def write(B, W):
 
     title = 'Download Parity Arbitrage Videos: Every Tutorial And Explainer To Save And Share'
     desc = (f'Download all {n} Parity Arbitrage videos in full HD: how Parity works, what a prediction market is, why it is not crypto trading, the founder and CEO, '
-            'your first week, turning on 2FA, a real $1,000 deposit from Binance, your proof of payment and the compensation plan. One tap saves a video to your phone. '
+            'how to start, when your deposit starts trading, turning on 2FA, a real $1,000 deposit from Binance, your proof of payment and the compensation plan. One tap saves a video to your phone. '
             'Presentation slides (PDF) coming soon.')
     st = 'Download Parity Arbitrage Videos: Tutorials And Explainers'
     sd = (f'Download all {n} Parity Arbitrage videos in full HD: tutorials and explainers to save, watch offline and share. One tap saves a video to your phone.')

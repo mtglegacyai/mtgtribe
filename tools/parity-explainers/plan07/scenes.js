@@ -47,6 +47,7 @@ function choir(t,n1,n2,n3,o={}){wood(0,o.w||32,18);
 const notes=(t,n,o)=>{for(let i=0;i<n;i++){const u=(t*.32+rnd(i+(o.k||0)))%1,x=(o.x||0)+(rnd(i+9)-.5)*o.w+sin(t*1.4+i)*.25,y=o.y+u*o.h;at(x,y,(o.z||0)+rnd(i+4)*.6,()=>{G.rz(sin(t*2+i)*.25);note([C.gold,'#4fb4cc','#2fbf87','#e98a78'][i%4].length==7?[C.gold,'#4fb4cc','#2fbf87','#e98a78'][i%4]:'#ffd27a',(o.s||1)*Math.min(1,sin(u*PI)*2.2))})}};
 /* a row of chips over the choir */
 const chips=(t,y,z,s,a)=>{const wd=a.reduce((p,c)=>p+c[1],0)+(a.length-1)*.45;let x=-wd/2;a.forEach(([tx,w0,c,f,t0])=>{const X0=x+w0/2;x+=w0+.45;at(X0*s,y,z,()=>{G.s(s);popIn(P(t,t0-.22,.42),()=>{G.s(1+.06*pu(t,t0+.05,.5));lb(tx,[w0,.78],c,f,{es:.5})})})})};
+G.lbns=1;   // hanging signs throw no shadow on the curtain: it read as a dark shape behind the people
 const curtain=(cx)=>{at(cx,0,-4.6,()=>{G.mesh('cur',()=>{const b=mb();for(let i=0;i<64;i++)addL(b,[[.36,0],[.33,9]],8,(i-31.5)*.52,0,(i%2)*.16,1);return mr(b)},m('#1f5f73',{r:.75,k:.25}))});wood(cx,20,14)};
 
 /* ---------- A: one voice, ten, a hundred ---------- */
@@ -54,7 +55,7 @@ function sceneA(t){const nc=q('nice',2.6),te=q('teaches',4.5),tn=q('ten',5.5),ea
  choir(t,P(t,te-.2,1.9),P(t,mr0-.75,1.5),0,{st:1});
  at(0,0,2.9,()=>lead(t,{face:sing(t,0),aR:t>te-.3?[.4,.8+sin(t*5.2)*.08,.1]:[.4,.5+sin(t*2.6)*.05,.26],aL:t>te-.3?[-.4,.8-sin(t*5.2)*.08,.1]:[-.4,.5-sin(t*2.6)*.05,.26],head:[sin(t*1.3)*.15,-.12]}));
  notes(t,t<te?4:7,{w:t<te?1.6:8,y:2.0,h:1.7,z:2.6,s:.8});
- at(0,3.35,2.2,()=>popIn(P(t,nc-.6,.4)*(1-P(t,te-.4,.3)),()=>lb('1 VOICE',[1.9,.58],'#f4f7fb','#0d2542',{es:.5})));
+ at(-1.9,2.0,2.2,()=>popIn(P(t,nc-.6,.4)*(1-P(t,te-.4,.3)),()=>lb('1 VOICE',[1.9,.58],'#f4f7fb','#0d2542',{es:.5})));
  at(0,3.55,1.0,()=>popIn(P(t,tn-.2,.4)*(1-P(t,ea-.1,.3)),()=>lb('10 VOICES',[2.7,.68],L1[0],'#ffffff',{es:.4})));
  at(-4.6,5.7,-2.5,()=>popIn(P(t,mr0-.1,.4)*(1-P(t,q('the',12)-.2,.3)),()=>lb('10 MORE EACH',[4.2,.86],L2[0],'#2b1a05',{es:.5})));
  at(2.6,5.8,-2.5,()=>popIn(P(t,bg-.3,.5)*(1-P(t,q('the',12)-.1,.3)),()=>{G.s(1+.05*sin(t*4));lb('HOW BIG?',[3.6,1.0],'#f4f7fb','#0d2542',{es:.55})}));
@@ -126,7 +127,7 @@ function sceneK(t){const wk=q('week',88.6),nv=q('never',89.7),qt=q('quiet',91.6)
 function sceneL(t){const te=q('teach',95.5),sh=q('show',97),an=q('answer',98.9),be=q('there',100.5),st=q('stuck',101.1),ok=t>be+.1;
  at(X.L,0,0,()=>{curtain(0);at(-.95,0,1.0,()=>lead(t,{face:t>an-.2&&t<be-.3?sing(t*.8,0):'joy',head:[.55,.12],aR:[.42,.62+sin(t*2.4)*.05,.26],aL:t>be-.2?[-.3,.5,.25]:null}),.45);
   /* the shy one */at(.95,0,1.0,()=>{G.s(.86);man({t,i:4,hs:3,co:L1[0],sk:'#c98a62',face:t<te?'sad':ok?sing(t,2):'joy',head:[-.5,t<te?.2:-.05],aL:[-.13,.42,.36],aR:[.13,.42,.36],hop:ok?Math.max(0,sin(t*5))*.1:0,hold:(l,r)=>at(0,l[1]+.05,l[2]+.02,()=>{G.rx(-.5);G.box(.4,.3,.03,.01,m('#f7f1e2',{e:[1,1,1],es:.14}))})})},-.4);
-  /* the song sheet, big */at(0,3.05,-.8,()=>popIn(P(t,te-.45,.5),()=>{G.box(5.4,1.7,.1,.1,m('#f7f1e2',{e:[1,1,1],es:.22}));for(let i=0;i<5;i++)at(0,.36-i*.18,.06,()=>G.box(4.9,.018,.02,0,m('#5b6b76')));for(let i=0;i<9;i++){const p=P(t,te-.1+i*.16,.3);at(-2.1+i*.52,-.3+[0,.18,.36,.27,.45,.36,.54,.36,.27][i],.1,()=>popIn(p,()=>{const on=Math.floor(t*2.6)%9==i;note(on?'#e7a93c':'#1f5f73',on?1.0:.8)}))}}));
+  /* the song sheet, big */at(0,3.05,-.8,()=>popIn(P(t,te-.45,.5),()=>{G.box(5.4,1.7,.1,.1,m('#f7f1e2',{e:[1,1,1],es:.22,ns:1}));for(let i=0;i<5;i++)at(0,.36-i*.18,.06,()=>G.box(4.9,.018,.02,0,m('#5b6b76',{ns:1})));for(let i=0;i<9;i++){const p=P(t,te-.1+i*.16,.3);at(-2.1+i*.52,-.3+[0,.18,.36,.27,.45,.36,.54,.36,.27][i],.1,()=>popIn(p,()=>{const on=Math.floor(t*2.6)%9==i;note(on?'#e7a93c':'#1f5f73',on?1.0:.8)}))}}));
   [['SHOW',sh,'#4fb4cc',-3.1],['ANSWER',an,'#e7a93c',3.1],['BE THERE',be,'#2fbf87',0]].forEach(([s,a,c,x],i)=>at(x,i==2?.35:1.75,i==2?1.9:.6,()=>popIn(P(t,a-.2,.42),()=>lb(s,[i==2?2.2:1.9,.56],c,'#0d2542',{es:.5}))));
   if(ok)notes(t,5,{w:2.4,y:1.9,h:1.2,z:1.4,s:.6,x:.6})})}
 

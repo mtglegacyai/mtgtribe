@@ -107,7 +107,7 @@ function sceneG(t){const kp=q('keeps',64.4),lt=q('little',64.8),dg=q('dough',65.
   for(const x of[-3.3,2.9])at(x,.4,-.3,()=>{G.box(3.6,.8,1.9,.08,m('#8a5a38'));at(0,.44,0,()=>G.box(3.8,.1,2.1,.03,m('#e9dcc0')))});
   at(-3.3,.9,-.2,()=>popIn(P(t,pr-.35,.45),()=>bowl(t<ad-.1?5:Math.max(0,5-Math.floor((t-ad+.1)/.17)),'#4fb4cc')));at(-3.3,2.75,-.2,()=>popIn(P(t,pr-.25,.45),()=>{lb('PROFIT POSTED',[3.0,.62],'#2fbf87','#06301f',{es:.45})}));
   at(2.9,.9,-.2,()=>popIn(P(t,pr-.2,.45),()=>{G.s(1+.05*pu(t,nx,.5));bowl(18+Math.min(5,Math.max(0,Math.floor((t-ad-.6)/.17))),'#e7a93c')}));at(2.9,3.0,-.2,()=>popIn(P(t,q('what',71.4)-.25,.45),()=>lb('WHAT TRADES NEXT',[3.4,.62],'#ffd27a','#2b1a05',{es:.45})));
-  for(let i=0;i<5;i++){const v=ss(P(t,ad-.1+i*.17,.75));if(v>0&&v<1)at(lp(-3.3,2.9,v),lp(1.5,1.7,v)+sin(v*PI)*1.6,.2,()=>{G.ry(t*5+i);coin(.26,{e:'#ffb83a',es:.45,s:'$'})})}
+  for(let i=0;i<5;i++){const v=ss(P(t,ad-.1+i*.17,.75));if(v>0&&v<1)at(lp(-3.3,2.9,v),lp(1.5,1.7,v)+sin(v*PI)*.85,.2,()=>{G.ry(t*5+i);coin(.26,{e:'#ffb83a',es:.45,s:'$'})})}
   at(-.2,0,.6,()=>baker({t,aR:[.4,.8+sin(t*3)*.03,.12],aL:t<ad?[-.4,.75,.15]:null,head:[t<ad?-.4:.4,-.1]}));
   at(-.2,2.35,.0,()=>popIn(P(t,au-.2,.45)*(1-P(t,co-.6,.3)),()=>lb('AUTOMATIC',[2.3,.56],'#f4f7fb','#0d2542',{es:.45})));
   at(-.2,2.45,.0,()=>popIn(P(t,co-.25,.5),()=>lb('COMPOUNDING',[2.75,.66],'#4fb4cc','#0d2542',{es:.5})))})}

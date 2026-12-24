@@ -649,6 +649,7 @@ def page(readable=False):
     drop = ('<nav class="drop" id="drop" aria-label="Menu"><p class="dhead">Parity In 2 Minutes</p>' + ''.join(tile(i, *t) for i, t in enumerate(tiles)) +
             f'<p class="dhead">Take Action</p><a class="da wa" {W} style="--i:9">{wav(34)}<span>WhatsApp MTG</span></a>'
             f'<a class="da li" {L} style="--i:10">{ic("login")}<span>Log In To Parity{NT}</span></a>'
+            f'<a class="da ap" href="/parity/app/" style="--i:11">{ic("download")}<span>Get The App: Free, No App Store</span></a>'
             f'<a class="cta dgo" {R} style="--i:11">Join Parity Now{NT} {ic("arrow", "go")}</a></nav>')
     # App navigation (MTG, 18 Dec 2026): the section strip and the side rail were removed the same day (MTG: "we overdid the navigation ...
     # the top one that pops up once you start scrolling down is too much ... on bigger screens ... it must be at the bottom"). The bottom
@@ -683,6 +684,7 @@ def page(readable=False):
                   + '</p></details>') for q, ans in FAQ}
     import sections as SEC                             # the page from the doors to the invitation (the facelift, 23 Dec 2026)
     X = dict(R=R, L=L, NT=NT, W=W, faq=faq, game_card=game_card, vol_bars=vol_bars, vol_aria=vol_aria, story=story)
+    page.X = X                                         # the app (app.py) builds its screens from the same parts
     body = f'''<a class="skip" href="#top">Skip to the page</a>
 <div class="sky" aria-hidden="true"><canvas></canvas></div>
 {SPRITE}
@@ -717,7 +719,7 @@ def page(readable=False):
 {SEC.build(sys.modules[__name__], X)}
 </main>
 
-<footer class="foot"><nav class="vids" aria-label="Parity Arbitrage videos"><p>Parity Arbitrage Videos</p>{vlinks}<a class="all" href="/parity/videos/">All Videos</a><a class="all" href="/parity/downloads/">Downloads</a></nav><p>MTG's own page as an independent Parity member, not Parity's official website (parity.club). Invited by someone else? Please use their link. Trading and arbitrage involve risk, including loss of capital, and returns are not guaranteed. <a href="{PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p><p class="mtg">MTG 👑 | Your Digital Architect</p></footer>
+<footer class="foot"><nav class="vids" aria-label="Parity Arbitrage videos"><p>Parity Arbitrage Videos</p>{vlinks}<a class="all" href="/parity/videos/">All Videos</a><a class="all" href="/parity/downloads/">Downloads</a><a class="all" href="/parity/app/">The App</a></nav><p>MTG's own page as an independent Parity member, not Parity's official website (parity.club). Invited by someone else? Please use their link. Trading and arbitrage involve risk, including loss of capital, and returns are not guaranteed. <a href="{PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p><p class="mtg">MTG 👑 | Your Digital Architect</p></footer>
 
 <div class="sheet player" id="player" role="dialog" aria-modal="true" aria-label="Video player" hidden><div class="sheet-in"><div class="pl pl-h" id="pl-pop"><div class="pl-dev">{bar('', '')}<div class="pl-scr"></div></div><i class="pl-deck" aria-hidden="true"><i></i></i></div></div></div>
 <script>window.MTGV={json.dumps(mtgv, separators=(',', ':'))};{SLOW_JS}</script>
@@ -878,6 +880,8 @@ if __name__ == '__main__':
     entries = watch.write_all(sys.modules[__name__])
     import downloads                                   # the downloads page, mtgtribe.com/parity/downloads/ (MTG, 21 Dec 2026)
     entries.append(downloads.write(sys.modules[__name__], watch))
+    import app                                         # the website app, mtgtribe.com/parity/app/ (MTG, 24 Dec 2026)
+    app.write(sys.modules[__name__], watch)
     if not LOCAL: update_sitemap(entries)
     print('parity/index.html', len(out) // 1024, 'KB' + ('' if LOCAL else '; sitemap-home.xml updated'), '(LOCAL videos)' if LOCAL else '')
     # the hosted copies for other builders (parity/_build/clients/<slug>.json -> mtgtribe.com/parity/<slug>/): rebuilt from this page every time

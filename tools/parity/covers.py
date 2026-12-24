@@ -172,6 +172,30 @@ def og():
         if os.path.getsize(p) < 200 * 1024: break
     print(p, os.path.getsize(p) // 1024, 'KB')
 
+# The Parity app's link preview (mtgtribe.com/parity/app/, 24 Dec 2026): the app itself on a phone, taken from the real page.
+# Build first, and run the local server (npx -y http-server . -p 8765 -c-1 -s).
+def appog():
+    tmp = tempfile.mkdtemp(); shot, js = os.path.join(tmp, 'app.png'), os.path.join(tmp, 'app.js')
+    open(js, 'w').write("""const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:390,height:800},deviceScaleFactor:2,serviceWorkers:'block'}),p=await c.newPage();
+await p.goto('http://localhost:8765/parity/app/');await p.evaluate(()=>{document.getElementById('greet').textContent='Welcome'});await p.addStyleTag({content:'.mtg-ud{display:none!important}'});await p.waitForTimeout(1500);
+await p.screenshot({path:process.argv[2]});await b.close()})()""")
+    subprocess.run(['node', js, shot], check=True, env=dict(os.environ, NODE_PATH=subprocess.check_output(['npm', 'root', '-g'], text=True).strip()))
+    shot = 'file://' + shot
+    body = """<div class="c"><div style="position:absolute;left:64px;top:56px;display:flex;align-items:center;gap:14px;font-weight:800;font-size:20px;letter-spacing:.2em;color:#cfdde8">
+ <span style="width:44px;height:44px;display:block">MARK</span>PARITY ARBITRAGE</div>
+<div style="position:absolute;left:64px;top:146px;width:690px;font-weight:800;letter-spacing:-.035em;line-height:1.02;font-size:80px">Parity Explained,<br><span style="color:#e9bd66">In One App.</span></div>
+<div style="position:absolute;left:64px;top:348px;width:640px;font-weight:600;font-size:29px;line-height:1.35;color:#d5e3ec">The videos, the steps and every answer,<br>one tap from your home screen.</div>
+<div style="position:absolute;left:64px;bottom:62px;display:flex;align-items:center;gap:24px"><div style="display:inline-flex;align-items:center;padding:0 34px;height:70px;border-radius:999px;background:linear-gradient(180deg,#ffe08a,#e9b04a);
+ color:#1d1400;font-weight:800;font-size:27px;letter-spacing:.06em;box-shadow:0 16px 36px rgba(233,176,74,.4)">GET IT FREE</div>
+ <div style="font-weight:800;font-size:25px;line-height:1.3">mtgtribe.com/parity/app<div style="font-weight:600;font-size:19px;color:#a9bfd0">No app store. By MTG &#128081;, independent member</div></div></div>
+<div style="position:absolute;right:84px;top:44px;width:330px;height:677px;padding:9px;border-radius:54px;background:linear-gradient(140deg,#ffe08a,#8a6322 40%,#e9bd66);box-shadow:0 40px 90px rgba(0,0,0,.7);transform:rotate(3deg)">
+ <div style="width:100%;height:100%;border-radius:46px;background:url(SHOT) top center/cover;box-shadow:0 0 0 5px #04111a"></div></div></div>""".replace('SHOT', shot)
+    im = shoot(body, 1200, 630, 1); p = os.path.join(IMG, 'og-parity-app.jpg')
+    for q in (88, 84, 80, 76):
+        im.save(p, 'JPEG', quality=q, optimize=True, progressive=True)
+        if os.path.getsize(p) < 200 * 1024: break
+    print(p, os.path.getsize(p) // 1024, 'KB')
+
 # The tile for MTG's income streams on the ClickBaitPays guide (MTG, 15 Dec 2026: Parity Arbitrage is his #2 stream): the gold style of the
 # PRENET tile there (Anton, a gold frame), Parity's mark where PRENET has its sparkle. Written to cbp/assets/s/ and tools/cbp/brand/streams/.
 ANTON = 'file://' + os.path.join(REPO, 'tools', 'youtube-thumbnails', 'Anton-Regular.ttf')

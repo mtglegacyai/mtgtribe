@@ -1,5 +1,7 @@
 /* Live on Zoom calendar strip, one per income stream (MTG, 16 Nov 2026): JetUP pages link to mtgtribe.com/jetup/zoom/,
-   Bitcoin Wealth pages to mtgtribe.com/bw/dashboard/live-on-zoom/, other pages show nothing.
+   Bitcoin Wealth pages to mtgtribe.com/bw/dashboard/live-on-zoom/, other pages show nothing. On bitcoinwealthpays.com (the same
+   guide on its own domain) the card links to that site's own schedule, bitcoinwealthpays.com/dashboard/live-on-zoom/, so the
+   visitor stays on the site (MTG's weekly website check, 21 Dec 2026), and it does nothing on that schedule page itself.
    One line on any page:  <script src="/assets/zoom-cta.js" defer></script>
    Inserts a compact card right before the page's first <footer> (else at the end of <main>, else at the end of <body>).
    Self-contained: no dependencies, one <style> injected once, every class starts with mtgz-, so the host page's own
@@ -11,13 +13,15 @@
   if (w.__mtgzDone) return;
   var host = (location.hostname || '').replace(/^www\./, '');
   if (host === 'mtgtribe.com' && /^\/(jetup\/zoom|jetuplive|zoom|group|bw\/dashboard\/live-on-zoom)(\/|$)/i.test(location.pathname)) return;
+  var BWP = host.toLowerCase() === 'bitcoinwealthpays.com';   // the Bitcoin Wealth guide on its own domain
+  if (BWP && /^\/dashboard\/live-on-zoom(\/|$)/i.test(location.pathname)) return;
   // Bitcoin Wealth pages show the Bitcoin Wealth schedule (MTG, 16 Nov 2026: 'link it ... to all the mtgtribe.com/bw pages only')
   var BW = /^\/(bw|bwcopy)(\/|$)/i.test(location.pathname) || /bitcoinwealth/i.test(host);
   var JU = /^\/(jetup|jetupzoom)(\/|$)/i.test(location.pathname);
   // Each income stream shows only its own Zoom schedule (MTG, 16 Nov 2026): JetUP on JetUP pages, Bitcoin Wealth on
   // Bitcoin Wealth pages, and no card on the other streams' pages (ALTRUVA, Canton, the home page, the dashboard).
   if (!BW && !JU) return;
-  var D = BW ? {kick: 'Bitcoin Wealth · Weekly', name: 'Bitcoin Wealth', url: 'https://mtgtribe.com/bw/dashboard/live-on-zoom/',
+  var D = BW ? {kick: 'Bitcoin Wealth · Weekly', name: 'Bitcoin Wealth', url: BWP ? 'https://bitcoinwealthpays.com/dashboard/live-on-zoom/' : 'https://mtgtribe.com/bw/dashboard/live-on-zoom/',
     days: 'Mon to Fri 14:00 English <span class="mtgz-dot" aria-hidden="true">·</span> Evenings in isiXhosa, English, isiZulu and Sesotho'}
     : {kick: 'JetUP · Weekly', name: 'JetUP', url: 'https://mtgtribe.com/jetup/zoom/',
     days: 'Tue <span class="mtgz-dot" aria-hidden="true">·</span> Thu <span class="mtgz-dot" aria-hidden="true">·</span> Sat 8pm <span class="mtgz-dot" aria-hidden="true">·</span> Sun 3pm international <span class="mtgz-dot" aria-hidden="true">·</span> Sun 8pm training'};

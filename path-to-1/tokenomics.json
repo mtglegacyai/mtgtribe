@@ -1,6 +1,6 @@
 {
  "page": "https://mtgtribe.com/path-to-1/",
- "updated": "2026-12-19",
+ "updated": "2026-12-24",
  "about": "Stored tokenomics for every coin on the Path to $1 Radar, both the picks and the Ruled out list. Prices on the page are live from CoinGecko; the values here change only when MTG approves an update. max_supply null means no max supply (unlimited supply). Prices in USD.",
  "fields_to_watch": [
   "ath",
@@ -358,20 +358,21 @@
    },
    "vesting": "Investors, advisors and team still vesting, quarterly from Mar 2027",
    "next_unlock": {
-    "date": "2026-12-20",
+    "date": "2027-03-20",
     "amount": 33440000,
     "pct_circ": 7.78,
-    "who": "Trackers disagree: CoinGecko shows 33.4 million, DefiLlama 3.1 million (DAO treasury)"
+    "who": "Investors and advisors, DAO treasury, ecosystem, team (Tokenomist). DefiLlama shows 21 Mar 2027 and about 24.7 million (21.6 million investors, advisors and team, 3.1 million DAO treasury)"
    },
    "ath": 0.8428,
    "ath_date": "2024-06-21",
    "atl": 0.04363,
    "atl_date": "2026-07-25",
-   "checked": "2026-12-19",
+   "checked": "2026-12-24",
    "sources": [
     "https://www.coingecko.com/en/coins/lista-dao",
     "https://coinmarketcap.com/currencies/lista-dao/",
-    "https://defillama.com/protocol/unlocks/lista-dao",
+    "https://tokenomist.ai/lista/unlock-events",
+    "https://defillama.com/unlocks/lista-dao",
     "https://tokenomist.ai/lista/buyback"
    ]
   },
@@ -1237,18 +1238,18 @@
    "coingecko_id": "huma-finance",
    "list": "ruled_out",
    "max_supply": 10000000000,
-   "total_supply": 10000000000,
+   "total_supply": 9922953825,
    "circulating_supply": 1733000000,
-   "supply_as_of": "2026-12-19",
+   "supply_as_of": "2026-12-24",
    "tge": "2025-05-26",
    "inflation": "None: fixed 10 billion max supply. LP and ecosystem emissions decay about 7% each quarter",
    "buyback": {
-    "status": "no",
-    "note": "None found"
+    "status": "proposed",
+    "note": "HIP-003 (posted 18 Dec 2026): protocol fees would buy back and burn HUMA after each claim window. No vote result found as of 24 Dec 2026"
    },
    "burn": {
-    "status": "no",
-    "note": "No HUMA burned"
+    "status": "yes",
+    "note": "77.0 million unclaimed airdrop HUMA burned on 10 Dec 2026 (HIP-001, per Huma's X post). Unclaimed tokens are burned within 7 days after each claim window; the current one closes 31 Dec 2026. CoinGecko and Tokenomist do not show the burn yet"
    },
    "vesting": "Team, advisors and investors unlock quarterly since 26 Nov 2026 into 2029. Tokenomist counts more unlocked than CoinGecko",
    "next_unlock": {
@@ -1261,9 +1262,11 @@
    "ath_date": "2025-05-26",
    "atl": 0.00444,
    "atl_date": "2026-12-16",
-   "checked": "2026-12-19",
+   "checked": "2026-12-24",
    "sources": [
     "https://www.coingecko.com/en/coins/huma-finance",
+    "https://coinmarketcap.com/currencies/huma-finance/",
+    "https://coinmarketcap.com/cmc-ai/huma-finance/latest-updates/",
     "https://tokenomist.ai/huma-finance"
    ]
   },

@@ -14,11 +14,18 @@
    A link can set its own words: data-wa-text="..." is used exactly as written (the JetUP Zoom buttons), and
    data-wa-need="..." replaces only the need line. data-wa-keep leaves a link as it is. The BW and ClickBaitPays order pages
    (/bwcopy/, /cbpcopy/) are skipped: their forms write the order into the message itself.
+   Two guides also live on a domain of their own, at its root: Bitcoin Wealth on bitcoinwealthpays.com and ClickBaitPays on
+   clickbaitpaysus.com. There the message names that guide and that site's own address (bitcoinwealthpays.com/dashboard/),
+   never mtgtribe.com (MTG's weekly website check, 21 Dec 2026). Every other address keeps the message it always had.
    One line on any page:  <script src="/assets/wa-message.js" defer></script> */
 (function () {
   if (window.__mtgWaDone) return; window.__mtgWaDone = true;
   var P = location.pathname, NUM = 'https://wa.me/27721714626';
   if (/^\/(bwcopy|cbpcopy)(\/|$)/i.test(P)) return;
+  // a guide on its own domain: its pages sit at the root there, so read the address as that guide's address on mtgtribe.com
+  var HOST = (location.hostname || '').replace(/^www\./i, '').toLowerCase();
+  var OWN = HOST === 'bitcoinwealthpays.com' ? '/bw' : HOST === 'clickbaitpaysus.com' ? '/cbp' : '';
+  var R = OWN + P;
   var ZOOM = 'Hi MTG,\n\nPlease send me the Zoom link for your next JetUp session.\n\nThank you 😊';
   // income stream and the default need, by the start of the address
   var S = [
@@ -36,19 +43,19 @@
     [/^\/$/, 'MTG TRIBE website', 'I would like to know more about the MTG TRIBE. Can you please help me?']
   ];
   var stream = 'MTG TRIBE website', need = 'I have a question. Can you please help me?', exact = null;
-  for (var i = 0; i < S.length; i++) if (S[i][0].test(P)) { stream = S[i][1]; need = S[i][2]; exact = S[i][3] || null; break; }
+  for (var i = 0; i < S.length; i++) if (S[i][0].test(R)) { stream = S[i][1]; need = S[i][2]; exact = S[i][3] || null; break; }
   function clean(s) { return (s || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); }
   // the page's proper name: its title up to the first " | " or ": " (headlines can be slogans, titles are names)
   var full = clean((document.title || '').split(' | ')[0]);
   var page = clean(full.split(': ')[0]) || full;
   if (page.length < 4) page = full;
   if (page.length > 70) page = page.slice(0, 67).replace(/\s+\S*$/, '') + '...';
-  var where = 'mtgtribe.com' + P;
+  var where = (OWN ? HOST : 'mtgtribe.com') + P;
   function message(a) {
     if (a.hasAttribute('data-wa-text')) return a.getAttribute('data-wa-text');
     if (exact && !a.hasAttribute('data-wa-need')) return exact;
     var n = a.getAttribute('data-wa-need') || need;
-    var line = P === '/' ? "I'm on your MTG TRIBE home page (mtgtribe.com)." :
+    var line = R === '/' ? "I'm on your MTG TRIBE home page (mtgtribe.com)." :
       "I'm on your " + stream + ', page "' + page + '" (' + where + ').';
     return 'Hi MTG,\n\n' + line + '\n\n' + n + '\n\nThank you 😊';
   }

@@ -98,7 +98,7 @@ def build(B, X):
 
     how = f'''<section class="sec s-te" id="how" aria-labelledby="h-how">
  {head('how', 'scale', 'The Gap', 'How Parity Finds The Gap', 'Think of two shops selling the same item at different prices. Parity looks for that difference across prediction markets like Polymarket and Kalshi, where each platform sets its own prices.')}
- <div class="rv">{vcard('predict', 'Watch First', 'New To Prediction Markets?', 'What they are, and why one question can carry two prices.')}</div>
+ <div class="rv">{vcard('predict', 'Watch First', 'New To Prediction Markets?', 'What they are, and why one question can carry two prices.')}{vcard('arb', 'Watch Next', 'How Does Arbitrage Work?', 'One street, two prices, and the gap between them.')}</div>
  <figure class="gapf rv" id="gapviz">{tower()}
   <figcaption>
    <p class="sum3"><span>You Pay<b>96&cent;</b></span><i aria-hidden="true">{ic('arrow')}</i><span>It Pays<b class="tq">$1.00</b></span><i aria-hidden="true">{ic('arrow')}</i><span class="gp">The Gap<b>4&cent;</b></span></p>

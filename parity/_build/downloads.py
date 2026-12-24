@@ -41,6 +41,8 @@ DL = {
  # the remakes of 24 Dec 2026 (16:9): the share cut ends on mtgtribe.com/parity, the other one is the cut his page plays
  'predict': [dict(hd='what-is-a-prediction-market-explained-mtg-1080p.mp4', sd='what-is-a-prediction-market-explained-mtg.mp4', share=True),
              dict(hd='what-is-a-prediction-market-explained-1080p.mp4', sd='what-is-a-prediction-market-explained.mp4')],
+ 'arb': [dict(hd='how-does-arbitrage-work-mtg-1080p.mp4', sd='how-does-arbitrage-work-mtg.mp4', share=True),
+         dict(hd='how-does-arbitrage-work-1080p.mp4', sd='how-does-arbitrage-work.mp4')],
  'diff': [dict(hd='is-parity-arbitrage-crypto-trading-explained-mtg-1080p.mp4', sd='is-parity-arbitrage-crypto-trading-explained-mtg.mp4', share=True),
           dict(hd='is-parity-arbitrage-crypto-trading-explained-1080p.mp4', sd='is-parity-arbitrage-crypto-trading-explained.mp4')],
  # episode 6 (the first week): its share cut (his address) is kept privately on R2 (prenet-media/parity-explainers/), not in parity/media/ yet.

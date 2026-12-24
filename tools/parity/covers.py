@@ -299,6 +299,7 @@ def _pc(name, x, y, w, h): return f'<i class="pc" style="left:{x}px;top:{y}px;wi
 SCENES = {
  'explainer': '<i class="tk2" style="left:46px"><u>41&#162;</u><b class="y">YES</b></i><i class="tk2" style="left:530px"><u>55&#162;</u><b class="n">NO</b></i><i class="gp2"></i>',
  'predict': _pc('jar', 24, 24, 331, 402) + '<b class="yn y" style="top:88px">YES</b><b class="yn n" style="top:242px">NO</b>',
+ 'arb': _pc('stall-a', 4, 38, 335, 374) + _pc('stall-b', 461, 38, 335, 374),
  'twofa': '<i class="ph2"><u></u><b>482 913</b><i class="cd"></i></i><i class="shd">SHIELD</i>',
  'diff': _pc('rider', 6, 34, 331, 382) + _pc('engineer', 463, 34, 331, 382),
  'game': f'<i class="full" style="background-image:url({_art("court")})"></i>',

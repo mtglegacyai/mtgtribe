@@ -157,9 +157,9 @@ JD_SIZE = 'sizes="112px" width="112" height="112"'    # the page draws him at 16
 assert JD_SIZE in JD_IMG
 # moving between the Parity pages starts loading the next one the moment a link is hovered or touched (browsers that can; the others as before)
 SPEC = '<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/parity/*"},"eagerness":"moderate"}]}</script>'
-# every video's own page, for the footer of the main page (all ten: three were missing before 21 Dec 2026)
+# every video's own page, for the footer of the main page (all of them: three were missing before 21 Dec 2026)
 VIDEO_LINKS = [('parity-arbitrage-explained', 'Parity Explained'), ('what-is-a-prediction-market', 'What Is A Prediction Market?'),
-               ('is-parity-arbitrage-crypto-trading', 'Not Crypto Trading'), ('everybody-sees-the-game', 'Everybody Sees The Game'),
+               ('how-does-arbitrage-work', 'How Arbitrage Works'), ('is-parity-arbitrage-crypto-trading', 'Not Crypto Trading'), ('everybody-sees-the-game', 'Everybody Sees The Game'),
                ('founder-ceo-jd-osorio', 'Founder &amp; CEO JD Osorio'), ('how-to-start-parity-arbitrage', 'Your First Week'),
                ('2fa-setup', '2FA Setup'), ('how-to-deposit-on-parity-arbitrage', 'How To Deposit'), ('proof-of-payment', 'Proof Of Payment'),
                ('compensation-plan', 'The Compensation Plan')]
@@ -358,6 +358,22 @@ VIDEOS['whynow'] = dict(file='parity-arbitrage-why-now-founder-ceo-jd-osorio-9x1
    tags=['Parity Arbitrage founder', 'Parity Arbitrage CEO', 'JD Osorio', 'who is behind Parity Arbitrage', 'prediction market growth', 'prediction market volume 2026', 'Parity Arbitrage',
          'Parity Panama Leaders Summit', 'Parity minimum deposit'],
    moments=[(0, '$27 billion to $79.5 billion a month'), (20, 'What volume means: face value, not money in a pocket'), (37, 'Daily activity up 24 times'), (51, 'Traders up 10 times'), (61, 'More activity, more gaps for Parity to find'), (70, 'The $10 trillion forecast (Bernstein)'), (79, "Who's behind Parity Arbitrage: founder and CEO JD Osorio"), (105, 'Now: pre-launch, $1,000 to start'), (120, 'The Panama Leaders Summit and the launch')])
+# How Does Arbitrage Work? (MTG, 24 Dec 2026: "Yes, put How Does Arbitrage Work live"): the idea itself, two money changers on one street, in the narrator's voice
+# (kit: tools/parity-explainers/how02/). Section 01, right after What Is A Prediction Market?, whose last line sends the viewer to it. Nothing of MTG in it.
+VIDEOS['arb'] = dict(file='how-does-arbitrage-work.mp4', hd='how-does-arbitrage-work-1080p.mp4', d='2:03', iso='PT2M3S', sec=123, o='h', by='mtg',
+   cover='/parity/img/how-does-arbitrage-work-cover-{}.webp', up='2026-12-24T18:00:00+02:00', anchor='#how',
+   t='How Does Arbitrage Work?', bar='Parity · How Arbitrage Works',
+   name='How does prediction market arbitrage work? Two prices, one street, explained step by step (2:03)',
+   desc=("Two money changers on the same street, the same dollar bill, two prices: buy from one, sell to the other, and that is arbitrage. Prediction markets have the "
+         "same street, only they trade answers. One example, step by step: YES at 43 cents on platform A, NO at 54 cents on platform B, 97 cents for both answers, and one "
+         "of them pays $1.00: a 3 cent gap, before costs. Then why not everyone does it (speed, costs, both sides under the same rules) and what Parity's technology "
+         "compares, matches and checks before it acts. An example of the idea; results are never guaranteed."),
+   transcript="Two money changers, on the same street. Same dollar bill. One sells it for less than the other one pays. If you noticed first, what would you do? You'd buy from one, and sell to the other. That's arbitrage. You're not guessing where the price goes tomorrow. You're using a difference that exists right now. Prediction markets have that same street. Only, instead of dollar bills, they trade answers. Let's walk through one, slowly. The question: will the final go to extra time? On platform A, YES costs 43 cents. On platform B, NO costs 54 cents. Take one of each. 43, plus 54. You've paid 97 cents, and you hold both answers. Now, the final whistle. If it goes to extra time, YES pays $1.00. If it doesn't, NO pays $1.00. Either way, one of your two answers is right. 97 cents on one side. $1.00 on the other. The space between them, 3 cents, is the gap. That's the whole idea. So why isn't everyone doing it? Three reasons. One: speed. A gap like that can close in milliseconds. Two: costs. Every trade has fees. If the fees are bigger than the gap, there's nothing left. Three: you need both sides. Think of a pair of shoes. One shoe on its own isn't half as useful. It's no use at all. And both platforms must settle the question by the same rules. That's the work Parity's technology is built for. It compares prices across platforms. It matches the same question on both sides. It checks the costs, the liquidity, the rules and the risk. And only then, it acts. So now you know. Arbitrage isn't predicting who wins. It's seeing two prices for the same thing, and acting on the difference. Simple to understand. Hard to do by hand. Results are never guaranteed, but the idea is now yours. Keep scrolling to see how it differs from crypto trading. And when you're ready, tap any gold Join button to create your free account.",
+   tags=['how does arbitrage work', 'how does prediction market arbitrage work', 'what is arbitrage', 'arbitrage explained', 'arbitrage example', 'prediction market arbitrage example',
+         'prediction market arbitrage', 'Parity Arbitrage', 'how does Parity Arbitrage work'],
+   moments=[(0, 'Two money changers, one street, two prices'), (11, 'What arbitrage is'), (19, 'The same street, with answers'), (26, 'One question on two platforms: 43 and 54 cents'),
+            (43, 'The final whistle: one answer pays $1.00'), (53, 'The gap: 3 cents'), (61, 'Why not everyone does it: speed, costs, both sides'),
+            (87, "What Parity's technology does before it acts"), (101, 'So now you know')])
 # Parity explainer 3, the remake (MTG, 24 Dec 2026: "Put videos 1 and 3 live on my Parity page"): "Is This Crypto Trading?", the roller coaster rider and the
 # engineer with the ruler, in the narrator's voice (kit: tools/parity-explainers/kit3d/ and diff03/). It took the place of the Leo one (2:45, 9:16, the crystal
 # ball and the measuring tape). 16:9, played in a laptop like explainer 1. Nothing of MTG in it: the client copies play the same cut.
@@ -417,7 +433,7 @@ VIDEOS['deposit'] = dict(file='how-to-deposit-on-parity-arbitrage-from-binance.m
 # Every video on this page is in CLEAN (nothing of MTG in it: it plays on the copies as it is) or in COPY (the cut the copies play: no MTG name,
 # voice introduction, theme song, signature, address or socials; questions go to the person who shared Parity). A new video in neither stops the
 # copies from building until its copy cut exists (MTG's voice tutorials: tools/parity-copies/client_cut.py; Leo's explainers: the neutral cut).
-CLEAN = {'explainer', 'predict', 'whynow', 'diff', 'week'}
+CLEAN = {'explainer', 'predict', 'arb', 'whynow', 'diff', 'week'}
 COPY = {
  'twofa': dict(file='parity-arbitrage-2fa-setup-client.mp4', hd='parity-arbitrage-2fa-setup-client-1080p.mp4', d='2:28', iso='PT2M28S', sec=148,
                poster='/parity/img/parity-arbitrage-2fa-setup-client-poster.webp'),
@@ -469,7 +485,7 @@ DESC = ('What is Parity Arbitrage (Parity Club)? AI built to spot price gaps bet
 assert len(DESC) <= 160, len(DESC)                         # search shows about 160 characters (21 Dec 2026 audit)
 # Search and AI search (MTG, 15 Dec 2026: "make sure it's optimised for search engines discovery plus AI search results ... Don't change
 # anything on the front end"): the phrases people type about Parity. Head tags and structured data only; the page itself stays as approved.
-KEYWORDS = ['Parity Arbitrage', 'Parity Club', 'parity.club', 'what is Parity Arbitrage', 'how does Parity Arbitrage work', 'how to join Parity Arbitrage',
+KEYWORDS = ['Parity Arbitrage', 'Parity Club', 'parity.club', 'what is Parity Arbitrage', 'how does Parity Arbitrage work', 'how does arbitrage work', 'how does prediction market arbitrage work', 'how to join Parity Arbitrage',
             'Parity Arbitrage sign up', 'Parity Arbitrage invitation link', 'Parity Arbitrage minimum deposit', 'Parity Arbitrage $1,000',
             'Parity Arbitrage withdrawal', 'Parity Arbitrage fees', 'Parity Arbitrage USDT deposit', 'Parity deposit verification', 'Parity transaction hash', 'Parity proof of payment', 'Parity Arbitrage 90 day hold',
             'prediction market arbitrage vs crypto trading', 'Parity Arbitrage $10,000', 'Parity Arbitrage compensation plan', 'Parity commission eligibility', 'Parity deposit posting time', 'Parity trading cycle', 'Parity 7 PM cutoff', 'Parity Panama time', 'when do Parity results post', 'Parity automatic compounding', 'Parity minimum trading balance', 'Parity referral commission requirements', 'Parity comp plan', 'Parity referral bonus', 'Parity Arbitrage 2FA', 'Parity Arbitrage login', 'what is a prediction market', 'prediction markets explained', 'parity.club account', 'Parity Arbitrage $5,000', 'Parity Panama Leaders Summit', 'prediction market arbitrage', 'Polymarket Kalshi arbitrage',
@@ -681,6 +697,7 @@ def page(readable=False):
     faq = {q: (f'<details class="qa" name="faq"><summary><span>{esc(q)}</span>{ic("chev")}</summary>{answer(q, ans)}'
                   + (f' <button type="button" class="inl" data-play="twofa">{ic("pf")}Watch The 2FA Video ({VIDEOS["twofa"]["d"]})</button>' if 'every tap' in ans else '')
                   + (f' <button type="button" class="inl" data-play="predict">{ic("pf")}Watch: What Is A Prediction Market? ({VIDEOS["predict"]["d"]})</button>' if q == 'What is a prediction market?' else '')
+                  + (f' <button type="button" class="inl" data-play="arb">{ic("pf")}Watch: How Does Arbitrage Work? ({VIDEOS["arb"]["d"]})</button>' if q == 'How does prediction market arbitrage work?' else '')
                   + (f' <button type="button" class="inl" data-play="diff">{ic("pf")}Watch: Is This Crypto Trading? ({VIDEOS["diff"]["d"]})</button>' if q == 'Is Parity crypto trading?' else '')
                   + (f' <button type="button" class="inl" data-play="deposit">{ic("pf")}Watch: How To Deposit, Step By Step ({VIDEOS["deposit"]["d"]})</button>' if q in ('How do deposits and withdrawals work?', "I've never bought crypto. Can I still join?") else '')
                   + (f' <button type="button" class="inl" data-play="week">{ic("pf")}Watch: Your First Week With Parity ({VIDEOS["week"]["d"]})</button>' if q.startswith('When will my deposit show') else '')

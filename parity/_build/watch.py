@@ -13,10 +13,10 @@ These pages are MTG's own: the standalone copies for other builders do not get t
 import html, json, os
 import sys as _sys
 
-SLUG = {'explainer': 'parity-arbitrage-explained', 'predict': 'what-is-a-prediction-market', 'game': 'everybody-sees-the-game',
+SLUG = {'explainer': 'parity-arbitrage-explained', 'predict': 'what-is-a-prediction-market', 'arb': 'how-does-arbitrage-work', 'game': 'everybody-sees-the-game',
         'diff': 'is-parity-arbitrage-crypto-trading', 'whynow': 'founder-ceo-jd-osorio', 'week': 'how-to-start-parity-arbitrage', 'plan': 'compensation-plan',
         'deposit': 'how-to-deposit-on-parity-arbitrage', 'proof': 'proof-of-payment', 'twofa': '2fa-setup'}
-ORDER = ['explainer', 'predict', 'game', 'diff', 'whynow', 'week', 'plan', 'deposit', 'proof', 'twofa']
+ORDER = ['explainer', 'predict', 'arb', 'game', 'diff', 'whynow', 'week', 'plan', 'deposit', 'proof', 'twofa']
 TITLE_MAX, DESC_MAX = 60, 160
 HUB = 'https://mtgtribe.com/parity/videos/'
 
@@ -33,6 +33,11 @@ PAGES = {
                  lead='A jar of sweets explains it: YES and NO on real questions, a price between $0 and $1.00, what that price tells you, and why the same question can carry two prices.',
                  sd='A jar of sweets explains it: YES and NO on real questions, a price between $0 and $1.00, and why the same question can carry two prices. In 1:48.',
                  sec=('#how', 'How Parity Works')),
+ 'arb': dict(h1='How Does Arbitrage Work? Prediction Market Arbitrage, Step By Step',
+             title='How Does Arbitrage Work? Prediction Market Arbitrage Explained (Video, 2 Minutes)', st='How Does Arbitrage Work? Explained In 2 Minutes (Video)',
+             lead='Two money changers on one street explain it: the same thing, two prices. Then one question on two platforms, 43 cents and 54 cents, and the 3 cent gap between 97 cents and $1.00.',
+             sd='Two money changers on one street explain it. Then one question on two platforms: 43 cents plus 54 cents, and the 3 cent gap to $1.00. In 2:03.',
+             sec=('#how', 'How Parity Works')),
  'game': dict(h1='Everybody Sees The Game, Not Everybody Sees The Market',
               title='Everybody Sees The Game: Prediction Market Arbitrage Explained (Parity Arbitrage Video)', st='Everybody Sees The Game: Prediction Market Arbitrage (Video)',
               lead="Parity Arbitrage's own story, told as one basketball shot: the opportunity is the gap between the prices, not the outcome of the game.",
@@ -78,6 +83,8 @@ ART = {
  'predict': dict(eye='PARITY ARBITRAGE VIDEO &middot; 1:48', og=['What Is A', '<span class="g">Prediction</span>', '<span class="g">Market?</span>'],
                  sub='One jar of sweets explains it: YES, NO, the price, and the gap Parity looks for.', wide='what-is-a-prediction-market-explained-cover-1280.webp',
                  poster='what-is-a-prediction-market-explained-phone.webp'),          # a phone-shaped picture from the film, for the dashboard's door and the fans
+ 'arb': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:03', og=['How Does', '<span class="g">Arbitrage</span>', 'Work?'],
+             sub='One street, two prices. Then one question on two platforms, and the 3 cent gap between them.', wide='how-does-arbitrage-work-cover-1280.webp'),
  'game': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:08', og=['Everybody Sees', 'The Game.', '<span class="g">Not The Market.</span>'],
               sub="Prediction market arbitrage in one basketball shot.", wide='parity-arbitrage-everybody-sees-the-game-cover-1280.webp'),
  'diff': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:04', og=['Is Parity', '<span class="g">Crypto Trading?</span>', 'No. Here Is Why.'],
@@ -105,7 +112,7 @@ ART = {
                sub='Google Authenticator, the QR code, your 8 backup codes. Every tap shown.', poster='parity-arbitrage-2fa-setup-tutorial-poster.webp',
                title='Turn On <span class="g">2FA</span> Step By Step', pts=['Google Authenticator', 'Scan the QR code', 'Save 8 backup codes'],
                cover='parity-arbitrage-2fa-setup-tutorial-cover', d='2:35'),
- 'hub': dict(eye='VIDEO DASHBOARD &middot; 10 VIDEOS', og=['Parity Arbitrage', '<span class="g">Video</span>', '<span class="g">Dashboard</span>'], os=66,
+ 'hub': dict(eye='VIDEO DASHBOARD &middot; 11 VIDEOS', og=['Parity Arbitrage', '<span class="g">Video</span>', '<span class="g">Dashboard</span>'], os=66,
              sub='Understand Parity, then every step: 2FA, a real $1,000 deposit, your proof of payment.',
              fan=['what-is-a-prediction-market-explained-phone.webp', 'how-to-deposit-on-parity-arbitrage-from-binance-poster.webp', 'parity-arbitrage-why-now-founder-ceo-jd-osorio-poster.webp']),
 }
@@ -116,7 +123,7 @@ for k, s in SLUG.items():
     ART[k].update(url='mtgtribe.com/parity/videos/' + s, og_file='og-parity-video-' + s + '.jpg')
 ART['hub'].update(url='mtgtribe.com/parity/videos', og_file='og-parity-videos.jpg')
 # the downloads page's social preview (downloads.py; drawn by `tools/parity/covers.py watch downloads`)
-ART['downloads'] = dict(eye='DOWNLOADS &middot; 10 VIDEOS', og=['Download', 'The <span class="g">Parity</span>', '<span class="g">Videos</span>'], os=76, subtop=372,
+ART['downloads'] = dict(eye='DOWNLOADS &middot; 11 VIDEOS', og=['Download', 'The <span class="g">Parity</span>', '<span class="g">Videos</span>'], os=76, subtop=372,
                         sub='Every tutorial and explainer in full HD. One tap saves it to your phone.',
                         fan=['parity-arbitrage-2fa-setup-tutorial-poster.webp', 'what-is-a-prediction-market-explained-phone.webp', 'how-to-start-parity-arbitrage-first-week-poster.webp'],
                         url='mtgtribe.com/parity/downloads', og_file='og-parity-downloads.jpg')
@@ -125,6 +132,7 @@ ART['downloads'] = dict(eye='DOWNLOADS &middot; 10 VIDEOS', og=['Download', 'The
 CARD = {
  'explainer': ('Parity Arbitrage Explained', "Parity's own explainer: one event, two prices, and the gap Parity's technology looks for.", "Parity's Own Video"),
  'predict': ('What Is A Prediction Market?', 'YES or NO on real questions, priced between $0 and $1.00: the market Parity works in, explained simply.', 'Explainer'),
+ 'arb': ('How Does Arbitrage Work?', 'The same thing, two prices: one street, one question on two platforms, and the 3 cent gap between them.', 'Explainer'),
  'diff': ('Is This Crypto Trading?', "No. Crypto trading guesses where a price goes; Parity measures a price gap that's already there.", 'Explainer'),
  'game': ('Everybody Sees The Game', "Parity's own story in one basketball shot: the opportunity is the gap between the prices, not the score.", 'Explainer'),
  'whynow': ('Why Now: Meet The Founder', 'JD Osorio, founder and CEO, the story so far, and why prediction markets are booming in 2026.', 'Explainer'),

@@ -1,5 +1,7 @@
 # Series plan: "Inside The Gap" (24 Dec 2026)
 
+**Replaced the same day by `REMAKE-SCRIPTS.md`** (MTG: "redo all the videos that we did using Leo voice, use the current voice"): seven section videos, waiting for his decision on the voice.
+
 MTG, after the code-only sample (`code01/`): "Plan the series". Eight short explainers in the hero video's style.
 
 **Episode 1 is made** (24 Dec 2026, `gap01/`, version 2, 1:46, 0 credits, now "What Is Prediction Market Arbitrage?"), waiting for MTG's review; not on

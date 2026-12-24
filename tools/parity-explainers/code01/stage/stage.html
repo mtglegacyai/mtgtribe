@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Parity, code only</title>
+<style>
+:root{--teal:#5d9aa8;--tealL:#8fd0de;--gold:#e7bc65;--goldL:#fbdc9a;--sage:#9ab69d;--grn:#3ad59b;--red:#f3625f;--ink:#f4f7ff;--mut:#93a4bf;--navy:#0d2542}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#020814;color:var(--ink);font-family:"Inter",sans-serif;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;inset:0;overflow:hidden}
+canvas,.sc{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.sc{will-change:transform;visibility:hidden}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:700}
+.abs{position:absolute}
+/* words rise out of a mask */
+.hl{position:absolute;left:0;width:1920px;text-align:center;font-family:"Inter Display","Inter";font-weight:800;font-size:76px;line-height:1.22;letter-spacing:-.025em;white-space:nowrap}
+.hl .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .06em;margin:0}
+.hl .w>i{display:inline-block;font-style:normal;transform:translateY(112%);background:linear-gradient(180deg,#fff 30%,#c9d4ea);-webkit-background-clip:text;color:transparent;padding:0 .03em .04em}
+.hl .g>i{background:linear-gradient(180deg,var(--goldL),#dfa94b);-webkit-background-clip:text}
+.hl .r>i{background:linear-gradient(180deg,#ff9b95,#ec4f4d);-webkit-background-clip:text}
+.hl .t>i{background:linear-gradient(180deg,#c0eaf3,#5fa8b9);-webkit-background-clip:text}
+/* glass card with a lit edge */
+.card{position:absolute;border-radius:26px;background:linear-gradient(180deg,rgba(46,62,96,.92),rgba(15,27,52,.94) 55%,rgba(11,22,45,.96));box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.card:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:linear-gradient(160deg,var(--e1,rgba(150,180,225,.55)),rgba(120,150,200,.14) 45%,var(--e2,rgba(231,188,101,.4)));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.lab{font-weight:700;letter-spacing:.14em;font-size:24px;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;font-weight:800;letter-spacing:.06em;font-size:26px;padding:8px 22px}
+.py{background:rgba(58,213,155,.16);color:var(--grn);box-shadow:inset 0 0 0 2px rgba(58,213,155,.55)}
+.pn{background:rgba(243,98,95,.15);color:#ff8783;box-shadow:inset 0 0 0 2px rgba(243,98,95,.55)}
+.pg{background:rgba(231,188,101,.13);color:var(--goldL);box-shadow:inset 0 0 0 2px rgba(231,188,101,.6)}
+.big{font-family:"Inter Display","Inter";font-weight:800;letter-spacing:-.04em;line-height:.95}
+.gold{background:linear-gradient(180deg,#ffe6ae,#e0a94b);-webkit-background-clip:text;color:transparent}
+.white{background:linear-gradient(180deg,#fff 40%,#cfdaf0);-webkit-background-clip:text;color:transparent}
+/* the frame around everything */
+#hud{position:absolute;inset:0}
+#hud .c{position:absolute;width:38px;height:38px;border:2px solid rgba(231,188,101,.55)}
+#chap{position:absolute;left:78px;top:60px;font-size:22px;letter-spacing:.16em;font-weight:700;color:#8a9ab5;overflow:hidden;height:32px}
+#chap b{color:var(--gold);margin-right:20px;font-family:"JetBrains Mono"}
+#clk{position:absolute;right:104px;top:60px;font-size:22px;color:#8a9ab5}
+#clk u{display:inline-block;width:11px;height:11px;border-radius:9px;background:var(--grn);margin-right:14px}
+#tick{position:absolute;left:0;right:0;bottom:0;height:54px;border-top:2px solid rgba(231,188,101,.22);background:rgba(2,8,20,.72);overflow:hidden}
+#tick div{position:absolute;left:0;top:13px;white-space:nowrap;font-size:21px;font-family:"JetBrains Mono";color:#8494b0}
+#tick b{color:#eaf0ff;margin:0 8px 0 12px}#tick .u{color:var(--grn)}#tick .d{color:var(--red)}#tick s{text-decoration:none;color:var(--gold);margin:0 22px}
+#fl{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff4d8,#9fb9c9 70%);opacity:0}
+.persp{perspective:1700px;transform-style:preserve-3d}
+.ck{width:58px;height:58px;border-radius:50%;background:rgba(58,213,155,.18);box-shadow:inset 0 0 0 3px var(--grn),0 0 26px rgba(58,213,155,.45);display:flex;align-items:center;justify-content:center}
+.ck svg{width:34px;height:34px;fill:none;stroke:var(--grn);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.gate{width:330px;height:372px;top:250px;--e2:rgba(150,180,225,.3)}
+.gate .ic{position:absolute;left:0;right:0;top:44px;height:96px;display:flex;justify-content:center}
+.gate .ic svg{width:92px;height:92px;fill:none;stroke:var(--goldL);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gate .nm{position:absolute;left:10px;right:10px;top:166px;text-align:center;font-size:37px;line-height:1.16;font-weight:800;letter-spacing:-.02em}
+.gate .ck{position:absolute;left:136px;bottom:24px}
+</style></head><body><div id="stage">
+<canvas id="bg" width="1920" height="1080"></canvas>
+<section class="sc" id="A"><canvas id="cA" width="1920" height="1080"></canvas>
+ <div class="hl" id="hA" style="top:112px;font-size:104px"></div>
+ <div class="abs persp" style="left:0;top:0;width:1920px;height:1080px" id="pA"></div>
+ <div class="card" id="qA" style="left:610px;top:276px;width:700px;height:104px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:20px;font-size:37px;font-weight:700;letter-spacing:-.02em">Will the final go to penalties?</div>
+ <div class="abs" id="apA" style="left:760px;top:520px;width:400px;text-align:center"><span class="pill pg" style="font-size:42px;padding:15px 36px;background:#1c2741">5¢ APART</span></div>
+</section>
+<section class="sc" id="B"><canvas id="cB" width="1920" height="1080"></canvas><div class="abs" id="mkB" style="left:810px;top:190px;width:300px;height:300px"></div>
+ <div class="hl" id="hB1" style="top:560px;font-size:52px;font-weight:600"></div><div class="hl" id="hB2" style="top:640px;font-size:172px"></div></section>
+<section class="sc" id="C"><canvas id="cC" width="1920" height="1080"></canvas><div class="hl" id="hC1" style="top:120px;font-size:92px"></div><div class="hl" id="hC2" style="top:120px;font-size:92px"></div></section>
+<section class="sc" id="D"><div id="hD" class="abs" style="left:0;top:0"></div><canvas id="cD" width="1920" height="1080"></canvas><div id="dD" class="abs" style="left:0;top:0;width:1920px;height:1080px"></div></section>
+<section class="sc" id="E"><div class="hl" id="hE1" style="top:118px;font-size:80px"></div><div class="hl" id="hE2" style="top:118px;font-size:80px"></div><canvas id="cE" width="1920" height="1080"></canvas><div id="gE" class="abs" style="left:0;top:0"></div></section>
+<div id="hud"><i class="c" style="left:46px;top:46px;border-right:0;border-bottom:0"></i><i class="c" style="right:46px;top:46px;border-left:0;border-bottom:0"></i><i class="c" style="left:46px;bottom:84px;border-right:0;border-top:0"></i><i class="c" style="right:46px;bottom:84px;border-left:0;border-top:0"></i>
+ <div id="chap"></div><div id="clk" class="mono"></div><div id="tick"><div id="tk"></div></div></div>
+<section class="sc" id="F" style="background:linear-gradient(180deg,#faf6ee,#ece4d7)"><canvas id="cF" width="1920" height="1080"></canvas></section>
+<div id="fl"></div></div><script src="stage.js"></script></body></html>

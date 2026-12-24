@@ -623,6 +623,10 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   the main page's menu ("Get The App") and footer; not in client copies (copykit takes the links out). The video dashboard's styles are kept to the Watch screen (`scoped()`): two
   parts using one style name spoiled a row once. Preview card: `python3 tools/parity/covers.py appog`. Checks: `tools/parity/qa/app.js` and `app-same.js`. An app store
   app would need his own Google and Apple developer accounts: only if he asks.
+- **A sample explainer in the hero video's style, code only (MTG, 24 Dec 2026: "in that style, in that same voice ... without using my agent credits, just
+  using code only ... just as a sample, so that then I can decide"):** 58 s, 16:9, sent to him, not published; kit and findings in
+  `tools/parity-explainers/code01/README.md`. The narrator is Parity's own recording, cut from the hero video (dry track, no music under it), so it can only say
+  what he already said there; new words need a new voice decision from MTG. Never clone that narrator without Parity's permission.
 - **The play buttons have the Join button's ring (MTG, 24 Dec 2026: "the play buttons on the video thumbnails are just sitting there ... animate them ... so
   that they capture attention"):** he compared two versions on the preview and chose this one, "smooth and less intrusive": the button stays still, a gold
   ring grows out of it (`dkp`, the last block of parity.css), on every thumbnail and cover, big and small. The other one (the button tapping itself, with

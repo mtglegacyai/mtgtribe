@@ -1,0 +1,46 @@
+/* What Is A Prediction Market?: the headlines, the chapters and the closing card. */
+'use strict';
+hl('How do you price | g:tomorrow?',0,q('ask',3.3)-.3,{at0:1,fs:WIDE?104:TALL?112:94});
+hl('Ask one person: | a g:guess.',3.3,q('ask',5.7)-.3);
+hl('Ask a t:thousand | t:people...',5.7,q('middle',7.3)-.35);
+hl('The g:middle | lands g:surprisingly g:close.',7.3,q('prediction',10.8)-.35);
+hl('A t:prediction t:market',10.8,q('and',12.9)-.35);
+hl('points it at | g:the g:future.',13.0,q('in',14.5)-.35);
+hl('Two g:minutes, | and you\'ll know.',14.9,q('it',18)-.4);
+hl('A clear g:question.',18.4,q('will',19.7)-.4);
+hl('Only two answers: | t:Yes, or g:No.',22.3,q('each',25.4)-.35);
+hl('Each answer | has a g:price.',25.4,q('somewhere',26.7)-.35);
+hl('Between $0=zero | and g:$1.00=one',27.1,q('when',29.1)-.35);
+hl('The t:right t:answer | pays t:$1.00=one',30.4,q('the',32.4)-.35);
+hl('The r:wrong r:answer | pays r:$0=nothing',32.5,q('so',34.5)-.4);
+hl('Yes costs t:60¢=sixty',36.3,q('the',37.9)-.35);
+hl('About a | g:60%=sixty g:chance.',39.1,q('but',41.3)-.4);
+hl('Backed with | g:real g:money.',43.2,q('and',45.1)-.35);
+hl('The price | g:never sits still.',45.3,q('in',47.1)-.35);
+hl('October: the | first t:test t:train.',47.1,q('more',50.4)-.35);
+hl('More people buy t:Yes.',50.4,q('sixty',52)-.35);
+hl('60¢=sixty becomes t:80¢=eighty',52,q('then',54)-.35);
+hl('One station | r:falls r:behind.',54.1,q('eighty',56)-.35);
+hl('80¢=eighty slips | to g:70¢=seventy',56,q('december',58.1)-.35);
+hl('December. | The g:doors g:open.',58.1,q('the',60.5)-.35);
+hl('t:Yes pays t:$1.00=one || r:No pays r:$0=zero',62.6,q('and',65.6)-.4,{fs:WIDE?70:72,y:WIDE?84:undefined});
+hl('Nobody had to | wait for the end.',65.7,q('you',67.2)-.3);
+hl('Sell at g:any g:time.',67.5,q('today',70.6)-.4);
+hl('People trade | t:questions like this.',71.2,q('on',72.8)-.3);
+hl('Economy, politics, | sports, t:digital t:assets.',73,q('on',76.7)-.3);
+hl('t:Kalshi and g:Polymarket.',77.6,q('and',79.8)-.4);
+hl('The part most | people g:miss:',80.1,q('every',81.8)-.35);
+hl('Every platform has | its t:own t:crowd.',81.8,q('a',84.2)-.35);
+hl('Different crowd, | g:different g:price.',84.4,q('for',86.3)-.3);
+hl('The very same | t:question.',86.5,q('so',88.2)-.4);
+hl('So now you g:know.',88.2,q('prediction',89.3)-.3);
+hl('A t:question | becomes a g:price.',90.5,q('the',92.6)-.35);
+hl('The price is what | the crowd t:believes.',92.7,q('and',94.9)-.35);
+hl('Two crowds | r:disagree?',95.1,q("there's",96.4)-.3);
+hl("There's a g:gap.",96.4,q('that',97.7)-.35);
+hl('That gap is what | g:Parity looks for.',97.7,99.55);
+CHN=[[0,'01','THE JAR'],[q('it',18)-.3,'02','THE QUESTION'],[q('each',25.4)-.3,'03','THE PRICE'],[q('so',34.5)-.3,'04','THE CROWD'],[q('in',47.1)-.3,'05','THE NEW TRAIN LINE'],[q('today',70.6)-.3,'06','WHAT PEOPLE TRADE'],[q('and',79.8)-.3,'07','TWO CROWDS'],[q('so',88.2)-.3,'08','NOW YOU KNOW']];
+NOTE=t=>t<q('prediction',10.8)||t>q('will',19.7)&&t<q('today',70.6)||t>q('every',81.8)?'EXAMPLE NUMBERS':'';
+{const s=site,a=s?q('watch',99.8)-.12:q('see',99.8)-.12;ending({a,ar:1,q:'WHAT IS A PREDICTION MARKET?',s:{n:'Next: how does arbitrage work?',u:'Create your free account'},m:{n:'See how it works, step by step',u:"It's all explained there."},risk:'Example numbers. Results are never guaranteed. Prediction markets involve|risk, and their rules differ from country to country.',
+ t:s?[a+.05,q('next',100.1)-.1,q('ready',102.9)-.1,q('join',104.3),q('free',105.4)-.2,a+.9]:[a+.05,a+.4,q('mtg',102.2)-.3,q('mtg',102.2),q('slash',103.5)-.2,a+.9]})}
+START();

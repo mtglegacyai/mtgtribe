@@ -1,0 +1,44 @@
+/* How Does The Compensation Plan Work?: the headlines, the chapters and the closing card. */
+'use strict';
+hl('One voice, t:alone.',0,q('now',3.4)-.25,{at0:1,fs:WIDE?100:TALL?106:90});
+hl('Ten t:others.',5.3,q('and',6.5)-.2);
+hl('Each teaches g:ten g:more.',7.1,q('how',8.9)-.25);
+hl('How big is | the g:choir?',8.9,q('the',12)-.3);
+hl('That\'s=answer how the | t:plan t:works.',12.1,q('first',15.3)-.4);
+hl('This part is g:optional.',16,q('you',17.5)-.25);
+hl('Use it. t:Never | t:invite t:anyone.',17.7,q('this',20.1)-.3);
+hl('Or bring g:others | g:along.',21.3,q('the',23)-.4);
+hl('Three t:levels.',23.4,q('level',24.7)-.25);
+hl('People t:you t:invite: | t:9%.=nine',25.5,q('level',28.1)-.3);
+hl('People g:they g:invite: | g:4%.=four',28.9,q('level',31.4)-.3);
+hl('The people r:after r:that: | r:2%.=two',32.2,q('nine',34.8)-.4);
+hl('9%=nine of g:what?',34.8,q('of',36.2)-.25);
+hl('Of what they t:earn | t:that t:day.',36.3,q('never',38.6)-.25);
+hl('Never of their | r:deposits.',38.6,q('now',40.6)-.4);
+hl('Let\'s use g:numbers.',40.9,q('every',45.2)-.3);
+hl('Everyone has a | g:$100=hundred g:day.',45.2,q('level',48.8)-.4);
+hl('t:Level t:one.',48.8,q('nine',53.2)-.3);
+hl('9%=nine is t:$90.=ninety',53.2,q('level',55.9)-.4);
+hl('g:Level g:two.',55.9,q('four',61.7)-.3);
+hl('4%=four is g:$400.=four',61.7,q('level',63.9)-.4);
+hl('r:Level r:three.',63.9,q('two',70.5)-.3);
+hl('2%=two is r:$2,000.=thousand',70.5,q('did',73)-.4);
+hl('Smallest percentage. | g:Biggest g:number.',74.1,q('because',76.5)-.25);
+hl('Most of the | choir is g:there.=standing',77,q('add',79.1)-.4);
+hl('Add it g:up.',79.1,q('and',84)-.25);
+hl('And you taught t:ten.',84,q('real',85.9)-.4);
+hl('Real life isn\'t | that t:neat.',85.9,q('some',89.5)-.25);
+hl('Some never g:start.',89.5,q('some',91.1)-.25);
+hl('Quiet days. | r:Lower days.',91.6,q('so',93.9)-.4);
+hl('Teach the song t:well.',95.5,q('show',97)-.25);
+hl('Show. Answer. | t:Be t:there.',97,q('one',102.2)-.4);
+hl('To earn from | your g:link:',103.3,q('you',107.7)-.3);
+hl('Lead t:and t:sing.',108.1,q('so',110.2)-.4);
+hl('Now you know: | t:9%=nine g:4%=four r:2%=two',110.3,q('and',116.2)-.3);
+hl('And the t:choir?',116.2,q('it',120.7)-.2);
+hl('It began with g:ten.',120.7,tEnd-.35);
+CHN=[[0,'01','ONE VOICE'],[q('first',15.3)-.3,'02','OPTIONAL'],[q('the',23)-.3,'03','THREE LEVELS'],[q('nine',34.8)-.3,'04','OF WHAT?'],[q('now',40.6)-.3,'05','THE EXAMPLE'],[q('real',85.9)-.3,'06','REAL LIFE'],[q('one',102.2)-.3,'07','YOUR OWN ACCOUNT'],[q('so',110.2)-.3,'08','NOW YOU KNOW']];
+NOTE=t=>t>q('now',40.6)&&t<q('real',85.9)-.3?'AN EXAMPLE, NOT A PROMISE':t>q('some',91.1)-.3&&t<q('so',93.9)-.3?'EXAMPLE CHART':t>q('and',116.2)-.3&&t<tEnd?'THE EXAMPLE ABOVE':'';
+{const a=tEnd;ending({a,ar:1,q:'THE COMPENSATION PLAN',l1:'Teach the first <u>person.</u>',s:{n:'Fund it with $1,000 or more, then teach the song',u:'Create your account'},m:{n:'See the whole plan',u:'9%, 4% and 2% of daily earnings.'},risk:'The numbers are an example, not a promise. Results vary and are never guaranteed.|Optional. Terms as Parity publishes them today, they can change.',
+ t:site?[a+.05,q('fund',125.8)-.1,a+.3,q('join',124),q('create',124.7)-.1,a+.9]:[a+.05,a+.2,q('mtg',124.4)-.3,q('mtg',124.4),q('slash',125.8)-.2,a+.9]})}
+START();

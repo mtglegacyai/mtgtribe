@@ -363,7 +363,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   video that goes to my website, just the CTA part ... Put it live"): 2:45, `parity/media/is-parity-arbitrage-crypto-trading-9x16{,-1080p}.mp4`, poster
   `parity/img/is-parity-arbitrage-crypto-trading-poster.webp`: no comments line (Papi's closing question stays, as a thought to take along), "Keep scrolling
   ... tap any gold Join button", and while Leo says "it's all explained, step by step, right here on this page" the page's own sections (01 to 07) scroll
-  past on the end card. The card "Crystal Ball Or Measuring Tape?" at the top of #diff and the FAQ "Is Parity crypto trading?" open it in the pop-up phone
+  past on the end card. (Off the page since 24 Dec 2026: the remake "Is This Crypto Trading?" took its place.) The card "Crystal Ball Or Measuring Tape?" at the top of #diff and the FAQ "Is Parity crypto trading?" open it in the pop-up phone
   (`VIDEOS['diff']`); its own page /parity/videos/is-parity-arbitrage-crypto-trading/ (8 videos on the hub); builders' copies play the same cut.
   **Episode 6, "Your First Week With Parity", for the socials (MTG, 20 Dec 2026: "Cook the next Parity explainer for the socials"):** the page's 3 steps,
   terms and timing as one week (invitation, 2FA, funds, proof of payment, then posted, trades, results, the 7 PM Panama cutoff, compounding, withdrawals
@@ -623,6 +623,21 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   the main page's menu ("Get The App") and footer; not in client copies (copykit takes the links out). The video dashboard's styles are kept to the Watch screen (`scoped()`): two
   parts using one style name spoiled a row once. Preview card: `python3 tools/parity/covers.py appog`. Checks: `tools/parity/qa/app.js` and `app-same.js`. An app store
   app would need his own Google and Apple developer accounts: only if he asks.
+- **A sample explainer in the hero video's style, code only (MTG, 24 Dec 2026: "in that style, in that same voice ... without using my agent credits, just
+  using code only ... just as a sample, so that then I can decide"):** 58 s, 16:9, sent to him, not published; kit and findings in
+  `tools/parity-explainers/code01/README.md`. The narrator is Parity's own recording, cut from the hero video (dry track, no music under it), so it can only say
+  what he already said there; new words need a new voice decision from MTG. Never clone that narrator without Parity's permission.
+  Then "Plan the series": eight episodes, `tools/parity-explainers/SERIES-INSIDE-THE-GAP.md` in Parity's narrator's own voice.
+  **Episode 1, "What Is Arbitrage?" (MTG, 24 Dec 2026: "Cook episode 1 with the exact same voice we use to do the sample. Parity gave me their blessings", then
+  "Do not use heygen for the voice ... Do not touch Heygen credits at all"):** code only, 0 credits, the narrator's own sentences cut from the hero video.
+  **The top video of the page stays, and the Leo videos get remade (MTG, 24 Dec 2026: "do not replace the top video ... redo all the videos that we did using
+  Leo voice, use the current voice"):** seven section videos, scripts in `tools/parity-explainers/REMAKE-SCRIPTS.md`, in the copy of the narrator's voice (HeyGen `c1ab8e4debe94fd09c98ba9dea0b3b0f`; MTG, 24 Dec 2026: "Yes, use the voice copy", for these seven only, about 1 credit each; pictures stay code only, in our own 3D renderer). Video 2, "How Does Arbitrage Work?", first: kit `tools/parity-explainers/how02/` (README), **approved as the standard** (MTG, 24 Dec 2026: "Approved, start on the other six videos"); the other six are made on the same renderer and people, each with its own fresh pictures: `tools/parity-explainers/kit3d/README.md` (what each film uses, how to change and render it). **Videos 1 and 3 are live since 24 Dec 2026** (MTG: "Put videos 1 and 3 live on my Parity page"): "What Is A Prediction Market?" (1:48, the jar of sweets, `VIDEOS['predict']`) and "Is This Crypto Trading?" (2:04, the rider and the engineer, `VIDEOS['diff']`) took the place of Leo's on the page, the video pages (same addresses), the dashboard, the downloads page, the app and the client copies. **They are 16:9 (`o='h'`): on a card or in the FAQ they open in the pop-up's laptop, on their own page in place**; a wide video carries `cover=` instead of `poster=` in build.py, and `ART` in watch.py takes `wide=` (its cover, from `node kit3d/cover.js`). The downloads page gives the share cut (`...-explained-mtg*`, ending on mtgtribe.com/parity). The others (2, 4, 5, 6, 7) wait for his word. **A
+  video on his page never says "ask your referrer"** (MTG: "the call to action should be congruent with where each video goes ... in the voice and text").
+  **Every video: the narrator speaks from start to finish (MTG, the same day, on version 1, which told an 1866 story in silent pictures: "the narrator doesn't
+  speak from start to finish ... the entire video doesn't make sense when you are listening to it ... I want you to fix that"):** no silent scenes, every picture
+  shows the words being said, and the video makes sense with the screen off; check the longest pause and read the transcript alone before sending. Version 2, "What Is
+  Prediction Market Arbitrage?", 1:46, longest pause 0.72 s; four cuts (his page 16:9, YouTube 16:9, 9:16, WhatsApp 4:5), kit and posting pack in
+  `tools/parity-explainers/gap01/`. Sent to him, on no page yet. **This series never uses HeyGen: no cloned voice, no credits.**
 - **The play buttons have the Join button's ring (MTG, 24 Dec 2026: "the play buttons on the video thumbnails are just sitting there ... animate them ... so
   that they capture attention"):** he compared two versions on the preview and chose this one, "smooth and less intrusive": the button stays still, a gold
   ring grows out of it (`dkp`, the last block of parity.css), on every thumbnail and cover, big and small. The other one (the button tapping itself, with

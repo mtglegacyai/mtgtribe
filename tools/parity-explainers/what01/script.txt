@@ -1,0 +1,25 @@
+A jar of sweets. How many are inside? Ask one person, and you get a guess. Ask a thousand people, and the middle of all those guesses often lands surprisingly close.
+
+A prediction market takes that same idea, and points it at the future. In the next two minutes, you'll know exactly how one works.
+
+It starts with a clear question. Will the new train line open by December? There are only two answers. Yes, or no.
+
+Each answer has a price, somewhere between zero and one dollar. When the question is settled, the right answer pays one dollar. The wrong answer pays nothing.
+
+So what does the price tell you? If yes costs sixty cents, the crowd is saying: about a sixty percent chance.
+
+But unlike the jar of sweets, people here back their answer with real money. And the price never sits still.
+
+In October, the first test train rolls down the track. More people buy yes. Sixty cents becomes eighty. Then one station falls behind. Eighty slips back to seventy.
+
+December comes. The doors open. The first passengers step on board. Yes pays one dollar. No pays zero. And nobody had to wait for the end: you can sell at any time, at the market's price.
+
+Today, people trade questions like this on the economy, politics, sports and digital assets, on platforms like Kalshi and Polymarket.
+
+And here's the part most people miss. Every platform has its own crowd. A different crowd can mean a different price, for the very same question.
+
+So now you know. A prediction market turns a question into a price. The price is what the crowd believes. And when two crowds disagree, there's a gap.
+
+@site That gap is what <pron ipa="/ˈpærɪti/">Parity</pron> looks for. Watch the next video on this page to see how it works. And when you're ready, tap any gold Join button to create your free account.
+
+@mtg That gap is what <pron ipa="/ˈpærɪti/">Parity</pron> looks for. See how it works, step by step, at MTG tribe dot com slash <pron ipa="/ˈpærɪti/">Parity</pron>.

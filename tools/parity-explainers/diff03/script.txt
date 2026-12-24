@@ -1,0 +1,29 @@
+Two people walk into the same theme park. One buys a ticket for the roller coaster. The other one has a ruler, and a clipboard. By the end of this video, you'll know which one is trading crypto, and which one is doing arbitrage.
+
+Meet the rider. The rider is trading crypto. Buy a coin, strap in, and hope the next move is up.
+
+It climbs, and it feels wonderful. Then one headline, and the floor drops away. The rider didn't choose that drop. The rider just holds on.
+
+And the ride never closes. Charts at lunch. Charts at midnight. When it climbs, greed says buy more. When it falls, fear says get out.
+
+Now, meet the engineer, down on the ground, next to the track. The engineer doesn't care if the train is going up, or down. The engineer measures one thing: the gap between the two rails.
+
+That's prediction market arbitrage. Two platforms, one question, two prices. The only thing that matters is the distance between them.
+
+So let's ask both of them the same four questions.
+
+What do you do all day? The rider says: I guess, up or down. The engineer says: I measure.
+
+What decides how it goes? The rider: the next headline. The engineer: the maths.
+
+Who keeps watch? The rider: me, all day long. The engineer: technology, around the clock.
+
+And what drives you? The rider: hope, and fear. The engineer: a checklist. Costs. Liquidity. Settlement rules. Execution risk. If one of them fails, I don't act.
+
+The engineer's job isn't free of risk. A side can fail to fill, a price can move first. That's why every gap is checked before <pron ipa="/ˈpærɪti/">Parity</pron> acts.
+
+So now you know. Crypto trading asks: where will the price go? Arbitrage asks: how far apart are these two prices, right now? Two different questions. Two different jobs.
+
+@site If measuring makes more sense to you than guessing, you're in the right place. Tap any gold Join button to create your free account, or keep scrolling to see why the timing matters.
+
+@mtg If measuring makes more sense to you than guessing, see how it works at MTG tribe dot com slash <pron ipa="/ˈpærɪti/">Parity</pron>.

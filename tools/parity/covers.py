@@ -298,9 +298,9 @@ def _art(name): return 'file://' + os.path.join(REPO, 'tools', 'parity', 'dash-a
 def _pc(name, x, y, w, h): return f'<i class="pc" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background-image:url({_art(name)})"></i>'
 SCENES = {
  'explainer': '<i class="tk2" style="left:46px"><u>41&#162;</u><b class="y">YES</b></i><i class="tk2" style="left:530px"><u>55&#162;</u><b class="n">NO</b></i><i class="gp2"></i>',
- 'predict': '<i class="em" style="left:52px;top:96px;font-size:230px">&#9748;</i><b class="yn y" style="top:88px">YES</b><b class="yn n" style="top:242px">NO</b>',
+ 'predict': _pc('jar', 24, 24, 331, 402) + '<b class="yn y" style="top:88px">YES</b><b class="yn n" style="top:242px">NO</b>',
  'twofa': '<i class="ph2"><u></u><b>482 913</b><i class="cd"></i></i><i class="shd">SHIELD</i>',
- 'diff': _pc('ball', 14, 36, 330, 381) + _pc('tape', 455, 120, 345, 176),
+ 'diff': _pc('rider', 6, 34, 331, 382) + _pc('engineer', 463, 34, 331, 382),
  'game': f'<i class="full" style="background-image:url({_art("court")})"></i>',
  'whynow': '<i class="jdr" style="background-image:url(JDPHOTO)"></i><i class="bars">' + ''.join(f'<u style="height:{h}px"></u>' for h in (70, 96, 150, 205, 300)) + '</i>',
  'week': _pc('papi-letter', -6, 22, 304, 435) + _pc('invited', 452, 98, 350, 215),

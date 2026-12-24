@@ -1,0 +1,29 @@
+Two money changers, on the same street. Same dollar bill. One sells it for less than the other one pays. If you noticed first, what would you do?
+
+You'd buy from one, and sell to the other. That's arbitrage. You're not guessing where the price goes tomorrow. You're using a difference that exists right now.
+
+Prediction markets have that same street. Only, instead of dollar bills, they trade answers. Let's walk through one, slowly.
+
+The question: will the final go to extra time? On platform A, yes costs forty three cents. On platform B, no costs fifty four cents.
+
+Take one of each. Forty three, plus fifty four. You've paid ninety seven cents, and you hold both answers.
+
+Now, the final whistle. If it goes to extra time, yes pays one dollar. If it doesn't, no pays one dollar. Either way, one of your two answers is right.
+
+Ninety seven cents on one side. One dollar on the other. The space between them, three cents, is the gap. That's the whole idea.
+
+So why isn't everyone doing it? Three reasons.
+
+One: speed. A gap like that can close in milliseconds.
+
+Two: costs. Every trade has fees. If the fees are bigger than the gap, there's nothing left.
+
+Three: you need both sides. Think of a pair of shoes. One shoe on its own isn't half as useful. It's no use at all. And both platforms must settle the question by the same rules.
+
+That's the work <pron ipa="/ˈpærɪti/">Parity</pron>'s technology is built for. It compares prices across platforms. It matches the same question on both sides. It checks the costs, the liquidity, the rules and the risk. And only then, it acts.
+
+So now you know. Arbitrage isn't predicting who wins. It's seeing two prices for the same thing, and acting on the difference. Simple to understand. Hard to do by hand.
+
+Results are never guaranteed, but the idea is now yours. Keep scrolling to see how it differs from crypto trading. And when you're ready, tap any gold Join button to create your free account.
+
+Results are never guaranteed, but the idea is now yours. See the full picture at MTG tribe dot com, slash <pron ipa="/ˈpærɪti/">Parity</pron>.

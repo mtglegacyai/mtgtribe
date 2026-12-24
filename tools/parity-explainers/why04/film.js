@@ -1,0 +1,48 @@
+/* Why Now?: the headlines, the chapters and the closing card. */
+'use strict';
+hl('A quiet road, | two lanes.',0,q('come',3)-.3,{at0:1,fs:WIDE?100:TALL?106:90});
+hl('g:Nine g:months g:later...',3.4,q("that's",6.8)-.35);
+hl('That\'s 2026.=markets',6.8,q('in',10.1)-.4);
+hl('January: | g:$27 g:billion.=billion',10.3,q('in',13.4)-.35);
+hl('September: | g:$79.5 g:billion.=billion',13.5,q('in',16.5)-.3);
+hl('In a single t:month.',16.5,q('what',18.3)-.4);
+hl('What does that | number t:mean?',18.3,q('think',19.6)-.3);
+hl('Count every car | on a t:bridge.',19.9,q('it',22.5)-.35);
+hl('It says how t:busy.=busy',22.5,q('it',24.4)-.35);
+hl('Not how much | r:money.',24.6,q('trading',26.8)-.35);
+hl('t:Trading t:volume | works the same.',26.8,q('and',29.1)-.4);
+hl('Busier in | g:every g:direction.',29.4,q('traders',31.5)-.4);
+hl('Traders: 660,000',31.5,q('to',33.7)-.25);
+hl('to g:6.8 g:million.',33.7,q('for',35.4)-.35);
+hl('One person then. | t:Ten t:now.',35.5,q('why',38.4)-.4);
+hl('Why does that | matter to g:Parity?',38.4,q('more',40.2)-.35);
+hl('More people. | More t:platforms.',40.2,q('means',42.2)-.2);
+hl('More g:prices.',42.4,q('and',43.8)-.35);
+hl('Can mean | g:more g:gaps.',44.5,q('so',46.7)-.4);
+hl('Who is t:building this?',47.1,q('his',48.5)-.3);
+hl('Meet t:JD=j t:Osorio.',48.9,q("he's",50.7)-.35);
+hl('Founder and CEO.=c',50.9,q('a',53.7)-.2);
+hl('Engineer. t:Entrepreneur.',54.2,q("there's",56.9)-.4);
+hl('He walks across | g:his g:own g:bridge',58.3,q('before',59.9)-.25);
+hl('before anyone g:else.',59.9,q('parity',62.1)-.35);
+hl('Parity did | the t:same.',62.1,q('development',63.5)-.3);
+hl('Development t:began.',63.5,q('in',65.4)-.35);
+hl('Its g:own g:money first.',66.6,q('in',68.3)-.35);
+hl('The doors t:opened.',69,q('and',71.1)-.4);
+hl('Today: still in | g:pre-launch.',71.9,q('the',74.9)-.35);
+hl('Running, | while the team t:polishes.',75.4,q('today',80.2)-.4);
+hl('Start with g:$1,000.=thousand',81.2,q('parity',83.3)-.35);
+hl('Expected to t:rise.',83.7,q('five',85.9)-.3);
+hl('$5,000=five to g:$10,000.=ten',85.9,q('next',88.1)-.4);
+hl('Next: t:Panama t:City.',88.1,q('and',92.9)-.4);
+hl('Then: the g:launch.',93,q('so',96.2)-.4);
+hl('So now you g:know.',96.2,q('the',97.3)-.25);
+hl('The market is t:growing.',97.3,q('the',98.9)-.35);
+hl('The builders | used it g:first.',99.1,q('and',102.2)-.35);
+hl('The doors | are t:open.',102.2,q('if',105)-.35);
+hl('Start while | it\'s=is g:$1,000.=thousand',105.4,tEnd-.35);
+CHN=[[0,'01','THE ROAD'],[q('in',10.1)-.3,'02','2026'],[q('what',18.3)-.3,'03','WHAT IT MEANS'],[q('and',29.1)-.3,'04','MORE PEOPLE'],[q('why',38.4)-.3,'05','WHY IT MATTERS'],[q('so',46.7)-.3,'06','WHO IS BUILDING IT'],[q("there's",56.9)-.3,'07','FIRST ACROSS'],[q('and',71.1)-.3,'08','TODAY'],[q('next',88.1)-.3,'09','WHAT COMES NEXT'],[q('so',96.2)-.3,'10','NOW YOU KNOW']];
+NOTE=t=>t>q('in',10.1)-.3&&t<q('why',38.4)-.3?'NOTIONAL VOLUME, PARITY PRESENTATION, DEC 2026':t>q('why',38.4)&&t<q('so',46.7)-.3?'EXAMPLE PRICES':t>q('next',88.1)-.3&&t<q('so',96.2)-.3?'PLANNED DATES, THEY CAN CHANGE':'';
+{const a=tEnd;ending({a,ar:1,q:'WHY NOW?',s:{n:'Take your time, and learn first.',u:'Create your free account'},m:{n:'Everything is explained',u:'Start while the minimum is $1,000.'},risk:'Dates and the minimum are expected and can change. Results are never guaranteed.|Prediction markets involve risk.',
+ t:site?[a+.05,q('take',111.2)-.1,a+.3,q('join',108.7),q('create',109.5)-.1,a+.9]:[a+.05,a+.1,q('mtg',109.5)-.3,q('mtg',109.5),q('slash',111.3)-.2,a+.9]})}
+START();

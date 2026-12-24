@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Inside The Gap 1</title><style>
+:root{--teal:#5d9aa8;--tealL:#8fd0de;--gold:#e7bc65;--goldL:#fbdc9a;--grn:#3ad59b;--red:#f3625f;--ink:#f4f7ff;--mut:#93a4bf}
+*{box-sizing:border-box;margin:0;padding:0}html,body{overflow:hidden;background:#020814;color:var(--ink);font-family:"Inter",sans-serif;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;overflow:hidden}canvas{position:absolute;left:0;top:0}
+.hl{position:absolute;left:50%;transform:translateX(-50%);text-align:center;font-family:"Inter Display","Inter";font-weight:800;line-height:1.16;letter-spacing:-.025em}
+.hl .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .08em}
+.hl .w>i{display:inline-block;font-style:normal;background:linear-gradient(180deg,#fff 30%,#c9d4ea);-webkit-background-clip:text;color:transparent;padding:0 .03em .05em}
+.hl .g>i{background-image:linear-gradient(180deg,#fbdc9a,#dfa94b)}.hl .r>i{background-image:linear-gradient(180deg,#ff9b95,#ec4f4d)}.hl .t>i{background-image:linear-gradient(180deg,#c0eaf3,#5fa8b9)}
+#hud .c{position:absolute;width:38px;height:38px;border:2px solid rgba(231,188,101,.55)}
+#chap{position:absolute;font-size:22px;letter-spacing:.16em;font-weight:700;color:#8a9ab5;overflow:hidden;height:32px;white-space:nowrap}#chap b{color:var(--gold);margin-right:20px;font-family:"JetBrains Mono"}
+#clk{position:absolute;font-size:22px;color:#8a9ab5;font-family:"JetBrains Mono";font-weight:700;white-space:nowrap}
+#clk u{display:inline-block;width:11px;height:11px;border-radius:9px;background:var(--grn);margin-right:14px}
+#cap{position:absolute;left:50%;transform:translateX(-50%);text-align:center;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+#cap span{display:inline-block;padding:.16em .5em .2em;border-radius:.42em;background:rgba(3,10,24,.8);color:#e9effb}#cap b{font-weight:800;color:var(--goldL)}
+#end{position:absolute;inset:0;background:linear-gradient(180deg,#faf6ee,#ece4d7);color:#0d2542;visibility:hidden;text-align:center}
+#end>div{position:absolute;left:0;right:0}#end .ti{font-family:"Inter Display";font-weight:800;letter-spacing:-.035em;line-height:1.05}
+#end .sb{font-weight:600;color:#3f5878;letter-spacing:-.01em}#end .ld{font-weight:800;letter-spacing:-.02em}
+#ch{white-space:nowrap}#ch b{display:inline-block;margin:0 .3em;padding:.36em .8em .4em;border-radius:99px;background:#0d2542;color:#fbdc9a;font-weight:800;letter-spacing:-.01em}
+#end .rk{color:#6d7d92;font-weight:500}
+#btn{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;font-weight:800;color:#1c1503;background:linear-gradient(180deg,#ffe2a2,#dfa644);box-shadow:0 18px 44px rgba(190,130,30,.38),inset 0 3px 0 rgba(255,255,255,.55);letter-spacing:.01em;white-space:nowrap}
+.fg{display:inline-block;font-family:"Noto Color Emoji"}
+#fl{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff4d8,#9fb9c9 70%);opacity:0}
+</style></head><body><div id="stage"><canvas id="cv"></canvas><div id="hs"></div>
+<div id="hud"><i class="c" id="c0" style="border-right:0;border-bottom:0"></i><i class="c" id="c1" style="border-left:0;border-bottom:0"></i><i class="c" id="c2" style="border-right:0;border-top:0"></i><i class="c" id="c3" style="border-left:0;border-top:0"></i><div id="chap"></div><div id="clk"></div></div>
+<div id="cap"></div>
+<div id="end"><div id="mk"></div><div class="ti" id="e1"></div><div id="ch"></div><div class="sb" id="e2"></div><div id="e3"><span class="fg" id="f1">👉</span><span id="btn"></span><span class="fg" id="f2">👈</span></div><div class="ld" id="e4">Learn first. Then decide.</div><div class="rk" id="e5">Parity Arbitrage. Arbitrage involves execution, liquidity and settlement risks.<br>Returns are not guaranteed.</div></div>
+<div id="fl"></div></div><script src="words.js"></script><script src="kit.js"></script><script src="stage.js"></script></body></html>

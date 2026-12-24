@@ -1,0 +1,9 @@
+// The hero-style explainer, frame by frame.  node render.js test t1,t2 OUT   |   node render.js range FROM TO OUT
+// Frames inside a whip pan are the average of 8 moments (a real shutter): fNNNNN_0..7.jpg, joined by mix.py blur.
+const {chromium}=require('playwright'),path=require('path'),fs=require('fs');const[mode,...a]=process.argv.slice(2);
+(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']}),p=await b.newPage({viewport:{width:1920,height:1080}});let bad=0;p.on('pageerror',e=>{bad=1;console.error('PAGEERR',e.message)});
+ await p.goto('file://'+path.join(__dirname,'stage/stage.html'));await p.waitForFunction(()=>window.READY===true,null,{timeout:20000}).catch(()=>{bad=1});if(bad)process.exit(3);
+ const fps=30,T=await p.evaluate(()=>TL.T),WH=await p.evaluate(()=>WHIP);const shot=async(t,f,q=95)=>{await p.evaluate(t=>R(t),t);if(bad)process.exit(3);await p.screenshot({path:f,type:'jpeg',quality:q})};
+ if(mode=='test'){fs.mkdirSync(a[1],{recursive:true});for(const t of a[0].split(',').map(Number)){await shot(t,path.join(a[1],`t${t.toFixed(2).padStart(5,'0')}.jpg`),88);const q=await p.evaluate(()=>QA());if(q.length)console.log(t,JSON.stringify(q))}}
+ else{fs.mkdirSync(a[2],{recursive:true});for(let f=+a[0];f<Math.min(+a[1],Math.round(T*fps));f++){const t=f/fps,n=path.join(a[2],'f'+String(f).padStart(5,'0'));if(WH.some(w=>t>w[0]-.02&&t<w[1]+.02))for(let k=0;k<8;k++)await shot(t+k/8*.6/fps,`${n}_${k}.jpg`);else await shot(t,n+'.jpg')}}
+ await b.close()})();

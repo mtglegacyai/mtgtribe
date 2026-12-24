@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Parity explainers, the remakes</title><style>
+:root{--gold:#ffd27a}*{box-sizing:border-box;margin:0;padding:0}html,body{overflow:hidden;background:#020814;color:#fff;font-family:"Inter",sans-serif;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;overflow:hidden}canvas{position:absolute;left:0;top:0}
+#top{position:absolute;left:0;right:0;top:0;height:34%;background:linear-gradient(180deg,rgba(3,10,24,.82),rgba(3,10,24,.5) 45%,rgba(3,10,24,0))}
+.hl{position:absolute;left:50%;transform:translateX(-50%);text-align:center;font-family:"Inter Display","Inter";font-weight:800;line-height:1.14;letter-spacing:-.028em;filter:drop-shadow(0 4px 14px rgba(2,8,20,.65))}
+.hl .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .1em}
+.hl .w>i{display:inline-block;font-style:normal;background:linear-gradient(180deg,#fff 30%,#d5e0ee);-webkit-background-clip:text;color:transparent;padding:0 .03em .05em}
+.hl .g>i{background-image:linear-gradient(180deg,#ffe3a6,#f0ae3e)}.hl .r>i{background-image:linear-gradient(180deg,#ffa9a2,#f0605a)}.hl .t>i{background-image:linear-gradient(180deg,#c9f2fb,#62bbd0)}
+#chap,#clk{position:absolute;letter-spacing:.14em;font-weight:700;color:#b9c9da;white-space:nowrap;overflow:hidden;line-height:1.5}#chap b{color:var(--gold);margin-right:16px;font-family:"JetBrains Mono"}
+#bar{position:absolute;left:0;bottom:0;height:6px;background:linear-gradient(90deg,#62bbd0,#ffd27a)}
+#cap{position:absolute;left:50%;transform:translateX(-50%);text-align:center;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+#cap span{display:inline-block;padding:.18em .55em .22em;border-radius:.42em;background:rgba(3,10,24,.86);color:#f1f5fb}#cap b{font-weight:800;color:var(--gold)}
+#end{position:absolute;inset:0;visibility:hidden;text-align:center}#end>div{position:absolute;left:0;right:0;padding:0 40px}
+#e0{letter-spacing:.18em;font-weight:700;color:#b9d6e0}#e1{font-family:"Inter Display";font-weight:800;letter-spacing:-.04em;line-height:1.05;text-shadow:0 10px 40px rgba(0,0,0,.5)}#e1 u{text-decoration:none;color:var(--gold)}
+#e2 b{font-weight:700;letter-spacing:-.015em}#ar{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border-radius:99px;margin-left:.45em;background:#62bbd0;color:#06202c;font-weight:800;font-size:.9em}
+#btn{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;font-weight:800;color:#1c1503;background:linear-gradient(180deg,#ffe6ab,#eaa93c);box-shadow:0 20px 60px rgba(240,170,50,.45),inset 0 3px 0 rgba(255,255,255,.6);white-space:nowrap;padding:.52em 1.05em;letter-spacing:.005em}
+#e3{white-space:nowrap}.fg{display:inline-block;font-family:"Noto Color Emoji";font-size:1.3em;margin:0 .32em;vertical-align:middle}#e4{font-weight:700;letter-spacing:-.01em}#e5{color:#d3dfe9;font-weight:500;line-height:1.5}
+</style></head><body><div id="stage"><canvas id="cv"></canvas><div id="hud"><div id="top"></div><div id="chap"></div><div id="clk"></div></div><div id="hs"></div><div id="cap"></div>
+<div id="end"><div id="e0"></div><div id="e1"></div><div id="e2"></div><div id="e3"><span class="fg" id="f1">👉</span><span id="btn"></span><span class="fg" id="f2">👈</span></div><div id="e4"></div><div id="e5"></div><div id="mk"></div></div><div id="bar"></div></div>
+<script>const FLM=new URLSearchParams(location.search).get('f');document.write(['../'+FLM+'/words.js','gl.js','world.js','core.js',...(FLM=='what01'?[]:['props.js']),'../'+FLM+'/scenes.js','../'+FLM+'/film.js'].map(x=>'<script src="'+x+'"><\/script>').join(''))</script>
+</body></html>

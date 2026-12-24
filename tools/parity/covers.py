@@ -304,7 +304,8 @@ SCENES = {
  'diff': _pc('rider', 6, 34, 331, 382) + _pc('engineer', 463, 34, 331, 382),
  'game': f'<i class="full" style="background-image:url({_art("court")})"></i>',
  'whynow': '<i class="jdr" style="background-image:url(JDPHOTO)"></i><i class="bars">' + ''.join(f'<u style="height:{h}px"></u>' for h in (70, 96, 150, 205, 300)) + '</i>',
- 'week': _pc('papi-letter', -6, 22, 304, 435) + _pc('invited', 452, 98, 350, 215),
+ 'week': _pc('traveller', 14, 30, 336, 388) + _pc('takeoff', 436, 116, 366, 175),
+ 'timing': _pc('clock7', 38, 92, 266, 266).replace('"pc"', '"pc rd"') + _pc('shelf', 452, 108, 346, 238),
  'plan': _pc('papi-wow', -14, 26, 355, 422) + _pc('team', 466, 58, 330, 330).replace('"pc"', '"pc rd"'),
  'deposit': '<i class="coin" style="left:58px">&#8366;</i><i class="dots"></i><i class="pm" style="left:528px">MARK</i>',
  'proof': '<i class="slip"><u></u><u></u><u class="s"></u><b>SENT</b></i><i class="okc">&#10003;</i>',
@@ -312,7 +313,7 @@ SCENES = {
 SCENE_CSS = """<style>
 .sc{position:relative;width:800px;height:450px;overflow:hidden;font-family:Manrope;background:radial-gradient(70% 90% at 50% 40%,#0d3448,#071d2b 78%)}
 .sc i,.sc b,.sc u{font-style:normal;text-decoration:none;position:absolute;display:block}
-.sc.predict{background:radial-gradient(80% 100% at 26% 40%,#25628f,#0a2336 75%)}.sc.deposit{background:radial-gradient(80% 100% at 24% 45%,#0f6b57,#06251f 78%)}.sc.proof{background:radial-gradient(80% 100% at 78% 45%,#5b4516,#1a1408 80%)}.sc.whynow{background:radial-gradient(80% 100% at 78% 60%,#4d3c18,#0b1a22 78%)}
+.sc.predict{background:radial-gradient(80% 100% at 26% 40%,#25628f,#0a2336 75%)}.sc.deposit{background:radial-gradient(80% 100% at 24% 45%,#0f6b57,#06251f 78%)}.sc.proof{background:radial-gradient(80% 100% at 78% 45%,#5b4516,#1a1408 80%)}.sc.week{background:radial-gradient(80% 100% at 74% 42%,#3f8fb0,#0a2c3c 80%)}.sc.timing{background:radial-gradient(80% 100% at 74% 50%,#1c5247,#0a1f22 80%)}.sc.whynow{background:radial-gradient(80% 100% at 78% 60%,#4d3c18,#0b1a22 78%)}
 .pc{background-size:100% 100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 9%,#000 92%,transparent);-webkit-mask-composite:source-in}
 .pc.rd{-webkit-mask-image:radial-gradient(circle,#000 62%,transparent 69%);-webkit-mask-composite:add}
 .full{inset:0;background-size:cover;background-position:center}

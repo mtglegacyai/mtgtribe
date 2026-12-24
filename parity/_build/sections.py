@@ -127,7 +127,7 @@ def build(B, X):
   <p class="orb o2"><i></i><b data-to="640" data-pre="$" data-suf="B+">$640B+</b><span>Traded in 2026 so far</span></p>
  </div>
  <p class="src rv">Industry figures from Parity's video. The circles are drawn to scale.</p>
- <div class="rv">{vcard('whynow', 'The Explainer', 'Why Now, In Plain Words', 'The market, the man behind Parity, and the timing.')}</div>
+ <div class="rv">{vcard('whynow', 'The Explainer', 'Why Now?', 'The road that grew, the man behind Parity, and what comes next.')}</div>
  <div class="boom rv" id="boom">
   <h3 class="bh">Trading Volume Is Scaling Fast</h3>
   <div class="vol" role="img" aria-label="{X['vol_aria']}">
@@ -156,7 +156,7 @@ def build(B, X):
     terms = ''.join(f'<li><span class="lt1">{ic(i)}<b>{esc(t)}</b>{"<em>New</em>" if nw else ""}</span><b class="lv1">{esc(val)}</b><span class="ld1">{esc(x)}</span></li>' for i, t, val, x, *nw in B.TERMS)
     start = f'''<section class="sec s-go" id="start" aria-labelledby="h-start">
  {head('start', 'userplus', 'Get Started', 'Start In 3 Simple Steps')}
- <div class="rv">{vcard('week', 'The Whole Picture', 'Your First Week, Step By Step', 'From your invitation to your first results.')}</div>
+ <div class="rv">{vcard('week', 'The Whole Picture', 'How Do I Start?', 'If you can catch a flight, you can do this.')}</div>
  <ol class="road">
   <li class="rv"><span class="n" aria-hidden="true">1</span><div><h3>Tap Join Parity Now</h3><p>Parity joins by personal invitation. MTG's link is your invitation: create your free account in a few minutes, and fund it when you're ready.</p></div>
    {join}</li>
@@ -183,6 +183,7 @@ def build(B, X):
         pan += f'<div class="tp tp{i}"><p class="tpt"><b>{esc(lab)}</b><span>{esc(sb)}</span></p><ol class="days">{cells}</ol></div>'
     timing = f'''<section class="sec s-te" id="timing" aria-labelledby="h-timing">
  {head('timing', 'calendar', 'Parity Essentials', 'Timing Is Everything', 'Every trading cycle has three stages, one day after the other.')}
+ <div class="rv">{vcard('timing', 'In Pictures', 'When Does My Money Start Working?', 'Three days, just like a good bakery.')}</div>
  <ol class="cyc3 rv" aria-label="The three stages of every trading cycle">
   <li class="post"><span class="ci">{ic('wallet')}</span><b>Posted</b><small>Your deposit or profits land in your dashboard</small></li>
   <li class="trade"><span class="ci">{ic('trend')}</span><b>Trades</b><small>The day after your funds are posted</small></li>

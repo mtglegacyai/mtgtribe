@@ -42,21 +42,21 @@ function sceneR(t){const nn=q('nine',3.5),wd=q('wide',5),bz=q('busy',5.6),pm=q('
  /* cars: one, then a stream in every lane */const go=(ln,z,i)=>at(ln,.36,z,()=>car(i),ln<0?PI/2+PI:PI/2);
  const flow=(ln,i0,n,sp,p)=>{for(let i=0;i<n;i++){const u=((i/n+rnd(i0)*.7+t*sp/62)%1),z=ln<0?-50+u*62:12-u*62;if(rnd(i0*9+i)<p)go(ln,z,i0*5+i)}};
  if(g<.9)go(lw/2,7.5-(t+1)*2.6,1);const f=back?1:P(t,wd-.5,1.3);if(f>0){const lanes=[.5,-.5,1.5,-1.5,2.5,-2.5];lanes.forEach((l,k)=>{if(L>Math.abs(l)*lw+.6||back)flow(l*lw,k+1,9,5.2+(k%3)*.9,f)})}
- /* the month at the roadside */const sx=lp(3.2,7.0,g);at(sx,0,lp(1.5,-3.5,g),()=>{G.rod([0,0,-.1],[0,1.6,-.1],.06,m('#c9d3d8'));at(0,2.1,0,()=>{const k=P(t,q('months',3.8)-.3,.5);if(k<1&&!back){G.rx(ss(k)*PI/2);month('JANUARY',P(t,q('quiet',.8)-.8,.4))}else{G.rx(-(1-ss(P(t,q('months',3.8)+.2,.4)))*PI/2);month('SEPTEMBER',1,{bg:'#3f9fb6'})}})});
+ /* the month at the roadside */const sx=lp(3.2,7.5,g);at(sx,0,lp(1.5,-3.5,g),()=>{G.rod([0,0,-.1],[0,1.6,-.1],.06,m('#c9d3d8'));at(0,2.1,0,()=>{const k=P(t,q('months',3.8)-.3,.5);if(k<1&&!back){G.rx(ss(k)*PI/2);month('JANUARY',P(t,q('quiet',.8)-.8,.4))}else{G.rx(-(1-ss(P(t,q('months',3.8)+.2,.4)))*PI/2);month('SEPTEMBER',1,{bg:'#3f9fb6'})}})});
  /* the sign over the road */const s0=back?1:P(t,pm-.35,.6);if(s0>0)at(0,lp(9,0,eo(s0)),-3,()=>{for(const s of[-1,1])G.rod([s*6.0,0,0],[s*6.0,6.2,0],.12,m('#c9d3d8',{r:.3,k:.8}));G.rod([-6,6.1,-.1],[6,6.1,-.1],.1,m('#c9d3d8',{r:.3,k:.8}));at(0,5.5,.1,()=>lb('PREDICTION MARKETS',[7.6,1.05],'#1f7a5c','#ffffff',{es:.4,d:.16}));const y=back?P(t,q('growing',97.8)-.3,.45):P(t,yr-.1,.45);at(0,4.35,.1,()=>popIn(y,()=>lb(back?'STILL GROWING':'2026',[back?4.2:2.4,.85],'#e7a93c','#2b1a05',{es:.45})))});
- for(let i=0;i<9;i++)for(const s of[-1,1])at(s*(lp(5,8.6,g)+rnd(i+s*3+5)*2.2),0,3-i*6,()=>tree(i+(s>0?9:0),t))}
+ for(let i=0;i<9;i++)for(const s of[-1,1])at(s*(lp(5,8.6,g)+(s>0&&i<3?3.4*g:0)+rnd(i+s*3+5)*2.2),0,3-i*6,()=>tree(i+(s>0?9:0),t))}
 
 /* ---------- V: one car is one billion dollars ---------- */
 const VC=(i,p,t)=>{if(p<=0)return;const r=Math.floor(i/9),k=i%9;at((k-4)*.52,.3+r*.44+(1-bnc(p))*2.4,0,()=>{G.s(.5);car(i*3+r,1)},-PI/2)};
 function sceneV(t){const j=q('january',10.3),tw=q('twenty',11.1),s=q('september',13.5),sv=q('seventy',14.3),hf=q('half',15.3),sg=q('single',16.6);
- at(X.V,0,0,()=>{strip(X.V-X.V,3.6,2.6);
+ at(X.V,0,0,()=>{strip(X.V-X.V,-3.6,2.6);
   const park=(x,n,a,d,nm,c,cap,pc)=>at(x,0,-.5,()=>{const fl=Math.ceil(n/9);const p=P(t,a-1.2,.5);if(p<=0)return;at(0,.06,0,()=>G.box(5.2,.12,1.5,.03,m('#b8c2c6')));for(let r=0;r<fl;r++){const q0=P(t,a-.1+r*d*9,.3);if(r&&q0>0)at(0,.1+r*.44,0,()=>G.box(5.0,.05,1.2,.02,m('#dfe6e8',{r:.6})))}if(P(t,a+n*d,.1)>0||1)for(const u of[-2.52,2.52])G.rod([u,0,-.45],[u,Math.max(.3,.1+fl*.44*cl(P(t,a,n*d))),-.45],.05,m('#dfe6e8'));for(let i=0;i<Math.floor(n);i++)VC(i,P(t,a+i*d,.4),t);if(n%1)at((Math.floor(n)%9-4)*.52,.3+Math.floor(n/9)*.44,0,()=>popIn(P(t,hf-.15,.4),()=>{G.s(.27);car(3,1)}),-PI/2);
    at(0,.24,1.05,()=>popIn(P(t,a-1.0,.4),()=>lb(nm,[2.2,.46],c,'#ffffff',{es:.35,d:.08})));at(0,fl*.44+.75,.2,()=>popIn(P(t,pc,.45),()=>lb(cap,[2.9,.8],'#e7a93c','#2b1a05',{es:.45})))});
   park(-3.6,27,tw-.35,.028,'JANUARY','#d9695a','$27 BILLION',q('seven',11.4)-.1);park(3.5,79.5,sv-.35,.0145,'SEPTEMBER','#3f9fb6','$79.5 BILLION',hf-.1);
   at(-3.6,3.35,.4,()=>popIn(P(t,q('dollars',12.3)-.2,.4)*(1-P(t,s-.4,.3)),()=>lb('1 CAR = $1 BILLION',[3.0,.5],'#f4f7fb','#0d2542',{es:.4})));
   at(-3.6,3.3,.4,()=>popIn(P(t,sg-.2,.45),()=>lb('ONE MONTH EACH',[2.7,.52],'#f4f7fb','#0d2542',{es:.4})));
   at(-.2,0,2.0,()=>man({...GIRL,t,face:t>sv?'wow':'joy',head:[t>s-.3?.7:-.6,-.2],aR:t>s?[.45,.8,.1]:null,aL:t>s?null:[-.45,.75,.1],hop:pu(t,hf,.5)*.2}));
-  for(let i=0;i<4;i++){const u=((t*.09+i*.25)%1)*50-25;at(u,.34,3.1+(i%2)*1.0,()=>car(i+2))}})}
+  for(let i=0;i<4;i++){const u=((t*.09+i*.25)%1)*50-25;at(u,.34,-4.1+(i%2)*1.0,()=>car(i+2))}})}   // the road runs behind the car parks: nothing passes in front of the month signs
 
 /* ---------- B: the bridge counter ---------- */
 function river(x,wd=11){for(const z of[-24,-14,-4,6,14])at(x,.03,z,()=>{G.rx(-PI/2);G.quad(wd,10.02,{c:'#3d8fae',r:.12,k:1.3})});for(let i=0;i<22;i++)at(x+(rnd(i)-.5)*wd*.8,.05,12-i*1.5,()=>G.box(.9,.01,.05,0,{c:'#bfe6f0',e:'#bfe6f0',es:.3,a:.55}));for(const s of[-1,1])for(let i=0;i<9;i++)at(x+s*(wd/2+.1),.02,12-i*3.4,()=>G.ball(.9+rnd(i)*.5,m('#4c8d66'),.3))}

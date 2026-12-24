@@ -631,7 +631,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   **Episode 1, "What Is Arbitrage?" (MTG, 24 Dec 2026: "Cook episode 1 with the exact same voice we use to do the sample. Parity gave me their blessings", then
   "Do not use heygen for the voice ... Do not touch Heygen credits at all"):** code only, 0 credits, the narrator's own sentences cut from the hero video.
   **The top video of the page stays, and the Leo videos get remade (MTG, 24 Dec 2026: "do not replace the top video ... redo all the videos that we did using
-  Leo voice, use the current voice"):** seven section videos, scripts in `tools/parity-explainers/REMAKE-SCRIPTS.md`; new words need the narrator (Parity records him, or MTG allows the copy of his voice). **A
+  Leo voice, use the current voice"):** seven section videos, scripts in `tools/parity-explainers/REMAKE-SCRIPTS.md`, in the copy of the narrator's voice (HeyGen `c1ab8e4debe94fd09c98ba9dea0b3b0f`; MTG, 24 Dec 2026: "Yes, use the voice copy", for these seven only, about 1 credit each; pictures stay code only, in our own 3D renderer). Video 2, "How Does Arbitrage Work?", first: kit `tools/parity-explainers/how02/` (README); the other six follow after his OK, on the same renderer and people, each with its own fresh pictures. **A
   video on his page never says "ask your referrer"** (MTG: "the call to action should be congruent with where each video goes ... in the voice and text").
   **Every video: the narrator speaks from start to finish (MTG, the same day, on version 1, which told an 1866 story in silent pictures: "the narrator doesn't
   speak from start to finish ... the entire video doesn't make sense when you are listening to it ... I want you to fix that"):** no silent scenes, every picture

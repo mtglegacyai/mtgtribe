@@ -263,4 +263,4 @@ each row; the wide shot of 1,110; the leader steps back to help one shy singer. 
 **Facts:** every number is on mtgtribe.com/parity today (terms, timing, the plan, volumes and traders from Parity's presentation). Volume is notional. JD Osorio, the dates and the minimum are Parity's own. The gap example in
 video 2 (43 + 54 = 97) and the 60, 80 and 70 cents in video 1 are examples and are labelled so on screen. The plan's example is MTG's own from 19 Dec 2026, at $100 a day per person.
 **The voice:** the narrator's one recording holds only the sentences of the hero video. These scripts are new words, so they need his voice in one of two ways: Parity records them with him, or MTG allows the copy of his voice made
-on 24 Dec 2026 to read them (HeyGen, about 1 credit for each 2 minutes). MTG said no HeyGen on 24 Dec 2026: nothing is made with it unless he says yes.
+on 24 Dec 2026 to read them (HeyGen, about 1 credit for each 2 minutes). MTG on the same day, asked about these seven: "Yes, use the voice copy" (voice only, about 10 to 15 credits for all seven; no HeyGen pictures). Video 2 came first: `how02/`.

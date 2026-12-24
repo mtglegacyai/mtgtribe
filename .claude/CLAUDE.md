@@ -629,8 +629,11 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   what he already said there; new words need a new voice decision from MTG. Never clone that narrator without Parity's permission.
   Then "Plan the series": eight episodes, `tools/parity-explainers/SERIES-INSIDE-THE-GAP.md` in Parity's narrator's own voice.
   **Episode 1, "What Is Arbitrage?" (MTG, 24 Dec 2026: "Cook episode 1 with the exact same voice we use to do the sample. Parity gave me their blessings", then
-  "Do not use heygen for the voice ... Do not touch Heygen credits at all"):** 2:07, code only, 0 credits, the narrator's own sentences cut from the hero
-  video, the 1866 cotton and cable story told in pictures; four cuts (his page 16:9, YouTube 16:9, 9:16, WhatsApp 4:5), kit and posting pack in
+  "Do not use heygen for the voice ... Do not touch Heygen credits at all"):** code only, 0 credits, the narrator's own sentences cut from the hero video.
+  **Every video: the narrator speaks from start to finish (MTG, the same day, on version 1, which told an 1866 story in silent pictures: "the narrator doesn't
+  speak from start to finish ... the entire video doesn't make sense when you are listening to it ... I want you to fix that"):** no silent scenes, every picture
+  shows the words being said, and the video makes sense with the screen off; check the longest pause and read the transcript alone before sending. Version 2, "What Is
+  Prediction Market Arbitrage?", 1:46, longest pause 0.72 s; four cuts (his page 16:9, YouTube 16:9, 9:16, WhatsApp 4:5), kit and posting pack in
   `tools/parity-explainers/gap01/`. Sent to him, on no page yet. **This series never uses HeyGen: no cloned voice, no credits.**
 - **The play buttons have the Join button's ring (MTG, 24 Dec 2026: "the play buttons on the video thumbnails are just sitting there ... animate them ... so
   that they capture attention"):** he compared two versions on the preview and chose this one, "smooth and less intrusive": the button stays still, a gold

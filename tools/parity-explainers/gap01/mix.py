@@ -1,14 +1,15 @@
 """Inside The Gap 1: sound and joining. WORK is a folder outside the repo.
   mix.py voice WORK HERO SND    whole sentences of Parity's narrator, cut from the hero video (dry track, 0 credits), the series' music
-                                (m_2143f.wav, joined on the bar) a little fuller where he is silent, and soft sounds -> WORK/mix.wav
+                                (m_2143f.wav, joined on the bar) one level under him, and soft sounds -> WORK/mix.wav
   mix.py join  WORK FRAMES OUT  averages the 8 moments of each whip-pan frame and encodes
   mix.py srt   OUT.srt          his words as subtitles
 Voice cuts and their places: SEG in stage/kit.js; the cues of the pictures: CUE there."""
 import sys,os,re,json,subprocess as sp,glob
 import numpy as np
 H=os.path.dirname(os.path.abspath(__file__)); js=open(H+'/stage/kit.js').read()
-SEG=json.loads(re.search(r'const SEG=(\[\[.*?\]\]);',js).group(1)); VEND=float(re.search(r'const VEND=([\d.]+)',js).group(1)); T=round((VEND+2.75)*30)/30
-S=lambda x:next(x-a+o for a,b,o in SEG if a-.05<=x<=b+.05)
+SEG=json.loads(re.search(r'const SEG=(\[\[.*?\]\]);',js).group(1)); VEND=float(re.search(r'const VEND=([\d.]+)',js).group(1)); T=round((VEND+1.5)*30)/30
+S=lambda x:next(x-a+o for a,b,o in SEG if a-.8<=x<=b+.8)
+B=[S(x) for x in (17.95,39.0,47.0,69.75,86.95,98.1,118.95)]                # the scene borders of stage.js
 if sys.argv[1]=='voice':
     W,V,D=os.path.abspath(sys.argv[2]),*sys.argv[3:5]; ins=[];fc=[];bus={'v':[],'m':[],'f':[]}
     def add(b,p,at,g,ss=None,d=None,fi=0,fo=0):
@@ -21,25 +22,30 @@ if sys.argv[1]=='voice':
     M=D+'/m_2143f.wav'; bar=.71982*4; o=T-19; j=23*bar; st=6.6+(-(o+6.6-78))%bar
     add('m',M,0,1,st,j+.06,.5,.06); add('m',M,j,1,st+3*bar,o-j+.75,.06,.75); add('m',M,o,1.8,78,19,.75,.9)
     fx=lambda n,at,g:add('f',f'{D}/s_{n}.mp3',at,g)
-    for x in (6.35,30.95,37.95,65.98,89.75,111.3): fx('whoosh',x-.3,.085)
-    fx('boom',1.72,.12); fx('ding',2.35,.1)
-    for x in (3.25,3.9,4.6,6.95,8.35,33.3,33.95,34.3,S(23.1),S(23.76),S(24.66),S(25.38),S(34.84),S(50.35),S(54.7),120.2): fx('pop',x-.03,.17)
-    fx('splash',13.0,.09); fx('sweep',11.35,.11); fx('whoosh',16.05,.08); fx('boom',17.18,.16); fx('splash',19.45,.13); fx('sweep',19.6,.12)
-    fx('ding',22.18,.2); fx('zip',22.25,.15); fx('zip',23.45,.16); fx('zip',24.0,.12)
-    fx('sweep',24.95,.13); fx('ding',25.5,.2); fx('sweep',29.05,.14); fx('ding',29.7,.17)
-    for i in range(4): fx('swish',26.95+i*.62,.1)
-    fx('boom',32.1,.15); fx('sweep',35.4,.13); fx('ding',36.05,.2); fx('zip',38.15,.12)
-    for i in range(7): fx('pop',S(4.6)+i*.4,.07)
-    fx('typing',S(32.75),.08); fx('ding',S(33.7),.16); fx('ding',S(36.2)+.05,.12)
-    fx('boom',63.7,.11); fx('splash',64.35,.12); fx('ding',65.35,.15); fx('boing',67.45,.1)
-    fx('sweep',S(57.95),.14); fx('pop',S(58.85),.17); fx('pop',S(59.2),.17); fx('ding',S(62.04),.15); fx('ding',S(62.26),.15); fx('ding',S(65.25),.2); fx('boom',S(66.5),.12)
-    fx('boom',S(40.3),.12); fx('swish',S(43.0),.15); fx('swish',S(43.8),.15); fx('sweep',S(44.6),.12); fx('ding',S(45.32),.18)
-    for x in (101.3,102.75,103.9,105.2): fx('ding',S(x),.17)
-    fx('zip',S(106.9),.17); fx('zip',113.45,.13); fx('sweep',113.3,.1); fx('ding',119.2,.18); fx('pop',121.7,.12)
+    for x in B: fx('whoosh',x-.3,.085)
+    fx('ding',.35,.1); fx('pop',S(.8),.14); fx('pop',S(1.15),.14); fx('sweep',S(4.6),.13)
+    for i in range(6): fx('pop',S(5.0)+i*.3,.09)
+    for x in (18.5,18.62,20.4,20.8,21.2,21.7,23.1,23.76,24.66,25.38): fx('pop',S(x),.12)
+    fx('ding',S(26.3),.12)
+    for i in range(5): fx('pop',S(28.4)+i*.2,.11)
+    fx('ding',S(30.48),.2); fx('typing',S(32.75),.07); fx('ding',S(33.7),.14); fx('pop',S(34.8),.14); fx('ding',S(36.3),.15)
+    fx('boom',S(40.3),.12); fx('swish',S(43.0),.14); fx('swish',S(43.8),.14); fx('sweep',S(44.6),.12); fx('ding',S(45.32),.18)
+    for x in (47.4,50.35,54.7,58.85,59.2): fx('pop',S(x),.16)
+    fx('sweep',S(57.95),.13); fx('ding',S(62.04),.14); fx('ding',S(62.26),.14); fx('ding',S(65.25),.19); fx('boom',S(66.5),.11)
+    fx('zip',S(71.38),.15)
+    for i in range(4): fx('pop',S(74.0)+i*.38,.09)
+    fx('zip',S(75.5),.17); fx('boom',S(75.92),.15); fx('pop',S(76.35),.14)
+    fx('boom',S(87.3),.13)
+    for x in (90.42,92.5,94.5,95.98): fx('pop',S(x)-.05,.16)
+    fx('ding',S(93.6),.16); fx('ding',S(96.8),.17)
+    for x in (101.3,102.75,103.9,105.2): fx('ding',S(x),.15)
+    fx('zip',S(106.9),.15); fx('swish',S(120.45),.14); fx('sweep',S(121.95),.14)
+    for i in range(6): fx('ding',S(123.8)+i*.4,.1)
+    for x in (127.8,128.8,130.1): fx('pop',S(x),.15)
+    fx('ding',S(131.2),.17); fx('pop',S(133.6),.1)
     # a silent base under every layer: without it amix drops the silence before a layer's first sound and the layer slides early (found by sync.py)
     mixb=lambda k,x='':f'anullsrc=r=48000:cl=stereo,atrim=0:{T}[z{k}];[z{k}]'+''.join(bus[k])+f'amix=inputs={len(bus[k])+1}:normalize=0:duration=longest{x}[{k}]'
-    full=[(-1,2.9),(5,8.9),(11.4,35.4),(63.6,68.0),(111.6,112.9)]   # where he is silent the music carries the story
-    gain='0.17+0.13*min(1,'+'+'.join(f'max(0,min(1,min((t-{a})/.6,({b}-t)/.5)))' for a,b in full)+')'
+    gain=f'0.17+0.13*max(0,min(1,(t-{VEND-.25})/.5))'   # one level under the voice from start to finish, a little up on the last bar
     fc+=[mixb('v',f',highpass=f=60,apad=whole_dur={T}'),mixb('m',f",volume='{gain}':eval=frame"),mixb('f'),'[v]asplit=2[v1][k]','[m][k]sidechaincompress=threshold=0.03:ratio=3.5:attack=15:release=380:knee=4[md]',f'[v1][md][f]amix=inputs=3:normalize=0:duration=longest,apad=whole_dur={T},atrim=0:{T}[o]']
     cmd=['ffmpeg','-v','error','-y']+sum((['-i',p] for p in ins),[]); t=W+'/pre.wav'
     sp.run(cmd+['-filter_complex',';'.join(fc),'-map','[o]','-ar','48000',t],check=True)

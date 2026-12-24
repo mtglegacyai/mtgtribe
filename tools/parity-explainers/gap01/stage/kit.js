@@ -8,23 +8,15 @@ const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), P=(t,a,d)=>cl((t-a)/d), eo=x=>x
  bk=x=>x<=0?0:x>=1?1:1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2), lp=(a,b,x)=>a+(b-a)*x, rnd=n=>{const s=Math.sin(n*127.1+11.7)*43758.5453;return s-Math.floor(s)};
 const G='#e7bc65',GL='#fbdc9a',TE='#5d9aa8',TLL='#8fd0de',RD='#f3625f',GR='#3ad59b',NV='#0d2542',CR='#f3ead7';
 const cv=$('cv');cv.width=W;cv.height=H;$('stage').style.cssText=`width:${W}px;height:${H}px`;const c=cv.getContext('2d');
-/* The voice is Parity's narrator himself: whole sentences cut out of the hero video (0 credits). [from, to in the hero video, plays at] */
-const SEG=[[47.38,48.8,3.15],[30.0,31.95,9.2],[69.8,71.2,35.75],[0,7.85,38.3],[17.75,27.7,46.35],[31.95,34.6,56.25],[34.6,38.95,59.2],[48.82,69.75,68.35],[39.05,47.1,90.1],[71.18,73.8,98.35],[98.2,108.1,101.2],[73.85,77.6,113.15],[126.95,132.55,118.5]];
-const VEND=124.05, T=Math.round((VEND+2.75)*30)/30; window.TL={T,SEG,W,H};
-const S=x=>{for(const[a,b,o]of SEG)if(x>=a-.02&&x<=b+.02)return x-a+o;throw Error('not in the cut '+x)};
+/* The voice is Parity's narrator himself, cut out of the hero video (0 credits), from the first second to the last without a hole. [from, to in the hero video, plays at] */
+const SEG=[[0,7.65,0.3],[17.9,77.6,8.3],[87.05,107.95,68.35],[119.05,126.65,89.55],[127.1,134.4,97.5]];
+const VEND=104.8, T=Math.round((VEND+1.5)*30)/30; window.TL={T,SEG,W,H};
+const S=x=>{for(const[a,b,o]of SEG)if(x>=a-.02&&x<=b+.02)return x-a+o;for(const[a,b,o]of SEG)if(x>=a-.8&&x<=b+.8)return x-a+o;throw Error('not in the cut '+x)};
 const nz=s=>s.toLowerCase().replace(/[^a-z']/g,'');
-/* every cue of the pictures: seconds of this cut, or S(second of the hero video) when it sits on a spoken word */
-const CUE={bale:3.3,ocean:3.95,two:4.65,it:3.0,in2:6.35,
- sold:6.75,new:7.0,york:7.1,sold2:8.0,again:8.2,liverpool:8.4,same:9.3,cotton3:9.5,two2:9.95,different:10.35,but:11.35,nobody:11.45,could:11.6,see:11.75,both:11.95,
- news:12.95,days:15.6,by2:16.0,the6:16.0,arrived:16.4,already:17.0,old:17.25,news2:17.4,the3:16.0,then:18.35,
- summer:18.5,eighteen2:18.75,a5:19.55,telegraph:19.6,laid:19.85,floor:20.2,joined:21.95,news3:22.6,ten2:22.7,days2:22.85,now:23.5,almost:23.5,no:23.6,time2:23.75,
- traders:25.0,finally:25.15,see2:25.3,gap:25.5,people:26.9,see3:26.95,gap2:27.2,act:27.4,on:27.5,average:29.0,shrank:29.2,by3:29.4,about2:29.7,third:29.6,
- that4:31.2,arbitrage:32.2,thing:33.35,moment:34.0,two4:34.35,and5:35.35,space:35.55,gap3:36.05,
- now2:38.2,today:38.2,prediction:S(1.78),people2:S(2.9),trade:S(21.06),event1:S(18.06),every:S(32.24),platform:S(32.6),sets:S(32.8),prices5:S(33.66),so:S(34.84),same4:S(35.16),event:S(35.42),one2:S(37.2),different4:S(38.2),
- no3:63.45,ships:63.65,no4:64.2,ocean3:64.4,just:65.2,screens:65.45,
- and6:66.2,"here's":66.1,you:66.95,"don't":67.05,move:67.35,you2:68.2,hold:S(49.2),both2:S(49.4),sides:S(49.6),yes2:S(50.42),no5:S(54.78),when2:S(57.95),together:S(58.52),dollar:S(65.3),the27:S(66.1),gap4:S(66.6),before:S(68.2),
- "that's":89.95,parity:S(40.44),not:S(42.3),wins:S(43.0),not2:S(43.34),next:S(43.85),only:S(44.6),gap5:S(45.32),its2:98.2,
- but2:113.0,'the26':111.55,long:111.8,gone:112.3,idea3:113.1,left:S(75.58),just2:S(75.6)};
+/* cues with a name; every other moment is S(second of the hero video) */
+const CUE={today:S(18.06)-.3,prediction:S(18.5),people2:S(20.2),trade:S(21.06),grow:S(27.95),every:S(32.24),platform:S(32.6),sets:S(32.8),so:S(34.84),one2:S(37.2),different4:S(38.0),
+ parity:S(40.44),not:S(42.3),wins:S(43.0),not2:S(43.34),next:S(43.85),only:S(44.6),gap5:S(45.32),its2:S(98.3),
+ you2:S(47.55),hold:S(49.1),sides:S(49.46),yes2:S(50.42),no5:S(54.78),when2:S(57.95),dollar:S(65.3),gap4:S(66.6),before:S(68.2)};
 const at=(w,n=1)=>{const k=w+(n>1?n:'');if(CUE[k]==null)throw Error('no cue '+k);return CUE[k]};
 /* the spoken words in this cut, for the captions */
 const WD=[];for(const[a,b,o]of SEG)for(const[w,x,y]of WORDS)if(x>=a-.45&&y<=b+.2)WD.push([w,Math.max(o,x-a+o),y-a+o]);

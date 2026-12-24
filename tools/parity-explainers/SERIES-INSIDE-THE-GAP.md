@@ -2,14 +2,20 @@
 
 MTG, after the code-only sample (`code01/`): "Plan the series". Eight short explainers in the hero video's style.
 
-**Episode 1 is made** (24 Dec 2026, `gap01/`, 2:07, 0 credits), waiting for MTG's review; not on the website yet.
+**Episode 1 is made** (24 Dec 2026, `gap01/`, version 2, 1:46, 0 credits, now "What Is Prediction Market Arbitrage?"), waiting for MTG's review; not on
+the website yet.
+
+**The narrator speaks from start to finish (MTG, 24 Dec 2026, on version 1: "the narrator is not speaking from start to finish, and I want you to fix
+that"):** no silent scenes, every picture shows the words being said, and the video makes sense with the screen off. **So this plan is limited by his recording:**
+the hero video holds about two minutes of speech and episode 1 uses about 100 seconds of it. Episodes 2 to 8 below cannot be narrated from it without repeating
+episode 1. They need new words: new recordings from Parity's narrator, or a voice MTG chooses himself. Do not start one before he has decided.
 
 **Every episode:** 90 seconds to 2 minutes. Coded pictures only, **no HeyGen at all, no credits**
 (MTG, 24 Dec 2026: "use the same voice you used to make the sample ... Do not touch Heygen credits at all"): the voice is Parity's narrator himself,
 whole sentences cut from the hero video (Parity gave MTG its blessing). He only has the sentences in that video, so an episode is planned around the
-ones that fit it, and pictures, headlines and music tell the rest: 3 has "can disappear in milliseconds", 4 "settlement conditions", 5 "even minor
-execution delays ...", 6 "transaction costs, available liquidity", 7 his whole passage on Parity's architecture. Episode 8 has almost no sentence of his: it
-is a silent, music-led film or waits until Parity gives new recordings. Explainer 1's music, kept low under the voice. No Papi: he stays in his own series. Small living people act the
+ones that fit it, and never a silent stretch: 3 has "can disappear in milliseconds", 4 "settlement conditions", 5 "even minor
+execution delays ...", 6 "transaction costs, available liquidity", 7 his whole passage on Parity's architecture. Episode 8 has almost no sentence of his: it waits until
+Parity gives new recordings. Explainer 1's music, kept low under the voice. No Papi: he stays in his own series. Small living people act the
 idea out, never dots. "Platform A and B", never logos. No rates, returns or income promises. Close: "Learn first, then decide."
 **Cuts from the same take:** 16:9 for his page (no address, "tap any gold Join button"; client copies play it too), 16:9 for YouTube, 9:16 for Reels,
 Shorts, Facebook, Pinterest and Telegram, 4:5 for WhatsApp status (these end on mtgtribe.com/parity). Never TikTok. Posting pack for each.

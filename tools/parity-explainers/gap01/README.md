@@ -1,21 +1,28 @@
-# Inside The Gap 1: "What Is Arbitrage?" (2:07, code only, 0 credits)
+# Inside The Gap 1: "What Is Prediction Market Arbitrage?" (version 2, 1:46, code only, 0 credits)
 
-MTG, 24 Dec 2026: "Cook episode 1 with the exact same voice we use to do the sample. Parity gave me their blessings because I am their
-affiliate." Then: "Do not use heygen for the voice ... Do not touch Heygen credits at all, just like you did the sample video."
+MTG, 24 Dec 2026: "Cook episode 1 with the exact same voice we use to do the sample." Then: "Do not use heygen for the voice ... Do not touch
+Heygen credits at all."
 
-- **The voice is Parity's narrator himself**, whole sentences cut from the hero video (`parity-arbitrage-explained-1080p.mp4`, a dry track),
-  the way the sample was made (`../code01/`). Never HeyGen for this series. (A HeyGen reading was made first, 1 credit, and thrown away.)
-  He can only say what he says in the hero video, so the 1866 story is told by pictures, headlines, sound and music, and his sentences
-  carry everything from "In just two years, prediction markets ..." on. Episodes are planned around his sentences.
-- **The numbers are his:** YES 41¢ on Platform A, NO 55¢ on Platform B (so YES is 45¢ there), together 96¢, 4¢ before trading costs. The cotton
-  prices (30¢, 36¢) are examples and the screen says EXAMPLE PRICES. "About a third smaller, on average" is C. Steinwender, "Real Effects of
-  Information Frictions", American Economic Review, 2018 (named on screen). Cable: finished 28 July 1866, laid from east to west.
-- **Files:** `stage/kit.js` (`SEG` = the voice cuts, `CUE` = when each picture happens, the drawing kit), `stage/stage.js` (scenes, headlines,
-  captions on the tall shapes, closing card), `stage/words.js` (his words and their times), `render.js`, `mix.py` (voice, join, srt), `sync.py`.
-- **Cuts:** `?s=16x9&v=site` (his page: "Keep scrolling", JOIN PARITY NOW, no address), `?s=16x9&v=mtg` (YouTube), `9x16` and `4x5` with `v=mtg`
-  (mtgtribe.com/parity on the button). Only the closing card differs between the two 16:9 cuts (frames from 3530 on).
-- **Pictures used here, never again:** the house losing its light, the cotton bales, the two harbours, the steamship and its ten days, the old
-  newspaper, the ship laying the cable, the two quays with the plank, the two screens and the crowd, the person with two tickets, the $1.00
-  stack, the lighthouse, the sunset ship and the line of light.
-- Checks passed: every sentence transcribed word for word, 21 sync points exact, -14.8 LUFS, peak -1.5 dB, every frame counted.
+**Version 2, the same day. MTG on version 1:** "the narrator doesn't speak from start to finish ... the entire video doesn't make sense when you are
+listening to it, even though it looks good ... I want you to fix that." Version 1 told an 1866 cotton story in pictures while he was silent (43 of
+127 seconds). **The rule since then: the narrator speaks from the first second to the last, every picture shows the words he is saying at that moment,
+and the video makes sense with the screen off.** A story he has no sentences for is not told.
+
+- **The voice is Parity's narrator himself**, cut from the hero video (`parity-arbitrage-explained-1080p.mp4`, a dry track), five long pieces in
+  his own order (`SEG` in `stage/kit.js`). Never HeyGen for this series. Left out: $50 billion and $640 billion, "Market depth fluctuates ...", "At scale
+  ...". First word 0.38 s, last word 104.7 s, longest pause 0.72 s.
+- **The scenes** (each border sits just before the sentence that opens it): the small stall on a small planet that lights up; the platforms and the crowd; more and
+  more platforms and the "?" that turns into "not equal"; the lighthouse (Parity, not predicting, the gap); the person with two tickets and the $1.00 stack; the
+  straight road that ties itself in a knot; the gap that closes on the stopwatch; the four parts of the architecture, one per phrase; the four checks;
+  the signpost to the future, then the wall of prices scanned and ticked off; the closing card on "Discover the technology, the methodology and the
+  strategy" and "Ask your referrer for their link".
+- **The numbers are his:** YES 41¢ on Platform A, NO 55¢ on Platform B (so YES is 45¢ there), together 96¢, a potential 4¢ before trading costs. Every other
+  price on screen is an example and the screen says EXAMPLE PRICES.
+- **Files:** `stage/kit.js` (voice cuts, cues, drawing kit), `stage/stage.js` (scenes, headlines, captions on the tall shapes, closing card),
+  `stage/words.js` (his words and times), `render.js`, `mix.py` (voice, join, srt), `sync.py`. `S(x)` is the moment in the cut of second x of the hero video.
+- **Cuts:** `?s=16x9&v=site` (his page: JOIN PARITY NOW, no address), `?s=16x9&v=mtg` (YouTube), `9x16` and `4x5` with `v=mtg` (mtgtribe.com/parity on
+  the button). Only the closing card differs between the two 16:9 cuts (frames from 2905 on).
+- **Pictures used here, never again:** the stall and the little planet, the two screens and the crowd, the lighthouse, the person with two tickets, the $1.00
+  stack, the knotted road, the stopwatch and the closing gap, the four architecture cards, the signpost, the scanned price wall. The 1866 pictures of version 1
+  (cotton, two harbours, steamship, cable) were never published and are in the git history, free to use once a narrator can tell that story.
 - Posting pack, covers and YouTube subtitles: `posting/`. Finished cuts privately on R2: `prenet-media/parity-explainers/gap01/`.

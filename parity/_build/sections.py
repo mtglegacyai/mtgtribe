@@ -112,7 +112,7 @@ def build(B, X):
  <table class="duel rv"><caption class="sr">Crypto trading compared with prediction market arbitrage</caption>
   <thead><tr><th scope="col" class="dn1">{BALL}<span>Crypto Trading</span></th><th scope="col" class="dy1">{TAPE}<span>Prediction Market Arbitrage</span></th></tr></thead>
   <tbody>{rows}</tbody></table>
- <div class="rv">{vcard('diff', 'In Pictures', 'Crystal Ball Or Measuring Tape?', 'See the difference in under 3 minutes.')}</div>
+ <div class="rv">{vcard('diff', 'In Pictures', 'The Rider Or The Engineer?', 'One guesses the next move. One measures the gap.')}</div>
  <blockquote class="qt rv"><p>&ldquo;We're not trying to predict the future. We're identifying inefficiencies in how markets price it.&rdquo;</p><cite>Parity Arbitrage</cite></blockquote>
 </section>'''
 

@@ -42,5 +42,5 @@ hl('That gap is what | g:Parity looks for.',97.7,99.55);
 CHN=[[0,'01','THE JAR'],[q('it',18)-.3,'02','THE QUESTION'],[q('each',25.4)-.3,'03','THE PRICE'],[q('so',34.5)-.3,'04','THE CROWD'],[q('in',47.1)-.3,'05','THE NEW TRAIN LINE'],[q('today',70.6)-.3,'06','WHAT PEOPLE TRADE'],[q('and',79.8)-.3,'07','TWO CROWDS'],[q('so',88.2)-.3,'08','NOW YOU KNOW']];
 NOTE=t=>t<q('prediction',10.8)||t>q('will',19.7)&&t<q('today',70.6)||t>q('every',81.8)?'EXAMPLE NUMBERS':'';
 {const s=site,a=s?q('watch',99.8)-.12:q('see',99.8)-.12;ending({a,ar:1,q:'WHAT IS A PREDICTION MARKET?',s:{n:'Next: how does arbitrage work?',u:'Create your free account'},m:{n:'See how it works, step by step',u:"It's all explained there."},risk:'Example numbers. Results are never guaranteed. Prediction markets involve|risk, and their rules differ from country to country.',
- t:s?[a+.05,q('next',100.1)-.1,q('ready',102.9)-.1,q('join',104.3),q('free',105.4)-.2,a+.9]:[a+.05,a+.4,q('mtg',101)-.3,q('mtg',101),q('slash',102.8)-.2,a+.9]})}
+ t:s?[a+.05,q('next',100.1)-.1,q('ready',102.9)-.1,q('join',104.3),q('free',105.4)-.2,a+.9]:[a+.05,a+.4,q('mtg',102.2)-.3,q('mtg',102.2),q('slash',103.5)-.2,a+.9]})}
 START();

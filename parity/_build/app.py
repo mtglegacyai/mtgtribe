@@ -84,7 +84,7 @@ def page(B, W):
     R, L, NT, WALINK = X['R'], X['L'], X['NT'], X['W']
     pic = lambda k: a('/parity/img/' + W.THUMBS[k])
     def cover(k):
-        pat = V[k]['cover'] if k == 'game' else B.COVER if k == 'explainer' else '/parity/img/' + W.ART[k]['cover'] + '-{}.webp'
+        pat = V[k]['cover'] if 'cover' in V[k] else B.COVER if k == 'explainer' else '/parity/img/' + W.ART[k]['cover'] + '-{}.webp'
         return a(pat.format(640))
     join = f'<a class="cta" {R}>Join Parity Now{NT} {ic("arrow", "go")}</a>'
     J = journey(B)

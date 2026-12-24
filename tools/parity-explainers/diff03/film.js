@@ -41,7 +41,7 @@ hl('Crypto trading: | g:where will it go?',103.2,q('arbitrage',105.9)-.35);
 hl('Arbitrage: | t:how t:far t:apart, now?',105.9,q('two',109.9)-.4);
 hl('Two different g:questions.',109.9,q('two',111.4)-.35);
 hl('Two different t:jobs.',111.4,q('if',113)-.35);
-hl('Measuring makes | more g:sense?',113,q("you're",site?115.2:115)-.2);
+hl('Measuring makes | more g:sense?',113,(site?q("you're",115.2):q('see',115.3))-.2);
 CHN=[[0,'01','THE PARK'],[q('meet',13.2)-.3,'02','THE RIDER'],[q('now',38.3)-.3,'03','THE ENGINEER'],[q("that's",49.3)-.3,'04','THE GAP'],[q('so',57.5)-.3,'05','FOUR QUESTIONS'],[q('the',92.9)-.3,'06','THE RISK'],[q('so',102.2)-.3,'07','NOW YOU KNOW']];
 NOTE=t=>t>q("that's",49.3)?'EXAMPLE PRICES':'';
 {const a=tEnd;ending({a,ar:1,q:'IS THIS CRYPTO TRADING?',s:{n:'Next: why now?',u:'Create your free account'},m:{n:'See how it works',u:"It's all explained there, step by step."},risk:'Example prices. Results are never guaranteed. Arbitrage involves|execution, liquidity and settlement risks.',

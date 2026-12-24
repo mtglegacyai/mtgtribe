@@ -1,7 +1,7 @@
 /* Is This Crypto Trading?: one theme park, two people. The rider on the coaster, the engineer beside the track. */
 'use strict';
 const X={A:0,C:60,N:130,E:215,L:256,I:300,K:344,Z:388};
-const tEnd=(VAR=='site'?q('tap',116.7):q('see',116.7))-.12;
+const tEnd=(VAR=='site'?q('tap',116.7):q('see',115.3))-.12;
 /* ---------- the big ride: station, climb, the headline, the drop ---------- */
 const smo=(x,a,b,p,r)=>lp(p,r,ss(P(x,a,b-a)));
 const fC=x=>x<79?smo(x,66,79,1,6.4):x<82.5?6.4:x<88?smo(x,82.5,88,6.4,.8):x<92?smo(x,88,92,.8,2.9):smo(x,92,97,2.9,.9);

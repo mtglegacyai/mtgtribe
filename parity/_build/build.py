@@ -39,7 +39,7 @@ def med(f):
         _MED[f] = MEDIA + f + ('' if LOCAL or not os.path.isfile(q) else '?v=' + hashlib.md5(open(q, 'rb').read()).hexdigest()[:8])
     return _MED[f]
 PUBLISHED = '2026-12-15'
-MODIFIED = '2026-12-23'
+MODIFIED = '2026-12-24'
 UPLOADED = '2026-12-15T09:00:00+02:00'
 PRIVACY = 'https://www.musathegiant.com/privacy-policy.html'
 MIN = '$1,000'                                             # MTG: "the minimum to get started with Parity is $1,000"
@@ -310,21 +310,24 @@ VIDEOS['game'] = dict(file='parity-arbitrage-everybody-sees-the-game-9x16.mp4', 
             (34, 'Same event, two prices: 41 cents and 55 cents'), (45, 'Together 96 cents, one side pays $1'),
             (52, 'Shot goes in, shot misses: one side pays either way'), (68, 'The opportunity is the gap, not the score'),
             (74, "Find, filter, execute: Parity's technology"), (86, 'Let the AI find the inefficiencies'), (94, 'Same event. Two prices. Parity finds the gap')])
-# Parity explainer 1 (MTG, 19 Dec 2026: "Put explainer 1 live on my Parity page"): "What Is A Prediction Market?" in Leo's voice, the cut for this page
-# (the viewer is already here: "Keep scrolling ... tap any gold Join button to register and create your account", no address). Kit:
-# tools/parity-explainers/ (VAR site). It plays in the pop-up phone from the button at the top of 01 and from its FAQ answer.
-VIDEOS['predict'] = dict(file='what-is-a-prediction-market-parity-arbitrage-9x16.mp4', hd='what-is-a-prediction-market-parity-arbitrage-9x16-1080p.mp4', d='3:02',
-   iso='PT3M2S', sec=182, o='v', by='mtg', poster='/parity/img/what-is-a-prediction-market-parity-arbitrage-poster.webp', up='2026-12-19T09:00:00+02:00', anchor='#how',
+# Parity explainer 1, the remake (MTG, 24 Dec 2026: "Put videos 1 and 3 live on my Parity page"): "What Is A Prediction Market?", a jar of sweets, in the
+# narrator's voice, drawn in our own 3D (kit: tools/parity-explainers/kit3d/ and what01/). It took the place of the Leo one (3:02, 9:16). 16:9, so it plays in a
+# laptop: in the pop-up from its card and its FAQ answer, in place on its own page. Nothing of MTG in it: the client copies play the same cut.
+VIDEOS['predict'] = dict(file='what-is-a-prediction-market-explained.mp4', hd='what-is-a-prediction-market-explained-1080p.mp4', d='1:48',
+   iso='PT1M48S', sec=108, o='h', by='mtg', cover='/parity/img/what-is-a-prediction-market-explained-cover-{}.webp', up='2026-12-24T15:00:00+02:00', anchor='#how',
    t='What Is A Prediction Market?', bar='Parity · Prediction Markets 101',
-   name='What is a prediction market? Prediction markets explained simply: Kalshi, Polymarket and the price gap Parity Arbitrage finds (3:02)',
-   desc=("A 3 minute explainer in plain words: on a prediction market people buy and sell YES or NO on real questions about the future. Each side "
-         "costs between 0 and 1 dollar, the right answer pays $1.00, and the price is the crowd's best guess: YES at 70 cents means about a 70% chance. "
-         "A worked example, what people trade on, the 1988 Iowa Electronic Markets, Kalshi and Polymarket today, and why the same question can carry "
-         "two prices: the price gap Parity is built to find."),
-   transcript="What if you could put a price on tomorrow? Will it rain? Will interest rates fall? Who wins the final? People trade billions of dollars on questions like these. It's called a prediction market. Here's how it works, in two minutes. A prediction market is where people buy and sell answers to real questions about the future. Every question has two sides. YES, or NO. Each side has a price, between zero and $1.00. When it's over, the right answer pays $1.00. The wrong answer pays nothing. Here's the clever part. The price is the crowd's best guess. If YES costs 70 cents, the market is saying: about a 70 percent chance. Like a weather forecast. Seventy percent chance of rain. But this number doesn't come from one weather service. It comes from thousands of people, backing what they believe with real money. And it moves as the news comes in. Let's try it. Will it rain in Cape Town tomorrow? YES costs 70 cents. Then the clouds roll in. More people buy YES, and the price climbs to 85 cents. The next day, it rains. YES pays $1.00. NO pays zero. And you can sell any time before the end, at the market's price. There are markets on almost anything. Elections. Sports. The economy. Crypto. Even award shows. And the idea isn't new. In 1988, the University of Iowa opened a small market to forecast elections, and its prices often beat the polls. Today, the big names are Kalshi, regulated in the United States, and Polymarket, built on the blockchain. Tens of billions of dollars now trade on them every month. But here's what most people never notice. Each platform has its own buyers and sellers. So the same question can carry two different prices. On one platform, YES costs 41 cents. On another, NO costs 55 cents. Together, that's 96 cents, for a pair where one side pays a full $1.00. That difference is called a price gap. Gaps like this can close in milliseconds. Finding them, checking them, and acting fast, is exactly what Parity is built to do. So now you know. A prediction market turns a question into a price. And the price shows what the crowd believes. Everybody sees the question. Now, you see the market. Want to see how Parity finds the gaps? Keep scrolling: it's all explained, step by step, right here on this page. And when you're ready, tap any gold Join button to register and create your account.",
+   name='What is a prediction market? Prediction markets explained simply, with a jar of sweets: YES, NO, the price, Kalshi and Polymarket (1:48)',
+   desc=("Prediction markets explained simply, in under 2 minutes. Ask a thousand people how many sweets are in a jar and the middle of their guesses often "
+         "lands surprisingly close: a prediction market points that same idea at the future. A clear question, YES or NO, each side priced between $0 and $1.00. "
+         "The right answer pays $1.00, the wrong one pays nothing, and the price is what the crowd believes: YES at 60 cents means about a 60% chance. A worked "
+         "example from the first test train to opening day, why you can sell at any time, what people trade on Kalshi and Polymarket, and why two crowds can "
+         "price the same question differently: the gap Parity Arbitrage looks for."),
+   transcript="A jar of sweets. How many are inside? Ask one person, and you get a guess. Ask a thousand people, and the middle of all those guesses often lands surprisingly close. A prediction market takes that same idea, and points it at the future. In the next two minutes, you'll know exactly how one works. It starts with a clear question. Will the new train line open by December? There are only two answers. YES, or NO. Each answer has a price, somewhere between $0 and $1.00. When the question is settled, the right answer pays $1.00. The wrong answer pays nothing. So what does the price tell you? If YES costs 60 cents, the crowd is saying: about a 60% chance. But unlike the jar of sweets, people here back their answer with real money. And the price never sits still. In October, the first test train rolls down the track. More people buy YES. 60 cents becomes 80. Then one station falls behind. 80 slips back to 70. December comes. The doors open. The first passengers step on board. YES pays $1.00. NO pays $0. And nobody had to wait for the end: you can sell at any time, at the market's price. Today, people trade questions like this on the economy, politics, sports and digital assets, on platforms like Kalshi and Polymarket. And here's the part most people miss. Every platform has its own crowd. A different crowd can mean a different price, for the very same question. So now you know. A prediction market turns a question into a price. The price is what the crowd believes. And when two crowds disagree, there's a gap. That gap is what Parity looks for. Watch the next video on this page to see how it works. And when you're ready, tap any gold Join button to create your free account.",
    tags=['what is a prediction market', 'prediction markets explained', 'how prediction markets work', 'Kalshi', 'Polymarket',
-         'Iowa Electronic Markets', 'prediction market arbitrage', 'Parity Arbitrage'],
-   moments=[])
+         'wisdom of the crowd', 'prediction market arbitrage', 'Parity Arbitrage'],
+   moments=[[0, 'A jar of sweets: one guess, or a thousand?'], [11, 'The same idea, pointed at the future'], [18, 'A clear question, two answers: YES or NO'], [25, 'Each answer is priced between $0 and $1.00'],
+            [34, 'What the price tells you: 60 cents, about a 60% chance'], [45, 'Why the price never sits still'], [47, 'A worked example: the new train line'], [58, 'Opening day: YES pays $1.00, NO pays $0'],
+            [66, 'You can sell at any time'], [71, 'What people trade: Kalshi and Polymarket'], [80, 'Two crowds, two prices, one question'], [88, 'So now you know: the gap']])
 # Parity explainer 4, "The Compensation Plan" for the builders (Leo, Papi reacting; kit tools/parity-explainers/ep04/, MTG, 19 Dec 2026): MTG's
 # example worked out on screen (10, 100, 1,000 people at Parity's own $100 example: $90 + $400 + $2,000 = $2,490 a day from a team of 1,110),
 # labelled EXAMPLE ONLY, NOT A PROMISE. Its own cut for this page ("tap any gold Join button ... fund your account with at least $1,000").
@@ -355,23 +358,24 @@ VIDEOS['whynow'] = dict(file='parity-arbitrage-why-now-founder-ceo-jd-osorio-9x1
    tags=['Parity Arbitrage founder', 'Parity Arbitrage CEO', 'JD Osorio', 'who is behind Parity Arbitrage', 'prediction market growth', 'prediction market volume 2026', 'Parity Arbitrage',
          'Parity Panama Leaders Summit', 'Parity minimum deposit'],
    moments=[(0, '$27 billion to $79.5 billion a month'), (20, 'What volume means: face value, not money in a pocket'), (37, 'Daily activity up 24 times'), (51, 'Traders up 10 times'), (61, 'More activity, more gaps for Parity to find'), (70, 'The $10 trillion forecast (Bernstein)'), (79, "Who's behind Parity Arbitrage: founder and CEO JD Osorio"), (105, 'Now: pre-launch, $1,000 to start'), (120, 'The Panama Leaders Summit and the launch')])
-# Parity explainer 5, "This Is Not Crypto Trading" (Leo narrating, Papi asking and acting; kit tools/parity-explainers/ep05/; MTG, 19 Dec 2026: "this
-# video is perfect for the 'Let's Be Clear: This Is Not Crypto Trading', make a version with the CTA of a video that goes to my website ... Put it live"):
-# section 02 in pictures, the crystal ball against the measuring tape. Its own cut for this page ("Keep scrolling ... tap any gold Join button", the
-# page's sections scrolling past on the end card, no address); builders' copies play the same cut (nothing of MTG in it).
-VIDEOS['diff'] = dict(file='is-parity-arbitrage-crypto-trading-9x16.mp4', hd='is-parity-arbitrage-crypto-trading-9x16-1080p.mp4', d='2:45', iso='PT2M45S', sec=165, o='v', by='mtg',
-   poster='/parity/img/is-parity-arbitrage-crypto-trading-poster.webp', up='2026-12-19T23:30:00+02:00', anchor='#diff',
-   t='Is Parity Crypto Trading?', bar='Parity · Not Crypto Trading',
-   name='Is Parity Arbitrage crypto trading? Prediction market arbitrage vs crypto trading, the crystal ball and the measuring tape (2:45)',
-   desc=("No. Crypto trading is a crystal ball: will the price go up or down? You buy and hope, one bad headline can sink it, and fear and greed take "
-         "the wheel. Prediction market arbitrage is a measuring tape: the same question priced differently on two platforms, YES at 44 cents plus NO "
-         "at 53 cents is 97 cents for a pair where one side settles at $1.00, a 3 cent gap measured, not guessed. Gaps can close in milliseconds, so "
-         "Parity's technology watches prices around the clock and checks every gap first: trading costs, liquidity, settlement rules and execution "
-         "risk. Nothing is guaranteed, and every method has its risks."),
-   transcript="Wait... isn't this just crypto trading? Short answer, Papi: no. And once you see the difference, you can't unsee it. Picture two tools: a crystal ball, and a measuring tape. One guesses. One measures. Guess which one Parity uses. Crypto trading is the crystal ball. Will the price go up, or down? You buy, and hope you guessed right. Then one bad headline, and your position is underwater. So you stay glued to the screen. Charts at breakfast. News at midnight. Hype in every group chat. And emotions take the wheel. Fear sells low. Greed buys high. Now, put the crystal ball down, and pick up the measuring tape. Take a question on a prediction market: will the new bridge open this year? Two sides, YES, or NO. When it is decided, the right side settles at $1.00. Platform A sells YES for 44 cents. Platform B sells NO for 53 cents. Together: 97 cents, for $1.00 at the end. That's a 3 cent gap. Nobody guessed. It was measured. Bridge opens or not, one side settles at a dollar. Maths, not opinion. But here's the catch: gaps like that can close in milliseconds. By the time you unlock your phone, it's gone. That's why Parity uses technology that watches prices around the clock, while you live your life. And before it acts, every gap goes through a checklist, like a pilot before take off. Trading costs? Checked. Enough liquidity? Checked. Same settlement rules on both platforms? Checked. Execution risk? Checked. One box fails? No go. So, side by side: the crystal ball guesses the future. The measuring tape measures a gap that's already there. Or, as Parity puts it: we're not trying to predict the future. We're identifying inefficiencies in how markets price it. Nothing is guaranteed, and every method has its risks. But now you know: this isn't crypto trading. So which one were you using? The crystal ball, or the tape? Want the full picture? Keep scrolling: it's all explained, step by step, right here on this page. And when you're ready, tap any gold Join button to register and create your account.",
+# Parity explainer 3, the remake (MTG, 24 Dec 2026: "Put videos 1 and 3 live on my Parity page"): "Is This Crypto Trading?", the roller coaster rider and the
+# engineer with the ruler, in the narrator's voice (kit: tools/parity-explainers/kit3d/ and diff03/). It took the place of the Leo one (2:45, 9:16, the crystal
+# ball and the measuring tape). 16:9, played in a laptop like explainer 1. Nothing of MTG in it: the client copies play the same cut.
+VIDEOS['diff'] = dict(file='is-parity-arbitrage-crypto-trading-explained.mp4', hd='is-parity-arbitrage-crypto-trading-explained-1080p.mp4', d='2:04', iso='PT2M4S', sec=124, o='h', by='mtg',
+   cover='/parity/img/is-parity-arbitrage-crypto-trading-explained-cover-{}.webp', up='2026-12-24T15:00:00+02:00', anchor='#diff',
+   t='Is This Crypto Trading?', bar='Parity · Not Crypto Trading',
+   name='Is Parity Arbitrage crypto trading? Prediction market arbitrage vs crypto trading: the roller coaster rider and the engineer (2:04)',
+   desc=("No, and two people in a theme park show why. The rider is trading crypto: buy a coin, strap in, and hope the next move is up. Then one headline, and "
+         "the floor drops away. The engineer on the ground measures one thing: the gap between the two rails. That is prediction market arbitrage: two platforms, "
+         "one question, two prices, and only the distance between them matters. Four questions for both: what you do, what decides it, who keeps watch and what "
+         "drives you. The engineer's job is not free of risk: a side can fail to fill, a price can move first, so every gap is checked first (costs, liquidity, "
+         "settlement rules, execution risk)."),
+   transcript="Two people walk into the same theme park. One buys a ticket for the roller coaster. The other one has a ruler, and a clipboard. By the end of this video, you'll know which one is trading crypto, and which one is doing arbitrage. Meet the rider. The rider is trading crypto. Buy a coin, strap in, and hope the next move is up. It climbs, and it feels wonderful. Then one headline, and the floor drops away. The rider didn't choose that drop. The rider just holds on. And the ride never closes. Charts at lunch. Charts at midnight. When it climbs, greed says buy more. When it falls, fear says get out. Now, meet the engineer, down on the ground, next to the track. The engineer doesn't care if the train is going up, or down. The engineer measures one thing: the gap between the two rails. That's prediction market arbitrage. Two platforms, one question, two prices. The only thing that matters is the distance between them. So let's ask both of them the same four questions. What do you do all day? The rider says: I guess, up or down. The engineer says: I measure. What decides how it goes? The rider: the next headline. The engineer: the maths. Who keeps watch? The rider: me, all day long. The engineer: technology, around the clock. And what drives you? The rider: hope, and fear. The engineer: a checklist. Costs. Liquidity. Settlement rules. Execution risk. If one of them fails, I don't act. The engineer's job isn't free of risk. A side can fail to fill, a price can move first. That's why every gap is checked before Parity acts. So now you know. Crypto trading asks: where will the price go? Arbitrage asks: how far apart are these two prices, right now? Two different questions. Two different jobs. If measuring makes more sense to you than guessing, you're in the right place. Tap any gold Join button to create your free account, or keep scrolling to see why the timing matters.",
    tags=['is Parity crypto trading', 'Parity Arbitrage vs crypto trading', 'prediction market arbitrage vs crypto trading', 'prediction market arbitrage',
          'what is arbitrage', 'Parity Arbitrage', 'Parity Club', 'crypto trading'],
-   moments=[[0, "Is Parity just crypto trading?"], [10, "Two tools: the crystal ball and the measuring tape"], [19, "Crypto trading: guessing up or down"], [27, "One bad headline, underwater"], [31, "Glued to the screen"], [39, "Fear sells low, greed buys high"], [50, "A prediction market question: the new bridge"], [61, "YES 44 cents + NO 53 cents = 97 cents"], [73, "The 3 cent gap, measured, not guessed"], [78, "Maths, not opinion"], [85, "Gaps close in milliseconds"], [92, "Technology watching prices around the clock"], [100, "The pre-flight checklist: costs, liquidity, settlement rules, execution risk"], [119, "Crypto trading vs prediction market arbitrage, side by side"], [127, "Parity's own words"], [137, "Now you know: this isn't crypto trading"]])
+   moments=[[0, 'Two people, one theme park'], [13, 'Meet the rider: trading crypto'], [22, 'One headline, and the floor drops away'], [28, 'The ride never closes: greed and fear'], [38, 'Meet the engineer: measuring the gap'],
+            [49, 'Prediction market arbitrage: one question, two prices'], [57, 'Four questions for both of them'], [60, 'What do you do all day?'], [67, 'What decides how it goes?'], [73, 'Who keeps watch?'],
+            [79, 'What drives you? Hope and fear, or a checklist'], [93, 'Not free of risk: why every gap is checked'], [102, 'So now you know: two different questions']])
 # Parity explainer 6, "Your First Week With Parity" (Leo narrating, Papi asking and acting; kit tools/parity-explainers/ep06/; MTG, 20 Dec 2026: "I like this
 # video so much, and I want it to be on my website ... the only thing that needs to change ... is the call to action", then "Put it live on my Parity page"):
 # the 3 steps, the terms and the timing as one week. Its own cut for this page ("Every step is right here on this page ... tap any gold Join button", the
@@ -413,7 +417,7 @@ VIDEOS['deposit'] = dict(file='how-to-deposit-on-parity-arbitrage-from-binance.m
 # Every video on this page is in CLEAN (nothing of MTG in it: it plays on the copies as it is) or in COPY (the cut the copies play: no MTG name,
 # voice introduction, theme song, signature, address or socials; questions go to the person who shared Parity). A new video in neither stops the
 # copies from building until its copy cut exists (MTG's voice tutorials: tools/parity-copies/client_cut.py; Leo's explainers: the neutral cut).
-CLEAN = {'explainer', 'whynow', 'diff', 'week'}
+CLEAN = {'explainer', 'predict', 'whynow', 'diff', 'week'}
 COPY = {
  'twofa': dict(file='parity-arbitrage-2fa-setup-client.mp4', hd='parity-arbitrage-2fa-setup-client-1080p.mp4', d='2:28', iso='PT2M28S', sec=148,
                poster='/parity/img/parity-arbitrage-2fa-setup-client-poster.webp'),
@@ -422,12 +426,13 @@ COPY = {
  'deposit': dict(file='parity-arbitrage-deposit-tutorial-client.mp4', hd='parity-arbitrage-deposit-tutorial-client-1080p.mp4', d='4:03', iso='PT4M3S', sec=243,
                  poster='/parity/img/parity-arbitrage-deposit-tutorial-client-poster.webp'),
  'game': dict(file='parity-everybody-sees-the-game-9x16-720p.mp4', hd='parity-everybody-sees-the-game-9x16.mp4', d='1:57', iso='PT1M57S', sec=117),
- 'predict': dict(file='parity-what-is-a-prediction-market-9x16-720p.mp4', hd='parity-what-is-a-prediction-market-9x16.mp4', d='2:56', iso='PT2M56S', sec=176),
  'plan': dict(file='parity-arbitrage-compensation-plan-9x16-720p.mp4', hd='parity-arbitrage-compensation-plan-9x16.mp4', d='4:43', iso='PT4M43S', sec=283),
 }
 COVER = '/parity/img/parity-arbitrage-explained-cover-{}.webp'
 POSTER = '/parity/img/parity-arbitrage-2fa-setup-poster.webp'
 poster = lambda v: v.get('poster', POSTER)
+# the picture the pop-up shows while a video loads: a vertical video's poster, a wide one's cover (it opens in the pop-up's laptop)
+popic = lambda v: poster(v) if v['o'] == 'v' else v.get('cover', COVER).format(960)
 
 def bar(left, dur):
     return ('<div class="pl-bar"><span class="pl-l"><span class="pl-tx">' + esc(left) + '</span><button type="button" class="pl-b pl-max" data-pl-max aria-label="Full Screen">'
@@ -625,9 +630,9 @@ def page(readable=False):
     L = f'href="{LOGIN}" target="_blank" rel="noopener"'
     NT = '<span class="sr"> (opens in a new tab)</span>'
     W = f'href="{esc(WA)}" target="_blank" rel="noopener"'
-    mtgv = {k: {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': 'v', 's': med(v['file']), 'h': med(v['hd']), 'p': a(poster(v)),
+    mtgv = {k: {'t': v['t'], 'bar': v['bar'], 'd': v['d'], 'o': v['o'], 's': med(v['file']), 'h': med(v['hd']), 'p': a(popic(v)),
                 **({'l': lite(v['file'])} if lite(v['file']) else {})}
-            for k, v in VIDEOS.items() if v['o'] == 'v'}
+            for k, v in VIDEOS.items() if k != 'explainer'}
     vlinks = ''.join(f'<a href="/parity/videos/{sl}/">{lb}</a>' for sl, lb in VIDEO_LINKS)
     vmax = max(v for _, v in VOL)
     LAB = ' class="lab"'
@@ -676,7 +681,7 @@ def page(readable=False):
     faq = {q: (f'<details class="qa" name="faq"><summary><span>{esc(q)}</span>{ic("chev")}</summary>{answer(q, ans)}'
                   + (f' <button type="button" class="inl" data-play="twofa">{ic("pf")}Watch The 2FA Video ({VIDEOS["twofa"]["d"]})</button>' if 'every tap' in ans else '')
                   + (f' <button type="button" class="inl" data-play="predict">{ic("pf")}Watch: What Is A Prediction Market? ({VIDEOS["predict"]["d"]})</button>' if q == 'What is a prediction market?' else '')
-                  + (f' <button type="button" class="inl" data-play="diff">{ic("pf")}Watch: Is Parity Crypto Trading? ({VIDEOS["diff"]["d"]})</button>' if q == 'Is Parity crypto trading?' else '')
+                  + (f' <button type="button" class="inl" data-play="diff">{ic("pf")}Watch: Is This Crypto Trading? ({VIDEOS["diff"]["d"]})</button>' if q == 'Is Parity crypto trading?' else '')
                   + (f' <button type="button" class="inl" data-play="deposit">{ic("pf")}Watch: How To Deposit, Step By Step ({VIDEOS["deposit"]["d"]})</button>' if q in ('How do deposits and withdrawals work?', "I've never bought crypto. Can I still join?") else '')
                   + (f' <button type="button" class="inl" data-play="week">{ic("pf")}Watch: Your First Week With Parity ({VIDEOS["week"]["d"]})</button>' if q.startswith('When will my deposit show') else '')
                   + (f' <a class="inl wa" {W}>{wav(30)}WhatsApp MTG</a>' if q.startswith('Can I talk') else '')
@@ -791,12 +796,12 @@ def jsonld():
         return [{'@type': 'Clip', 'name': t, 'startOffset': s, 'endOffset': ms[i + 1][0] if i + 1 < len(ms) else v['sec'],
                  'url': f"{URL}?t={s}{v.get('anchor', '#v-explainer')}"} for i, (s, t) in enumerate(ms)]
     vids = [{'@type': 'VideoObject', '@id': URL + '#video-' + k, 'name': v['name'], 'description': v['desc'],
-             'thumbnailUrl': ([SITE + v.get('cover', COVER).format(w) for w in (1280, 960, 640)] if k in ('explainer', 'game') else [SITE + poster(v)]),
+             'thumbnailUrl': ([SITE + v.get('cover', COVER).format(w) for w in (1280, 960, 640)] if k == 'explainer' or 'cover' in v else [SITE + poster(v)]),
              'uploadDate': v.get('up', UPLOADED), 'duration': v['iso'], 'contentUrl': 'https://media.mtgtribe.com/parity/media/' + v['file'],
              'embedUrl': URL + ('#v-explainer' if k == 'explainer' else v['anchor'] if 'anchor' in v else '#proof' if k == 'proof' else '#start'), 'inLanguage': 'en', 'isFamilyFriendly': True,
              'keywords': ', '.join(v['tags']), **({'transcript': v['transcript']} if k == 'explainer' else {}),
              'url': SITE + '/parity/videos/' + WATCH_SLUG[k] + '/', 'author': mtg if v.get('by') == 'mtg' else parity, 'publisher': tribe,
-             **({'hasPart': clips(k, v)} if v['moments'] and v['o'] == 'h' else {})} for k, v in VIDEOS.items()]
+             **({'hasPart': clips(k, v)} if v['moments'] and k == 'explainer' else {})} for k, v in VIDEOS.items()]
     wiki = lambda t: 'https://en.wikipedia.org/wiki/' + t
     steps = [('Tap Join Parity Now', "Parity joins by personal invitation. MTG's link is your invitation: create your Parity account in a few minutes."),
              ('Turn On 2FA', 'Two-factor authentication protects your withdrawals. It takes a minute with Google Authenticator; MTG\'s step-by-step video shows every tap.'),

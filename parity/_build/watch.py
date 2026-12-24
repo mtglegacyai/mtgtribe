@@ -29,18 +29,18 @@ PAGES = {
                    lead="Parity's own 2:18 explainer: the same event can carry two prices on two prediction markets, and Parity's technology is built to find that gap.",
                    sec=('#how', 'How Parity Works')),
  'predict': dict(h1='What Is A Prediction Market? Prediction Markets Explained Simply',
-                 title='What Is A Prediction Market? Explained Simply (Video, 3 Minutes)', st='What Is A Prediction Market? Explained Simply (Video)',
-                 lead='YES and NO on real questions, a price between $0 and $1.00, the crowd\'s best guess, and why the same question can carry two prices: the gap Parity Arbitrage is built to find.',
-                 sd='YES and NO on real questions, a price between $0 and $1.00, and why the same question can carry two prices: the gap Parity Arbitrage is built to find.',
+                 title='What Is A Prediction Market? Explained Simply (Video, 2 Minutes)', st='What Is A Prediction Market? Explained Simply (Video)',
+                 lead='A jar of sweets explains it: YES and NO on real questions, a price between $0 and $1.00, what that price tells you, and why the same question can carry two prices.',
+                 sd='A jar of sweets explains it: YES and NO on real questions, a price between $0 and $1.00, and why the same question can carry two prices. In 1:48.',
                  sec=('#how', 'How Parity Works')),
  'game': dict(h1='Everybody Sees The Game, Not Everybody Sees The Market',
               title='Everybody Sees The Game: Prediction Market Arbitrage Explained (Parity Arbitrage Video)', st='Everybody Sees The Game: Prediction Market Arbitrage (Video)',
               lead="Parity Arbitrage's own story, told as one basketball shot: the opportunity is the gap between the prices, not the outcome of the game.",
               sec=('#v-game', 'Everybody Sees The Game')),
  'diff': dict(h1='Is Parity Arbitrage Crypto Trading? Prediction Market Arbitrage vs Crypto Trading',
-              title='Is Parity Arbitrage Crypto Trading? The Difference In 3 Minutes (Video)', st='Is Parity Arbitrage Crypto Trading? The Difference (Video)',
-              lead="No. Crypto trading guesses whether a price goes up or down. Parity measures a price gap that is already there: the crystal ball against the measuring tape, in 2:45.",
-                 sd='No. Crypto trading guesses whether a price goes up or down. Parity measures a price gap that is already there: the crystal ball against the measuring tape.',
+              title='Is Parity Arbitrage Crypto Trading? The Difference In 2 Minutes (Video)', st='Is Parity Arbitrage Crypto Trading? The Difference (Video)',
+              lead="No. Crypto trading guesses whether a price goes up or down. Parity measures a price gap that is already there: the roller coaster rider and the engineer, in 2:04.",
+                 sd='No. Crypto trading guesses whether a price goes up or down. Parity measures a price gap that is already there: the rider and the engineer.',
               sec=('#diff', 'The Difference')),
  'whynow': dict(h1='Who Is The Founder And CEO Of Parity Arbitrage? Meet JD Osorio',
                 title='Parity Arbitrage Founder And CEO: JD Osorio (Video) | Why Now', st='Parity Arbitrage Founder And CEO: JD Osorio (Video)',
@@ -75,16 +75,13 @@ PAGES = {
 ART = {
  'explainer': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:18', og=['Parity Arbitrage', '<span class="g">Explained</span>', 'In 2 Minutes'],
                    sub='Same event, two prices. How Parity finds the gap between prediction markets.', wide='parity-arbitrage-explained-cover-1280.webp'),
- 'predict': dict(eye='PARITY ARBITRAGE VIDEO &middot; 3:02', og=['What Is A', '<span class="g">Prediction</span>', '<span class="g">Market?</span>'],
-                 sub='Explained simply: YES, NO, the price, and the gap Parity finds.', poster='what-is-a-prediction-market-parity-arbitrage-poster.webp',
-                 title='What Is A <span class="g">Prediction Market?</span>', pts=['YES or NO on real questions', 'Each side: $0 to $1.00', 'Same question, two prices'],
-                 cover='what-is-a-prediction-market-parity-arbitrage-cover', d='3:02'),
+ 'predict': dict(eye='PARITY ARBITRAGE VIDEO &middot; 1:48', og=['What Is A', '<span class="g">Prediction</span>', '<span class="g">Market?</span>'],
+                 sub='One jar of sweets explains it: YES, NO, the price, and the gap Parity looks for.', wide='what-is-a-prediction-market-explained-cover-1280.webp',
+                 poster='what-is-a-prediction-market-explained-phone.webp'),          # a phone-shaped picture from the film, for the dashboard's door and the fans
  'game': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:08', og=['Everybody Sees', 'The Game.', '<span class="g">Not The Market.</span>'],
               sub="Prediction market arbitrage in one basketball shot.", wide='parity-arbitrage-everybody-sees-the-game-cover-1280.webp'),
- 'diff': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:45', og=['Is Parity', '<span class="g">Crypto Trading?</span>', 'No. Here Is Why.'],
-              sub='The crystal ball guesses. The measuring tape measures a price gap that is already there.', poster='is-parity-arbitrage-crypto-trading-poster.webp',
-              title='Is Parity <span class="g">Crypto Trading?</span>', pts=['Crypto trading guesses', 'Parity measures the gap', 'Maths, not opinion'],
-              cover='is-parity-arbitrage-crypto-trading-cover', d='2:45'),
+ 'diff': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:04', og=['Is Parity', '<span class="g">Crypto Trading?</span>', 'No. Here Is Why.'],
+              sub='The rider guesses the next move. The engineer measures a price gap that is already there.', wide='is-parity-arbitrage-crypto-trading-explained-cover-1280.webp'),
  'whynow': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:32', og=['Who Is The', '<span class="g">Founder &amp; CEO</span>', 'Of Parity Arbitrage?'], os=60,
                 sub='Meet JD Osorio, and see why prediction markets are booming in 2026.', poster='parity-arbitrage-why-now-founder-ceo-jd-osorio-poster.webp',
                 title='Meet The <span class="g">Founder &amp; CEO</span>', face=True, cover='parity-arbitrage-founder-ceo-jd-osorio-why-now-cover', d='2:32'),
@@ -110,7 +107,7 @@ ART = {
                cover='parity-arbitrage-2fa-setup-tutorial-cover', d='2:35'),
  'hub': dict(eye='VIDEO DASHBOARD &middot; 10 VIDEOS', og=['Parity Arbitrage', '<span class="g">Video</span>', '<span class="g">Dashboard</span>'], os=66,
              sub='Understand Parity, then every step: 2FA, a real $1,000 deposit, your proof of payment.',
-             fan=['what-is-a-prediction-market-parity-arbitrage-poster.webp', 'how-to-deposit-on-parity-arbitrage-from-binance-poster.webp', 'parity-arbitrage-why-now-founder-ceo-jd-osorio-poster.webp']),
+             fan=['what-is-a-prediction-market-explained-phone.webp', 'how-to-deposit-on-parity-arbitrage-from-binance-poster.webp', 'parity-arbitrage-why-now-founder-ceo-jd-osorio-poster.webp']),
 }
 # the dashboard's small pictures (python3 tools/parity/covers.py small): 400 wide covers for the rows, 171 wide phone screens for the two doors
 THUMBS = {k: f'dash-{s}-400.webp' for k, s in SLUG.items()}
@@ -121,14 +118,14 @@ ART['hub'].update(url='mtgtribe.com/parity/videos', og_file='og-parity-videos.jp
 # the downloads page's social preview (downloads.py; drawn by `tools/parity/covers.py watch downloads`)
 ART['downloads'] = dict(eye='DOWNLOADS &middot; 10 VIDEOS', og=['Download', 'The <span class="g">Parity</span>', '<span class="g">Videos</span>'], os=76, subtop=372,
                         sub='Every tutorial and explainer in full HD. One tap saves it to your phone.',
-                        fan=['parity-arbitrage-2fa-setup-tutorial-poster.webp', 'is-parity-arbitrage-crypto-trading-poster.webp', 'how-to-start-parity-arbitrage-first-week-poster.webp'],
+                        fan=['parity-arbitrage-2fa-setup-tutorial-poster.webp', 'what-is-a-prediction-market-explained-phone.webp', 'how-to-start-parity-arbitrage-first-week-poster.webp'],
                         url='mtgtribe.com/parity/downloads', og_file='og-parity-downloads.jpg')
 
 # The titles of the videos on the dashboard (dash.py: its sections, order and one line per video) and on the downloads page (downloads.py).
 CARD = {
  'explainer': ('Parity Arbitrage Explained', "Parity's own explainer: one event, two prices, and the gap Parity's technology looks for.", "Parity's Own Video"),
  'predict': ('What Is A Prediction Market?', 'YES or NO on real questions, priced between $0 and $1.00: the market Parity works in, explained simply.', 'Explainer'),
- 'diff': ('Is Parity Crypto Trading?', "No. Crypto trading guesses where a price goes; Parity measures a price gap that's already there.", 'Explainer'),
+ 'diff': ('Is This Crypto Trading?', "No. Crypto trading guesses where a price goes; Parity measures a price gap that's already there.", 'Explainer'),
  'game': ('Everybody Sees The Game', "Parity's own story in one basketball shot: the opportunity is the gap between the prices, not the score.", 'Explainer'),
  'whynow': ('Why Now: Meet The Founder', 'JD Osorio, founder and CEO, the story so far, and why prediction markets are booming in 2026.', 'Explainer'),
  'week': ('Your First Week With Parity', 'From your invitation to your first results: the steps, the 7 PM cutoff, withdrawals and the 90-day hold.', 'Explainer'),
@@ -226,7 +223,7 @@ def write_all(B):
 
     def cover_img(k, sizes='(max-width:760px) 92vw, 720px', eager=True, alt=None):
         v = B.VIDEOS[k]
-        pat = v['cover'] if k == 'game' else B.COVER if k == 'explainer' else '/parity/img/' + ART[k]['cover'] + '-{}.webp'
+        pat = v['cover'] if 'cover' in v else B.COVER if k == 'explainer' else '/parity/img/' + ART[k]['cover'] + '-{}.webp'
         s = [pat.format(w) for w in (640, 768, 960, 1280)]
         return (f'<img src="{a(s[0])}" srcset="{a(s[0])} 640w, {a(s[1])} 768w, {a(s[2])} 960w, {a(s[3])} 1280w" sizes="{sizes}" width="1280" height="720" '
                 f'loading="{"eager" if eager else "lazy"}"{" fetchpriority=\"high\"" if eager else ""} decoding="async" alt="{esc(alt or B.VIDEOS[k]["name"])}">'), s[3]

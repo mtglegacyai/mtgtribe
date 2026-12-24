@@ -38,12 +38,12 @@ OG = 'og-parity-downloads.jpg'
 # per video, best first: hd is the 1080p file, sd the 720p file, share=True when the cut ends on mtgtribe.com/parity (made for sharing)
 DL = {
  'explainer': [dict(hd='parity-arbitrage-explained-1080p.mp4', sd='parity-arbitrage-explained.mp4')],                    # Parity's own video
- 'predict': [dict(hd='parity-what-is-a-prediction-market-mtg-9x16.mp4', sd='parity-what-is-a-prediction-market-mtg-9x16-720p.mp4', share=True),
-             dict(hd='what-is-a-prediction-market-parity-arbitrage-9x16-1080p.mp4', sd='what-is-a-prediction-market-parity-arbitrage-9x16.mp4')],
- # episodes 5 and 6: their share cuts (his address) are kept privately on R2 (prenet-media/parity-explainers/), not in parity/media/ yet.
- # Until they are added under these names, the page cut is downloaded.
- 'diff': [dict(hd='is-parity-arbitrage-crypto-trading-mtg-9x16-1080p.mp4', sd='is-parity-arbitrage-crypto-trading-mtg-9x16.mp4', share=True),
-          dict(hd='is-parity-arbitrage-crypto-trading-9x16-1080p.mp4', sd='is-parity-arbitrage-crypto-trading-9x16.mp4')],
+ # the remakes of 24 Dec 2026 (16:9): the share cut ends on mtgtribe.com/parity, the other one is the cut his page plays
+ 'predict': [dict(hd='what-is-a-prediction-market-explained-mtg-1080p.mp4', sd='what-is-a-prediction-market-explained-mtg.mp4', share=True),
+             dict(hd='what-is-a-prediction-market-explained-1080p.mp4', sd='what-is-a-prediction-market-explained.mp4')],
+ 'diff': [dict(hd='is-parity-arbitrage-crypto-trading-explained-mtg-1080p.mp4', sd='is-parity-arbitrage-crypto-trading-explained-mtg.mp4', share=True),
+          dict(hd='is-parity-arbitrage-crypto-trading-explained-1080p.mp4', sd='is-parity-arbitrage-crypto-trading-explained.mp4')],
+ # episode 6 (the first week): its share cut (his address) is kept privately on R2 (prenet-media/parity-explainers/), not in parity/media/ yet.
  'game': [dict(hd='parity-everybody-sees-the-game-leo-9x16-1080p.mp4', sd='parity-everybody-sees-the-game-leo-9x16.mp4', share=True),
           dict(hd='parity-arbitrage-everybody-sees-the-game-9x16-1080p.mp4', sd='parity-arbitrage-everybody-sees-the-game-9x16.mp4')],
  'whynow': [dict(hd='parity-arbitrage-why-now-founder-ceo-jd-osorio-9x16-1080p.mp4', sd='parity-arbitrage-why-now-founder-ceo-jd-osorio-9x16.mp4')],   # one cut only

@@ -104,6 +104,8 @@ function metric(s) {
   if (s.cost) { const b = coinPx('BTC'); return { l: 'All-in cost per BTC', v: s.cost / b, h: '$' + s.cost.toLocaleString('en-US') + ' (' + Math.round((s.cost / b - 1) * 100) + '% above BTC)' }; }
   if (s.hi52 && !s.ipo) { const v = (price(s) / s.hi52 - 1) * 100; return { l: 'Vs 52-week high', v, h: sign(v) + '%' }; }
   if (s.ipo) { const v = (price(s) / s.ipo - 1) * 100; return { l: 'Vs IPO price', v, h: sign(v) + '%' }; }
+  /* lastQ: the latest period and its result, where it differs from the 12 month flag */
+  if (s.lastQ) return { l: s.lastQ[0], v: s.lastQ[1] === 'Profitable' ? 1 : -1, h: s.lastQ[1] };
   if (s.flags.includes('profit')) return { l: 'Q3 2026', v: 1, h: 'Profitable' };
   if (s.flags.includes('loss')) return { l: 'Q3 2026', v: -1, h: 'Loss-making' };
   return { l: 'Key number', v: null, h: 'n/a' };

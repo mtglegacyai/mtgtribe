@@ -1,9 +1,15 @@
-# Series plan: "Inside The Gap" (24 Dec 2026, waiting for MTG's go-ahead)
+# Series plan: "Inside The Gap" (24 Dec 2026)
 
-MTG, after the code-only sample (`code01/`): "Plan the series". Eight short explainers in the hero video's style. Planned, nothing made yet.
+MTG, after the code-only sample (`code01/`): "Plan the series". Eight short explainers in the hero video's style.
 
-**Every episode:** 90 seconds to 2 minutes. Coded pictures only (0 credits), Leo's voice (our proposal; MTG has not confirmed it), one Leo request per
-episode, spoken at his usual pace. Explainer 1's music, kept low under the voice. No Papi: he stays in his own series. Small living people act the
+**Episode 1 is made** (24 Dec 2026, `gap01/`, 2:07, 0 credits), waiting for MTG's review; not on the website yet.
+
+**Every episode:** 90 seconds to 2 minutes. Coded pictures only, **no HeyGen at all, no credits**
+(MTG, 24 Dec 2026: "use the same voice you used to make the sample ... Do not touch Heygen credits at all"): the voice is Parity's narrator himself,
+whole sentences cut from the hero video (Parity gave MTG its blessing). He only has the sentences in that video, so an episode is planned around the
+ones that fit it, and pictures, headlines and music tell the rest: 3 has "can disappear in milliseconds", 4 "settlement conditions", 5 "even minor
+execution delays ...", 6 "transaction costs, available liquidity", 7 his whole passage on Parity's architecture. Episode 8 has almost no sentence of his: it
+is a silent, music-led film or waits until Parity gives new recordings. Explainer 1's music, kept low under the voice. No Papi: he stays in his own series. Small living people act the
 idea out, never dots. "Platform A and B", never logos. No rates, returns or income promises. Close: "Learn first, then decide."
 **Cuts from the same take:** 16:9 for his page (no address, "tap any gold Join button"; client copies play it too), 16:9 for YouTube, 9:16 for Reels,
 Shorts, Facebook, Pinterest and Telegram, 4:5 for WhatsApp status (these end on mtgtribe.com/parity). Never TikTok. Posting pack for each.
@@ -23,5 +29,4 @@ Shorts, Facebook, Pinterest and Telegram, 4:5 for WhatsApp status (these end on 
 ship and cable history must be checked in a good source before the script. Episode 7 says what Parity says it is built to do, never results.
 Episode 2 covers the topic of "How Parity Finds The Gap", which MTG took off the website: it is a new film, never that one again.
 
-**Pace proposed:** two a week, finished before the Panama Leaders Summit (22 Jan 2027). Leo: about 2 to 4 credits an episode (354 credits on 24 Dec 2026,
-new ones on 3 Jan 2027). Order can change after the first one's watch time.
+**Pace proposed:** two a week, finished before the Panama Leaders Summit (22 Jan 2027). Order can change after the first one's watch time.

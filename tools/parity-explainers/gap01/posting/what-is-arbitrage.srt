@@ -1,0 +1,115 @@
+1
+00:00:03,150 --> 00:00:04,500
+Here's a simple example.
+
+2
+00:00:09,440 --> 00:00:11,030
+something interesting appears.
+
+3
+00:00:36,070 --> 00:00:37,200
+Simple in theory,
+
+4
+00:00:38,300 --> 00:00:41,880
+In just two years, prediction markets have grown from a niche
+
+5
+00:00:41,900 --> 00:00:45,220
+corner of finance into one of the fastest growing markets in
+
+6
+00:00:45,240 --> 00:00:46,030
+the world.
+
+7
+00:00:46,660 --> 00:00:50,360
+Platforms like Polymarket and Kalshi now let people trade real
+
+8
+00:00:50,380 --> 00:00:53,960
+world events, from the economy and politics to sports and
+
+9
+00:00:53,980 --> 00:00:56,270
+digital assets around the clock.
+
+10
+00:00:56,540 --> 00:00:58,790
+Each one sets its own prices.
+
+11
+00:00:59,440 --> 00:01:02,460
+So the same event can be priced differently from one platform
+
+12
+00:01:02,480 --> 00:01:03,430
+to the next.
+
+13
+00:01:08,610 --> 00:01:12,240
+On one platform, a YES contract is priced at 41 cents.
+
+14
+00:01:12,810 --> 00:01:16,840
+On another, the matching NO contract is priced at 55 cents.
+
+15
+00:01:17,450 --> 00:01:19,660
+The combined cost is 96 cents.
+
+16
+00:01:20,370 --> 00:01:24,050
+If both positions are executed and settle consistently, one
+
+17
+00:01:24,070 --> 00:01:27,710
+contract pays a dollar, creating a potential 4 cent spread
+
+18
+00:01:27,730 --> 00:01:29,220
+before trading costs.
+
+19
+00:01:30,270 --> 00:01:33,000
+That's the idea behind Parity Arbitrage.
+
+20
+00:01:33,270 --> 00:01:35,460
+It doesn't try to predict what will happen.
+
+21
+00:01:35,650 --> 00:01:38,060
+It looks for the gap between the prices.
+
+22
+00:01:38,570 --> 00:01:40,880
+exceptionally complex in execution.
+
+23
+00:01:41,380 --> 00:01:45,230
+Every opportunity must be evaluated against transaction costs,
+
+24
+00:01:45,280 --> 00:01:46,450
+available liquidity,
+
+25
+00:01:46,720 --> 00:01:50,300
+settlement conditions and execution risk before capital is
+
+26
+00:01:50,320 --> 00:01:51,010
+deployed.
+
+27
+00:01:53,150 --> 00:01:56,670
+These pricing discrepancies can disappear in milliseconds.
+
+28
+00:01:58,810 --> 00:02:02,210
+Discover the technology, the methodology and the strategy
+
+29
+00:02:02,230 --> 00:02:04,100
+behind Parity Arbitrage.

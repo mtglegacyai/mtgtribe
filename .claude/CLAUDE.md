@@ -627,7 +627,11 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   using code only ... just as a sample, so that then I can decide"):** 58 s, 16:9, sent to him, not published; kit and findings in
   `tools/parity-explainers/code01/README.md`. The narrator is Parity's own recording, cut from the hero video (dry track, no music under it), so it can only say
   what he already said there; new words need a new voice decision from MTG. Never clone that narrator without Parity's permission.
-  Then "Plan the series": eight episodes, `tools/parity-explainers/SERIES-INSIDE-THE-GAP.md` (planned only; Leo's voice proposed, waiting for his go-ahead).
+  Then "Plan the series": eight episodes, `tools/parity-explainers/SERIES-INSIDE-THE-GAP.md` in Parity's narrator's own voice.
+  **Episode 1, "What Is Arbitrage?" (MTG, 24 Dec 2026: "Cook episode 1 with the exact same voice we use to do the sample. Parity gave me their blessings", then
+  "Do not use heygen for the voice ... Do not touch Heygen credits at all"):** 2:07, code only, 0 credits, the narrator's own sentences cut from the hero
+  video, the 1866 cotton and cable story told in pictures; four cuts (his page 16:9, YouTube 16:9, 9:16, WhatsApp 4:5), kit and posting pack in
+  `tools/parity-explainers/gap01/`. Sent to him, on no page yet. **This series never uses HeyGen: no cloned voice, no credits.**
 - **The play buttons have the Join button's ring (MTG, 24 Dec 2026: "the play buttons on the video thumbnails are just sitting there ... animate them ... so
   that they capture attention"):** he compared two versions on the preview and chose this one, "smooth and less intrusive": the button stays still, a gold
   ring grows out of it (`dkp`, the last block of parity.css), on every thumbnail and cover, big and small. The other one (the button tapping itself, with

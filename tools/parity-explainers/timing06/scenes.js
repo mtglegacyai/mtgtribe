@@ -70,9 +70,9 @@ function sceneC(t){const sn=q('send',31.1),mn=q('monday',31.9),af=q('afternoon',
   const u=P(t,sn-.1,1.0);if(u>0&&u<1){const z=ss(u);for(let i=0;i<4;i++){const v=cl(z*1.3-i*.1);at(lp(-4.5,-1.6,v),lp(1.1,1.9,v)+sin(v*PI)*.9,.8,()=>{if(v>0&&v<1){G.ry(t*5+i);coin(.2,{e:'#ffb83a',es:.4,s:'$'})}})}}})}
 
 /* ---------- D: closing time ---------- */
-function sceneD(t){const cl0=q('closing',40.3),sv=q('seven',42.5),pt=q('panama',43.6);
+function sceneD(t){const sv=q('seven',42.5),cl0=sv+.1,pt=q('panama',43.6);   // the door sign turns when the clock reaches seven, never before
  at(X.D,0,0,()=>{const f=P(t,cl0-.1,.6);shop(t,.0,{li:lp(.85,.3,P(t,cl0,1.2)),sg:()=>{G.rod([-.35,.3,0],[0,.62,-.05],.015,m('#d9e2e6'));G.rod([.35,.3,0],[0,.62,-.05],.015,m('#d9e2e6'));flip(f,[1.35,.62],['OPEN','#2fbf87','#06301f'],['CLOSED','#d9524a','#ffffff'],{es:.6})}});
-  at(1.35,0,.2,()=>baker({t,aR:t>cl0-.6&&t<cl0+.5?[.42,.9,-.1]:null,aL:t>sv-.2?[-.38,.85,.1]:null,head:[t<cl0+.4?.7:-.5,-.1]}),t<cl0+.5?1.1:-.1);
+  at(1.35,0,.2,()=>baker({t,aR:t>cl0-.6&&t<cl0+.5?[.42,.9,-.1]:null,aL:t>cl0+.55?[-.38,.85,.1]:null,head:[t<cl0+.4?.7:-.5,-.1]}),t<cl0+.5?1.1:-.1);
   /* the clock turns to seven */const h=lp(5.6,7,ss(P(t,q('bakery',39.6),sv-q('bakery',39.6)-.05)));at(-1.9,2.75,.5,()=>popIn(P(t,q('but',39.2)+.1,.5),()=>{G.s(.86+.05*pu(t,sv,.5));clk(1.3,Math.floor(h),(h%1)*60)}));
   at(-1.9,1.3,.8,()=>popIn(P(t,sv-.2,.45),()=>lb('7:00 PM',[2.5,.74],'#ffd27a','#2b1a05',{es:.5})));at(-1.9,.66,.9,()=>popIn(P(t,pt-.2,.45),()=>lb('PANAMA TIME',[2.5,.5],'#f4f7fb','#0d2542',{es:.45})))})}
 
@@ -88,7 +88,7 @@ function sceneE(t){const af=q('after',45.7),mv=q('normally',47.2),a=[q('posted',
 /* ---------- F: your own clock ---------- */
 const CTY=[['NIGERIA',1,0,'1 AM'],['SOUTH AFRICA',2,0,'2 AM'],['INDIA',5,30,'5:30 AM']];
 function sceneF(t){const sh=q('shows',58.3),ow=q('own',59.9);
- at(X.F,0,0,()=>{/* a laptop with the clock of this page */at(-2.35,0,.2,()=>{at(0,.55,0,()=>G.box(4.6,1.1,1.4,.08,m('#8a5a38')));at(0,1.14,0,()=>G.box(4.9,.1,1.6,.03,m(C.wood)));at(0,1.23,.35,()=>G.box(3.7,.08,1.0,.04,m('#c9d3d8',{r:.3,k:1})));at(0,2.42,-.12,()=>{G.rx(-.06);G.box(3.8,2.4,.09,.08,m('#10202e',{r:.3,k:.9}));at(0,0,.05,()=>G.quad(3.6,2.2,{tx:T('lp6',1080,660,(x,a,b)=>{x.fillStyle='#12353f';x.fillRect(0,0,a,b);txt(x,'Timing Is Everything',a/2,78,66,'#ffffff');[['PANAMA','#e7a93c'],['YOUR CLOCK','#4fb4cc']].forEach(([s,c],i)=>{x.fillStyle='#1d4a56';x.beginPath();x.roundRect(40+i*510,150,490,460,30);x.fill();txt(x,s,285+i*510,215,46,c)})}),un:1,ns:1,c:[1,1,1]}));at(-.85,-.32,.1,()=>clk(.62,7,0));at(.85,-.32,.1,()=>{const u=ss(P(t,sh-.5,1.5)),h=7+u*7;clk(.62*(1+.08*pu(t,ow,.5)),Math.floor(h),(h%1)*60)})})});
+ at(X.F,0,0,()=>{/* a laptop with the clock of this page */at(-2.35,0,.2,()=>{at(0,.55,0,()=>G.box(4.6,1.1,1.4,.08,m('#8a5a38')));at(0,1.14,0,()=>G.box(4.9,.1,1.6,.03,m(C.wood)));at(0,1.23,.35,()=>G.box(3.7,.08,1.0,.04,m('#c9d3d8',{r:.3,k:1})));at(0,2.42,-.12,()=>{G.rx(-.06);G.box(3.8,2.4,.09,.08,m('#10202e',{r:.3,k:.9}));at(0,0,.05,()=>G.quad(3.6,2.2,{tx:T('lp6',1080,660,(x,a,b)=>{x.fillStyle='#12353f';x.fillRect(0,0,a,b);txt(x,'Timing Is Everything',a/2,78,66,'#ffffff');[['PANAMA','#e7a93c'],['YOUR CLOCK','#4fb4cc']].forEach(([s,c],i)=>{x.fillStyle='#1d4a56';x.beginPath();x.roundRect(40+i*510,150,490,460,30);x.fill();txt(x,s,285+i*510,198,46,c)})}),un:1,ns:1,c:[1,1,1]}));at(-.85,-.34,.1,()=>clk(.56,7,0));at(.85,-.34,.1,()=>{const u=ss(P(t,sh-.5,1.5)),h=7+u*7;clk(.56*(1+.08*pu(t,ow,.5)),Math.floor(h),(h%1)*60)})})});
   CTY.forEach(([s,h,mn,l],i)=>at(1.35+i*1.95,2.75,-.3,()=>popIn(P(t,sh-.7+i*.22,.45),()=>{clk(.78,h,mn);at(0,-1.15,.05,()=>lb(s,[1.8,.44],'#f4f7fb','#0d2542',{es:.42}));at(0,-1.68,.05,()=>lb(l,[1.5,.48],'#ffd27a','#2b1a05',{es:.45}))})));
   at(3.3,4.05,-.3,()=>popIn(P(t,sh-.8,.4),()=>lb('7 PM IN PANAMA, THE NEXT MORNING HERE',[5.6,.56],'#1f5f73','#ffffff',{es:.3})));
   at(-5.75,0,.5,()=>man({...GIRL,t,face:'joy',head:[.6,-.05],aR:[.36,.72,.28]}),.5)})}

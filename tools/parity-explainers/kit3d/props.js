@@ -1,0 +1,31 @@
+/* Things the later films share: grass, paving, flags, tents, a wheel, a coaster, name plates. (what01 has its own copy of the first ones.) */
+'use strict';
+const q=w;
+const GIRL={i:1,co:'#2f97a6',sc:'#ffd27a',pt:'#22364f',sk:'#8f5b3a',hs:3,hair:'#1d1210'},DAD={i:0,co:'#c98a2c',sk:'#7a4a2e',hs:0,hair:'#17100c'},GRAN={i:4,co:'#a8574a',hs:1,hair:'#d9d5cf',sk:'#e0a27c'};
+/* ---------- the land: grass, hills, trees, a pink evening ---------- */
+const grass=()=>T('grass',512,512,(x,a)=>{x.fillStyle='#4a8a63';x.fillRect(0,0,a,a);for(let i=0;i<2600;i++){x.fillStyle=['#3f7c58','#549a6d','#5fa374','#447f5c'][i%4];const X0=rnd(i)*a,Y0=rnd(i+.5)*a;x.fillRect(X0,Y0,3,9+rnd(i+.2)*9)}});
+const slab=()=>T('slab',512,512,(x,a)=>{x.fillStyle='#a9b0ad';x.fillRect(0,0,a,a);for(let r=0;r<4;r++)for(let k=0;k<4;k++){x.fillStyle=['#c3c8c2','#b8bebb','#cdd0c9','#bcc4c2'][(r*3+k)%4];x.fillRect(k*128+3,r*128+3,122,122)}});
+function land(cx,t,o={}){const R=30;for(let i=Math.floor((cx-R)/10);i<=Math.ceil((cx+R)/10);i++)for(const z of[-24,-14,-4,6,16]){G.save();G.t(i*10,0,z);G.rx(-PI/2);G.quad(10.02,10.02,{tx:grass(),r:.95,k:.05});G.restore()}
+ for(let i=Math.floor((cx-R)/14);i<=Math.ceil((cx+R)/14);i++){const k=((i%60)+60)%60;at(i*14+rnd(k)*6,-3.4,-34-rnd(k+2)*8,()=>G.ball(10+rnd(k+5)*5,m(['#3a7560','#336a5c','#427f66'][k%3],{r:1,k:0,ns:1}),.55))}
+ if(!o.nt)for(let i=Math.floor((cx-R)/4.6);i<=Math.ceil((cx+R)/4.6);i++){const k=((i%80)+80)%80;at(i*4.6+rnd(k)*2.4,0,-13.5-rnd(k+7)*5,()=>{G.s(1.15);tree(k,t)})}}
+/* a strip of little flags */
+function flags(x0,x1,y,z,t,n=14){let p=null;const c=['#e7a93c','#3f9fb6','#f1e4c9','#d9695a','#2fbf87'];for(let i=0;i<=n;i++){const u=i/n,a=[lp(x0,x1,u),y-sin(u*PI)*.75,z];if(p){G.rod(p,a,.012,m('#f1e4c9',{ns:1}));const b=[(a[0]+p[0])/2,(a[1]+p[1])/2,z];at(b[0],b[1]-.02,z,()=>{G.rx(sin(t*2.3+i)*.22);G.flat('flag',[[-.2,0],[0,-.42],[.2,0]],.02,m(c[i%5],{r:.8}))})}p=a}}
+function pole(h0,c='#f1e4c9'){G.rod([0,0,0],[0,h0,0],.05,m(c));at(0,h0,0,()=>G.ball(.09,m(C.gold)))}
+function tent(c,s=1){G.s(s);for(let i=0;i<10;i++){const a=i/10*PI*2;G.save();G.ry(a);G.t(0,1.0,1.62);G.box(1.06,2.0,.06,.02,m(i%2?'#f1e4c9':c,{r:.9}));G.restore()}G.save();G.t(0,2.0,0);G.lathe('tent',[[1.95,0],[1.9,.06],[1.0,.62],[.4,1.05],[.06,1.45],[0,1.46]],m(c,{r:.9}),10);G.restore();at(0,3.45,0,()=>pole(.5))}
+const kid=(o,s=.8)=>{G.save();G.s(s);man(o);G.restore()};
+/* a bubble with words in it, to the right or left of a head */
+const say=(p,s,a=[1.5,.7],o={})=>popIn(p,()=>{lb(s,a,o.bg||'#f4f7fb',o.fg||'#0d2542',{es:.5,d:.12,fs:o.fs});at((o.l?.5:-.5)*a[0]*.62,-a[1]*.62,0,()=>G.ball(.09,m(o.bg||'#f4f7fb',{e:[1,1,1],es:.3})));at((o.l?.5:-.5)*a[0]*.8,-a[1]*.95,0,()=>G.ball(.055,m(o.bg||'#f4f7fb',{e:[1,1,1],es:.3})))});
+
+/* ---------- a fairground wheel ---------- */
+function wheel(t,R=6){const fr=m('#2c5b72',{r:.4,k:.6}),n=10;for(const s of[-1,1])G.rod([s*3.2,-R-1.2,-.4],[0,0,-.4],.14,fr);G.ring(R,.09,fr);G.ring(R*.62,.05,fr);G.save();G.rx(PI/2);G.cyl(.5,.8,m(C.gold,{e:C.gold,es:.3}),.15);G.restore();for(let i=0;i<n;i++){const a=t*.22+i/n*PI*2,x=cos(a)*R,y=sin(a)*R;G.rod([0,0,0],[x,y,0],.03,fr);const c=['#d9695a','#e7a93c','#3f9fb6','#f1e4c9','#2fbf87'][i%5];at(x,y-.55,.1,()=>{G.box(.95,.75,.75,.16,m(c,{e:c,es:.12}));at(0,.62,0,()=>G.box(1.05,.1,.85,.04,m('#f1e4c9')));at(0,.22,0,()=>G.ball(.2,m(SK[i%6])))});for(const u of[0,.5]){const b=a+u/n*PI*2;at(cos(b)*R,sin(b)*R,.1,()=>G.ball(.09,{c:'#ffe1a0',e:(i+(u?1:0))%2?'#7fe0f0':'#ffc25a',es:1.8,ns:1}))}}}
+/* ---------- a coaster: rails follow y=f(x) ---------- */
+function coaster(x0,x1,f,o={}){const c=m(o.c||'#d9695a',{r:.35,k:.7}),tie=m('#f1e4c9',{r:.7}),st=o.st||.5,W0=.36;let p=null;for(let x=x0;x<=x1+.001;x+=st){const y=f(x),a=[x,y,0];if(p){for(const s of[-1,1])G.rod([p[0],p[1],s*W0],[x,y,s*W0],.05,c);G.rod([p[0],p[1]-.2,0],[x,y-.2,0],.07,c)}G.rod([x,y-.04,-W0-.08],[x,y-.04,W0+.08],.03,tie);if(Math.round((x-x0)/st)%6==0&&y>.6){for(const s of[-1,1])G.rod([x,y-.2,0],[x,0,s*Math.min(1.4,.35+y*.18)],.06,tie)}p=a}}
+/* one car on it, nose to +x; who: what sits in it */
+function carOn(f,x,who,o={}){const d=.25,an=Math.atan2(f(x+d)-f(x-d),2*d);G.save();G.t(x,f(x)+.06,0);G.rz(an);const c=m(o.c||'#e7a93c',{r:.3,k:.9}),dk=m('#22364f',{r:.5});at(0,.36,0,()=>{G.box(1.7,.5,.95,.18,c);at(.72,.08,0,()=>G.ball(.42,c,.75,1.05));at(-.1,.27,0,()=>G.box(1.15,.12,.72,.05,dk));at(-.72,.45,0,()=>G.box(.2,.75,.8,.08,c));for(const s of[-1,1])at(1.02,.05,s*.24,()=>G.ball(.08,{c:'#fff3cf',e:'#ffe2a0',es:1.6}))});for(const u of[-.5,.5])for(const s of[-1,1])at(u,.1,s*.42,()=>{G.save();G.rx(PI/2);G.cyl(.13,.08,m('#16283a'),.1,14);G.restore()});if(who)at(-.2,.22,0,()=>who(an),PI/2);if(o.bar>.02)at(lp(.7,.16,o.bar),lp(.95,.72,o.bar),0,()=>{G.rod([0,0,-.42],[0,0,.42],.045,m('#d9e2e6',{r:.25,k:1}));for(const s of[-1,1])G.rod([0,0,s*.42],[-.3,-.25,s*.44],.04,m('#d9e2e6',{r:.25,k:1}))});G.restore();return an}
+/* a hard hat for the engineer, and what the engineer carries */
+const ENG={i:4,co:'#2f97a6',sk:'#e0a27c',hs:0,hair:'#4a2c18',sc:'#ffd27a',cap:'#f0b83c',pt:'#2a3f4a'},RID={i:2,co:'#d9695a',sk:'#8a5638',hs:2,hair:'#1d1210',sc:'#f1e4c9',pt:'#3a3040'};
+const rulT=n=>T('rul'+n,1024,128,(x,a,b)=>{x.fillStyle='#ffd27a';x.fillRect(0,0,a,b);x.strokeStyle='#5a3208';for(let i=0;i<=n*10;i++){const X=12+i*(a-24)/(n*10);x.lineWidth=i%10?3:6;x.beginPath();x.moveTo(X,0);x.lineTo(X,i%10?(i%5?30:44):62);x.stroke();if(i%10==0&&i&&i<n*10)txt(x,String(i/10),X,94,46,'#5a3208')}});
+const ruler=(l=1.2,h=.2,n=6)=>{G.box(l,h,.03,.01,m('#ffd27a'));for(const s of[0,1]){G.save();G.ry(s*PI);G.t(0,0,.018);G.quad(l,h,{tx:rulT(n),un:1,ns:1,c:[1,1,1]});G.restore()}};
+const board=(o={})=>{G.box(.44,.58,.04,.03,m(C.wood));at(0,-.02,.025,()=>G.box(.37,.48,.02,.01,m('#f7f1e2',{e:'#ffffff',es:.15})));at(0,.27,.04,()=>G.box(.16,.07,.05,.02,m('#9fb0b9',{r:.3,k:1})));for(let i=0;i<4;i++){at(.04,.12-i*.1,.037,()=>G.box(.2,.025,.01,0,m('#8fa0aa')));if((o.n??0)>i)at(-.12,.12-i*.1,.04,()=>G.box(.05,.05,.01,.01,m(C.grn,{e:C.grn,es:.5})))}};
+/* a card on a post that turns over: front, then back, at f 0..1 */
+const flip=(f,[a,b],A,Bk,o={})=>{const x=ss(cl(f))*PI,back=x>PI/2;G.save();G.rx(back?x-PI:x);lb(...(back?[Bk[0],[a,b],Bk[1],Bk[2]]:[A[0],[a,b],A[1],A[2]]),{d:.12,es:o.es??.35,fs:o.fs});G.restore()};

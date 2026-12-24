@@ -4,7 +4,7 @@ MTG: "much more beautiful, much more easier to navigate ... Much more easier to 
 explainer videos, and then the second section with the big title, will list the step-by-step tutorial videos ... simple to scan ... easy to navigate
 between the sections, between the videos, and up and down the dashboard itself."
 
-So: two sections with big titles, each with its own numbers (Explainers 1 to 7, Tutorials Step 1 to 3). At the top two doors, one per section, with what is inside
+So: two sections with big titles, each with its own numbers (Explainers 1 to 8, Tutorials Step 1 to 3). At the top two doors, one per section, with what is inside
 and how much of it this visitor has watched. Each section opens with its first video in the big laptop, the rest is a list the eye can run down: number, a
 small laptop with the cover, title, length. The whole row plays the video. The app's bottom bar (the main page's) holds both sections, so any place on the
 page is one tap from the other section. One column on every screen, like the rest of the Parity site. Progress stays in the visitor's browser only.
@@ -14,7 +14,7 @@ import json
 SECTIONS = [
  dict(id='explainers', name='Explainer Videos', door='Understand Parity', c='xp', unit='Explainer', tab='Explainers', icon='play',
       line='Understand Parity first. Watch them in order, or pick the one that answers your question.',
-      keys=['explainer', 'predict', 'diff', 'game', 'whynow', 'week', 'plan'], fan=['predict', 'week', 'plan']),
+      keys=['explainer', 'predict', 'arb', 'diff', 'game', 'whynow', 'week', 'plan'], fan=['predict', 'week', 'plan']),
  dict(id='tutorials', name='Step-By-Step Tutorials', nh='<span class="nw">Step-By-Step</span> Tutorials', door='Follow every tap', c='tu', unit='Step', tab='Tutorials', icon='steps',
       line="Already joined? Follow along on your own phone, one tap at a time, in MTG's voice.",
       keys=['twofa', 'deposit', 'proof'], fan=['twofa', 'deposit', 'proof']),
@@ -22,6 +22,7 @@ SECTIONS = [
 SHORT = {
  'explainer': "Same event, two prices, and the gap Parity's technology looks for.",
  'predict': 'YES or NO questions with a price',
+ 'arb': 'One street, two prices, and the gap',
  'diff': 'Guessing a price or measuring a gap',
  'game': 'One basketball shot, two prices',
  'whynow': 'JD Osorio and the story so far',

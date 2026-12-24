@@ -1,0 +1,3 @@
+// node clean.js OUT.jpg [E] [L]: the cover's street without its words (for the dashboard picture)
+const {chromium}=require('playwright'),path=require('path');(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:1920,height:1080}});await p.goto('file://'+path.join(__dirname,'stage/stage.html')+'?s=16x9&v=site');await p.waitForFunction(()=>window.READY===true,null,{timeout:60000});
+await p.evaluate(()=>{camAt=()=>({E:[0,3.0,15.2],L:[0,2.72,0],f:.52});world(1.0);$('hs').innerHTML='';$('hud').style.display='none';$('bar').style.display='none'});await p.screenshot({path:process.argv[2],type:'jpeg',quality:95});await b.close()})();

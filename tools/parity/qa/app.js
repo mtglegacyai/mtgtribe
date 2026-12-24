@@ -68,7 +68,7 @@ async function use(b) {
   /* watched: ticks, up next, step 1 done by itself */
   await p.evaluate(() => { localStorage.clear(); }); await p.goto(APP + '#/watch'); await p.reload(); await w(); await p.locator('#un-b').click(); await w(300);
   await p.evaluate(() => document.querySelector('#player video').dispatchEvent(new Event('ended', { bubbles: true }))); await w(700);
-  ok(/1 of 10/.test(await txt('#wcount')) && await txt('#un-k') === 'Up Next' && await p.evaluate(() => !!JSON.parse(localStorage['parity-app-steps']).learn), 'watched: 1 of 10, Up Next, step 1 ticked');
+  ok(/1 of \d+/.test(await txt('#wcount')) && await txt('#un-k') === 'Up Next' && await p.evaluate(() => !!JSON.parse(localStorage['parity-app-steps']).learn), 'watched: 1 of all, Up Next, step 1 ticked');
   /* links */
   const l = await p.evaluate(() => [...document.querySelectorAll('a[href^="https://parity.club"]')].filter(a => a.target !== '_blank' || (/ref=/.test(a.href) && !/sponsored/.test(a.rel))).length); ok(l === 0, 'Join and Log In open in a new tab, marked sponsored');
   const dead = await p.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href')).filter(x => x.startsWith('#/') ? !document.getElementById('s-' + x.slice(2)) : !document.getElementById(x.slice(1)))); ok(!dead.length, 'links to nowhere: ' + dead);

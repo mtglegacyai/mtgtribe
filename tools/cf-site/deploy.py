@@ -10,7 +10,7 @@
 
 The files are the repo's main branch (git ls-tree origin/main; CF_REF=origin/<branch> publishes a branch), so run `git fetch` first. After every /bw or /cbp
 build and its pull request, run `sync` for that site. The API token is the one saved on MTG's Default cloud environment."""
-import hashlib, json, subprocess, sys, urllib.parse, urllib.request
+import hashlib, json, os, subprocess, sys, urllib.parse, urllib.request
 from pathlib import Path
 
 API = 'https://api.cloudflare.com/client/v4'
@@ -74,7 +74,8 @@ def main():
         for k, sha in sorted(want.items()):
             data = blob(c['repo'], sha)
             if have.get(k) != hashlib.md5(data).hexdigest(): todo.append((k, data))
-        gone = [k for k in have if k not in want]
+        keep = tuple(x for x in os.environ.get('CF_KEEP', '').split(',') if x)   # private preview folders MTG still opens, e.g. parity-remakes/
+        gone = [k for k in have if k not in want and not (keep and k.startswith(keep))]
         print(f"{c['apex']}: {len(want)} files, {len(todo)} to upload, {len(gone)} to remove")
         if step == 'dry': return
         for k, data in todo:

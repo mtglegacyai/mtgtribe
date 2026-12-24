@@ -19,7 +19,7 @@ const T=(k,W0,H0,f)=>G.canvasTex(k,W0,H0,f);
 const txt=(x,s,X,Y,fs,col,o={})=>{x.font=`${o.w||800} ${fs}px ${o.f||F}`;x.textAlign=o.a||'center';x.textBaseline='middle';x.letterSpacing=(o.ls??-.02)*fs+'px';x.fillStyle=col;x.fillText(s,X,Y+fs*.04)};
 const sign=(s,bg,fg,o={})=>T(`sg|${s}|${bg}|${fg}|${o.w||1024}|${o.h||256}|${o.fs||''}|${o.s2||''}`,o.w||1024,o.h||256,(x,a,b)=>{x.fillStyle=bg;x.fillRect(0,0,a,b);let fs=o.fs||b*.6;x.font=`800 ${fs}px ${F}`;const q=x.measureText(s).width;if(q>a*.9)fs*=a*.9/q;if(o.s2){txt(x,s,a/2,b*.28,o.fs||b*.26,o.c1||fg,{ls:.02});txt(x,o.s2,a/2,b*.66,o.f2||b*.52,fg)}else txt(x,s,a/2,b/2,fs,fg,{ls:o.ls??.01})});
 /* a face of a thing: a sign that sits just in front of a surface */
-const plate=(tx,w0,h0,d=.06,o={})=>{G.box(w0+.1,h0+.1,d,.05,m(o.rim||C.wood));G.save();G.t(0,0,d/2+.006);G.quad(w0,h0,{tx,r:.6,k:.15,e:o.e||[1,1,1],es:o.es??.35,ns:1,...o.q});G.restore()};
+const plate=(tx,w0,h0,d=.06,o={})=>{G.box(w0+.1,h0+.1,d,.05,m(o.rim||C.wood,o.ns?{ns:1}:{}));G.save();G.t(0,0,d/2+.006);G.quad(w0,h0,{tx,r:.6,k:.15,e:o.e||[1,1,1],es:o.es??.35,ns:1,...o.q});G.restore()};
 /* ---- people ---- */
 function ik(S,T0,a,b,pole){let d=V.sub(T0,S),l=V.ln(d);const mx=(a+b)*.995;if(l>mx){d=V.sc(d,mx/l);l=mx}const T1=V.add(S,d),n=V.nm(d),x=(a*a-b*b+l*l)/(2*l),h=Math.sqrt(Math.max(0,a*a-x*x)),p=V.nm(V.sub(pole,V.sc(n,V.dt(pole,n))));return[V.add(V.add(S,V.sc(n,x)),V.sc(p,h)),T1]}
 /* o: co jacket, sk skin, hair, hs hair style, walk phase, aL/aR hand places, hop, lean, head [turn, nod], face: joy | sad | wow, hold(handL,handR) */

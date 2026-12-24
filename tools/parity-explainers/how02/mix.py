@@ -11,8 +11,13 @@ def setup(va):
     W0=VO[va]['words']; END=VO[va]['end']; T=round((END+(1.6 if va=='site' else 2.6))*30)/30
 def w(k,a):
     c=[x for x in W0 if re.sub(r"[^a-z']",'',x[0].lower())==k]; b=min(c,key=lambda x:abs(x[1]-a)); assert abs(b[1]-a)<1.2,(k,a,b); return b[1]
-def blur(b):
-    from PIL import Image; f=sorted(glob.glob(b+'_?.jpg')); a=np.mean([np.asarray(Image.open(x),float) for x in f],0); Image.fromarray((a+.5).astype('uint8')).save(b+'.jpg',quality=96,subsampling=0); return len(f)
+def blur(b):   # the moments of one fast frame, averaged, then smeared sideways by the step between two of them so no ghosts show; what stands still (headline, labels) stays sharp
+    from PIL import Image; from scipy.ndimage import uniform_filter1d as uf,gaussian_filter as gf,maximum_filter as mx
+    f=sorted(glob.glob(b+'_?.jpg')); I=np.stack([np.asarray(Image.open(x),np.float32) for x in f]); a=I.mean(0); g=I[...,1][:,int(I.shape[1]*.35):int(I.shape[1]*.95):6]; g=g-g.mean((1,2),keepdims=True); n=g.shape[2]; L=0
+    p,q=g[0],g[-1]; R=range(0,min(n//2,420),2); e=[min(np.abs(p[:,d:]-q[:,:n-d]).mean(),np.abs(q[:,d:]-p[:,:n-d]).mean()) for d in R]; L=int(R[int(np.argmin(e))]/(len(f)-1)*1.25)
+    if L>2:
+        m=gf(np.clip((I.std(0).max(2)-2)/6,0,1),3)[...,None]; h=int(I.shape[1]*.2); tx=(I[:,:h].std(0).max(2)<7)&(I[:,:h].min(0).mean(2)>95); m[:h]*=(1-gf(mx(tx.astype('f4'),9),1.5))[...,None]; k=lambda x:uf(uf(x,L,axis=1),max(2,L//3),axis=1); s=k(a*m)/np.maximum(k(m),.02); m=np.clip(m*1.6,0,1); a=a*(1-m)+s*m
+    Image.fromarray((np.clip(a,0,255)+.5).astype('uint8')).save(b+'.jpg',quality=96,subsampling=0); return L
 if __name__=='__main__' and sys.argv[1]=='voice':
     W,va,D=os.path.abspath(sys.argv[2]),*sys.argv[3:5]; setup(va); ins=[];fc=[];bus={'v':[],'m':[],'f':[]}
     def add(b,p,at,g,ss=None,d=None,fi=0,fo=0):
@@ -78,6 +83,6 @@ elif __name__=='__main__' and sys.argv[1]=='srt':
 elif __name__=='__main__':
     W,va,F,O=os.path.abspath(sys.argv[2]),*sys.argv[3:6]; setup(va)
     todo=[f[:-6] for f in sorted(glob.glob(F+'/f*_0.jpg')) if not os.path.exists(f[:-6]+'.jpg')]
-    with ProcessPoolExecutor(4) as P: assert set(P.map(blur,todo))<={4}
+    with ProcessPoolExecutor(4) as P: list(P.map(blur,todo))
     n=len([1 for f in os.listdir(F) if '_' not in f]); assert n==round(T*30),(n,T*30)
     sp.run(['ffmpeg','-v','error','-y','-framerate','30','-i',F+'/f%05d.jpg','-i',f'{W}/mix-{va}.wav','-vf','scale=out_color_matrix=bt709:out_range=tv,noise=alls=2:allf=t,format=yuv420p','-c:v','libx264','-preset','medium','-crf','19','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','192k','-movflags','+faststart','-t',f'{T:.4f}',O],check=True); print(O,n,'frames')

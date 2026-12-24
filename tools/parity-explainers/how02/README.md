@@ -29,4 +29,10 @@ python3 sync.py OUT.mp4 site WORK                # voice in place to the millise
 ```
 
 What made it fast enough: fewer triangles on small things, and each thing lit only by the lamps that reach it. While the camera flies between places a frame
-is the average of four moments of the shutter.
+is the average of four moments of the shutter. `mix.py` smears them sideways by the step between two moments (no ghosts) and keeps the headline sharp; to render a fast frame again, delete its `_0` to `_3` files and its joined file.
+
+## Lessons from the finished film (24 Dec 2026)
+
+- Something that falls throws no shadow until it is near the ground (`ns`): the block "1" blacked out the person behind it for a third of a second.
+- Look at the joined film at 6 pictures a second through every fast travel and every drop; a sheet of single moments misses both.
+- The cover: `node cover.js OUT.jpg`.

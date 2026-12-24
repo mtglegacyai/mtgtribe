@@ -627,6 +627,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   using code only ... just as a sample, so that then I can decide"):** 58 s, 16:9, sent to him, not published; kit and findings in
   `tools/parity-explainers/code01/README.md`. The narrator is Parity's own recording, cut from the hero video (dry track, no music under it), so it can only say
   what he already said there; new words need a new voice decision from MTG. Never clone that narrator without Parity's permission.
+  Then "Plan the series": eight episodes, `tools/parity-explainers/SERIES-INSIDE-THE-GAP.md` (planned only; Leo's voice proposed, waiting for his go-ahead).
 - **The play buttons have the Join button's ring (MTG, 24 Dec 2026: "the play buttons on the video thumbnails are just sitting there ... animate them ... so
   that they capture attention"):** he compared two versions on the preview and chose this one, "smooth and less intrusive": the button stays still, a gold
   ring grows out of it (`dkp`, the last block of parity.css), on every thumbnail and cover, big and small. The other one (the button tapping itself, with

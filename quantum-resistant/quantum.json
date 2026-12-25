@@ -1105,7 +1105,7 @@
    "emission": "Each epoch pays 60% of the one before, 48 epochs",
    "burns": "None stated",
    "unlock": "None (all mined)",
-   "trades": "SafeTrade ($558 daily volume)",
+   "trades": "SafeTrade",
    "lift": [
     "Fixed max supply of about 21 million, with no premine",
     "Nothing to unlock: every coin was mined"
@@ -1511,7 +1511,7 @@
    "coin": "Qubitcoin (QTC, Superquantum)",
    "price": "$0.3520",
    "max_supply": "21M",
-   "why": "No signature scheme stated; $0 daily volume; QR Index 5 of 100. ATH $7.98 (8 Aug 2025), ATL $0.1999 (25 Sep 2026)"
+   "why": "No signature scheme stated; no trades seen on 20 to 21 Dec; QR Index 5 of 100. ATH $7.98 (8 Aug 2025), ATL $0.1999 (25 Sep 2026)"
   },
   {
    "coin": "BMIC",
@@ -1701,7 +1701,7 @@
    "max_supply": "21.18M",
    "started": "Jun 2026",
    "price": "$1.84, already above $1",
-   "catch": "$558 daily volume"
+   "catch": "Only $558 traded in a day when checked on 20 to 21 Dec"
   },
   {
    "coin": "Qbit (QBT)",

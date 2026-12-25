@@ -15,7 +15,7 @@ import datetime, html, json, math, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
 URL = 'https://mtgtribe.com/accumulation-radar/'
-CSS_V, JS_V, OG_V, P1_CSS_V = 3, 3, 1, 12
+CSS_V, JS_V, OG_V, P1_CSS_V = 3, 4, 1, 12
 ASOF = '22 Dec 2026'
 TODAY = datetime.date(2026, 12, 22)
 
@@ -130,10 +130,10 @@ def card(c):
     mx = s['max']
     sup = ('<div class="l">%s</div><div class="v msup">%s</div><div class="supbar" aria-hidden="true"><i style="width:%.0f%%"></i></div>' % ('Supply left after burns' if c.get('burnt') else 'Max supply', count(mx), min(100, s['circ'] / mx * 100)) if mx
            else '<div class="l">Max supply</div><div class="v"><span class="dn">No max supply</span></div>')
-    h.append('<div class="stats"><div class="stat"><div class="l">Market cap</div><div class="v mc">%s</div></div><div class="stat"><div class="l">Market cap at its peak price</div><div class="v mca">%s</div></div>'
+    h.append('<div class="stats"><div class="stat"><div class="l">Market cap</div><div class="v mc">%s</div></div><div class="stat"><div class="l">24h volume</div><div class="v vol">%s<small class="mu ext-s">%s</small></div></div><div class="stat full"><div class="l">Market cap at its peak price</div><div class="v mca">%s</div></div>'
              '<div class="stat ext"><div class="l">ATH - All-time high</div><div class="v ath">%s<small class="mu ext-s">%s</small></div></div><div class="stat ext"><div class="l">ATL - All-time low</div><div class="v atl">%s<small class="mu ext-s">%s</small></div></div>'
              '<div class="stat full">%s<small class="mu out">%s circulating%s</small></div></div>' % (
-                 usd(s['mc']), usd(k['p'] * s['circ']), usd(s['ath']), day(s['athD']), usd(s['atl']), day(s['atlD']), sup, count(s['circ']), ' (%d%% of %s)' % (round(s['circ'] / mx * 100), 'what is left' if c.get('burnt') else 'max supply') if mx else ' today'))
+                 usd(s['mc']), usd(s['vol']), ASOF, usd(k['p'] * s['circ']), usd(s['ath']), day(s['athD']), usd(s['atl']), day(s['atlD']), sup, count(s['circ']), ' (%d%% of %s)' % (round(s['circ'] / mx * 100), 'what is left' if c.get('burnt') else 'max supply') if mx else ' today'))
     t = k['p'] * 10 * s['circ']
     h.append('<p class="vs">10x past its peak would be <b>%s</b> a coin and a market cap of <b>%s</b>: %s.</p>' % (usd(k['p'] * 10), usd(t), fits(c, t)))
     u = c.get('next_unlock')
@@ -220,7 +220,7 @@ def build():
         assert c['group'] in GROUPS, (sym, c['group'])
         g = lambda k: r.get('price_change_percentage_%s_in_currency' % k)
         c.update(id=cid, page=c.get('page', cid), bn=bn, maxc=mx, snap=dict(
-            p=r['current_price'], mc=r['market_cap'], circ=r['circulating_supply'], tot=r['total_supply'], max=r['total_supply'] if c.get('burnt') else r['max_supply'], rank=r['market_cap_rank'],
+            p=r['current_price'], mc=r['market_cap'], vol=r['total_volume'], circ=r['circulating_supply'], tot=r['total_supply'], max=r['total_supply'] if c.get('burnt') else r['max_supply'], rank=r['market_cap_rank'],
             ath=r['ath'], athD=r['ath_date'][:10], atl=r['atl'], atlD=r['atl_date'][:10], d1=g('24h'), d7=g('7d'), d30=g('30d'), d365=g('1y')))
         c['pk'] = c.get('peak') or {'p': r['ath'], 'd': r['ath_date'][:10]}
         u = c.get('next_unlock')
@@ -324,7 +324,7 @@ def build():
 </section>
 
 <section id="coins">
- <div class="sh"><h2>The {n} coins</h2><p>Live price and chart, the way back to the peak, supply, and what to watch out for. Touch a chart to read the price on any day. Open a card for its tokenomics, what it earns, its strengths and its risks.</p></div>
+ <div class="sh"><h2>The {n} coins</h2><p>Live price, 24h volume and chart, the way back to the peak, supply, and what to watch out for. Touch a chart to read the price on any day. Open a card for its tokenomics, what it earns, its strengths and its risks.</p></div>
  <div class="filters" id="filters" role="group" aria-label="Show coins by type" hidden>{btn('g', 'all', 'All %d' % n, True)}{''.join(btn('g', g, g) for g in groups)}<span class="hint" id="fcount" role="status"></span></div>
  <div class="tools" id="ctools" hidden>
   <label>Sort by <select id="sort"><option value="list">My order</option><option value="near">Closest to its peak</option><option value="far">Furthest from its peak</option><option value="cap">Biggest market cap</option><option value="d1">Best 24 hours</option><option value="d30">Best 30 days</option><option value="d365">Best 1 year</option></select></label>

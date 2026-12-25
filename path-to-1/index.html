@@ -25,9 +25,9 @@
 <link rel="preconnect" href="https://api.coingecko.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/path-to-1/p1.css?v=12">
+<link rel="stylesheet" href="/path-to-1/p1.css?v=13">
 <script>if(location.protocol==='http:'&&location.hostname==='mtgtribe.com')location.replace('https:'+location.href.slice(5));</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mtgtribe.com/path-to-1/#webpage","url":"https://mtgtribe.com/path-to-1/","name":"Path to $1 Radar","description":"Live dashboard of newer crypto coins under $0.10 and what it would take for each to reach $1.","inLanguage":"en-ZA","datePublished":"2026-12-13","dateModified":"2026-12-19","about":"Coin tokenomics: max supply, circulating supply, buybacks, burns, inflation and unlocks","author":{"@type":"Person","name":"MTG","url":"https://musathegiant.com/"},"isPartOf":{"@type":"WebSite","name":"MTG TRIBE","url":"https://mtgtribe.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MTG TRIBE","item":"https://mtgtribe.com/"},{"@type":"ListItem","position":2,"name":"Path to $1 Radar","item":"https://mtgtribe.com/path-to-1/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://mtgtribe.com/path-to-1/#webpage","url":"https://mtgtribe.com/path-to-1/","name":"Path to $1 Radar","description":"Live dashboard of newer crypto coins under $0.10 and what it would take for each to reach $1.","inLanguage":"en-ZA","datePublished":"2026-12-13","dateModified":"2026-12-25","about":"Coin tokenomics: max supply, circulating supply, buybacks, burns, inflation and unlocks","author":{"@type":"Person","name":"MTG","url":"https://musathegiant.com/"},"isPartOf":{"@type":"WebSite","name":"MTG TRIBE","url":"https://mtgtribe.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MTG TRIBE","item":"https://mtgtribe.com/"},{"@type":"ListItem","position":2,"name":"Path to $1 Radar","item":"https://mtgtribe.com/path-to-1/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the dashboard</a>
@@ -60,7 +60,7 @@
 </section>
 
 <section id="coins">
- <div class="sh"><h2>The 12 coins</h2><p>Live price, how big the coin would be at $1, what could lift it and what could hold it back.</p></div>
+ <div class="sh"><h2>The 12 coins</h2><p>Live price and 24h volume, how big the coin would be at $1, what could lift it and what could hold it back.</p></div>
  <div class="cards" id="cards"></div>
 </section>
 
@@ -78,7 +78,7 @@
 <section id="out" class="panel">
  <div class="ph"><h2>Ruled out</h2><span class="hint">Mostly under 10 cents too, but no max supply, a very large supply, a TGE before the April 2024 halving or a security incident. Tap Tokenomics on any row for the details</span></div>
  <button type="button" class="tall" id="tall" aria-pressed="false">Open all tokenomics</button>
- <div class="tw"><table class="tbl" id="outtbl"><thead><tr><th scope="col">Coin</th><th scope="col">Price</th><th scope="col">Max supply</th><th scope="col">FDV at $1</th><th scope="col">Needs</th></tr></thead><tbody></tbody></table></div>
+ <div class="tw"><table class="tbl" id="outtbl"><thead><tr><th scope="col">Coin</th><th scope="col">Price</th><th scope="col">24h volume</th><th scope="col">Max supply</th><th scope="col">FDV at $1</th><th scope="col">Needs</th></tr></thead><tbody></tbody></table></div>
 </section>
 
 <section id="math" class="panel math">
@@ -95,7 +95,7 @@
 
 <section id="read" class="read">
  <h2>Please read.</h2>
- <p>This dashboard is research and education, not financial advice. Nobody can promise that any coin reaches $1, and small coins can fall a long way fast. The research facts were checked between 13 and 19 December 2026, and the tokenomics on 19 December 2026 from CoinGecko, Tokenomist, DefiLlama and each project's own docs. Live prices come from CoinGecko and can be late or wrong. The stored tokenomics are published as <a href="/path-to-1/tokenomics.json">open data</a>. Only ever use money you can afford to lose, and check each project yourself.</p>
+ <p>This dashboard is research and education, not financial advice. Nobody can promise that any coin reaches $1, and small coins can fall a long way fast. The research facts were checked between 13 and 19 December 2026, and the tokenomics on 19 December 2026 from CoinGecko, Tokenomist, DefiLlama and each project's own docs. Live prices and 24h volume come from CoinGecko and can be late or wrong. 24h volume is the value of all trades in the last 24 hours, on the exchanges CoinGecko tracks. The stored tokenomics are published as <a href="/path-to-1/tokenomics.json">open data</a>. Only ever use money you can afford to lose, and check each project yourself.</p>
 </section>
 
 </main>
@@ -107,7 +107,7 @@
  <p class="src">Prices: <a href="https://www.coingecko.com/" rel="nofollow">CoinGecko</a></p>
 </footer>
 
-<script src="/path-to-1/p1.js?v=23"></script>
+<script src="/path-to-1/p1.js?v=26"></script>
 <script src="/assets/tribe/bottom-nav.js?v=1" defer></script>
 </body>
 </html>

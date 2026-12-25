@@ -676,12 +676,12 @@ var v=$('#bgv'),ctl=$('#bgctl'),hero=$('#hero');
   var el=$('#tick');if(!el||!w.fetch)return;
   function fmt(n,cur){return new Intl.NumberFormat(cur==='zar'?'en-ZA':'en-US',{style:'currency',currency:cur.toUpperCase(),maximumFractionDigits:0}).format(n)}
   function load(){
-    fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd,zar&include_24hr_change=true',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd,zar&include_24hr_change=true&include_24hr_vol=true',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
       var b=j&&j.bitcoin;if(!b||!b.usd)throw 0;
       var ch=b.usd_24h_change||0,up=ch>=0;
       $('#tk-p').textContent='BTC '+fmt(b.usd,'usd');
       var c=$('#tk-c');c.className=up?'up':'dn';c.textContent=(up?'▲ ':'▼ ')+Math.abs(ch).toFixed(2)+'% 24h';
-      var t=new Date();$('#tk-s').textContent=(b.zar?fmt(b.zar,'zar')+' · ':'')+'CoinGecko '+('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2);
+      var t=new Date();$('#tk-s').textContent=(b.zar?fmt(b.zar,'zar')+' · ':'')+(b.usd_24h_vol>0?'24h vol $'+(b.usd_24h_vol/1e9).toFixed(1)+'B · ':'')+'CoinGecko '+('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2);
       el.classList.add('ok');
     }).catch(function(){el.classList.remove('ok')});
   }

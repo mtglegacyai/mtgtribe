@@ -41,6 +41,7 @@ function money(n,c){
   var dp=n>=100?0:n>=1?2:4;
   return new Intl.NumberFormat(c==='zar'?'en-ZA':'en-US',{style:'currency',currency:c.toUpperCase(),minimumFractionDigits:dp,maximumFractionDigits:dp}).format(n);
 }
+function big(n,c){var u=n>=1e12?[1e12,'T',2]:n>=1e9?[1e9,'B',1]:n>=1e6?[1e6,'M',1]:[1,'',0];return (c==='zar'?'R':'$')+(u[1]?(n/u[0]).toFixed(u[2])+u[1]:Math.round(n).toLocaleString('en-US'))}
 var stock=null;
 /* CNTN tile: built once and never redrawn, so switching USD and ZAR does not reload it */
 function stockTile(){
@@ -65,7 +66,7 @@ function tiles(){
   if(!stock){stock=stockTile();grid.appendChild(stock)}
   COINS.forEach(function(c){
     var el=d.createElement('div');el.className='coin sk';el.id='coin-'+c[0];
-    el.innerHTML='<span class="sym" aria-hidden="true">'+c[3]+'</span><span class="nm">'+c[1]+'<small>'+c[2]+'</small></span><span class="ch">+0.00%</span><span class="px">$00,000</span>'+
+    el.innerHTML='<span class="sym" aria-hidden="true">'+c[3]+'</span><span class="nm">'+c[1]+'<small>'+c[2]+'</small></span><span class="ch">+0.00%</span><span class="px">$00,000</span><span class="vl"></span>'+
       '<svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none" role="img" aria-label="'+c[1]+' price over the last 7 days"></svg><span class="r7"><span class="lo"></span><span class="hi"></span></span><span class="tip" aria-hidden="true"></span>';
     grid.insertBefore(el,stock);
   });
@@ -74,6 +75,7 @@ function draw(el,c,data){
   el.classList.remove('sk');
   var p=data.current_price,ch=data.price_change_percentage_24h||0,up=ch>=0;
   $('.px',el).textContent=money(p,cur);
+  $('.vl',el).innerHTML=data.total_volume>0?'<small>24h volume</small>'+big(data.total_volume,cur):'';
   var chEl=$('.ch',el);chEl.className='ch '+(up?'up':'dn');chEl.textContent=(up?'▲ ':'▼ ')+Math.abs(ch).toFixed(2)+'%';
   chEl.setAttribute('aria-label',(up?'up ':'down ')+Math.abs(ch).toFixed(2)+' percent in 24 hours');
   var pts=(data.sparkline_in_7d&&data.sparkline_in_7d.price)||[];var svg=$('svg.spark',el);
@@ -98,7 +100,7 @@ function draw(el,c,data){
 function stamp(t,cached){var dt=new Date(t);$('#m-time').textContent=(cached?'Updated ':'Live · ')+('0'+dt.getHours()).slice(-2)+':'+('0'+dt.getMinutes()).slice(-2)}
 function render(list,t,cached){
   var byId={};list.forEach(function(x){byId[x.id]=x});
-  COINS.forEach(function(c){var el=$('#coin-'+c[0]);if(byId[c[0]])draw(el,c,byId[c[0]]);else{el.classList.remove('sk');$('.px',el).textContent='Not available';$('.ch',el).textContent=''}});
+  COINS.forEach(function(c){var el=$('#coin-'+c[0]);if(byId[c[0]])draw(el,c,byId[c[0]]);else{el.classList.remove('sk');$('.px',el).textContent='Not available';$('.ch',el).textContent='';$('.vl',el).textContent=''}});
   stamp(t,cached);$('#m-err').classList.remove('on');
 }
 function loadMarket(force){

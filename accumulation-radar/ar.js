@@ -51,7 +51,7 @@ function take(rows) {
  const L = {}; rows.forEach((r) => { L[r.id] = r; });
  C.forEach((c) => {
   const r = L[c.id]; if (!r || !(r.current_price > 0) || String(r.symbol).toUpperCase() !== c.sym) return;
-  c.live = true; c.p = r.current_price; c.mc = r.market_cap || c.mc; c.circ = r.circulating_supply || c.circ; c.tot = r.total_supply || c.tot; if (c.burnt) c.max = c.tot;
+  c.live = true; c.p = r.current_price; c.mc = r.market_cap || c.mc; if (r.total_volume > 0) c.vol = r.total_volume; c.circ = r.circulating_supply || c.circ; c.tot = r.total_supply || c.tot; if (c.burnt) c.max = c.tot;
   c.rank = r.market_cap_rank; c.ath = r.ath || c.ath; c.athD = r.ath_date || c.athD; c.atl = r.atl || c.atl; c.atlD = r.atl_date || c.atlD; c.img = r.image;
   const g = (k) => r['price_change_percentage_' + k + '_in_currency'];
   c.d1 = g('24h'); c.d7 = g('7d'); c.d30 = g('30d'); c.d365 = g('1y');
@@ -79,6 +79,7 @@ function paintCard(c) {
  set($('.c1', h), pct(c.d1) + ' 24h'); set($('.c7', h), pct(c.d7) + ' 7d'); $('.chips', h).hidden = false;
  if (c.rank) { const r = $('.rank', h); r.hidden = false; r.textContent = '#' + c.rank; }
  set($('.need', h), x <= 1.0005 ? '<div class="n">ATH</div><p><b>At its all-time high</b> right now.</p>' : '<div class="n">' + xf(x) + 'x</div><p>The price would need to grow about <b>' + xf(x) + ' times</b> to get back to its peak of <b>' + usd(k.p) + '</b>.</p>');
+ if (c.vol) set($('.vol', h), usd(c.vol)); // CoinGecko only: when the page runs on its backup source the dated or last live figure stays
  set($('.mc', h), usd(c.mc)); set($('.mca', h), usd(k.p * c.circ));
  const e = (hi) => { const v = hi ? c.ath : c.atl, dt = day(hi ? c.athD : c.atlD); return usd(v) + '<small class="mu ext-s">' + (hi ? (c.p < v ? far(c.p, v) + ' below it now' : 'New ATH today') : (c.p > v ? far(c.p, v) + ' above it now' : 'New ATL today')) + (dt ? ' · ' + dt : '') + '</small>'; };
  set($('.ath', h), e(1)); set($('.atl', h), e(0));

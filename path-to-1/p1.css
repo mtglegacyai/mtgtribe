@@ -119,6 +119,9 @@ main{max-width:1180px;margin:0 auto;padding:22px var(--gut) 10px;display:grid;ga
 .stat.full{grid-column:1/-1}
 .stat.ext{border:1.5px solid var(--gold)}
 .stat.ext .l{color:var(--hi)}
+/* 24h volume card: the green of a coin that is up, so it is easy to find (MTG, 25 Dec 2026) */
+.stat.volc{border:1.5px solid var(--up)}
+.stat.volc .l{color:var(--up)}
 .stat .ext-s{display:block;margin-top:2px;font-size:12px;font-weight:600}
 .warn{margin:0;padding:9px 12px;border-radius:12px;font-size:14px;font-weight:700;color:var(--ink);background:rgba(242,173,60,.1);border-left:3px solid var(--gold)}
 .blk h4{margin:0 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}

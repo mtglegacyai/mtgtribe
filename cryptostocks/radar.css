@@ -418,6 +418,8 @@ table.grid{border-collapse:collapse;width:100%;font-size:14.5px}
 .cn .t b{display:block;font-weight:800;color:var(--ink)}
 .cn .t small{color:var(--muted);font-size:12.5px}
 .cn .pr{text-align:right}
+.cn .vl{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--muted)}
+.cn .vl b{color:var(--ink)}
 .cn .gl{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:600px){.qb .btn,.dact .btn,.ds .gl .btn{flex:1 1 100%}}
 

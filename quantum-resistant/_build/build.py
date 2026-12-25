@@ -16,8 +16,8 @@ import data as D  # noqa: E402
 
 OUT = os.path.dirname(HERE)
 URL = 'https://mtgtribe.com/quantum-resistant/'
-CSS_V, JS_V, OG_V = 3, 3, 2
-P1_CSS_V = 12  # the page wears Path to $1 Radar's own stylesheet, so the two always look the same
+CSS_V, JS_V, OG_V = 4, 4, 2
+P1_CSS_V = 13  # the page wears Path to $1 Radar's own stylesheet, so the two always look the same
 
 # CoinGecko page name -> the id its price API uses, where the two differ
 API_ID = {'avalanche': 'avalanche-2', 'bnb': 'binancecoin', 'hedera': 'hedera-hashgraph', 'toncoin': 'the-open-network',
@@ -37,6 +37,18 @@ def live_attrs(page, syms, p):
     if not page or p is None:
         return ''
     return ' data-cg="%s" data-sym="%s" data-p="%s"' % (e(API_ID.get(page, page)), e('|'.join(syms)), repr(float(p)))
+
+
+def vol(sym, page, p=None, card=False, syms=None):
+    """24h volume: a dated figure that qr.js replaces with the live one, or the reason there is none"""
+    cid = API_ID.get(page, page) if page else D.VOL_ID.get(sym)
+    if sym in D.VOL_NOTE or cid not in D.VOL:
+        note = D.VOL_NOTE[sym]  # a KeyError here means a coin was added without a volume or a reason
+        return '<span class="vol"><small class="mu">%s</small></span>' % e(note)
+    v = D.VOL[cid]
+    txt = 'No recent trades' if v == 0 else 'under $1' if v < 1 else money(v)
+    return '<span class="vol" data-vcg="%s" data-vsym="%s"%s>%s<small class="mu ext-s">%s</small></span>' % (
+        e(cid), e('|'.join(syms or [sym])), ' data-vp="%r"' % float(p) if p else '', txt, D.VOL_DAY)
 
 
 def pill(kind, text):
@@ -173,6 +185,7 @@ def card(c):
     if p is not None:
         h.append(need(p))
     st = '<div class="stat"><div class="l">Market cap%s</div><div class="v mc">%s</div></div>' % (' (wrapper)' if wrap else '', m_(c['mcap'].replace(' (wrapper)', '')))
+    st += '<div class="stat volc"><div class="l">24h volume%s</div><div class="v">%s</div></div>' % (' (wrapper)' if wrap else '', vol(sym, c.get('live', c.get('cg')), p, syms=syms))
     if size and p is not None:
         if p >= 1:
             lab, val = ('Value of today\'s supply' if nomax else 'FDV today'), usd(size * p, 'fdv')
@@ -180,7 +193,7 @@ def card(c):
             lab, val = ("Market cap at $1 (today's supply)" if nomax else 'FDV at $1'), usd(size, 'at1')
     else:
         lab, val = 'FDV at $1', 'Not known'
-    st += '<div class="stat"><div class="l">%s</div><div class="v">%s</div></div>' % (e(lab), val)
+    st += '<div class="stat full"><div class="l">%s</div><div class="v">%s</div></div>' % (e(lab), val)
     st += ext_tile('ath', c['ath']) + ext_tile('atl', c['atl'])
     if cap:
         w = min(100, circ / cap * 100) if circ else 0
@@ -204,7 +217,7 @@ def card(c):
     t = [('Max supply', '<b class="dn">No max supply (unlimited supply)</b>' if c['maxs'].startswith('No maximum supply (') else e(c['maxs'])),
          ('Circulating supply', e(c['circ'])), ('Launch', e(c['launch'])), ('Inflation / emissions', e(c.get('emission') or D.NC)),
          ('Buyback and burn', burn_status(c)), ('Vesting and unlocks', e(c.get('unlock') or D.NC)),
-         ('Where it trades', e(c.get('trades', ''))), ('24h volume', m_(c.get('vol', '')))]
+         ('Where it trades', e(c.get('trades', '')))]
     if c.get('links'):
         t.append(('Official links', ', '.join('<a href="%s" rel="nofollow noopener" target="_blank">%s</a>' % (e(u), e(n)) for n, u in c['links'])))
     h.append('<div class="tok"><h4>Tokenomics</h4>%s<p class="tsrc">Checked %s. <a href="#read">Sources</a></p></div>' % (rows_dl(t), e(c.get('checked', '20 to 21 Dec 2026'))))
@@ -236,7 +249,11 @@ def name_cell(name, page):
     return '<b>%s</b>' % e(name)
 
 
-HEAD = '<div class="tw"><table class="tbl" id="%s"><thead><tr><th scope="col">Coin</th><th scope="col">Price</th><th scope="col">Max supply</th><th scope="col">FDV at $1</th><th scope="col">Needs</th></tr></thead><tbody>'
+HEAD = '<div class="tw"><table class="tbl" id="%s"><thead><tr><th scope="col">Coin</th><th scope="col">Price</th><th scope="col">24h volume</th><th scope="col">Max supply</th><th scope="col">FDV at $1</th><th scope="col">Needs</th></tr></thead><tbody>'
+
+
+def row_vol(page, name, p=None):
+    return vol(sym_of(name) or name, page, p)
 
 
 def coin_row(name, page, why, price, maxs, details=''):
@@ -264,8 +281,8 @@ def coin_row(name, page, why, price, maxs, details=''):
             tiles, rows_dl([('Max supply', e(maxs)), ('Supply and notes', e(details.split('||')[1])), ('Also', m_(extra))]))
     la = live_attrs(page, [sym_of(name)], p)
     nm = re.sub(r' \(([A-Z0-9]+)\)$', r' <span class="mu">\1</span>', e(name))
-    return '<tr%s><td data-l="Coin"><b>%s</b><small>%s</small>%s</td><td data-l="Price"><span><span class="lp">%s</span> <span class="lc"></span></span></td><td data-l="Max supply"><span>%s</span></td><td data-l="FDV at $1"><span>%s</span></td><td data-l="Needs">%s</td></tr>' % (
-        la, nm, e(why), det, m_(price), '<span class="dn">No max supply</span>' if maxs.lower().startswith('no maximum') else e(maxs), fdv, nd)
+    return '<tr%s><td data-l="Coin"><b>%s</b><small>%s</small>%s</td><td data-l="Price"><span><span class="lp">%s</span> <span class="lc"></span></span></td><td data-l="24h volume">%s</td><td data-l="Max supply"><span>%s</span></td><td data-l="FDV at $1"><span>%s</span></td><td data-l="Needs">%s</td></tr>' % (
+        la, nm, e(why), det, m_(price), 'QTC' in name and row_vol('qubitcoin-2', name, p) or row_vol(page, name, p), '<span class="dn">No max supply</span>' if maxs.lower().startswith('no maximum') else e(maxs), fdv, nd)
 
 
 def plan_table(rows, tid):
@@ -351,8 +368,17 @@ def build():
     verified = [c for c in D.DEFAULT if c['group'] == 'verified']
     own = [c for c in D.DEFAULT if c['group'] == 'own']
 
-    fit_rows = [(n, Raw(pill(k, s)), mx_, st, pr, catch) for n, k, s, mx_, st, pr, catch in D.FITS]
-    watch_rows = [(n, Raw(pill(k, s)), pr, mx_) for n, k, s, pr, mx_ in D.WATCH]
+    pg_of = {c['sym']: c for c in D.DEFAULT + D.OPTIN}
+    pg_row = {sym_of(r[0]): r[1] for r in D.TESTNET + D.ROADMAP_BIG + D.ROADMAP_SMALL}
+
+    def vol_of(n):
+        s = sym_of(n)
+        c = pg_of.get(s)
+        return vol(s, c.get('live', c.get('cg')), c.get('p'), syms=[s] + [c[k] for k in ('api_sym', 'livesym') if c.get(k)]) if c else vol(s or n, pg_row.get(s))
+
+    out_rows = [(n, why, Raw(vol_of(n))) for n, why in D.RULED_OUT]
+    fit_rows = [(n, Raw(pill(k, s)), mx_, st, pr, Raw(vol_of(n)), catch) for n, k, s, mx_, st, pr, catch in D.FITS]
+    watch_rows = [(n, Raw(pill(k, s)), pr, Raw(vol_of(n)), mx_) for n, k, s, pr, mx_ in D.WATCH]
 
     nc = ''.join('<li><b>%s:</b> %s</li>' % (e(a), e(b)) for a, b in D.NOT_CONFIRMED)
     src = ''.join('<li><b>%s:</b> %s</li>' % (e(g), ', '.join('<a href="%s" rel="nofollow noopener" target="_blank">%s</a>' % (e(u), e(t)) for t, u in links)) for g, links in D.SOURCES)
@@ -367,7 +393,7 @@ def build():
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": URL + "#webpage", "url": URL, "name": "Quantum Resistant Coins Radar",
          "description": "Which cryptocurrencies are quantum resistant today, which are opt-in, and which only have a plan, with tokenomics for each.",
-         "inLanguage": "en-ZA", "datePublished": "2026-12-21", "dateModified": "2026-12-23",
+         "inLanguage": "en-ZA", "datePublished": "2026-12-21", "dateModified": "2026-12-25",
          "isPartOf": {"@type": "WebSite", "name": "MTG TRIBE", "url": "https://mtgtribe.com/"},
          "author": {"@type": "Person", "name": "MTG", "url": "https://musathegiant.com/"},
          "primaryImageOfPage": {"@type": "ImageObject", "url": "https://mtgtribe.com/assets/og/quantum-resistant.jpg", "width": 1200, "height": 630}},
@@ -446,7 +472,7 @@ def build():
 </section>
 
 <section id="coins">
- <div class="sh"><h2>The {n_live} coins</h2><p>Live price, what is really protected, how big the coin would be at $1, what could lift it and what could hold it back.</p></div>
+ <div class="sh"><h2>The {n_live} coins</h2><p>Live price and 24h volume, what is really protected, how big the coin would be at $1, what could lift it and what could hold it back.</p></div>
  <div class="filters" id="filters" role="group" aria-label="Choose which coins to show" hidden>
   <button type="button" data-f="default" aria-pressed="false">By default ({len(D.DEFAULT)})</button><button type="button" data-f="optin" aria-pressed="false">Opt-in or partial ({len(D.OPTIN)})</button><button type="button" data-f="all" aria-pressed="true">All {n_live}</button><button type="button" data-f="fixed" aria-pressed="false">Fixed max supply</button><button type="button" data-f="newer" aria-pressed="false">Newer coins</button><button type="button" data-f="fit" aria-pressed="false">Fits all three rules</button>
  </div>
@@ -496,7 +522,7 @@ def build():
  <h3 class="sub" id="claims">Claim not verified: no named algorithm, audit or tracker entry was found to back it</h3>
  {claims_table()}
  <h3 class="sub" id="notqr">Tagged or named "quantum", but not quantum resistant</h3>
- {simple_table(['Coin', 'Why it is ruled out'], D.RULED_OUT, 't-out')}
+ {simple_table(['Coin', 'Why it is ruled out', '24h volume'], out_rows, 't-out')}
  <h3 class="sub">Easy to mix up</h3>
  <ul class="plain">{notes}</ul>
 </section>
@@ -509,11 +535,11 @@ def build():
   <div class="rule"><b>3. No meme coins</b><span>Including coins that began as one</span></div>
  </div>
  <p class="lead2">Only <b>Quantus (QTC)</b> meets all three rules with verified, by default protection. Ten more meet the three rules with weaker, unverified or no protection yet.</p>
- {simple_table(['Coin', 'Quantum status', 'Max supply', 'Started', 'Price and distance to $1', 'The catch'], fit_rows, 't-fit')}
+ {simple_table(['Coin', 'Quantum status', 'Max supply', 'Started', 'Price and distance to $1', '24h volume', 'The catch'], fit_rows, 't-fit')}
  <h3 class="sub">Coins that miss one rule</h3>
  <ul class="plain">{fails}</ul>
  <h3 class="sub">The Path to $1 coins</h3>
- {simple_table(['Coin', 'Quantum status', 'Price', 'Max supply'], watch_rows, 't-watch')}
+ {simple_table(['Coin', 'Quantum status', 'Price', '24h volume', 'Max supply'], watch_rows, 't-watch')}
  <p class="note">Canton Coin is the only one of the twelve on <a href="/path-to-1/">Path to $1 Radar</a> with post-quantum signatures on mainnet, opt-in since 19 December 2026. Live prices for these twelve are on that page.</p>
 </section>
 

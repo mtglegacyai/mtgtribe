@@ -42,17 +42,30 @@ function paintMoney() {
   if (x._t === undefined) x._t = x.textContent;
   x.textContent = S.ccy === 'ZAR' && S.zar ? money(+x.dataset.usd) : (x._live ? money(+x.dataset.usd) : x._t);
  });
+ paintVols();
 }
 function setUsd(box, v) { if (!box) return; box.innerHTML = usd(v); box.firstChild._live = true; }
 
 /* ---------- live figures ---------- */
-const holders = $$('[data-cg]');
-const ids = [...new Set(holders.map((h) => h.dataset.cg).concat('ripple', 'solana', 'bitcoin'))];
+const holders = $$('[data-cg]'), vols = $$('[data-vcg]');
+const ids = [...new Set(holders.map((h) => h.dataset.cg).concat(vols.map((v) => v.dataset.vcg), 'ripple', 'solana', 'bitcoin'))];
 function ok(h, row) {
  const p = row && row.current_price, ref = +h.dataset.p;
  if (!(p > 0) || !(ref > 0)) return false;
  if (!h.dataset.sym.toUpperCase().split('|').includes(String(row.symbol || '').toUpperCase())) return false;
  return p / ref < 50 && ref / p < 50;
+}
+/* 24h volume (MTG, 25 Dec 2026): the live figure takes the place of the dated one only when the ticker matches and, where the page
+   has a research price, the price is within 50 times of it. No trades is said in words, never shown as a bare zero */
+function paintVols() {
+ if (!S.live) return;
+ vols.forEach((h) => {
+  const row = S.live[h.dataset.vcg], v = row && row.total_volume, ref = +h.dataset.vp, p = row && row.current_price;
+  if (typeof v !== 'number' || !h.dataset.vsym.toUpperCase().split('|').includes(String(row.symbol || '').toUpperCase())) return;
+  if (ref > 0 && !(p / ref < 50 && ref / p < 50)) return;
+  if (v === 0 || Date.now() - Date.parse(row.last_updated) > 1296e5) h.innerHTML = '<small class="mu">No recent trades</small>';
+  else h.textContent = v < 1 ? 'under ' + (S.ccy === 'ZAR' && S.zar ? 'R1' : '$1') : money(v).replace(/^(\D\d{1,3})\.\d\d$/, '$1');
+ });
 }
 let gid = 0;
 function spark(arr) {

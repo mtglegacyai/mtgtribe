@@ -75,3 +75,6 @@
 @media(max-width:360px){.bar{gap:7px}.brand{gap:7px}.brand b{font-size:15px}.ccy button{padding:7px 6px;font-size:12px}}
 .ok1,.lc span{white-space:nowrap}
 @media(max-width:340px){.brand img{width:30px;height:30px}.brand b{font-size:14px}.rf{width:36px;height:36px}}
+/* 24h volume (25 Dec 2026) */
+.tbl .vol{overflow-wrap:normal}.tbl td .vol small{display:block}
+@media(min-width:701px){#t-fit td:first-child{overflow-wrap:normal}}

@@ -1,6 +1,6 @@
 {
  "page": "https://mtgtribe.com/path-to-1/",
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "about": "Stored tokenomics for every coin on the Path to $1 Radar, both the picks and the Ruled out list. Prices on the page are live from CoinGecko; the values here change only when MTG approves an update. max_supply null means no max supply (unlimited supply). Prices in USD.",
  "fields_to_watch": [
   "ath",
@@ -793,19 +793,20 @@
    },
    "vesting": "Core contributors, early backers, ecosystem, community and protocol development still unlock monthly",
    "next_unlock": {
-    "date": "2026-12-24",
-    "amount": 19480000,
-    "pct_circ": 3.46,
-    "who": "Ecosystem, early backers, core contributors, protocol development, community"
+    "date": "2027-01-24",
+    "amount": 19800000,
+    "pct_circ": 3.52,
+    "who": "Ecosystem, early backers, core contributors, protocol development, community (CryptoRank). Tokenomist shows about 19.5 million on the same date"
    },
    "ath": 0.8971,
    "ath_date": "2025-03-24",
    "atl": 0.0274,
    "atl_date": "2026-08-01",
-   "checked": "2026-12-19",
+   "checked": "2026-12-25",
    "sources": [
     "https://www.coingecko.com/en/coins/nillion",
-    "https://www.tokenomist.ai/nillion",
+    "https://cryptorank.io/price/nillion/vesting",
+    "https://tokenomist.ai/nillion/unlock-events",
     "https://nillion.com/news/nillion-buyback-program-2025-2026/"
    ]
   },
@@ -1217,19 +1218,21 @@
    },
    "vesting": "Team, investors and Category Labs passed the 1 year cliff on 24 Nov 2026. Monthly unlocks until Nov 2029",
    "next_unlock": {
-    "date": "2026-12-24",
+    "date": "2027-01-24",
     "amount": 992420000,
     "pct_circ": 3.8,
-    "who": "Team, investors, Category Labs treasury"
+    "who": "Team, investors, Category Labs treasury (Tokenomist). DefiLlama shows 24 Jan 2027 and about 493 million (410 million investors, 82 million Category Labs treasury), counting the team's share as about 104 million MON released every week"
    },
    "ath": 0.0488,
    "ath_date": "2025-11-26",
    "atl": 0.00601,
    "atl_date": "2026-12-11",
-   "checked": "2026-12-19",
+   "checked": "2026-12-25",
    "sources": [
     "https://www.coingecko.com/en/coins/monad",
-    "https://monad.xyz/blog/mon-tokenomics-overview"
+    "https://monad.xyz/blog/mon-tokenomics-overview",
+    "https://tokenomist.ai/monad/unlock-events",
+    "https://defillama.com/unlocks/monad"
    ]
   },
   {

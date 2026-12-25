@@ -288,7 +288,7 @@ OPTIN = [
       p=1.84, ptxt='$1.84', mcap='$8.9M', ath='$7.49 (date not confirmed)', atl='$1.60 (date not confirmed)',
       maxs='21,184,153', fixed=True, cap=21184153, circ='4.86M', launch='June 2026; no premine', newer=True,
       emission='Each epoch pays 60% of the one before, 48 epochs', burns='None stated', unlock='None (all mined)',
-      trades='SafeTrade ($558 daily volume)'),
+      trades='SafeTrade'),
  dict(sym='ZAMA', name='Zama', cg='zama', tag='Post-quantum encryption only, not signatures',
       live_what='Post-quantum encryption (FHE) only', since='2026',
       classical='Token signatures and proofs (migration target Q1 2027)',
@@ -360,7 +360,7 @@ ROADMAP_SMALL = [
 CLAIMS = [
  ('Ozone Chain (OZO)', '$0.2091', '1B', 'Its GitHub names no algorithm; proof of authority chain; circulating supply shown as both 99.99M and 437M. ATH $0.5966 (16 Dec 2024), ATL $0.01441 (31 Oct 2023)'),
  ('Krown (KROWN)', '$0.00005728 (3 Dec)', '100B total; max not listed', 'Uses a quantum random number generator; no post-quantum algorithm named; no audit; price below its $0.0001 presale. ATH $0.0002374 (24 Sep 2026)'),
- ('Qubitcoin (QTC, Superquantum)', '$0.3520', '21M', 'No signature scheme stated; $0 daily volume; QR Index 5 of 100. ATH $7.98 (8 Aug 2025), ATL $0.1999 (25 Sep 2026)'),
+ ('Qubitcoin (QTC, Superquantum)', '$0.3520', '21M', 'No signature scheme stated; no trades seen on 20 to 21 Dec; QR Index 5 of 100. ATH $7.98 (8 Aug 2025), ATL $0.1999 (25 Sep 2026)'),
  ('BMIC', 'Presale about $0.049', '1.5B', 'Presale only; undisclosed team, no audit, no working product; about $300K raised against a EUR 40M goal'),
  ('DAC Quantum Chain (DACT)', 'No price, pre TGE', '1B', 'No scheme named; no named team'),
  ('Keeta (KTA)', '$0.03554', '1B', 'Its own site does not mention quantum resistance; token on Base'),
@@ -407,7 +407,7 @@ FITS = [
  ('Pearl (PRL)', 'p', 'Experimental', '2.1B', 'Apr 2026', '$1.53, already above $1; about $3.2B value at max supply', 'No wallet can use the post-quantum path yet; about 1.02M new PRL a day'),
  ('Naoris (NAORIS)', 'p', 'Claimed live, token classical', '4B', 'Jul 2025', '$0.01694, needs 59x; $4B value at $1', 'Mainnet not publicly verifiable; 86% of supply still to unlock'),
  ('QoreChain (QOR)', 'p', 'Hybrid, partial', '5.01B', 'Aug 2026', '$0.003944, needs 254x; $5.01B value at $1', '$0.6M market cap, one exchange, 97% of supply not circulating'),
- ('TensorCash (TSC)', 'p', 'Secondary source only', '21.18M', 'Jun 2026', '$1.84, already above $1', '$558 daily volume'),
+ ('TensorCash (TSC)', 'p', 'Secondary source only', '21.18M', 'Jun 2026', '$1.84, already above $1', 'Only $558 traded in a day when checked on 20 to 21 Dec'),
  ('Qbit (QBT)', 'p', 'By default, own word', '210M', '2026, date not confirmed', 'Only the wrapper trades, $0.06242', 'The wrapper is a classical ERC-20 and fell about two thirds in four days'),
  ('qONE (QONE)', 'n', 'Product not live, token classical', '1B', 'Feb 2026', '$0.008645, needs 116x; $1B value at $1', 'No audit report; 81% of supply not circulating'),
  ('Midnight (NIGHT)', 'n', 'Roadmap only', '24B', 'Dec 2025', '$0.03884, needs 26x; $24B value at $1', 'Nothing post-quantum live'),
@@ -556,3 +556,31 @@ DATES = [
  ('2027-08-20', 'QOR', True, 'QoreChain: first team unlock (around August)', 'The team has a 12 month cliff, and only about 3% of the supply circulates today.'),
  ('2027-09-09', 'QTC', True, 'Quantus: first insider unlock (around 9 September)', 'Roughly 152 thousand QTC a month after that, calculated from the whitepaper terms.'),
 ]
+
+# ---- 24h volume (MTG, 25 Dec 2026: "Any coin ... on my website, I want to see its 24-hour trading volume") ------------------
+# The page asks CoinGecko live. VOL holds the figures of VOL_DAY (USD), shown with that date until the live ones load.
+# VOL_ID: the CoinGecko id for coins named only in the tables below, by ticker. Each was matched on name, ticker and price or
+# market cap: tickers collide. Two trap ids: CoinGecko's "ecash" is XEC, not ECX, and "qubitcoin" is not the QTC in CLAIMS ("qubitcoin-2").
+# VOL_NOTE: why a coin has no figure. Nexus and Circular are on CoinGecko, but their last figures are from Jul 2025 and Apr 2026.
+VOL_DAY = '25 Dec 2026'
+VOL = {'abelian': 0, 'algorand': 62070340, 'amepay': 0, 'aptos': 16637920, 'avalanche-2': 135032001, 'aztec': 1695094, 'binancecoin': 561981205,
+       'bitcoin': 38419139615, 'bitcoin-cash': 95284223, 'bittensor': 55068849, 'bubblemaps': 32186180, 'canton-network': 12474127, 'cardano': 293728282,
+       'casper-network': 770050, 'cellframe': 47253, 'concordium': 23345, 'dogecoin': 529985158, 'ethereum': 12497111569, 'falcon-finance-ff': 8014640,
+       'geeq': 1601, 'handl-pay': 164085, 'hedera-hashgraph': 49198754, 'hyperliquid': 675589132, 'injective-protocol': 76809959,
+       'internet-computer': 26987886, 'iota': 4409049, 'kamino': 3120592, 'kaspa': 7603868, 'keeta': 399847, 'kelvpn': 2495, 'kgen': 1120641, 'komodo': 0.002,
+       'krown-network': 210986, 'lista': 9402829, 'litecoin': 181019495, 'lumen-2': 83741, 'metamui': 254664, 'midnight-3': 13072265, 'mind-network': 2991544,
+       'minerva-2': 774, 'minima': 23257, 'mochimo': 2588, 'monad': 18469170, 'monero': 92731327, 'naoris': 443160, 'near': 274503640, 'neo': 2869322,
+       'neptune-cash': 1814, 'neptune-privacy': 1024, 'nervos-network': 7901595, 'neural-engine-byte': 38674, 'optimism': 22846008, 'ozone-chain': 730824,
+       'parano1d': 32307, 'pearl-2': 8190922, 'polkadot': 56576504, 'qanplatform': 76416, 'qone': 150948, 'qorechain': 50319, 'quant-network': 39249337,
+       'quantum-cat': 0, 'quantum-resistant-ledger': 88212, 'quantumcoin': 13628, 'quantus': 526335, 'qubic-network': 639687, 'qubitcoin-2': 2506, 'qubix': 0,
+       'qustream': 198348, 'ripple': 2218235983, 'sealcoin': 132514, 'sei-network': 21736489, 'sign-global': 3033635, 'solana': 3010248779,
+       'soqucoin': 146894, 'space-and-time': 3606565, 'spark-2': 5092473, 'starknet': 235065121, 'stellar': 114683017, 'sui': 240046307, 'tensorcash': 117621,
+       'the-open-network': 35110120, 'tidecoin': 544, 'tron': 243797820, 'verona': 292827, 'walrus-2': 1840559, 'wrapped-qbt': 9670, 'zama': 3854570,
+       'zcash': 1061046053}
+VOL_ID = {'WAL': 'walrus-2', 'HANDL': 'handl-pay', 'SXT': 'space-and-time', 'SPK': 'spark-2', 'FF': 'falcon-finance-ff', 'KMNO': 'kamino', 'BMT': 'bubblemaps',
+          'SIGN': 'sign-global', 'KGEN': 'kgen', 'LISTA': 'lista', 'QST': 'qustream', 'QUBIC': 'qubic-network', 'OZO': 'ozone-chain', 'KROWN': 'krown-network',
+          'KTA': 'keeta', 'FHE': 'mind-network', 'MINIMA': 'minima', 'NEB': 'neural-engine-byte', 'LMN': 'lumen-2', 'QBX': 'qubix', 'KMD': 'komodo',
+          'IOTA': 'iota', 'LTC': 'litecoin', 'QAIT': 'sealcoin', 'QNT': 'quant-network', 'GEEQ': 'geeq', 'QCAT': 'quantum-cat', 'AME': 'amepay'}
+VOL_NOTE = {'TRAI': 'Not confirmed. On SafeTrade only', 'NXS': 'Not confirmed. No current figure on CoinGecko', 'DIAM': 'Not confirmed. No longer on CoinGecko',
+            'ARC': 'Not trading yet', 'XX': 'Not on CoinGecko now', 'CIRX': 'No current figure', 'BMIC': 'Presale only', 'DACT': 'Not trading yet', 'SNRG': 'Not trading yet', 'MOVA': 'Not confirmed',
+            'THEO': 'Not on CoinGecko', 'QTCN': 'Not on CoinGecko', 'AF': 'Not confirmed', 'HC': 'Not on CoinGecko', 'BPQ': 'Not listed', 'Quantova': 'No token', 'ECX': 'Not trading yet', 'Bitcoin.ℏ': 'Not confirmed'}

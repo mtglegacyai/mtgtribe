@@ -114,6 +114,9 @@ const REF = [
  { id: 'solana', sym: 'SOL', name: 'Solana today', snap: { p: 58.14, mc: 34.6e9 } },
  { id: 'bitcoin', sym: 'BTC', name: 'Bitcoin', snap: { p: 48547.29 } }
 ];
+// 24h volume in USD, CoinGecko, 25 Dec 2026: shown with its date only until the live figures load (MTG, 25 Dec 2026)
+const VOL_DAY = '25 Dec 2026';
+const VOLS = { 'midnight-3': 13072265, 'walrus-2': 1840559, 'falcon-finance-ff': 8014640, 'kamino': 3120592, 'bubblemaps': 32186180, 'spark-2': 5092473, 'sign-global': 3033635, 'kgen': 1120641, 'lista': 9402829, 'canton-network': 12474127, 'handlpay': 164085, 'space-and-time': 3606565, 'solv-protocol': 1807457, 'renzo': 3636691, 'treehouse': 2212749, 'magic-eden': 1953053, 'plume': 8670448, 'hyperlane': 824694, 'zerobase': 2242896, 'solayer': 9237288, 'plasma': 31099571, 'nillion': 9222257, 'lagrange': 1810446, 'starknet': 235065121, 'sei-network': 21736489, 'sonic-3': 16889704, 'zksync': 4603281, 'drift-protocol': 1715145, 'taiko': 2661504, 'babylon': 24118728, 'sahara-ai': 3779322, 'movement': 2073664, 'stable-2': 6981193, 'monad': 18469170, 'huma-finance': 2344080, 'aethir': 4750025, 'ethena': 307888268, 'edel': 298949, 'rain': 13264675, 'linea': 6226362, 'ripple': 2218235983, 'solana': 3010248779, 'bitcoin': 38419139615 };
 const DATES = [
  { d: '2026-12-18', sym: 'BMT', t: 'Bubblemaps unlock: about 10 million BMT', s: 'About 1.2% of circulating supply for early investors. Small, because most of the max supply is already circulating.' },
  { d: '2026-12-19', sym: 'CC', t: 'Canton upgrade: post-quantum signing goes live', s: 'Canton\'s main network adds signing that is built to resist future quantum computers. A network upgrade, not an unlock.' },
@@ -152,6 +155,13 @@ function money(usd) {
  return s + v.toFixed(5);
 }
 function count(n) { if (n == null || !isFinite(n)) return 'not known'; return n >= 1e12 ? (n / 1e12).toFixed(2) + ' trillion' : n >= 999.5e6 ? (n / 1e9).toFixed(n >= 1e11 ? 0 : 1) + ' billion' : n >= 1e8 ? (n / 1e6).toFixed(0) + ' million' : (n / 1e6).toFixed(1) + ' million'; }
+// 24h trading volume. No figure or no trades is said in words, never shown as a guess or a bare zero
+function volume(c) {
+ if (!c.live) return VOLS[c.id] ? `${money(VOLS[c.id])}<small class="mu ext-s">${VOL_DAY}</small>` : '<small class="mu">Not available right now</small>';
+ if (typeof c.vol !== 'number') return '<small class="mu">Not shown on CoinGecko</small>';
+ if (c.vol === 0 || Date.now() - Date.parse(c.volT) > 1296e5) return '<small class="mu">No recent trades</small>';
+ return c.vol < 1 ? 'under ' + sign() + '1' : money(c.vol).replace(/^(\D\d{1,3})\.\d\d$/, '$1');
+}
 function pct(v) { if (v == null || !isFinite(v)) return ''; return `<span class="${v >= 0 ? 'up' : 'dn'}">${v >= 0 ? '▲' : '▼'} ${Math.abs(v).toFixed(1)}%</span>`; }
 function times(p) { const x = 1 / p; return x >= 100 ? Math.round(x).toLocaleString('en-US') : x >= 10 ? Math.round(x) : x.toFixed(1); }
 
@@ -161,10 +171,10 @@ function coin(c) {
  const t = TOK[c.sym], cap = t ? (t.max_supply == null ? 'none' : 'max') : c.cap;
  if (!l || !l.current_price) {
   const circ = c.snap.circ || (t && t.circulating_supply), sup = t ? (t.max_supply || t.total_supply) : c.snap.sup;
-  return { ...c, cap, t, p: c.snap.p, circ, tot: t && t.total_supply, sup, mc: c.snap.mc || (circ ? c.snap.p * circ : null), rank: c.snap.rank, ath: c.snap.ath || (t && t.ath), atl: c.snap.atl || (t && t.atl), athD: t && t.ath_date, atlD: t && t.atl_date, live: false };
+  return { ...c, cap, t, p: c.snap.p, vol: null, circ, tot: t && t.total_supply, sup, mc: c.snap.mc || (circ ? c.snap.p * circ : null), rank: c.snap.rank, ath: c.snap.ath || (t && t.ath), atl: c.snap.atl || (t && t.atl), athD: t && t.ath_date, atlD: t && t.atl_date, live: false };
  }
  const sup = t ? (t.max_supply || l.total_supply || t.total_supply) : (l.max_supply || l.total_supply || c.snap.sup);
- return { ...c, cap, t, tot: l.total_supply || (t && t.total_supply), p: l.current_price, circ: l.circulating_supply || c.snap.circ || (t && t.circulating_supply), sup, mc: l.market_cap || null, rank: l.market_cap_rank, ath: l.ath || c.snap.ath, atl: l.atl || c.snap.atl, athD: l.ath_date, atlD: l.atl_date, img: l.image,
+ return { ...c, cap, t, tot: l.total_supply || (t && t.total_supply), p: l.current_price, vol: l.total_volume, volT: l.last_updated, circ: l.circulating_supply || c.snap.circ || (t && t.circulating_supply), sup, mc: l.market_cap || null, rank: l.market_cap_rank, ath: l.ath || c.snap.ath, atl: l.atl || c.snap.atl, athD: l.ath_date, atlD: l.atl_date, img: l.image,
   d24: l.price_change_percentage_24h_in_currency, d7: l.price_change_percentage_7d_in_currency, spark: l.sparkline_in_7d && l.sparkline_in_7d.price, live: true };
 }
 function logo(c, cls) { return c.img ? `<img class="${cls || ''}" src="${esc(c.img)}" alt="" loading="lazy" width="44" height="44">` : `<span class="${cls || ''}" style="display:grid;place-items:center;border-radius:50%;background:#2a2014;color:#ffd98e;font-weight:800;width:28px;height:28px;flex:none">${esc(c.sym[0])}</span>`; }
@@ -235,7 +245,8 @@ function render() {
    <div class="need"><div class="n">${times(c.p)}x</div><p>The price would need to grow about <b>${times(c.p)} times</b> to reach $1.</p></div>
    <div class="stats">
     <div class="stat"><div class="l">Market cap</div><div class="v">${money(c.mc)}</div></div>
-    <div class="stat"><div class="l">${c.cap === 'none' ? 'Market cap at $1 (today\'s supply)' : 'FDV at $1'}</div><div class="v">${money(atOne)}</div></div>
+    <div class="stat"><div class="l">24h volume</div><div class="v vol">${volume(c)}</div></div>
+    <div class="stat full"><div class="l">${c.cap === 'none' ? 'Market cap at $1 (today\'s supply)' : 'FDV at $1'}</div><div class="v">${money(atOne)}</div></div>
     ${extLines(c)}
     <div class="stat full"><div class="l">${c.cap === 'none' ? 'No max supply (unlimited supply). Total supply today' : 'Max supply'}</div><div class="v">${count(c.sup)}</div>${inPct != null && c.cap !== 'none' ? `<div class="supbar" aria-hidden="true"><i style="width:${inPct.toFixed(0)}%"></i></div><small class="mu out">${count(c.circ)} circulating supply</small>` : ''}</div>
    </div>
@@ -261,7 +272,7 @@ function render() {
   return `<div class="date"><div class="cal"><b>${mon}</b><span>${x.approx ? '~' : dt.getDate()}</span></div><div><h3>${esc(x.t)}</h3><p>${esc(x.s)}</p><span class="left">${n > 0 ? (x.approx ? 'About ' : '') + n + ' days left' : n === 0 ? 'Today' : 'Passed'}</span></div></div>`;
  }).join('');
  // ruled out
- $('#outtbl tbody').innerHTML = outs.map((c) => `<tr><td data-l="Coin"><b>${esc(c.name)} <span class="mu">${esc(c.sym)}</span></b><small>${esc(c.why)}</small>${c.t ? `<details class="tokd"><summary>Tokenomics, ATH and ATL</summary><div class="stats">${extLines(c)}</div>${tokPanel(c)}</details>` : ''}</td><td data-l="Price">${money(c.p)} ${c.d24 != null ? pct(c.d24) : ''}</td><td data-l="Max supply">${c.cap === 'none' ? '<span class="dn">No max supply</span>' : count(c.sup)}</td><td data-l="FDV at $1">${money(c.sup)}${c.cap === 'none' ? '<small> at today\'s supply</small>' : ''}</td><td data-l="Needs"><span class="xx">${times(c.p)}x</span></td></tr>`).join('');
+ $('#outtbl tbody').innerHTML = outs.map((c) => `<tr><td data-l="Coin"><b>${esc(c.name)} <span class="mu">${esc(c.sym)}</span></b><small>${esc(c.why)}</small>${c.t ? `<details class="tokd"><summary>Tokenomics, ATH and ATL</summary><div class="stats">${extLines(c)}</div>${tokPanel(c)}</details>` : ''}</td><td data-l="Price">${money(c.p)} ${c.d24 != null ? pct(c.d24) : ''}</td><td data-l="24h volume"><span class="vol">${volume(c)}</span></td><td data-l="Max supply">${c.cap === 'none' ? '<span class="dn">No max supply</span>' : count(c.sup)}</td><td data-l="FDV at $1">${money(c.sup)}${c.cap === 'none' ? '<small> at today\'s supply</small>' : ''}</td><td data-l="Needs"><span class="xx">${times(c.p)}x</span></td></tr>`).join('');
 }
 
 function setLive(state, text) { const el = $('#live'); el.className = 'live ' + state; $('#lt').textContent = text; }

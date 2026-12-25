@@ -399,6 +399,9 @@ def refresh_guides(d):
         vals = g.get(name)
         if not vals:
             continue
+        if name == "cc":  # 24h volume row (MTG, 25 Dec 2026): a week without it says so, and never keeps an older week's figure
+            keys = keys + ("vol",)
+            vals = {"vol": "Not in this snapshot", **vals}
         missing = [k for k in keys if k not in vals]
         assert not missing, f"guides.{name} is missing {missing}"
         p = GUIDE_FILES[name]

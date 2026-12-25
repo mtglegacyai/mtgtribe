@@ -255,7 +255,7 @@ function route() {
   if (h.startsWith('s-')) { const t = h.slice(2).toUpperCase(), hit = D && D.stocks.find((s) => s.t === t || (s.tok && s.tok.t === t)); if (hit) { openStock(hit.t, false); return; } }
   if (S.open) closeStock(false);
   const alias = { coins: 'buy' }, v = VIEWS.some(([k]) => k === h) ? h : alias[h] || 'overview';
-  S.view = v;
+  S.view = v; if (D) volumes();
   document.querySelectorAll('.view').forEach((el) => { el.hidden = el.id !== 'v-' + v; });
   const el = $('#v-' + v);
   const lab = VIEWS.find(([k]) => k === v)[1];
@@ -496,10 +496,25 @@ function buy() {
   coins();
 }
 
+/* 24h volume of the coins, from CoinGecko (the price service has none), asked only while the Buy view is open and at most every two minutes */
+const CGID = { BTC: 'bitcoin', ETH: 'ethereum', SOL: 'solana', HYPE: 'hyperliquid', BNB: 'binancecoin', CC: 'canton-network', AVAX: 'avalanche-2', ZEC: 'zcash', XRP: 'ripple', ENA: 'ethena' };
+const VOL = { t: 0, q: null, off: false };
+async function volumes() {
+  if (S.view !== 'buy' || Date.now() - VOL.t < 115000) return;
+  VOL.t = Date.now();
+  try {
+    const r = await fetch('https://api.coingecko.com/api/v3/simple/price?vs_currencies=usd&include_24hr_vol=true&ids=' + Object.values(CGID).join(','), { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    VOL.q = await r.json(); VOL.off = false;
+  } catch (e) { VOL.off = true; }
+  coins();
+}
+const volOf = (k) => { const x = VOL.q && VOL.q[CGID[k]], v = x && x.usd_24h_vol; return v > 0 ? big(v) : VOL.q || VOL.off ? 'not available right now' : 'loading'; };
+
 function coins() {
   const el = $('#coins'); if (!el) return;
   el.innerHTML = D.coins.filter((c) => c.buy).sort((a, b) => (b.k === 'CC') - (a.k === 'CC')).map((c) => { const l = !c.noLive && live(c.y), p = coinPx(c.k);
-    return `<div class="cn${c.k === 'CC' ? ' feat' : ''}"><div class="t"><span><b>${esc(c.n)}</b><small>${esc(c.k)}</small></span><span class="pr"><b>${p == null ? 'n/a' : money(p, S.ccy, p < 1 ? 4 : 2)}</b><br>${pctPill(l ? l.ch : null)}</span></div><div class="gl">${c.buy.map((b, i) => linkBtn(b, i ? 'btn gh' : 'btn')).join('')}</div></div>`; }).join('');
+    return `<div class="cn${c.k === 'CC' ? ' feat' : ''}"><div class="t"><span><b>${esc(c.n)}</b><small>${esc(c.k)}</small></span><span class="pr"><b>${p == null ? 'n/a' : money(p, S.ccy, p < 1 ? 4 : 2)}</b><br>${pctPill(l ? l.ch : null)}</span></div><div class="vl"><span>24h volume</span><b>${volOf(c.k)}</b></div><div class="gl">${c.buy.map((b, i) => linkBtn(b, i ? 'btn gh' : 'btn')).join('')}</div></div>`; }).join('');
 }
 
 function risk() {
@@ -622,7 +637,7 @@ async function refresh(manual) {
     S.ok = Object.keys(S.q).length > 0;
     setLive('off', S.ok ? 'Last update ' + S.asOf.toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit' }) : 'Research prices');
   }
-  S.busy = false; $('#rf').classList.remove('spin');
+  S.busy = false; $('#rf').classList.remove('spin'); volumes();
   renderAll();
 }
 function schedule() { clearInterval(S.timer); S.timer = setInterval(() => { if (!document.hidden) refresh(); }, 60000); }

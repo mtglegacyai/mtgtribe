@@ -3,6 +3,7 @@
 Every Sunday the "Canton CC Weekly Report" scheduled task:
 1. Researches the week and writes `tools/canton-weekly/data/YYYY-MM-DD.json` (copy the previous week's file as the shape).
    Fill in its `guides` block too: it refreshes the snapshot numbers on /cc/ and /cntn/ in step 4.
+   In `guides.cc`, `vol` is the 24h volume row, for example "About $4.7 million" (25 Dec 2026).
    Do step 4 even if HeyGen is out of credits: skip steps 2 and 3, leave out `"video"` and the page shows "Video coming soon".
 1b. **Prepare the video data (MTG, 24 Nov 2026), BEFORE the narration:**
    `python3 tools/canton-weekly/prepare.py tools/canton-weekly/data/DATE.json`. It adds `"candles"` (Kraken CC/USD daily

@@ -15,6 +15,7 @@ chapters, closing card) and `sfx.py` (a soft sound per picture). The words set t
 | `start05` | 5 How Do I Start? | an airport: booking, passport control, luggage belt, the slip, the gate, a plane, a ring of 90 days |
 | `timing06` | 6 When Does My Money Start Working? | a bakery: dough, oven, shelf, the closed sign, a calendar that slides one day, the sourdough jar, loaves of every size |
 | `plan07` | 7 How Does The Compensation Plan Work? | a choir: 1, 10, 100, 1,000 singers (all really there), the slice of the day's earnings, the song sheet, the $1,000 podium |
+| `luck08` | 8 Is This Gambling? (new, 25 Dec 2026) | a grand hall: the roulette wheel and its 37 numbers ($37 in, $36 back), the coin toss, two ticket windows, a calculator, the wall of questions, stepping stones over a stream, two doorways |
 
 **Video 4 must be updated** after 24 Jan 2027 (the summit) and after the launch.
 

@@ -82,5 +82,24 @@
   "h": "How Does [The Plan] Work?",
   "fs": 132,
   "s": "One voice teaches ten. How big is the choir?"
+ },
+ "luck08": {
+  "t": 135.25,
+  "cam": [
+   [
+    488,
+    2.3,
+    14.6
+   ],
+   [
+    488,
+    2.75,
+    0
+   ]
+  ],
+  "h": "Is This [Gambling?]",
+  "fs": 146,
+  "s": "One crosses their fingers. One checks the numbers.",
+  "dk": 1
  }
 }

@@ -202,6 +202,7 @@ def build(B, X):
     lv = ''.join(f'<li class="l{n}"><span class="ppl" aria-hidden="true">{MAN * people[n]}</span><span class="lvl"><b class="lpc" data-to="{v}" data-suf="%">{pc}</b><span><strong>Level {n}</strong>{esc(who)}</span></span></li>' for n, pc, v, who in B.LEVELS)
     plan = f'''<section class="sec s-te" id="plan" aria-labelledby="h-plan">
  {head('plan', 'net', 'For Builders', 'The Compensation Plan, Plain And Simple', 'Building a team is optional: you can take part without inviting anyone. If you do share Parity, a simple 3&#8209;level plan pays referral bonuses <b>daily</b>, calculated on your team' + "'s daily income.")}
+ <div class="rv">{vcard('plan', 'In Pictures', 'How Does The Compensation Plan Work?', 'One voice teaches ten. How big is the choir?')}</div>
  <div class="comp rv" id="compviz">
   <p class="you"><span class="yp">{MAN}</span><b>You</b></p>
   <ol class="pyr">{lv}</ol>
@@ -212,7 +213,6 @@ def build(B, X):
    <p class="exn">Example only. Daily income varies, can be lower and is not guaranteed, so bonuses vary too.</p>
   </div>
  </div>
- <div class="rv">{vcard('plan', 'For Builders', 'See It In Numbers', 'You, 10, 100, 1,000: how the 3 levels add up.')}</div>
  <div class="elig rv" id="eligible">
   <h3 class="elh">Who Earns Commissions?</h3>
   <p class="ell">Good things are worth sharing. To earn from your personal referral link, keep a minimum <b>trading balance</b> of {B.ELIG} in your own Parity account.</p>

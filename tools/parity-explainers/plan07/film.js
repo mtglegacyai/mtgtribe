@@ -39,6 +39,6 @@ hl('And the t:choir?',116.2,q('it',120.7)-.2);
 hl('It began with g:ten.',120.7,tEnd-.35);
 CHN=[[0,'01','ONE VOICE'],[q('first',15.3)-.3,'02','OPTIONAL'],[q('the',23)-.3,'03','THREE LEVELS'],[q('nine',34.8)-.3,'04','OF WHAT?'],[q('now',40.6)-.3,'05','THE EXAMPLE'],[q('real',85.9)-.3,'06','REAL LIFE'],[q('one',102.2)-.3,'07','YOUR OWN ACCOUNT'],[q('so',110.2)-.3,'08','NOW YOU KNOW']];
 NOTE=t=>t>q('now',40.6)&&t<q('real',85.9)-.3?'AN EXAMPLE, NOT A PROMISE':t>q('some',91.1)-.3&&t<q('so',93.9)-.3?'EXAMPLE CHART':t>q('and',116.2)-.3&&t<tEnd?'THE EXAMPLE ABOVE':'';
-{const a=tEnd;ending({a,ar:1,q:'THE COMPENSATION PLAN',l1:'Teach the first <u>person.</u>',s:{n:'Fund it with $1,000 or more, then teach the song',u:'Create your account'},m:{n:'See the whole plan',u:'9%, 4% and 2% of daily earnings.'},risk:'The numbers are an example, not a promise. Results vary and are never guaranteed.|Optional. Terms as Parity publishes them today, they can change.',
- t:site?[a+.05,q('fund',125.8)-.1,a+.3,q('join',124),q('create',124.7)-.1,a+.9]:[a+.05,a+.2,q('mtg',124.4)-.3,q('mtg',124.4),q('slash',125.8)-.2,a+.9]})}
+{const a=tEnd;ending({a,ar:1,q:'THE COMPENSATION PLAN',l1:'Teach the first <u>person.</u>',s:{n:'Create your account',u:'Fund it with $1,000 or more, then teach the song'},m:{n:'See the whole plan',u:'9%, 4% and 2% of daily earnings.'},risk:'The numbers are an example, not a promise. Results vary and are never guaranteed.|Optional. Terms as Parity publishes them today, they can change.',
+ t:site?[a+.05,q('create',124.7)-.1,a+.3,q('join',124),q('fund',125.8)-.1,a+.9]:[a+.05,a+.2,q('mtg',124.4)-.3,q('mtg',124.4),q('slash',125.8)-.2,a+.9]})}
 START();

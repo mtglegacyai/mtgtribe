@@ -306,7 +306,7 @@ SCENES = {
  'whynow': '<i class="jdr" style="background-image:url(JDPHOTO)"></i><i class="bars">' + ''.join(f'<u style="height:{h}px"></u>' for h in (70, 96, 150, 205, 300)) + '</i>',
  'week': _pc('traveller', 14, 30, 336, 388) + _pc('takeoff', 436, 116, 366, 175),
  'timing': _pc('clock7', 38, 92, 266, 266).replace('"pc"', '"pc rd"') + _pc('shelf', 452, 108, 346, 238),
- 'plan': _pc('papi-wow', -14, 26, 355, 422) + _pc('team', 466, 58, 330, 330).replace('"pc"', '"pc rd"'),
+ 'plan': _pc('singer', 6, 38, 326, 376) + _pc('choir', 452, 92, 346, 239),
  'deposit': '<i class="coin" style="left:58px">&#8366;</i><i class="dots"></i><i class="pm" style="left:528px">MARK</i>',
  'proof': '<i class="slip"><u></u><u></u><u class="s"></u><b>SENT</b></i><i class="okc">&#10003;</i>',
 }

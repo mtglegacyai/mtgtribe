@@ -28,7 +28,7 @@ SHORT = {
  'whynow': 'The road that grew, and JD Osorio',
  'week': 'If you can catch a flight, you can do this',
  'timing': 'Three days, just like a good bakery',
- 'plan': 'Optional, for builders: the 3 levels',
+ 'plan': 'Optional: one voice teaches ten',
  'twofa': 'Protect your account and your withdrawals with Google Authenticator.',
  'deposit': 'A real $1,000 deposit, every tap shown',
  'proof': 'So Parity can verify and credit your deposit',

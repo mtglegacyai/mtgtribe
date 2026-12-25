@@ -64,8 +64,8 @@ function sceneA(t){const nc=q('nice',2.6),te=q('teaches',4.5),tn=q('ten',5.5),ea
 /* ---------- B: optional ---------- */
 function sceneB(t){const op=q('optional',16.6),us=q('use',17.7),nv=q('never',18.6),en=q('enjoy',21),br=q('bringing',21.3);
  at(X.B,0,0,()=>{curtain(0);/* singing alone, at home on a rug, and that is fine */at(-3.4,0,.2,()=>{G.cyl(2.3,.06,m('#d9695a',{r:.9}),.1,40);at(0,.045,0,()=>G.cyl(1.9,.06,m('#efe0c0',{r:.9}),.1,40));at(1.35,0,-.6,()=>{G.cyl(.28,.08,m('#22364f'));G.rod([0,0,0],[0,2.1,0],.035,m('#22364f'));at(0,2.2,0,()=>G.lathe('lsh',[[.42,-.2],[.24,.24]],m('#ffe2a8',{e:'#ffd27a',es:.9}),24))});at(-.1,.06,.3,()=>lead(t,{i:0,face:sing(t,1),head:[sin(t*1.2)*.15,-.1],aR:[.16,.38,.36],aL:[-.36,.55,.24],hold:(a,b)=>at(0,.32,.3,()=>{G.rz(.35);G.ball(.24,m('#c9843c',{r:.35,k:.8}),1,.35);at(.24,0,0,()=>G.ball(.18,m('#c9843c',{r:.35,k:.8}),1,.4));G.rod([-.2,0,.02],[-.85,0,.02],.035,m('#5a3a22'));G.ball(.06,m('#3a2414'))})}));notes(t,3,{w:1.2,y:1.9,h:1.3,s:.7});at(0,3.55,0,()=>popIn(P(t,us-.35,.45),()=>lb('JUST YOU ✔',[2.9,.72],'#2fbf87','#06301f',{es:.5})))});
-  /* bringing others along */const p=P(t,q('this',20.1)-.2,.5);at(2.7,0,.2,()=>{at(-1.0,0,.6,()=>man({...GIRL,t,face:'joy',aR:p>0?[.42,.8+sin(t*6)*.08,.1]:null,head:[p>0?.5:-.3,-.05]}));for(let i=0;i<4;i++){const g=P(t,en-.6+i*.18,1.1);if(g<=0)continue;at(lp(6+i,.1+i*.72,ss(g)),0,.3+(i%2)*.5,()=>man({t:t+i,i:i+2,hs:i%4,face:'joy',walk:g<1?t*11+i:null,aL:g>=1?[-.34,.95+sin(t*7+i)*.05,.05]:null,aR:g>=1&&i%2?[.34,.95+sin(t*7+i)*.05,.05]:null}),g<1?-PI/2:0)}at(.5,3.55,0,()=>popIn(P(t,br-.2,.45),()=>lb('BRING OTHERS ✔',[3.9,.72],'#e7a93c','#2b1a05',{es:.5})))});
-  at(.2,4.1,-.6,()=>popIn(P(t,op-.35,.45),()=>lb('OPTIONAL',[3.3,.72],'#f4f7fb','#0d2542',{es:.5})))})}
+  /* bringing others along */const p=P(t,q('this',20.1)-.2,.5);at(2.7,0,.2,()=>{at(-1.0,0,.6,()=>man({...GIRL,t,face:'joy',aR:p>0?[.42,.8+sin(t*6)*.08,.1]:null,head:[p>0?.5:-.3,-.05]}));for(let i=0;i<4;i++){const g=P(t,en-.6+i*.18,1.1);if(g<=0)continue;at(lp(6+i,.1+i*.72,ss(g)),0,.3+(i%2)*.5,()=>man({t:t+i,i:i+2,hs:i%4,face:'joy',walk:g<1?t*11+i:null,aL:g>=1?[-.34,.95+sin(t*7+i)*.05,.05]:null,aR:g>=1&&i%2?[.34,.95+sin(t*7+i)*.05,.05]:null}),g<1?-PI/2:0)}at(1.02,3.55,0,()=>popIn(P(t,br-.2,.45),()=>lb('BRING OTHERS ✔',[3.9,.72],'#e7a93c','#2b1a05',{es:.5})))});
+  at(-.13,4.1,-.6,()=>popIn(P(t,op-.35,.45),()=>lb('OPTIONAL',[3.3,.72],'#f4f7fb','#0d2542',{es:.5})))})}
 
 /* ---------- C: three levels ---------- */
 const LV7=[['LEVEL 1','9%',L1,3],['LEVEL 2','4%',L2,6],['LEVEL 3','2%',L3,11]];
@@ -74,8 +74,8 @@ function sceneC(t){const a=[q('level',24.7),q('level',28.1),q('level',31.4)],b=[
   at(-5.7,0,1.4,()=>{lead(t,{face:'joy',aR:[.38,.8,.15],head:[.5,-.12]});at(0,2.15,0,()=>lb('YOU',[1.0,.42],'#f4f7fb','#0d2542',{es:.5}))});
   LV7.forEach(([s,pt,c,n],i)=>{const y=[0,1.35,2.7][i],z=[1.0,-.5,-2.0][i],p=P(t,q('three',23.4)-.25+i*.14,.45);at(.55,0,z,()=>{at(0,y/2+.17,0,()=>G.box(10.2,y+.34,1.5,.06,m('#7d5238',{r:.8})));at(0,y+.17,.76,()=>G.box(10.2,.3,.03,.02,m(c[0],{e:c[0],es:t>a[i]-.2?.5:.05})));
     for(let k=0;k<n;k++){const u=P(t,b[i]-.55+k*.05,.4);if(u>0)at(-2.2+k*(n>9?.49:n>5?.95:1.9),y+.34+beat(t,k),-.05+(k%2)*.12,()=>popIn(u,()=>{G.s(.86);man({t:t+k,i:k+i*3,hs:(k+i)%4,co:c[k%3],face:sing(t,k),aL:[-.13,.42,.36],aR:[.13,.42,.36],hold:(l,r)=>at(0,l[1]+.05,l[2]+.02,()=>{G.rx(-.5);G.box(.36,.27,.03,.01,m('#f7f1e2',{e:[1,1,1],es:.12}))})})}))}
-    at(-3.85,y+.62,.6,()=>popIn(p,()=>lb(s,[2.1,.56],c[0],i==1?'#2b1a05':'#ffffff',{es:.5,d:.06})));
-    at(4.1,y+.95,.35,()=>popIn(P(t,pc[i]-.2,.42),()=>{G.s(1+.08*pu(t,pc[i],.5));lb(pt,[1.75,1.05],c[0],i==1?'#2b1a05':'#ffffff',{es:.55})}))})})})}
+    at(-3.85,y+.62,.6,()=>popIn(p,()=>lb(s,[2.1,.56],c[0],i==1?'#2b1a05':i==2?'#3a0f08':'#ffffff',{es:.5,d:.06})));
+    at(4.1,y+.95,.35,()=>popIn(P(t,pc[i]-.2,.42),()=>{G.s(1+.08*pu(t,pc[i],.5));lb(pt,[1.75,1.05],c[0],i==1?'#2b1a05':i==2?'#3a0f08':'#ffffff',{es:.55})}))})})})}
 
 /* ---------- D: of what they earn, never of the deposit ---------- */
 function sceneD(t){const wh=q('what',35.4),tm=q("team's",36.6),er=q('earn',37.3),nv=q('never',38.6),dp=q('deposits',39.2);
@@ -89,7 +89,6 @@ function sceneD(t){const wh=q('what',35.4),tm=q("team's",36.6),er=q('earn',37.3)
 /* ---------- E: one simple number ---------- */
 function sceneE(t){const nb=q('numbers',41.4),ex=q('example',42.9),ev=q('every',45.2),hd=q('hundred',47.1);
  at(X.E,0,0,()=>{curtain(0);at(0,4.25,-.6,()=>popIn(P(t,ex-.4,.45),()=>lb('ONLY AN EXAMPLE',[5.0,.8],'#ffd27a','#2b1a05',{es:.5})));
-  at(-5.5,0,1.5,()=>lead(t,{face:'joy',aR:[.38,.78,.18],head:[.5,-.08]}));
   for(let i=0;i<7;i++){const c=[L1,L2,L3][i%3];at(-3.75+i*1.36,.0+beat(t,i),.3+(i%2)*.35,()=>{man({t:t+i,i:i+1,hs:i%4,co:c[0],face:'joy',aR:t>hd-.35?[.38,.95,.12]:null,aL:t>hd-.35?[-.38,.95,.12]:null,head:[0,-.08]});at(0,2.1,.12,()=>popIn(P(t,ev-.15+i*.1+(hd-ev)*.55,.4),()=>{G.s(1+.08*pu(t,hd+.1,.5));lb('$100',[1.24,.62],'#2fbf87','#06301f',{es:.5,d:.08})}))})}})}
 
 /* ---------- F, G, H: level one, two, three ---------- */
@@ -98,22 +97,21 @@ function sceneF(t){const h=t>q('level',55.9)-.4,k=t>q('level',63.9)-.4,te=[q('te
  at(0,0,2.9,()=>lead(t,{face:sing(t,0),aR:[.4,.8+sin(t*5.2)*.1,.1],aL:[-.4,.8-sin(t*5.2)*.1,.1],head:[0,-.12]}));
  if(!h){chips(t,3.6,.8,1,[['10 PEOPLE',2.9,L1[0],'#ffffff',q('ten',50.1)],['$1,000 DAY',3.3,'#f4f7fb','#0d2542',q('thousand',51.9)],['9% = $90',3.0,'#2fbf87','#06301f',q('ninety',54.3)]]);notes(t,6,{w:9,y:2.1,h:1.2,z:2,s:.7})}
  else if(!k){chips(t,6.35,-3,1.42,[['100 PEOPLE',3.2,L2[0],'#2b1a05',q('hundred',59)],['$10,000 DAY',3.5,'#f4f7fb','#0d2542',q('thousand',60.4)],['4% = $400',3.2,'#2fbf87','#06301f',q('four',62.6)]]);notes(t,9,{w:17,y:4.4,h:1.6,z:-1,s:1.0})}
- else chips(t,15.9,-21,2.7,[['1,000 PEOPLE',3.5,L3[0],'#ffffff',q('thousand',67.2)],['$100,000 DAY',3.8,'#f4f7fb','#0d2542',q('hundred',68.7)],['2% = $2,000',3.6,'#2fbf87','#06301f',q('two',71.4)]])}
+ else chips(t,15.9,-21,2.7,[['1,000 PEOPLE',3.5,L3[0],'#3a0f08',q('thousand',67.2)],['$100,000 DAY',3.8,'#f4f7fb','#0d2542',q('hundred',68.7)],['2% = $2,000',3.6,'#2fbf87','#06301f',q('two',71.4)]])}
 
 /* ---------- I: the smallest percentage, the biggest number ---------- */
 function sceneI(t){const sm=q('smallest',74.1),bg=q('biggest',75.3),mo=q('most',77);const D=[['9%','$90',L1,.16,1],['4%','$400',L2,.7,5],['2%','$2,000',L3,3.0,24]];
  at(X.I,0,0,()=>{curtain(0);D.forEach(([p,a,c,h,n],i)=>{const u=eo(P(t,q('did',73)-.1+i*.16,.8)),x=-3.6+i*3.7,H=Math.max(.05,h*u),hi=t>bg-.2;at(x,0,-.6,()=>{at(0,H/2,0,()=>G.box(2.3,H,1.6,.06,m(c[0],{e:c[0],es:i==2&&hi?.35:.12,r:.5})));
    at(0,H+(i==2?.52:1.0),.2,()=>popIn(P(t,q('did',73)+.3+i*.16,.4),()=>{G.s(1+(i==2?.1*pu(t,bg,.6):0));lb(a,[i==2?2.6:2.0,.76],i==2&&hi?'#2fbf87':'#f4f7fb',i==2&&hi?'#06301f':'#0d2542',{es:.5})}));
-   /* the percentage: a tag in front */at(0,i==2?2.3:.42,i==2?.9:1.55,()=>popIn(P(t,q('did',73)+.1+i*.14,.4),()=>{G.s(1+(i==2?.12*pu(t,sm,.6):0));lb(p,[1.25,.62],c[0],i==1?'#2b1a05':'#ffffff',{es:.55})}))})});
-  at(5.35,0,1.6,()=>{for(let i=0;i<8;i++){const u=P(t,mo-.3+i*.08,.4);if(u>0)at(-1.7+(i%4)*.62-.9,0,Math.floor(i/4)*.6-.2,()=>popIn(u,()=>{G.s(.8);man({t:t+i,i,hs:i%4,co:L3[i%3],face:sing(t,i),aR:[.3,.95,.05],aL:[-.3,.95,.05]})}))}});
-  at(-6.1,0,1.2,()=>lead(t,{face:t>bg-.3?'wow':'joy',head:[.6,-.15],aR:t>bg-.3?[.36,.95,.05]:null}))})}
+   /* the percentage: a tag in front */at(0,i==2?2.3:.42,i==2?.9:1.55,()=>popIn(P(t,q('did',73)+.1+i*.14,.4),()=>{G.s(1+(i==2?.12*pu(t,sm,.6):0));lb(p,[1.25,.62],c[0],i==1?'#2b1a05':i==2?'#3a0f08':'#ffffff',{es:.55})}))})});
+  at(5.35,0,1.6,()=>{for(let i=0;i<8;i++){const u=P(t,mo-.3+i*.08,.4);if(u>0)at(-1.7+(i%4)*.62-.9,0,Math.floor(i/4)*.6-.2,()=>popIn(u,()=>{G.s(.8);man({t:t+i,i,hs:i%4,co:L3[i%3],face:sing(t,i),aR:[.3,.95,.05],aL:[-.3,.95,.05]})}))}})})}
 
 /* ---------- J: add it up ---------- */
 function sceneJ(t){const a=[q('add',79.1),q('two',80.1),q('ninety',81.5)],ex=q('example',82.8),tn=q('ten',84.4);const D=[['LEVEL 1','$90',L1],['LEVEL 2','$400',L2],['LEVEL 3','$2,000',L3]];
- at(X.J,0,0,()=>{curtain(0);at(-.9,2.3,-.6,()=>{G.box(7.2,4.1,.2,.16,m('#122c47',{r:.45,k:.5}));D.forEach(([s,v,c],i)=>popIn(P(t,a[0]-.15+i*.2,.4),()=>{at(-1.9,1.42-i*.78,.2,()=>lb(s,[2.4,.58],c[0],i==1?'#2b1a05':'#ffffff',{es:.45,d:.08}));at(1.75,1.42-i*.78,.14,()=>G.quad(3.0,.62,{tx:T('sm7'+i,900,186,x=>txt(x,v,880,100,140,'#ffffff',{a:'right'})),un:1,ns:1,c:[1,1,1]}))}));
+ at(X.J,0,0,()=>{curtain(0);at(-.9,2.3,-.6,()=>{G.box(7.2,4.1,.2,.16,m('#122c47',{r:.45,k:.5}));D.forEach(([s,v,c],i)=>popIn(P(t,a[0]-.15+i*.2,.4),()=>{at(-1.9,1.42-i*.78,.2,()=>lb(s,[2.4,.58],c[0],i==1?'#2b1a05':i==2?'#3a0f08':'#ffffff',{es:.45,d:.08}));at(1.75,1.42-i*.78,.14,()=>G.quad(3.0,.62,{tx:T('sm7'+i,900,186,x=>txt(x,v,880,100,140,'#ffffff',{a:'right'})),un:1,ns:1,c:[1,1,1]}))}));
    popIn(P(t,a[1]-.35,.35),()=>at(0,-.72,.14,()=>G.box(6.4,.05,.03,.01,m('#ffd27a',{e:'#ffbf4a',es:.8}))));at(0,-1.35,.2,()=>popIn(P(t,a[1]-.2,.5),()=>{G.s(1+.06*pu(t,a[2],.6));const n=Math.round(2490*eo(P(t,a[1]-.2,1.5)));lb('$'+n.toLocaleString('en-US'),[5.2,.92],'#2fbf87','#06301f',{es:.55})}))});
   at(-.9,4.6,-.2,()=>popIn(P(t,ex-.5,.45),()=>lb('ON THAT EXAMPLE DAY',[4.8,.56],'#ffd27a','#2b1a05',{es:.5})));
-  at(4.5,0,.9,()=>lead(t,{face:'joy',head:[t<tn-.4?-.5:0,-.12],aL:t<tn-.4?[-.38,.8,.15]:[-.36,.95+sin(t*7)*.05,.05],aR:t>tn-.4?[.36,.95+sin(t*7)*.05,.05]:null}));at(4.5,2.55,.9,()=>popIn(P(t,tn-.35,.45),()=>lb('YOU TAUGHT 10',[2.9,.6],L1[0],'#ffffff',{es:.5})))})}
+  at(4.5,0,.9,()=>lead(t,{face:'joy',head:[t<tn-.4?-.5:0,-.12],aL:t<tn-.4?[-.38,.8,.15]:[-.36,.95+sin(t*7)*.05,.05],aR:t>tn-.4?[.36,.95+sin(t*7)*.05,.05]:null}));at(4.25,2.55,.9,()=>popIn(P(t,tn-.35,.45),()=>lb('YOU TAUGHT 10',[2.3,.52],L1[0],'#ffffff',{es:.5})))})}
 
 /* ---------- K: real life ---------- */
 function sceneK(t){const wk=q('week',88.6),nv=q('never',89.7),qt=q('quiet',91.6),lw=q('lower',93.1);
@@ -128,7 +126,7 @@ function sceneL(t){const te=q('teach',95.5),sh=q('show',97),an=q('answer',98.9),
  at(X.L,0,0,()=>{curtain(0);at(-.95,0,1.0,()=>lead(t,{face:t>an-.2&&t<be-.3?sing(t*.8,0):'joy',head:[.55,.12],aR:[.42,.62+sin(t*2.4)*.05,.26],aL:t>be-.2?[-.3,.5,.25]:null}),.45);
   /* the shy one */at(.95,0,1.0,()=>{G.s(.86);man({t,i:4,hs:3,co:L1[0],sk:'#c98a62',face:t<te?'sad':ok?sing(t,2):'joy',head:[-.5,t<te?.2:-.05],aL:[-.13,.42,.36],aR:[.13,.42,.36],hop:ok?Math.max(0,sin(t*5))*.1:0,hold:(l,r)=>at(0,l[1]+.05,l[2]+.02,()=>{G.rx(-.5);G.box(.4,.3,.03,.01,m('#f7f1e2',{e:[1,1,1],es:.14}))})})},-.4);
   /* the song sheet, big */at(0,3.05,-.8,()=>popIn(P(t,te-.45,.5),()=>{G.box(5.4,1.7,.1,.1,m('#f7f1e2',{e:[1,1,1],es:.22,ns:1}));for(let i=0;i<5;i++)at(0,.36-i*.18,.06,()=>G.box(4.9,.018,.02,0,m('#5b6b76',{ns:1})));for(let i=0;i<9;i++){const p=P(t,te-.1+i*.16,.3);at(-2.1+i*.52,-.3+[0,.18,.36,.27,.45,.36,.54,.36,.27][i],.1,()=>popIn(p,()=>{const on=Math.floor(t*2.6)%9==i;note(on?'#e7a93c':'#1f5f73',on?1.0:.8)}))}}));
-  [['SHOW',sh,'#4fb4cc',-3.1],['ANSWER',an,'#e7a93c',3.1],['BE THERE',be,'#2fbf87',0]].forEach(([s,a,c,x],i)=>at(x,i==2?.35:1.75,i==2?1.9:.6,()=>popIn(P(t,a-.2,.42),()=>lb(s,[i==2?2.2:1.9,.56],c,'#0d2542',{es:.5}))));
+  [['SHOW',sh,'#4fb4cc',-3.1],['ANSWER',an,'#e7a93c',3.1],['BE THERE',be,'#2fbf87',3.1]].forEach(([s,a,c,x],i)=>at(x,i==2?.95:1.75,.6,()=>popIn(P(t,a-.2,.42),()=>lb(s,[i==2?2.2:1.9,.56],c,'#0d2542',{es:.5}))));
   if(ok)notes(t,5,{w:2.4,y:1.9,h:1.2,z:1.4,s:.6,x:.6})})}
 
 /* ---------- M: you cannot lead without singing ---------- */
@@ -137,12 +135,12 @@ function sceneM(t){const nd=q('need',104.4),th=q('thousand',105.3),ow=q('own',10
   at(0,H*u,.9,()=>lead(t,{face:t>th?sing(t,0):'joy',hop:pu(t,th+.05,.5)*.2,aR:t>ld-.3?[.4,.85+sin(t*5.2)*.1,.1]:t>nd-.3?[.3,.6,.3]:null,aL:t>ld-.3?[-.4,.85-sin(t*5.2)*.1,.1]:null,head:[sin(t*1.2)*.12,-.08]}));
   at(0,3.75,.4,()=>popIn(P(t,ow-.25,.45),()=>lb('TRADING IN YOUR OWN ACCOUNT',[6.6,.66],'#f4f7fb','#0d2542',{es:.5})));
   for(let i=0;i<10;i++){const s=i<5?-1:1,k=i%5;at(s*(2.6+k*.8),0,.2-(k%2)*.7,()=>{const on=t>si-.35;man({t:t+i,i:i+1,hs:i%4,co:L1[i%3],face:on?sing(t,i):'joy',head:[-s*.4,-.1],aL:on?[-.34,.95,.05]:null,aR:on?[.34,.95,.05]:null,hop:on?Math.max(0,sin(t*5+i))*.12:0})})}
-  if(t>th)notes(t,t>si-.4?10:3,{w:t>si-.4?9:2,y:2.6,h:1.2,z:1,s:.75})})}
+  if(t>th)notes(t,t>si-.4?10:3,{w:t>si-.4?9:2,y:2.6,h:1.2,z:-1.2,s:.75})})}
 
 /* ---------- Z: 1,110 voices ---------- */
 function sceneZ(t){const n=q('nine',111.4),f=q('four',112),w0=q('two',112.8),th=q('thousand',118.1),te=q('ten',119.4),bn=q('it',120.7),t2=q('ten',121.1),c=t>bn-.1;
  choir(t,1,1,1,{pop:1,st:1,w:44});at(0,0,2.9,()=>lead(t,{face:sing(t,0),aR:[.4,.85+sin(t*5.2)*.1,.1],aL:[-.4,.85-sin(t*5.2)*.1,.1],head:[0,-.12]}));
- const o=1-P(t,q('and',116.2)-.3,.3);if(o>0)at(0,15.9,-21,()=>{G.s(o);[['9%',n,L1[0],'#ffffff'],['4%',f,L2[0],'#2b1a05'],['2%',w0,L3[0],'#ffffff']].forEach(([s,a,b,g],i)=>at((i-1)*6.6-0,0,0,()=>popIn(P(t,a-.2,.4),()=>{G.s(2.5);lb(s,[1.8,.95],b,g,{es:.55})})))});
+ const o=1-P(t,q('and',116.2)-.3,.3);if(o>0)at(0,15.9,-21,()=>{G.s(o);[['9%',n,L1[0],'#ffffff'],['4%',f,L2[0],'#2b1a05'],['2%',w0,L3[0],'#3a0f08']].forEach(([s,a,b,g],i)=>at((i-1)*6.6-0,0,0,()=>popIn(P(t,a-.2,.4),()=>{G.s(2.5);lb(s,[1.8,.95],b,g,{es:.55})})))});
  at(0,16.0,-21,()=>popIn(P(t,th-.5,.5)*(1-P(t,bn-.2,.3)),()=>{G.s(2.5+.12*pu(t,te,.6));lb('1,110 VOICES',[5.2,1.05],'#ffd27a','#2b1a05',{es:.6})}));
  at(0,3.75,1.0,()=>popIn(P(t,t2-.3,.45),()=>lb('IT BEGAN WITH 10',[4.4,.8],L1[0],'#ffffff',{es:.5})));if(c)notes(t,8,{w:10,y:2.1,h:1.3,z:2,s:.8})}
 

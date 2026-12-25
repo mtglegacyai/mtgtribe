@@ -4,7 +4,7 @@ MTG, 24 Dec 2026: "we would redo all the videos that we did using Leo voice, use
 powerful, more educational, more visual, more relatable ... stronger and congruent CTAs. Each video on the website should explain each topic and section in
 a crystal clear and easy way to understand that at the end of each video, the viewer understands exactly what was explained ... and what should they do next."
 
-**Live on his page since 24 Dec 2026: videos 1 to 6** (MTG: "Put videos 1 and 3 live on my Parity page", then "Yes, put How Does Arbitrage Work live", then "Put Why Now, How Do I Start and the bakery video live"). Video 7 waits for his word.
+**Live on his page since 24 Dec 2026: videos 1 to 6, and video 7 since 25 Dec 2026** (MTG: "Put videos 1 and 3 live on my Parity page", then "Yes, put How Does Arbitrage Work live", then "Put Why Now, How Do I Start and the bakery video live"). "Put the compensation plan video live on my Parity page" (video 7).
 
 **The top video of the page stays** (MTG, the same day: "do not replace the top video"). The game video stays too ("That one is perfect. Don't mess with that one").
 

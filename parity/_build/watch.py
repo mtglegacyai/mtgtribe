@@ -64,7 +64,8 @@ PAGES = {
                 sec=('#timing', 'Timing Is Everything')),
  'plan': dict(h1='Parity Arbitrage Compensation Plan Explained: 9%, 4% And 2% On 3 Levels',
               title='Parity Arbitrage Compensation Plan Explained (Video): 3 Levels, Worked Out With An Example', st='Parity Arbitrage Compensation Plan Explained (Video)',
-              lead="For builders: how Parity's optional 3-level plan adds up, worked out with Parity's own $100 example: you, 10, 100, 1,000. An example, not a promise.",
+              lead="One voice teaches ten, and each of them teaches ten more. That is how Parity's optional 3-level plan adds up, worked out with a $100 example in 2:12. An example, not a promise.",
+              sd="One voice teaches ten, and each teaches ten more: how Parity's optional 3-level plan adds up, with a $100 example. An example, not a promise.",
               sec=('#plan', 'For Builders')),
  'deposit': dict(h1='How To Deposit On Parity Arbitrage From Binance, Step By Step',
                  title='How To Deposit On Parity Arbitrage From Binance (Video): A Real $1,000 Deposit, Step By Step', st='How To Deposit On Parity Arbitrage From Binance (Video)',
@@ -102,10 +103,9 @@ ART = {
               poster='how-to-start-parity-arbitrage-explained-phone.webp'),
  'timing': dict(eye='PARITY ARBITRAGE VIDEO &middot; 1:39', og=['When Does', '<span class="g">My Deposit</span>', 'Start Trading?'],
                 sub='Posted, trades, results: three days, like a good bakery. And the 7 PM Panama cutoff.', wide='when-does-parity-arbitrage-start-trading-cover-1280.webp'),
- 'plan': dict(eye='PARITY ARBITRAGE VIDEO &middot; 4:46', og=['The Parity', '<span class="g">Compensation</span>', '<span class="g">Plan</span>'],
-              sub='You, 10, 100, 1,000: the 3 levels worked out, and how to lead your 10. An example, not a promise.', poster='parity-arbitrage-compensation-plan-poster.webp',
-              title='The <span class="g">Compensation Plan</span>', pts=['9%, 4% and 2%, paid daily', 'You, 10, 100, 1,000', 'How to lead your 10'],
-              cover='parity-arbitrage-compensation-plan-cover', d='4:46'),
+ 'plan': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:12', og=['The Parity', '<span class="g">Compensation</span>', '<span class="g">Plan</span>'],
+              sub='One voice teaches ten. How big is the choir? The 3 levels in one example, not a promise.', wide='parity-arbitrage-compensation-plan-3-levels-explained-cover-1280.webp',
+              poster='parity-arbitrage-compensation-plan-3-levels-explained-phone.webp'),
  'deposit': dict(eye='PARITY ARBITRAGE VIDEO &middot; 4:10', og=['How To', '<span class="g">Deposit</span>', 'On Parity'],
                  sub='A real $1,000 deposit from Binance, every tap shown. Then the proof of payment.', poster='how-to-deposit-on-parity-arbitrage-from-binance-poster.webp',
                  title='How To <span class="g">Deposit</span> On Parity', pts=['Your own deposit address', 'USDT on BEP20 from Binance', 'Proof of payment'],
@@ -147,7 +147,7 @@ CARD = {
  'twofa': ('Turn On 2FA', 'Protect your withdrawals with Google Authenticator: the QR code, your six-digit code, your backup codes.', 'Tutorial'),
  'deposit': ('Deposit From Binance', 'A real $1,000 deposit, every tap shown: your own address, the right network, and why you send $1,001.', 'Tutorial'),
  'proof': ('Submit Your Proof Of Payment', 'Amount sent and your transaction hash, so Parity can verify and credit your deposit.', 'Tutorial'),
- 'plan': ('The Compensation Plan', "9%, 4% and 2% on 3 levels, worked out with Parity's own $100 example. An example, not a promise.", 'For Builders'),
+ 'plan': ('How Does The Compensation Plan Work?', "One voice teaches ten: 9%, 4% and 2% on 3 levels, worked out with a $100 example. An example, not a promise.", 'For Builders'),
 }
 assert sorted(CARD) == sorted(SLUG), 'every video has its title'
 

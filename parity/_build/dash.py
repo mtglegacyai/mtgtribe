@@ -14,7 +14,7 @@ import json
 SECTIONS = [
  dict(id='explainers', name='Explainer Videos', door='Understand Parity', c='xp', unit='Explainer', tab='Explainers', icon='play',
       line='Understand Parity first. Watch them in order, or pick the one that answers your question.',
-      keys=['explainer', 'predict', 'arb', 'diff', 'game', 'whynow', 'week', 'timing', 'plan'], fan=['predict', 'week', 'plan']),
+      keys=['explainer', 'predict', 'arb', 'diff', 'luck', 'game', 'whynow', 'week', 'timing', 'plan'], fan=['predict', 'week', 'plan']),
  dict(id='tutorials', name='Step-By-Step Tutorials', nh='<span class="nw">Step-By-Step</span> Tutorials', door='Follow every tap', c='tu', unit='Step', tab='Tutorials', icon='steps',
       line="Already joined? Follow along on your own phone, one tap at a time, in MTG's voice.",
       keys=['twofa', 'deposit', 'proof'], fan=['twofa', 'deposit', 'proof']),
@@ -24,6 +24,7 @@ SHORT = {
  'predict': 'YES or NO questions with a price',
  'arb': 'One street, two prices, and the gap',
  'diff': 'Guessing a price or measuring a gap',
+ 'luck': 'A roulette wheel and one coin',
  'game': 'One basketball shot, two prices',
  'whynow': 'The road that grew, and JD Osorio',
  'week': 'If you can catch a flight, you can do this',
@@ -92,7 +93,7 @@ body{padding-bottom:calc(var(--foot) + env(safe-area-inset-bottom,0px) + 26px)}
 .vm .du .ic{width:12px;height:12px}
 .vr-k,.vf-k{position:relative;z-index:2;display:inline-flex;align-items:center;min-height:34px;font-weight:600;color:var(--muted);text-decoration:underline;text-decoration-color:rgba(157,179,195,.45);text-underline-offset:4px}
 .vr-k:hover,.vf-k:hover{color:#fff}
-.vr{position:relative;display:grid;grid-template-columns:42px minmax(64px,min(118px,100% - 66px - 8.2rem)) minmax(0,1fr);gap:0 12px;align-items:center;margin:0 -8px;padding:15px 8px 11px;border-top:1px solid rgba(150,205,215,.15);border-radius:0;transition:background .25s}
+.vr{position:relative;display:grid;grid-template-columns:42px minmax(64px,min(118px,100% - 66px - 8.2em)) minmax(0,1fr);gap:0 12px;align-items:center;margin:0 -8px;padding:15px 8px 11px;border-top:1px solid rgba(150,205,215,.15);border-radius:0;transition:background .25s}
 .vr:hover{background:rgba(255,255,255,.035)}
 .wv .vr h3{margin:0;font-size:1.03rem;line-height:1.24;letter-spacing:-.012em}
 .vr h3 button{display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -123,7 +124,7 @@ body{padding-bottom:calc(var(--foot) + env(safe-area-inset-bottom,0px) + 26px)}
 .hand p{margin:-4px 0 0;max-width:28em;color:var(--soft);text-wrap:balance}
 .vb .end{margin-top:30px}
 .vlinks{display:grid;justify-items:center;gap:0;margin-top:14px;text-align:center}
-@media (max-width:359px){.door .go{padding:10px 14px;font-size:.86rem}.vr{grid-template-columns:36px minmax(64px,min(98px,100% - 56px - 8.2rem)) minmax(0,1fr);gap:0 10px}.vr .no{width:36px;height:36px;font-size:1.05rem}.tu .vr:before{left:25px}.fan{transform:scale(.88);margin:-6px 0 6px}}
+@media (max-width:359px){.door .go{padding:10px 14px;font-size:.86rem}.vr{grid-template-columns:36px minmax(64px,min(98px,100% - 56px - 8.2em)) minmax(0,1fr);gap:0 10px}.vr .no{width:36px;height:36px;font-size:1.05rem}.tu .vr:before{left:25px}.fan{transform:scale(.88);margin:-6px 0 6px}}
 @media (max-width:599px){.vr .wst.w b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.vr .vm{gap:0 8px;font-size:.82rem}.vr .th i{width:28px;height:28px}.vr .th i .ic{width:12px;height:12px}}
 @media (min-width:600px){.doors{gap:18px;margin-top:28px}.door{padding:26px 18px 22px}.fan{transform:scale(1.25);margin:14px 0 28px}
  .vs{margin-top:36px;padding:44px 34px 20px;border-radius:36px}.vl{margin-top:26px}

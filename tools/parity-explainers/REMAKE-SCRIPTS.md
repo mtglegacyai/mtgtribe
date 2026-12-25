@@ -262,6 +262,38 @@ each row; the wide shot of 1,110; the leader steps back to help one shy singer. 
 
 ---
 
+## 8. Is This Gambling? (new, asked for on 25 Dec 2026: "clearly and crystal clearly differentiate between what parity arbitrage is doing and gambling")
+
+> Put one dollar on every number of a roulette wheel. All thirty seven of them. You can't miss. So, how much do you win?
+>
+> Nothing. You paid thirty seven dollars. The winning number gives you back thirty six. You covered everything, and you still lost a dollar. Every single spin. Remember that dollar. It's the difference between gambling, and arbitrage.
+>
+> So what makes something a gamble? Three things. You pick a side. Luck decides the rest. And in a casino, the odds are set so that, over time, the house wins.
+>
+> Let's make it simple, with one coin. The gambler buys one ticket: heads. Fingers crossed. If it's heads, it's a party. If it's tails, the money is gone. The gambler needs to be right.
+>
+> Now, meet someone else. Same coin. Same toss. But she isn't looking at the coin. She's looking at the prices. At the blue window, heads costs forty five cents. At the gold window, tails costs fifty one. And the right ticket pays one dollar.
+>
+> So she buys both. Forty five, plus fifty one. Ninety six cents. Up goes the coin. Heads? She gets one dollar. Tails? She gets one dollar. She never needed to know.
+>
+> Now put the two side by side. At the roulette table, you cover everything: thirty seven in, thirty six back. With two different prices, you cover both sides: ninety six cents in, one hundred back. The casino's numbers are against you before the wheel even spins. Arbitrage only starts when the numbers add up first.
+>
+> That's what Parity's technology is built for. It doesn't ask who will win. It looks for the same question, at two different prices. Then it checks the costs, the rules and the risk, before it acts.
+>
+> Is it free of risk? No. Nothing that involves money is. One side can fail to fill. A price can move first. Two platforms can settle differently. But you can test every stone before you step on it. You can't test luck.
+>
+> So here's a question you can use anywhere. Do I need to be right about what happens next? If the answer is yes, it's a bet. Buy only one side, and hope? That's a bet too. Arbitrage takes both sides, or it takes nothing.
+>
+> So now you know. A gambler needs a winner. Arbitrage needs a gap. One crosses their fingers. The other one checks the numbers.
+
+- SITE: "If you'd rather check the numbers, you're in the right place. Tap any gold Join button to create your free account, or keep scrolling to learn more first."
+- SOCIAL (never TikTok): "If you'd rather check the numbers, see how it works, step by step, at MTG tribe dot com slash Parity."
+
+The argument: cover all 37 numbers of a roulette wheel and you still lose $1 (37 numbers, a single number pays 35 to 1 plus the stake: $36 back), cover both sides at two different prices and the numbers can add up before
+anything happens. The test: "Do I need to be right about what happens next?" The risks are said out loud. Example prices, before costs, labelled on screen. Kit `luck08/`. Live since 25 Dec 2026 (MTG saw the film first, then "Put it live"): section 02, its own page, the dashboard, the FAQ "Is Parity gambling?".
+
+---
+
 **Facts:** every number is on mtgtribe.com/parity today (terms, timing, the plan, volumes and traders from Parity's presentation). Volume is notional. JD Osorio, the dates and the minimum are Parity's own. The gap example in
 video 2 (43 + 54 = 97) and the 60, 80 and 70 cents in video 1 are examples and are labelled so on screen. The plan's example is MTG's own from 19 Dec 2026, at $100 a day per person.
 **The voice:** the narrator's one recording holds only the sentences of the hero video. These scripts are new words, so they need his voice in one of two ways: Parity records them with him, or MTG allows the copy of his voice made

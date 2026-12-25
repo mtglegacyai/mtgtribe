@@ -639,7 +639,13 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   "Why Now?" says pre-launch, $1,000, the summit in January and the launch in mid February: it needs new lines after each of those dates (Roadmap watch below). **Video 7 is live since 25 Dec 2026** (MTG: "Put the compensation plan video live
   on my Parity page"): "How Does The Compensation Plan Work?" (2:12, one voice teaches ten, a choir of 1,110, `VIDEOS['plan']`) took the place of Leo's 4:46 one: at the top of
   the compensation plan section, the FAQ "Do I earn commissions just by sharing my link?", its video page (same address), the dashboard, the downloads page, the app and the
-  client copies. That completes the seven remakes. Pay-plan words: never on TikTok. **A
+  client copies. That completes the seven remakes. Pay-plan words: never on TikTok.
+  **"Is This Gambling?" is live since 25 Dec 2026** (MTG: "crystal clearly differentiate between what parity arbitrage is doing and gambling ... a very very strong argument"; he saw
+  the film first, then "Put it live"): 2:28, the roulette table ($37 in, $36 back) and one coin (45 and 51 cents, 96 for both), `VIDEOS['luck']`, kit `tools/parity-explainers/luck08/`,
+  a new video, nothing replaced: the second card in section 02 ("Watch Next", under "Is This Crypto Trading?"), the new FAQ "Is Parity gambling?", its own page
+  /parity/videos/is-parity-arbitrage-gambling/, the dashboard (13 videos, 10 explainers), the downloads page (the page cut; no share version made), the app and the client copies. The
+  argument to keep in every text: the method differs (a gambler needs to be right, arbitrage takes both sides only when the numbers add up first), said with its three risks (a side that
+  does not fill, a price that moves first, platforms that settle differently). Never write that it is "not gambling" in law, or free of risk: countries class prediction markets differently. **A
   video on his page never says "ask your referrer"** (MTG: "the call to action should be congruent with where each video goes ... in the voice and text").
   **Every video: the narrator speaks from start to finish (MTG, the same day, on version 1, which told an 1866 story in silent pictures: "the narrator doesn't
   speak from start to finish ... the entire video doesn't make sense when you are listening to it ... I want you to fix that"):** no silent scenes, every picture

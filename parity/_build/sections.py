@@ -16,7 +16,7 @@ DUEL = [('What you do', 'Guess: up or down', 'Measure a price gap'),
         ('What drives it', 'Fear and greed', 'Checks: costs, liquidity, execution risk')]
 
 TOPICS = [('About Parity', 'info', ['What is Parity Arbitrage?', 'Is Parity Arbitrage legit?', 'How does prediction market arbitrage work?', 'What is a prediction market?',
-                                    'Is Parity crypto trading?', 'Who is the founder and CEO of Parity Arbitrage?', 'How big are prediction markets?', 'When does Parity launch?']),
+                                    'Is Parity crypto trading?', 'Is Parity gambling?', 'Who is the founder and CEO of Parity Arbitrage?', 'How big are prediction markets?', 'When does Parity launch?']),
           ('Getting Started', 'start', ['How much do I need to start?', "I've never bought crypto. Can I still join?", 'How do I join Parity?', 'How is my account protected?',
                                         'I already have an account. Where do I log in?', 'Can I talk to someone first?']),
           ('Your Money', 'money', ['How do deposits and withdrawals work?', 'What are the minimum deposit and withdrawal amounts?', 'How do I submit my proof of payment?',
@@ -112,7 +112,7 @@ def build(B, X):
  <table class="duel rv"><caption class="sr">Crypto trading compared with prediction market arbitrage</caption>
   <thead><tr><th scope="col" class="dn1">{BALL}<span>Crypto Trading</span></th><th scope="col" class="dy1">{TAPE}<span>Prediction Market Arbitrage</span></th></tr></thead>
   <tbody>{rows}</tbody></table>
- <div class="rv">{vcard('diff', 'In Pictures', 'The Rider Or The Engineer?', 'One guesses the next move. One measures the gap.')}</div>
+ <div class="rv">{vcard('diff', 'In Pictures', 'The Rider Or The Engineer?', 'One guesses the next move. One measures the gap.')}{vcard('luck', 'Watch Next', 'Is This Gambling?', 'One crosses their fingers. One checks the numbers.')}</div>
  <blockquote class="qt rv"><p>&ldquo;We're not trying to predict the future. We're identifying inefficiencies in how markets price it.&rdquo;</p><cite>Parity Arbitrage</cite></blockquote>
 </section>'''
 

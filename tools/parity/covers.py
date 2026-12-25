@@ -302,6 +302,7 @@ SCENES = {
  'arb': _pc('stall-a', 4, 38, 335, 374) + _pc('stall-b', 461, 38, 335, 374),
  'twofa': '<i class="ph2"><u></u><b>482 913</b><i class="cd"></i></i><i class="shd">SHIELD</i>',
  'diff': _pc('rider', 6, 34, 331, 382) + _pc('engineer', 463, 34, 331, 382),
+ 'luck': _pc('wheel', 2, 114, 352, 220) + _pc('towers', 463, 34, 326, 382),
  'game': f'<i class="full" style="background-image:url({_art("court")})"></i>',
  'whynow': '<i class="jdr" style="background-image:url(JDPHOTO)"></i><i class="bars">' + ''.join(f'<u style="height:{h}px"></u>' for h in (70, 96, 150, 205, 300)) + '</i>',
  'week': _pc('traveller', 14, 30, 336, 388) + _pc('takeoff', 436, 116, 366, 175),

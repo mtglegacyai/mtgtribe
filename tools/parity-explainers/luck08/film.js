@@ -30,7 +30,7 @@ hl('Heads: t:45¢=five',53.1,q('at',55.6)-.35);
 hl('Tails: g:51¢=one',56.5,q('and',58.6)-.35);
 hl('The right one | pays t:$1.=dollar',58.8,q('so',61.1)-.35);
 hl('She buys t:both.',61.2,q('forty',62.3)-.3);
-hl('45¢=five + 51¢=one = g:96¢=six',62.6,q('up',66.1)-.4);
+hl('45¢=five + 51¢=one &#61; g:96¢=six',62.6,q('up',66.1)-.4);
 hl('Up goes | the g:coin.',66.1,q('heads',67.3)-.3);
 hl('t:Heads? | She gets $1.=dollar',67.3,q('tails',69.6)-.35);
 hl('g:Tails? | She gets $1.=dollar',69.6,q('she',71.9)-.3);

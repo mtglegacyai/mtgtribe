@@ -67,7 +67,7 @@ function tiles(){
   COINS.forEach(function(c){
     var el=d.createElement('div');el.className='coin sk';el.id='coin-'+c[0];
     el.innerHTML='<span class="sym" aria-hidden="true">'+c[3]+'</span><span class="nm">'+c[1]+'<small>'+c[2]+'</small></span><span class="ch">+0.00%</span><span class="px">$00,000</span><span class="vl"></span>'+
-      '<svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none" role="img" aria-label="'+c[1]+' price over the last 7 days"></svg><span class="r7"><span class="lo"></span><span class="hi"></span></span><span class="tip" aria-hidden="true"></span>';
+      '<svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none" role="img" aria-label="'+c[1]+' price over the last 7 days"></svg><span class="r7"><span class="lo"></span><span class="hi"></span></span><span class="tip" aria-hidden="true"></span>'+(w.MTGCoins?w.MTGCoins.html(c[2],true):'');
     grid.insertBefore(el,stock);
   });
 }

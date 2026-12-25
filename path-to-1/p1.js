@@ -213,6 +213,8 @@ function tokPanel(c) {
  ];
  return `<div class="tok"><h4>Tokenomics</h4><dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><p class="tsrc">Checked ${esc(day(t.checked))}. Sources: ${t.sources.map((s) => `<a href="${esc(s)}" rel="nofollow noopener" target="_blank">${esc(host(s))}</a>`).join(', ')}</p></div>`;
 }
+// the two safety buttons: official contract address and official website (assets/coins, MTG 25 Dec 2026)
+function offi(sym, small) { return window.MTGCoins ? MTGCoins.html(sym, small) : ''; }
 function daysTo(iso) { const t = new Date(iso + 'T00:00:00+02:00').getTime(); return Math.ceil((t - Date.now()) / 864e5); }
 
 function render() {
@@ -241,6 +243,7 @@ function render() {
    <div class="ct">${logo(c)}<div><h3 id="h-${c.sym}">${esc(c.name)} <span class="mu" style="font-family:var(--b);font-size:15px;font-weight:800">${esc(c.sym)}</span></h3><div class="tag">${esc(c.tag)}</div></div>${c.rank ? `<span class="rank">#${c.rank}</span>` : ''}</div>
    <div class="pricerow"><div class="price">${money(c.p)}</div><div class="chips">${c.d24 != null ? `<span class="chip">${pct(c.d24)} 24h</span>` : ''}${c.d7 != null ? `<span class="chip">${pct(c.d7)} 7d</span>` : ''}</div></div>
    ${spark(c.spark)}
+   ${offi(c.sym)}
    ${c.warn ? `<p class="warn">${esc(c.warn)}</p>` : ''}
    <div class="need"><div class="n">${times(c.p)}x</div><p>The price would need to grow about <b>${times(c.p)} times</b> to reach $1.</p></div>
    <div class="stats">
@@ -272,7 +275,7 @@ function render() {
   return `<div class="date"><div class="cal"><b>${mon}</b><span>${x.approx ? '~' : dt.getDate()}</span></div><div><h3>${esc(x.t)}</h3><p>${esc(x.s)}</p><span class="left">${n > 0 ? (x.approx ? 'About ' : '') + n + ' days left' : n === 0 ? 'Today' : 'Passed'}</span></div></div>`;
  }).join('');
  // ruled out
- $('#outtbl tbody').innerHTML = outs.map((c) => `<tr><td data-l="Coin"><b>${esc(c.name)} <span class="mu">${esc(c.sym)}</span></b><small>${esc(c.why)}</small>${c.t ? `<details class="tokd"><summary>Tokenomics, ATH and ATL</summary><div class="stats">${extLines(c)}</div>${tokPanel(c)}</details>` : ''}</td><td data-l="Price">${money(c.p)} ${c.d24 != null ? pct(c.d24) : ''}</td><td data-l="24h volume"><span class="vol">${volume(c)}</span></td><td data-l="Max supply">${c.cap === 'none' ? '<span class="dn">No max supply</span>' : count(c.sup)}</td><td data-l="FDV at $1">${money(c.sup)}${c.cap === 'none' ? '<small> at today\'s supply</small>' : ''}</td><td data-l="Needs"><span class="xx">${times(c.p)}x</span></td></tr>`).join('');
+ $('#outtbl tbody').innerHTML = outs.map((c) => `<tr><td data-l="Coin"><b>${esc(c.name)} <span class="mu">${esc(c.sym)}</span></b><small>${esc(c.why)}</small>${offi(c.sym, true)}${c.t ? `<details class="tokd"><summary>Tokenomics, ATH and ATL</summary><div class="stats">${extLines(c)}</div>${tokPanel(c)}</details>` : ''}</td><td data-l="Price">${money(c.p)} ${c.d24 != null ? pct(c.d24) : ''}</td><td data-l="24h volume"><span class="vol">${volume(c)}</span></td><td data-l="Max supply">${c.cap === 'none' ? '<span class="dn">No max supply</span>' : count(c.sup)}</td><td data-l="FDV at $1">${money(c.sup)}${c.cap === 'none' ? '<small> at today\'s supply</small>' : ''}</td><td data-l="Needs"><span class="xx">${times(c.p)}x</span></td></tr>`).join('');
 }
 
 function setLive(state, text) { const el = $('#live'); el.className = 'live ' + state; $('#lt').textContent = text; }

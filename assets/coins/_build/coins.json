@@ -1,0 +1,3456 @@
+{
+ "updated": "2026-12-25",
+ "coins": {
+  "NIGHT": {
+   "name": "Midnight",
+   "status": "token",
+   "website": "https://midnight.network/",
+   "site_sources": [
+    "https://midnight.network/night",
+    "https://docs.midnight.network/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Cardano",
+     "kind": "policy ID + asset name",
+     "address": "0691b2fecca1ac4f53cb6dfb00b7013e561d1f34403b957cbb5af1fa4e49474854",
+     "official_source": "https://midnight.network/night",
+     "independent_source": "https://www.coingecko.com/en/coins/midnight-3",
+     "also_matched": []
+    }
+   ],
+   "notes": "Only the Cardano asset is published by the project. A BNB Chain copy exists through the third party Wanchain bridge, which was hacked in July 2026 (about 515 million NIGHT taken from the bridge); Midnight said its own network was not affected, but the BNB copy should not be offered as official."
+  },
+  "WAL": {
+   "name": "Walrus",
+   "status": "token",
+   "website": "https://www.walrus.xyz/",
+   "site_sources": [
+    "https://www.walrus.xyz/",
+    "https://www.coingecko.com/en/coins/walrus-2"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Sui",
+     "kind": "coin type",
+     "address": "0x356a26eb9e012a68958082340d4c4116e7f55615cf27affcff209cf0ae544f59::wal::WAL",
+     "official_source": "https://docs.wal.app/docs/network-reference",
+     "independent_source": "https://www.coingecko.com/en/coins/walrus-2",
+     "also_matched": [
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Sui only."
+  },
+  "FF": {
+   "name": "Falcon Finance",
+   "status": "token",
+   "website": "https://falcon.finance/",
+   "site_sources": [
+    "https://falcon.finance/",
+    "https://www.coingecko.com/en/coins/falcon-finance-ff"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0xFA1C09fC8B491B6A4d3Ff53A10CAd29381b3F949",
+     "official_source": "https://docs.falcon.finance/resources/smart-contracts/",
+     "independent_source": "https://www.coingecko.com/en/coins/falcon-finance-ff",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "BNB Chain",
+     "kind": "contract address",
+     "address": "0xAC23B90A79504865D52B49B327328411a23d4dB2",
+     "official_source": "https://docs.falcon.finance/resources/smart-contracts/",
+     "independent_source": "https://www.coingecko.com/en/coins/falcon-finance-ff",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Official versions on Ethereum and BNB Chain, with different addresses."
+  },
+  "KMNO": {
+   "name": "Kamino",
+   "status": "unconfirmed",
+   "website": "https://kamino.com/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/kamino",
+    "https://kamino.com/docs/kmno"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Every independent source gives the same Solana address (CoinGecko, DexScreener, Uniswap and BitGo lists), but no page of Kamino itself that could be read prints it: token page, KMNO docs, program addresses and SDK packages were read, kamino.com refuses automated reading.",
+   "looked_at": [
+    "https://kamino.com/docs/kmno",
+    "https://docs.kamino.finance/kmno/token-info",
+    "https://docs.kamino.finance/kmno/staking",
+    "https://kamino.com/docs/build/resources/program-addresses (site refuses automated reading)",
+    "https://blockworks.com/token-transparency/filing/kamino",
+    "Kamino-Finance GitHub repos klend-sdk, kliquidity-sdk, farms-sdk, scope, kvault, limo, audits and npm packages"
+   ],
+   "say": [
+    "warn",
+    "Contract address not confirmed",
+    "No page of Kamino itself that we could read shows it"
+   ]
+  },
+  "BMT": {
+   "name": "Bubblemaps",
+   "status": "token",
+   "website": "https://bubblemaps.io",
+   "site_sources": [
+    "https://bubblemaps.io",
+    "https://www.coingecko.com/en/coins/bubblemaps"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Solana",
+     "kind": "mint address",
+     "address": "FQgtfugBdpFN7PZ6NdPrZpVLDBrPGxXesi4gVu3vErhY",
+     "official_source": "https://wiki.bubblemaps.io/llms-full.txt",
+     "independent_source": "https://www.coingecko.com/en/coins/bubblemaps",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "BNB Chain",
+     "kind": "contract address",
+     "address": "0x7d814b9eD370Ec0a502EdC3267393bF62d891B62",
+     "official_source": "https://wiki.bubblemaps.io/llms-full.txt",
+     "independent_source": "https://www.coingecko.com/en/coins/bubblemaps",
+     "also_matched": []
+    }
+   ],
+   "notes": "Two official versions, Solana and BNB Chain."
+  },
+  "SPK": {
+   "name": "Spark",
+   "status": "token",
+   "website": "https://spark.finance/",
+   "site_sources": [
+    "https://spark.finance/",
+    "https://www.coingecko.com/en/coins/spark"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0xc20059e0317DE91738d13af027DfC4a50781b066",
+     "official_source": "https://docs.spark.finance/dev/spk",
+     "independent_source": "https://etherscan.io/token/0xc20059e0317de91738d13af027dfc4a50781b066",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Spark moved from spark.fi to spark.finance (its old docs redirect there; Etherscan still shows spark.fi). The CoinGecko slug that works is 'spark', not 'spark-2'. The SPK airdrop claim closed on 17 Dec 2025, so any claim site is fake."
+  },
+  "SIGN": {
+   "name": "Sign",
+   "status": "token",
+   "website": "https://sign.global/",
+   "site_sources": [
+    "https://sign.global/",
+    "https://www.coingecko.com/en/coins/sign-global"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0x868FCEd65edBF0056c4163515dD840e9f287A4c3",
+     "official_source": "https://www.sign.global/Sign_SIGN_MiCA_Whitepaper.pdf",
+     "independent_source": "https://www.coingecko.com/en/coins/sign-global",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "BNB Chain",
+     "kind": "contract address",
+     "address": "0x868FCEd65edBF0056c4163515dD840e9f287A4c3",
+     "official_source": "https://www.sign.global/Sign_SIGN_MiCA_Whitepaper.pdf",
+     "independent_source": "https://www.coingecko.com/en/coins/sign-global",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "Base",
+     "kind": "contract address",
+     "address": "0x868FCEd65edBF0056c4163515dD840e9f287A4c3",
+     "official_source": "https://www.sign.global/Sign_SIGN_MiCA_Whitepaper.pdf",
+     "independent_source": "https://www.coingecko.com/en/coins/sign-global",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "sign.global loads by script, so its text could not be read, but the project's white paper opens on the same domain."
+  },
+  "KGEN": {
+   "name": "KGeN",
+   "status": "token",
+   "website": "https://kgen.io/",
+   "site_sources": [
+    "https://kgen.io/",
+    "https://www.coingecko.com/en/coins/kgen"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Aptos",
+     "kind": "fungible asset address",
+     "address": "0x2a8227993a4e38537a57caefe5e7e9a51327bf6cd732c1f56648f26f68304ebc",
+     "official_source": "https://kgen.gitbook.io/usdkgen-faq",
+     "independent_source": "https://www.coingecko.com/en/coins/kgen",
+     "also_matched": [
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "BNB Chain",
+     "kind": "contract address",
+     "address": "0xF3d5b4c34Ed623478cc5141861776E6cf7AE3A1E",
+     "official_source": "https://kgen.gitbook.io/usdkgen-faq",
+     "independent_source": "https://www.coingecko.com/en/coins/kgen",
+     "also_matched": [
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "The project's FAQ says KGEN is on two chains, Aptos and BNB Chain."
+  },
+  "LISTA": {
+   "name": "Lista DAO",
+   "status": "token",
+   "website": "https://lista.org/",
+   "site_sources": [
+    "https://lista.org/",
+    "https://www.coingecko.com/en/coins/lista-dao"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "BNB Chain",
+     "kind": "contract address",
+     "address": "0xFceB31A79F71AC9CBDCF853519c1b12D379EdC46",
+     "official_source": "https://github.com/lista-dao/lista-token/blob/master/test/EmissionVoting.t.sol",
+     "independent_source": "https://www.coingecko.com/en/coins/lista-dao",
+     "also_matched": [
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "BNB Chain only."
+  },
+  "CC": {
+   "name": "Canton Coin",
+   "status": "native",
+   "website": "https://www.canton.network/",
+   "site_sources": [
+    "https://www.canton.network/",
+    "https://www.coingecko.com/en/coins/canton-network"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of the Canton Network, so it has no contract address. Bridged CC now exists on Solana, BNB Chain and HyperEVM, but it was deployed by LayerZero Labs, not by Canton or Digital Asset (per Solana Compass, 3 Dec 2026); several fake CC tokens also exist.",
+   "looked_at": [
+    "https://www.canton.network/",
+    "https://solanacompass.com/news/canton-coin-is-live-on-solana-through-layerzero-with-a-sunrise-listing-and-raydium-trading",
+    "https://www.coingecko.com/en/coins/canton-network"
+   ]
+  },
+  "HANDL": {
+   "name": "HandlPay",
+   "status": "token",
+   "website": "https://www.handlpay.com/",
+   "site_sources": [
+    "https://www.handlpay.com/",
+    "https://www.coingecko.com/en/coins/handlpay"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Base",
+     "kind": "contract address",
+     "address": "0x3BBCb624CB9A1f73163A886F460f47603E5E4425",
+     "official_source": "https://www.handlpay.com/token",
+     "independent_source": "https://www.coingecko.com/en/coins/handlpay",
+     "also_matched": []
+    },
+    {
+     "chain": "Polygon",
+     "kind": "contract address",
+     "address": "0xf4C3Fac9c98aA62474998E299495B699DFDb00Eb",
+     "official_source": "https://www.handlpay.com/token",
+     "independent_source": "https://www.coingecko.com/en/coins/handlpay",
+     "also_matched": []
+    }
+   ],
+   "notes": "The addresses differ on Base and Polygon, so the chain label matters. The official token page links a bridge for Canton but prints no Canton identifier."
+  },
+  "SXT": {
+   "name": "Space and Time",
+   "status": "token",
+   "website": "https://www.spaceandtime.io",
+   "site_sources": [
+    "https://www.spaceandtime.io",
+    "https://www.coingecko.com/en/coins/space-and-time"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0xE6Bfd33F52d82Ccb5b37E16D3dD81f9FFDAbB195",
+     "official_source": "https://spaceandtime.io/blog/introducing-the-space-and-time-sxt-token",
+     "independent_source": "https://www.coingecko.com/en/coins/space-and-time",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Ethereum is confirmed. The Base version is listed by CoinGecko and Chainlink but no page of the project naming it was found."
+  },
+  "SOLV": {
+   "name": "Solv Protocol",
+   "status": "token",
+   "website": "https://solv.finance/",
+   "site_sources": [
+    "https://solv.finance/",
+    "https://www.coingecko.com/en/coins/solv-protocol"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "BNB Chain",
+     "kind": "contract address",
+     "address": "0xabE8E5CabE24Cb36df9540088fD7cE1175b9bc52",
+     "official_source": "https://docs.solv.finance/solv-token/solv-contract-addresses",
+     "independent_source": "https://www.coingecko.com/en/coins/solv-protocol",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0x169E36F327cAA83d004f5c2668AC25A1424C940d",
+     "official_source": "https://docs.solv.finance/solv-token/solv-contract-addresses",
+     "independent_source": "https://www.coingecko.com/en/coins/solv-protocol",
+     "also_matched": [
+      "Uniswap default token list 23.1.0"
+     ]
+    }
+   ],
+   "notes": "BNB Chain holds most of the supply (8.4 billion against 1.26 billion on Ethereum, per the docs)."
+  },
+  "REZ": {
+   "name": "Renzo",
+   "status": "token",
+   "website": "https://www.renzofinance.com/",
+   "site_sources": [
+    "https://www.renzofinance.com/",
+    "https://www.coingecko.com/en/coins/renzo"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0x3B50805453023a91a8bf641e279401a0b23FA6F9",
+     "official_source": "https://docs.renzofinance.com/governance/rez.md",
+     "independent_source": "https://www.coingecko.com/en/coins/renzo",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "Base",
+     "kind": "contract address",
+     "address": "0xf757c9804cF2EE8d8Ed64e0A8936293Fe43a7252",
+     "official_source": "https://docs.renzofinance.com/governance/rez.md",
+     "independent_source": "https://www.coingecko.com/en/coins/renzo",
+     "also_matched": []
+    },
+    {
+     "chain": "Solana",
+     "kind": "mint address",
+     "address": "3DK98MXPz8TRuim7rfQnebSLpA7VSoc79Bgiee1m4Zw5",
+     "official_source": "https://docs.renzofinance.com/governance/rez.md",
+     "independent_source": "https://www.coingecko.com/en/coins/renzo",
+     "also_matched": [
+      "Uniswap default token list 23.1.0"
+     ]
+    }
+   ],
+   "notes": "Renzo now uses renzofinance.com and leads with a new trading product (Renzo Basis); the older staking app and forum are still on renzoprotocol.com, linked from the new site. REZ is unchanged."
+  },
+  "TREE": {
+   "name": "Treehouse",
+   "status": "token",
+   "website": "https://www.treehouse.finance/",
+   "site_sources": [
+    "https://www.treehouse.finance/",
+    "https://www.coingecko.com/en/coins/treehouse"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0x77146784315Ba81904d654466968e3a7c196d1f3",
+     "official_source": "https://docs.treehouse.finance/protocol/tree-token/introduction",
+     "independent_source": "https://www.coingecko.com/en/coins/treehouse",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "BNB Chain",
+     "kind": "contract address",
+     "address": "0x77146784315Ba81904d654466968e3a7c196d1f3",
+     "official_source": "https://governance.treehouse.finance/t/tip-15-strengthening-tree-token-security-through-risk-controls/48",
+     "independent_source": "https://www.coingecko.com/en/coins/treehouse",
+     "also_matched": [
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "Avalanche",
+     "kind": "contract address",
+     "address": "0x77146784315Ba81904d654466968e3a7c196d1f3",
+     "official_source": "https://governance.treehouse.finance/t/tip-15-strengthening-tree-token-security-through-risk-controls/48",
+     "independent_source": "https://www.coingecko.com/en/coins/treehouse",
+     "also_matched": [
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "HyperEVM",
+     "kind": "contract address",
+     "address": "0x77146784315Ba81904d654466968e3a7c196d1f3",
+     "official_source": "https://governance.treehouse.finance/t/tip-15-strengthening-tree-token-security-through-risk-controls/48",
+     "independent_source": "https://www.coingecko.com/en/coins/treehouse",
+     "also_matched": [
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Same address on every listed chain; Ethereum is the main one."
+  },
+  "ME": {
+   "name": "Magic Eden",
+   "status": "token",
+   "website": "https://magiceden.io/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/magic-eden",
+    "https://magiceden.us/ (where magiceden.io sent our reader)"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Solana",
+     "kind": "mint address",
+     "address": "MEFNBXixkEbait3xn9bkm8WsJzXtVsaJEn4c8Sam21u",
+     "official_source": "https://blog.mefoundation.com/blog/me-claim-live/",
+     "independent_source": "https://www.coingecko.com/en/coins/magic-eden",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Solana only. magiceden.io redirected our reader to magiceden.us (Magic Eden US), probably by location. In Feb 2026 Magic Eden announced it was closing its Bitcoin and EVM marketplaces to focus on Solana."
+  },
+  "PLUME": {
+   "name": "Plume",
+   "status": "native",
+   "website": "https://plume.org/",
+   "site_sources": [
+    "https://plume.org/",
+    "https://www.coingecko.com/en/coins/plume"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0x4C1746A800D224393fE2470C70A35717eD4eA5F1",
+     "official_source": "https://docs.plume.org/plume/tokens/plume-usdplume.md",
+     "independent_source": "https://www.coingecko.com/en/coins/plume",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Native coin of Plume's own chain, plus an official Ethereum contract that is safe to show with the label Ethereum."
+  },
+  "HYPER": {
+   "name": "Hyperlane",
+   "status": "token",
+   "website": "https://hyperlane.xyz/",
+   "site_sources": [
+    "https://hyperlane.xyz/",
+    "https://www.coingecko.com/en/coins/hyperlane"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0x93A2Db22B7c736B341C32Ff666307F4a9ED910F5",
+     "official_source": "https://github.com/hyperlane-xyz/hyperlane-registry/blob/main/deployments/warp_routes/warpRouteConfigs.yaml",
+     "independent_source": "https://www.coingecko.com/en/coins/hyperlane",
+     "also_matched": [
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "Arbitrum",
+     "kind": "contract address",
+     "address": "0xC9d23ED2ADB0f551369946BD377f8644cE1ca5c4",
+     "official_source": "https://github.com/hyperlane-xyz/hyperlane-registry/blob/main/deployments/warp_routes/warpRouteConfigs.yaml",
+     "independent_source": "https://www.coingecko.com/en/coins/hyperlane",
+     "also_matched": [
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "Base",
+     "kind": "contract address",
+     "address": "0xC9d23ED2ADB0f551369946BD377f8644cE1ca5c4",
+     "official_source": "https://github.com/hyperlane-xyz/hyperlane-registry/blob/main/deployments/warp_routes/warpRouteConfigs.yaml",
+     "independent_source": "https://www.coingecko.com/en/coins/hyperlane",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "BNB Chain",
+     "kind": "contract address",
+     "address": "0xC9d23ED2ADB0f551369946BD377f8644cE1ca5c4",
+     "official_source": "https://github.com/hyperlane-xyz/hyperlane-registry/blob/main/deployments/warp_routes/warpRouteConfigs.yaml",
+     "independent_source": "https://www.coingecko.com/en/coins/hyperlane",
+     "also_matched": [
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "Optimism",
+     "kind": "contract address",
+     "address": "0x9923DB8d7FBAcC2E69E87fAd19b886C81cd74979",
+     "official_source": "https://github.com/hyperlane-xyz/hyperlane-registry/blob/main/deployments/warp_routes/warpRouteConfigs.yaml",
+     "independent_source": "https://www.coingecko.com/en/coins/hyperlane",
+     "also_matched": []
+    }
+   ],
+   "notes": "Addresses come from the registry in Hyperlane's own GitHub organisation (route HYPER/arbitrum-base-bsc-ethereum-optimism). Do not confuse with Hyperliquid (HYPE) or other coins using the HYPER ticker."
+  },
+  "ZBT": {
+   "name": "ZEROBASE",
+   "status": "token",
+   "website": "https://zerobase.pro/",
+   "site_sources": [
+    "https://zerobase.pro/",
+    "https://www.coingecko.com/en/coins/zerobase"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "BNB Chain",
+     "kind": "contract address",
+     "address": "0xfAB99fCF605fD8f4593EDb70A43bA56542777777",
+     "official_source": "https://github.com/ZeroBase-Pro/ZKFi/blob/5296cce7e3a4c2715143b2d695a26343226bf4f7/claim/script/ClaimVault.s.sol",
+     "independent_source": "https://www.coingecko.com/en/coins/zerobase",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0xfAB99fCF605fD8f4593EDb70A43bA56542777777",
+     "official_source": "https://github.com/ZeroBase-Pro/ZKFi/blob/5296cce7e3a4c2715143b2d695a26343226bf4f7/claim/script/ClaimVault.s.sol",
+     "independent_source": "https://www.coingecko.com/en/coins/zerobase",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "The address is in ZEROBASE's own GitHub (claim contract). CoinGecko, the explorers, Uniswap and BitGo show it on BNB Chain and Ethereum. zerobase.pro is still the official domain after the website hack of Dec 2025."
+  },
+  "LAYER": {
+   "name": "Solayer",
+   "status": "token",
+   "website": "https://solayer.org/",
+   "site_sources": [
+    "https://solayer.org/",
+    "https://docs.solayer.org/resources/tokenomics",
+    "https://www.binance.com/research/projects/solayer"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Solana",
+     "kind": "mint address",
+     "address": "LAYER4xPpTCb3QL8S9u41EAhAX7mhBn8Q6xMTwY2Yzc",
+     "official_source": "https://solayer.foundation/blog/genesis-drop",
+     "independent_source": "https://www.coingecko.com/en/coins/solayer",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Solana only. A look-alike 'solayer' page on sites.google.com turned up in search; it is not the official site."
+  },
+  "XPL": {
+   "name": "Plasma",
+   "status": "native",
+   "website": "https://www.plasma.org/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/plasma",
+    "https://www.plasma.org/docs/get-started/xpl/tokenomics"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "XPL is the native coin of the Plasma chain, so there is no contract. The site moved: plasma.to (still shown on CoinGecko) redirects to plasma.org, whose docs page loaded. Home page itself was not opened (fetch budget ran out).",
+   "looked_at": [
+    "https://www.coingecko.com/en/coins/plasma",
+    "https://docs.plasma.to/docs/get-started/xpl/tokenomics",
+    "https://www.plasma.to/",
+    "https://www.plasma.org/docs/get-started/xpl/tokenomics"
+   ]
+  },
+  "NIL": {
+   "name": "Nillion",
+   "status": "token",
+   "website": "https://nillion.com/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/nillion",
+    "https://nillion.com/news/nil-token-migration-guide/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0x7Cf9a80db3B29eE8efE3710AadB7b95270572d47",
+     "official_source": "https://nillion.com/news/nil-token-migration-guide/",
+     "independent_source": "https://www.coingecko.com/en/coins/nillion",
+     "also_matched": [
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Migrated: NIL used to be the native coin of nilChain (Cosmos), which had no contract. The ERC-20 on Ethereum replaced it 1:1 around 23 March 2026. A guide page on the same domain loaded. Home page itself was not opened (fetch budget ran out)."
+  },
+  "LA": {
+   "name": "Lagrange",
+   "status": "token",
+   "website": "https://www.lagrangefoundation.org",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/lagrange",
+    "https://www.lagrangefoundation.org"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0x0fc2a55d5BD13033f1ee0cdd11f60F7eFe66f467",
+     "official_source": "https://github.com/Lagrange-Labs/lagrange-lpn-contracts/blob/d7da5d81dfd71cfe103fad6063215e6a0092c01c/script/utils/DeploymentUtils.sol",
+     "independent_source": "https://etherscan.io/token/0x0fc2a55d5bd13033f1ee0cdd11f60f7efe66f467",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Ethereum address is in Lagrange Labs' own contract repository as the mainnet peer of the LA token. BNB Chain address is on CoinGecko only."
+  },
+  "STRK": {
+   "name": "Starknet",
+   "status": "token",
+   "website": "https://www.starknet.io/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/starknet",
+    "https://docs.starknet.io/learn/cheatsheets/chain-info.md"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Starknet",
+     "kind": "contract address",
+     "address": "0x04718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+     "official_source": "https://docs.starknet.io/learn/cheatsheets/chain-info.md",
+     "independent_source": "https://www.coingecko.com/en/coins/starknet",
+     "also_matched": []
+    },
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0xCa14007Eff0dB1f8135f4C25B34De49AB0d42766",
+     "official_source": "https://raw.githubusercontent.com/starknet-io/starknet-addresses/master/bridged_tokens/mainnet.json",
+     "independent_source": "https://www.coingecko.com/en/coins/starknet",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Two official addresses: the one on Starknet and the one on Ethereum. CoinGecko prints the site as https://starknet.io/. The official docs subdomain loaded. Home page itself was not opened (fetch budget ran out)."
+  },
+  "SEI": {
+   "name": "Sei",
+   "status": "native",
+   "website": "https://www.sei.io",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/sei",
+    "https://www.sei.io"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "SEI is the native coin of the Sei chain; CoinGecko lists no contract for it. The sei.io home page loaded but does not itself say that SEI is the native coin; the Sei docs page that would confirm it was not opened, fetch budget ran out.",
+   "looked_at": [
+    "https://www.coingecko.com/en/coins/sei",
+    "search: docs.sei.io SEI native token",
+    "https://docs.sei.io/llms-full.txt (refused, budget)",
+    "https://www.sei.io"
+   ]
+  },
+  "S": {
+   "name": "Sonic",
+   "status": "native",
+   "website": "https://soniclabs.com",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/sonic",
+    "https://docs.soniclabs.com/llms-full.txt"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "S is the native coin of the Sonic chain (official docs say so), so there is no contract. Old Fantom (FTM) tokens are not S. The docs subdomain loaded. Home page itself was not opened (fetch budget ran out).",
+   "looked_at": [
+    "https://www.coingecko.com/en/coins/sonic",
+    "https://docs.soniclabs.com/llms-full.txt"
+   ]
+  },
+  "ZK": {
+   "name": "ZKsync",
+   "status": "token",
+   "website": "https://zksync.io/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/zksync"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "ZKsync Era",
+     "kind": "contract address",
+     "address": "0x5A7d6b2F92C77FAD6CCaBd7EE0624E64907Eaf3E",
+     "official_source": "https://docs.zknation.io/zk-token/zk-token.md",
+     "independent_source": "https://www.coingecko.com/en/coins/zksync",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "The official ZK token contract is on ZKsync Era. The Ethereum version on CoinGecko was not found on an official page. The zksync.io pages could not be opened (fetch budget ran out), so the website rests on CoinGecko only."
+  },
+  "DRIFT": {
+   "name": "Drift",
+   "status": "token",
+   "website": null,
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/drift-protocol",
+    "https://www.drift.trade/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Solana",
+     "kind": "mint address",
+     "address": "DriFtupJYLTosbwoN8koMbEYSx54aFAVLddWsbksjwg7",
+     "official_source": "https://registry.npmjs.org/@drift-labs/sdk/-/sdk-2.163.0-beta.13.tgz (lib/node/constants/spotMarkets.js)",
+     "independent_source": "https://www.coingecko.com/en/coins/drift-protocol",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "no_site": "Website not linked: Drift was hacked in 2026 and more funds were drained in December",
+   "notes": "Exploited on 1 April 2026 (about $285M to $296M) and the exchange was rebranded Velocity on 1 July 2026 (docs.drift.trade now redirects to docs.velocity.exchange). No token migration found: Blockworks says DRIFT keeps its name and its future role was undecided as of 12 Oct 2026; the separate Recovery Token is not DRIFT. CoinGecko still shows an active attack warning and a news item about a further $540K V1 vault drain about a week ago, so warn visitors before sending them to the site."
+  },
+  "TAIKO": {
+   "name": "Taiko",
+   "status": "token",
+   "website": "https://taiko.xyz",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/taiko",
+    "https://docs.taiko.xyz/llms-full.txt"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0x10dea67478c5F8C5E2D90e5E9B26dBe60c54d800",
+     "official_source": "https://docs.taiko.xyz/llms-full.txt",
+     "independent_source": "https://www.coingecko.com/en/coins/taiko",
+     "also_matched": [
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Ethereum is the original; the Taiko chain version is the project's bridged one. The docs subdomain loaded. Home page itself was not opened (fetch budget ran out)."
+  },
+  "BABY": {
+   "name": "Babylon",
+   "status": "native",
+   "website": "https://babylon.foundation/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/babylon",
+    "search result listing babylon.foundation/blogs/baby-tokenomics-guide"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "BABY is the native coin of Babylon Genesis (official docs; on-chain unit ubbn), so there is no contract. Other tokens called BABY on BNB Chain are different coins. Home page itself was not opened (fetch budget ran out).",
+   "looked_at": [
+    "https://www.coingecko.com/en/coins/babylon",
+    "https://docs.babylonlabs.io/guides/overview/babylon_genesis/baby_tokenomics/"
+   ]
+  },
+  "SAHARA": {
+   "name": "Sahara AI",
+   "status": "token",
+   "website": "https://saharaai.com",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/sahara-ai",
+    "https://saharaai.com/blog/sahara-token"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0xFDFfB411C4A70AA7C95D5C981a6Fb4Da867e1111",
+     "official_source": "https://saharaai.com/blog/sahara-token",
+     "independent_source": "https://www.coingecko.com/en/coins/sahara-ai",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "BNB Chain",
+     "kind": "contract address",
+     "address": "0xFDFfB411C4A70AA7C95D5C981a6Fb4Da867e1111",
+     "official_source": "https://saharaai.com/blog/sahara-token",
+     "independent_source": "https://www.coingecko.com/en/coins/sahara-ai",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Same address on Ethereum and BNB Smart Chain, both linked from the official launch post on the same domain. Home page itself was not opened (fetch budget ran out)."
+  },
+  "MOVE": {
+   "name": "Movement",
+   "status": "token",
+   "website": "https://www.movementnetwork.xyz/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/movement",
+    "https://docs.movementnetwork.xyz/general/usingmovement/bridge"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0x3073f7aAA4DB83f95e9FFf17424F71D4751a3073",
+     "official_source": "https://docs.movementnetwork.xyz/general/usingmovement/bridge",
+     "independent_source": "https://www.coingecko.com/en/coins/movement",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "MOVE exists as an Ethereum token and as the gas coin of the Movement chain. Base and HyperEVM versions are on CoinGecko only. The docs subdomain loaded. Home page itself was not opened (fetch budget ran out)."
+  },
+  "STABLE": {
+   "name": "Stable",
+   "status": "token",
+   "website": "https://www.stable.xyz/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/stable-2",
+    "https://www.stable.xyz/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Stable",
+     "kind": "contract address",
+     "address": "0x0000000000000000000000000000000000001003",
+     "official_source": "https://blog.stable.xyz/the-stable-airdrop-1",
+     "independent_source": "https://www.coingecko.com/en/coins/stable-2",
+     "also_matched": [
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "ERC-20 on the Stable chain, printed in the project's own airdrop post. Chainlink's directory lists another STABLE ticker with a different BNB Chain address: a look-alike, do not use."
+  },
+  "MON": {
+   "name": "Monad",
+   "status": "native",
+   "website": "https://www.monad.xyz/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/monad",
+    "https://docs.monad.xyz/developer-essentials/network-information/tokens-and-bridges.md"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "MON is the native coin of the Monad chain, so there is no contract. Monad's docs also list wrapped versions on Solana and Ethereum (see leads). The docs subdomain loaded. Home page itself was not opened (fetch budget ran out).",
+   "looked_at": [
+    "https://www.coingecko.com/en/coins/monad",
+    "https://docs.monad.xyz/developer-essentials/network-information/tokens-and-bridges.md"
+   ]
+  },
+  "HUMA": {
+   "name": "Huma Finance",
+   "status": "token",
+   "website": "https://huma.finance/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/huma-finance",
+    "https://docs.huma.finance/about-huma/key-resources.md"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Solana",
+     "kind": "mint address",
+     "address": "HUMA1821qVDKta3u2ovmfDQeW2fSQouSKE8fkF44wvGw",
+     "official_source": "https://www.npmjs.com/package/@huma-finance/permissionless-sdk (dist/utils/metadata.js, humaMint)",
+     "independent_source": "https://www.coingecko.com/en/coins/huma-finance",
+     "also_matched": [
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "The Solana mint is in Huma's own code package (humaMint). The BNB Chain address is on CoinGecko only as the token contract, so it is not offered."
+  },
+  "ATH": {
+   "name": "Aethir",
+   "status": "token",
+   "website": "https://www.aethir.com/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/aethir",
+    "https://aethir.com/blog-posts/aethir-is-expanding-to-the-solana-blockchain"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0xbe0Ed4138121EcFC5c0E56B40517da27E6c5226B",
+     "official_source": "https://docs.aethir.com/aethir-tokenomics/how-to-acquire-ath",
+     "independent_source": "https://www.coingecko.com/en/coins/aethir",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "Arbitrum",
+     "kind": "contract address",
+     "address": "0xc87B37a581ec3257B734886d9d3a581F5A9d056c",
+     "official_source": "https://docs.aethir.com/aethir-tokenomics/how-to-acquire-ath",
+     "independent_source": "https://www.coingecko.com/en/coins/aethir",
+     "also_matched": []
+    },
+    {
+     "chain": "Solana",
+     "kind": "mint address",
+     "address": "Dm5BxyMetG3Aq5PaG1BrG7rBYqEMtnkjvPNMExfacVk7",
+     "official_source": "https://aethir.com/blog-posts/aethir-is-expanding-to-the-solana-blockchain",
+     "independent_source": "https://www.coingecko.com/en/coins/aethir",
+     "also_matched": [
+      "Uniswap default token list 23.1.0"
+     ]
+    }
+   ],
+   "notes": "Ethereum is the main one. Aethir's docs warn that a Base token 0xadaf70f7ed29262097358d2fb092e6397a526757 is fraudulent and that the Ethereum token 0x5786c150609a4ef8957bc614a13e8e29558eaba4 is deprecated: never use either. Home page itself was not opened (fetch budget ran out)."
+  },
+  "ENA": {
+   "name": "Ethena",
+   "status": "token",
+   "website": "https://www.ethena.fi/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/ethena",
+    "https://docs.ethena.fi/technical-design/key-addresses"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0x57e114B691Db790C35207b2e685D4A43181e6061",
+     "official_source": "https://docs.ethena.fi/technical-design/key-addresses",
+     "independent_source": "https://www.coingecko.com/en/coins/ethena",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "Solana",
+     "kind": "mint address",
+     "address": "72QvBVwpxqmheEPfaCwWSWqEFsUy3rhWt6JhQBMNTwD1",
+     "official_source": "https://docs.ethena.fi/technical-design/key-addresses",
+     "independent_source": "https://www.coingecko.com/en/coins/ethena",
+     "also_matched": []
+    }
+   ],
+   "notes": "Ethereum is the original. The TON address conflicts between Ethena's docs and CoinGecko, so neither should be shown. The docs subdomain loaded. Home page itself was not opened (fetch budget ran out)."
+  },
+  "EDEL": {
+   "name": "Edel Finance",
+   "status": "token",
+   "website": "https://edel.finance",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/edel",
+    "https://docs.edel.finance/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Base",
+     "kind": "contract address",
+     "address": "0xFb31f85A8367210B2e4Ed2360D2dA9Dc2D2Ccc95",
+     "official_source": "https://docs.edel.finance/token/identifiers",
+     "independent_source": "https://www.coingecko.com/en/coins/edel",
+     "also_matched": [
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0xbf59DBC154421A7b37f4F2841E11f4Ed2A1dEE7C",
+     "official_source": "https://docs.edel.finance/token/identifiers",
+     "independent_source": "https://www.coingecko.com/en/coins/edel",
+     "also_matched": []
+    }
+   ],
+   "notes": "EDELx on Canton is a different token with no fixed conversion to EDEL. Rechecked 25 Dec 2026: Edel's token identifiers page still says the authoritative Canton identifier is not yet listed, so no Canton ID should be shown. The docs subdomain loaded. Home page itself was not opened (fetch budget ran out)."
+  },
+  "RAIN": {
+   "name": "Rain",
+   "status": "token",
+   "website": "https://rain.one",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/rain",
+    "https://rain.one"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Arbitrum",
+     "kind": "contract address",
+     "address": "0x25118290e6A5f4139381D072181157035864099d",
+     "official_source": "https://whitepaper.rain.one",
+     "independent_source": "https://www.coingecko.com/en/coins/rain",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Prediction markets protocol on Arbitrum. The official whitepaper prints the address. Other coins also use the RAIN ticker."
+  },
+  "LINEA": {
+   "name": "Linea",
+   "status": "token",
+   "website": "https://linea.build",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/linea",
+    "https://docs.linea.build/network/build/contracts.md"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Linea",
+     "kind": "contract address",
+     "address": "0x1789e0043623282D5DCc7F213d703C6D8BAfBB04",
+     "official_source": "https://docs.linea.build/network/build/contracts.md",
+     "independent_source": "https://www.coingecko.com/en/coins/linea",
+     "also_matched": [
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0x1789e0043623282D5DCc7F213d703C6D8BAfBB04",
+     "official_source": "https://docs.linea.build/network/build/contracts.md",
+     "independent_source": "https://www.coingecko.com/en/coins/linea",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "The docs say the address is the same on Linea and Ethereum. The docs subdomain loaded. Home page itself was not opened (fetch budget ran out)."
+  },
+  "BTC": {
+   "name": "Bitcoin",
+   "status": "native",
+   "website": "https://bitcoin.org/",
+   "site_sources": [
+    "https://bitcoin.org/",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/bitcoin/info/info.json"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address. Bitcoin has no company or owner, so no site can be \"the official one\"; bitcoin.org is the long running community information site, and the main software is published at bitcoincore.org.",
+   "looked_at": [
+    "https://bitcoin.org/",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/bitcoin/info/info.json"
+   ]
+  },
+  "ETH": {
+   "name": "Ethereum",
+   "status": "native",
+   "website": "https://ethereum.org/",
+   "site_sources": [
+    "https://ethereum.org/",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/ethereum/info/info.json"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address.",
+   "looked_at": [
+    "https://ethereum.org/",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/ethereum/info/info.json"
+   ]
+  },
+  "ZEC": {
+   "name": "Zcash",
+   "status": "native",
+   "website": "https://z.cash/",
+   "site_sources": [
+    "https://z.cash/",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/zcash/info/info.json",
+    "https://github.com/zcash/zcash"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address.",
+   "looked_at": [
+    "https://github.com/trustwallet/assets/blob/master/blockchains/zcash/info/info.json",
+    "https://github.com/zcash/zcash",
+    "https://z.cash/"
+   ]
+  },
+  "SOL": {
+   "name": "Solana",
+   "status": "native",
+   "website": "https://solana.com/",
+   "site_sources": [
+    "https://solana.com/",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/solana/info/info.json"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address.",
+   "looked_at": [
+    "https://github.com/trustwallet/assets/blob/master/blockchains/solana/info/info.json",
+    "https://solana.com/"
+   ]
+  },
+  "BNB": {
+   "name": "BNB",
+   "status": "native",
+   "website": "https://www.bnbchain.org/en",
+   "site_sources": [
+    "https://www.bnbchain.org/en",
+    "https://github.com/bnb-chain/bsc",
+    "https://www.coingecko.com/en/coins/bnb"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address. CoinGecko still shows an Ethereum address, which is the early ERC-20 version of BNB from before it had its own chain; do not use it. CoinGecko lists binance.com (the exchange) as the website; bnbchain.org is the site of the network itself.",
+   "looked_at": [
+    "https://github.com/bnb-chain/bsc",
+    "https://www.bnbchain.org/en",
+    "https://www.coingecko.com/en/coins/bnb"
+   ]
+  },
+  "HYPE": {
+   "name": "Hyperliquid",
+   "status": "native",
+   "website": "https://hyperliquid.xyz/",
+   "site_sources": [
+    "https://hyperliquid.xyz/",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/hyperevm/info/info.json",
+    "https://www.coingecko.com/en/coins/hyperliquid"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address. The short 0x code CoinGecko shows is an internal token ID on Hyperliquid, not a contract address. The trading app is app.hyperliquid.xyz, and hyperfoundation.org is the foundation site.",
+   "looked_at": [
+    "https://github.com/trustwallet/assets/blob/master/blockchains/hyperevm/info/info.json",
+    "https://hyperliquid.xyz/",
+    "https://www.coingecko.com/en/coins/hyperliquid"
+   ]
+  },
+  "SUI": {
+   "name": "Sui",
+   "status": "native",
+   "website": "https://sui.io/",
+   "site_sources": [
+    "https://sui.io/",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/sui/info/info.json"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address.",
+   "looked_at": [
+    "https://github.com/trustwallet/assets/blob/master/blockchains/sui/info/info.json",
+    "https://sui.io/"
+   ]
+  },
+  "NEAR": {
+   "name": "NEAR Protocol",
+   "status": "native",
+   "website": "https://near.org/",
+   "site_sources": [
+    "https://near.org/",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/near/info/info.json",
+    "https://www.coingecko.com/en/coins/near"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address. CoinGecko also shows an Ethereum address; that is a bridged copy, not the coin itself.",
+   "looked_at": [
+    "https://github.com/trustwallet/assets/blob/master/blockchains/near/info/info.json",
+    "https://near.org/",
+    "https://www.coingecko.com/en/coins/near"
+   ]
+  },
+  "TAO": {
+   "name": "Bittensor",
+   "status": "native",
+   "website": "https://bittensor.com/",
+   "site_sources": [
+    "https://bittensor.com/",
+    "https://www.coingecko.com/en/coins/bittensor",
+    "https://github.com/opentensor/bittensor"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address. Any \"wrapped TAO\" on another chain is a copy.",
+   "looked_at": [
+    "https://bittensor.com/",
+    "https://github.com/opentensor/bittensor",
+    "https://www.coingecko.com/en/coins/bittensor"
+   ]
+  },
+  "XRP": {
+   "name": "XRP",
+   "status": "native",
+   "website": "https://xrpl.org/",
+   "site_sources": [
+    "https://xrpl.org/",
+    "https://github.com/XRPLF/rippled"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address. xrpl.org is the community site of the XRP Ledger, where XRP is the native coin; ripple.com is a separate company that uses XRP.",
+   "looked_at": [
+    "https://github.com/XRPLF/rippled",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/ripple/info/info.json",
+    "https://xrpl.org/"
+   ]
+  },
+  "TRX": {
+   "name": "TRON",
+   "status": "native",
+   "website": "https://tron.network/",
+   "site_sources": [
+    "https://tron.network/",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/tron/info/info.json",
+    "https://www.coingecko.com/en/coins/tron"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address. trondao.org is also listed as a TRON site.",
+   "looked_at": [
+    "https://github.com/trustwallet/assets/blob/master/blockchains/tron/info/info.json",
+    "https://tron.network/",
+    "https://www.coingecko.com/en/coins/tron"
+   ]
+  },
+  "AVAX": {
+   "name": "Avalanche",
+   "status": "native",
+   "website": "https://www.avalanche.com/",
+   "site_sources": [
+    "https://www.avalanche.com/",
+    "https://www.avax.network/",
+    "https://www.coingecko.com/en/coins/avalanche"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address. The older official address avax.network, which CoinGecko and Trust Wallet still list, now redirects to avalanche.com.",
+   "looked_at": [
+    "https://github.com/trustwallet/assets/blob/master/blockchains/avalanchec/info/info.json",
+    "https://www.avalanche.com/",
+    "https://www.avax.network/",
+    "https://www.coingecko.com/en/coins/avalanche"
+   ]
+  },
+  "ADA": {
+   "name": "Cardano",
+   "status": "native",
+   "website": "https://cardano.org/",
+   "site_sources": [
+    "https://cardano.org/",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/cardano/info/info.json"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address.",
+   "looked_at": [
+    "https://cardano.org/",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/cardano/info/info.json"
+   ]
+  },
+  "DOGE": {
+   "name": "Dogecoin",
+   "status": "native",
+   "website": "https://dogecoin.com/",
+   "site_sources": [
+    "https://dogecoin.com/",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/doge/info/info.json"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address.",
+   "looked_at": [
+    "https://dogecoin.com/",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/doge/info/info.json"
+   ]
+  },
+  "BCH": {
+   "name": "Bitcoin Cash",
+   "status": "native",
+   "website": "https://bitcoincash.org/",
+   "site_sources": [
+    "https://bitcoincash.org/",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/bitcoincash/info/info.json"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address. No company runs Bitcoin Cash; this is the community site.",
+   "looked_at": [
+    "https://bitcoincash.org/",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/bitcoincash/info/info.json"
+   ]
+  },
+  "XMR": {
+   "name": "Monero",
+   "status": "native",
+   "website": "https://www.getmonero.org/",
+   "site_sources": [
+    "https://www.getmonero.org/",
+    "https://github.com/monero-project/monero"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address. The site is getmonero.org; be careful with look-alike Monero domains.",
+   "looked_at": [
+    "https://github.com/monero-project/monero",
+    "https://www.getmonero.org/"
+   ]
+  },
+  "HBAR": {
+   "name": "Hedera",
+   "status": "native",
+   "website": "https://hedera.com/",
+   "site_sources": [
+    "https://hedera.com/",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/hedera/info/info.json"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address.",
+   "looked_at": [
+    "https://github.com/trustwallet/assets/blob/master/blockchains/hedera/info/info.json",
+    "https://hedera.com/"
+   ]
+  },
+  "GRAM": {
+   "name": "Gram (formerly Toncoin)",
+   "status": "native",
+   "website": "https://ton.org/",
+   "site_sources": [
+    "https://ton.org/",
+    "https://www.coingecko.com/en/coins/gram",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/ton/info/info.json"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address. Toncoin (TON) was renamed Gram (GRAM) in June 2026. The official domain is still ton.org, and that page itself says Gram is the native coin, formerly Toncoin. The long EQAAA address on CoinGecko is a placeholder, and the Ethereum and BNB Chain addresses there are wrapped copies; do not use any of them.",
+   "looked_at": [
+    "https://github.com/trustwallet/assets/blob/master/blockchains/ton/info/info.json",
+    "https://ton.org/",
+    "https://www.coingecko.com/en/coins/gram"
+   ]
+  },
+  "DOT": {
+   "name": "Polkadot",
+   "status": "native",
+   "website": "https://polkadot.com/",
+   "site_sources": [
+    "https://polkadot.com/",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/polkadot/info/info.json"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address. The home page now mainly promotes the Polkadot app.",
+   "looked_at": [
+    "https://github.com/trustwallet/assets/blob/master/blockchains/polkadot/info/info.json",
+    "https://polkadot.com/"
+   ]
+  },
+  "ICP": {
+   "name": "Internet Computer",
+   "status": "native",
+   "website": "https://internetcomputer.org/",
+   "site_sources": [
+    "https://internetcomputer.org/",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/internet_computer/info/info.json"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address.",
+   "looked_at": [
+    "https://github.com/trustwallet/assets/blob/master/blockchains/internet_computer/info/info.json",
+    "https://internetcomputer.org/"
+   ]
+  },
+  "KAS": {
+   "name": "Kaspa",
+   "status": "native",
+   "website": "https://kaspa.org/",
+   "site_sources": [
+    "https://kaspa.org/",
+    "https://www.coingecko.com/en/coins/kaspa"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address.",
+   "looked_at": [
+    "https://kaspa.org/",
+    "https://www.coingecko.com/en/coins/kaspa"
+   ]
+  },
+  "NEO": {
+   "name": "Neo",
+   "status": "native",
+   "website": "https://neo.org/",
+   "site_sources": [
+    "https://neo.org/",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/neo/info/info.json"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address. The hash is the built-in system contract of the coin on Neo N3, not a token launched later. Any other \"NEO\" contract is a copy.",
+   "looked_at": [
+    "https://github.com/neo-project/neo-devpack-dotnet/blob/master/src/Neo.SmartContract.Framework/Native/NEO.cs",
+    "https://github.com/nspcc-dev/neo-go/blob/master/pkg/core/native/nativehashes/hashes.go",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/neo/info/info.json",
+    "https://neo.org/"
+   ]
+  },
+  "INJ": {
+   "name": "Injective",
+   "status": "native",
+   "website": "https://injective.com/",
+   "site_sources": [
+    "https://injective.com/",
+    "https://www.coingecko.com/en/coins/injective",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/nativeinjective/info/info.json"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address. The main coin lives on Injective itself (denom \"inj\"). The Ethereum ERC-20 is the original version recognised by the project. Many fake INJ tokens exist.",
+   "looked_at": [
+    "https://github.com/InjectiveLabs/injective-lists/blob/master/json/tokens/mainnet.json",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/nativeinjective/info/info.json",
+    "https://injective.com/",
+    "https://www.coingecko.com/en/coins/injective"
+   ]
+  },
+  "LTC": {
+   "name": "Litecoin",
+   "status": "native",
+   "website": "https://litecoin.org/",
+   "site_sources": [
+    "https://litecoin.org/",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/litecoin/info/info.json",
+    "https://github.com/litecoin-project/litecoin"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address. litecoin.org opened with the correct title, but only its page header could be read.",
+   "looked_at": [
+    "https://github.com/litecoin-project/litecoin",
+    "https://github.com/trustwallet/assets/blob/master/blockchains/litecoin/info/info.json",
+    "https://litecoin.org/"
+   ]
+  },
+  "IOTA": {
+   "name": "IOTA",
+   "status": "native",
+   "website": "https://www.iota.org/",
+   "site_sources": [
+    "https://www.iota.org/",
+    "https://github.com/iotaledger/iota"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own network, so there is no contract address.",
+   "looked_at": [
+    "https://github.com/iotaledger/iota",
+    "https://www.iota.org/"
+   ]
+  },
+  "VVV": {
+   "name": "Venice Token",
+   "status": "token",
+   "website": "https://venice.ai/",
+   "site_sources": [
+    "https://venice.ai/home",
+    "https://www.coingecko.com/en/coins/venice-token"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Base",
+     "kind": "contract address",
+     "address": "0xacfE6019Ed1A7Dc6f7B508C02d1b04ec88cC21bf",
+     "official_source": "https://venice.ai/lp/vvv",
+     "independent_source": "https://www.coingecko.com/en/coins/venice-token",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Token page of the project: venice.ai/lp/vvv."
+  },
+  "LINK": {
+   "name": "Chainlink",
+   "status": "token",
+   "website": "https://chain.link/",
+   "site_sources": [
+    "https://chain.link/",
+    "https://www.coingecko.com/en/coins/chainlink"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0x514910771AF9Ca656af840dff83E8264EcF986CA",
+     "official_source": "https://docs.chain.link/resources/link-token-contracts",
+     "independent_source": "https://www.coingecko.com/en/coins/chainlink",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "Arbitrum",
+     "kind": "contract address",
+     "address": "0xf97f4df75117a78c1A5a0DBb814Af92458539FB4",
+     "official_source": "https://docs.chain.link/resources/link-token-contracts",
+     "independent_source": "https://www.coingecko.com/en/coins/chainlink",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "Optimism",
+     "kind": "contract address",
+     "address": "0x350a791Bfc2C21F9Ed5d10980Dad2e2638ffa7f6",
+     "official_source": "https://docs.chain.link/resources/link-token-contracts",
+     "independent_source": "https://www.coingecko.com/en/coins/chainlink",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "Base",
+     "kind": "contract address",
+     "address": "0x88Fb150BDc53A65fe94Dea0c9BA0a6dAf8C6e196",
+     "official_source": "https://docs.chain.link/resources/link-token-contracts",
+     "independent_source": "https://www.coingecko.com/en/coins/chainlink",
+     "also_matched": []
+    },
+    {
+     "chain": "Avalanche",
+     "kind": "contract address",
+     "address": "0x5947BB275c521040051D82396192181b413227A3",
+     "official_source": "https://docs.chain.link/resources/link-token-contracts",
+     "independent_source": "https://www.coingecko.com/en/coins/chainlink",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "Solana",
+     "kind": "mint address",
+     "address": "LinkhB3afbBKb2EQQu7s7umdZceV3wcvAUJhQAfQ23L",
+     "official_source": "https://docs.chain.link/resources/link-token-contracts",
+     "independent_source": "https://www.coingecko.com/en/coins/chainlink",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Main token is on Ethereum. The project docs list many more chains; only those confirmed by a second source are here. On BNB Chain and Polygon two LINK tokens circulate, see the notes."
+  },
+  "ONDO": {
+   "name": "Ondo Finance",
+   "status": "token",
+   "website": "https://ondo.finance/",
+   "site_sources": [
+    "https://ondo.finance/",
+    "https://www.coingecko.com/en/coins/ondo"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0xfAbA6f8e4a5E8Ab82F62fe7C39859FA577269BE3",
+     "official_source": "https://docs.ondo.foundation/ondo-token",
+     "independent_source": "https://www.coingecko.com/en/coins/ondo",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "The address is printed in the Ondo Foundation docs. It is the governance token, not USDY, OUSG or an Ondo stock token."
+  },
+  "AAVE": {
+   "name": "Aave",
+   "status": "token",
+   "website": "https://aave.com/",
+   "site_sources": [
+    "https://aave.com/",
+    "https://www.coingecko.com/en/coins/aave"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9",
+     "official_source": "https://aave.com/docs/ecosystem/aave",
+     "independent_source": "https://www.coingecko.com/en/coins/aave",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "Arbitrum",
+     "kind": "contract address",
+     "address": "0xba5DdD1f9d7F570dc94a51479a000E3BCE967196",
+     "official_source": "https://aave.com/docs/ecosystem/aave",
+     "independent_source": "https://www.coingecko.com/en/coins/aave",
+     "also_matched": [
+      "Uniswap default token list 23.1.0"
+     ]
+    },
+    {
+     "chain": "Base",
+     "kind": "contract address",
+     "address": "0x63706e401c06ac8513145b7687A14804d17f814b",
+     "official_source": "https://aave.com/docs/ecosystem/aave",
+     "independent_source": "https://www.coingecko.com/en/coins/aave",
+     "also_matched": [
+      "Uniswap default token list 23.1.0"
+     ]
+    },
+    {
+     "chain": "Optimism",
+     "kind": "contract address",
+     "address": "0x76FB31fb4af56892A25e32cFC43De717950c9278",
+     "official_source": "https://aave.com/docs/ecosystem/aave",
+     "independent_source": "https://www.coingecko.com/en/coins/aave",
+     "also_matched": [
+      "Uniswap default token list 23.1.0"
+     ]
+    },
+    {
+     "chain": "Polygon",
+     "kind": "contract address",
+     "address": "0xD6DF932A45C0f255f85145f286eA0b292B21C90B",
+     "official_source": "https://aave.com/docs/ecosystem/aave",
+     "independent_source": "https://www.coingecko.com/en/coins/aave",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Main token is on Ethereum; the other four are the chains Aave itself lists. The old LEND token was replaced by AAVE in 2020."
+  },
+  "MORPHO": {
+   "name": "Morpho",
+   "status": "token",
+   "website": "https://morpho.org/",
+   "site_sources": [
+    "https://morpho.org/",
+    "https://www.coingecko.com/en/coins/morpho"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0x58D97B57BB95320F9a05dC918Aef65434969c2B2",
+     "official_source": "https://docs.morpho.org/learn/governance/morpho-token.md",
+     "independent_source": "https://www.coingecko.com/en/coins/morpho",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Use the current (wrapped, transferable) token. The legacy MORPHO 0x9994E35Db50125E0DF82e4c2dde62496CE330999 on Ethereum cannot be transferred and should not be copied; holders convert it 1:1."
+  },
+  "ETHFI": {
+   "name": "ether.fi",
+   "status": "token",
+   "website": "https://www.ether.fi/",
+   "site_sources": [
+    "https://www.ether.fi/",
+    "https://www.coingecko.com/en/coins/ether-fi"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0xFe0c30065B384F05761f15d0CC899D4F9F9Cc0eB",
+     "official_source": "https://etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts",
+     "independent_source": "https://www.coingecko.com/en/coins/ether-fi",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "Arbitrum",
+     "kind": "contract address",
+     "address": "0x7189fb5B6504bbfF6a852B13B7B82a3c118fDc27",
+     "official_source": "https://etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts",
+     "independent_source": "https://www.coingecko.com/en/coins/ether-fi",
+     "also_matched": []
+    },
+    {
+     "chain": "Base",
+     "kind": "contract address",
+     "address": "0x6C240DDA6b5c336DF09A4D011139beAAa1eA2Aa2",
+     "official_source": "https://etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts",
+     "independent_source": "https://www.coingecko.com/en/coins/ether-fi",
+     "also_matched": []
+    },
+    {
+     "chain": "Optimism",
+     "kind": "contract address",
+     "address": "0xe0080d2F853ecDdbd81A643dC10DA075Df26fD3f",
+     "official_source": "https://etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts",
+     "independent_source": "https://api.dexscreener.com/tokens/v1/optimism/0xe0080d2F853ecDdbd81A643dC10DA075Df26fD3f",
+     "also_matched": []
+    }
+   ],
+   "notes": "ETHFI is the governance token; eETH and weETH are different tokens. Main token is on Ethereum."
+  },
+  "LIT": {
+   "name": "Lighter",
+   "status": "token",
+   "website": "https://lighter.xyz/",
+   "site_sources": [
+    "https://lighter.xyz/",
+    "https://www.coingecko.com/en/coins/lighter",
+    "https://etherscan.io/token/0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0x232CE3bd40fCd6f80f3d55A522d03f25Df784Ee2",
+     "official_source": "https://www.npmjs.com/package/lighter-ts (elliottech, dist/fallbacks/mainnet/assetMetas.json, l1_address)",
+     "independent_source": "https://etherscan.io/token/0x232ce3bd40fcd6f80f3d55a522d03f25df784ee2",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Ethereum address is in the code package of Lighter's own developers (elliottech) as l1_address of LIT. This is Lighter, not Litentry, which used the same ticker."
+  },
+  "UNI": {
+   "name": "Uniswap",
+   "status": "token",
+   "website": "https://uniswap.org/",
+   "site_sources": [
+    "https://uniswap.org/",
+    "https://www.coingecko.com/en/coins/uniswap"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
+     "official_source": "https://developers.uniswap.org/docs/ecosystem/governance/uni",
+     "independent_source": "https://www.coingecko.com/en/coins/uniswap",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "Arbitrum",
+     "kind": "contract address",
+     "address": "0xFa7F8980b0f1E64A2062791cc3b0871572f1F7f0",
+     "official_source": "https://developers.uniswap.org/docs/ecosystem/governance/uni",
+     "independent_source": "https://www.coingecko.com/en/coins/uniswap",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "Optimism",
+     "kind": "contract address",
+     "address": "0x6fd9d7AD17242c41f7131d257212c54A0e816691",
+     "official_source": "https://developers.uniswap.org/docs/ecosystem/governance/uni",
+     "independent_source": "https://www.coingecko.com/en/coins/uniswap",
+     "also_matched": [
+      "Uniswap default token list 23.1.0"
+     ]
+    },
+    {
+     "chain": "Base",
+     "kind": "contract address",
+     "address": "0xc3De830EA07524a0761646a6a4e4be0e114a3C83",
+     "official_source": "https://developers.uniswap.org/docs/ecosystem/governance/uni",
+     "independent_source": "https://www.coingecko.com/en/coins/uniswap",
+     "also_matched": [
+      "Uniswap default token list 23.1.0"
+     ]
+    },
+    {
+     "chain": "Unichain",
+     "kind": "contract address",
+     "address": "0x8f187aA05619a017077f5308904739877ce9eA21",
+     "official_source": "https://developers.uniswap.org/docs/ecosystem/governance/uni",
+     "independent_source": "https://www.coingecko.com/en/coins/uniswap",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Main token is on Ethereum; the others are bridged versions that Uniswap itself lists. uniswap.org currently forwards to the project app at app.uniswap.org."
+  },
+  "JUP": {
+   "name": "Jupiter",
+   "status": "token",
+   "website": "https://jup.ag/",
+   "site_sources": [
+    "https://jup.ag/",
+    "https://www.coingecko.com/en/coins/jupiter"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Solana",
+     "kind": "mint address",
+     "address": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+     "official_source": "https://docs.jup.ag/user-docs/more/jup-token.md",
+     "independent_source": "https://www.coingecko.com/en/coins/jupiter",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "The Unichain address on CoinGecko is not listed by Jupiter."
+  },
+  "AERO": {
+   "name": "Aero (formerly Aerodrome)",
+   "status": "token",
+   "website": "https://aero.xyz/",
+   "site_sources": [
+    "https://aero.xyz/",
+    "https://www.coingecko.com/en/coins/aero"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Base",
+     "kind": "contract address",
+     "address": "0x3f5bF3EdAc59d650D8fDf9657a71F2f904A3a4Ee",
+     "official_source": "https://app.aero.xyz/docs/security/",
+     "independent_source": "https://support.kraken.com/articles/aero-migration",
+     "also_matched": [
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Upgraded in October 2026: Aerodrome and Velodrome merged into Aero, and AERO moved 1:1 to a new contract on Base. The OLD contract 0x940181a94a35a4569e4529a3cdfb74e38fd98631 is outdated, do not use it."
+  },
+  "PUMP": {
+   "name": "Pump.fun",
+   "status": "token",
+   "website": "https://pump.fun/",
+   "site_sources": [
+    "https://pump.fun/",
+    "https://www.coingecko.com/en/coins/pump-fun"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Solana",
+     "kind": "mint address",
+     "address": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+     "official_source": "https://pump.fun/pump-token",
+     "independent_source": "https://www.coingecko.com/en/coins/pump-fun",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Many fake PUMP tokens exist, also on BNB Chain; the real one is on Solana."
+  },
+  "OP": {
+   "name": "Optimism",
+   "status": "token",
+   "website": "https://www.optimism.io/",
+   "site_sources": [
+    "https://www.optimism.io/",
+    "https://www.coingecko.com/en/coins/optimism"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Optimism",
+     "kind": "contract address",
+     "address": "0x4200000000000000000000000000000000000042",
+     "official_source": "https://specs.optimism.io/governance/gov-token.html",
+     "independent_source": "https://www.coingecko.com/en/coins/optimism",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "OP lives on OP Mainnet (Optimism), not on Ethereum. The many zeros are correct: it is a built-in address of the network."
+  },
+  "QRL": {
+   "name": "Quantum Resistant Ledger",
+   "status": "native",
+   "website": "https://www.theqrl.org",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/quantum-resistant-ledger",
+    "https://www.theqrl.org"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own chain, no contract. QRL 2.0 (Zond) is announced on the site as a coming release, so watch for a migration later.",
+   "looked_at": [
+    "https://www.coingecko.com/en/coins/quantum-resistant-ledger",
+    "https://www.theqrl.org"
+   ]
+  },
+  "QTC": {
+   "name": "Quantus",
+   "status": "native",
+   "website": "https://www.quantus.com/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/quantus",
+    "https://www.quantus.com/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own chain. The project's own site names one official wrapped QTC on Solana and the NEAR version behind it; it warns that any other Solana token called QTC or Quantus is fake.",
+   "looked_at": [
+    "https://www.coingecko.com/en/coins/quantus",
+    "https://www.quantus.com/",
+    "https://www.quantus.com/tokens/wrapped/sol/",
+    "https://www.quantus.com/blog/how-to-get-qtc-on-solana/",
+    "https://docs.quantus.com/"
+   ]
+  },
+  "TDC": {
+   "name": "Tidecoin",
+   "status": "native",
+   "website": "https://tidecoin.org/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/tidecoin",
+    "https://tidecoin.org/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own mined chain, no contract and no wrapped version mentioned.",
+   "looked_at": [
+    "https://www.coingecko.com/en/coins/tidecoin",
+    "https://tidecoin.org/"
+   ]
+  },
+  "MCM": {
+   "name": "Mochimo",
+   "status": "native",
+   "website": "https://mochimo.org",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/mochimo",
+    "https://mochimo.org"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own chain, no contract. Many pump.fun tokens on Solana use the name MCM (Mochimo); nothing found from the project supports them.",
+   "looked_at": [
+    "https://www.coingecko.com/en/coins/mochimo",
+    "https://mochimo.org",
+    "search: Mochimo wrapped MCM contract"
+   ]
+  },
+  "ABEL": {
+   "name": "Abelian",
+   "status": "native",
+   "website": "https://pqabelian.io",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/abelian",
+    "https://pqabelian.io"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own chain. The site lists wABEL on BNB Chain only as a 2027 plan, so any wrapped ABEL now is not official. The site also warns that MEXC is delisting ABEL, with withdrawals closing 22 January 2027.",
+   "looked_at": [
+    "https://www.coingecko.com/en/coins/abelian",
+    "https://pqabelian.io"
+   ]
+  },
+  "Q": {
+   "name": "Quantum Coin",
+   "status": "native",
+   "website": "https://quantumcoin.org/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/quantumcoin",
+    "https://quantumcoin.org/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own chain, no contract. The old DogeP token can no longer be converted (blocked 14 April 2025), so nobody should buy DogeP to get Q.",
+   "looked_at": [
+    "https://www.coingecko.com/en/coins/quantumcoin",
+    "https://quantumcoin.org/"
+   ]
+  },
+  "SOQ": {
+   "name": "Soqucoin",
+   "status": "native",
+   "website": "https://soqu.org",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/soqucoin",
+    "https://soqu.org"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own chain (mainnet 13 October 2026). pSOQ on Solana is a separate token: the project says its swap window closed 5 October 2026 and there is no bridge, so pSOQ must not be shown as SOQ.",
+   "looked_at": [
+    "https://www.coingecko.com/en/coins/soqucoin",
+    "https://soqu.org",
+    "https://soqu.org/psoq",
+    "https://soqucoin.org/migration"
+   ]
+  },
+  "QBT": {
+   "name": "Qbit",
+   "status": "native",
+   "website": "https://qbit.org/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/qbit",
+    "https://qbit.org/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own mined chain. The Ethereum wrapper wQBT trades, but the project's home, buy and ecosystem pages do not mention it, so it is not proven to be the project's own. Do not offer it as official.",
+   "looked_at": [
+    "https://www.coingecko.com/en/coins/qbit",
+    "https://qbit.org/",
+    "https://qbit.org/buy",
+    "https://qbit.org/ecosystem",
+    "https://www.coingecko.com/en/coins/wrapped-qbt",
+    "https://etherscan.io/token/0x732a8F6c63e10EE99aD2C0c229d6607D0ac7e693",
+    "search: WQBT issuer"
+   ]
+  },
+  "NOID": {
+   "name": "Parano1d",
+   "status": "native",
+   "website": "https://parano1d.org",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/parano1d",
+    "https://parano1d.org"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own chain, no contract and no wrapped version mentioned.",
+   "looked_at": [
+    "https://www.coingecko.com/en/coins/parano1d",
+    "https://parano1d.org"
+   ]
+  },
+  "NPT": {
+   "name": "Neptune Cash",
+   "status": "native",
+   "website": "https://neptune.cash/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/neptune-cash",
+    "https://neptune.cash/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own chain. A wrapped wNPT on Base exists on CoinGecko, but the project's home page does not mention it, so it is not proven official. Different coin from Neptune Privacy (XNT).",
+   "looked_at": [
+    "https://www.coingecko.com/en/coins/neptune-cash",
+    "https://neptune.cash/",
+    "search: wNPT Base bridge"
+   ]
+  },
+  "XNT": {
+   "name": "Neptune Privacy",
+   "status": "native",
+   "website": "https://neptune.io/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/neptune-privacy",
+    "https://neptune.io/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own chain, no contract. Different project from Neptune Cash (NPT).",
+   "looked_at": [
+    "https://www.coingecko.com/en/coins/neptune-privacy",
+    "https://neptune.io/"
+   ]
+  },
+  "MRV": {
+   "name": "Minerva",
+   "status": "token",
+   "website": "https://minervachain.org/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/minerva-2",
+    "https://minervachain.org/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Robinhood Chain",
+     "kind": "contract address",
+     "address": "0xBCc08d83dEFafd003ec20dBAB1De2bf9E9E5E880",
+     "official_source": "https://minervachain.org/token/",
+     "independent_source": "https://www.coingecko.com/en/coins/minerva-2",
+     "also_matched": []
+    }
+   ],
+   "notes": "ERC-20 on Robinhood Chain, backed one for one by native MRV on Minerva's own mainnet (live since 4 December 2026). The project says no MRV contract on Ethereum, Solana or BNB Chain is theirs."
+  },
+  "TRAI": {
+   "name": "Tenrai",
+   "status": "native",
+   "website": "https://tenrai-technologies.org/",
+   "site_sources": [
+    "https://tenrai-technologies.org/",
+    "https://github.com/Tenrai-Technologies-Official"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own chain (mainnet launched 17 December 2026 per the site), no contract. CoinGecko's TRAI is Trackgood AI, a different coin.",
+   "looked_at": [
+    "https://tenrai-technologies.org/",
+    "https://github.com/Tenrai-Technologies-Official",
+    "https://explorer.tenrai-technologies.org/"
+   ]
+  },
+  "ALGO": {
+   "name": "Algorand",
+   "status": "native",
+   "website": "https://algorand.co/",
+   "site_sources": [
+    "https://algorand.foundation/ (listed by CoinGecko, redirects to algorand.co)",
+    "https://www.coingecko.com/en/coins/algorand",
+    "https://algorand.co/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own chain, no contract. The main site moved to algorand.co; the older algorand.foundation address forwards there.",
+   "looked_at": [
+    "https://algorand.foundation/ (listed by CoinGecko, redirects to algorand.co)",
+    "https://www.coingecko.com/en/coins/algorand",
+    "https://algorand.co/"
+   ]
+  },
+  "APT": {
+   "name": "Aptos",
+   "status": "native",
+   "website": "https://aptosnetwork.com/",
+   "site_sources": [
+    "https://aptosfoundation.org (listed by CoinGecko, redirects to aptosnetwork.com)",
+    "https://www.coingecko.com/en/coins/aptos",
+    "https://aptosnetwork.com/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own chain. Its built-in coin type is 0x1::aptos_coin::AptosCoin (shown by CoinGecko), a system identifier and not a contract to buy from. The main site moved from aptosfoundation.org to aptosnetwork.com.",
+   "looked_at": [
+    "https://aptosfoundation.org (listed by CoinGecko, redirects to aptosnetwork.com)",
+    "https://www.coingecko.com/en/coins/aptos",
+    "https://aptosnetwork.com/"
+   ]
+  },
+  "XLM": {
+   "name": "Stellar",
+   "status": "native",
+   "website": "https://stellar.org/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/stellar",
+    "https://stellar.org/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own chain, no contract needed. CoinGecko shows CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA, which was not checked against a Stellar source; do not show it as an address to buy.",
+   "looked_at": [
+    "https://www.coingecko.com/en/coins/stellar",
+    "https://stellar.org/",
+    "https://www.stellar.org/ (canonical address is stellar.org)"
+   ]
+  },
+  "CKB": {
+   "name": "Nervos Network",
+   "status": "native",
+   "website": "https://www.nervos.org/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/nervos-network",
+    "https://www.nervos.org/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own chain, no contract.",
+   "looked_at": [
+    "https://www.coingecko.com/en/coins/nervos-network",
+    "https://www.nervos.org/"
+   ]
+  },
+  "PRL": {
+   "name": "Pearl",
+   "status": "native",
+   "website": "https://pearlresearch.ai/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/pearl-2",
+    "https://pearlresearch.ai/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own chain. Wrapped versions exist on NEAR and Ethereum (WPRL, by PearlBridge) but the project's site mentions none of them. Unrelated tokens such as Perle also use PRL.",
+   "looked_at": [
+    "https://www.coingecko.com/en/coins/pearl-2",
+    "https://pearlresearch.ai/",
+    "https://pearlresearch.ai/network",
+    "search: WPRL bridge"
+   ]
+  },
+  "VERONA": {
+   "name": "Verona (formerly XION)",
+   "status": "native",
+   "website": "https://verona.dev/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/verona",
+    "https://coinmarketcap.com/currencies/Verona/",
+    "https://verona.dev/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0x24D7ad9402717F429A81925fe7643B78918EdA8B",
+     "official_source": "https://docs.verona.dev/en/build-on-verona/references/token-contract-addresses-on-evm-chains.md",
+     "independent_source": "https://coinmarketcap.com/currencies/Verona/",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "Base",
+     "kind": "contract address",
+     "address": "0xe4c3461a20f50daD7B9E88ca0222A255C4126fC0",
+     "official_source": "https://docs.verona.dev/en/build-on-verona/references/token-contract-addresses-on-evm-chains.md",
+     "independent_source": "https://basescan.org/token/0xe4c3461a20f50daD7B9E88ca0222A255C4126fC0",
+     "also_matched": [
+      "Uniswap default token list 23.1.0"
+     ]
+    }
+   ],
+   "notes": "Native coin of its own chain, renamed from XION to VERONA. The project's own docs also list official VERONA tokens on Ethereum and other EVM chains; explorers still show the old name XION on Base. verona.dev opened but showed only its title to the reader tool; docs.verona.dev links to it."
+  },
+  "NAORIS": {
+   "name": "NaoX (formerly Naoris Protocol)",
+   "status": "token",
+   "website": "https://www.naox.org",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/naoris-protocol",
+    "https://www.naox.org"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0x1b379A79c91a540b2bcd612b4d713f31De1b80cc",
+     "official_source": "https://www.naox.org/token",
+     "independent_source": "https://etherscan.io/token/0x1b379a79c91a540b2bcd612b4d713f31de1b80cc",
+     "also_matched": [
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "BNB Chain",
+     "kind": "contract address",
+     "address": "0x1b379A79c91a540b2bcd612b4d713f31De1b80cc",
+     "official_source": "https://www.naox.org/token",
+     "independent_source": "https://www.coingecko.com/en/coins/naoris-protocol",
+     "also_matched": [
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Project renamed from Naoris Protocol to NaoX; the token is still NAORIS with the same contract. Same address on Ethereum and BNB Smart Chain. Etherscan still lists the old site naorisprotocol.com. Its own chain is planned for early 2027."
+  },
+  "QOR": {
+   "name": "QoreChain",
+   "status": "native",
+   "website": "https://qorechain.io",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/qorechain",
+    "https://qorechain.io"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own chain. The project says it has not put QOR on any decentralised exchange on another network and no mainnet bridge is open, so any QOR token elsewhere is not theirs.",
+   "looked_at": [
+    "https://www.coingecko.com/en/coins/qorechain",
+    "https://qorechain.io",
+    "https://qorechain.io/tokenomics",
+    "https://qorechain.io/bridge"
+   ]
+  },
+  "MMUI": {
+   "name": "MetaMUI",
+   "status": "unconfirmed",
+   "website": "https://www.swnglobal.com/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/metamui",
+    "https://www.swnglobal.com/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "say": [
+    "warn",
+    "Contract address not confirmed",
+    "The project names its own chain, but another listing shows a token"
+   ],
+   "notes": "The project describes its own blockchain and CoinGecko lists no contract, but CoinMarketCap lists a contract on Avalanche. The project's sites name no contract, so it is unclear whether what trades is the native coin or that token. sovereignwallet.network is a second address for the same project.",
+   "looked_at": [
+    "https://www.coingecko.com/en/coins/metamui",
+    "https://www.swnglobal.com/",
+    "https://sovereignwallet.network/",
+    "https://coinmarketcap.com/currencies/metamui/",
+    "search: MMUI Avalanche contract, MMUI ERC-20"
+   ]
+  },
+  "CELL": {
+   "name": "Cellframe",
+   "status": "token",
+   "website": "https://cellframe.net",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/cellframe",
+    "https://etherscan.io/token/0x26c8afbbfe1ebaca03c2bb082e69d0476bffe099",
+    "https://cellframe.net"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0x26c8AFBBFE1EBaca03C2bB082E69D0476Bffe099",
+     "official_source": "https://cellframe.net",
+     "independent_source": "https://www.coingecko.com/en/coins/cellframe",
+     "also_matched": []
+    },
+    {
+     "chain": "BNB Chain",
+     "kind": "contract address",
+     "address": "0xd98438889Ae7364c7E2A3540547Fad042FB24642",
+     "official_source": "https://cellframe.net",
+     "independent_source": "https://www.coingecko.com/en/coins/cellframe",
+     "also_matched": []
+    }
+   ],
+   "notes": "Official on Ethereum and BNB Smart Chain, plus a version on Cellframe's own chain (CF-20). The BNB contract was replaced: the old one, 0xf3e1449ddb6b218da2c9463d4594ceccc8934346, must not be used."
+  },
+  "KEL": {
+   "name": "KelVPN",
+   "status": "token",
+   "website": "https://kelvpn.com",
+   "site_sources": [
+    "https://etherscan.io/token/0xDA6A3876AD460194Cd7bA28062D838C98Ee2fD1d",
+    "https://coinmarketcap.com/currencies/kelvpn/",
+    "https://kelvpn.com/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "BNB Chain",
+     "kind": "contract address",
+     "address": "0x76E8e912097F0E6b81cab73147161bb616dF1D7d",
+     "official_source": "https://t.me/s/kelvpndev/193",
+     "independent_source": "https://dexrabbit.bitquery.io/bsc/token/0x76e8e912097f0e6b81cab73147161bb616df1d7d",
+     "also_matched": []
+    }
+   ],
+   "notes": "Token was replaced 1:1 by KelVPN v2. The old Ethereum contract, 0x4abb9cc67bd3da9eb966d1159a71a0e68bd15432, must not be used. The official source is the team's Telegram channel (KelVPN News), which CoinMarketCap links as the project's swap notice; kelvpn.com itself showed no address. CoinGecko passes on a GoPlus warning that the creator can change the token contract."
+  },
+  "NXS": {
+   "name": "Nexus",
+   "status": "native",
+   "website": "https://nexus.io/",
+   "site_sources": [
+    "https://coinmarketcap.com/currencies/nexus/",
+    "https://nexus.io/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own chain, mined since 2014, no contract listed. CoinMarketCap is the only independent source read for the site, and nexus.io loaded showing only its title, so the site is marked listed. Not the newer Nexus at nexus.xyz.",
+   "looked_at": [
+    "https://coinmarketcap.com/currencies/nexus/",
+    "https://nexus.io/",
+    "https://www.coingecko.com/en/coins/nexus (opens the CoinGecko home page, no such coin page)"
+   ]
+  },
+  "DIAM": {
+   "name": "Diamante",
+   "status": "token",
+   "website": "https://www.diamante.io/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/diamante",
+    "https://www.diamante.io/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "BNB Chain",
+     "kind": "contract address",
+     "address": "0x1FA0f5ed24a1a2b43741E88F8FEc19633e67082B",
+     "official_source": "https://www.diamante.io/diam",
+     "independent_source": "https://www.coingecko.com/en/coins/diamante",
+     "also_matched": []
+    }
+   ],
+   "notes": "The project says these two are the only genuine DIAM contracts and bridge.diamante.io the only official bridge. A move to its own new chain is planned for March 2027, so the address will need a check then. CoinGecko passes on a GoPlus warning that the creator can change the token contract."
+  },
+  "TSC": {
+   "name": "TensorCash",
+   "status": "native",
+   "website": "https://tensorcash.org/",
+   "site_sources": [
+    "https://tensorcash.org/",
+    "https://www.coingecko.com/en/coins/tensorcash"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "TSC is the native coin of its own proof of work chain; there is no contract address.",
+   "looked_at": [
+    "https://tensorcash.org/",
+    "https://www.coingecko.com/en/coins/tensorcash"
+   ]
+  },
+  "ZAMA": {
+   "name": "Zama",
+   "status": "token",
+   "website": "https://www.zama.org/",
+   "site_sources": [
+    "https://www.zama.org/",
+    "https://www.coingecko.com/en/coins/zama"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0xA12CC123ba206d4031D1c7f6223D1C2Ec249f4f3",
+     "official_source": "https://docs.zama.org/protocol/addresses/mainnet/core",
+     "independent_source": "https://www.coingecko.com/en/coins/zama",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "Solana",
+     "kind": "mint address",
+     "address": "4Zp52aF4hZi9fzH19xpbWKYKQvgLyCN67KFbrQDqeTKh",
+     "official_source": "https://docs.zama.org/protocol/addresses/mainnet/core",
+     "independent_source": "https://www.coingecko.com/en/coins/zama",
+     "also_matched": [
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Ethereum is the main token contract. The other chains are the project's own LayerZero (OFT) versions."
+  },
+  "ARC": {
+   "name": "Arc (by Circle)",
+   "status": "none",
+   "website": "https://www.arc.io/",
+   "site_sources": [
+    "https://www.arc.io/",
+    "https://www.circle.com/pressroom/circle-launches-arc-mainnet-an-economic-operating-system-for-the-internet (search result only)"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "say": [
+    "none",
+    "No contract address",
+    "The ARC token is not public yet"
+   ],
+   "notes": "The network is live and Circle minted 10 billion ARC in Sept 2026, but Arc's own page says the ARC token has not launched. Any ARC sold as Circle's token today is not official.",
+   "looked_at": [
+    "https://www.arc.io/",
+    "https://www.arc.io/arc-token-whitepaper",
+    "https://www.theblock.co/news/ecosystems/2026-09-16-circle-launches-arc-mainnet-blackrock-and-visa-among-validators-mints-10-billion-arc-tokens-415250"
+   ]
+  },
+  "QANX": {
+   "name": "QANplatform",
+   "status": "token",
+   "website": "https://www.qanplatform.com/",
+   "site_sources": [
+    "https://www.qanplatform.com/",
+    "https://www.coingecko.com/en/coins/qanplatform"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0xAAA9214F675316182Eaa21C85f0Ca99160CC3AAA",
+     "official_source": "https://github.com/QANplatform/qanx-token/blob/main/README.md",
+     "independent_source": "https://www.coingecko.com/en/coins/qanplatform",
+     "also_matched": [
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "BNB Chain",
+     "kind": "contract address",
+     "address": "0xAAA9214F675316182Eaa21C85f0Ca99160CC3AAA",
+     "official_source": "https://github.com/QANplatform/qanx-token/blob/main/README.md",
+     "independent_source": "https://www.coingecko.com/en/coins/qanplatform",
+     "also_matched": [
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Same address on both chains. An older QANX contract was swapped out in the past (MEXC notice on a compensation plan and contract swap); its address was not looked up. Use only this one."
+  },
+  "AZTEC": {
+   "name": "Aztec",
+   "status": "token",
+   "website": "https://aztec.network/",
+   "site_sources": [
+    "https://aztec.network/token",
+    "https://www.coingecko.com/en/coins/aztec"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0xA27EC0006e59f245217Ff08CD52A7E8b169E62D2",
+     "official_source": "https://aztec.network/token",
+     "independent_source": "https://www.coingecko.com/en/coins/aztec",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "The project itself lists only the Ethereum contract. CoinGecko also shows Hyperliquid and HyperEVM versions, which the project pages read do not mention."
+  },
+  "QONE": {
+   "name": "qONE (qLABS)",
+   "status": "token",
+   "website": "https://qonetoken.io/",
+   "site_sources": [
+    "https://qonetoken.io/",
+    "https://www.coingecko.com/en/coins/qone"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "HyperEVM",
+     "kind": "contract address",
+     "address": "0x4F9E014f620D83b08342C8BDFf3043fb2220b727",
+     "official_source": "https://qlabs.tech/blog/qone-faqs-token-sale-claiming-airdrop-details",
+     "independent_source": "https://www.coingecko.com/en/coins/qone",
+     "also_matched": []
+    }
+   ],
+   "notes": "The address is printed in the project's own FAQ. The explorer link in that same FAQ opens a different address (0x1e369922d78db967b009d4a21cc04c0881b698db), whose role was not confirmed; do not use it as the token."
+  },
+  "QST": {
+   "name": "QuStream",
+   "status": "token",
+   "website": "https://qustream.com/",
+   "site_sources": [
+    "https://qustream.com/",
+    "https://www.coingecko.com/en/coins/qustream"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Solana",
+     "kind": "mint address",
+     "address": "AUuCEHQ7sm2i5GmaHrpE961voWcTY8U6mgrkhcV7pump",
+     "official_source": "https://qustream.com/token",
+     "independent_source": "https://www.coingecko.com/en/coins/qustream",
+     "also_matched": []
+    }
+   ],
+   "notes": "Current token is on Solana. The project plans a 1:1 move to its own chain; no bridge or date has been published, so recheck later."
+  },
+  "CSPR": {
+   "name": "Casper",
+   "status": "native",
+   "website": "https://casper.network/",
+   "site_sources": [
+    "https://casper.network/",
+    "https://www.coingecko.com/en/coins/casper-network"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of the Casper Network; no contract address.",
+   "looked_at": [
+    "https://casper.network/",
+    "https://www.coingecko.com/en/coins/casper-network"
+   ]
+  },
+  "CCD": {
+   "name": "Concordium",
+   "status": "native",
+   "website": "https://www.concordium.com/",
+   "site_sources": [
+    "https://www.concordium.com/",
+    "https://www.coingecko.com/en/coins/concordium"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "The project's own page calls CCD the native token of Concordium; no contract address.",
+   "looked_at": [
+    "https://www.concordium.com/ccd-token",
+    "https://www.coingecko.com/en/coins/concordium"
+   ]
+  },
+  "XX": {
+   "name": "xx network",
+   "status": "native",
+   "website": "https://xx.network/",
+   "site_sources": [
+    "https://xx.network/",
+    "https://www.coingecko.com/en/coins/xx-network"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "xx is native to the xx blockchain. A wrapped version (WXX) exists on Ethereum, but no project page printing its address could be read.",
+   "looked_at": [
+    "https://xx.network/xx-coin/",
+    "https://hub.xx.network/exchanges",
+    "https://github.com/xxfoundation/xx-bridge (rate limited)",
+    "https://www.coingecko.com/en/coins/xx-network"
+   ]
+  },
+  "QUBIC": {
+   "name": "Qubic",
+   "status": "native",
+   "website": "https://qubic.org/",
+   "site_sources": [
+    "https://qubic.org/",
+    "https://www.coingecko.com/en/coins/qubic-network"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of Qubic; no contract address. A wrapped wQUBIC exists on Ethereum through the Vottun bridge, but the qubic.org pages read do not print its address.",
+   "looked_at": [
+    "https://qubic.org/",
+    "https://qubic.org/blog-detail/qbridge-qubic-ethereum-cross-chain-bridge",
+    "https://qubic.org/ecosystem/vottun-bridge",
+    "https://www.coingecko.com/en/coins/qubic-network"
+   ]
+  },
+  "CIRX": {
+   "name": "Circular Protocol",
+   "status": "native",
+   "website": "https://circularlabs.io/",
+   "site_sources": [
+    "https://circularlabs.io/",
+    "https://coinmarketcap.com/currencies/circular-protocol"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "The project whitepaper lists CIRX as Native Layer 1; no contract address. CoinGecko has no usable page for it.",
+   "looked_at": [
+    "https://circular-protocol.gitbook.io/whitepaper/tokenomics",
+    "https://circularlabs.io/",
+    "https://coinmarketcap.com/currencies/circular-protocol",
+    "https://coinpaprika.com/coin/cirx-circular-protocol/"
+   ]
+  },
+  "OZO": {
+   "name": "Ozone Chain",
+   "status": "native",
+   "website": "https://ozonechain.io/",
+   "site_sources": [
+    "https://ozonechain.io/",
+    "https://www.coingecko.com/en/coins/ozone-chain"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "OZO pays gas on Ozone Chain. IQ.wiki says it began as an ERC-20 on Ethereum with a planned move to its own chain; no address for that old token was found, so do not give one.",
+   "looked_at": [
+    "https://ozonechain.io/",
+    "https://iq.wiki/wiki/ozone-chain.md",
+    "https://whitepaper.ozonechain.io/",
+    "https://www.coingecko.com/en/coins/ozone-chain"
+   ]
+  },
+  "KROWN": {
+   "name": "Krown Network",
+   "status": "native",
+   "website": "https://krown.network/",
+   "site_sources": [
+    "https://krown.network/",
+    "https://coinmarketcap.com/currencies/krown-network"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "The project calls KROWN its native coin and prints no contract address. Launch status is unclear: its site still shows presale wording while CoinMarketCap shows a price. CoinGecko's page 'krown' is a DIFFERENT coin (KingDeFi, KRW); do not use its addresses.",
+   "looked_at": [
+    "https://krown.network/",
+    "https://krown.network/ecosystem/ecosystem-krown-coin",
+    "https://coinmarketcap.com/currencies/krown-network",
+    "https://defillama.com/token/KROWN",
+    "https://www.coingecko.com/en/coins/krown"
+   ]
+  },
+  "QTC-SQ": {
+   "name": "Qubitcoin (Superquantum)",
+   "status": "native",
+   "website": "https://qubitcoin.superquantum.io/",
+   "site_sources": [
+    "https://qubitcoin.superquantum.io/",
+    "https://coinmarketcap.com/currencies/superquantum-qubitcoin"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own chain; no contract address. superquantum.io is the parent company site and does not mention the coin.",
+   "looked_at": [
+    "https://qubitcoin.superquantum.io/",
+    "https://superquantum.io/",
+    "https://github.com/super-quantum",
+    "https://coinmarketcap.com/currencies/superquantum-qubitcoin",
+    "https://www.coingecko.com/en/coins/qubitcoin-2"
+   ]
+  },
+  "BMIC": {
+   "name": "BMIC",
+   "status": "none",
+   "website": null,
+   "site_sources": [
+    "https://bmic.ai/",
+    "https://etherscan.io/token/0x48e284a9fe40ede0bd9EbD308854598A2936f70b (contract only; lists no website)"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "no_site": "No independent source confirms its website yet",
+   "say": [
+    "none",
+    "No contract address",
+    "Presale only, not launched"
+   ],
+   "notes": "Still in presale; tokens are claimable only at a launch with no date given. A token contract is published but Etherscan showed 0 supply and 0 holders (copy of 21 Nov 2026), so there is nothing to buy on an exchange. High risk presale. Website confirmed on its own pages; no independent page listing it was read.",
+   "looked_at": [
+    "https://bmic.ai/",
+    "https://bmic.ai/official-links/",
+    "https://etherscan.io/token/0x48e284a9fe40ede0bd9EbD308854598A2936f70b"
+   ]
+  },
+  "DACT": {
+   "name": "DAC Quantum Chain",
+   "status": "unconfirmed",
+   "website": null,
+   "site_sources": [
+    "https://www.dachain.tech/",
+    "https://docs.dachain.tech/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "no_site": "No independent source confirms its website yet",
+   "say": [
+    "warn",
+    "Contract address not confirmed",
+    "The project has not published one"
+   ],
+   "notes": "The project says DACT is an Ethereum based token (DACC is the native coin). A Bitrue article gave a launch date of 22 Oct 2026, but no proof of launch and no contract address was found. Website is confirmed by the project's own site and docs only.",
+   "looked_at": [
+    "https://www.dachain.tech/",
+    "https://docs.dachain.tech/",
+    "https://www.micarwhitepapers.eu/registry/dact",
+    "https://www.bitrue.com/blog/dact-tge",
+    "search: DACT TGE listing contract address"
+   ]
+  },
+  "KTA": {
+   "name": "Keeta",
+   "status": "token",
+   "website": "https://keeta.com/",
+   "site_sources": [
+    "https://keeta.com/",
+    "https://www.coingecko.com/en/coins/keeta"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Base",
+     "kind": "contract address",
+     "address": "0xc0634090F2Fe6c6d75e61Be2b949464aBB498973",
+     "official_source": "https://keeta-md.pages.dev/llms-full.txt",
+     "independent_source": "https://www.coingecko.com/en/coins/keeta",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "The Base contract is the one listed on markets. KTA also exists natively on Keeta's own network, linked by the project's bridge."
+  },
+  "FHE": {
+   "name": "Mind Network",
+   "status": "token",
+   "website": "https://www.mindnetwork.xyz/",
+   "site_sources": [
+    "https://www.mindnetwork.xyz/",
+    "https://www.coingecko.com/en/coins/mind-network"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0xd55C9fB62E176a8Eb6968f32958FeFDD0962727E",
+     "official_source": "https://docs.mindnetwork.xyz/minddocs/governance/usdfhe",
+     "independent_source": "https://www.coingecko.com/en/coins/mind-network",
+     "also_matched": [
+      "BitGo statics 59.42.0"
+     ]
+    },
+    {
+     "chain": "BNB Chain",
+     "kind": "contract address",
+     "address": "0xd55C9fB62E176a8Eb6968f32958FeFDD0962727E",
+     "official_source": "https://docs.mindnetwork.xyz/minddocs/governance/usdfhe",
+     "independent_source": "https://www.coingecko.com/en/coins/mind-network",
+     "also_matched": [
+      "Uniswap default token list 23.1.0",
+      "BitGo statics 59.42.0"
+     ]
+    }
+   ],
+   "notes": "Same address on all three chains in the project's docs."
+  },
+  "MINIMA": {
+   "name": "Minima",
+   "status": "native",
+   "website": "https://www.minima.global/",
+   "site_sources": [
+    "https://www.minima.global/",
+    "https://www.coingecko.com/en/coins/minima"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin on its own mainnet since the 2025 migration. OLD, do not use: wrapped WMINIMA on Ethereum 0x669c01caf0edcad7c2b8dc771474ad937a7ca4af.",
+   "looked_at": [
+    "https://www.minima.global/",
+    "https://www.coingecko.com/en/coins/minima",
+    "https://www.coingecko.com/en/coins/wrapped-minima",
+    "https://www.mexc.com/support/articles/17827791522546"
+   ]
+  },
+  "NEB": {
+   "name": "Neural Engine Byte",
+   "status": "native",
+   "website": "https://neuralenginebyte.org/",
+   "site_sources": [
+    "https://neuralenginebyte.org/",
+    "https://coincheckup.com/coins/neural-engine-byte"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Proof of work coin on its own chain; an independent article says mainnet launched 18 Nov 2026. No contract address. Very new.",
+   "looked_at": [
+    "https://neuralenginebyte.org/",
+    "https://coincheckup.com/coins/neural-engine-byte",
+    "https://simeononsecurity.com/articles/neb-blockchain-proof-of-training/"
+   ]
+  },
+  "LMN": {
+   "name": "Lumen",
+   "status": "native",
+   "website": "https://lumen-browser.com/",
+   "site_sources": [
+    "https://www.livecoinwatch.com/price/Lumen-_LMN",
+    "https://blockspot.io/coin/lumen-lmn/",
+    "https://lumen-browser.com/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin (denom ulmn) of Lumen's own Cosmos SDK chain, so there is no contract address. Other tokens named LMN or Lumen on BSC, Base and Solana are different coins.",
+   "looked_at": [
+    "https://blockspot.io/coin/lumen-lmn/",
+    "https://lumen-browser.com/",
+    "https://www.livecoinwatch.com/price/Lumen-_LMN"
+   ]
+  },
+  "QBX": {
+   "name": "Qubix",
+   "status": "unconfirmed",
+   "website": null,
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/qubix",
+    "https://docs.qubixquantum.com/links.md"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "no_site": "The website did not answer when it was checked",
+   "notes": "Almost no trading. The project's docs say QBX is on Solana but never print the mint address; the main site did not answer our fetch.",
+   "looked_at": [
+    "https://docs.qubixquantum.com/links.md",
+    "https://docs.qubixquantum.com/quantum-address.md",
+    "https://docs.qubixquantum.com/qubix-token.md",
+    "https://github.com/Qubix-Quantum/QBX-Launch",
+    "https://medium.com/@qubixquantum",
+    "https://www.coingecko.com/en/coins/qubix"
+   ]
+  },
+  "SNRG": {
+   "name": "Synergy Network",
+   "status": "none",
+   "website": "https://synergy-network.io/",
+   "site_sources": [
+    "https://synergy-network.io/",
+    "https://coinpedia.org/press-release/synergy-network-relaunches-full-on-chain-snrg-presale/",
+    "https://www.coingabbar.com/en/what-is-synergy-network-complete-beginner-guide"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "say": [
+    "none",
+    "No contract address",
+    "Presale only, not launched"
+   ],
+   "notes": "Not launched: presale only, buyers get a claim voucher and mainnet is not live. The November release names synergy-network.io/presale but a December release names a different domain (presale-synergynetwork.com), which could not be proven official; do not link to it.",
+   "looked_at": [
+    "https://coinpedia.org/press-release/synergy-network-relaunches-full-on-chain-snrg-presale/",
+    "https://synergy-network.io/",
+    "https://www.coingabbar.com/en/what-is-synergy-network-complete-beginner-guide",
+    "https://yellow.com/press-releases/synergy-network-launches-stage-2-snrg-presale-at-0-0098-to-accelerate-network-development"
+   ]
+  },
+  "MOVA": {
+   "name": "MOVA",
+   "status": "unconfirmed",
+   "website": "https://www.movachain.com/",
+   "site_sources": [
+    "https://coinmarketcap.com/currencies/mova/",
+    "https://www.coinbase.com/price/mova-2",
+    "https://www.movachain.com/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "The project's docs confirm a BSC token exists but never print its address.",
+   "looked_at": [
+    "bscscan token page (did not load)",
+    "https://coinmarketcap.com/currencies/mova/",
+    "https://docs.movachain.com/",
+    "https://docs.movachain.com/bridged-mova-token",
+    "https://docs.movachain.com/xii-token-allocation",
+    "https://www.coinbase.com/price/mova-2",
+    "https://www.movachain.com/"
+   ]
+  },
+  "THEO": {
+   "name": "Autheo",
+   "status": "token",
+   "website": "https://www.autheo.com/",
+   "site_sources": [
+    "https://www.autheo.com/token-launch",
+    "https://coinmarketcap.com/currencies/autheo/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "say": [
+    "warn",
+    "Autheo says: do not buy now",
+    "Its own notice after an attack. The address is not shown here for now"
+   ],
+   "notes": "WARNING: Autheo's own token page carries a security notice: chain and bridge suspended after an incident, 'Do not buy, sell or bridge THEO' until an all-clear. THEO fell about 92% in October 2026 after a reported bridge exploit. A native THEO also exists on Autheo's own chain (no contract).",
+   "looked_at": [
+    "https://coinmarketcap.com/currencies/autheo/",
+    "https://robinhoodchain.blockscout.com/token/0x3dc751e0da01812e6d9143cc696e7f07ea94da48",
+    "https://www.autheo.com/blog/theo-now-live-on-hydrex-token-launch-2026",
+    "https://www.autheo.com/token-launch",
+    "search: Autheo THEO security incident December 2026"
+   ]
+  },
+  "QTCN": {
+   "name": "Quantum Chain",
+   "status": "unconfirmed",
+   "website": null,
+   "site_sources": [],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "no_site": "No official website could be confirmed",
+   "say": [
+    "warn",
+    "Contract address not confirmed",
+    "It is not clear which project this coin belongs to"
+   ],
+   "notes": "No source found uses the ticker QTCN, so it is unclear which project this is. Closest match is Quantum Chain (https://www.quantumcha.in/, listed by RootData and CoinMarketCap), but its coin is called QUANTUM or Q and no contract is published; another 'Quantum Chain' (QCC, quantumchain.it) also exists. Site left empty because the match is not proven.",
+   "looked_at": [
+    "https://coinmarketcap.com/currencies/quantum-chain/",
+    "https://www.coincarp.com/currencies/quantumchain/",
+    "https://www.quantumcha.in/",
+    "https://www.rootdata.com/projects/detail/Quantum%20Chain?k=MTU5NDk%3D",
+    "search: QTCN"
+   ]
+  },
+  "AF": {
+   "name": "AmericanFortress",
+   "status": "token",
+   "website": "https://americanfortress.io/",
+   "site_sources": [
+    "https://americanfortress.io/",
+    "https://airdropalert.com/airdrops/american-fortress/",
+    "https://blockspot.io/coin/edwdfe-af/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0x48D7D152Cb996610773CB8be14CD0913172895B1",
+     "official_source": "https://americanfortress.io/documents/AmericanFortress-MiCA-Whitepaper.pdf",
+     "independent_source": "https://etherscan.io/token/0x48D7D152Cb996610773CB8be14CD0913172895B1",
+     "also_matched": []
+    }
+   ],
+   "notes": "Address printed in the project's own MiCA white paper v2.0 (6 Oct 2026). Etherscan shows only 9 holders and no recent transfers, and the homepage still calls AF a proposed token, so trading may not have started. America First uses the same ticker and is a different coin."
+  },
+  "KMD": {
+   "name": "Komodo",
+   "status": "native",
+   "website": "https://gleec.com/komodo/",
+   "site_sources": [
+    "https://www.coingecko.com/coins/komodo",
+    "https://komodoplatform.com/",
+    "https://gleec.com/komodo/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own chain. Komodo was bought by Gleec: the old address komodoplatform.com (still the one on CoinGecko) now redirects to gleec.com/komodo. Token copies on other chains are not the original coin.",
+   "looked_at": [
+    "https://gleec.com/komodo/",
+    "https://komodoplatform.com/",
+    "https://www.coingecko.com/coins/komodo"
+   ]
+  },
+  "HC": {
+   "name": "HyperCash",
+   "status": "native",
+   "website": "https://h.cash/",
+   "site_sources": [
+    "https://coinmarketcap.com/currencies/hypercash/",
+    "https://h.cash/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Native coin of its own chain, looks abandoned: CoinMarketCap shows it as a preview page with $0 price and volume. The site loads but still has unfinished template text.",
+   "looked_at": [
+    "https://coinmarketcap.com/currencies/hypercash/",
+    "https://h.cash/"
+   ]
+  },
+  "BPQ": {
+   "name": "Bitcoin Post-Quantum",
+   "status": "native",
+   "website": "https://bitcoinpq.org/",
+   "site_sources": [
+    "https://bitcoinpq.org/",
+    "https://bitcoinpq.github.io/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Its own Bitcoin fork, no contract. Site loads but has not been kept up since about 2019, and no market was found. Second site source is the project's own GitHub pages, which name the bitcoinpq.org domain. BTCQ and BTQ are different coins.",
+   "looked_at": [
+    "https://bitcoinpq.github.io/",
+    "https://bitcoinpq.org/"
+   ]
+  },
+  "QUANTOVA": {
+   "name": "Quantova",
+   "status": "native",
+   "website": "https://quantova.org/",
+   "site_sources": [
+    "https://quantova.org/",
+    "https://github.com/quantova-inc"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "The coin is QTOV, the native asset of Quantova's own chain, so there is no contract. The project says mainnet is live; no exchange listing was found.",
+   "looked_at": [
+    "https://github.com/quantova-inc",
+    "https://quantova.org/",
+    "https://quantova.org/docs/",
+    "https://quantova.org/what-is-qtov/"
+   ]
+  },
+  "QAIT": {
+   "name": "SEALCOIN",
+   "status": "token",
+   "website": "https://www.qait.ch/",
+   "site_sources": [
+    "https://www.qait.ch/",
+    "https://sealcoin.ai/",
+    "https://www.coingecko.com/en/coins/sealcoin"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "BNB Chain",
+     "kind": "contract address",
+     "address": "0x4d41A5d412f4Ef44A35b9f53b06DB65edE249493",
+     "official_source": "https://www.qait.ch/qait-token",
+     "independent_source": "https://www.coingecko.com/en/coins/sealcoin",
+     "also_matched": []
+    },
+    {
+     "chain": "Ethereum",
+     "kind": "contract address",
+     "address": "0x2C9A0895A18c6ba7404E86bC5aEc0518f859181A",
+     "official_source": "https://www.qait.ch/qait-token",
+     "independent_source": "https://etherscan.io/token/0x2C9A0895A18c6ba7404E86bC5aEc0518f859181A",
+     "also_matched": []
+    }
+   ],
+   "notes": "The token's own site is qait.ch; sealcoin.ai is the platform's site. QAIT is originally a Hedera token; BNB Smart Chain, Base and Ethereum versions are official and listed by the project."
+  },
+  "QNT": {
+   "name": "Quant",
+   "status": "unconfirmed",
+   "website": "https://www.quant.network/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/quant-network",
+    "https://etherscan.io/token/0x4a220e6096b25eadb88358cb44068a3248254675",
+    "https://www.quant.network/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Very widely agreed address (Etherscan, CoinGecko, Bitstamp's MiCA paper), but no page of Quant itself printing it could be read, so it fails the two-source rule only on the official side.",
+   "looked_at": [
+    "https://blockworks.com/token-transparency/filing/quant",
+    "https://etherscan.io/token/0x4a220e6096b25eadb88358cb44068a3248254675",
+    "https://github.com/quantnetwork/overledger-treasury-community/tree/master/Code (refused)",
+    "https://www.coingecko.com/en/coins/quant-network",
+    "https://www.quant.network/",
+    "search: quant.network QNT contract address"
+   ]
+  },
+  "GEEQ": {
+   "name": "Geeq",
+   "status": "unconfirmed",
+   "website": "https://geeq.io/",
+   "site_sources": [
+    "https://coinmarketcap.com/currencies/geeq/",
+    "https://etherscan.io/token/0x6b9f031d718dded0d681c20cb754f97b3bb81b78",
+    "https://geeq.io/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Geeq has an official page for exactly this ('ANNOUNCEMENT: GEEQ Contract Details'), but its text does not show to our reader. Opening https://geeq.io/token-official-contract-etherscan/ in a real browser and comparing would settle it.",
+   "looked_at": [
+    "https://coinmarketcap.com/currencies/geeq/",
+    "https://etherscan.io/token/0x6b9f031d718dded0d681c20cb754f97b3bb81b78",
+    "https://geeq.io/",
+    "https://geeq.io/token-official-contract-etherscan/",
+    "https://geeq.io/tokenomics-2024/"
+   ]
+  },
+  "QCAT": {
+   "name": "Quantum Cat",
+   "status": "unconfirmed",
+   "website": null,
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/quantum-cat"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "no_site": "No official website could be found",
+   "say": [
+    "warn",
+    "Contract address not confirmed",
+    "Many different tokens use this name"
+   ],
+   "notes": "Meme token name reused by many tokens on Ethereum, BSC and Solana. No official website or announcement was found for any Ethereum one, and CoinGecko's Quantum Cat is a Solana token. No address should be shown.",
+   "looked_at": [
+    "https://www.coingecko.com/en/coins/quantum-cat",
+    "search: Quantum Cat QCAT ERC-20 contract"
+   ]
+  },
+  "AME": {
+   "name": "AME Chain",
+   "status": "native",
+   "website": null,
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/amechain",
+    "https://coinmarketcap.com/currencies/amepay/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "no_site": "The website did not answer when it was checked",
+   "notes": "Native coin of its own chain (formerly AMEPAY); neither CoinGecko nor CoinMarketCap lists a contract. $0 trading volume, and the site did not answer our fetch, so it may be down.",
+   "looked_at": [
+    "https://amechain.io/ (no answer)",
+    "https://coinmarketcap.com/currencies/amepay/",
+    "https://whitepaper.amechain.io/ (refused)",
+    "https://www.coingecko.com/en/coins/amechain"
+   ]
+  },
+  "ECX": {
+   "name": "eCash",
+   "status": "native",
+   "website": "https://ecash.com/",
+   "site_sources": [
+    "https://ecash.com/",
+    "https://airdropalert.com/airdrops/ecash-bitcoin-hard-fork/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "notes": "Bitcoin fork with drivechains, native coin of its own chain, no contract. Not the older eCash (XEC), which is a different coin.",
+   "looked_at": [
+    "https://airdropalert.com/airdrops/ecash-bitcoin-hard-fork/",
+    "https://ecash.com/"
+   ]
+  },
+  "BTCH": {
+   "name": "Bitcoin.ℏ",
+   "status": "token",
+   "website": "https://bitcoin.org.ht/",
+   "site_sources": [
+    "https://bitcoin.org.ht/",
+    "https://coinmarketcap.com/currencies/bitcoin-h/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [
+    {
+     "chain": "Hedera",
+     "kind": "Hedera token ID",
+     "address": "0.0.4873177",
+     "official_source": "https://bitcoin.org.ht/",
+     "independent_source": "https://coinmarketcap.com/currencies/bitcoin-h/",
+     "also_matched": []
+    }
+   ],
+   "notes": "Token on Hedera, identified by a Hedera token ID instead of a 0x address. Its own site says its transaction signatures are not quantum resistant today. It is not Bitcoin."
+  },
+  "QRN": {
+   "name": "Quranium",
+   "status": "none",
+   "website": "https://www.quranium.org/",
+   "site_sources": [
+    "https://www.quranium.org/",
+    "https://coinmarketcap.com/currencies/quranium/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "say": [
+    "none",
+    "No contract address",
+    "There is no coin yet"
+   ],
+   "notes": "No token contract or launch announced on its site; the linked explorer is a testnet one.",
+   "looked_at": [
+    "https://coinmarketcap.com/currencies/quranium/",
+    "https://www.quranium.org/"
+   ]
+  },
+  "BTQ-BQ": {
+   "name": "Bitcoin Quantum",
+   "status": "none",
+   "website": "https://bitcoinquantum.com/",
+   "site_sources": [
+    "https://bitcoinquantum.com/",
+    "https://btq.com/products/btcq"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "say": [
+    "none",
+    "No contract address",
+    "There is no coin yet"
+   ],
+   "notes": "Testnet only, mainnet marked upcoming, so there is no coin to buy. BTCQ 'Bitcoin Quantum Proof' (btcquantumproof.com) is a different project with a similar name.",
+   "looked_at": [
+    "https://bitcoinquantum.com/",
+    "https://bitcointalk.org/index.php?topic=5601888.0",
+    "https://btq.com/products/btcq"
+   ]
+  },
+  "QMS": {
+   "name": "QMS Network",
+   "status": "none",
+   "website": "https://qms.finance/",
+   "site_sources": [
+    "https://qms.finance/",
+    "https://cryptorank.io/ico/qms-network"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "say": [
+    "none",
+    "No contract address",
+    "There is no coin yet"
+   ],
+   "notes": "Testnet 2 is live and there is no token yet.",
+   "looked_at": [
+    "https://cryptorank.io/ico/qms-network",
+    "https://qms.finance/",
+    "https://t.me/s/QMSNetworkOfficial"
+   ]
+  },
+  "QDAY": {
+   "name": "QDay",
+   "status": "none",
+   "website": "https://www.qday.io/",
+   "site_sources": [
+    "https://www.qday.io/",
+    "https://pqabelian.io/blog/a-year-of-a-quantum-leap-abelians-journey-through-2025"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "say": [
+    "none",
+    "No contract address",
+    "There is no coin yet"
+   ],
+   "notes": "No tradable token found. QDay's own site says testnet now and mainnet in 2027, while Abelian's blog says a mainnet launched in Q4 2025 with a QDAY airdrop. Solana tokens called QDAY are unrelated.",
+   "looked_at": [
+    "https://pqabelian.io/blog/a-year-of-a-quantum-leap-abelians-journey-through-2025",
+    "https://www.qday.io/"
+   ]
+  },
+  "QUIP": {
+   "name": "Quip Network",
+   "status": "none",
+   "website": "https://quip.network/",
+   "site_sources": [
+    "https://quip.network/",
+    "https://coinlaunch.space/projects/quip-network/"
+   ],
+   "checked": "2026-12-25",
+   "contracts": [],
+   "say": [
+    "none",
+    "No contract address",
+    "There is no coin yet"
+   ],
+   "notes": "Testnet only, token not issued. The project says any airdrop will be announced only on quip.network and its official X account.",
+   "looked_at": [
+    "https://blockworks.com/token-transparency/filing/quip-network",
+    "https://coinlaunch.space/projects/quip-network/",
+    "https://quip.gitbook.io/docs/network/token",
+    "https://quip.network/"
+   ]
+  }
+ }
+}

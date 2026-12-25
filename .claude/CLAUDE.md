@@ -337,7 +337,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   promise", then the leadership chapter. Not for TikTok (pay-plan words). **Papi's rule from now on, every video: each reaction answers the exact
   words it sits on** (a hard hat and a serious point at a building on "builders build", never a dance there). Files
   `parity/media/parity-arbitrage-compensation-plan{-mtg,,-explained}-9x16*.mp4`, the page card in #plan ("See It In Numbers") and
-  /parity/videos/compensation-plan/ are **live since 19 Dec 2026** (MTG: "Yes, put it live"; his page plays the page cut, builders' copies the
+  /parity/videos/compensation-plan/ were **live from 19 to 25 Dec 2026** (the choir remake took its place, see video 7 below) (MTG: "Yes, put it live"; his page plays the page cut, builders' copies the
   neutral 4:43). Kit `tools/parity-explainers/ep04/`, README "Episode 4".
   **MTG's two corrections on version 2 (19 Dec 2026, "When I tell you something, just stick to that thing and just keep doing that thing until I
   tell you to change"):** (1) **a video for his page is reviewed as his page sees it:** send him the page cut (`-explained-` here: "Tap any gold Join
@@ -636,7 +636,10 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   section 03 and "How Do I Start?" (1:58, catching a flight, `VIDEOS['week']`) at the top of 04 took the place of Leo's two; "When Does My Money Start Working?" (1:39, the
   bakery, `VIDEOS['timing']`) is new, at the top of 05 Timing Is Everything, with its own page /parity/videos/when-does-parity-start-trading/. The dashboard has 12 videos (9
   explainers). Their FAQ buttons: "How do I join Parity?", "When will my deposit show ...?", "When does Parity launch?". Leo's files stay in `parity/media/` and on R2.
-  "Why Now?" says pre-launch, $1,000, the summit in January and the launch in mid February: it needs new lines after each of those dates (Roadmap watch below). Video 7 waits for his word. **A
+  "Why Now?" says pre-launch, $1,000, the summit in January and the launch in mid February: it needs new lines after each of those dates (Roadmap watch below). **Video 7 is live since 25 Dec 2026** (MTG: "Put the compensation plan video live
+  on my Parity page"): "How Does The Compensation Plan Work?" (2:12, one voice teaches ten, a choir of 1,110, `VIDEOS['plan']`) took the place of Leo's 4:46 one: at the top of
+  the compensation plan section, the FAQ "Do I earn commissions just by sharing my link?", its video page (same address), the dashboard, the downloads page, the app and the
+  client copies. That completes the seven remakes. Pay-plan words: never on TikTok. **A
   video on his page never says "ask your referrer"** (MTG: "the call to action should be congruent with where each video goes ... in the voice and text").
   **Every video: the narrator speaks from start to finish (MTG, the same day, on version 1, which told an 1866 story in silent pictures: "the narrator doesn't
   speak from start to finish ... the entire video doesn't make sense when you are listening to it ... I want you to fix that"):** no silent scenes, every picture

@@ -56,8 +56,8 @@ DL = {
  'twofa': [dict(hd='parity-arbitrage-2fa-setup-tutorial-1080p.mp4', sd='parity-arbitrage-2fa-setup-tutorial.mp4', share=True)],     # his tutorials end on his address
  'deposit': [dict(hd='how-to-deposit-on-parity-arbitrage-from-binance-1080p.mp4', sd='how-to-deposit-on-parity-arbitrage-from-binance.mp4', share=True)],
  'proof': [dict(hd='parity-arbitrage-proof-of-payment-deposit-tutorial-1080p.mp4', sd='parity-arbitrage-proof-of-payment-deposit-tutorial.mp4', share=True)],
- 'plan': [dict(hd='parity-arbitrage-compensation-plan-mtg-9x16.mp4', sd='parity-arbitrage-compensation-plan-mtg-9x16-720p.mp4', share=True),
-          dict(hd='parity-arbitrage-compensation-plan-explained-9x16-1080p.mp4', sd='parity-arbitrage-compensation-plan-explained-9x16.mp4')],
+ 'plan': [dict(hd='parity-arbitrage-compensation-plan-3-levels-explained-mtg-1080p.mp4', sd='parity-arbitrage-compensation-plan-3-levels-explained-mtg.mp4', share=True),
+          dict(hd='parity-arbitrage-compensation-plan-3-levels-explained-1080p.mp4', sd='parity-arbitrage-compensation-plan-3-levels-explained.mp4')],
 }
 
 # the line under each section's big title on this page

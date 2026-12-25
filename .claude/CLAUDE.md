@@ -851,6 +851,12 @@ to watch, then the lists, the picture and Please read, with the $ and R switch. 
 `quantum-resistant/_build/build.py` too, and check both. Facts live in `_build/data.py`; never edit its index.html by hand. The 13 by default coins
 show first; the filter opens the 22 opt-in ones. Tenrai (TRAI) keeps `cg=None`: CoinGecko's TRAI is Trackgood AI, another coin.
 
+## 24h volume on every coin (MTG, 25 Dec 2026)
+
+"Any coin ... on my website, I want to see its 24-hour trading volume", ruled out ones too, with the card outlined in the green of a coin that
+is up (`.stat.volc` in p1.css). A new coin on any page gets one. On /quantum-resistant/ the ids, dated fallbacks and reasons for no figure are
+`VOL`, `VOL_ID` and `VOL_NOTE` in `_build/data.py`; on Path to $1 the fallbacks are `VOLS` in p1.js. Match name, ticker and price: tickers collide.
+
 ## Accumulation Radar, mtgtribe.com/accumulation-radar (MTG, 22 Dec 2026)
 
 MTG: "the list of the cryptocurrency coins that I would accumulate if I had the means ... format it and lay it out like the path to $1 page". His 21

@@ -245,7 +245,7 @@ function render() {
    <div class="need"><div class="n">${times(c.p)}x</div><p>The price would need to grow about <b>${times(c.p)} times</b> to reach $1.</p></div>
    <div class="stats">
     <div class="stat"><div class="l">Market cap</div><div class="v">${money(c.mc)}</div></div>
-    <div class="stat"><div class="l">24h volume</div><div class="v vol">${volume(c)}</div></div>
+    <div class="stat volc"><div class="l">24h volume</div><div class="v vol">${volume(c)}</div></div>
     <div class="stat full"><div class="l">${c.cap === 'none' ? 'Market cap at $1 (today\'s supply)' : 'FDV at $1'}</div><div class="v">${money(atOne)}</div></div>
     ${extLines(c)}
     <div class="stat full"><div class="l">${c.cap === 'none' ? 'No max supply (unlimited supply). Total supply today' : 'Max supply'}</div><div class="v">${count(c.sup)}</div>${inPct != null && c.cap !== 'none' ? `<div class="supbar" aria-hidden="true"><i style="width:${inPct.toFixed(0)}%"></i></div><small class="mu out">${count(c.circ)} circulating supply</small>` : ''}</div>

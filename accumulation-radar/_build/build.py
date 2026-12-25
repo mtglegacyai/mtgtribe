@@ -15,7 +15,7 @@ import datetime, html, json, math, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
 URL = 'https://mtgtribe.com/accumulation-radar/'
-CSS_V, JS_V, OG_V, P1_CSS_V = 3, 4, 1, 12
+CSS_V, JS_V, OG_V, P1_CSS_V = 3, 4, 1, 13
 ASOF = '22 Dec 2026'
 TODAY = datetime.date(2026, 12, 22)
 
@@ -130,7 +130,7 @@ def card(c):
     mx = s['max']
     sup = ('<div class="l">%s</div><div class="v msup">%s</div><div class="supbar" aria-hidden="true"><i style="width:%.0f%%"></i></div>' % ('Supply left after burns' if c.get('burnt') else 'Max supply', count(mx), min(100, s['circ'] / mx * 100)) if mx
            else '<div class="l">Max supply</div><div class="v"><span class="dn">No max supply</span></div>')
-    h.append('<div class="stats"><div class="stat"><div class="l">Market cap</div><div class="v mc">%s</div></div><div class="stat"><div class="l">24h volume</div><div class="v vol">%s<small class="mu ext-s">%s</small></div></div><div class="stat full"><div class="l">Market cap at its peak price</div><div class="v mca">%s</div></div>'
+    h.append('<div class="stats"><div class="stat"><div class="l">Market cap</div><div class="v mc">%s</div></div><div class="stat volc"><div class="l">24h volume</div><div class="v vol">%s<small class="mu ext-s">%s</small></div></div><div class="stat full"><div class="l">Market cap at its peak price</div><div class="v mca">%s</div></div>'
              '<div class="stat ext"><div class="l">ATH - All-time high</div><div class="v ath">%s<small class="mu ext-s">%s</small></div></div><div class="stat ext"><div class="l">ATL - All-time low</div><div class="v atl">%s<small class="mu ext-s">%s</small></div></div>'
              '<div class="stat full">%s<small class="mu out">%s circulating%s</small></div></div>' % (
                  usd(s['mc']), usd(s['vol']), ASOF, usd(k['p'] * s['circ']), usd(s['ath']), day(s['athD']), usd(s['atl']), day(s['atlD']), sup, count(s['circ']), ' (%d%% of %s)' % (round(s['circ'] / mx * 100), 'what is left' if c.get('burnt') else 'max supply') if mx else ' today'))

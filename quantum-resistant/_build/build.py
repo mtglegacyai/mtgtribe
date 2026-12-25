@@ -17,7 +17,7 @@ import data as D  # noqa: E402
 OUT = os.path.dirname(HERE)
 URL = 'https://mtgtribe.com/quantum-resistant/'
 CSS_V, JS_V, OG_V = 4, 4, 2
-P1_CSS_V = 12  # the page wears Path to $1 Radar's own stylesheet, so the two always look the same
+P1_CSS_V = 13  # the page wears Path to $1 Radar's own stylesheet, so the two always look the same
 
 # CoinGecko page name -> the id its price API uses, where the two differ
 API_ID = {'avalanche': 'avalanche-2', 'bnb': 'binancecoin', 'hedera': 'hedera-hashgraph', 'toncoin': 'the-open-network',
@@ -185,7 +185,7 @@ def card(c):
     if p is not None:
         h.append(need(p))
     st = '<div class="stat"><div class="l">Market cap%s</div><div class="v mc">%s</div></div>' % (' (wrapper)' if wrap else '', m_(c['mcap'].replace(' (wrapper)', '')))
-    st += '<div class="stat"><div class="l">24h volume%s</div><div class="v">%s</div></div>' % (' (wrapper)' if wrap else '', vol(sym, c.get('live', c.get('cg')), p, syms=syms))
+    st += '<div class="stat volc"><div class="l">24h volume%s</div><div class="v">%s</div></div>' % (' (wrapper)' if wrap else '', vol(sym, c.get('live', c.get('cg')), p, syms=syms))
     if size and p is not None:
         if p >= 1:
             lab, val = ('Value of today\'s supply' if nomax else 'FDV today'), usd(size * p, 'fdv')

@@ -14,9 +14,9 @@ import html, json, os
 import sys as _sys
 
 SLUG = {'explainer': 'parity-arbitrage-explained', 'predict': 'what-is-a-prediction-market', 'arb': 'how-does-arbitrage-work', 'game': 'everybody-sees-the-game',
-        'diff': 'is-parity-arbitrage-crypto-trading', 'whynow': 'founder-ceo-jd-osorio', 'week': 'how-to-start-parity-arbitrage', 'timing': 'when-does-parity-start-trading', 'plan': 'compensation-plan',
+        'diff': 'is-parity-arbitrage-crypto-trading', 'luck': 'is-parity-arbitrage-gambling', 'whynow': 'founder-ceo-jd-osorio', 'week': 'how-to-start-parity-arbitrage', 'timing': 'when-does-parity-start-trading', 'plan': 'compensation-plan',
         'deposit': 'how-to-deposit-on-parity-arbitrage', 'proof': 'proof-of-payment', 'twofa': '2fa-setup'}
-ORDER = ['explainer', 'predict', 'arb', 'game', 'diff', 'whynow', 'week', 'timing', 'plan', 'deposit', 'proof', 'twofa']
+ORDER = ['explainer', 'predict', 'arb', 'game', 'diff', 'luck', 'whynow', 'week', 'timing', 'plan', 'deposit', 'proof', 'twofa']
 TITLE_MAX, DESC_MAX = 60, 160
 HUB = 'https://mtgtribe.com/parity/videos/'
 
@@ -46,6 +46,11 @@ PAGES = {
               title='Is Parity Arbitrage Crypto Trading? The Difference In 2 Minutes (Video)', st='Is Parity Arbitrage Crypto Trading? The Difference (Video)',
               lead="No. Crypto trading guesses whether a price goes up or down. Parity measures a price gap that is already there: the roller coaster rider and the engineer, in 2:04.",
                  sd='No. Crypto trading guesses whether a price goes up or down. Parity measures a price gap that is already there: the rider and the engineer.',
+              sec=('#diff', 'The Difference')),
+ 'luck': dict(h1='Is Parity Arbitrage Gambling? Arbitrage vs Gambling, Side By Side',
+              title='Is Parity Arbitrage Gambling? Arbitrage vs Gambling In 2 Minutes (Video)', st='Is Parity Arbitrage Gambling? The Difference (Video)',
+              lead="A gambler needs a winner. Arbitrage needs a gap. A roulette wheel and one coin show the difference, the risks included, in 2:28.",
+              sd='A gambler needs a winner. Arbitrage needs a gap. A roulette wheel and one coin show the difference, the risks included, in a 2:28 video.',
               sec=('#diff', 'The Difference')),
  'whynow': dict(h1='Who Is The Founder And CEO Of Parity Arbitrage? Meet JD Osorio',
                 title='Parity Arbitrage Founder And CEO: JD Osorio (Video) | Why Now', st='Parity Arbitrage Founder And CEO: JD Osorio (Video)',
@@ -95,6 +100,8 @@ ART = {
               sub="Prediction market arbitrage in one basketball shot.", wide='parity-arbitrage-everybody-sees-the-game-cover-1280.webp'),
  'diff': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:04', og=['Is Parity', '<span class="g">Crypto Trading?</span>', 'No. Here Is Why.'],
               sub='The rider guesses the next move. The engineer measures a price gap that is already there.', wide='is-parity-arbitrage-crypto-trading-explained-cover-1280.webp'),
+ 'luck': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:28', og=['Is Parity', '<span class="g">Gambling?</span>', 'See The Difference'],
+              sub='One crosses their fingers. One checks the numbers.', wide='is-parity-arbitrage-gambling-cover-1280.webp'),
  'whynow': dict(eye='PARITY ARBITRAGE VIDEO &middot; 1:55', og=['Who Is The', '<span class="g">Founder &amp; CEO</span>', 'Of Parity Arbitrage?'], os=60,
                 sub='Meet JD Osorio, and see how prediction markets grew in 2026.', wide='parity-arbitrage-why-now-founder-ceo-jd-osorio-explained-cover-1280.webp',
                 poster='parity-arbitrage-why-now-founder-ceo-jd-osorio-explained-phone.webp', face=True),
@@ -118,7 +125,7 @@ ART = {
                sub='Google Authenticator, the QR code, your 8 backup codes. Every tap shown.', poster='parity-arbitrage-2fa-setup-tutorial-poster.webp',
                title='Turn On <span class="g">2FA</span> Step By Step', pts=['Google Authenticator', 'Scan the QR code', 'Save 8 backup codes'],
                cover='parity-arbitrage-2fa-setup-tutorial-cover', d='2:35'),
- 'hub': dict(eye='VIDEO DASHBOARD &middot; 12 VIDEOS', og=['Parity Arbitrage', '<span class="g">Video</span>', '<span class="g">Dashboard</span>'], os=66,
+ 'hub': dict(eye='VIDEO DASHBOARD &middot; 13 VIDEOS', og=['Parity Arbitrage', '<span class="g">Video</span>', '<span class="g">Dashboard</span>'], os=66,
              sub='Understand Parity, then every step: 2FA, a real $1,000 deposit, your proof of payment.',
              fan=['what-is-a-prediction-market-explained-phone.webp', 'how-to-deposit-on-parity-arbitrage-from-binance-poster.webp', 'parity-arbitrage-why-now-founder-ceo-jd-osorio-explained-phone.webp']),
 }
@@ -129,7 +136,7 @@ for k, s in SLUG.items():
     ART[k].update(url='mtgtribe.com/parity/videos/' + s, og_file='og-parity-video-' + s + '.jpg')
 ART['hub'].update(url='mtgtribe.com/parity/videos', og_file='og-parity-videos.jpg')
 # the downloads page's social preview (downloads.py; drawn by `tools/parity/covers.py watch downloads`)
-ART['downloads'] = dict(eye='DOWNLOADS &middot; 12 VIDEOS', og=['Download', 'The <span class="g">Parity</span>', '<span class="g">Videos</span>'], os=76, subtop=372,
+ART['downloads'] = dict(eye='DOWNLOADS &middot; 13 VIDEOS', og=['Download', 'The <span class="g">Parity</span>', '<span class="g">Videos</span>'], os=76, subtop=372,
                         sub='Every tutorial and explainer in full HD. One tap saves it to your phone.',
                         fan=['parity-arbitrage-2fa-setup-tutorial-poster.webp', 'what-is-a-prediction-market-explained-phone.webp', 'how-to-start-parity-arbitrage-explained-phone.webp'],
                         url='mtgtribe.com/parity/downloads', og_file='og-parity-downloads.jpg')
@@ -140,6 +147,7 @@ CARD = {
  'predict': ('What Is A Prediction Market?', 'YES or NO on real questions, priced between $0 and $1.00: the market Parity works in, explained simply.', 'Explainer'),
  'arb': ('How Does Arbitrage Work?', 'The same thing, two prices: one street, one question on two platforms, and the 3 cent gap between them.', 'Explainer'),
  'diff': ('Is This Crypto Trading?', "No. Crypto trading guesses where a price goes; Parity measures a price gap that's already there.", 'Explainer'),
+ 'luck': ('Is This Gambling?', 'A gambler needs a winner, arbitrage needs a gap: a roulette wheel and one coin show the difference.', 'Explainer'),
  'game': ('Everybody Sees The Game', "Parity's own story in one basketball shot: the opportunity is the gap between the prices, not the score.", 'Explainer'),
  'whynow': ('Why Now? Meet The Founder', 'The road that grew, JD Osorio, founder and CEO, and what comes next.', 'Explainer'),
  'week': ('How Do I Start?', 'If you can catch a flight, you can do this: your account, 2FA, your funds and your proof of payment.', 'Explainer'),

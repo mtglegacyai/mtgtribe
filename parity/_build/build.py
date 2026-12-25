@@ -159,7 +159,7 @@ assert JD_SIZE in JD_IMG
 SPEC = '<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/parity/*"},"eagerness":"moderate"}]}</script>'
 # every video's own page, for the footer of the main page (all of them: three were missing before 21 Dec 2026)
 VIDEO_LINKS = [('parity-arbitrage-explained', 'Parity Explained'), ('what-is-a-prediction-market', 'What Is A Prediction Market?'),
-               ('how-does-arbitrage-work', 'How Arbitrage Works'), ('is-parity-arbitrage-crypto-trading', 'Not Crypto Trading'), ('everybody-sees-the-game', 'Everybody Sees The Game'),
+               ('how-does-arbitrage-work', 'How Arbitrage Works'), ('is-parity-arbitrage-crypto-trading', 'Not Crypto Trading'), ('is-parity-arbitrage-gambling', 'Is This Gambling?'), ('everybody-sees-the-game', 'Everybody Sees The Game'),
                ('founder-ceo-jd-osorio', 'Founder &amp; CEO JD Osorio'), ('how-to-start-parity-arbitrage', 'How To Start'), ('when-does-parity-start-trading', 'When Trading Starts'),
                ('2fa-setup', '2FA Setup'), ('how-to-deposit-on-parity-arbitrage', 'How To Deposit'), ('proof-of-payment', 'Proof Of Payment'),
                ('compensation-plan', 'The Compensation Plan')]
@@ -429,6 +429,23 @@ VIDEOS['timing'] = dict(file='when-does-parity-arbitrage-start-trading.mp4', hd=
          'Parity Arbitrage deposit', 'Parity Arbitrage results', 'Parity Arbitrage', 'Parity Club'],
    moments=[(0, 'Deposit sent, dashboard empty?'), (8, 'A good baker works in three days'), (20, 'Posted, trades, results'), (29, 'An example: sent on Monday afternoon'), (39, 'Closing time: 7 PM, Panama time'),
             (45, 'Sent after 7? Everything moves one day'), (56, 'Not in Panama? Check your own clock'), (61, 'Compounding: a little of today\'s dough'), (75, 'Not every day is the same'), (81, 'So now you know')])
+# Is This Gambling? (MTG, 25 Dec 2026: "crystal clearly differentiate between what parity arbitrage is doing and gambling ... a very very strong argument";
+# he saw the film first, then "Put it live"): the roulette table and one coin, in the narrator's voice (kit: tools/parity-explainers/luck08/ and kit3d/).
+# A new video, nothing replaced: the second card in section 02, right under Is This Crypto Trading? 16:9, in a laptop. The copies play the same cut.
+VIDEOS['luck'] = dict(file='is-parity-arbitrage-gambling.mp4', hd='is-parity-arbitrage-gambling-1080p.mp4', d='2:28', iso='PT2M28S', sec=148, o='h', by='mtg',
+   cover='/parity/img/is-parity-arbitrage-gambling-cover-{}.webp', up='2026-12-25T18:00:00+02:00', anchor='#diff',
+   t='Is This Gambling?', bar='Parity · Is This Gambling?',
+   name='Is Parity Arbitrage gambling? Arbitrage vs gambling explained with a roulette wheel and one coin (2:28)',
+   desc=("Put $1 on all 37 numbers of a roulette wheel and you still lose $1 on every spin: $37 in, $36 back. A gamble means you pick a side, luck decides, and in a "
+         "casino the odds favour the house. Then one coin: the gambler buys heads and hopes, while someone else buys heads for 45 cents and tails for 51 cents, 96 cents "
+         "for both, and one of them pays $1.00. Arbitrage only starts when the numbers add up first (example prices, before costs). It is not free of risk: a side can fail to "
+         "fill, a price can move first, two platforms can settle differently, so the costs, the rules and the risk are checked first. And one question to use "
+         "anywhere: do I need to be right about what happens next?"),
+   transcript="Put $1 on every number of a roulette wheel. All 37 of them. You can't miss. So, how much do you win? Nothing. You paid $37. The winning number gives you back $36. You covered everything, and you still lost a dollar. Every single spin. Remember that dollar. It's the difference between gambling, and arbitrage. So what makes something a gamble? Three things. You pick a side. Luck decides the rest. And in a casino, the odds are set so that, over time, the house wins. Let's make it simple, with one coin. The gambler buys one ticket: heads. Fingers crossed. If it's heads, it's a party. If it's tails, the money is gone. The gambler needs to be right. Now, meet someone else. Same coin. Same toss. But she isn't looking at the coin. She's looking at the prices. At the blue window, heads costs 45 cents. At the gold window, tails costs 51. And the right ticket pays $1.00. So she buys both. 45, plus 51. 96 cents. Up goes the coin. Heads? She gets $1.00. Tails? She gets $1.00. She never needed to know. Now put the two side by side. At the roulette table, you cover everything: $37 in, $36 back. With two different prices, you cover both sides: 96 cents in, 100 back. The casino's numbers are against you before the wheel even spins. Arbitrage only starts when the numbers add up first. That's what Parity's technology is built for. It doesn't ask who will win. It looks for the same question, at two different prices. Then it checks the costs, the rules and the risk, before it acts. Is it free of risk? No. Nothing that involves money is. One side can fail to fill. A price can move first. Two platforms can settle differently. But you can test every stone before you step on it. You can't test luck. So here's a question you can use anywhere. Do I need to be right about what happens next? If the answer is yes, it's a bet. Buy only one side, and hope? That's a bet too. Arbitrage takes both sides, or it takes nothing. So now you know. A gambler needs a winner. Arbitrage needs a gap. One crosses their fingers. The other one checks the numbers. If you'd rather check the numbers, you're in the right place. Tap any gold Join button to create your free account, or keep scrolling to learn more first.",
+   tags=['is Parity gambling', 'is arbitrage gambling', 'arbitrage vs gambling', 'is prediction market arbitrage gambling', 'prediction market arbitrage',
+         'Parity Arbitrage', 'Parity Club'],
+   moments=[(0, '$1 on every number of the wheel'), (8, '$37 in, $36 back: that lost dollar'), (22, 'What makes something a gamble?'), (32, 'One coin: the gambler buys heads'), (45, 'Someone else looks at the prices'),
+            (61, 'She buys both: 96 cents'), (74, 'Side by side: the roulette table and two prices'), (93, "What Parity's technology looks for"), (104, 'Is it free of risk? No'), (118, 'One question you can use anywhere'), (131, 'So now you know')])
 # The copies of this page for other builders (MTG, 20 Dec 2026: "create a template for the copies of my clients ... all the videos, and get updated
 # MTG's real $1,000 deposit (20 Dec 2026: his narrated screen recording, "make it so that it's not this long ... just goes through to the point and shows
 # them exactly how to do what I'm doing ... be very very careful because the transactions are not reversible ... be very patient", then his screenshots of
@@ -452,7 +469,7 @@ VIDEOS['deposit'] = dict(file='how-to-deposit-on-parity-arbitrage-from-binance.m
 # Every video on this page is in CLEAN (nothing of MTG in it: it plays on the copies as it is) or in COPY (the cut the copies play: no MTG name,
 # voice introduction, theme song, signature, address or socials; questions go to the person who shared Parity). A new video in neither stops the
 # copies from building until its copy cut exists (MTG's voice tutorials: tools/parity-copies/client_cut.py; Leo's explainers: the neutral cut).
-CLEAN = {'explainer', 'predict', 'arb', 'whynow', 'diff', 'week', 'timing', 'plan'}
+CLEAN = {'explainer', 'predict', 'arb', 'whynow', 'diff', 'luck', 'week', 'timing', 'plan'}
 COPY = {
  'twofa': dict(file='parity-arbitrage-2fa-setup-client.mp4', hd='parity-arbitrage-2fa-setup-client-1080p.mp4', d='2:28', iso='PT2M28S', sec=148,
                poster='/parity/img/parity-arbitrage-2fa-setup-client-poster.webp'),
@@ -506,7 +523,7 @@ assert len(DESC) <= 160, len(DESC)                         # search shows about 
 KEYWORDS = ['Parity Arbitrage', 'when does Parity Arbitrage start trading', 'how to start with Parity Arbitrage', 'Parity Club', 'parity.club', 'what is Parity Arbitrage', 'how does Parity Arbitrage work', 'how does arbitrage work', 'how does prediction market arbitrage work', 'how to join Parity Arbitrage',
             'Parity Arbitrage sign up', 'Parity Arbitrage invitation link', 'Parity Arbitrage minimum deposit', 'Parity Arbitrage $1,000',
             'Parity Arbitrage withdrawal', 'Parity Arbitrage fees', 'Parity Arbitrage USDT deposit', 'Parity deposit verification', 'Parity transaction hash', 'Parity proof of payment', 'Parity Arbitrage 90 day hold',
-            'prediction market arbitrage vs crypto trading', 'Parity Arbitrage $10,000', 'Parity Arbitrage compensation plan', 'Parity commission eligibility', 'Parity deposit posting time', 'Parity trading cycle', 'Parity 7 PM cutoff', 'Parity Panama time', 'when do Parity results post', 'Parity automatic compounding', 'Parity minimum trading balance', 'Parity referral commission requirements', 'Parity comp plan', 'Parity referral bonus', 'Parity Arbitrage 2FA', 'Parity Arbitrage login', 'what is a prediction market', 'prediction markets explained', 'parity.club account', 'Parity Arbitrage $5,000', 'Parity Panama Leaders Summit', 'prediction market arbitrage', 'Polymarket Kalshi arbitrage',
+            'prediction market arbitrage vs crypto trading', 'is Parity gambling', 'arbitrage vs gambling', 'Parity Arbitrage $10,000', 'Parity Arbitrage compensation plan', 'Parity commission eligibility', 'Parity deposit posting time', 'Parity trading cycle', 'Parity 7 PM cutoff', 'Parity Panama time', 'when do Parity results post', 'Parity automatic compounding', 'Parity minimum trading balance', 'Parity referral commission requirements', 'Parity comp plan', 'Parity referral bonus', 'Parity Arbitrage 2FA', 'Parity Arbitrage login', 'what is a prediction market', 'prediction markets explained', 'parity.club account', 'Parity Arbitrage $5,000', 'Parity Panama Leaders Summit', 'prediction market arbitrage', 'Polymarket Kalshi arbitrage',
             'AI arbitrage platform', 'cross-platform arbitrage', 'JD Osorio', 'Eduardo Castillo', 'who is behind Parity Arbitrage', 'Parity Arbitrage founder', 'Parity Arbitrage CEO', 'Parity Arbitrage founder and CEO', 'Parity Arbitrage owner', 'who owns Parity Arbitrage', 'JD Osorio Parity Arbitrage', 'Parity Club founder', 'Parity Arbitrage CTO',
             'prediction market growth 2026', 'prediction market volume', 'is Parity Arbitrage legit', 'Parity Arbitrage review', 'Parity Arbitrage legit or not',
             'do I have to recruit Parity', 'how to buy USDT for Parity', 'MTG']
@@ -612,6 +629,11 @@ FAQ = [
  ('Is Parity crypto trading?',
   "No. Crypto trading bets on a coin going up or down. Parity does not try to predict who wins: it looks for moments when two prediction "
   "market platforms price the same outcome differently, then checks trading costs, liquidity and settlement rules before it acts."),
+ ('Is Parity gambling?',
+  "No. A gambler picks one side and needs luck to be right, and in a casino the odds favour the house: put $1 on all 37 numbers of a roulette "
+  "wheel and you get $36 back for your $37. Prediction market arbitrage takes both sides of the same question, and only when the two prices add up to "
+  "less than the payout, so it does not need to know who wins. It is not free of risk: a side can fail to fill, a price can move first, and two "
+  "platforms can settle differently. That is why the costs, the rules and the risk are checked first."),
  ('How is my account protected?',
   "Two-factor authentication (2FA) with Google Authenticator is required for withdrawals and recommended for logging in. Keep your 8 backup "
   "codes somewhere safe. MTG's step-by-step video shows every tap."),
@@ -645,7 +667,7 @@ FAQ += [
 ]
 FAQ_ORDER = ['What is Parity Arbitrage?', 'How much do I need to start?', 'Is Parity Arbitrage legit?', "I've never bought crypto. Can I still join?",
              'Do I have to recruit anyone?', 'How do I join Parity?', 'How do deposits and withdrawals work?',
-             'How does prediction market arbitrage work?', 'What is a prediction market?', 'Is Parity crypto trading?',
+             'How does prediction market arbitrage work?', 'What is a prediction market?', 'Is Parity crypto trading?', 'Is Parity gambling?',
              'Who is the founder and CEO of Parity Arbitrage?', 'How big are prediction markets?',
              'What are the minimum deposit and withdrawal amounts?', 'Do I earn commissions just by sharing my link?',
              'How do I submit my proof of payment?', 'When will my deposit show, and when does it start trading?',
@@ -717,6 +739,7 @@ def page(readable=False):
                   + (f' <button type="button" class="inl" data-play="predict">{ic("pf")}Watch: What Is A Prediction Market? ({VIDEOS["predict"]["d"]})</button>' if q == 'What is a prediction market?' else '')
                   + (f' <button type="button" class="inl" data-play="arb">{ic("pf")}Watch: How Does Arbitrage Work? ({VIDEOS["arb"]["d"]})</button>' if q == 'How does prediction market arbitrage work?' else '')
                   + (f' <button type="button" class="inl" data-play="diff">{ic("pf")}Watch: Is This Crypto Trading? ({VIDEOS["diff"]["d"]})</button>' if q == 'Is Parity crypto trading?' else '')
+                  + (f' <button type="button" class="inl" data-play="luck">{ic("pf")}Watch: Is This Gambling? ({VIDEOS["luck"]["d"]})</button>' if q == 'Is Parity gambling?' else '')
                   + (f' <button type="button" class="inl" data-play="deposit">{ic("pf")}Watch: How To Deposit, Step By Step ({VIDEOS["deposit"]["d"]})</button>' if q in ('How do deposits and withdrawals work?', "I've never bought crypto. Can I still join?") else '')
                   + (f' <button type="button" class="inl" data-play="timing">{ic("pf")}Watch: When Does My Money Start Working? ({VIDEOS["timing"]["d"]})</button>' if q.startswith('When will my deposit show') else '')
                   + (f' <button type="button" class="inl" data-play="week">{ic("pf")}Watch: How Do I Start? ({VIDEOS["week"]["d"]})</button>' if q == 'How do I join Parity?' else '')

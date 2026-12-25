@@ -45,6 +45,7 @@ DL = {
          dict(hd='how-does-arbitrage-work-1080p.mp4', sd='how-does-arbitrage-work.mp4')],
  'diff': [dict(hd='is-parity-arbitrage-crypto-trading-explained-mtg-1080p.mp4', sd='is-parity-arbitrage-crypto-trading-explained-mtg.mp4', share=True),
           dict(hd='is-parity-arbitrage-crypto-trading-explained-1080p.mp4', sd='is-parity-arbitrage-crypto-trading-explained.mp4')],
+ 'luck': [dict(hd='is-parity-arbitrage-gambling-1080p.mp4', sd='is-parity-arbitrage-gambling.mp4')],                    # the page cut (no share version made)
  'game': [dict(hd='parity-everybody-sees-the-game-leo-9x16-1080p.mp4', sd='parity-everybody-sees-the-game-leo-9x16.mp4', share=True),
           dict(hd='parity-arbitrage-everybody-sees-the-game-9x16-1080p.mp4', sd='parity-arbitrage-everybody-sees-the-game-9x16.mp4')],
  'whynow': [dict(hd='parity-arbitrage-why-now-founder-ceo-jd-osorio-explained-mtg-1080p.mp4', sd='parity-arbitrage-why-now-founder-ceo-jd-osorio-explained-mtg.mp4', share=True),

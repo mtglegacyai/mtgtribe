@@ -290,7 +290,7 @@ each row; the wide shot of 1,110; the leader steps back to help one shy singer. 
 - SOCIAL (never TikTok): "If you'd rather check the numbers, see how it works, step by step, at MTG tribe dot com slash Parity."
 
 The argument: cover all 37 numbers of a roulette wheel and you still lose $1 (37 numbers, a single number pays 35 to 1 plus the stake: $36 back), cover both sides at two different prices and the numbers can add up before
-anything happens. The test: "Do I need to be right about what happens next?" The risks are said out loud. Example prices, before costs, labelled on screen. Kit `luck08/`. Shown to MTG first: not on the website until he says so.
+anything happens. The test: "Do I need to be right about what happens next?" The risks are said out loud. Example prices, before costs, labelled on screen. Kit `luck08/`. Live since 25 Dec 2026 (MTG saw the film first, then "Put it live"): section 02, its own page, the dashboard, the FAQ "Is Parity gambling?".
 
 ---
 

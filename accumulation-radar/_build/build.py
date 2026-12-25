@@ -14,6 +14,8 @@ import datetime, html, json, math, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'assets', 'coins', '_build'))
+import official  # noqa: E402  the two safety buttons on every coin
 URL = 'https://mtgtribe.com/accumulation-radar/'
 CSS_V, JS_V, OG_V, P1_CSS_V = 3, 4, 1, 13
 ASOF = '22 Dec 2026'
@@ -122,6 +124,7 @@ def card(c):
     rng = [('7', '7D'), ('30', '30D'), ('365', '1Y')] + ([('max', 'Max')] if c['maxc'] else [])
     h.append('<div class="chart"><div class="plot"><span class="msg">The live chart loads here</span></div><div class="cfoot"><span class="cnote"></span><div class="seg cr" role="group" aria-label="%s chart range">%s</div></div></div>' % (
         e(c['name']), ''.join('<button type="button" data-r="%s" aria-pressed="%s">%s</button>' % (r, 'true' if r == '7' else 'false', t) for r, t in rng)))
+    h.append(official.html(sym))
     h.append('<div class="need"><div class="n">%sx</div><p>The price would need to grow about <b>%s times</b> to get back to its peak of <b>%s</b>.</p></div>' % (xf(x), xf(x), usd(k['p'])))
     if c.get('ath_note'):
         h.append('<p class="cnote">%s</p>' % e(c['ath_note']))
@@ -282,6 +285,7 @@ def build():
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/path-to-1/p1.css?v={P1_CSS_V}">
 <link rel="stylesheet" href="/accumulation-radar/ar.css?v={CSS_V}">
+<link rel="stylesheet" href="/assets/coins/official.css?v={official.V}">
 <script>if(location.protocol==='http:'&&location.hostname==='mtgtribe.com')location.replace('https:'+location.href.slice(5));</script>
 </head>
 <body>
@@ -324,7 +328,7 @@ def build():
 </section>
 
 <section id="coins">
- <div class="sh"><h2>The {n} coins</h2><p>Live price, 24h volume and chart, the way back to the peak, supply, and what to watch out for. Touch a chart to read the price on any day. Open a card for its tokenomics, what it earns, its strengths and its risks.</p></div>
+ <div class="sh"><h2>The {n} coins</h2><p>Live price, 24h volume and chart, the way back to the peak, supply, and what to watch out for. The gold button copies the official contract address, the blue button opens the official website. Touch a chart to read the price on any day. Open a card for its tokenomics, what it earns, its strengths and its risks.</p></div>
  <div class="filters" id="filters" role="group" aria-label="Show coins by type" hidden>{btn('g', 'all', 'All %d' % n, True)}{''.join(btn('g', g, g) for g in groups)}<span class="hint" id="fcount" role="status"></span></div>
  <div class="tools" id="ctools" hidden>
   <label>Sort by <select id="sort"><option value="list">My order</option><option value="near">Closest to its peak</option><option value="far">Furthest from its peak</option><option value="cap">Biggest market cap</option><option value="d1">Best 24 hours</option><option value="d30">Best 30 days</option><option value="d365">Best 1 year</option></select></label>
@@ -381,6 +385,7 @@ def build():
  <h2>Please read.</h2>
  <p>This is my personal watchlist, shared for research and education. It is not financial advice, and it does not say that I hold these coins. Nobody can promise that any coin gets back to its all-time high. Prices move both ways, so only use money you can spare, take your time, and check each project yourself.</p>
  <p>The facts were checked on {ASOF}. Live prices, supply, ATH and ATL come from CoinGecko, the longer charts from Binance, DefiLlama and CoinGecko, and the Fear and Greed index from Alternative.me. They can be late or wrong. The stored facts are published as <a href="/accumulation-radar/coins.json">open data</a>.</p>
+ <p>{official.NOTE}</p>
 </section>
 
 </main>
@@ -394,6 +399,7 @@ def build():
 
 <script type="application/json" id="ar-data">{json.dumps(data, separators=(',', ':')).replace('<', chr(92) + 'u003c')}</script>
 <script src="/accumulation-radar/ar.js?v={JS_V}"></script>
+<script src="/assets/coins/official.js?v={official.V}" defer></script>
 <script src="/assets/tribe/bottom-nav.js?v=1" defer></script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
 </body>

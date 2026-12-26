@@ -202,7 +202,7 @@ def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home'
 
 X = dict(S=S, U=U, alt=alt, dbar=dbar, gaps=gaps, fee=fee, usd=usd, asof=ASOF, W=W, TICK=TICK); PG = N.Pages(X); PART = {'@id': SITE + BASE + '#page'}
 NB = {'@type': 'Thing', 'name': 'Neural Bet', 'alternateName': ['NeuralBet', 'Neural Bet arbitrage'], 'url': N.HOME, 'description': 'An automated prediction market arbitrage service used through Telegram.'}
-SRCS = dict(what=('ng', 'nl'), how=('ng', 'pf', 'k22', 'ka'), app=('ng', 'nl'), money=('ng', 'nl'), io=('ng', 'nl'), split=('ng', 'nl'), results=('nw', 'ng'), risk=('ng', 'nl', 'ka', 'pr', 'pf', 'k22'), terms=('nl', 'ng'), legit=('ng', 'nl', 'nw'), b_what=('ka', 'pr', 'pg'), b_price=('pp',), b_fees=('pf', 'k22', 'ks', 'ka', 'kd', 'kh'))
+SRCS = dict(what=('ng', 'nl'), how=('ng', 'pf', 'k22', 'ka'), app=('ng', 'nl'), money=('ng', 'nl'), io=('ng', 'nt', 'nl'), split=('ng', 'nl'), results=('nw', 'ng'), risk=('ng', 'nl', 'ka', 'pr', 'pf', 'k22'), terms=('nl', 'ng'), legit=('ng', 'nl', 'nw'), b_what=('ka', 'pr', 'pg'), b_price=('pp',), b_fees=('pf', 'k22', 'ks', 'ka', 'kd', 'kh'))
 MIN = {}
 for k, slug, sh, h1, t, dsc, one in STOPS * 2:                                       # twice: the menu says how many minutes all ten take
     n = page(k, U[k], t, dsc, getattr(PG, k)(), {'@type': 'Article', 'headline': h1, 'about': NB, 'isPartOf': PART, 'position': ORDER.index(k) + 1}, h1=h1, stop=True, og=slug, src=SRCS[k], note=N.NOTE)

@@ -76,7 +76,7 @@ const PICKS = [
    warn: 'Breaks two of this page\'s rules: its TGE was on 2 Apr 2024, before the April 2024 halving, and the price is above 10 cents. On the list at MTG\'s request.',
    snap: { p: 0.129, circ: 13.594e9, sup: 15e9, ath: 1.52, atl: 0.07023, rank: 44 },
    lift: ['Runs USDe, a synthetic dollar with about $5 billion in circulation, one of the biggest dollar coins outside the classic stablecoins', 'Holders passed the fee switch vote in Sep 2026: Foundation revenue funds ENA buybacks once USDe supply averages $7.5 billion over 14 days', 'Fixed max supply of 15 billion ENA, about 91% already circulating, and listed on Binance, OKX, Bybit and Kraken'],
-   hold: ['TGE 2 Apr 2024, before the April 2024 halving, so the 2028 halving will not be its first', 'USDe supply fell from about $15 billion at its 2025 peak to about $5 billion in Dec 2026, so the buybacks are not running yet', 'At $1 its FDV would be $15 billion, and it is about 91% below its ATH of $1.52'],
+   hold: ['TGE 2 Apr 2024, before the April 2024 halving, so the 2028 halving will not be its first', 'USDe supply fell from about $15 billion at its 2025 peak to about $5 billion in Dec 2026, so the buybacks are not running yet', 'At $1 its FDV would be $15 billion, and it is more than 90% below its ATH of $1.52'],
    cg: 'https://www.coingecko.com/en/coins/ethena' },
  { id: 'space-and-time', sym: 'SXT', name: 'Space and Time', pin: 2, tag: 'Proven data and database answers, backed by Microsoft (launched May 2025)', cap: 'max',
    warn: 'Little unlock pressure left, but it needs one of the biggest jumps on this list.',

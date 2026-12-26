@@ -22,8 +22,8 @@ SITES = {
     # mtgtribe.com (4 Dec 2026): GitHub Pages stays the live host; this is the private preview (preview.mtgtribe.com, never indexed)
     # and the standby copy that takes over with `routes` if GitHub ever fails. exclude = _config.yml's exclude list.
     'mtgtribe': dict(apex='mtgtribe.com', account='8d9ff9dc58dffd8b2e6c4cf78df823f3', zone='a3af20362333d2fee2da2a568225d697',
-                     bucket='mtgtribe-site', worker='mtgtribe-site', repo='/home/user/mtgtribe', preview='preview.mtgtribe.com',
-                     exclude=('tools/', 'jetup/media/', 'altruva/media/', 'mint/media/', 'Gemfile', 'node_modules/', 'vendor/')),
+                     bucket='mtgtribe-site', worker='mtgtribe-site', repo='/home/user/mtgtribe', preview='preview.mtgtribe.com', fallback=True,
+                     exclude=('tools/', 'jetup/media/', 'altruva/media/', 'mint/media/', 'cntn/media/', 'parity/media/', 'Gemfile', 'node_modules/', 'vendor/')),
 }
 SKIP = {'CNAME', 'README.md', 'LICENSE'}
 # What to publish: the repo's main branch, or CF_REF=origin/<branch> while the MusaTheGiant account is offline and pull requests
@@ -92,6 +92,7 @@ def main():
         meta = {'main_module': 'worker.js', 'compatibility_date': '2026-11-01',
                 'bindings': [{'type': 'r2_bucket', 'name': 'SITE', 'bucket_name': c['bucket']}, {'type': 'plain_text', 'name': 'APEX', 'text': c['apex']}]}
         if c.get('preview'): meta['bindings'].append({'type': 'plain_text', 'name': 'PREVIEW', 'text': c['preview']})
+        if c.get('fallback'): meta['bindings'].append({'type': 'plain_text', 'name': 'FALLBACK', 'text': c['apex']})
         b = 'cfsite' + hashlib.md5(code.encode()).hexdigest()
         body = (f'--{b}\r\nContent-Disposition: form-data; name="metadata"\r\nContent-Type: application/json\r\n\r\n{json.dumps(meta)}\r\n'
                 f'--{b}\r\nContent-Disposition: form-data; name="worker.js"; filename="worker.js"\r\nContent-Type: application/javascript+module\r\n\r\n{code}\r\n--{b}--\r\n').encode()
@@ -101,7 +102,7 @@ def main():
         have = {x['pattern']: x for x in call('GET', f"{API}/zones/{c['zone']}/workers/routes").get('result') or []}
         for pat in (f"{c['apex']}/*", f"www.{c['apex']}/*"):
             if pat in have and have[pat].get('script') == c['worker']: print('route ok', pat); continue
-            r = call('POST', f"{API}/zones/{c['zone']}/workers/routes", {'pattern': pat, 'script': c['worker']})
+            r = call('POST', f"{API}/zones/{c['zone']}/workers/routes", {'pattern': pat, 'script': c['worker'], 'request_limit_fail_open': bool(c.get('fallback'))})   # over the free daily limit: the old host answers
             print('route', pat, 'added' if r.get('success') else r.get('errors'))
     elif step == 'bucket':
         r = call('POST', f"{API}/accounts/{c['account']}/r2/buckets", {'name': c['bucket']})
@@ -117,6 +118,13 @@ def main():
             r = call('POST', f"{API}/zones/{c['zone']}/workers/routes", {'pattern': f'{host}/*', 'script': c['worker']})
             print('route', f'{host}/*', 'added' if r.get('success') else r.get('errors'))
         else: print('route ok', f'{host}/*')
+    elif step in ('proxy-on', 'proxy-off'):       # the switch itself, after `routes`: the website records through Cloudflare (on) or straight to GitHub Pages (off)
+        on = step == 'proxy-on'
+        for x in call('GET', f"{API}/zones/{c['zone']}/dns_records?per_page=100").get('result') or []:
+            if x['type'] not in ('A', 'AAAA', 'CNAME') or x['name'] not in (c['apex'], 'www.' + c['apex']): continue
+            if x['proxied'] == on: print('already', x['name'], x['content']); continue
+            r = call('PATCH', f"{API}/zones/{c['zone']}/dns_records/{x['id']}", {'proxied': on})
+            print('proxied' if on else 'dns only', x['name'], x['content'], r.get('success'), r.get('errors') or '')
     elif step in ('forward-off', 'forward-on'):
         rs = [x for x in call('GET', f"{API}/zones/{c['zone']}/rulesets")['result'] if x['phase'] == 'http_request_dynamic_redirect']
         for s in rs:

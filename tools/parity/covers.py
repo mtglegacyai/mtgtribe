@@ -4,7 +4,7 @@ python3 tools/parity/covers.py              draws everything
 python3 tools/parity/covers.py cover og     draws only those
 
 Writes, in Parity's own look (the explainer video's deep navy, warm gold and teal, its "Same event. Two prices." example):
-- parity/img/parity-arbitrage-explained-cover-{640,768,960,1280}.webp: the 16:9 cover of Parity's 2:18 explainer in the hero laptop. The example
+- parity/img/parity-arbitrage-explained-cover-{640,768,960,1280}.webp: the 16:9 cover of Parity's 2:16 explainer in the hero laptop. The example
   from the video itself (Platform A YES 41c, Platform B NO 55c, together 96c, one side pays $1.00), the two cards left and right
   so the middle stays clear for the play button (standing rule, 16 Nov 2026).
 - parity/img/parity-arbitrage-2fa-setup-poster.webp: the first frame of Parity's 2FA tutorial (9:16), shown in the pop-up phone while it loads.

@@ -8,7 +8,7 @@ ClickBaitPays ... the most compelling title, description, CTA, video is above fo
 get started with Parity is $1,000 ... upfront and crystal clear ... link to my WhatsApp number ... do not insert any images ... don't
 make this page too big or too long ... that orbiting thing ... and then that web thing ... in the colors of Parity."
 
-So: the hero is one screen (headline, one line, Parity's 2:18 explainer in the laptop, the gold Join button to REF, the $1,000 minimum
+So: the hero is one screen (headline, one line, Parity's 2:16 explainer in the laptop, the gold Join button to REF, the $1,000 minimum
 right under it, WhatsApp MTG), then four short parts: how the gap works (drawn, from the video's own example), why now (pre-launch,
 the dates), the 3 steps (with the 2FA tutorial in the pop-up phone), quick answers, and one last call to action. No pictures on the
 page apart from the video's cover. The sky is the PRENET page's, in Parity's colours (sky.js).
@@ -220,7 +220,7 @@ def mark(cls='mk'):
             '<path d="M13 53H44A3 3 0 0 1 47 56V87A13 13 0 0 1 34 100H13A13 13 0 0 1 0 87V66A13 13 0 0 1 13 53Z" fill="#99b79d"/>'
             '<path d="M77 53H87A13 13 0 0 1 100 66V87A13 13 0 0 1 87 100H66A13 13 0 0 1 53 87V77A24 24 0 0 1 77 53Z" fill="#e9bd66"/></svg>')
 
-# ------------------------------------------------------------------ the videos (Parity's own 2:18 explainer, MTG's tutorials and explainers)
+# ------------------------------------------------------------------ the videos (Parity's own 2:16 explainer, MTG's tutorials and explainers)
 # The hero's words (MTG, 26 Dec 2026: "Put number 4 live", chosen from six on the private preview). True lines only: his real deposit is on the page, on video.
 # Never an earning in them. HERO is his own story, so the client copies keep HERO_COPY (copykit swaps it).
 HERO = ('Anyone Can Share A Link.', 'I Put In My Own $1,000.', "My real deposit is on this page, on video. First, see what Parity's AI does. <b>It&nbsp;takes&nbsp;2&nbsp;minutes.</b>")
@@ -232,10 +232,12 @@ def hero_words(h): return f'<h1><span class="sr">Parity Arbitrage: </span>{h[0]}
 
 
 VIDEOS = {
- 'explainer': dict(file='parity-arbitrage-explained.mp4', hd='parity-arbitrage-explained-1080p.mp4', d='2:18', iso='PT2M18S', sec=138, o='h',
+ # Parity's own film without its last spoken line, "Ask your referrer for their link." (MTG, 26 Dec 2026: "remove just that part"): it ended 2:12.6 to 2:14.3 over a still
+ # picture, so the sound stops at 2:12.6 and the picture holds to 2:16. Everything before it is Parity's file, untouched.
+ 'explainer': dict(file='parity-arbitrage-explained.mp4', hd='parity-arbitrage-explained-1080p.mp4', d='2:16', iso='PT2M16S', sec=136, o='h',
    t='Parity Arbitrage Explained', bar='Parity · How It Works',
-   name='Parity Arbitrage explained: how prediction market arbitrage works (2:18)',
-   desc=("Parity's official 2:18 explainer: prediction markets grew from $50 billion in 2025 to over $640 billion in 2026, each platform sets "
+   name='Parity Arbitrage explained: how prediction market arbitrage works (2:16)',
+   desc=("Parity's official 2:16 explainer: prediction markets grew from $50 billion in 2025 to over $640 billion in 2026, each platform sets "
          "its own prices, and the same event can be priced differently. A simple example (YES at 41 cents on one platform, NO at 55 cents on "
          "another, 96 cents together for a contract that pays $1), and how Parity's technology checks costs, liquidity, settlement and execution "
          "risk before acting."),
@@ -253,7 +255,7 @@ VIDEOS = {
      "conditions, and execution risk before capital is deployed. At scale, this becomes an engineering challenge involving probability mathematics, "
      "market microstructure, algorithmic decision making, and disciplined capital management. The objective is not to predict the future, but to "
      "mathematically identify and systematically pursue market inefficiencies. Discover the technology, the methodology, and the strategy behind "
-     "Parity Arbitrage. Ask your referrer for their link."),
+     "Parity Arbitrage."),
    tags=['Parity Arbitrage', 'Parity Club', 'prediction markets', 'prediction market arbitrage', 'Polymarket', 'Kalshi', 'arbitrage explained', 'AI trading'],
    moments=[(0, 'Prediction markets: from niche to $640 billion'), (17, 'Trading real-world events, around the clock'), (28, 'Same event, different prices'),
             (39, 'The idea behind Parity Arbitrage'), (47, 'A simple example: 41 cents plus 55 cents'), (70, 'Simple in theory, complex in execution'),

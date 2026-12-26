@@ -26,7 +26,7 @@ HUB = 'https://mtgtribe.com/parity/videos/'
 PAGES = {
  'explainer': dict(h1='Parity Arbitrage Explained: How Prediction Market Arbitrage Works',
                    title='Parity Arbitrage Explained (Video): How It Works In 2 Minutes', st='Parity Arbitrage Explained: How It Works (2 Minute Video)',
-                   lead="Parity's own 2:18 explainer: the same event can carry two prices on two prediction markets, and Parity's technology is built to find that gap.",
+                   lead="Parity's own 2:16 explainer: the same event can carry two prices on two prediction markets, and Parity's technology is built to find that gap.",
                    sec=('#how', 'How Parity Works')),
  'predict': dict(h1='What Is A Prediction Market? Prediction Markets Explained Simply',
                  title='What Is A Prediction Market? Explained Simply (Video, 2 Minutes)', st='What Is A Prediction Market? Explained Simply (Video)',
@@ -89,7 +89,7 @@ PAGES = {
 
 # the artwork (tools/parity/covers.py watch): cover (16:9, vertical videos only), og (1200x630 preview)
 ART = {
- 'explainer': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:18', og=['Parity Arbitrage', '<span class="g">Explained</span>', 'In 2 Minutes'],
+ 'explainer': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:16', og=['Parity Arbitrage', '<span class="g">Explained</span>', 'In 2 Minutes'],
                    sub='Same event, two prices. How Parity finds the gap between prediction markets.', wide='parity-arbitrage-explained-cover-1280.webp'),
  'predict': dict(eye='PARITY ARBITRAGE VIDEO &middot; 1:48', og=['What Is A', '<span class="g">Prediction</span>', '<span class="g">Market?</span>'],
                  sub='One jar of sweets explains it: YES, NO, the price, and the gap Parity looks for.', wide='what-is-a-prediction-market-explained-cover-1280.webp',

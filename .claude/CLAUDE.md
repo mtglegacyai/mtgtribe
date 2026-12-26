@@ -685,6 +685,9 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
 - **The hero's headline (MTG, 26 Dec 2026: the old one was "not compelling enough"; "I like the 3rd version more", his own story, then "Put number 4 live"):**
   "Anyone Can Share A Link. I Put In My Own $1,000." (`HERO` in build.py). The client copies keep "Same Event. Two Prices. Parity Finds The Gap." (`HERO_COPY`; it is his story, not
   theirs). A headline here never carries his daily earnings or any rate. Keep the description to three short lines on a phone, so the gold Join button stays on the first screen.
+- **The top (hero) video ends without "Ask your referrer for their link" (MTG, 26 Dec 2026: "remove just that part ... Just that part only", then "Put the top video live"):** Parity's film
+  is otherwise untouched: the sound stops after "... the strategy behind Parity Arbitrage", the closing picture holds, 2:16 instead of 2:18. The same files play on the dashboard, its
+  video page, the downloads page, the app and the client copies. Its last picture still shows parity.club (he was told; change it only if he asks).
 - **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,

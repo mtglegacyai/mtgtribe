@@ -850,8 +850,8 @@ llms.txt. So change the radar here only. Private preview of any musathegiant.com
 
 ## The Neural Bet guide, mtgtribe.com/neuralbet (MTG, 26 Dec 2026)
 
-MTG: "My neuralbet website must be at mtgtribe.com/neuralbet this website is about neuralbet, not primarily about prediction markets." **Private preview only until MTG says
-publish** (preview.mtgtribe.com/neuralbet/). It replaced the "Prediction Markets, Made Simple" preview of the same day; those lessons are now three small basics pages.
+MTG: "My neuralbet website must be at mtgtribe.com/neuralbet this website is about neuralbet, not primarily about prediction markets." **Live since 26 Dec 2026**
+(MTG: "Correct it & go live", on the corrections and the box below). It replaced the "Prediction Markets, Made Simple" preview of the same day; those lessons are now three small basics pages.
 - **The dashboard and the pull-down menu have the look of his Parity menu** (MTG, 26 Dec 2026, with a screenshot of it: "a proper, professional, elegant, premium dashboard similar to the
   one attached, easy to navigate, intuitive, fresh, smooth, modern"): one glass panel, 3 tiles across on every screen, thin gold icons, short labels, Take Action, one gold button; the page you are up to has
   a gold ring, the read ones a tick; arrow keys move between tiles. `_build/dash.py`; the site's colours are Parity's navy and gold since then. Take Action never holds a Neural Bet join, log-in or referral tile.
@@ -861,14 +861,17 @@ publish** (preview.mtgtribe.com/neuralbet/). It replaced the "Prediction Markets
   all the videos that I gave you ... get the correct information and numbers"): $100 with crypto, $200 by card, withdraw from $5 (`NB` in neural.py). All eight recordings are transcribed; the
   facts with their minutes are in `_build/videos.md`. Where its guide says something else, /neuralbet/numbers/ shows both (`DIFFER`). Never name people from the calls. Each page ends on its own
   line and gold button to the next one (`NEXT`).
-- **No referral link and no join button for Neural Bet** until there is proof from outside: the wallet it trades from, an audit, a licence (`build.py` stops on the link). The footer
+- **No referral link and no join button for Neural Bet** until there is proof from outside: every account it trades from, an audit, a licence (`build.py` stops on the link). The footer
   says MTG has an affiliate account and that this is not its official website. Its terms (article 18) forbid using its logo, pictures, videos or founders' names without written
   permission: our own robot and drawings instead, no screenshots.
+- **"What The Public Records Show"** (`RECORDS` in neural.py, approved word for word by MTG, 26 Dec 2026) sits on the home, deposits and legit pages: our own reading of the public
+  blockchain and of Polymarket's public trades. Three lines were corrected with it: Neural Bet *says* it doesn't guess (its account placed 30 sports bets), one trading account was found, its
+  results are still unconfirmed. Change the box only after reading the records again (`REC_DATE`). Wallet addresses never go in this repository or on the site: it is public.
 - Facts only from its own guide, terms (version 7), risk disclosure and website, each with its place, in our words: `NB`, `TERMS`, `ANSW` and the pages in `_build/neural.py`. No total
   return, no forecast, no accusation: what is unproven is called unproven.
 - Built by `python3 neuralbet/_build/build.py`, then `_build/og.py` (previews `assets/og/neuralbet-*.jpg`). Drawings `_build/art.py`, `scenes.py`; look and script `nb.css`, `nb.js`. Exchange fees
   and dates: `TOPICS`, `SRC`, `ASOF` in build.py. The measured gaps are ours: `_build/watch.json`, made by `watch.py` from a recording of both order books, dated on the page.
-- At publish: `sitemap-home.xml`, `llms.txt`, the dashboard's Tools menu, musathegiant.com's `TOOLS` and dashboard line, the standby sync, IndexNow.
+- It is listed in `sitemap-home.xml`, `llms.txt`, the dashboard's Learn And Tools menu and musathegiant.com's `TOOLS` and dashboard menu. After a change: the standby sync and IndexNow.
 
 ## Quantum Resistant Coins Radar follows Path to $1 (MTG, 22 Dec 2026)
 

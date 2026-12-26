@@ -35,20 +35,31 @@
   var KEY = 'nb-pages', ORDER = (d.body.dataset.order || '').split(' '), here = d.body.dataset.stop, done = store.get(KEY, []);
   if (here) seen($('.next'), function (on) { if (on && done.indexOf(here) < 0) { done.push(here); store.set(KEY, done); } });
   $$('.line li').forEach(function (li) { if (done.indexOf(li.dataset.s) > -1) li.classList.add('seen'); });
-  var route = $('#pages');
-  if (route) {
+  var grid = $('#tiles');
+  if (grid) {
     var nxt = ORDER.filter(function (s) { return done.indexOf(s) < 0; })[0], n = done.filter(function (s) { return ORDER.indexOf(s) > -1; }).length;
-    $$('.route li', route).forEach(function (li) {
-      var s = li.dataset.s; li.classList.toggle('here', s === (nxt || ORDER[ORDER.length - 1]) && !!nxt);
-      if (done.indexOf(s) > -1) { li.classList.add('seen'); $('.sg>span', li).innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7"/></svg>'; $('small', li).insertAdjacentText('beforeend', ' \u00b7 Visited'); }
+    $$('li[data-s]', grid).forEach(function (li) {
+      var s = li.dataset.s; li.classList.toggle('here', s === nxt);
+      if (done.indexOf(s) > -1) { li.classList.add('seen'); $('.tn', li).innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7"/></svg>'; $('b', li).insertAdjacentHTML('beforeend', '<span class="sr"> (visited)</span>'); }
     });
+    $$('.dh .seg i').forEach(function (e, i) { if (i < n) e.className = 'now'; });
     if (n) {
-      var b = $('[data-go]'), li = nxt && $('li[data-s="' + nxt + '"]', route);
+      var b = $('[data-go]'), li = nxt && $('li[data-s="' + nxt + '"]', grid);
       if (li) { b.href = $('a', li).getAttribute('href'); set($('span', b), 'Continue: Page ' + (ORDER.indexOf(nxt) + 1)); set($('[data-count]'), n + ' of ' + ORDER.length + ' pages visited'); }
       else { b.href = b.dataset.sim; set($('span', b), 'Try The Simulator'); set($('[data-count]'), 'All ' + ORDER.length + ' pages visited. Well done.'); }
       var r = $('[data-reset]'); r.hidden = false; r.addEventListener('click', function () { store.set(KEY, []); location.reload(); });
     }
+    seen($('#pages'), function (on) { d.documentElement.classList.toggle('ud-off', on); });
   }
+  /* arrow keys move between the tiles, up, down, left and right */
+  d.addEventListener('keydown', function (e) {
+    var D = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], a = d.activeElement; if (!D || e.altKey || e.ctrlKey || e.metaKey) return;
+    var box = a && a.closest && a.closest('.gp');
+    if (!box || !a.closest('.tls')) { if (grid && e.key === 'ArrowRight' && (a === d.body || !a)) { e.preventDefault(); $('a', grid).focus(); } return; }
+    var A = a.getBoundingClientRect(), best, bd = 1e9;
+    $$('.tls a', box).forEach(function (t) { if (t === a) return; var R = t.getBoundingClientRect(), dx = R.left - A.left, dy = R.top - A.top, on = D[0] ? dx * D[0] : dy * D[1], off = Math.abs(D[0] ? dy : dx); if (on > 4 && on + off * 6 < bd) { bd = on + off * 6; best = t; } });
+    if (best) { e.preventDefault(); e.stopImmediatePropagation(); best.focus(); }
+  });
 
   /* left and right arrow keys: the stop before, the stop after */
   d.addEventListener('keydown', function (e) {

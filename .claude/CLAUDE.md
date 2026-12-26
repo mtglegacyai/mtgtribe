@@ -852,6 +852,9 @@ llms.txt. So change the radar here only. Private preview of any musathegiant.com
 
 MTG: "My neuralbet website must be at mtgtribe.com/neuralbet this website is about neuralbet, not primarily about prediction markets." **Private preview only until MTG says
 publish** (preview.mtgtribe.com/neuralbet/). It replaced the "Prediction Markets, Made Simple" preview of the same day; those lessons are now three small basics pages.
+- **The dashboard and the pull-down menu have the look of his Parity menu** (MTG, 26 Dec 2026, with a screenshot of it: "a proper, professional, elegant, premium dashboard similar to the
+  one attached, easy to navigate, intuitive, fresh, smooth, modern"): one glass panel, 3 tiles across on every screen, thin gold icons, short labels, Take Action, one gold button; the page you are up to has
+  a gold ring, the read ones a tick; arrow keys move between tiles. `_build/dash.py`; the site's colours are Parity's navy and gold since then. Take Action never holds a Neural Bet join, log-in or referral tile.
 - Tiny landing page, then the dashboard with every page: ten Neural Bet pages (what it is, how it works, the app, where the money goes, deposits and withdrawals, the split,
   results, risks, terms, is it legit), the simulator (its own example, both exchanges' fees, its 50% share), Quick Answers, three basics.
 - **No referral link and no join button for Neural Bet** until there is proof from outside: the wallet it trades from, an audit, a licence (`build.py` stops on the link). The footer

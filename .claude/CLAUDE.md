@@ -1155,7 +1155,10 @@ arrow turned round; Up shown: Down sits above it, Up hidden: Down takes its plac
 to the next section, then the footer. Only on pages longer than about two screens, never on a video picture. It is loaded by each
 site's shared script (video-return.js, bottom-nav.js, to-top.js, bellver.js, pages.js, mtg-dash.js), so a new page that loads one of
 those has it; otherwise add `<script src="/assets/updown.js?v=1" defer></script>`. **Down sits exactly above Up on every screen** (MTG, 26 Dec 2026, with a screenshot: on a computer the scroll bar put it
-15px to the left): test with a visible scroll bar (`ignoreDefaultArgs: ['--hide-scrollbars']` in Playwright), a phone view never shows it. The /cbp guide keeps its own pair. The bw build
+15px to the left): test with a visible scroll bar (`ignoreDefaultArgs: ['--hide-scrollbars']` in Playwright), a phone view never shows it. **A fix to this file goes to
+all five sites the same day** (MTG: "and the rest of my websites too"): here, musathegiant and bellveraffiliates (a pull request each; their sync does
+not copy it), bitcoinwealthpays.com and clickbaitpaysus.com (`r2patch.py` with a folder holding only `assets/updown.js`), then rebuild /parity (its
+phone app keeps the old one until its version changes). The /cbp guide keeps its own pair. The bw build
 copies the file to bitcoinwealthpays.com (`install_bwp`).
 
 ## Standing rule: tools/ is not on the website (MTG, 26 Nov 2026)

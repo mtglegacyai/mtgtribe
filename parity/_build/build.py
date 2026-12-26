@@ -793,7 +793,7 @@ def page(readable=False):
 <script>{sky}</script>
 <script>{js}</script>
 <script src="{a('/assets/video-return.js')}" defer></script>
-<script src="/assets/updown.js?v=1" defer></script>'''
+<script src="{a('/assets/updown.js')}" defer></script>'''
     head = f'''<!doctype html>
 <html lang="en">
 <head>

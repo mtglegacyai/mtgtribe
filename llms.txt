@@ -55,6 +55,28 @@
 - [Quantum Resistant Coins Radar](https://mtgtribe.com/quantum-resistant/): which cryptocurrencies are quantum resistant today, researched on 20 to 23 December 2026 across about 100 coins. 13 use post-quantum signatures by default (QRL, Quantus QTC, Tidecoin, Mochimo and Abelian with independent support, eight more, including Tenrai, on the project's own word), 22 are opt-in or partial (Zcash, Algorand, NEAR, Sui, Aptos, Stellar, Bittensor, Canton Coin and more), and the rest are on testnet, on a roadmap, unverified or ruled out. Laid out like Path to $1 Radar: each coin shows its signature scheme, live price and 7 day chart from CoinGecko, how many times the price would have to grow to reach $1, its size at $1, ATH, ATL, max supply, circulating supply, emission, burns, unlocks, where it trades, what could lift it and what could hold it back, plus dates to watch and which coins have a fixed max supply and launched after the April 2024 Bitcoin halving. Open data at /quantum-resistant/quantum.json. Research, not advice.
 - General information for education, not financial advice and not a recommendation to buy any company.
 
+## Neural Bet Guide by MTG
+
+Independent guide to Neural Bet (also written NeuralBet), an automated prediction market arbitrage service used through Telegram. Not Neural Bet's website. MTG has an affiliate account with Neural Bet; the guide has no referral link. Facts from Neural Bet's own guide, terms (version 7, 23 December 2026), risk disclosure, videos and calls, and from public records, checked 26 December 2026.
+
+- [Neural Bet, Explained](https://mtgtribe.com/neuralbet/): the guide's home, with the idea in 15 seconds and what the public records show.
+- [Neural Bet Dashboard](https://mtgtribe.com/neuralbet/dashboard/): every page in one place.
+- [What Is Neural Bet?](https://mtgtribe.com/neuralbet/what-is-neural-bet/): it says it buys YES on one prediction market and NO on another when the pair costs less than $1.00. The user lends USDC or USDT to Neural Yield LLC, as an unsecured loan, and gets half of any gain.
+- [How Does Neural Bet Work?](https://mtgtribe.com/neuralbet/how-it-works/): the five steps, its own example with both exchange fees counted, and our measurement of real gaps.
+- [The Neural Bet App And Login](https://mtgtribe.com/neuralbet/the-app/): it opens inside Telegram, so there is no download and no separate password; the Auto-deposit switch is on from the start.
+- [Where Your Money Goes](https://mtgtribe.com/neuralbet/where-your-money-goes/): Neural Wallet, ULENDY and the company that borrows.
+- [Deposits And Withdrawals](https://mtgtribe.com/neuralbet/deposits-and-withdrawals/): from $100 with crypto (USDC or USDT on Polygon, BNB Smart Chain or Ethereum) or $200 by bank card; withdrawals from $5, no exit fee; no withdrawal for 30 days after a card payment.
+- [Profit Split And Referral Plan](https://mtgtribe.com/neuralbet/profit-split/): 50% to the lender, 35% over up to 10 referral levels, 15% to the company.
+- [Results](https://mtgtribe.com/neuralbet/results/): 285 of 289 days up and 11.5% to 22.7% a month are Neural Bet's own figures; nobody outside has confirmed them that we could find.
+- [Every Number, Checked](https://mtgtribe.com/neuralbet/numbers/): $100 or $3,000, minutes or 48 hours: videos and calls next to the documents.
+- [Risks](https://mtgtribe.com/neuralbet/risks/): yes, you can lose money, all of what you lend.
+- [Terms, In Plain Words](https://mtgtribe.com/neuralbet/terms/): ten lines that matter first.
+- [Is Neural Bet Legit?](https://mtgtribe.com/neuralbet/is-neural-bet-legit/): we can't confirm it yet. What the public records show (checked 26 December 2026): Members have been paid. We found three withdrawals on the public blockchain. We followed one member's deposit. It went into a Polymarket account that belongs to Neural Bet's own wallet. That account made crypto trades. It also placed 30 sports bets between June and October, and lost about $15,400 on them. We can't see its Kalshi account, or any other account it may use.
+- [Neural Bet Simulator](https://mtgtribe.com/neuralbet/simulator/): two prices in, both exchange fees, Neural Bet's half, your half and every way a trade can end. Free, nothing stored.
+- [Quick Answers](https://mtgtribe.com/neuralbet/answers/): 19 short answers.
+- Basics: [What Is A Prediction Market?](https://mtgtribe.com/neuralbet/basics/what-is-a-prediction-market/), [How To Read Prices](https://mtgtribe.com/neuralbet/basics/how-to-read-prices/), [Kalshi And Polymarket Fees](https://mtgtribe.com/neuralbet/basics/fees/).
+- For learning, not financial advice.
+
 ## ALTRUVA Guide by MTG
 
 Archive: since 24 November 2026 ALTRUVA is no longer one of MTG's income streams. The independent guide below stays online for reference.

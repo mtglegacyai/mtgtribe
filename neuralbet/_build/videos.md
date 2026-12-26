@@ -1,0 +1,24 @@
+# What the videos and calls say (transcribed in full, 26 Dec 2026)
+
+Machine transcripts of all eight recordings MTG sent, read in full. Minutes are [min:sec] in the recording. Nobody on the calls is named on the site or here.
+Where a recording and Neural Bet's own documents disagree, `/neuralbet/numbers/` shows both (`DIFFER` in neural.py). In writing, its terms and the loan's Market Terms bind.
+
+| Fact | Short video (2:05) | 18 Nov 2026 call (58:31) | 3 Dec 2026 call (38:22) | Guide, terms, tutorials |
+|---|---|---|---|---|
+| Smallest deposit | $100 | $100 for everyone [8:19 to 8:53, 9:57] | $100 crypto, $200 card [7:31 to 8:14] | Guide $3,000. Tutorial: depends on your region. Card overview video: $200 |
+| Largest deposit | | No maximum [9:58] | | No maximum |
+| Withdrawal fee, deposit fee | None | None [12:28] | | 0% crypto, 3% card |
+| Smallest withdrawal | None [1:21] | Leave $100 in [19:46] | $5, no maximum [10:02 to 10:12] | $5 |
+| Time to withdraw | Any time | Minutes, could be hours, 48 h on the slide [12:28 to 13:28] | Minutes to a couple of hours, 48 h in the PDF [9:15] | No time named; Market Terms decide |
+| Withdraw as | | USDC on Polygon only, for now [10:12] | Polygon only [10:17] | |
+| Networks in | Polygon, Ethereum | Polygon, ERC20, BEP20 works [9:16 to 10:07] | BEP20 tested | Polygon, BNB Smart Chain, Ethereum |
+| Card money | | | 30 days hold [12:00] | 30 days hold |
+| Gain a month | 13% to 20%, not guaranteed | Average 14 to 15, range 13 to 20, best 22, October 13.9 [14:24] | 13 to 20, best 22, November 12.9 [6:00, 13:42] | Varies, can be zero. Calculator opens at 10% |
+| Example pair | 42c + 55c = 97c | | At least a 3% gap before it trades [5:00] | 48c + 49c, 300 pairs |
+| Speed | 108 ms | | | 92 ms |
+| Split | 50 / 35 / 15, 10 levels | 5% x 5 levels, 2% x 5 levels, on earnings [26:41 to 30:08] | $100 earned pays the inviter $5 [35:30]; inviting is optional [36:09] | 35% of the whole gain. Telegram PDF: 4 levels in Europe |
+| Capacity | | $80M at most, about $10M in it [48:23 to 50:43] | | $50M |
+| Proof | | Trading shown twice a month after signing an NDA [31:59] | Trade history is not live, so nobody copies it [34:01] | |
+| Insurance | | None that the host knows of [41:12] | | No guarantee |
+
+Never used on the site: the calls' advice about country limits, the names of hosts and callers, and any earnings claim as a promise.

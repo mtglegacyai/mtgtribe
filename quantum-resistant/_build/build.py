@@ -13,6 +13,8 @@ import html, json, math, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import data as D  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'assets', 'coins', '_build'))
+import official  # noqa: E402  the two safety buttons on every coin
 
 OUT = os.path.dirname(HERE)
 URL = 'https://mtgtribe.com/quantum-resistant/'
@@ -180,6 +182,7 @@ def card(c):
         h.append('<div class="sparkbox"></div>')
     else:
         h.append('<div class="pricerow"><div class="price">No price yet</div></div><p class="pnote">The token is not public</p>')
+    h.append(official.html(sym))
     h.append('<p class="rules">%s%s</p>' % (pill(*status), rule_pills(c)))
     h.append('<p class="warn">%s</p>' % e('Watch out: ' + c['caveat'] if grp != 'optin' else 'Still classical: ' + c['classical']))
     if p is not None:
@@ -243,6 +246,15 @@ def sym_of(name):
     return m.group(1) if m else (name if name.isupper() else '')
 
 
+OKEY = {'Qubitcoin (QTC, Superquantum)': 'QTC-SQ', 'Bitcoin.ℏ': 'BTCH', 'Quantova': 'QUANTOVA', 'Quranium (QRN)': 'QRN', 'Bitcoin Quantum': 'BTQ-BQ',
+        'QMS Network': 'QMS', 'QDay': 'QDAY', 'Quip Network': 'QUIP', 'QRL 2.0': 'QRL'}
+
+
+def okey(name):
+    """the coin's key in assets/coins/_build/coins.json"""
+    return OKEY.get(name) or sym_of(name)
+
+
 def name_cell(name, page):
     if page:
         return '<b><a href="%s" rel="nofollow noopener" target="_blank">%s</a></b>' % (cg_link(page), e(name))
@@ -281,8 +293,8 @@ def coin_row(name, page, why, price, maxs, details=''):
             tiles, rows_dl([('Max supply', e(maxs)), ('Supply and notes', e(details.split('||')[1])), ('Also', m_(extra))]))
     la = live_attrs(page, [sym_of(name)], p)
     nm = re.sub(r' \(([A-Z0-9]+)\)$', r' <span class="mu">\1</span>', e(name))
-    return '<tr%s><td data-l="Coin"><b>%s</b><small>%s</small>%s</td><td data-l="Price"><span><span class="lp">%s</span> <span class="lc"></span></span></td><td data-l="24h volume">%s</td><td data-l="Max supply"><span>%s</span></td><td data-l="FDV at $1"><span>%s</span></td><td data-l="Needs">%s</td></tr>' % (
-        la, nm, e(why), det, m_(price), 'QTC' in name and row_vol('qubitcoin-2', name, p) or row_vol(page, name, p), '<span class="dn">No max supply</span>' if maxs.lower().startswith('no maximum') else e(maxs), fdv, nd)
+    return '<tr%s><td data-l="Coin"><b>%s</b><small>%s</small>%s%s</td><td data-l="Price"><span><span class="lp">%s</span> <span class="lc"></span></span></td><td data-l="24h volume">%s</td><td data-l="Max supply"><span>%s</span></td><td data-l="FDV at $1"><span>%s</span></td><td data-l="Needs">%s</td></tr>' % (
+        la, nm, e(why), official.html(okey(name), True), det, m_(price), 'QTC' in name and row_vol('qubitcoin-2', name, p) or row_vol(page, name, p), '<span class="dn">No max supply</span>' if maxs.lower().startswith('no maximum') else e(maxs), fdv, nd)
 
 
 def plan_table(rows, tid):
@@ -293,10 +305,10 @@ def claims_table():
     return HEAD % 't-claims' + '\n'.join(coin_row(n, None, why, pr, mx) for n, pr, mx, why in D.CLAIMS) + '</tbody></table></div>'
 
 
-def simple_table(head, rows, tid):
+def simple_table(head, rows, tid, buttons=False):
     h = ['<div class="tw"><table class="tbl" id="%s"><thead><tr>%s</tr></thead><tbody>' % (tid, ''.join('<th scope="col">%s</th>' % e(x) for x in head))]
     for r in rows:
-        cells = ['<td><b>%s</b></td>' % e(r[0])] + ['<td data-l="%s">%s</td>' % (e(head[i]), r[i] if isinstance(r[i], Raw) else e(r[i])) for i in range(1, len(r))]
+        cells = ['<td><b>%s</b>%s</td>' % (e(r[0]), official.html(okey(r[0]), True) if buttons else '')] + ['<td data-l="%s">%s</td>' % (e(head[i]), r[i] if isinstance(r[i], Raw) else e(r[i])) for i in range(1, len(r))]
         h.append('<tr>%s</tr>' % ''.join(cells))
     h.append('</tbody></table></div>')
     return '\n'.join(h)
@@ -383,7 +395,7 @@ def build():
     nc = ''.join('<li><b>%s:</b> %s</li>' % (e(a), e(b)) for a, b in D.NOT_CONFIRMED)
     src = ''.join('<li><b>%s:</b> %s</li>' % (e(g), ', '.join('<a href="%s" rel="nofollow noopener" target="_blank">%s</a>' % (e(u), e(t)) for t, u in links)) for g, links in D.SOURCES)
     notes = ''.join('<li><b>%s:</b> %s</li>' % (e(a), e(b)) for a, b in D.RULED_NOTES)
-    nocoin = ''.join('<li><b>%s:</b> %s</li>' % (e(a), e(b)) for a, b in D.NO_COIN)
+    nocoin = ''.join('<li><b>%s:</b> %s%s</li>' % (e(a), e(b), '' if a == 'QRL 2.0' else official.html(okey(a), True)) for a, b in D.NO_COIN)
     fails = ''.join('<li><b>%s:</b> %s</li>' % (e(a), e(b)) for a, b in D.FAILS)
 
     desc = (f'About 100 coins checked on 20 to 23 December 2026. {len(D.DEFAULT)} are quantum resistant by default, {len(D.OPTIN)} are opt-in or partial, and the rest are on testnet, '
@@ -430,6 +442,7 @@ def build():
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/path-to-1/p1.css?v={P1_CSS_V}">
 <link rel="stylesheet" href="/quantum-resistant/qr.css?v={CSS_V}">
+<link rel="stylesheet" href="/assets/coins/official.css?v={official.V}">
 <script>if(location.protocol==='http:'&&location.hostname==='mtgtribe.com')location.replace('https:'+location.href.slice(5));</script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',', ':'))}</script>
 </head>
@@ -472,7 +485,7 @@ def build():
 </section>
 
 <section id="coins">
- <div class="sh"><h2>The {n_live} coins</h2><p>Live price and 24h volume, what is really protected, how big the coin would be at $1, what could lift it and what could hold it back.</p></div>
+ <div class="sh"><h2>The {n_live} coins</h2><p>Live price and 24h volume, what is really protected, how big the coin would be at $1, what could lift it and what could hold it back. The gold button copies the official contract address, the blue button opens the official website.</p></div>
  <div class="filters" id="filters" role="group" aria-label="Choose which coins to show" hidden>
   <button type="button" data-f="default" aria-pressed="false">By default ({len(D.DEFAULT)})</button><button type="button" data-f="optin" aria-pressed="false">Opt-in or partial ({len(D.OPTIN)})</button><button type="button" data-f="all" aria-pressed="true">All {n_live}</button><button type="button" data-f="fixed" aria-pressed="false">Fixed max supply</button><button type="button" data-f="newer" aria-pressed="false">Newer coins</button><button type="button" data-f="fit" aria-pressed="false">Fits all three rules</button>
  </div>
@@ -522,7 +535,7 @@ def build():
  <h3 class="sub" id="claims">Claim not verified: no named algorithm, audit or tracker entry was found to back it</h3>
  {claims_table()}
  <h3 class="sub" id="notqr">Tagged or named "quantum", but not quantum resistant</h3>
- {simple_table(['Coin', 'Why it is ruled out', '24h volume'], out_rows, 't-out')}
+ {simple_table(['Coin', 'Why it is ruled out', '24h volume'], out_rows, 't-out', True)}
  <h3 class="sub">Easy to mix up</h3>
  <ul class="plain">{notes}</ul>
 </section>
@@ -539,7 +552,7 @@ def build():
  <h3 class="sub">Coins that miss one rule</h3>
  <ul class="plain">{fails}</ul>
  <h3 class="sub">The Path to $1 coins</h3>
- {simple_table(['Coin', 'Quantum status', 'Price', '24h volume', 'Max supply'], watch_rows, 't-watch')}
+ {simple_table(['Coin', 'Quantum status', 'Price', '24h volume', 'Max supply'], watch_rows, 't-watch', True)}
  <p class="note">Canton Coin is the only one of the twelve on <a href="/path-to-1/">Path to $1 Radar</a> with post-quantum signatures on mainnet, opt-in since 19 December 2026. Live prices for these twelve are on that page.</p>
 </section>
 
@@ -556,6 +569,7 @@ def build():
 <section id="read" class="read">
  <h2>Please read.</h2>
  <p>This page is research and education, not financial advice. A quantum resistant signature does not make a coin a good buy: most of the coins that are protected by default are very small, thinly traded and can fall a long way fast. The research was done on {D.RESEARCH}. Prices and supply came from CoinGecko, ATH and ATL dates from CoinMarketCap, and the quantum status from project docs, DefiLlama Quantum Readiness, the Blockchain Quantum Readiness Index (QR Index) and CertiK's post-quantum tracker. Live prices come from CoinGecko and can be late or wrong. When a live price is not available, the page shows the research price with its date. Projects ship upgrades fast, so check each one yourself before you act. The stored research is published as <a href="/quantum-resistant/quantum.json">open data</a>.</p>
+ <p>{official.NOTE}</p>
  <details class="tokd"><summary>What could not be confirmed</summary><ul class="plain">{nc}</ul></details>
  <details class="tokd"><summary>Sources</summary><ul class="plain">{src}</ul></details>
 </section>
@@ -570,6 +584,7 @@ def build():
 </footer>
 
 <script src="/quantum-resistant/qr.js?v={JS_V}"></script>
+<script src="/assets/coins/official.js?v={official.V}" defer></script>
 <script src="/assets/tribe/bottom-nav.js?v=1" defer></script>
 </body>
 </html>

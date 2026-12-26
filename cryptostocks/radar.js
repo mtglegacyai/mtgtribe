@@ -514,7 +514,7 @@ const volOf = (k) => { const x = VOL.q && VOL.q[CGID[k]], v = x && x.usd_24h_vol
 function coins() {
   const el = $('#coins'); if (!el) return;
   el.innerHTML = D.coins.filter((c) => c.buy).sort((a, b) => (b.k === 'CC') - (a.k === 'CC')).map((c) => { const l = !c.noLive && live(c.y), p = coinPx(c.k);
-    return `<div class="cn${c.k === 'CC' ? ' feat' : ''}"><div class="t"><span><b>${esc(c.n)}</b><small>${esc(c.k)}</small></span><span class="pr"><b>${p == null ? 'n/a' : money(p, S.ccy, p < 1 ? 4 : 2)}</b><br>${pctPill(l ? l.ch : null)}</span></div><div class="vl"><span>24h volume</span><b>${volOf(c.k)}</b></div><div class="gl">${c.buy.map((b, i) => linkBtn(b, i ? 'btn gh' : 'btn')).join('')}</div></div>`; }).join('');
+    return `<div class="cn${c.k === 'CC' ? ' feat' : ''}"><div class="t"><span><b>${esc(c.n)}</b><small>${esc(c.k)}</small></span><span class="pr"><b>${p == null ? 'n/a' : money(p, S.ccy, p < 1 ? 4 : 2)}</b><br>${pctPill(l ? l.ch : null)}</span></div><div class="vl"><span>24h volume</span><b>${volOf(c.k)}</b></div>${window.MTGCoins ? MTGCoins.html(c.k, true) : ''}<div class="gl">${c.buy.map((b, i) => linkBtn(b, i ? 'btn gh' : 'btn')).join('')}</div></div>`; }).join('');
 }
 
 function risk() {

@@ -860,7 +860,8 @@ MTG: "My neuralbet website must be at mtgtribe.com/neuralbet this website is abo
 - **The numbers come from his videos and calls first** (MTG, 26 Dec 2026: "The minimum to get started with neuralbet is $100, where are you getting the $3000 from?", then "Transcribe
   all the videos that I gave you ... get the correct information and numbers"): $100 with crypto, $200 by card, withdraw from $5 (`NB` in neural.py). All eight recordings are transcribed; the
   facts with their minutes are in `_build/videos.md`. Where its guide says something else, /neuralbet/numbers/ shows both (`DIFFER`). Never name people from the calls. Each page ends on its own
-  line and gold button to the next one (`NEXT`).
+  line and gold button to the next one (`NEXT`). **The back and forth bar (arrows, "Page 6 of 11") sits at the top and again at the bottom of the eleven pages** (MTG, 26 Dec 2026), in place
+  of The Dashboard and Share This Guide buttons there (`bar()` in build.py; sharing stays in the menu, the bar's middle opens the dashboard).
 - **No referral link and no join button for Neural Bet** until there is proof from outside: every account it trades from, an audit, a licence (`build.py` stops on the link). The footer
   says MTG has an affiliate account and that this is not its official website. Its terms (article 18) forbid using its logo, pictures, videos or founders' names without written
   permission: our own robot and drawings instead, no screenshots.
@@ -1153,7 +1154,8 @@ mtgtribe, musathegiant, bellveraffiliates, bitcoinwealthpays, clickbaitpays) add
 arrow turned round; Up shown: Down sits above it, Up hidden: Down takes its place) or draws a gold pair where there is none. Down goes
 to the next section, then the footer. Only on pages longer than about two screens, never on a video picture. It is loaded by each
 site's shared script (video-return.js, bottom-nav.js, to-top.js, bellver.js, pages.js, mtg-dash.js), so a new page that loads one of
-those has it; otherwise add `<script src="/assets/updown.js?v=1" defer></script>`. The /cbp guide keeps its own pair. The bw build
+those has it; otherwise add `<script src="/assets/updown.js?v=1" defer></script>`. **Down sits exactly above Up on every screen** (MTG, 26 Dec 2026, with a screenshot: on a computer the scroll bar put it
+15px to the left): test with a visible scroll bar (`ignoreDefaultArgs: ['--hide-scrollbars']` in Playwright), a phone view never shows it. The /cbp guide keeps its own pair. The bw build
 copies the file to bitcoinwealthpays.com (`install_bwp`).
 
 ## Standing rule: tools/ is not on the website (MTG, 26 Nov 2026)

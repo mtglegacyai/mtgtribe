@@ -166,11 +166,11 @@ def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home'
     if stop:
         ar = lambda k, t, rel, p: f'<a class="pa" href="{U[k]}" rel="{rel}" aria-label="{t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{p}"/></svg></a>'
         L = ar(ORDER[i-1], f'Page before: {STOPS[i-1][3]}', 'prev', 'M15 5l-7 7 7 7') if i else ar('guide', 'The dashboard', 'prev', 'M15 5l-7 7 7 7'); R = ar(ORDER[i+1], f'Next page: {STOPS[i+1][3]}', 'next', 'M9 5l7 7-7 7') if i < LAST else ar('sim', 'The simulator', 'next', 'M9 5l7 7-7 7')
-        line = f'<nav class="pgn" aria-label="Pages">{L}<a class="pm" href="{U["guide"]}"><span>Page {i+1} of {len(STOPS)}</span><span class="seg" aria-hidden="true">{segs(i)}</span></a>{R}</nav>'
+        bar = lambda name: f'<nav class="pgn" aria-label="{name}">{L}<a class="pm" href="{U["guide"]}"><span>Page {i+1} of {len(STOPS)}</span><span class="seg" aria-hidden="true">{segs(i)}</span></a>{R}</nav>'   # at the top and again at the bottom of every page (MTG, 26 Dec 2026)
         tease, go = N.NEXT[key]; last = i == LAST                                      # one open question, then the button that answers it
         nxt = btn(U['sim'], go, '', CALC) if last else btn(U[ORDER[i+1]], go, f'aria-label="{esc(go)}. Next page: {esc(STOPS[i+1][3])}"')
-        end = f'<section class="next"><p>{tease}</p>{nxt}<div>{alt(U["guide"], "The Dashboard")}<button type="button" class="alt" data-share><span>Share This Guide</span></button></div>{TRIBE if last else ""}</section>'
-        body = f'{line}<div class="wrap"><header class="head"><h1>{h1}</h1></header><div style="height:14px"></div>{body}{so()}{end}</div>'
+        end = f'<section class="next"><p>{tease}</p>{nxt}{bar("Pages, at the end")}{TRIBE if last else ""}</section>'
+        body = f'{bar("Pages")}<div class="wrap"><header class="head"><h1>{h1}</h1></header><div style="height:14px"></div>{body}{so()}{end}</div>'
     elif not bare:
         body = f'<div class="wrap"><header class="head"><h1>{h1}</h1></header><div style="height:12px"></div>{body}{so()}</div>'
     crumbs = [('MTG TRIBE', SITE + '/'), ('Neural Bet Guide', SITE + BASE)] + ([] if url == BASE else [(h1, SITE + url)])

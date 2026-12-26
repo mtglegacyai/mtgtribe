@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds mtgtribe.com/neuralbet/ (MTG, 26 Dec 2026: "My neuralbet website must be at mtgtribe.com/neuralbet this website is about neuralbet, not primarily
-about prediction markets"): a tiny landing page, the dashboard with every page, ten Neural Bet pages (words in neural.py), three basics, the simulator and the
+about prediction markets"): a tiny landing page, the dashboard with every page, eleven Neural Bet pages (words in neural.py), three basics, the simulator and the
 answers. Run: python3 neuralbet/_build/build.py
 Rules: an independent guide, never dressed up as Neural Bet's own site; no referral or join link until there is outside proof (the build stops on one); every
 number has a source and a date; both exchanges' fees are always counted; no dashes; calm words (inform, never frighten). Drawings: art.py, scenes.py. Styles
@@ -19,12 +19,12 @@ V = lambda f: hashlib.md5(open(os.path.join(OUT, f), 'rb').read()).hexdigest()[:
 # ------------------------------------------------------------------ pages
 STOPS, BASICS = N.STOPS, N.BASICS
 LINES = {s[0]: s[-1] for s in STOPS + BASICS}
-U = {k: BASE + s + '/' for k, s, *_ in STOPS}; U.update({k: f'{BASE}basics/{s}/' for k, s, *_ in BASICS}); U.update(home=BASE, guide=BASE + 'dashboard/', sim=BASE + 'simulator/', ans=BASE + 'answers/')
+U = {k: BASE + s + '/' for k, s, *_ in STOPS}; U.update({k: f'{BASE}basics/{s}/' for k, s, *_ in BASICS}); U.update(long=U['io'] + '#long', home=BASE, guide=BASE + 'dashboard/', sim=BASE + 'simulator/', ans=BASE + 'answers/')
 TOPICS = {  # Polymarket's fee rate (docs.polymarket.com/trading/fees); kw = Kalshi's rate for an order that waits (0.07 x 0.25 on the markets that charge it)
     'btc15': dict(n='Bitcoin, up or down in 5 or 15 minutes', p=P5, kw=0), 'crypto': dict(n='Other crypto questions', p=P1, kw=0), 'sports': dict(n='Sports', p=P5, kw=.0175),
     'elections': dict(n='Elections', p=P5, kw=0), 'econ': dict(n='The economy: rates and inflation', p=P1, kw=.0175), 'weather': dict(n='The weather', p=P1, kw=0),
     'culture': dict(n='Films, music and culture', p=P1, kw=0), 'finance': dict(n='Finance or tech', p=P5, kw=0), 'geo': dict(n='World events (geopolitics)', p=0, kw=0)}
-PRESETS = [dict(t='btc15', y=48, n=49, l='Its guide\u2019s example'), dict(t='btc15', y=46, n=49, l='A 5\u00a2 gap'), dict(t='btc15', y=52, n=50, l='No gap')]
+PRESETS = [dict(t='btc15', y=48, n=49, l='Its guide\u2019s example'), dict(t='btc15', y=42, n=55, l='The video\u2019s example'), dict(t='btc15', y=46, n=49, l='A 5\u00a2 gap'), dict(t='btc15', y=52, n=50, l='No gap')]
 
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>'
 CHEV = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
@@ -149,7 +149,8 @@ SRC = {
     'fs': ('https://www.fsca.co.za/Entity-Persons-Search/?iframe_target=financial-services-providers', 'FSCA: search for a provider'), 'fc': ('https://www.fca.org.uk/consumers/fca-firm-checker', 'FCA Firm Checker')}
 SRC.update(N.SRC)
 def sources(keys, note='Fees and rules change, so look at the exchange\u2019s own page before you trade.'): return f'<details class="src"><summary>Where these facts come from</summary><p>Checked on {ASOF}. {note}</p><ul>' + ''.join(f'<li><a href="{SRC[k][0]}" rel="noopener" target="_blank">{SRC[k][1]}</a></li>' for k in keys) + '</ul></details>'
-ORDER = [k for k, *_ in STOPS]
+ORDER = [k for k, *_ in STOPS]; LAST = len(STOPS) - 1; NW = {10: 'Ten', 11: 'Eleven', 12: 'Twelve'}[len(STOPS)]
+TRIBE = '<p style="margin-top:22px">We learn best when we teach others. Learn with us, and pass it on.</p><div><a class="alt" href="/group">Join The MTG TRIBE Free</a></div>'
 def dock(cur):
     I = {'home': '<path d="M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H14v-6h-4v6H4.5a.5.5 0 0 1-.5-.5z"/>', 'guide': '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>', 'old': '<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10M11 5h9M11 12h9M11 19h9"/>', 'legit': '<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3h6v3H9zM8.5 13l2.5 2.5 4.5-5"/>', 'ans': '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M10 9.2a2 2 0 1 1 2.6 2c-.5.2-.6.5-.6 1"/>'}
     a = lambda k, t, u: f'<a href="{U[u]}"{" aria-current=page" if cur == k else ""}><svg viewBox="0 0 24 24" aria-hidden="true">{I[k]}</svg>{t}</a>'
@@ -159,21 +160,23 @@ def menu(cur): return '' if cur == 'guide' else D.menu(U, ORDER, LINES, sum(MIN.
 FOOT = f'<footer class="foot"><div><nav aria-label="Footer"><a href="{U["guide"]}">The Dashboard</a><a href="{U["sim"]}">Simulator</a><a href="{U["legit"]}">Is It Legit?</a><a href="{U["ans"]}">Answers</a><a href="/">MTG TRIBE</a><a href="/disclaimer/">Disclaimer</a></nav><p>An independent guide, not Neural Bet\u2019s website. MTG has an affiliate account with Neural Bet. There is no referral link here.</p><p>For learning, not financial advice. You can lose the money you put in. Last updated {ASOF}.</p><p class="sig">MTG \U0001F451 | Your Digital Architect</p></div></footer>'
 
 segs = lambda i: ''.join('<i class="' + ('on' if j < i else 'now' if j == i else '') + '"></i>' for j in range(len(STOPS)))
-def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home', src=(), bare=False, note=None):
+def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home', src=(), bare=False, note=None, more=()):
     assert len(title) <= 60, (len(title), title); assert len(desc) <= 160, (len(desc), url)
     i = ORDER.index(key) if stop else -1; O = f'{SITE}/assets/og/neuralbet-{og}.jpg'; so = (lambda: sources(src, note) if note else sources(src)) if src else (lambda: '')
     if stop:
         ar = lambda k, t, rel, p: f'<a class="pa" href="{U[k]}" rel="{rel}" aria-label="{t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{p}"/></svg></a>'
-        L = ar(ORDER[i-1], f'Page before: {STOPS[i-1][3]}', 'prev', 'M15 5l-7 7 7 7') if i else ar('guide', 'The dashboard', 'prev', 'M15 5l-7 7 7 7'); R = ar(ORDER[i+1], f'Next page: {STOPS[i+1][3]}', 'next', 'M9 5l7 7-7 7') if i < 9 else ar('sim', 'The simulator', 'next', 'M9 5l7 7-7 7')
+        L = ar(ORDER[i-1], f'Page before: {STOPS[i-1][3]}', 'prev', 'M15 5l-7 7 7 7') if i else ar('guide', 'The dashboard', 'prev', 'M15 5l-7 7 7 7'); R = ar(ORDER[i+1], f'Next page: {STOPS[i+1][3]}', 'next', 'M9 5l7 7-7 7') if i < LAST else ar('sim', 'The simulator', 'next', 'M9 5l7 7-7 7')
         line = f'<nav class="pgn" aria-label="Pages">{L}<a class="pm" href="{U["guide"]}"><span>Page {i+1} of {len(STOPS)}</span><span class="seg" aria-hidden="true">{segs(i)}</span></a>{R}</nav>'
-        nxt = btn(U[ORDER[i+1]], f'Next: {STOPS[i+1][3]}') if i < 9 else btn(U['sim'], 'Try The Simulator', '', CALC)
-        end = f'<section class="next"><p>{"" if i < 9 else "That was the last page. We learn best when we teach others, so pass it on."}</p>{nxt}<div>{alt(U["guide"], "The Dashboard")}<button type="button" class="alt" data-share><span>Share This Guide</span></button></div></section>'.replace('<p></p>', '')
+        tease, go = N.NEXT[key]; last = i == LAST                                      # one open question, then the button that answers it
+        nxt = btn(U['sim'], go, '', CALC) if last else btn(U[ORDER[i+1]], go, f'aria-label="{esc(go)}. Next page: {esc(STOPS[i+1][3])}"')
+        end = f'<section class="next"><p>{tease}</p>{nxt}<div>{alt(U["guide"], "The Dashboard")}<button type="button" class="alt" data-share><span>Share This Guide</span></button></div>{TRIBE if last else ""}</section>'
         body = f'{line}<div class="wrap"><header class="head"><h1>{h1}</h1></header><div style="height:14px"></div>{body}{so()}{end}</div>'
     elif not bare:
         body = f'<div class="wrap"><header class="head"><h1>{h1}</h1></header><div style="height:12px"></div>{body}{so()}</div>'
     crumbs = [('MTG TRIBE', SITE + '/'), ('Neural Bet Guide', SITE + BASE)] + ([] if url == BASE else [(h1, SITE + url)])
     graph = [dict(ld, **{'@id': SITE + url + '#page', 'url': SITE + url, 'name': title, 'description': desc, 'inLanguage': 'en-ZA', 'dateModified': ISO, 'datePublished': ISO, 'image': O, 'isAccessibleForFree': True, 'author': {'@type': 'Person', 'name': 'MTG', 'url': SITE + '/'}, 'publisher': {'@type': 'Organization', 'name': 'MTG TRIBE', 'url': SITE + '/', 'logo': SITE + '/assets/icon-512.png'}}),
              {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': j + 1, 'name': n, 'item': u} for j, (n, u) in enumerate(crumbs)]}]
+    graph += more
     if url == U['ans']: graph[0]['mainEntity'] = [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a, _ in faqs()]; graph.append({'@type': 'DefinedTermSet', 'name': 'Neural Bet words in plain English', 'hasDefinedTerm': [{'@type': 'DefinedTerm', 'name': a, 'description': b} for a, b in GLOSS]})
     H = f'''<!DOCTYPE html>
 <html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -188,7 +191,7 @@ def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home'
 <link rel="preload" href="{BASE}fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{BASE}fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{BASE}nb.css?v={V('nb.css')}"></head>
 <body data-order="{' '.join(ORDER)}"{f' data-stop="{key}"' if stop else ''}><a class="skip" href="#main">Skip to the page</a>
-<header class="top"><div><a class="brand" href="{BASE}"><img src="/mint/img/mtg-tribe-logo-96.webp" width="36" height="36" alt="MTG TRIBE"><span><b>Neural Bet Guide</b><small>Independent, by MTG</small></span></a><a class="face" href="/dashboard/" aria-label="MTG\u2019s dashboard"><img src="/parity/img/mtg-face-96.webp" width="40" height="40" alt=""></a>{TOPB(key)}</div></header>
+<header class="top"><div><a class="brand" href="{BASE}"><img src="/mint/img/mtg-tribe-logo-96.webp" width="36" height="36" alt="MTG TRIBE"><span><b>Neural Bet Guide</b><small>Independent, by MTG</small></span></a><span class="fw"><a class="face" href="/dashboard/" aria-label="MTG\u2019s dashboard"><img src="/parity/img/mtg-face-96.webp" width="40" height="40" alt=""></a></span>{TOPB(key)}</div></header>
 <main id="main">{body}</main>
 {FOOT}{dock(cur or key)}{menu(cur or key)}
 <script src="{BASE}nb.js?v={V('nb.js')}" defer></script><script src="/assets/updown.js?v=1" defer></script>
@@ -202,27 +205,29 @@ def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home'
 
 X = dict(S=S, U=U, alt=alt, dbar=dbar, gaps=gaps, fee=fee, usd=usd, asof=ASOF, W=W, TICK=TICK); PG = N.Pages(X); PART = {'@id': SITE + BASE + '#page'}
 NB = {'@type': 'Thing', 'name': 'Neural Bet', 'alternateName': ['NeuralBet', 'Neural Bet arbitrage'], 'url': N.HOME, 'description': 'An automated prediction market arbitrage service used through Telegram.'}
-SRCS = dict(what=('ng', 'nl'), how=('ng', 'pf', 'k22', 'ka'), app=('ng', 'nl'), money=('ng', 'nl'), io=('ng', 'nt', 'nl'), split=('ng', 'nl'), results=('nw', 'ng'), risk=('ng', 'nl', 'ka', 'pr', 'pf', 'k22'), terms=('nl', 'ng'), legit=('ng', 'nl', 'nw'), b_what=('ka', 'pr', 'pg'), b_price=('pp',), b_fees=('pf', 'k22', 'ks', 'ka', 'kd', 'kh'))
+SRCS = dict(what=('ng', 'nl'), how=('ng', 'pf', 'k22', 'ka'), app=('ng', 'nl', 'nd'), money=('ng', 'nl'), io=('ng', 'nt', 'nl'), split=('ng', 'nl', 'nd'), results=('nw', 'ng'), nums=('ng', 'nl', 'nt', 'nw'), risk=('ng', 'nl', 'ka', 'pr', 'pf', 'k22'), terms=('nl', 'ng'), legit=('ng', 'nl', 'nw'), b_what=('ka', 'pr', 'pg'), b_price=('pp',), b_fees=('pf', 'k22', 'ks', 'ka', 'kd', 'kh'))
+bare_t = lambda x: re.sub('<[^>]+>', '', x)
+HOWTO = [{'@type': 'HowTo', 'name': n, 'step': [{'@type': 'HowToStep', 'position': i + 1, 'name': bare_t(a), 'text': bare_t(b)} for i, (a, b) in enumerate(L)]} for n, L in (('How to deposit crypto on Neural Bet', N.DEP), ('How to withdraw from Neural Bet', N.WDR))]
 MIN = {}
-for k, slug, sh, h1, t, dsc, one in STOPS * 2:                                       # twice: the menu says how many minutes all ten take
-    n = page(k, U[k], t, dsc, getattr(PG, k)(), {'@type': 'Article', 'headline': h1, 'about': NB, 'isPartOf': PART, 'position': ORDER.index(k) + 1}, h1=h1, stop=True, og=slug, src=SRCS[k], note=N.NOTE)
+for k, slug, sh, h1, t, dsc, one in STOPS * 2:                                       # twice: the menu says how many minutes they all take
+    n = page(k, U[k], t, dsc, getattr(PG, k)(), {'@type': 'Article', 'headline': h1, 'about': NB, 'isPartOf': PART, 'position': ORDER.index(k) + 1}, h1=h1, stop=True, og=slug, src=SRCS[k], note=N.NOTE, more=HOWTO if k == 'io' else ())
     MIN[k] = max(1, round(n / 220 + .3))
 nb3 = dict(b_what=p_what, b_price=p_price, b_fees=p_fees)
 for i, (k, slug, h1, t, dsc, one) in enumerate(BASICS):
     nx = btn(U[BASICS[i+1][0]], f'Next: {BASICS[i+1][2]}') if i < 2 else btn(U['how'], 'See How Neural Bet Works')
     page(k, U[k], t, dsc, nb3[k]() + sources(SRCS[k]) + f'<section class="next">{nx}<div>{alt(U["guide"], "The Dashboard")}</div></section>', {'@type': 'Article', 'headline': h1, 'isPartOf': PART}, h1=h1, og='basics-' + slug)
 page('sim', U['sim'], 'Neural Bet Simulator: Every Fee, And Your Half', 'Put in a YES and a NO price and see both exchange fees, Neural Bet\u2019s half, your half, and every way a trade can end. Free, and nothing is stored.', p_sim(), {'@type': 'WebApplication', 'about': NB, 'applicationCategory': 'FinanceApplication', 'operatingSystem': 'Any', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}, h1='Neural Bet Simulator', og='simulator', src=('ng', 'pf', 'k22', 'ks', 'ka', 'kd'))
-page('ans', U['ans'], 'Neural Bet Questions, Answered In Plain Words', 'Short answers on Neural Bet: minimum deposit, withdrawals, fees, Automatic Deposit, Neural Wallet, who runs it, South Africa, and whether it is legit.', p_ans(), {'@type': 'FAQPage', 'about': NB}, h1='Quick Answers', og='answers', src=('ng', 'nl', 'nw'))
+page('ans', U['ans'], 'Neural Bet FAQ: Minimum, Withdrawals, Login, Legit?', 'Is Neural Bet legit? What is the minimum? How long does a withdrawal take? How do I log in? Short, straight answers, each with the page that shows it.', p_ans(), {'@type': 'FAQPage', 'about': NB}, h1='Quick Answers', og='answers', src=('ng', 'nl', 'nw'))
 
 tot = sum(MIN.values())
-Q3 = ['What is the minimum deposit?', 'How do withdrawals work?', 'How much can I earn with Neural Bet?', 'Can I use Neural Bet in South Africa?']; assert all(q in [f[0] for f in faqs()] for q in Q3)
-dash = f'''{D.sky()}<div class="dbd"><header class="dh"><div><h1>Neural Bet Dashboard</h1><p data-count>10 short pages, one tap away</p><span class="seg" aria-hidden="true">{'<i></i>' * len(STOPS)}</span></div>{S.botface()}</header>
+Q3 = ['What is the minimum deposit?', 'How long does a Neural Bet withdrawal take?', 'How much can I earn with Neural Bet?', 'Can I use Neural Bet in South Africa?']; assert all(q in [f[0] for f in faqs()] for q in Q3)
+dash = f'''{D.sky()}<div class="dbd"><header class="dh"><div><h1>Neural Bet Dashboard</h1><p data-count>{len(STOPS)} short pages, one tap away</p><span class="seg" aria-hidden="true">{'<i></i>' * len(STOPS)}</span></div>{S.botface()}</header>
 {D.panel(U, ORDER, LINES, tot)}
 <section class="gp gq" id="quick"><h2 class="gl">People Ask</h2><ul class="qs">{''.join(f'<li><a href="{U["ans"]}#q{[f[0] for f in faqs()].index(q)+1}">{q}{CHEV}</a></li>' for q in Q3)}<li><a href="{U['ans']}">All {len(faqs())} answers{CHEV}</a></li></ul></section>
 <p class="rs"><button type="button" class="alt" data-reset hidden>Clear My Progress</button></p></div>'''
-page('guide', U['guide'], 'Neural Bet Dashboard: Every Page In One Place', f'Every Neural Bet page in one place: how it works, the app, deposits and withdrawals, the split, results, risks, terms, and a simulator. About {tot} minutes.', dash, {'@type': 'CollectionPage', 'about': NB, 'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': s[3], 'url': SITE + U[s[0]]} for i, s in enumerate(STOPS)]}}, h1='Neural Bet Dashboard', bare=True, og='dashboard')
+page('guide', U['guide'], 'Neural Bet Dashboard: Every Page In One Place', f'Every Neural Bet page in one place: how it works, the app, deposits and withdrawals, results, risks, terms, and a free simulator. About {tot} minutes.', dash, {'@type': 'CollectionPage', 'about': NB, 'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': s[3], 'url': SITE + U[s[0]]} for i, s in enumerate(STOPS)]}}, h1='Neural Bet Dashboard', bare=True, og='dashboard')
 
 steps = ['The robot is Neural Bet\u2019s engine. It buys a <b>YES</b> ticket on Polymarket for <b>48\u00a2</b>.', 'It buys a <b>NO</b> ticket on Kalshi for <b>49\u00a2</b>. Together they cost <b>97\u00a2</b>.', 'When both exchanges give the same answer, one ticket pays <b>$1.00</b>. That is a <b>3\u00a2</b> gap.', 'Then both exchanges take their fee: <b>1.25\u00a2</b> and <b>1.75\u00a2</b>.', 'This is the example in Neural Bet\u2019s own guide. With both fees in, <b>one cent is left on 300 pairs</b>.']
-home = f'''<section class="hero"><div class="tx"><h1>Neural Bet, Explained</h1><p class="lead">What it does, where your money goes, and what is proven so far. Ten short pages, one dashboard.</p><div class="acts">{btn(U['guide'],'Open The Dashboard')}</div></div>{S.nhero()}{S.nhero_phone()}</section>
+home = f'''<section class="hero"><div class="tx"><h1>Neural Bet, Explained</h1><p class="lead">See what it does with your money, who gets the gain, and what is proven so far. {NW} short pages in plain words, free to read.</p><div class="acts">{btn(U['guide'],'Open The Dashboard')}{alt(U['sim'],'Try The Simulator')}</div></div>{S.nhero()}{S.nhero_phone()}</section>
 <div class="wrap"><section class="sec" id="gap"><h2>Neural Bet In 15 Seconds</h2><div class="pan" id="story" style="margin-top:16px" data-steps='{esc(json.dumps(steps, ensure_ascii=False), quote=True)}'><div class="say" style="margin:0 0 18px;min-height:5.6em" aria-live="off">{steps[-1]}</div>{dbar(.48,.49,fee(P5,.48),fee(K,.49),'Polymarket','Kalshi')}<p style="margin:14px 0 0"><button type="button" class="alt" data-again hidden>Play It Again</button></p></div></section></div>'''
-page('home', BASE, 'Neural Bet, Explained: Free Independent Guide', 'What Neural Bet does, how the app works, deposits and withdrawals, who gets the gain, the risks and the proof so far. Ten short pages and a simulator.', home, {'@type': 'WebPage', 'about': NB, 'hasPart': [{'@id': SITE + U[k] + '#page'} for k in ORDER + ['guide', 'sim', 'ans']]}, bare=True, og='home')
+page('home', BASE, 'Neural Bet Guide: How It Works, Minimum, Withdrawals', f'What Neural Bet does, how the app works, the $100 minimum, withdrawals, who gets the gain, the risks and the proof so far. {NW} short pages, free.', home, {'@type': 'WebPage', 'about': NB, 'hasPart': [{'@id': SITE + U[k] + '#page'} for k in ORDER + ['guide', 'sim', 'ans']]}, bare=True, og='home')

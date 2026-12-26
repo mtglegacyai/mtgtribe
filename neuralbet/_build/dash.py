@@ -16,6 +16,7 @@ ICONS = {
  'umbrella': '<path d="M22 12a10.06 10.06 1 0 0-20 0Z"/><path d="M12 12v8a2 2 0 0 0 4 0"/><path d="M12 2v1"/>',
  'file': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
  'search': '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+ 'checks': '<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',
  'calc': '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>',
  'help': '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
  'ticket': '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>',
@@ -32,8 +33,8 @@ ic = lambda n: f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{ICONS[n
 # key, icon, label on the tile, a few words that show from tablets up
 MAIN = [('what', 'bot', 'What Is Neural Bet?'), ('how', 'scale', 'How It Works'), ('app', 'phone', 'Inside The App'),
         ('money', 'wallet', 'Where Your Money Goes'), ('io', 'inout', 'Deposits And Withdrawals'), ('split', 'pie', 'The Profit Split'),
-        ('results', 'chart', 'The Results'), ('risk', 'umbrella', 'The Risks'), ('terms', 'file', 'The Terms'),
-        ('legit', 'search', 'Is It Legit?'), ('sim', 'calc', 'Try The Simulator'), ('ans', 'help', 'Quick Answers')]
+        ('results', 'chart', 'The Results'), ('nums', 'checks', 'The Numbers, Checked'), ('risk', 'umbrella', 'The Risks'), ('terms', 'file', 'The Terms'),
+        ('legit', 'search', 'Is It Legit?'), ('sim', 'calc', 'Try The Simulator')]   # Quick Answers is in the bottom bar and under People Ask
 BASE3 = [('b_what', 'ticket', 'Prediction Markets'), ('b_price', 'tag', 'Reading A Price'), ('b_fees', 'receipt', 'Exchange Fees')]
 MORE = {'sim': 'Two prices, both fees, your half.', 'ans': 'Short answers to what people ask.'}
 

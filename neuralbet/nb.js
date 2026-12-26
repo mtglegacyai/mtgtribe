@@ -189,7 +189,7 @@
   var sp = $('#spl');
   if (sp) { var gn = $('#gain'), ps = function () { gn.style.setProperty('--p', gn.value + '%'); set($('output', sp), usd(+gn.value)); $$('[data-p]', sp).forEach(function (x) { x.textContent = usd(gn.value * x.dataset.p / 100); }); }; gn.addEventListener('input', ps); ps(); }
   var ap = $('#app3');
-  if (ap) { var SAY = ['Your balance, what you have lent, and the net result. Each small step up in the line is one finished trade.', 'Wallet holds what is still yours, under your key. Earn shows what you have lent. The Automatic Deposit switch sits between them.', 'Every trade on its own line, with its date, amount and result. Its guide says each line is often a few cents, dozens of times a day.'];
+  if (ap) { var SAY = ['Everything together: what is still in your wallet, and what you have lent. Deposit, Receive and Send are here, and so is the Auto-deposit switch.', 'What you have lent, with the gains added to it, day by day. To ask for money back, tap Withdraw here.', 'Every movement of your own money, with its date, network and status. The trades themselves are in the menu, under Performance.'];
     $$('[data-tab]', ap).forEach(function (b) { b.addEventListener('click', function () { var k = +b.dataset.tab; $$('[data-tab]', ap).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); $$('.v', ap).forEach(function (v, i) { v.hidden = i !== k; }); set($('[data-tabsay]', ap), SAY[k]); }); }); }
   /* a link to one answer opens it */
   if (/^#q\d+$/.test(location.hash)) { var fq = $(location.hash); if (fq) { fq.open = true; fq.scrollIntoView({ block: 'center' }); } }

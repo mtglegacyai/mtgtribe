@@ -855,8 +855,12 @@ publish** (preview.mtgtribe.com/neuralbet/). It replaced the "Prediction Markets
 - **The dashboard and the pull-down menu have the look of his Parity menu** (MTG, 26 Dec 2026, with a screenshot of it: "a proper, professional, elegant, premium dashboard similar to the
   one attached, easy to navigate, intuitive, fresh, smooth, modern"): one glass panel, 3 tiles across on every screen, thin gold icons, short labels, Take Action, one gold button; the page you are up to has
   a gold ring, the read ones a tick; arrow keys move between tiles. `_build/dash.py`; the site's colours are Parity's navy and gold since then. Take Action never holds a Neural Bet join, log-in or referral tile.
-- Tiny landing page, then the dashboard with every page: ten Neural Bet pages (what it is, how it works, the app, where the money goes, deposits and withdrawals, the split,
-  results, risks, terms, is it legit), the simulator (its own example, both exchanges' fees, its 50% share), Quick Answers, three basics.
+- Tiny landing page, then the dashboard with every page: eleven Neural Bet pages (what it is, how it works, the app, where the money goes, deposits and withdrawals, the split,
+  results, the numbers checked, risks, terms, is it legit), the simulator (4 examples, both exchanges' fees, its 50% share), Quick Answers, three basics.
+- **The numbers come from his videos and calls first** (MTG, 26 Dec 2026: "The minimum to get started with neuralbet is $100, where are you getting the $3000 from?", then "Transcribe
+  all the videos that I gave you ... get the correct information and numbers"): $100 with crypto, $200 by card, withdraw from $5 (`NB` in neural.py). All eight recordings are transcribed; the
+  facts with their minutes are in `_build/videos.md`. Where its guide says something else, /neuralbet/numbers/ shows both (`DIFFER`). Never name people from the calls. Each page ends on its own
+  line and gold button to the next one (`NEXT`).
 - **No referral link and no join button for Neural Bet** until there is proof from outside: the wallet it trades from, an audit, a licence (`build.py` stops on the link). The footer
   says MTG has an affiliate account and that this is not its official website. Its terms (article 18) forbid using its logo, pictures, videos or founders' names without written
   permission: our own robot and drawings instead, no screenshots.

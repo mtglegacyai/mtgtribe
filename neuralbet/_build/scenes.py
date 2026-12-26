@@ -158,6 +158,15 @@ def nterms():
     b += person(150, g + 8, 0, 'afro', '#d08a3a', cls='idle', d=.1, s=1.22, wave=True) + person(498, g + 8, 4, 'bun', '#2f6f68', flip=True, hold='phone', cls='idle', d=.4, s=1.14)
     return frame(b, 'nt', 'Two people read the terms of service on a large board, with a magnifying glass over the lines that matter.')
 
+def nnums():
+    """Two screens that don't say the same: the video says $100, the document says $3,000. A person with a magnifying glass, the robot, and a reader."""
+    W, H, g = 640, 300, 274; b = backdrop(W, H, g, 320, .9)
+    b += f'<g transform="translate(150,{g})"><path d="M-46,-62 L-66,4 M46,-62 L66,4" stroke="#3a4a52" stroke-width="7" stroke-linecap="round"/><rect x="-104" y="-206" width="208" height="142" rx="13" fill="#22323a"/><rect x="-95" y="-197" width="190" height="124" rx="7" fill="#0a1a22"/><text y="-122" text-anchor="middle" fill="{GOLD}" class="num64">$100</text><path d="M-80,-88 h160" stroke="#3b5562" stroke-width="5" stroke-linecap="round"/><path d="M-80,-88 h62" stroke="{GOLD}" stroke-width="5" stroke-linecap="round"/><circle cx="-18" cy="-88" r="6" fill="{GOLD}"/><path d="M-84,-186 v15 l13,-7.500z" fill="{CREAM}"/></g>'
+    b += f'<g transform="translate(496,{g})"><path d="M-58,-20 L-78,6 M58,-20 L78,6" stroke="#5f4830" stroke-width="7" stroke-linecap="round"/><rect x="-92" y="-214" width="184" height="200" rx="10" fill="#8a6a45"/><rect x="-84" y="-206" width="168" height="184" rx="5" fill="{CREAM}"/><text x="-70" y="-180" fill="{INK}" class="sc-c">THE GUIDE</text><path d="M-70,-164 h120 M-70,-150 h138" stroke="#b7a884" stroke-width="5" stroke-linecap="round"/><text y="-96" text-anchor="middle" fill="{INK}" class="num54">$3,000</text><path d="M-70,-72 h132 M-70,-57 h108 M-70,-42 h122" stroke="#b7a884" stroke-width="5" stroke-linecap="round"/></g>'
+    b += person(292, g + 9, 0, 'afro', '#d08a3a', cls='idle', d=.1, s=1.26, wave=True) + bot(372, g + 12, flip=True, cls='idle', d=.4, s=1.14)
+    b += f'<g class="lens2"><g transform="translate(250,{g-160}) scale(.8)"><circle r="38" fill="#ffffff" opacity=".12"/><circle r="38" fill="none" stroke="#c0ccd2" stroke-width="7"/><path d="M28,28 L54,54" stroke="#c0ccd2" stroke-width="10" stroke-linecap="round"/></g></g>'
+    return frame(b, 'nn', 'A video screen says 100 dollars. The written guide beside it says 3,000 dollars. A person and the robot look from one to the other, and a magnifying glass moves between them.')
+
 def nlegit():
     """The checklist talk, with the robot in place of the runner."""
     x = s6(); a = x.index('<g transform="translate(660,'); z = x.rindex('</svg>')

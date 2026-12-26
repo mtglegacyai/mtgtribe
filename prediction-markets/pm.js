@@ -184,6 +184,13 @@
     }); paint6();
   }
 
+  /* what is neural bet: the gate, and the message to copy */
+  var nbs = $('#nbs');
+  if (nbs) $$('[data-auto]').forEach(function (b) { b.addEventListener('click', function () {
+    var off = b.dataset.auto === 'off'; nbs.classList.toggle('off', off); $$('[data-auto]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    set($('[data-autosay]'), off ? 'The gate is closed. New money stays in your wallet, and only you hold the key. Loans you already made carry on.' : 'The gate is open. Money that reaches your wallet is lent to the company without asking you again.'); }); });
+  $$('[data-copy]').forEach(function (c) { var m = c.dataset.copy && $('#' + c.dataset.copy); if (m) c.addEventListener('click', function () { if (navigator.clipboard) navigator.clipboard.writeText(m.textContent).then(function () { set($('span', c), 'Copied'); setTimeout(function () { set($('span', c), 'Copy The Message'); }, 2200); }); }); });
+
   /* the simulator */
   var sim = $('#sim');
   if (sim) {
@@ -208,7 +215,10 @@
     };
     Object.keys(I).forEach(function (k) { I[k].addEventListener('input', run); I[k].addEventListener('change', run); });
     $$('.pre .opt').forEach(function (b, i) { b.addEventListener('click', function () { var p = PRE[i]; I.y.value = p.y; I.n.value = p.n; I.t.value = p.t; I.oy.value = I.on.value = 't'; I.sh.value = I.mv.value = 0; yOnK = true; run(); }); });
-    $('[data-swap]').addEventListener('click', function () { yOnK = !yOnK; run(); }); run();
+    $('[data-swap]').addEventListener('click', function () { yOnK = !yOnK; run(); });
+    var hq = {}; location.hash.slice(1).split('&').forEach(function (x) { var k = x.split('='); hq[k[0]] = +k[1]; });       // a page can open it with its own prices: #y=48&n=49&q=300&s=1
+    if (hq.y > 0 && hq.y < 100 && hq.n > 0 && hq.n < 100) { I.y.value = hq.y; I.n.value = hq.n; if (hq.q > 0) I.q.value = hq.q; if (hq.s) yOnK = false; }
+    run();
   }
   w.PM = { fee: fee };
 })();

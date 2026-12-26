@@ -66,6 +66,23 @@ def w4():
     b += '<g class="runner">' + person(330, g + 10, 3, 'cap', '#26333f', acc=GOLD, hold='bag', cls='walk run', s=1.16) + '</g>' + person(262, g + 6, 0, 'afro', '#d08a3a', cls='idle', d=.1, s=1.05, wave=True)
     return frame(b, 'f4', 'The shopper has handed the money to a runner, who carries it between the two stalls.')
 
+def nb():
+    """What Is Neural Bet?: your wallet, the Automatic Deposit gate, the company's desk. The coins roll through when the gate is open."""
+    W, H, g = 640, 360, 326; b = backdrop(W, H, g, 320, .9)
+    sign = lambda x, y, w, t, c=CREAM, f='#14211c': f'<rect x="{x-w/2}" y="{y}" width="{w}" height="28" rx="8" fill="{c}"/><text x="{x}" y="{y+19.5}" text-anchor="middle" class="sc-c" fill="{f}">{t}</text>'
+    # your wallet on its little table
+    b += f'<g><rect x="104" y="{g-46}" width="112" height="8" rx="3" fill="#8a6a45"/><path d="M116,{g-38} V{g} M204,{g-38} V{g}" stroke="#5f4830" stroke-width="7"/><rect x="118" y="{g-98}" width="84" height="54" rx="9" fill="#7a4a2c"/><path d="M118,{g-82} h84" stroke="#5f3820" stroke-width="3"/><rect x="172" y="{g-80}" width="36" height="22" rx="7" fill="#9a6238"/><circle cx="184" cy="{g-69}" r="4.5" fill="{GOLD}"/><path d="M128,{g-90} h50" stroke="#a9744a" stroke-width="2" stroke-dasharray="4 4"/></g>'
+    b += '<g class="sgn">' + sign(160, g - 140, 116, 'Your wallet') + '</g>' + person(68, g + 8, 0, 'afro', '#d08a3a', cls='idle', d=.1, s=1.2, wave=True)
+    # the company's desk
+    L, w = 436, 152; n = 7; sw = (w + 16) / n
+    b += f'<g><rect x="{L+6}" y="{g-150}" width="6" height="150" fill="#5a4630"/><rect x="{L+w-12}" y="{g-150}" width="6" height="150" fill="#5a4630"/><rect x="{L+12}" y="{g-126}" width="{w-24}" height="80" fill="#0c1613"/><rect x="{L+12}" y="{g-126}" width="{w-24}" height="80" fill="{GOLD}" opacity=".13"/>' + person(L + w / 2, g - 30, 3, 'cap', '#26333f', acc=GOLD, flip=True, s=.95) + f'<rect x="{L}" y="{g-52}" width="{w}" height="10" rx="3" fill="#8a6a45"/><rect x="{L+5}" y="{g-43}" width="{w-10}" height="43" fill="#5f4830"/>' + ''.join(f'<path d="M{L+5+i*(w-10)/5:.1f},{g-43} v43" stroke="#4c3925" stroke-width="2"/>' for i in range(1, 5))
+    b += ''.join(f'<path d="M{L-8+i*sw:.1f},{g-158} h{sw:.1f} v24 a{sw/2:.1f},{sw/2:.1f} 0 0 1 -{sw:.1f},0z" fill="{"#8a7fd6" if i%2==0 else CREAM}"/>' for i in range(n)) + f'<rect x="{L-8}" y="{g-162}" width="{w+16}" height="6" rx="3" fill="#5d53a3"/></g>' + '<g class="sgn">' + sign(L + w / 2, g - 196, 128, 'The company') + '</g>'
+    # the gate: a boom that lifts
+    b += f'<g><rect x="296" y="{g-84}" width="16" height="84" rx="4" fill="#59665d"/><rect x="290" y="{g-4}" width="28" height="8" rx="3" fill="#3c4a42"/><g class="arm"><rect x="298" y="{g-82}" width="112" height="11" rx="5.5" fill="{CREAM}"/>' + ''.join(f'<rect x="{322+i*26}" y="{g-82}" width="13" height="11" fill="{NO}"/>' for i in range(3)) + f'</g><circle cx="304" cy="{g-76}" r="8" fill="#2f3b35"/><circle class="lamp" cx="304" cy="{g-76}" r="4"/></g>' + '<g class="sgn">' + sign(318, g - 226, 168, 'Automatic Deposit') + '</g>'
+    # digital dollars, rolling
+    b += ''.join(f'<g transform="translate(226,{g+10})"><g class="cn cn{i}"><circle r="15" fill="#c98a22"/><circle r="12" fill="{GOLD}"/><text y="6" text-anchor="middle" class="sc-c" fill="#5a3c08">$</text></g></g>' for i in range(3))
+    return svg(W, H, b, 'scene scn', 'Your wallet on the left, the company on the right, and between them a gate called Automatic Deposit. When the gate is open, your digital dollars roll through to the company.', 'xMidYMax slice')
+
 def s6():
     W, H, g = 1100, 330, 300
     b = backdrop(W, H, g, 690, .9) + tree(60, g - 18, 1.2) + tree(1040, g - 18, 1.2) + stall(210, g, 'YES', '48¢', person(210, g - 30, 1, 'doek', '#7a4a86', acc=NO, s=.92)) + stall(890, g, 'NO', '49¢', person(890, g - 30, 5, 'bun', '#3f6f4d', flip=True, s=.92))
@@ -87,6 +104,12 @@ def minis():
     return [mini(bus(20, 78).replace('translate(20,78)', 'translate(12,84) scale(.42)') + person(112, 95, 0, 'afro', '#d08a3a', hold='yes', s=.62) + person(132, 97, 5, 'bun', '#2f6f68', s=.6)),
             mini(crowd), mini(t(8, 34, 'YES', '48¢', -7) + t(76, 28, 'NO', '49¢', 7)), mini(slip),
             mini(f'<rect x="38" y="48" width="4" height="50" fill="#6d7d74"/><rect x="108" y="48" width="4" height="50" fill="#6d7d74"/>' + clock(40, 42, 23, 7, 0) + clock(110, 42, 23, 7, 6)), mini(chk)]
+
+def nbmini():
+    """The small picture for What Is Neural Bet?: your money, the gate, the company's stall."""
+    return mini(person(22, 97, 0, 'afro', '#d08a3a', s=.66) + f'<g transform="translate(116,98) scale(.52)"><rect x="-58" y="-126" width="116" height="126" fill="#0c1613"/><rect x="-66" y="-48" width="132" height="48" fill="#5f4830"/><rect x="-70" y="-56" width="140" height="10" rx="3" fill="#8a6a45"/>' + ''.join(f'<path d="M{-74+i*21.2:.1f},-156 h21.2 v22 a10.6,10.6 0 0 1 -21.2,0z" fill="{"#8a7fd6" if i%2==0 else CREAM}"/>' for i in range(7)) + '</g>'
+                + f'<rect x="66" y="60" width="6" height="38" rx="2" fill="#59665d"/><g transform="rotate(-62 69 62)"><rect x="67" y="59" width="40" height="5" rx="2.5" fill="{CREAM}"/><rect x="77" y="59" width="7" height="5" fill="{NO}"/><rect x="92" y="59" width="7" height="5" fill="{NO}"/></g>'
+                + ''.join(f'<circle cx="{44+i*17}" cy="92" r="6.5" fill="{GOLD}" stroke="#c98a22" stroke-width="2"/>' for i in range(3)))
 
 def busfront(cls=''):
     """The small bus that marks your place on the route (seen from the front)."""

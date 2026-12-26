@@ -851,8 +851,10 @@ llms.txt. So change the radar here only. Private preview of any musathegiant.com
 ## Prediction Markets, Made Simple, mtgtribe.com/prediction-markets (MTG, 26 Dec 2026: "Build that guide")
 
 **Private preview only until MTG says publish.** An education guide with its own design: a small landing page, the dashboard (a bus route with 6 stops), the
-simulator with every fee, and Quick Answers. Agreed with MTG: no Neural Bet name, branding or sign-up link anywhere in it (`build.py` stops if one appears), and no
-sign-up link to any exchange, bot or programme. One picture runs through all of it: the 7:00 bus, a YES stall and a NO stall, two clocks, the sold out stall, the
+simulator with every fee, and Quick Answers. No sign-up link to any exchange, bot or programme.
+**"What Is Neural Bet?"** (MTG, the same day: "Add the 'What Is Neural Bet?' facts page") is a facts page at /what-is-neural-bet/, linked from the landing page, the
+dashboard, the menu and Quick Answers: `_build/neural.py`, only from Neural Bet's own guide, terms (version 7) and website, each fact with its place, in our words. Its referral
+link, logo and pictures are never on it (`build.py` stops on the link) until there is outside proof: its trading wallet, an audit, a licence. When its documents change, update `NB`, `TERMS` and `ANSW`. One picture runs through all of it: the 7:00 bus, a YES stall and a NO stall, two clocks, the sold out stall, the
 runner. One signature visual: the dollar bar (YES + NO + both fees against $1.00).
 - Built by `python3 prediction-markets/_build/build.py` (all words, FAQ, structured data); drawings `_build/art.py` and `scenes.py`; previews `_build/og.py`; `pm.css`, `pm.js`.
 - Facts age: Polymarket's rates and Kalshi's 0.07 are in `TOPICS` and stop 4 (sources in `SRC`, checked on `ASOF`). Our own price check is `_build/watch.json`, made by

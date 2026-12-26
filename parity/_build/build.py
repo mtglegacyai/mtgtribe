@@ -221,6 +221,16 @@ def mark(cls='mk'):
             '<path d="M77 53H87A13 13 0 0 1 100 66V87A13 13 0 0 1 87 100H66A13 13 0 0 1 53 87V77A24 24 0 0 1 77 53Z" fill="#e9bd66"/></svg>')
 
 # ------------------------------------------------------------------ the videos (Parity's own 2:18 explainer, MTG's tutorials and explainers)
+# The hero's words (MTG, 26 Dec 2026: "Put number 4 live", chosen from six on the private preview). True lines only: his real deposit is on the page, on video.
+# Never an earning in them. HERO is his own story, so the client copies keep HERO_COPY (copykit swaps it).
+HERO = ('Anyone Can Share A Link.', 'I Put In My Own $1,000.', "My real deposit is on this page, on video. First, see what Parity's AI does. <b>It&nbsp;takes&nbsp;2&nbsp;minutes.</b>")
+HERO_COPY = ('Same Event. <br>Two Prices.', 'Parity Finds The Gap.',
+             "Prediction markets can price the same event differently. Parity's AI is built to spot that gap before it closes. <b>See how in 2&nbsp;minutes.</b>")
+
+
+def hero_words(h): return f'<h1><span class="sr">Parity Arbitrage: </span>{h[0]} <span class="g">{h[1]}</span></h1>\n <p class="lead">{h[2]}</p>'
+
+
 VIDEOS = {
  'explainer': dict(file='parity-arbitrage-explained.mp4', hd='parity-arbitrage-explained-1080p.mp4', d='2:18', iso='PT2M18S', sec=138, o='h',
    t='Parity Arbitrage Explained', bar='Parity · How It Works',
@@ -766,8 +776,7 @@ def page(readable=False):
 <main id="main">
 <section class="hero" id="top">
  <p class="tag"><i aria-hidden="true"></i>Pre-Launch · By Invitation</p>
- <h1><span class="sr">Parity Arbitrage: </span>Same Event. <br>Two Prices. <span class="g">Parity Finds The Gap.</span></h1>
- <p class="lead">Prediction markets can price the same event differently. Parity's AI is built to spot that gap before it closes. <b>See how in 2&nbsp;minutes.</b></p>
+ {hero_words(HERO)}
  <div class="vidbox">{hero_video()}</div>
  <div class="act">
   <a class="cta" {R}>Join Parity Now{NT} {ic('arrow', 'go')}</a>
@@ -868,7 +877,7 @@ def jsonld():
              ('Turn On 2FA', 'Two-factor authentication protects your withdrawals. It takes a minute with Google Authenticator; MTG\'s step-by-step video shows every tap.'),
              (f'Add Funds: {MIN} To Start', f'In your Parity dashboard, tap Funds and deposit USDT or USDC (ERC20 or BEP20, no deposit fee). Then submit your proof of payment. {PROOF_TEXT} {MIN} is the minimum to get started today, and keeping a {ELIG} trading balance in your own account is what qualifies you for commissions from your referral link. The minimum is expected to rise to {RISE}. Once funded, additional deposits start at {ADD_MIN}.')]
     g = [
-     {'@type': 'WebPage', '@id': URL + '#webpage', 'url': URL, 'name': TITLE, 'headline': 'Same Event. Two Prices. Parity Finds The Gap.',
+     {'@type': 'WebPage', '@id': URL + '#webpage', 'url': URL, 'name': TITLE, 'headline': HERO[0] + ' ' + HERO[1],
       'description': DESC, 'keywords': ', '.join(KEYWORDS), 'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#website'},
       'breadcrumb': {'@id': URL + '#breadcrumb'}, 'primaryImageOfPage': img, 'datePublished': PUBLISHED, 'dateModified': MODIFIED, 'lastReviewed': MODIFIED,
       'author': mtg, 'publisher': tribe,

@@ -24,3 +24,7 @@ chapters, closing card) and `sfx.py` (a soft sound per picture). The words set t
 - `node kit3d/cover.js FILM OUT.jpg` the cover (words in `covers.json`). `./kit3d/finish.sh FILM NAME` joins, makes the small file, checks and puts both on the private preview.
 - Colours are six digits (`#ffffff`, never `#fff`). Many people at once: `folk()` in props.js makes a whole row one shape, so 1,110 singers cost little.
 - `VARIANT mtg` is the cut for his socials (the address said and shown); 9:16 and 4:5 come from the same scenes after his OK.
+
+Publishing order (25 Dec 2026: the Download button of a new video answered 404 for a few minutes): run `parity/_build/build.py` first, THEN
+`tools/media/r2media.py sync`, never both at once: the build writes `parity/_build/downloads.json`, the list of saving copies the sync uploads.
+In a headline (`hl()` in core.js) write an equals sign as `&#61;`: a bare `=` ties a word to a spoken word and prints nothing.

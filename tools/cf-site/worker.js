@@ -37,7 +37,8 @@ function reply(obj, key, req, status) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
+    if (env.FALLBACK && env.FALLBACK === new URL(req.url).hostname) ctx.passThroughOnException();   // an error here: GitHub Pages answers instead
     const r = await serve(req, env), url = new URL(req.url);
     if (!(env.PREVIEW && url.hostname === env.PREVIEW)) return r;
     const h = new Headers(r.headers); h.set('x-robots-tag', 'noindex, nofollow');   // the private preview and standby copy is never indexed
@@ -66,7 +67,8 @@ async function serve(req, env) {
       if (!preview && k.endsWith('.html') && o.size < 4096 && !req.headers.has('range')) {
         const full = 'body' in o && o.body ? o : await env.SITE.get(k);   // a conditional hit has no body: read it anyway
         const bytes = new Uint8Array(await full.arrayBuffer()), to = forwardTarget(new TextDecoder().decode(bytes));
-        if (to) return new Response(null, { status: 301, headers: { location: new URL(to, `https://${host}/${path}`).href, 'cache-control': 'public, max-age=600' } });
+        // A forward to another site (mtgtribe.com/group to WhatsApp, /JetUpZoom to Zoom) stays a page: it carries MTG's own link preview.
+        if (to && new URL(to, `https://${host}/${path}`).hostname === host) return new Response(null, { status: 301, headers: { location: new URL(to, `https://${host}/${path}`).href, 'cache-control': 'public, max-age=600' } });
         if (!('body' in o) || !o.body) return reply(o, k, req);         // not a forward page: 304 as before
         return reply({ httpEtag: full.httpEtag, uploaded: full.uploaded, size: bytes.length, body: bytes }, k, req);
       }

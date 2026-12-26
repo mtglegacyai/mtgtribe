@@ -682,6 +682,9 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   (effective 24 Sep 2026) list multi-level marketing as not allowed, require the commercial content disclosure, and say that when someone dodges
   enforcement "we may ban all of their accounts, including associated accounts". So @musathegiant stays clear of it.
   **Paid ads:** check each platform's own current policy before making any (Meta, OpenAI and Telegram all restrict financial or crypto ads).
+- **The hero's headline (MTG, 26 Dec 2026: the old one was "not compelling enough"; "I like the 3rd version more", his own story, then "Put number 4 live"):**
+  "Anyone Can Share A Link. I Put In My Own $1,000." (`HERO` in build.py). The client copies keep "Same Event. Two Prices. Parity Finds The Gap." (`HERO_COPY`; it is his story, not
+  theirs). A headline here never carries his daily earnings or any rate. Keep the description to three short lines on a phone, so the gold Join button stays on the first screen.
 - **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,

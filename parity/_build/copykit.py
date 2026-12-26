@@ -85,6 +85,7 @@ def base(mod=None):
         s = mod.page(readable=True)                                       # the scripts as written: strip_notes() takes the notes out, builders can read the rest
     finally:
         mod.VIDEOS.clear(); mod.VIDEOS.update(keep)
+    s = sub(s, mod.hero_words(mod.HERO), mod.hero_words(mod.HERO_COPY), 1)      # "I Put In My Own $1,000" is MTG's own story: a copy keeps the neutral headline
     s = rsub(s, r'<script type="application/ld\+json">.*?</script>\n?', '', flags=re.S)
     s = rsub(s, r'<a class="vall".*?</a>', '', 1)                       # the video dashboard is MTG's own too
     s = rsub(s, r'<a class="da ap".*?</a>', '', 1)                      # and so is the app (mtgtribe.com/parity/app/, 24 Dec 2026)

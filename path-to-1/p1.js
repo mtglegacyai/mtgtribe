@@ -1,4 +1,4 @@
-/* Path to $1 Radar (mtgtribe.com/path-to-1). Research facts: 13 to 14 Dec 2026 (fixed supply coins, full check 13 to 14 Dec 2026). Canton Coin added 18 Dec 2026 at MTG's request: it has no max supply, so its card says so. HandlPay (HANDL) added 19 Dec 2026 at MTG's request (fixed 1 billion supply, very small). Live prices: CoinGecko public API, read in the visitor's browser every 60 seconds.
+/* Path to $1 Radar (mtgtribe.com/path-to-1). Research facts: 13 to 14 Dec 2026 (fixed supply coins, full check 13 to 14 Dec 2026). Canton Coin added 18 Dec 2026 at MTG's request: it has no max supply, so its card says so. HandlPay (HANDL) added 19 Dec 2026 at MTG's request (fixed 1 billion supply, very small). Ethena (ENA) moved from Ruled out to the main list 26 Dec 2026 at MTG's request: TGE before the April 2024 halving and above 10 cents, so its card says so. Live prices: CoinGecko public API, read in the visitor's browser every 60 seconds.
    If CoinGecko cannot be reached, the page shows the dated research snapshot below and says so. */
 'use strict';
 const CG = 'https://api.coingecko.com/api/v3';
@@ -70,8 +70,14 @@ const PICKS = [
    warn: 'High risk: the smallest market cap on this list, about $1 million, so the price can swing hard.',
    snap: { p: 0.00195, circ: 695.1e6, sup: 1e9, ath: 0.01164, atl: 0.0002929, rank: 2487 },
    lift: ['Send dollar coins to a WhatsApp number, email or social media name, with no wallet address needed', 'HANDL pays the app\'s fees and unlocks premium features, and the app works with the Canton Network for private payments', 'Fixed max supply of 1 billion HANDL, about 70% already circulating, and HANDL is burned on app payments'],
-   hold: ['Tiny market cap, about $1 million, and about 43 million HANDL (6.2% of circulating supply) unlock on 25 Dec 2026', 'More than 80% below its June 2026 peak of about 1.2 cents', 'At $1 its FDV would be $1 billion, hundreds of times today\'s price'],
+   hold: ['Tiny market cap, about $1 million, and about 38 million HANDL (about 5.5% of circulating supply) unlock on 25 Jan 2027', 'More than 80% below its June 2026 peak of about 1.2 cents', 'At $1 its FDV would be $1 billion, hundreds of times today\'s price'],
    cg: 'https://www.coingecko.com/en/coins/handlpay' },
+ { id: 'ethena', sym: 'ENA', name: 'Ethena', pin: 15, tag: 'Synthetic dollar USDe, which earns yield from crypto funding rates (TGE Apr 2024)', cap: 'max',
+   warn: 'Breaks two of this page\'s rules: its TGE was on 2 Apr 2024, before the April 2024 halving, and the price is above 10 cents. On the list at MTG\'s request.',
+   snap: { p: 0.129, circ: 13.594e9, sup: 15e9, ath: 1.52, atl: 0.07023, rank: 44 },
+   lift: ['Runs USDe, a synthetic dollar with about $5 billion in circulation, one of the biggest dollar coins outside the classic stablecoins', 'Holders passed the fee switch vote in Sep 2026: Foundation revenue funds ENA buybacks once USDe supply averages $7.5 billion over 14 days', 'Fixed max supply of 15 billion ENA, about 91% already circulating, and listed on Binance, OKX, Bybit and Kraken'],
+   hold: ['TGE 2 Apr 2024, before the April 2024 halving, so the 2028 halving will not be its first', 'USDe supply fell from about $15 billion at its 2025 peak to about $5 billion in Dec 2026, so the buybacks are not running yet', 'At $1 its FDV would be $15 billion, and it is more than 90% below its ATH of $1.52'],
+   cg: 'https://www.coingecko.com/en/coins/ethena' },
  { id: 'space-and-time', sym: 'SXT', name: 'Space and Time', pin: 2, tag: 'Proven data and database answers, backed by Microsoft (launched May 2025)', cap: 'max',
    warn: 'Little unlock pressure left, but it needs one of the biggest jumps on this list.',
    snap: { p: 0.007022, circ: 4.647e9, sup: 5e9, ath: 0.1621, atl: 0.005788, rank: 493 },
@@ -104,7 +110,6 @@ const OUT = [
  { id: 'monad', sym: 'MON', name: 'Monad', why: 'No max supply, about 102 billion total supply, and a big app on its chain is shutting down', snap: { p: 0.00626, sup: 102e9 } },
  { id: 'huma-finance', sym: 'HUMA', name: 'Huma Finance', why: 'Only about 1.7 billion of the 10 billion max supply circulates, so heavy unlocks are still to come', snap: { p: 0.005, sup: 10e9 } },
  { id: 'aethir', sym: 'ATH', name: 'Aethir', why: '42 billion max supply, so $1 would mean a $42 billion FDV. Its ticker ATH is its name, not an all-time high', snap: { p: 0.002629, sup: 42e9 } },
- { id: 'ethena', sym: 'ENA', name: 'Ethena', why: 'TGE 2 Apr 2024, before the April 2024 halving, and already above 10 cents', snap: { p: 0.12, sup: 15e9 } },
 { id: 'edel', sym: 'EDEL', name: 'Edel Finance', why: 'Two security incidents in 2026 (a $403K lending exploit in Jun, about $300K of EDEL stolen in Nov), no finished audits, and its Canton token EDELx has no published max supply', snap: { p: 0.006869, sup: 1e9 } },
  { id: 'rain', sym: 'RAIN', name: 'Rain', why: '1.15 trillion max supply', snap: { p: 0.001831, sup: 1.15e12 } },
  { id: 'linea', sym: 'LINEA', name: 'Linea', why: '72 billion max supply', snap: { p: 0.001689, sup: 72e9 } }
@@ -122,10 +127,12 @@ const DATES = [
  { d: '2026-12-19', sym: 'CC', t: 'Canton upgrade: post-quantum signing goes live', s: 'Canton\'s main network adds signing that is built to resist future quantum computers. A network upgrade, not an unlock.' },
  { d: '2027-03-20', sym: 'LISTA', t: 'Lista DAO unlock: about 25 to 33 million LISTA', s: 'Trackers disagree: Tokenomist shows 33.4 million (about 7.8% of circulating supply) on 20 Mar, DefiLlama about 24.7 million on 21 Mar. Investors, advisors, team and the DAO treasury.' },
  { d: '2026-12-25', sym: 'HANDL', t: 'HandlPay unlock: about 43 million HANDL', s: 'About 6.2% of circulating supply, for the community and private investors. Big for a small market cap.' },
+ { d: '2027-01-25', sym: 'HANDL', t: 'HandlPay unlock: about 38 million HANDL', s: 'About 5.5% of circulating supply, for the community. Tokenomics.com and CryptoRank agree on the date and amount. Big for a small market cap.' },
  { d: '2026-12-26', sym: 'WAL', t: 'Walrus unlock: about 32.7 million WAL', s: 'About 1.2% of circulating supply, for the community reserve, subsidies and Mysten Labs. WAL unlocks every month until 2033.' },
  { d: '2026-12-28', sym: 'SIGN', t: 'Sign unlock: about 50 million SIGN', s: 'About 1.8% of circulating supply, for community incentives. Small.' },
  { d: '2026-12-29', sym: 'FF', t: 'Falcon Finance unlock: about 209 million FF', s: 'About 5.6% of circulating supply. Unlocks often bring sell pressure, and FF unlocks every month.' },
  { d: '2026-12-30', sym: 'KMNO', t: 'Kamino unlock: about 229 million KMNO', s: 'About 3.7% of circulating supply. KMNO unlocks every month until about Apr 2027.' },
+ { d: '2027-01-02', sym: 'ENA', t: 'Ethena unlock: about 40.6 million ENA', s: 'About 0.3% of circulating supply, for the Ethena Foundation. Small, because about 91% of the max supply is already circulating.' },
  { d: '2027-01-07', sym: 'KGEN', t: 'KGeN unlock: about 4.6 million KGEN', s: 'About 1.7% of circulating supply. Small, but team and investor tokens now unlock every month.' },
  { d: '2027-01-08', sym: 'SXT', t: 'Space and Time unlock: about 82 million SXT', s: 'About 1.8% of circulating supply. Small, because most of the max supply is already circulating.' },
  { d: '2027-01-08', sym: 'CC', t: 'Canton Coin ETF: REX-Osprey filing date', s: 'The date REX-Osprey set for its Canton Coin ETF filing to take effect. It has moved before and can move again.' },
@@ -188,7 +195,7 @@ function spark(arr) {
 }
 function day(iso) { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Africa/Johannesburg' }); }
 function far(p, ref) { const v = (p / ref - 1) * 100; if (v < 0 && Math.abs(v) >= 99.5) return 'over 99%'; return Math.abs(v) >= 100 ? Math.round(Math.abs(v)).toLocaleString('en-US') + '%' : Math.abs(v).toFixed(0) + '%'; }
-const PILL = { yes: ['Yes', 'y'], no: ['No', 'n'], proposed: ['Proposed', 'p'], paused: ['Paused', 'p'], 'one-off': ['One-off', 'p'], unknown: ['Unclear', 'n'] };
+const PILL = { yes: ['Yes', 'y'], no: ['No', 'n'], proposed: ['Proposed', 'p'], approved: ['Approved', 'p'], paused: ['Paused', 'p'], 'one-off': ['One-off', 'p'], unknown: ['Unclear', 'n'] };
 function pill(x) { const k = PILL[x && x.status] || PILL.unknown; return `<span class="pill ${k[1]}">${k[0]}</span> ${esc(x ? x.note : '')}`; }
 function host(u) { try { return new URL(u).hostname.replace(/^www\./, '').replace(/^app\./, ''); } catch (e) { return 'source'; } }
 function extLines(c) {
@@ -340,7 +347,7 @@ if ('IntersectionObserver' in window) {
  document.querySelectorAll('main > section').forEach((s) => io.observe(s));
 }
 
-fetch('/path-to-1/tokenomics.json?v=7', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
+fetch('/path-to-1/tokenomics.json?v=9', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
  if (j && j.coins) { j.coins.forEach((x) => { TOK[x.sym] = x; }); TOKD = j.updated || ''; render(); }
 }).catch(() => { /* page works without the tokenomics file */ });
 render();

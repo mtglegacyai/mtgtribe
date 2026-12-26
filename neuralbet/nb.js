@@ -34,6 +34,8 @@
   /* progress: a stop counts once you reach its end */
   var KEY = 'nb-pages', ORDER = (d.body.dataset.order || '').split(' '), here = d.body.dataset.stop, done = store.get(KEY, []);
   if (here) seen($('.next'), function (on) { if (on && done.indexOf(here) < 0) { done.push(here); store.set(KEY, done); } });
+  /* the floating Up and Down step aside while the end of the page (its button and the back and forth bar) passes behind them */
+  seen($('.next'), function (on) { d.documentElement.classList.toggle('ud-end', on); }, { rootMargin: -Math.max(0, w.innerHeight - 190) + 'px 0px -60px 0px' });
   $$('.line li').forEach(function (li) { if (done.indexOf(li.dataset.s) > -1) li.classList.add('seen'); });
   var grid = $('#tiles');
   if (grid) {

@@ -1,6 +1,6 @@
 {
  "page": "https://mtgtribe.com/path-to-1/",
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "about": "Stored tokenomics for every coin on the Path to $1 Radar, both the picks and the Ruled out list. Prices on the page are live from CoinGecko; the values here change only when MTG approves an update. max_supply null means no max supply (unlimited supply). Prices in USD.",
  "fields_to_watch": [
   "ath",
@@ -429,21 +429,22 @@
     "status": "yes",
     "note": "Per the lightpaper, HANDL is burned on payments sent to social usernames, phone numbers and emails"
    },
-   "vesting": "About 77% unlocked. Team: 12 month cliff, then linear to Mar 2028. Marketing and ecosystem linear to Mar 2027",
+   "vesting": "About 82% unlocked (CryptoRank, Dec 2026). Team: 12 month cliff, then linear to Mar 2028. Marketing and ecosystem linear to Mar 2027",
    "next_unlock": {
-    "date": "2026-12-25",
-    "amount": 43355113,
-    "pct_circ": 6.2,
-    "who": "Community and private investors"
+    "date": "2027-01-25",
+    "amount": 38390290,
+    "pct_circ": 5.5,
+    "who": "Community (Tokenomics.com). CryptoRank shows the same date and about 38.4 million, 3.84% of max supply"
    },
    "ath": 0.01164,
    "ath_date": "2026-06-29",
    "atl": 0.0002929,
    "atl_date": "2026-06-06",
-   "checked": "2026-12-19",
+   "checked": "2026-12-26",
    "sources": [
     "https://www.coingecko.com/en/coins/handlpay",
     "https://handlpay.gitbook.io/handl-lightpaper/usdhandl-token",
+    "https://app.tokenomics.com/tokenomics/handl-prev-transfermole/unlocks",
     "https://cryptorank.io/price/transfermole/vesting"
    ]
   },
@@ -505,19 +506,19 @@
    },
    "vesting": "Investor unlocks finished in 2026. Core contributors still unlock monthly into 2027",
    "next_unlock": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "amount": 83330000,
     "pct_circ": 0.9,
-    "who": "Core contributors"
+    "who": "Core contributors (Tokenomist). DefiLlama lists 23:29 UTC on 29 Dec, which is 30 Dec in South Africa"
    },
    "ath": 0.2782,
    "ath_date": "2024-04-30",
    "atl": 0.00202,
    "atl_date": "2026-12-05",
-   "checked": "2026-12-19",
+   "checked": "2026-12-26",
    "sources": [
     "https://www.coingecko.com/en/coins/renzo",
-    "https://tokenomist.ai/renzo",
+    "https://tokenomist.ai/renzo/unlock-events",
     "https://defillama.com/unlocks/renzo"
    ]
   },
@@ -756,20 +757,21 @@
    },
    "vesting": "Team and investors unlock monthly after the 25 Sep 2026 cliff until 25 Sep 2028. Ecosystem monthly to Sep 2028",
    "next_unlock": {
-    "date": "2026-12-25",
+    "date": "2027-01-25",
     "amount": 227780000,
-    "pct_circ": 4.57,
-    "who": "Ecosystem 88.9 million, investors 69.4 million, team 69.4 million"
+    "pct_circ": 4.37,
+    "who": "Ecosystem, investors and team (Tokenomist). DefiLlama counts only the 88.9 million ecosystem part, listed at 23:44 UTC on 24 Jan, which is 25 Jan in South Africa"
    },
    "ath": 1.68,
    "ath_date": "2025-09-27",
    "atl": 0.0219,
    "atl_date": "2026-12-11",
-   "checked": "2026-12-19",
+   "checked": "2026-12-26",
    "sources": [
     "https://www.coingecko.com/en/coins/plasma",
     "https://www.plasma.org/docs/get-started/xpl/tokenomics",
-    "https://www.tokenomist.ai/plasma"
+    "https://tokenomist.ai/plasma/unlock-events",
+    "https://defillama.com/unlocks/plasma"
    ]
   },
   {
@@ -1380,7 +1382,7 @@
    "sym": "ENA",
    "name": "Ethena",
    "coingecko_id": "ethena",
-   "list": "ruled_out",
+   "list": "pick",
    "max_supply": 15000000000,
    "total_supply": 15000000000,
    "circulating_supply": 13594000000,
@@ -1388,14 +1390,14 @@
    "tge": "2024-04-02",
    "inflation": "None: fixed 15 billion max supply. New supply comes only from team, foundation and ecosystem unlocks",
    "buyback": {
-    "status": "proposed",
-    "note": "Fee switch: 95% of Foundation net revenue to ENA buybacks once USDe supply hits $7.5 billion. Not live yet"
+    "status": "approved",
+    "note": "Fee switch vote passed Sep 2026: Foundation revenue funds ENA buybacks once USDe supply averages $7.5 billion over 14 days. Not running yet: USDe supply was about $5.0 billion on 26 Dec 2026"
    },
    "burn": {
     "status": "no",
     "note": "No ENA burned"
    },
-   "vesting": "Investor tokens fully unlocked 5 Oct 2026. Core contributors, foundation and ecosystem unlock monthly into 2028",
+   "vesting": "Investor unlocks ended 5 Oct 2026, after the Foundation bought out large early investors who had sold. Core contributors, foundation and ecosystem unlock monthly into 2028",
    "next_unlock": {
     "date": "2027-01-02",
     "amount": 40630000,
@@ -1406,10 +1408,12 @@
    "ath_date": "2024-04-11",
    "atl": 0.0702,
    "atl_date": "2026-06-30",
-   "checked": "2026-12-19",
+   "checked": "2026-12-26",
    "sources": [
     "https://www.coingecko.com/en/coins/ethena",
-    "https://tokenomist.ai/ethena"
+    "https://tokenomist.ai/ethena/unlock-events",
+    "https://gov.ethenafoundation.com/t/ethena-s-july-september-2026-governance-update/857",
+    "https://defillama.com/stablecoin/ethena-usde"
    ]
   },
   {

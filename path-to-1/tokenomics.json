@@ -1382,7 +1382,7 @@
    "sym": "ENA",
    "name": "Ethena",
    "coingecko_id": "ethena",
-   "list": "ruled_out",
+   "list": "pick",
    "max_supply": 15000000000,
    "total_supply": 15000000000,
    "circulating_supply": 13594000000,
@@ -1397,7 +1397,7 @@
     "status": "no",
     "note": "No ENA burned"
    },
-   "vesting": "Investor tokens fully unlocked 5 Oct 2026. Core contributors, foundation and ecosystem unlock monthly into 2028",
+   "vesting": "Investor unlocks ended 5 Oct 2026, after the Foundation bought out large early investors who had sold. Core contributors, foundation and ecosystem unlock monthly into 2028",
    "next_unlock": {
     "date": "2027-01-02",
     "amount": 40630000,
@@ -1411,7 +1411,7 @@
    "checked": "2026-12-26",
    "sources": [
     "https://www.coingecko.com/en/coins/ethena",
-    "https://tokenomist.ai/ethena",
+    "https://tokenomist.ai/ethena/unlock-events",
     "https://gov.ethenafoundation.com/t/ethena-s-july-september-2026-governance-update/857",
     "https://defillama.com/stablecoin/ethena-usde"
    ]

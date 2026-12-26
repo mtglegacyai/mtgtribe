@@ -848,17 +848,19 @@ links, canonical kept on mtgtribe.com, no sitemap entry; it is in its dashboard 
 llms.txt. So change the radar here only. Private preview of any musathegiant.com change: `python3 tools/cf-site/musathegiant_preview.py`
 (https://preview.musathegiant.com, changed files over the live site, never indexed).
 
-## Prediction Markets, Made Simple, mtgtribe.com/prediction-markets (MTG, 26 Dec 2026: "Build that guide")
+## The Neural Bet guide, mtgtribe.com/neuralbet (MTG, 26 Dec 2026)
 
-**Private preview only until MTG says publish.** An education guide with its own design: a small landing page, the dashboard (a bus route with 6 stops), the
-simulator with every fee, and Quick Answers. No sign-up link to any exchange, bot or programme.
-**"What Is Neural Bet?"** (MTG, the same day: "Add the 'What Is Neural Bet?' facts page") is a facts page at /what-is-neural-bet/, linked from the landing page, the
-dashboard, the menu and Quick Answers: `_build/neural.py`, only from Neural Bet's own guide, terms (version 7) and website, each fact with its place, in our words. Its referral
-link, logo and pictures are never on it (`build.py` stops on the link) until there is outside proof: its trading wallet, an audit, a licence. When its documents change, update `NB`, `TERMS` and `ANSW`. One picture runs through all of it: the 7:00 bus, a YES stall and a NO stall, two clocks, the sold out stall, the
-runner. One signature visual: the dollar bar (YES + NO + both fees against $1.00).
-- Built by `python3 prediction-markets/_build/build.py` (all words, FAQ, structured data); drawings `_build/art.py` and `scenes.py`; previews `_build/og.py`; `pm.css`, `pm.js`.
-- Facts age: Polymarket's rates and Kalshi's 0.07 are in `TOPICS` and stop 4 (sources in `SRC`, checked on `ASOF`). Our own price check is `_build/watch.json`, made by
-  `_build/watch.py` from a recording of both order books; it is dated on the page, never shown as live.
+MTG: "My neuralbet website must be at mtgtribe.com/neuralbet this website is about neuralbet, not primarily about prediction markets." **Private preview only until MTG says
+publish** (preview.mtgtribe.com/neuralbet/). It replaced the "Prediction Markets, Made Simple" preview of the same day; those lessons are now three small basics pages.
+- Tiny landing page, then the dashboard with every page: ten Neural Bet pages (what it is, how it works, the app, where the money goes, deposits and withdrawals, the split,
+  results, risks, terms, is it legit), the simulator (its own example, both exchanges' fees, its 50% share), Quick Answers, three basics.
+- **No referral link and no join button for Neural Bet** until there is proof from outside: the wallet it trades from, an audit, a licence (`build.py` stops on the link). The footer
+  says MTG has an affiliate account and that this is not its official website. Its terms (article 18) forbid using its logo, pictures, videos or founders' names without written
+  permission: our own robot and drawings instead, no screenshots.
+- Facts only from its own guide, terms (version 7), risk disclosure and website, each with its place, in our words: `NB`, `TERMS`, `ANSW` and the pages in `_build/neural.py`. No total
+  return, no forecast, no accusation: what is unproven is called unproven.
+- Built by `python3 neuralbet/_build/build.py`, then `_build/og.py` (previews `assets/og/neuralbet-*.jpg`). Drawings `_build/art.py`, `scenes.py`; look and script `nb.css`, `nb.js`. Exchange fees
+  and dates: `TOPICS`, `SRC`, `ASOF` in build.py. The measured gaps are ours: `_build/watch.json`, made by `watch.py` from a recording of both order books, dated on the page.
 - At publish: `sitemap-home.xml`, `llms.txt`, the dashboard's Tools menu, musathegiant.com's `TOOLS` and dashboard line, the standby sync, IndexNow.
 
 ## Quantum Resistant Coins Radar follows Path to $1 (MTG, 22 Dec 2026)

@@ -70,7 +70,7 @@ const PICKS = [
    warn: 'High risk: the smallest market cap on this list, about $1 million, so the price can swing hard.',
    snap: { p: 0.00195, circ: 695.1e6, sup: 1e9, ath: 0.01164, atl: 0.0002929, rank: 2487 },
    lift: ['Send dollar coins to a WhatsApp number, email or social media name, with no wallet address needed', 'HANDL pays the app\'s fees and unlocks premium features, and the app works with the Canton Network for private payments', 'Fixed max supply of 1 billion HANDL, about 70% already circulating, and HANDL is burned on app payments'],
-   hold: ['Tiny market cap, about $1 million, and about 43 million HANDL (6.2% of circulating supply) unlock on 25 Dec 2026', 'More than 80% below its June 2026 peak of about 1.2 cents', 'At $1 its FDV would be $1 billion, hundreds of times today\'s price'],
+   hold: ['Tiny market cap, about $1 million, and about 38 million HANDL (about 5.5% of circulating supply) unlock on 25 Jan 2027', 'More than 80% below its June 2026 peak of about 1.2 cents', 'At $1 its FDV would be $1 billion, hundreds of times today\'s price'],
    cg: 'https://www.coingecko.com/en/coins/handlpay' },
  { id: 'space-and-time', sym: 'SXT', name: 'Space and Time', pin: 2, tag: 'Proven data and database answers, backed by Microsoft (launched May 2025)', cap: 'max',
    warn: 'Little unlock pressure left, but it needs one of the biggest jumps on this list.',
@@ -122,6 +122,7 @@ const DATES = [
  { d: '2026-12-19', sym: 'CC', t: 'Canton upgrade: post-quantum signing goes live', s: 'Canton\'s main network adds signing that is built to resist future quantum computers. A network upgrade, not an unlock.' },
  { d: '2027-03-20', sym: 'LISTA', t: 'Lista DAO unlock: about 25 to 33 million LISTA', s: 'Trackers disagree: Tokenomist shows 33.4 million (about 7.8% of circulating supply) on 20 Mar, DefiLlama about 24.7 million on 21 Mar. Investors, advisors, team and the DAO treasury.' },
  { d: '2026-12-25', sym: 'HANDL', t: 'HandlPay unlock: about 43 million HANDL', s: 'About 6.2% of circulating supply, for the community and private investors. Big for a small market cap.' },
+ { d: '2027-01-25', sym: 'HANDL', t: 'HandlPay unlock: about 38 million HANDL', s: 'About 5.5% of circulating supply, for the community. Tokenomics.com and CryptoRank agree on the date and amount. Big for a small market cap.' },
  { d: '2026-12-26', sym: 'WAL', t: 'Walrus unlock: about 32.7 million WAL', s: 'About 1.2% of circulating supply, for the community reserve, subsidies and Mysten Labs. WAL unlocks every month until 2033.' },
  { d: '2026-12-28', sym: 'SIGN', t: 'Sign unlock: about 50 million SIGN', s: 'About 1.8% of circulating supply, for community incentives. Small.' },
  { d: '2026-12-29', sym: 'FF', t: 'Falcon Finance unlock: about 209 million FF', s: 'About 5.6% of circulating supply. Unlocks often bring sell pressure, and FF unlocks every month.' },
@@ -188,7 +189,7 @@ function spark(arr) {
 }
 function day(iso) { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Africa/Johannesburg' }); }
 function far(p, ref) { const v = (p / ref - 1) * 100; if (v < 0 && Math.abs(v) >= 99.5) return 'over 99%'; return Math.abs(v) >= 100 ? Math.round(Math.abs(v)).toLocaleString('en-US') + '%' : Math.abs(v).toFixed(0) + '%'; }
-const PILL = { yes: ['Yes', 'y'], no: ['No', 'n'], proposed: ['Proposed', 'p'], paused: ['Paused', 'p'], 'one-off': ['One-off', 'p'], unknown: ['Unclear', 'n'] };
+const PILL = { yes: ['Yes', 'y'], no: ['No', 'n'], proposed: ['Proposed', 'p'], approved: ['Approved', 'p'], paused: ['Paused', 'p'], 'one-off': ['One-off', 'p'], unknown: ['Unclear', 'n'] };
 function pill(x) { const k = PILL[x && x.status] || PILL.unknown; return `<span class="pill ${k[1]}">${k[0]}</span> ${esc(x ? x.note : '')}`; }
 function host(u) { try { return new URL(u).hostname.replace(/^www\./, '').replace(/^app\./, ''); } catch (e) { return 'source'; } }
 function extLines(c) {
@@ -340,7 +341,7 @@ if ('IntersectionObserver' in window) {
  document.querySelectorAll('main > section').forEach((s) => io.observe(s));
 }
 
-fetch('/path-to-1/tokenomics.json?v=7', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
+fetch('/path-to-1/tokenomics.json?v=8', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
  if (j && j.coins) { j.coins.forEach((x) => { TOK[x.sym] = x; }); TOKD = j.updated || ''; render(); }
 }).catch(() => { /* page works without the tokenomics file */ });
 render();

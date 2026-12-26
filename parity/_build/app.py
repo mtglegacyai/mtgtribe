@@ -306,7 +306,7 @@ def page(B, W):
 <script src="{a('/assets/tribe/mtg-player.js')}" defer></script>
 <script>{sky}</script>
 <script src="{a('/assets/video-return.js')}" defer></script>
-<script src="/assets/updown.js?v=1" defer></script>
+<script src="{a('/assets/updown.js')}" defer></script>
 <script>{ud}</script>
 </body>
 </html>

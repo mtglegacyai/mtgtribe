@@ -1,0 +1,100 @@
+"""The scenes of each stop, built from art.py. Every moving part has a class the page's script or styles move."""
+from art import *
+
+def two_ticket_stall(x, y):
+    """One exchange sells both tickets: a wider stall with a gold awning."""
+    w = 230; L = x - w / 2; n = 9; sw = (w + 18) / n
+    o = [f'<rect x="{L+6}" y="{y-158}" width="6" height="158" fill="#5a4630"/><rect x="{L+w-12}" y="{y-158}" width="6" height="158" fill="#5a4630"/><rect x="{L+12}" y="{y-134}" width="{w-24}" height="86" fill="#0c1613"/><rect x="{L+12}" y="{y-134}" width="{w-24}" height="86" fill="{GOLD}" opacity=".13"/>']
+    o.append(person(x - 30, y - 34, 1, 'doek', '#7a4a86', acc=GOLD, s=.95, wave=True))
+    o.append(f'<rect x="{L}" y="{y-56}" width="{w}" height="10" rx="3" fill="#8a6a45"/><rect x="{L+5}" y="{y-47}" width="{w-10}" height="47" fill="#5f4830"/>' + ''.join(f'<path d="M{L+5+i*(w-10)/8:.1f},{y-47} v47" stroke="#4c3925" stroke-width="2"/>' for i in range(1, 8)))
+    o.append(''.join(f'<path d="M{L-9+i*sw:.1f},{y-168} h{sw:.2f} v25 a{sw/2:.2f},{sw/2:.2f} 0 0 1 -{sw:.2f},0z" fill="{GOLD if i%2==0 else CREAM}"/>' for i in range(n)) + f'<rect x="{L-9}" y="{y-172}" width="{w+18}" height="6" rx="3" fill="#c98a22"/>')
+    o.append(ticket(x - 104, y - 50, 'YES', '48¢', cls='pick-y') + ticket(x + 12, y - 50, 'NO', '53¢', cls='pick-n'))
+    return '<g class="stall">' + ''.join(o) + '</g>'
+
+def s1():
+    W, H, g = 1100, 380, 350
+    b = backdrop(W, H, g, 640) + tree(120, g - 18, 1.2) + tree(985, g - 18, 1.3) + tree(870, g - 20, 1)
+    b += '<g class="busrun">' + bus(560, g - 40) + '</g>' + stop(705, g - 4)
+    b += two_ticket_stall(430, g)
+    b += person(270, g + 7, 0, 'afro', '#d08a3a', hold='phone', cls='idle', d=.2)
+    b += person(610, g + 8, 4, 'short', '#b8503a', hold='bag', acc='#1f9fae', cls='idle', d=.5) + person(655, g + 13, 5, 'bun', '#2f6f68', cls='idle', d=.8) + person(760, g + 9, 2, 'grey', '#5a6a86', flip=True, cls='idle', d=.1)
+    b += f'<g class="stamp" transform="translate(560,92)"><rect x="-128" y="-32" width="256" height="58" rx="12" fill="#0b1512" opacity=".82"/><text class="stamp-t" y="8" text-anchor="middle" fill="{CREAM}">7:00</text></g>'
+    return svg(W, H, b, 'scene sc1', 'One stall at the bus stop sells both tickets: YES for 48 cents and NO for 53 cents. The bus is on its way.')
+
+def s3():
+    W, H, g = 1100, 380, 350
+    b = backdrop(W, H, g, 550) + tree(80, g - 18, 1.2) + tree(1020, g - 18, 1.3)
+    b += '<g class="busrun">' + bus(400, g - 40) + '</g>' + stop(550, g - 4)
+    b += stall(352, g, 'YES', '48¢', person(352, g - 30, 1, 'doek', '#7a4a86', acc=NO, s=.92)).replace('class="stall"', 'class="stall st-y"')
+    b += stall(748, g, 'NO', '49¢', person(748, g - 30, 3, 'cap', '#3f6f4d', acc=YES, flip=True, s=.92)).replace('class="stall"', 'class="stall st-n"')
+    b += '<g class="walker">' + person(0, g + 10, 0, 'afro', '#d08a3a', hold='both', cls='walk', s=1.12) + '</g>'
+    b += person(640, g + 8, 4, 'short', '#b8503a', hold='bag', acc=GOLD, flip=True, cls='idle', d=.5) + person(195, g + 7, 5, 'bun', '#2f6f68', hold='phone', cls='idle', d=.3) + person(905, g + 8, 2, 'grey', '#5a6a86', flip=True, cls='idle', d=.1)
+    return svg(W, H, b, 'scene sc3', 'Two stalls at the same bus stop. A shopper buys YES at the first stall, walks across, and buys NO at the second.')
+
+def s4():
+    """The till slip."""
+    W, H, g = 1100, 330, 300
+    b = backdrop(W, H, g, 550, .8)
+    b += stall(372, g, 'YES', '48¢', person(372, g - 30, 1, 'doek', '#7a4a86', acc=NO, s=.92, wave=True)) + stall(728, g, 'NO', '49¢', person(728, g - 30, 3, 'cap', '#3f6f4d', acc=YES, flip=True, s=.92))
+    def slip(x, y, t, a, cls):
+        z = ''.join(f'l5,{6 if i%2==0 else -6} ' for i in range(26))
+        return (f'<g transform="translate({x},{y})"><g class="slip {cls}"><path d="M0,0 h130 v112 {z.replace("l5","l-5")}z" fill="{CREAM}"/><text x="65" y="24" text-anchor="middle" class="sl-h" fill="{INK}">{t}</text>'
+                f'<path d="M14,36 h102" stroke="#bfae88" stroke-width="1.4" stroke-dasharray="3 3"/><text x="14" y="57" class="sl-r" fill="{INK}">100 tickets</text><text x="14" y="80" class="sl-r" fill="{INK}">Handling fee</text><rect x="10" y="88" width="110" height="20" rx="4" fill="{FEE}"/><text x="65" y="103" text-anchor="middle" class="sl-a" fill="#08120f">{a}</text></g></g>')
+    b += slip(415, 22, 'KALSHI', '$1.75', 'sa') + slip(555, 22, 'POLYMARKET', '$1.25', 'sb')
+    b += person(502, g + 12, 0, 'afro', '#d08a3a', hold='yes', cls='idle', d=.1) + person(598, g + 12, 4, 'bun', '#2f6f68', hold='no', flip=True, cls='idle', d=.4)
+    return svg(W, H, b, 'scene sc4', 'Each stall hands over a till slip with its handling fee: $1.75 on Kalshi and $1.25 on Polymarket for 100 tickets.')
+
+def frame(body, cls, title): return svg(640, 300, body, 'scene scf ' + cls, title, 'xMidYMax slice')
+def w1():
+    g = 274; b = backdrop(640, 300, g, 320, .9) + bus(170, g - 40)
+    b += f'<g><rect x="96" y="60" width="6" height="{g-60}" rx="3" fill="#6d7d74"/>' + clock(99, 74, 36, 7, 2) + f'</g><g><rect x="538" y="60" width="6" height="{g-60}" rx="3" fill="#6d7d74"/>' + clock(541, 74, 36, 7, 0) + '</g>'
+    b += f'<g class="cap"><rect x="42" y="124" width="114" height="28" rx="8" fill="{YES}"/><text x="99" y="143" text-anchor="middle" class="sc-c" fill="#08120f">Says: late</text><rect x="478" y="124" width="126" height="28" rx="8" fill="{NO}"/><text x="541" y="143" text-anchor="middle" class="sc-c" fill="#08120f">Says: on time</text></g>'
+    b += person(262, g + 10, 0, 'afro', '#d08a3a', hold='both', cls='idle', d=.1, s=1.1) + person(390, g + 8, 4, 'short', '#b8503a', flip=True, hold='phone', cls='idle', d=.4)
+    return frame(b, 'f1', 'The bus arrives. One stall reads a clock that says late, the other reads a clock that says on time.')
+def w2():
+    g = 274; b = backdrop(640, 300, g, 320, .9) + stall(150, g, 'YES', '48¢', person(150, g - 30, 1, 'doek', '#7a4a86', acc=NO, s=.92)) + stall(490, g, 'NO', '49¢', shut=True)
+    b += f'<g transform="translate(490,{g-88}) rotate(-6)"><rect x="-58" y="-17" width="116" height="34" rx="5" fill="{CREAM}"/><text y="7" text-anchor="middle" class="sc-c" fill="{INK}">SOLD OUT</text></g>'
+    b += person(330, g + 10, 0, 'afro', '#d08a3a', hold='yes', cls='idle', d=.1, s=1.12) + person(585, g + 6, 5, 'bun', '#2f6f68', hold='no', cls='walk', d=.2) + person(612, g + 12, 4, 'cap', '#5a6a86', acc=GOLD, hold='no', cls='walk', d=.5)
+    return frame(b, 'f2', 'The shopper holds a YES ticket, but the NO stall has just sold out.')
+def w3():
+    g = 274; b = backdrop(640, 300, g, 320, .9) + '<g class="busrun in">' + bus(170, g - 40) + '</g>' + stall(110, g, 'YES', '48¢', person(110, g - 30, 1, 'doek', '#7a4a86', acc=NO, s=.92)) + stall(530, g, 'NO', '53¢', person(530, g - 30, 3, 'cap', '#3f6f4d', acc=YES, flip=True, s=.92))
+    b += f'<g class="oldp" transform="translate(530,{g-196})"><rect x="-62" y="-19" width="124" height="32" rx="9" fill="#0b1512" opacity=".85"/><text y="3" text-anchor="middle" class="sc-c" fill="{CREAM}">was 49¢</text><path d="M-2,-2 h34" stroke="{NO}" stroke-width="3"/></g>'
+    b += person(330, g + 10, 0, 'afro', '#d08a3a', hold='yes', cls='walk', d=.1, s=1.12) + person(415, g + 6, 5, 'bun', '#2f6f68', cls='walk', d=.2) + person(440, g + 13, 4, 'short', '#5a6a86', hold='phone', cls='walk', d=.5)
+    return frame(b, 'f3', 'The bus comes around the corner, everyone rushes to the NO stall, and its price jumps from 49 to 53 cents.')
+def w4():
+    g = 274; b = backdrop(640, 300, g, 320, .9) + stall(150, g, 'YES', '48¢', person(150, g - 30, 1, 'doek', '#7a4a86', acc=NO, s=.92)) + stall(490, g, 'NO', '49¢', person(490, g - 30, 3, 'cap', '#3f6f4d', acc=YES, flip=True, s=.92))
+    b += '<g class="runner">' + person(330, g + 10, 3, 'cap', '#26333f', acc=GOLD, hold='bag', cls='walk run', s=1.16) + '</g>' + person(262, g + 6, 0, 'afro', '#d08a3a', cls='idle', d=.1, s=1.05, wave=True)
+    return frame(b, 'f4', 'The shopper has handed the money to a runner, who carries it between the two stalls.')
+
+def s6():
+    W, H, g = 1100, 330, 300
+    b = backdrop(W, H, g, 690, .9) + tree(60, g - 18, 1.2) + tree(1040, g - 18, 1.2) + stall(210, g, 'YES', '48¢', person(210, g - 30, 1, 'doek', '#7a4a86', acc=NO, s=.92)) + stall(890, g, 'NO', '49¢', person(890, g - 30, 5, 'bun', '#3f6f4d', flip=True, s=.92))
+    items = ''.join(f'<rect x="-46" y="{-104+i*25}" width="16" height="16" rx="4" fill="none" stroke="#5b5641" stroke-width="2"/><path class="tk{i}" d="M-43,{-96+i*25} l4,5 l8,-10" fill="none" stroke="#14707b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20,{-96+i*25} h{(66,52,62,44)[i]}" stroke="#a99a76" stroke-width="4" stroke-linecap="round"/>' for i in range(4))
+    b += f'<g transform="translate(560,{g-46}) rotate(3)"><rect x="-64" y="-134" width="128" height="152" rx="10" fill="#8a6a45"/><rect x="-56" y="-122" width="112" height="132" rx="4" fill="{CREAM}"/><rect x="-24" y="-142" width="48" height="18" rx="5" fill="#59665d"/>{items}</g>'
+    b += person(468, g + 10, 0, 'afro', '#d08a3a', cls='idle', d=.1, s=1.2, wave=True) + person(660, g + 10, 3, 'cap', '#26333f', acc=GOLD, hold='bag', flip=True, cls='idle', d=.3, s=1.2)
+    return svg(W, H, b, 'scene sc6', 'A shopper with a checklist talks to the runner before handing over any money.')
+
+# ---------------------------------------------------------------- small pictures for the route
+def mini(body):
+    i = uid('ms')
+    return svg(150, 104, f'<defs><linearGradient id="{i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#143029"/><stop offset=".62" stop-color="#8a7430"/><stop offset="1" stop-color="#f2b93f"/></linearGradient></defs><rect width="150" height="80" fill="url(#{i})"/><circle cx="75" cy="66" r="30" fill="#ffdc86" opacity=".85"/><path d="M0,60 Q38,42 78,60 T150,56 V84 H0Z" fill="#17352b"/><rect y="76" width="150" height="28" fill="#22302a"/><rect y="75" width="150" height="3" fill="#59665d"/>' + body, 'mini', '', 'xMidYMid slice')
+def minis():
+    from math import sin
+    crowd = ''.join(person(14 + (i % 7) * 20, 74 + (i // 7) * 24, i % 6, ('afro', 'short', 'doek', 'bun', 'cap')[i % 5], YES if i < 7 else NO, acc=GOLD, s=.46) for i in range(14))
+    slip = f'<g transform="translate(48,14)"><path d="M0,0 h56 v66 ' + ''.join(f'l-4,{5 if i%2==0 else -5} ' for i in range(14)) + f'z" fill="{CREAM}"/><path d="M8,14 h40 M8,26 h30" stroke="#a99a76" stroke-width="3" stroke-linecap="round"/><rect x="7" y="40" width="42" height="15" rx="3.5" fill="{FEE}"/><text x="28" y="51" text-anchor="middle" class="mn" fill="#08120f">fee</text></g>'
+    chk = f'<g transform="translate(75,50) rotate(4)"><rect x="-30" y="-40" width="60" height="74" rx="6" fill="#8a6a45"/><rect x="-25" y="-34" width="50" height="63" rx="3" fill="{CREAM}"/>' + ''.join(f'<path d="M-19,{-20+i*17} l4,4 l7,-9" fill="none" stroke="#14707b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-3,{-21+i*17} h21" stroke="#a99a76" stroke-width="3" stroke-linecap="round"/>' for i in range(3)) + '</g>'
+    t = lambda x, y, s, p, r: f'<g transform="translate({x},{y}) scale(.72)">{ticket(0, 0, s, p, rot=r)}</g>'
+    return [mini(bus(20, 78).replace('translate(20,78)', 'translate(12,84) scale(.42)') + person(112, 95, 0, 'afro', '#d08a3a', hold='yes', s=.62) + person(132, 97, 5, 'bun', '#2f6f68', s=.6)),
+            mini(crowd), mini(t(8, 34, 'YES', '48¢', -7) + t(76, 28, 'NO', '49¢', 7)), mini(slip),
+            mini(f'<rect x="38" y="48" width="4" height="50" fill="#6d7d74"/><rect x="108" y="48" width="4" height="50" fill="#6d7d74"/>' + clock(40, 42, 23, 7, 0) + clock(110, 42, 23, 7, 6)), mini(chk)]
+
+def busfront(cls=''):
+    """The small bus that marks your place on the route (seen from the front)."""
+    return (f'<svg class="bf {cls}" viewBox="0 0 44 52" aria-hidden="true"><rect x="3" y="4" width="38" height="41" rx="8" fill="{CREAM}"/><rect x="3" y="28" width="38" height="17" rx="4" fill="{GOLD}"/><rect x="8" y="11" width="28" height="15" rx="4" fill="#17352b"/><circle cx="16" cy="19" r="3.6" fill="{SKIN[1]}"/><path d="M12,18 a4,4 0 0 1 8,0z" fill="#12100e"/><rect x="13" y="6" width="18" height="4" rx="2" fill="#0c1613"/><circle cx="10" cy="36" r="3.2" fill="#fff7df"/><circle cx="34" cy="36" r="3.2" fill="#fff7df"/><rect x="17" y="35" width="10" height="3" rx="1.5" fill="#8a6a24"/><rect x="7" y="44" width="7" height="6" rx="2" fill="#0b1210"/><rect x="30" y="44" width="7" height="6" rx="2" fill="#0b1210"/></svg>')
+
+def crowd_symbols():
+    """Four little people for the 100 people picture. --c is the coat (the side they take)."""
+    o = []
+    for i, (h, sk) in enumerate((('afro', 0), ('short', 2), ('doek', 1), ('bun', 5), ('cap', 3))):
+        o.append(f'<symbol id="pc{i}" viewBox="-15 -88 32 92">' + person(0, 0, sk, h, 'var(--c)', acc=GOLD, legs='#0c1714') + '</symbol>')
+    return '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + ''.join(o) + '</svg>'

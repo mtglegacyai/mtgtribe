@@ -848,6 +848,17 @@ links, canonical kept on mtgtribe.com, no sitemap entry; it is in its dashboard 
 llms.txt. So change the radar here only. Private preview of any musathegiant.com change: `python3 tools/cf-site/musathegiant_preview.py`
 (https://preview.musathegiant.com, changed files over the live site, never indexed).
 
+## Prediction Markets, Made Simple, mtgtribe.com/prediction-markets (MTG, 26 Dec 2026: "Build that guide")
+
+**Private preview only until MTG says publish.** An education guide with its own design: a small landing page, the dashboard (a bus route with 6 stops), the
+simulator with every fee, and Quick Answers. Agreed with MTG: no Neural Bet name, branding or sign-up link anywhere in it (`build.py` stops if one appears), and no
+sign-up link to any exchange, bot or programme. One picture runs through all of it: the 7:00 bus, a YES stall and a NO stall, two clocks, the sold out stall, the
+runner. One signature visual: the dollar bar (YES + NO + both fees against $1.00).
+- Built by `python3 prediction-markets/_build/build.py` (all words, FAQ, structured data); drawings `_build/art.py` and `scenes.py`; previews `_build/og.py`; `pm.css`, `pm.js`.
+- Facts age: Polymarket's rates and Kalshi's 0.07 are in `TOPICS` and stop 4 (sources in `SRC`, checked on `ASOF`). Our own price check is `_build/watch.json`, made by
+  `_build/watch.py` from a recording of both order books; it is dated on the page, never shown as live.
+- At publish: `sitemap-home.xml`, `llms.txt`, the dashboard's Tools menu, musathegiant.com's `TOOLS` and dashboard line, the standby sync, IndexNow.
+
 ## Quantum Resistant Coins Radar follows Path to $1 (MTG, 22 Dec 2026)
 
 "Make this page: mtgtribe.com/quantum-resistant look, behave, and be arranged like this one: mtgtribe.com/path-to-1 and publish." So

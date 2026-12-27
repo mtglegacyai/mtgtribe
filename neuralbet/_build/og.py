@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 # name: (path, headline with its coloured part, one line, second of the scene or what to show, address after /neuralbet)
 P = {'home': ('', 'Neural Bet, <em>Explained In Motion</em>', '14 short pages you can watch and touch. Free.', 6.6, ''),
      'dashboard': ('dashboard/', 'Every Page, <em>One Tap Away</em>', 'The Neural Bet guide, in one place.', '.gp .tls', '/dashboard'),
-     'what-is-neural-bet': ('what-is-neural-bet/', 'What Is <em>Neural Bet?</em>', 'The whole idea, in one moving picture.', 7.2, ''),
+     'what-is-neural-bet': ('what-is-neural-bet/', 'What Is <em>Neural Bet?</em>', 'The whole idea, in one moving picture.', 33, ''),
      'how-it-works': ('how-it-works/', 'How Does <em>Neural Bet Work?</em>', 'Five steps, from two prices to one line.', 11.4, ''),
      'founders': ('founders/', 'Who Is Behind <em>Neural Bet?</em>', 'Meet the two co-founders.', 13, '/founders'),
      'the-app': ('the-app/', 'Inside The <em>Neural Bet App</em>', 'Every tab, screen by screen.', 14.5, '/the-app'),
@@ -28,7 +28,7 @@ P = {'home': ('', 'Neural Bet, <em>Explained In Motion</em>', '14 short pages yo
      'basics-fees': ('basics/fees/', 'What Do The <em>Fees Take?</em>', 'Both exchanges, at every price.', '#fees', ''),
      'basics-check-two-prices': ('basics/check-two-prices/', 'Is There <em>A Gap?</em>', 'Two prices in, both fees counted.', '#sim .pan', '')}
 QA = ''.join(f'<p>{q}<b>+</b></p>' for q in ('Is Neural Bet legit?', 'What is the minimum deposit?', 'How long does a withdrawal take?', 'Who is behind Neural Bet?'))
-CSS = '''html,body{overflow:hidden!important;height:630px}body *{visibility:hidden!important}#og,#og *,.OGX,.OGX *{visibility:visible!important}.OGX .ctl,.OGX .chips,.OGX [hidden]{display:none!important}
+CSS = '''html,body{overflow:hidden!important;height:630px}body *{visibility:hidden!important}#og,#og *,.OGX,.OGX *{visibility:visible!important}.OGX .ctl,.OGX .chips,.OGX .say0,.OGX .sub,.OGX .hums,.OGX [hidden]{display:none!important}
 #og{position:fixed;inset:0;z-index:50;pointer-events:none}#og .l{position:absolute;left:56px;top:0;bottom:0;width:470px;display:flex;flex-direction:column;justify-content:center;gap:20px}
 #og h1{margin:0;padding:0;text-align:left;font:700 66px/1.04 "Sora",sans-serif;letter-spacing:-.045em;text-wrap:balance}#og h1 em{display:block;width:max-content;white-space:nowrap}.mtg-ud{display:none!important}.OGX .out{display:none!important}.OGX.free{transform:translateX(24px) scale(.88)!important}#og .s{margin:0;font:600 28px/1.32 "Manrope",sans-serif;color:#dbe5ff;text-wrap:balance}
 #og .p{position:absolute;left:56px;top:40px;font:700 25px/1 "Manrope",sans-serif;color:#fff;background:linear-gradient(100deg,#2468e5,#7048e8);border-radius:14px;padding:13px 20px}#og .i{position:absolute;left:56px;bottom:40px;font:600 21px/1 "Manrope",sans-serif;color:#aab8dc}

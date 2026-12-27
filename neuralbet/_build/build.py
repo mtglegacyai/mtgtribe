@@ -172,10 +172,12 @@ TOPB = '<button type="button" class="mbtn" data-menu aria-haspopup="dialog"><i a
 def menu(cur, wa): return D.menu(U, ORDER, LINES, sum(MIN.values()), cur, wa)
 SVGT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7"/></svg>'
 def side(cur):
-    """The list beside every page on a wide screen: progress first, then the 14 pages in their three groups."""
+    """The list beside every page on a wide screen: progress first, then the 14 pages in their three groups. The number is the page you are on (MTG, 27 Dec 2026: "Why does it say your
+    progress 14 of 14 when I'm on page one?"), and a tick stands only at a visited page before it (nb.js); beside the simulator, which is no page of the 14, it counts the pages visited."""
+    at = ORDER.index(cur) + 1 if cur in ORDER else 0
     li = lambda k, no, t: f'<li data-s="{k}"><a href="{U[k]}"{" aria-current=page" if k == cur else ""}><i>{no}</i>{t}{SVGT}</a></li>'
     g = ''.join(f'<h2>{t}</h2><ul>{"".join(li(k, ORDER.index(k) + 1, SHORT[k]) for k in ks)}</ul>' for t, ks in N.GROUPS)
-    return f'<aside class="side" aria-label="Every page"><p class="pg"><span>Your progress</span><b data-done>0 / {len(STOPS)}</b></p><div class="pb"><i></i></div><div class="slst">{g}<h2>Tools</h2><ul><li><a href="{U["sim"]}"{" aria-current=page" if cur == "sim" else ""}><i>+</i>Simulator</a></li><li><a href="{U["ans"]}"{" aria-current=page" if cur == "ans" else ""}><i>?</i>Quick Answers</a></li><li><a href="{U["guide"]}"><i>=</i>Dashboard</a></li></ul></div></aside>'
+    return f'<aside class="side" aria-label="Every page"><p class="pg"><span>Your progress</span><b{"" if at else " data-done"}>{at} / {len(STOPS)}</b></p><div class="pb"><i style="--v:{at / len(STOPS):.4f}"></i></div><div class="slst">{g}<h2>Tools</h2><ul><li><a href="{U["sim"]}"{" aria-current=page" if cur == "sim" else ""}><i>+</i>Simulator</a></li><li><a href="{U["ans"]}"{" aria-current=page" if cur == "ans" else ""}><i>?</i>Quick Answers</a></li><li><a href="{U["guide"]}"><i>=</i>Dashboard</a></li></ul></div></aside>'
 FOOT = f'''<footer class="foot"><div><a class="fd" href="/disclaimer/">Disclaimer</a><p>An independent guide, not Neural Bet\u2019s website. MTG has an affiliate account with Neural Bet. There is no referral link here.</p><p>For learning, not financial advice. You can lose the money you put in. Last updated {UPD}.</p><p class="sig">MTG \U0001F451 | Your Digital Architect</p></div></footer>'''   # only from the disclaimer down (MTG, 27 Dec 2026)
 
 # ---- the app walkthrough: which file each page plays, the pop-up phone, and what search engines are told about it
@@ -207,12 +209,25 @@ for k in T.TOPIC:                                                               
     PARTS_IN[k] = len(m[1].split(',')); assert PARTS_IN[k] == len(T.TOPIC[k][2]), (k, m[1], len(T.TOPIC[k][2]))
 FILL = dict(rec=U['legit'] + '#records', terms_u=U['terms'], days=N.NB['days'], up=N.NB['up'], dn=N.NB['days'] - N.NB['up'], lo=min(v for _, v in N.MONTHS), hi=max(v for _, v in N.MONTHS), read=N.NB['read'], terms=N.NB['terms'])
 def fill(t): return re.sub(r'\{(\w+)\}', lambda m: str(FILL[m[1]]), t)
+TOLD = {}                                                                            # pages told by a voice (MTG, 27 Dec 2026): voice/<page>.json has the words and their times, ../audio/ the recording (tools/neuralbet-voice/README.md)
+for k, name in (('what', 'what-is-neural-bet'),):
+    J = json.load(open(f'{HERE}/voice/{k}.json')); u = f'{BASE}audio/{name}.mp3'; TOLD[k] = dict(J, u=u, v=hashlib.md5(open(os.path.join(OUT, 'audio', name + '.mp3'), 'rb').read()).hexdigest()[:8], said=' '.join(c['show'] for c in J['cues']))
+    flat = lambda t: re.sub(r'[^a-z0-9$\u00a2.]+', ' ', re.sub('<[^>]+>', '', t).lower().replace('\u2019', '')).replace('. ', ' ').strip('. ')
+    for t in [T.TOPIC[k][1], T.TOPIC[k][3]] + [y for x in T.TOPIC[k][2] for y in x]:    # every word that used to stand beside the picture is spoken: the build stops when one is missing
+        gone = [w for w in flat(t).split() if w not in flat(TOLD[k]['said']).split()]; assert not gone, (k, gone, t)
+def told(k):
+    '''The same scene, told: no words beside it, they are spoken and shown as subtitles inside it. The words stay in the page for screen readers and search engines, and show when there is no JavaScript.'''
+    h, lead, steps, note = T.TOPIC[k]; X = TOLD[k]; c = lambda L: [dict(a=q['a'], b=q['b'], w=q['w']) for q in L]
+    data = json.dumps(dict(d=X['d'], cues=c(X['cues']), x={a: c(b) for a, b in X['x'].items()}), ensure_ascii=False, separators=(',', ':'))
+    return (h, '', f'<div class="stg vox" data-scene="{k}" data-voice="{X["u"]}?v={X["v"]}" role="group" aria-label="{esc(re.sub("<[^>]+>", "", h))} A moving picture, told by a voice."></div><script>window.NBV={data}</script>',
+            f'<div class="sr said"><p>{fill(lead)}</p><ol>{"".join(f"<li><b>{fill(a)}.</b> {fill(b)}</li>" for a, b in steps)}</ol><p>{fill(note)}</p></div>{N.vrow(k)}')
 def stage(k):
     """The moving scene with its steps beside it. Without JavaScript the steps are a plain list; `on` marks the one that is open."""
     h, lead, steps, note = T.TOPIC[k]; li = ''.join(f'<li{" class=on" if i == 0 else ""}><button type="button"><i>{i+1}</i><b>{fill(a)}</b><u></u></button><p>{fill(b)}</p></li>' for i, (a, b) in enumerate(steps))
     return (h, fill(lead), f'<div class="stg" data-scene="{"rain" if k == "b_what" else k}" data-steps="st" data-say="stsay" role="group" aria-label="{esc(re.sub("<[^>]+>", "", h))} A moving picture in {len(steps)} parts, explained in the list."></div>',
             f'<div class="rc"><ol class="stp" id="st" style="--n:{len(steps)}">{li}</ol><p class="stsay" id="stsay" hidden></p>{f"<p class=note>{fill(note)}</p>" if note else ""}{N.vrow(k)}</div>')
-SENT = {}
+HUM = hashlib.md5(open(os.path.join(OUT, 'audio', 'neural-bet-guide-ambience.mp3'), 'rb').read()).hexdigest()[:8]   # the home scene's soft sound
+SENT = {}; SAIDCSS = '.said{position:static!important;width:auto;height:auto;clip-path:none;white-space:normal}'
 def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home', src=(), bare=False, note=None, more=(), head=''):
     assert len(title) <= 60, (len(title), title); assert len(desc) <= 160, (len(desc), url)
     wa = TK.link(key, h1, url); talk = TK.card(key, wa, FACE)
@@ -222,11 +237,11 @@ def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home'
         pu, pn = (U[ORDER[i-1]], SHORT[ORDER[i-1]]) if i else (U['guide'], 'Dashboard'); nu, nn = (U[ORDER[i+1]], SHORT[ORDER[i+1]]) if i < LAST else (U['sim'], 'The Simulator')
         L = f'<a class="pa" href="{pu}" rel="prev" aria-label="Back to: {pn}">{chev(LP)}</a>'; R = f'<a class="pa" href="{nu}" rel="next" aria-label="Next: {nn}">{chev(RP)}</a>'
         bar = lambda name: f'<nav class="pgn" aria-label="{name}">{L}<a class="pm" href="{U["guide"]}"><span><span class="gn">{GROUP[key]}</span><span class="ct" aria-label="Page {i+1} of {len(STOPS)}">{i+1} / {len(STOPS)}</span></span><span class="seg" aria-hidden="true">{segs(i)}</span></a>{R}</nav>'   # at the top and again at the bottom of every page (MTG, 26 Dec 2026)
-        hh, lead, st, rc = stage(key)
+        hh, lead, st, rc = told(key) if key in TOLD else stage(key)
         prev = f'<a href="{pu}">{chev(LP)}<span>{pn}</span></a>' if i else ''            # page 1 has one button, in the middle; every other page has two, side by side (MTG, 27 Dec 2026)
         nv = f'<nav class="nv{"" if i else " solo"}" aria-label="Previous and next page"><p>{N.NEXT[key]}</p>{prev}<a class="gx" href="{nu}"><span>{nn}</span>{chev(RP)}</a></nav>'
         ab = N.above(key); srcs = so() if key in ('terms', 'nums', 'legit', 'results') else ''
-        body = f'<div class="shell">{side(key)}<div class="mn"><section class="tv">{bar("Pages")}<h1>{hh}</h1><p class="lead">{lead}</p>{st}{rc}{nv}</section>{f"<div class=dtw>{ab}{srcs}</div>" if ab or srcs else ""}{talk}<section class="next">{bar("Pages, at the end")}</section></div></div>'
+        body = f'<div class="shell">{side(key)}<div class="mn"><section class="tv{" told" if key in TOLD else ""}">{bar("Pages")}<h1>{hh}</h1>{f"<p class=lead>{lead}</p>" if lead else ""}{st}{rc}{nv}</section>{f"<div class=dtw>{ab}{srcs}</div>" if ab or srcs else ""}{talk}<section class="next">{bar("Pages, at the end")}</section></div></div>'
     else:                                                                            # its card comes right before the last buttons, or closes the page
         a, z, c = body.rpartition('<section class="next">'); body = a + talk + z + c if z else body + f'<div class="wrap">{talk}</div>'
     if not stop and not bare:
@@ -235,6 +250,7 @@ def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home'
     graph = [dict(ld, **{'@id': SITE + url + '#page', 'url': SITE + url, 'name': title, 'description': desc, 'inLanguage': 'en-ZA', 'dateModified': ISO, 'datePublished': '2026-12-26', 'image': O, 'isAccessibleForFree': True, 'author': {'@type': 'Person', 'name': 'MTG', 'url': SITE + '/'}, 'publisher': {'@type': 'Organization', 'name': 'MTG TRIBE', 'url': SITE + '/', 'logo': SITE + '/assets/icon-512.png'}}),
              {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': j + 1, 'name': n, 'item': u} for j, (n, u) in enumerate(crumbs)]}]
     graph += more
+    if key in TOLD: X = TOLD[key]; graph.append({'@type': 'AudioObject', 'name': h1 + ' Told By A Voice', 'contentUrl': f'{SITE}{X["u"]}?v={X["v"]}', 'encodingFormat': 'audio/mpeg', 'duration': f'PT{int(X["d"] // 60)}M{int(X["d"] % 60)}S', 'inLanguage': 'en', 'transcript': X['said']})
     if url == U['ans']: graph[0]['mainEntity'] = [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub(r'\s+', ' ', re.sub('<[^>]+>', ' ', a + ' ' + m)).strip()}} for q, a, _, _, m in faqs()]; graph.append({'@type': 'DefinedTermSet', 'name': 'Neural Bet words in plain English', 'hasDefinedTerm': [{'@type': 'DefinedTerm', 'name': a, 'description': b} for a, b in GLOSS]})
     vid = 'data-play="' in body; mov = 'data-scene="' in body or 'data-nbg' in body; res = 'data-scene="results"' in body
     H = f'''<!DOCTYPE html>
@@ -248,7 +264,7 @@ def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home'
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{O}">
 <meta name="theme-color" content="#050a1a"><link rel="icon" href="/assets/favicon-32.png?v=2" sizes="32x32"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
 <link rel="preload" href="{BASE}fonts/sora.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{BASE}fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.className="js"</script><noscript><style>.stg{{display:none!important}}</style></noscript><link rel="stylesheet" href="{BASE}nb.css?v={V('nb.css')}">{PCSS if vid else ''}</head>
+<script>document.documentElement.className="js"</script><noscript><style>.stg{{display:none!important}}{SAIDCSS if key in TOLD else ''}</style></noscript><link rel="stylesheet" href="{BASE}nb.css?v={V('nb.css')}">{PCSS if vid else ''}</head>
 <body data-order="{' '.join(ORDER)}"{f' data-stop="{key}"' if stop else ''}><a class="skip" href="#main">Skip to the page</a>
 <header class="top"><div><a class="brand" href="{BASE}"><i class="bm" aria-hidden="true"></i><span><b>Neural Bet <span>Guide</span></b><small>Independent, by MTG</small></span></a>{TOPB}<a class="twa" href="{wa}" {TK.A} aria-label="Chat with MTG on WhatsApp"><span class="fc"><img src="/parity/img/mtg-face-96.webp" width="40" height="40" alt="">{D.WA}</span><span class="tw1">WhatsApp MTG</span></a></div></header>
 <main id="main">{body}</main>
@@ -300,5 +316,5 @@ dash = f'''<div class="dbd"><header class="dh"><div><h1>Neural Bet Dashboard</h1
 <p class="rs"><button type="button" class="alt" data-reset hidden>Clear My Progress</button></p></div>'''
 page('guide', U['guide'], 'Neural Bet Dashboard: Every Page In One Place', f'Every Neural Bet page in one place: how it works, the app, deposits and withdrawals, results, risks, terms, and a free simulator. About {tot} minutes.', dash, {'@type': 'CollectionPage', 'about': NB, 'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': s[3], 'url': SITE + U[s[0]]} for i, s in enumerate(STOPS)]}}, h1='Neural Bet Dashboard', bare=True, og='dashboard')
 
-home = f'''<section class="hm0"><div class="tx0"><p class="kick"><i></i>An independent guide, by MTG</p><h1>Neural Bet, <em>Explained In Motion</em></h1><p class="lead">See what it does, how it works and who gets the gain, one moving picture at a time.</p></div><div class="stg free" data-scene="hero" role="img" aria-label="A YES ticket at 48 cents and a NO ticket at 49 cents around Neural Bet\u2019s robot. Together they cost 97 cents."></div><div class="acts">{btn(U['guide'],'Dashboard')}</div></section>'''   # the picture stays above the fold on a phone, and there is one button (MTG, 27 Dec 2026)
+home = f'''<section class="hm0"><div class="tx0"><p class="kick"><i></i>An independent guide, by MTG</p><h1>Neural Bet, <em>Explained In Motion</em></h1><p class="lead">See what it does, how it works and who gets the gain, one moving picture at a time.</p></div><div class="stg free" data-scene="hero" data-sound="{BASE}audio/neural-bet-guide-ambience.mp3?v={HUM}" role="img" aria-label="A YES ticket at 48 cents and a NO ticket at 49 cents around Neural Bet\u2019s robot. Together they cost 97 cents."></div><div class="acts">{btn(U['guide'],'Dashboard')}</div></section>'''   # the picture stays above the fold on a phone, and there is one button (MTG, 27 Dec 2026)
 page('home', BASE, 'Neural Bet Guide: How It Works, Minimum, Withdrawals', f'What Neural Bet does, how the app works, the $100 minimum, withdrawals, and who gets the gain. {NW} short pages you can watch and touch, free.', home, {'@type': 'WebPage', 'about': NB, 'hasPart': [{'@id': SITE + U[k] + '#page'} for k in ORDER + ['guide', 'sim', 'ans']]}, bare=True, og='home')

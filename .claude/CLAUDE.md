@@ -867,6 +867,10 @@ MTG: "My neuralbet website must be at mtgtribe.com/neuralbet this website is abo
   always sit in a clean circle** (`.tkc`). **Tone:** "any text that sounds intimidating or negative or doubting ... re-write this in a way that is compelling, but not scaring away my visitors". The
   material facts stay, each once, calmly: an unsecured loan you could lose, its own figures, no audit and no licence yet, the records box word for word on the legit page only. What the folds held is now in
   35 closed questions on Quick Answers (`faqs()`), and one short list on the terms, numbers and legit pages (`ABOVE`).
+- **A lady's voice tells the picture, no text beside it (MTG, 27 Dec 2026, recording 17; private preview first, page 1 only: "let's just do the first one first and see how it comes out"):** on What Is Neural Bet? the words that stood
+  beside the picture are spoken and run as subtitles in their own band inside it, never on an object; no slider; sound, pause and full screen sit in the corners; the app video is under the picture; the title is centred. Never leave a word out
+  (build.py stops). The voice is free (Kokoro, `af_heart`): **never HeyGen for this site's narration**, he is low on credits. The landing page has a soft code-made sound (coins, robot, dial) with its own button. How: `tools/neuralbet-voice/README.md`.
+  "Your progress" beside a page is the page you are on (1 / 14 on page 1), and ticks stand only at visited pages before it. The other 13 pages follow only when he says he likes page 1.
 - **The look and feel of guide.neural-bet.com, only better (MTG, 27 Dec 2026, his 21 minute screen recording: "I want you to focus on designing my website to look and feel like this
   website", "make it even hundred times better than these ones", "these people should be on my website too", "I want something simple like this"; live the same day):** glass cards in 3D, our own robot,
   one moving scene per page with its steps beside it (tap a step, speed, full screen, choices), a list of all pages with progress on wide screens, blue and violet light, Sora and Manrope. It replaced

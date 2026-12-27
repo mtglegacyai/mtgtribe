@@ -5,6 +5,7 @@
 # Folders starting with _ or . (the page builders in _build, .claude) are already left out by Jekyll itself.
 #
 # Setting "exclude" replaces Jekyll's own default list, so its defaults are kept here too.
+# The live website on Cloudflare has the same list in tools/cf-site/deploy.py (27 Dec 2026): change both.
 exclude:
   - Gemfile
   - Gemfile.lock

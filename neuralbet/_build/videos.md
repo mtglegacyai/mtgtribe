@@ -38,3 +38,6 @@ MTG, on Neural Bet's own 3:58 tutorial: "I want you to create a proper, proper, 
 don't like the accent of the presenter on this one. So, on my one, make sure that you use a clear voice, a male voice." His is `TUT` in neural.py (4:09, 9:16, his own V3 voice, our own drawings
 of the screens, example amounts; kit and words: `tools/neuralbet-tutorial/`). It plays on `/neuralbet/deposits-and-withdrawals/#tutorial` with 12 moments (`TUTM`); the company's own film stays
 beside it as a second, quiet button (`ORIG`). A new cut: put the files in `neuralbet/media/` (ignored by git), run `python3 tools/media/r2media.py sync`, then change `v` and `lv`.
+
+**After uploading a new film, wait a minute before opening its new address** (27 Dec 2026): the first check came seconds after the upload, Cloudflare still handed out the old file and kept it under the
+new address for 4 hours. The way out: a longer fingerprint in `TUT['v']` (10 characters instead of 8), so the address is new again.

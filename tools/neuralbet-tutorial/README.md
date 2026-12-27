@@ -43,3 +43,6 @@ A quick look first: `node render.js stage OUT 4 41.3,51,83.6` (stills) or `node 
 The voice take (V3) is HeyGen library item 830c561b-2cf3-42e3-a2e3-17c5527aba43.
 
 The voice (`new.flac`), its word times (`new_voice.json`) and the 1080p film are also kept privately on R2: `prenet-media/neuralbet-tutorial/`.
+
+**27 Dec 2026, later the same day:** the end card says "WhatsApp MTG: +27 72 171 4626" in place of the group's address (MTG: "I want them to connect with me directly"). Only the last seconds were
+rendered again (frames 7250 to 7465, from the last keyframe before the end card) and joined to the untouched rest without encoding it again, so voice, music and picture before it are byte for byte the same.

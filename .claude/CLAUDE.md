@@ -866,6 +866,11 @@ MTG: "My neuralbet website must be at mtgtribe.com/neuralbet this website is abo
 - **New pages with it:** The Founders (`/founders/`: Pierre Lavarague and Lucas Caporgno, the photos and words of its public guide, always "as presented by the team"), What You See Each Day
   (`/daily-tracking/`), Get Started In 5 Steps (`/get-started/`, Ask MTG On WhatsApp, no link), and the simple simulator he asked for: amount from $100, +10% a month to start with, 1, 6 or 12 months,
   kept or withdrawn ("arithmetic, not a forecast"). The old two-price calculator is the fourth basics page, `/basics/check-two-prices/`.
+- **MTG on WhatsApp, one on one, from every page (MTG, 27 Dec 2026: "each and every single page must have my WhatsApp link on the button ... easily visible, so that at any point they can just connect
+  with me ... a customized message from each and every single page ... remove the MTG tribe WhatsApp link ... I will add them there once we have established a connection"):** never a link to the group on
+  this site (build.py stops on one). `_build/talk.py` holds one entry a page: the green card's question and line, and what the ready message asks (it names the page and its address by itself). The
+  button is always on screen: the middle of the bottom bar on phones and tablets, the green WhatsApp MTG button in the top bar on computers; also his face in the top bar, Take Action in the menu and on the
+  dashboard, the card before the last buttons, the footer. The messages ask, they never say somebody joins, and the money pages say never to share a wallet key. A new page needs its entry in talk.py.
 - **The deposit and withdrawal tutorial (MTG, 27 Dec 2026, on Neural Bet's own: "create a proper, proper, step by step tutorial video based on this one ... much better and much clearer ... a clear
   voice, a male voice"):** 4:09, 9:16, his V3 voice, our own drawings of the screens, 9 taps in and 5 taps out, the train picture for address and network, his signature ending. On
   `/deposits-and-withdrawals/#tutorial` (`TUT`, `TUTM` in neural.py), Neural Bet's own film beside it as a quiet button (`ORIG`). Kit: `tools/neuralbet-tutorial/` (README).

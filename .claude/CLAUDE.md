@@ -902,7 +902,11 @@ MTG: "My neuralbet website must be at mtgtribe.com/neuralbet this website is abo
   return, no forecast, no accusation: what is unproven is called unproven.
 - Built by `python3 neuralbet/_build/build.py`, then `_build/og.py` (previews `assets/og/neuralbet-*.jpg`, each one the page's own scene at its clearest moment). Exchange fees
   and dates: `TOPICS`, `SRC`, `ASOF` in build.py. The measured gaps are ours: `_build/watch.json`, made by `watch.py` from a recording of both order books, dated on the page.
-- It is listed in `sitemap-home.xml`, `llms.txt`, the dashboard's Learn And Tools menu and musathegiant.com's `TOOLS` and dashboard menu. After a change: the standby sync and IndexNow.
+- It is listed in `sitemap-home.xml`, `llms.txt`, the dashboard's Learn And Tools menu and musathegiant.com's `TOOLS` and dashboard menu. After a change: wait for the "publish" check, test the live pages, IndexNow.
+- **No independent audit, in its own words (27 Dec 2026; MTG: "Update and publish"):** its public FAQ (faq.neural-bet.com) says "No, not to date. Neither for the results nor for the technology."
+  Quoted on the legit page and in Quick Answers (`ANSW`, `SRC['nf']`); the count is 2 yes, 3 no, 3 still open, also in the `legit` scene of stage.js: change both together.
+- **The minimum is $100, settled (MTG, 27 Dec 2026: "definitely $100 ... they have not yet updated their slides and some of their documentation"):** never leave it open on a page again. The guide
+  and FAQ still show $3,000: one calm line says so.
 
 ## Quantum Resistant Coins Radar follows Path to $1 (MTG, 22 Dec 2026)
 

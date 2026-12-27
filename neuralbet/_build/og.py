@@ -16,7 +16,7 @@ P = {'home': ('', 'Neural Bet, <em>Explained In Motion</em>', '14 short pages yo
      'deposits-and-withdrawals': ('deposits-and-withdrawals/', 'Deposits And <em>Withdrawals</em>', 'Every tap, in and out. From $100.', 4.4, ''),
      'profit-split': ('profit-split/', 'Who Gets <em>The Gain?</em>', '50, 35 and 15, in dollars.', 14.6, '/profit-split'),
      'results': ('results/', '290 Days, <em>One By One</em>', 'What Neural Bet publishes, in 3D.', 4.6, '/results'),
-     'numbers': ('numbers/', '$100 Or <em>$3,000?</em>', 'Two hours of video, checked line by line.', 3.4, '/numbers'),
+     'numbers': ('numbers/', 'It Starts <em>At $100</em>', 'Every number, checked line by line.', 3.4, '/numbers'),
      'risks': ('risks/', 'Can You <em>Lose Money?</em>', 'Four moments, in dollars.', 3.6, '/risks'),
      'terms': ('terms/', 'What One Tap <em>Agrees To</em>', 'The terms, in ten plain lines.', 12.6, '/terms'),
      'is-neural-bet-legit': ('is-neural-bet-legit/', 'Is Neural Bet <em>Legit?</em>', '8 questions, answered so far.', 13, ''),

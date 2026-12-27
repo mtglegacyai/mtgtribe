@@ -52,7 +52,7 @@ TOPIC = {
     ('{dn} Days Down', 'So few losing days make one question bigger: who has checked them? Nobody outside the company, that we could find.')],
     'Neural Bet\u2019s own figures, read on {read}. December isn\u2019t finished yet.'),
  'nums': ('Every Number, <em>Checked</em>', 'Two hours of its videos and calls, word by word, next to Neural Bet\u2019s own documents.', [
-    ('The Smallest Start', '<b>$100</b> with crypto, <b>$200</b> by card. Its written guide still says $3,000, and its tutorial says it depends on your region. Go by what your own app shows.'),
+    ('The Smallest Start', '<b>$100</b> with crypto, <b>$200</b> by card. Members start with $100. Its guide and FAQ still show $3,000.'),
     ('A Withdrawal', 'Minutes, say the videos, and 48 hours at most. The terms name no time: the Market Terms of your loan decide.'),
     ('A Month', '13% to 20%, say the calls, and not guaranteed. The documents say it can be zero.')],
     'A video can be older than a document, and it can be a member speaking, not the company.'),
@@ -70,8 +70,8 @@ TOPIC = {
     ''),
  'legit': ('Is Neural Bet <em>Legit?</em>', '<b>We can\u2019t confirm it yet.</b> Members have been paid. Still missing: an audit, a licence, and the other accounts it trades from.', [
     ('Answered Yes', 'It publishes its losing days, and its risks are written in plain words.'),
-    ('Answered No', 'Neither company is a licensed financial institution. And once it is lent, the money no longer stays in your own name.'),
-    ('Still Open', 'The real trades, an outside audit, a withdrawal we tried ourselves, and where the gains come from.')],
+    ('Answered No', 'There is no independent audit yet: its own FAQ says so. Neither company is a licensed financial institution. And once it is lent, the money no longer stays in your own name.'),
+    ('Still Open', 'The real trades, a withdrawal we tried ourselves, and where the gains come from.')],
     'So we don\u2019t call it a scam, and we don\u2019t call it safe. The records below show what we could check ourselves.'),
  'start': ('Get Started In <em>5 Steps</em>', 'This is how a Neural Bet account is opened, and what to look at before each tap.', [
     ('The Link', 'Neural Bet is joined by invitation. The link comes from the person who told you about it, and it opens the app\u2019s chat in Telegram.'),

@@ -1,0 +1,1240 @@
+{
+ "date": "2026-12-27",
+ "date_h": "27 December 2026",
+ "headline": "climbs 17% to its highest price since mid November as DTCC passes 100 eligible securities and CNTN stock follows",
+ "price_short": "$0.0908",
+ "lede": "Canton Coin (CC) price, chart levels and three scenarios for the week ahead, plus what's happening with CNTN stock. Plain English, no hype.",
+ "summary": "Canton Coin is at <b>$0.0908</b> (about R1.61), up about <b>17%</b> this week and about <b>20%</b> this month. It closed above the 50 day average, the level we were watching at $0.0795, and touched $0.0925 on 26 December, its highest since 11 November. Bitcoin rose about 6% to $49,300, so CC moved faster than the market. On the network: DTCC says more than 100 securities can now be tokenized through its service, up from 34 in October, USD1 won its Featured Asset vote, and Deutsche Asset Management plans a euro money market fund on Canton. On the other side, 21shares is closing its US Canton Network ETF, and two Super Validators are withdrawing their locked CC. CNTN stock rose about <b>11%</b> to <b>$1.31</b>.",
+ "summary_plain": "Canton Coin at $0.0908, up about 17% this week, highest since mid November and back above its 50 day average. DTCC passes 100 eligible securities, 21shares closes its Canton ETF, CNTN stock up 11%. Levels and scenarios for 27 December 2026.",
+ "meta_chips": [
+  [
+   "list",
+   "CC $0.0908"
+  ],
+  [
+   "clock",
+   "7 days: +17%"
+  ],
+  [
+   "wallet",
+   "CNTN $1.31"
+  ],
+  [
+   "calendar",
+   "Updated 27 Dec 2026"
+  ]
+ ],
+ "snapshot": [
+  [
+   "Price",
+   "<b>$0.0908</b> (about R1.61)"
+  ],
+  [
+   "24 hours",
+   "<span class=\"up\">About +0.3%</span>"
+  ],
+  [
+   "7 days / 30 days",
+   "<span class=\"up\">About +17%</span> / <span class=\"up\">about +20%</span>"
+  ],
+  [
+   "Market cap",
+   "$3.66 billion (rank #23)"
+  ],
+  [
+   "24h volume",
+   "About $10.5 million (between $4 and $19 million a day during the week)"
+  ],
+  [
+   "Supply",
+   "40.29 billion CC, no maximum, still growing"
+  ],
+  [
+   "All-time high",
+   "$0.1942 (3 Feb 2026), about 53% below it"
+  ],
+  [
+   "All-time low",
+   "$0.0590 (6 Dec 2025)"
+  ]
+ ],
+ "snapshot_note": "Snapshot 27 December 2026 from CoinGecko, cross checked with the Kraken CC/USD price ($0.0908).",
+ "closes": [
+  [
+   "28 Nov",
+   0.074209
+  ],
+  [
+   "29 Nov",
+   0.0742
+  ],
+  [
+   "30 Nov",
+   0.074356
+  ],
+  [
+   "1 Dec",
+   0.074921
+  ],
+  [
+   "2 Dec",
+   0.074998
+  ],
+  [
+   "3 Dec",
+   0.075495
+  ],
+  [
+   "4 Dec",
+   0.072877
+  ],
+  [
+   "5 Dec",
+   0.06454
+  ],
+  [
+   "6 Dec",
+   0.06915
+  ],
+  [
+   "7 Dec",
+   0.072897
+  ],
+  [
+   "8 Dec",
+   0.070275
+  ],
+  [
+   "9 Dec",
+   0.067814
+  ],
+  [
+   "10 Dec",
+   0.070212
+  ],
+  [
+   "11 Dec",
+   0.068504
+  ],
+  [
+   "12 Dec",
+   0.069466
+  ],
+  [
+   "13 Dec",
+   0.069803
+  ],
+  [
+   "14 Dec",
+   0.070057
+  ],
+  [
+   "15 Dec",
+   0.069971
+  ],
+  [
+   "16 Dec",
+   0.072846
+  ],
+  [
+   "17 Dec",
+   0.072306
+  ],
+  [
+   "18 Dec",
+   0.07315
+  ],
+  [
+   "19 Dec",
+   0.076337
+  ],
+  [
+   "20 Dec",
+   0.078524
+  ],
+  [
+   "21 Dec",
+   0.076081
+  ],
+  [
+   "22 Dec",
+   0.080183
+  ],
+  [
+   "23 Dec",
+   0.084195
+  ],
+  [
+   "24 Dec",
+   0.079043
+  ],
+  [
+   "25 Dec",
+   0.082426
+  ],
+  [
+   "26 Dec",
+   0.088798
+  ],
+  [
+   "27 Dec",
+   0.090807
+  ]
+ ],
+ "chart_lines": [
+  {
+   "v": 0.1,
+   "kind": "resistance"
+  },
+  {
+   "v": 0.0925,
+   "kind": "resistance"
+  },
+  {
+   "v": 0.085,
+   "kind": "support"
+  },
+  {
+   "v": 0.079,
+   "kind": "support"
+  }
+ ],
+ "chart_alt": "Canton Coin daily closes from 28 Nov to 27 December 2026: a flat stretch near $0.075, a dip near $0.065 on 5 December, a box around $0.070, then a climb from mid December to about $0.091, with resistance at $0.0925 and $0.10 and support at $0.085 and $0.079",
+ "chart_live_label": "27 Dec $0.0908",
+ "changed": [
+  "🚀 Price went from $0.0772 to $0.0908, about +17%, while Bitcoin rose about 6%. That is the second strong week in a row.",
+  "📈 The test we set last week was passed: CC closed above $0.0795 and its 50 day average on 21 December, slipped back on 23 December, then closed at about $0.089 on 25 December and touched $0.0925 on 26 December.",
+  "🏦 DTCC says more than 100 securities can now be tokenized through its service, up from 34 when it opened on 28 October. Canton is one of the two networks connected.",
+  "🗳️ The USD1 vote passed, 11 to 2, and took effect on 24 December.",
+  "📉 21shares is closing six US funds, including its Canton Network ETF (TCAN). Last trading day: 4 January 2027.",
+  "📊 CNTN stock rose from $1.18 to $1.31 (about +11%)."
+ ],
+ "technicals": [
+  [
+   "Trend",
+   "Up in the short term: higher lows since 8 December and the highest close since 11 November. The bigger trend only turns once CC gets back above its 200 day average"
+  ],
+  [
+   "20 day average",
+   "About $0.077 (price about 19% above it, a fast move that often needs a rest)"
+  ],
+  [
+   "50 day average",
+   "About $0.078 (price about 17% above it, reclaimed this week)"
+  ],
+  [
+   "200 day average",
+   "About $0.109 (price still about 16% below)"
+  ],
+  [
+   "RSI (14)",
+   "About 67, up from 55: strong momentum, close to the 70 line where a move is often called stretched"
+  ],
+  [
+   "MACD",
+   "Now above zero and above its signal line, still rising: buyers are in control of the short term"
+  ],
+  [
+   "Volume",
+   "Higher on the up days: about $19 million on 22 December and about $18 million on 25 December, against $4 to $5 million on the quiet weekend before"
+  ],
+  [
+   "Futures",
+   "About $27.4 million open interest across the five biggest venues checked (Binance about $14.4 million, Bybit about $6.4 million, OKX about $3.2 million, Hyperliquid about $3.1 million), up from about $21.4 million. Funding is close to zero, slightly negative on three of the five: no sign of overcrowded buying"
+  ]
+ ],
+ "levels": [
+  [
+   "🔴 Resistance 2",
+   "$0.100",
+   "The round number, with the early November highs ($0.101 to $0.105) just above it"
+  ],
+  [
+   "🔴 Resistance 1",
+   "$0.0925",
+   "26 December high, and the 9 to 11 November highs in the same area"
+  ],
+  [
+   "🟢 Support 1",
+   "$0.085",
+   "Around the 22 December peak ($0.0843 close, $0.0867 high), now the first floor to hold"
+  ],
+  [
+   "🟢 Support 2",
+   "$0.079",
+   "The old ceiling from 19 December, with the 50 day average near $0.078"
+  ],
+  [
+   "🟢 Support 3",
+   "$0.0745",
+   "21 December low and the top of the old December box"
+  ]
+ ],
+ "scenarios": [
+  [
+   "🟢 Bullish",
+   "Daily close above $0.0925",
+   "Opens the way toward $0.100"
+  ],
+  [
+   "🟡 Base",
+   "Holds $0.085 to $0.0925",
+   "A rest after two strong weeks, while the averages catch up"
+  ],
+  [
+   "🔴 Bearish",
+   "Daily close below $0.085",
+   "Pullback toward $0.079 and the 50 day average"
+  ]
+ ],
+ "fund_score": "Mixed",
+ "fundamentals": [
+  "🏦 <b>Institutions:</b> DTCC's 24 December update says more than 100 securities are now eligible for its tokenization service, up from 34 at launch. It counts the whole service, so we still do not know how much has moved onto Canton itself. A Canton committee confirmed that DTCC met four milestones and asked for half of its potential reward weight to be released. Deutsche Asset Management (DWS) plans to issue shares in its first tokenized euro money market fund on Canton and Stellar; there is no launch date yet.",
+  "🔥 <b>Burn vs mint:</b> Total CC burned rose to about 6.72 billion from about 6.60 billion, about 120 million CC this week. Supply still grew from 40.25 to 40.29 billion CC, about 40 million, so the network still mints a little more than it burns. The proposal to cut free network traffic (CIP-0135) is still a proposal, and a committee said on 22 December it saw no strong reason to change it for now.",
+  "🔓 <b>Supply to watch:</b> Taurus and Hex Trust are withdrawing all their locked CC, and a committee recommends cutting their Super Validator reward weights to zero. The amounts are not public. Unlocking is gradual: about 100 CC a day for every 36,525 CC, so it is spread over about a year.",
+  "🗳️ <b>Governance:</b> World Liberty Financial's USD1 won Featured Asset status (11 to 2, in effect 24 December), so activity in it can earn rewards for apps. The Foundation's public CIP and grant records on GitHub show no new entries in the past 7 days. Six dev fund votes close on 29 December.",
+  "🛠️ <b>Network health:</b> The 18 December incident report is out. A very large governance vote stopped several Super Validator apps for almost an hour, which delayed rewards and made some CC transfers fail. Transactions without CC kept working, and a fix is waiting in the next software version.",
+  "📄 <b>ETF and listings:</b> 21shares is closing its Canton Network ETF (TCAN, about $7.3 million) with five other funds; it gave no specific reason for TCAN. Last trading day 4 January, cash paid around 8 January. The REX-Osprey Canton Coin ETF amendment still points to 8 January 2027, a filing date, not an approval. Bridged CC can now be swapped for USDC on Raydium (Solana), confirmed by LayerZero on 24 December: check the token address first, because copycat CC tokens exist. CoinGecko shows no Binance or VALR spot market for CC, and we found no Digital Asset IPO news.",
+  "👛 <b>Wallet notice:</b> Vala Wallet closes on 31 January 2027. If you hold CC there, move it to another Canton wallet before that date."
+ ],
+ "cntn_table": [
+  [
+   "Price (24 Dec close)",
+   "<b>$1.31</b>"
+  ],
+  [
+   "Week",
+   "<span class=\"up\">About +11%</span>"
+  ],
+  [
+   "Market cap",
+   "About $107 million (81.6 million common shares)"
+  ],
+  [
+   "52 week range",
+   "$1.055 to $5.83"
+  ]
+ ],
+ "cntn_notes": [
+  "CNTN is Canton Strategic Holdings, a Nasdaq company that holds Canton Coin. It is <b>not</b> Digital Asset, the private company that built Canton Network.",
+  "A short holiday week that ended well: $1.16 on Monday, then up to $1.34 during the day on 23 December and a close at $1.31 on 24 December. US markets were closed on 25 December. The company holds CC, so its shares often follow the coin.",
+  "We found no new SEC filings from the company this week. The latest were the insider purchases reported on 15 December.",
+  "Tokenized CNTN: Fairmint named CNTN as the first stock it plans to support on its new trading venue on Canton, for approved participants. On 26 December the venue's page still said it was waiting to open. Shares already trade on TSV LLC for verified participants only, and South African access has not been announced.",
+  "You can buy CNTN through Interactive Brokers from most countries, or any US broker. <a class=\"tx\" href=\"/cntn/\">See the step-by-step guide</a>."
+ ],
+ "bottom_line": [
+  "🚀 CC rose about 17%, passed last week's test at $0.0795 and reached its highest price since 11 November.",
+  "⚖️ DTCC's growing list is real progress. Supply still grows a little, two Super Validators are unlocking CC and one US fund is closing, so the score stays mixed.",
+  "👀 The next test is $0.0925. With RSI near 67 a rest would be normal; $0.085 is the first floor to hold."
+ ],
+ "sources": [
+  [
+   "CoinGecko: Canton Coin",
+   "https://www.coingecko.com/en/coins/canton-network"
+  ],
+  [
+   "CoinGecko: historical data",
+   "https://www.coingecko.com/en/coins/canton-network/historical_data"
+  ],
+  [
+   "CoinGecko: derivatives (open interest, funding)",
+   "https://www.coingecko.com/en/coins/canton-network#markets"
+  ],
+  [
+   "Kraken: CC/USD ticker",
+   "https://www.kraken.com/prices/canton"
+  ],
+  [
+   "Alternative.me: Crypto Fear and Greed Index",
+   "https://alternative.me/crypto/fear-and-greed-index/"
+  ],
+  [
+   "DTCC: Tokenization Service",
+   "https://www.dtcc.com/products-and-services/digital-assets/tokenization"
+  ],
+  [
+   "CantonNews: DTCC passes 100 eligible securities (26 Dec)",
+   "https://cantonnews.org/dtcc-s-tokenization-service-passes-100-eligible-securities"
+  ],
+  [
+   "SEC: 21shares Canton Network ETF liquidation notice (23 Dec)",
+   "https://www.sec.gov/Archives/edgar/data/0001683471/000089418926033119/tcanliquidationsticker.htm"
+  ],
+  [
+   "CantonNews: 21shares to close its Canton Network ETF (26 Dec)",
+   "https://cantonnews.org/21shares-to-close-its-canton-network-etf-with-trading-expected-to-end-january-4"
+  ],
+  [
+   "CantonNews: USD1 wins a vote, gold and Litecoin tokens (26 Dec)",
+   "https://cantonnews.org/canton-roundup-gold-and-litecoin-tokens-clear-committee-review-as-usd1-wins-a-vote"
+  ],
+  [
+   "CantonNews: Raydium pools, Fairmint names CNTN first (26 Dec)",
+   "https://cantonnews.org/canton-roundup-raydium-pools-pair-cc-with-usdc-as-edel-tops-5-5-million-in-first-week-trades"
+  ],
+  [
+   "CantonNews: Taurus and Hex Trust reward weights (23 Dec)",
+   "https://cantonnews.org/canton-committee-proposes-cutting-taurus-and-hex-trust-reward-weights-to-zero"
+  ],
+  [
+   "CantonNews: the 18 December incident explained (23 Dec)",
+   "https://cantonnews.org/why-a-canton-vote-disrupted-rewards-and-delayed-traffic-credits-on-december-18"
+  ],
+  [
+   "CantonNews: free traffic discussion (23 Dec)",
+   "https://cantonnews.org/canton-roundup-obsidian-seeks-250-000-cc-for-upgrade-checks-as-hyprearn-gets-a-new-vote"
+  ],
+  [
+   "CantonNews: DWS euro money market fund (21 Dec)",
+   "https://cantonnews.org/dws-plans-to-issue-euro-money-market-fund-shares-on-canton-and-stellar"
+  ],
+  [
+   "CantonNews: Vala Wallet closes on 31 January (23 Dec)",
+   "https://cantonnews.org/vala-wallet-will-close-on-january-31-what-canton-users-need-to-move-first"
+  ],
+  [
+   "CantonNews: network stats (burn, supply)",
+   "https://cantonnews.org/network"
+  ],
+  [
+   "CantonNews: daily edition (27 Dec)",
+   "https://cantonnews.org/today"
+  ],
+  [
+   "Canton Foundation GitHub: CIPs",
+   "https://github.com/canton-foundation/cips"
+  ],
+  [
+   "Canton Foundation GitHub: dev fund",
+   "https://github.com/canton-foundation/canton-dev-fund"
+  ],
+  [
+   "AMBCrypto: post-quantum security and the CC rally (23 Dec)",
+   "https://ambcrypto.com/canton-network-activates-post-quantum-security-as-cc-rallies-9-whats-next/"
+  ],
+  [
+   "Yahoo Finance: CNTN price history",
+   "https://finance.yahoo.com/quote/CNTN/history/"
+  ],
+  [
+   "SEC EDGAR: Canton Strategic Holdings filings",
+   "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001861657&type=&dateb=&owner=include&count=20"
+  ],
+  [
+   "SEC EDGAR: ETF Opportunities Trust filings (REX-Osprey)",
+   "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001771146&type=485&dateb=&owner=include&count=40"
+  ]
+ ],
+ "video_vis": {
+  "price": 0.0908,
+  "tiles": [
+   [
+    "7 days",
+    "+17%",
+    "up"
+   ],
+   [
+    "30 days",
+    "+20%",
+    "up"
+   ],
+   [
+    "Bitcoin 7 days",
+    "+6%",
+    "up"
+   ],
+   [
+    "In rand",
+    "R1.61",
+    ""
+   ]
+  ],
+  "trend_h": "Back above the 50 day average",
+  "scenarios": [
+   [
+    "🟢 Bullish",
+    "Close above",
+    "$0.0925"
+   ],
+   [
+    "🟡 Base",
+    "Holds",
+    "$0.085 to $0.0925"
+   ],
+   [
+    "🔴 Bearish",
+    "Close below",
+    "$0.085"
+   ]
+  ],
+  "fundamentals": [
+   "🏦 DTCC passes 100 eligible securities",
+   "🗳️ USD1 wins its Featured Asset vote",
+   "📄 21shares closes its Canton ETF"
+  ]
+ },
+ "guides": {
+  "cc": {
+   "date": "2026-12-27",
+   "date_h": "27 December 2026",
+   "price": "<b>$0.0908</b>",
+   "chg": "About +17% / about +20%",
+   "mcap": "About $3.66 billion (top 25)",
+   "ath": "$0.1942 on 3 February 2026, about double today's price",
+   "supply": "40.29 billion CC, no maximum, still growing",
+   "vol": "About $10.5 million"
+  },
+  "cntn": {
+   "date": "2026-12-24",
+   "price": "$1.31",
+   "price_date": "24 December 2026",
+   "range": "$1.055 to $5.83"
+  }
+ },
+ "thumb": {
+  "hook": "Highest price since mid November",
+  "move": "+17%",
+  "move_label": "this week"
+ },
+ "video_script": [
+  {
+   "scene": "intro",
+   "text": "Hi, my name is MTG, Your Digital Architect. Thank you for taking the time to watch this weekly market report. Here is your Canton Coin update for the twenty seventh of December, twenty twenty six.",
+   "caption": "Hi, my name is MTG, Your Digital Architect. Thank you for taking the time to watch this weekly market report. Here is your Canton Coin update for 27 December 2026."
+  },
+  {
+   "scene": "price",
+   "text": "Canton Coin is at about nine point one cents, roughly one rand sixty one. That is up about seventeen percent for the week, while Bitcoin rose about six percent.",
+   "caption": "Canton Coin is at about $0.091, roughly R1.61. That is up about 17% for the week, while Bitcoin rose about 6%."
+  },
+  {
+   "scene": "trend",
+   "text": "On the chart, C C climbed back above its fifty day average and reached its highest price since mid November. Momentum is strong, so a rest here would be normal.",
+   "caption": "On the chart, CC climbed back above its 50 day average and reached its highest price since mid November. Momentum is strong, so a rest here would be normal."
+  },
+  {
+   "scene": "levels",
+   "text": "Support sits at eight point five cents, then seven point nine. Resistance sits at nine point two five cents, then ten cents.",
+   "caption": "Support sits at $0.085, then $0.079. Resistance sits at $0.0925, then $0.10."
+  },
+  {
+   "scene": "scenarios",
+   "text": "A daily close above nine point two five cents opens the way toward ten cents. Holding above eight point five means a healthy rest. A close below eight point five points back toward seven point nine.",
+   "caption": "A daily close above $0.0925 opens the way toward $0.10. Holding above $0.085 means a healthy rest. A close below $0.085 points back toward $0.079."
+  },
+  {
+   "scene": "fundamentals",
+   "text": "On the fundamentals, D T C C now lists more than one hundred securities that can be tokenized, up from thirty four in October. But twenty one shares is closing its Canton fund, and supply still grows a little, so the score stays mixed.",
+   "caption": "On the fundamentals, DTCC now lists more than 100 securities that can be tokenized, up from 34 in October. But 21shares is closing its Canton fund, and supply still grows a little, so the score stays mixed."
+  },
+  {
+   "scene": "burn",
+   "text": "Now, the universal burn. Canton's Super Validators approved it in October. Soon every Canton synchronizer running real business, not only the Global Synchronizer, will burn C C for its traffic. The first phase is expected in early twenty twenty seven. More use, more C C burned, fewer coins in circulation. If demand keeps growing, that is a real positive for the price.",
+   "caption": "Now, the universal burn. Canton's Super Validators approved it in October (CIP-0129). Soon every Canton synchronizer running real business, not only the Global Synchronizer, will burn CC for its traffic. The first phase is expected in early 2027 (an estimate). More use, more CC burned, fewer coins in circulation. If demand keeps growing, that is a real positive for the price."
+  },
+  {
+   "scene": "halving",
+   "text": "And the Canton halving. New C C supply steps down over time, and it has already been cut from forty billion to ten billion coins a year. The next halving, to five billion, is forecast for late summer twenty twenty nine. The one after, around twenty thirty four, takes it to two and a half billion a year, for good. The burn takes coins out, the halving slows new coins in. With growing demand, that is a positive for the price, and that is why I keep accumulating.",
+   "caption": "And the Canton halving. New CC supply steps down over time, and it has already been cut from 40 billion to 10 billion coins a year. The next halving, to 5 billion, is forecast for late summer 2029. The one after, around 2034, takes it to 2.5 billion a year, for good. The burn takes coins out, the halving slows new coins in. With growing demand, that is a positive for the price, and that is why I keep accumulating."
+  },
+  {
+   "scene": "guides",
+   "text": "Want to learn how to buy Canton Coin, or C N T N stock? Both step by step guides are waiting for you. Go to M T G tribe dot com slash C C, and M T G tribe dot com slash C N T N.",
+   "caption": "Want to learn how to buy Canton Coin, or CNTN stock? Both step-by-step guides are waiting for you: mtgtribe.com/cc and mtgtribe.com/cntn."
+  },
+  {
+   "scene": "tribe",
+   "text": "A big thank you to everyone in my M T G TRIBE WhatsApp group. You are the best. Not in the group yet? That is where I post my updates first. Join us at M T G tribe dot com slash group.",
+   "caption": "A big thank you to everyone in my MTG TRIBE WhatsApp group. You are the best. Not in the group yet? That is where I post my updates first. Join us at mtgtribe.com/group."
+  },
+  {
+   "scene": "streams",
+   "streams": [
+    "PRENET",
+    "Parity Arbitrage",
+    "Bellver Cards",
+    "ClickBaitPays",
+    "MoveMint",
+    "JetUp · TAG Markets",
+    "Aureus Alliance"
+   ],
+   "text": "Where does my money come from? I buy C C and C N T N with cash flow from my multiple streams of income. Go to M T G tribe dot com, tap Dashboard, then Menu, and look under Income streams. One, Prenet. Two, Parity Arbitrage. Three, Bellver Cards. Four, ClickBaitPays. Five, MoveMint. Six, JetUp and TAG Markets. Seven, Aureus Alliance. That is how I generate my cash flow. See one you like? Join, test drive it, and let's keep stacking C C and C N T N together.",
+   "caption": "Where does my money come from? I buy CC and CNTN with cash flow from my multiple streams of income. Go to mtgtribe.com, tap Dashboard, then Menu, and look under Income streams. One, PRENET. Two, Parity Arbitrage. Three, Bellver Cards. Four, ClickBaitPays. Five, MoveMint. Six, JetUp and TAG Markets. Seven, Aureus Alliance. That is how I generate my cash flow. See one you like? Join, test drive it, and let's keep stacking CC and CNTN together."
+  },
+  {
+   "scene": "bellver",
+   "text": "Before you go. Want to spend your crypto like cash? Get the Bellver crypto debit card, the card that can pay your bills. Fund it with crypto and spend in any currency, anywhere in the world. Then share it, and you can earn from ten to five hundred dollars for every card ordered through your link, plus monthly rewards as your team grows. Order yours, or become a partner, at Bellver affiliates dot com. Earnings are not guaranteed.",
+   "caption": "Before you go. Want to spend your crypto like cash? Get the Bellver crypto debit card, the card that can pay your bills. Fund it with crypto and spend in any currency, anywhere in the world. Then share it, and earn $10 to $500 for every card ordered through your link, plus monthly rewards as your team grows. Order yours, or become a partner, at bellveraffiliates.com. Earnings are not guaranteed."
+  },
+  {
+   "scene": "outro",
+   "text": "Quick reminder: none of this is financial advice. Always do your own research. Thank you for tuning in, and for every like, share, and comment. Your support means everything. And thank yourself for taking massive action today to change your future! I wish you nothing but the best, because YOU are the best. I'm MTG, Your Digital Architect. See you on the next one."
+  }
+ ],
+ "candles": {
+  "source": "Kraken CC/USD, daily candles",
+  "asof": "2026-12-27",
+  "rows": [
+   {
+    "d": "2026-10-29",
+    "o": 0.10056,
+    "h": 0.105,
+    "l": 0.0941,
+    "c": 0.09421,
+    "v": 20820217.84,
+    "ma20": 0.106982,
+    "ma50": 0.111928,
+    "rsi": 35.52
+   },
+   {
+    "d": "2026-10-30",
+    "o": 0.09427,
+    "h": 0.09882,
+    "l": 0.09035,
+    "c": 0.09852,
+    "v": 16099063.52,
+    "ma20": 0.105973,
+    "ma50": 0.11194,
+    "rsi": 41.04
+   },
+   {
+    "d": "2026-10-31",
+    "o": 0.09859,
+    "h": 0.09909,
+    "l": 0.09555,
+    "c": 0.09783,
+    "v": 7976366.86,
+    "ma20": 0.104574,
+    "ma50": 0.111942,
+    "rsi": 40.44
+   },
+   {
+    "d": "2026-11-01",
+    "o": 0.09782,
+    "h": 0.09893,
+    "l": 0.09641,
+    "c": 0.09771,
+    "v": 4887629.49,
+    "ma20": 0.10348,
+    "ma50": 0.11193,
+    "rsi": 40.33
+   },
+   {
+    "d": "2026-11-02",
+    "o": 0.09778,
+    "h": 0.09793,
+    "l": 0.09255,
+    "c": 0.09417,
+    "v": 8698670.41,
+    "ma20": 0.101933,
+    "ma50": 0.11192,
+    "rsi": 37.13
+   },
+   {
+    "d": "2026-11-03",
+    "o": 0.09416,
+    "h": 0.09784,
+    "l": 0.09296,
+    "c": 0.09636,
+    "v": 15417989.07,
+    "ma20": 0.101,
+    "ma50": 0.111917,
+    "rsi": 40.29
+   },
+   {
+    "d": "2026-11-04",
+    "o": 0.09635,
+    "h": 0.101,
+    "l": 0.09477,
+    "c": 0.09941,
+    "v": 12643124.3,
+    "ma20": 0.100692,
+    "ma50": 0.112088,
+    "rsi": 44.48
+   },
+   {
+    "d": "2026-11-05",
+    "o": 0.09954,
+    "h": 0.10494,
+    "l": 0.0925,
+    "c": 0.09626,
+    "v": 16627675.99,
+    "ma20": 0.100325,
+    "ma50": 0.112006,
+    "rsi": 41.26
+   },
+   {
+    "d": "2026-11-06",
+    "o": 0.09626,
+    "h": 0.10477,
+    "l": 0.09378,
+    "c": 0.09421,
+    "v": 19318630.56,
+    "ma20": 0.099876,
+    "ma50": 0.111861,
+    "rsi": 39.27
+   },
+   {
+    "d": "2026-11-07",
+    "o": 0.0942,
+    "h": 0.09549,
+    "l": 0.09261,
+    "c": 0.09398,
+    "v": 4745893.68,
+    "ma20": 0.099512,
+    "ma50": 0.111521,
+    "rsi": 39.04
+   },
+   {
+    "d": "2026-11-08",
+    "o": 0.09402,
+    "h": 0.09414,
+    "l": 0.08896,
+    "c": 0.09016,
+    "v": 8788979.03,
+    "ma20": 0.098759,
+    "ma50": 0.111135,
+    "rsi": 35.37
+   },
+   {
+    "d": "2026-11-09",
+    "o": 0.09039,
+    "h": 0.09274,
+    "l": 0.08721,
+    "c": 0.09139,
+    "v": 10032224.57,
+    "ma20": 0.098063,
+    "ma50": 0.110781,
+    "rsi": 37.41
+   },
+   {
+    "d": "2026-11-10",
+    "o": 0.09147,
+    "h": 0.09262,
+    "l": 0.08732,
+    "c": 0.0894,
+    "v": 9777106.22,
+    "ma20": 0.096955,
+    "ma50": 0.110194,
+    "rsi": 35.46
+   },
+   {
+    "d": "2026-11-11",
+    "o": 0.08948,
+    "h": 0.09458,
+    "l": 0.08925,
+    "c": 0.09065,
+    "v": 12660242.3,
+    "ma20": 0.096361,
+    "ma50": 0.109709,
+    "rsi": 37.66
+   },
+   {
+    "d": "2026-11-12",
+    "o": 0.09061,
+    "h": 0.09168,
+    "l": 0.08649,
+    "c": 0.08879,
+    "v": 10589465.84,
+    "ma20": 0.095739,
+    "ma50": 0.109285,
+    "rsi": 35.71
+   },
+   {
+    "d": "2026-11-13",
+    "o": 0.08873,
+    "h": 0.08923,
+    "l": 0.085,
+    "c": 0.08552,
+    "v": 11915699.31,
+    "ma20": 0.094938,
+    "ma50": 0.108719,
+    "rsi": 32.53
+   },
+   {
+    "d": "2026-11-14",
+    "o": 0.08552,
+    "h": 0.08595,
+    "l": 0.07501,
+    "c": 0.07766,
+    "v": 21306752.76,
+    "ma20": 0.093769,
+    "ma50": 0.107685,
+    "rsi": 26.43
+   },
+   {
+    "d": "2026-11-15",
+    "o": 0.07761,
+    "h": 0.08576,
+    "l": 0.07499,
+    "c": 0.0857,
+    "v": 19363102.99,
+    "ma20": 0.093085,
+    "ma50": 0.106683,
+    "rsi": 39.02
+   },
+   {
+    "d": "2026-11-16",
+    "o": 0.0857,
+    "h": 0.08676,
+    "l": 0.08046,
+    "c": 0.08233,
+    "v": 14603637.0,
+    "ma20": 0.09224,
+    "ma50": 0.105585,
+    "rsi": 36.22
+   },
+   {
+    "d": "2026-11-17",
+    "o": 0.08223,
+    "h": 0.08405,
+    "l": 0.07855,
+    "c": 0.08228,
+    "v": 9322915.55,
+    "ma20": 0.091327,
+    "ma50": 0.104608,
+    "rsi": 36.18
+   },
+   {
+    "d": "2026-11-18",
+    "o": 0.08213,
+    "h": 0.08556,
+    "l": 0.08102,
+    "c": 0.08179,
+    "v": 9803435.05,
+    "ma20": 0.090706,
+    "ma50": 0.103775,
+    "rsi": 35.75
+   },
+   {
+    "d": "2026-11-19",
+    "o": 0.08188,
+    "h": 0.08364,
+    "l": 0.07955,
+    "c": 0.08044,
+    "v": 7277215.97,
+    "ma20": 0.089802,
+    "ma50": 0.102854,
+    "rsi": 34.53
+   },
+   {
+    "d": "2026-11-20",
+    "o": 0.0804,
+    "h": 0.08108,
+    "l": 0.07314,
+    "c": 0.07464,
+    "v": 13047585.63,
+    "ma20": 0.088642,
+    "ma50": 0.101946,
+    "rsi": 29.81
+   },
+   {
+    "d": "2026-11-21",
+    "o": 0.07455,
+    "h": 0.07687,
+    "l": 0.07091,
+    "c": 0.07623,
+    "v": 14225669.06,
+    "ma20": 0.087569,
+    "ma50": 0.101075,
+    "rsi": 32.53
+   },
+   {
+    "d": "2026-11-22",
+    "o": 0.07619,
+    "h": 0.07619,
+    "l": 0.07155,
+    "c": 0.07314,
+    "v": 10718468.13,
+    "ma20": 0.086517,
+    "ma50": 0.100048,
+    "rsi": 30.09
+   },
+   {
+    "d": "2026-11-23",
+    "o": 0.07327,
+    "h": 0.08131,
+    "l": 0.07319,
+    "c": 0.07857,
+    "v": 12354848.39,
+    "ma20": 0.085627,
+    "ma50": 0.099027,
+    "rsi": 38.79
+   },
+   {
+    "d": "2026-11-24",
+    "o": 0.07856,
+    "h": 0.07994,
+    "l": 0.07367,
+    "c": 0.07502,
+    "v": 9104255.12,
+    "ma20": 0.084408,
+    "ma50": 0.097997,
+    "rsi": 35.66
+   },
+   {
+    "d": "2026-11-25",
+    "o": 0.07505,
+    "h": 0.07835,
+    "l": 0.0725,
+    "c": 0.0775,
+    "v": 10533072.73,
+    "ma20": 0.08347,
+    "ma50": 0.097001,
+    "rsi": 39.34
+   },
+   {
+    "d": "2026-11-26",
+    "o": 0.07745,
+    "h": 0.08005,
+    "l": 0.07519,
+    "c": 0.07527,
+    "v": 6654480.02,
+    "ma20": 0.082523,
+    "ma50": 0.096123,
+    "rsi": 37.28
+   },
+   {
+    "d": "2026-11-27",
+    "o": 0.07519,
+    "h": 0.07688,
+    "l": 0.0727,
+    "c": 0.07418,
+    "v": 8977214.91,
+    "ma20": 0.081533,
+    "ma50": 0.095232,
+    "rsi": 36.27
+   },
+   {
+    "d": "2026-11-28",
+    "o": 0.07415,
+    "h": 0.07609,
+    "l": 0.0727,
+    "c": 0.07418,
+    "v": 9306719.37,
+    "ma20": 0.080734,
+    "ma50": 0.094259,
+    "rsi": 36.27
+   },
+   {
+    "d": "2026-11-29",
+    "o": 0.07426,
+    "h": 0.07538,
+    "l": 0.07059,
+    "c": 0.07431,
+    "v": 8874356.08,
+    "ma20": 0.07988,
+    "ma50": 0.093371,
+    "rsi": 36.51
+   },
+   {
+    "d": "2026-11-30",
+    "o": 0.07435,
+    "h": 0.07534,
+    "l": 0.0729,
+    "c": 0.07489,
+    "v": 8936659.19,
+    "ma20": 0.079154,
+    "ma50": 0.092352,
+    "rsi": 37.62
+   },
+   {
+    "d": "2026-12-01",
+    "o": 0.07475,
+    "h": 0.079,
+    "l": 0.07428,
+    "c": 0.07489,
+    "v": 6999771.38,
+    "ma20": 0.078367,
+    "ma50": 0.091458,
+    "rsi": 37.62
+   },
+   {
+    "d": "2026-12-02",
+    "o": 0.07501,
+    "h": 0.07857,
+    "l": 0.07269,
+    "c": 0.07547,
+    "v": 11399405.28,
+    "ma20": 0.0777,
+    "ma50": 0.090466,
+    "rsi": 38.86
+   },
+   {
+    "d": "2026-12-03",
+    "o": 0.07547,
+    "h": 0.07611,
+    "l": 0.06746,
+    "c": 0.07283,
+    "v": 21338841.69,
+    "ma20": 0.077066,
+    "ma50": 0.089622,
+    "rsi": 35.41
+   },
+   {
+    "d": "2026-12-04",
+    "o": 0.07289,
+    "h": 0.07367,
+    "l": 0.06419,
+    "c": 0.06455,
+    "v": 21071545.6,
+    "ma20": 0.076411,
+    "ma50": 0.088801,
+    "rsi": 27.25
+   },
+   {
+    "d": "2026-12-05",
+    "o": 0.06455,
+    "h": 0.07,
+    "l": 0.06115,
+    "c": 0.06901,
+    "v": 38351563.95,
+    "ma20": 0.075576,
+    "ma50": 0.08811,
+    "rsi": 35.83
+   },
+   {
+    "d": "2026-12-06",
+    "o": 0.06925,
+    "h": 0.07402,
+    "l": 0.06907,
+    "c": 0.07286,
+    "v": 20903263.54,
+    "ma20": 0.075103,
+    "ma50": 0.087503,
+    "rsi": 42.17
+   },
+   {
+    "d": "2026-12-07",
+    "o": 0.07285,
+    "h": 0.07437,
+    "l": 0.06931,
+    "c": 0.07028,
+    "v": 19649742.61,
+    "ma20": 0.074502,
+    "ma50": 0.086883,
+    "rsi": 39.36
+   },
+   {
+    "d": "2026-12-08",
+    "o": 0.0703,
+    "h": 0.0703,
+    "l": 0.06613,
+    "c": 0.0678,
+    "v": 10170427.03,
+    "ma20": 0.073803,
+    "ma50": 0.086135,
+    "rsi": 36.83
+   },
+   {
+    "d": "2026-12-09",
+    "o": 0.06785,
+    "h": 0.07363,
+    "l": 0.06683,
+    "c": 0.0702,
+    "v": 11504255.75,
+    "ma20": 0.073291,
+    "ma50": 0.085433,
+    "rsi": 40.8
+   },
+   {
+    "d": "2026-12-10",
+    "o": 0.07017,
+    "h": 0.07358,
+    "l": 0.06778,
+    "c": 0.06852,
+    "v": 10926374.61,
+    "ma20": 0.072985,
+    "ma50": 0.084572,
+    "rsi": 38.95
+   },
+   {
+    "d": "2026-12-11",
+    "o": 0.06853,
+    "h": 0.07099,
+    "l": 0.0677,
+    "c": 0.06943,
+    "v": 7025608.7,
+    "ma20": 0.072645,
+    "ma50": 0.08391,
+    "rsi": 40.53
+   },
+   {
+    "d": "2026-12-12",
+    "o": 0.06942,
+    "h": 0.07113,
+    "l": 0.06907,
+    "c": 0.06972,
+    "v": 6057188.28,
+    "ma20": 0.072474,
+    "ma50": 0.08328,
+    "rsi": 41.05
+   },
+   {
+    "d": "2026-12-13",
+    "o": 0.06978,
+    "h": 0.07232,
+    "l": 0.06918,
+    "c": 0.07014,
+    "v": 9078943.69,
+    "ma20": 0.072052,
+    "ma50": 0.082652,
+    "rsi": 41.84
+   },
+   {
+    "d": "2026-12-14",
+    "o": 0.07013,
+    "h": 0.07277,
+    "l": 0.06944,
+    "c": 0.06995,
+    "v": 12186341.8,
+    "ma20": 0.071799,
+    "ma50": 0.08203,
+    "rsi": 41.57
+   },
+   {
+    "d": "2026-12-15",
+    "o": 0.06995,
+    "h": 0.07499,
+    "l": 0.06901,
+    "c": 0.07278,
+    "v": 19978942.7,
+    "ma20": 0.071563,
+    "ma50": 0.081498,
+    "rsi": 47.1
+   },
+   {
+    "d": "2026-12-16",
+    "o": 0.07288,
+    "h": 0.07742,
+    "l": 0.06974,
+    "c": 0.07234,
+    "v": 15329420.63,
+    "ma20": 0.071416,
+    "ma50": 0.08096,
+    "rsi": 46.37
+   },
+   {
+    "d": "2026-12-17",
+    "o": 0.07224,
+    "h": 0.07719,
+    "l": 0.07127,
+    "c": 0.07315,
+    "v": 19373835.8,
+    "ma20": 0.071365,
+    "ma50": 0.080412,
+    "rsi": 47.98
+   },
+   {
+    "d": "2026-12-18",
+    "o": 0.07319,
+    "h": 0.07682,
+    "l": 0.07232,
+    "c": 0.07643,
+    "v": 13926405.61,
+    "ma20": 0.071477,
+    "ma50": 0.080057,
+    "rsi": 54.0
+   },
+   {
+    "d": "2026-12-19",
+    "o": 0.07632,
+    "h": 0.07945,
+    "l": 0.07632,
+    "c": 0.07849,
+    "v": 4683311.3,
+    "ma20": 0.071687,
+    "ma50": 0.079656,
+    "rsi": 57.34
+   },
+   {
+    "d": "2026-12-20",
+    "o": 0.07859,
+    "h": 0.07859,
+    "l": 0.0753,
+    "c": 0.0761,
+    "v": 3695538.21,
+    "ma20": 0.071747,
+    "ma50": 0.079222,
+    "rsi": 52.57
+   },
+   {
+    "d": "2026-12-21",
+    "o": 0.07611,
+    "h": 0.08038,
+    "l": 0.07471,
+    "c": 0.08017,
+    "v": 8411043.51,
+    "ma20": 0.072011,
+    "ma50": 0.078871,
+    "rsi": 58.85
+   },
+   {
+    "d": "2026-12-22",
+    "o": 0.08026,
+    "h": 0.08673,
+    "l": 0.07879,
+    "c": 0.08426,
+    "v": 22633803.3,
+    "ma20": 0.072451,
+    "ma50": 0.078673,
+    "rsi": 64.01
+   },
+   {
+    "d": "2026-12-23",
+    "o": 0.08432,
+    "h": 0.08454,
+    "l": 0.07768,
+    "c": 0.07901,
+    "v": 9891601.92,
+    "ma20": 0.07276,
+    "ma50": 0.078326,
+    "rsi": 54.56
+   },
+   {
+    "d": "2026-12-24",
+    "o": 0.079,
+    "h": 0.08342,
+    "l": 0.07745,
+    "c": 0.08247,
+    "v": 10027968.53,
+    "ma20": 0.073655,
+    "ma50": 0.077987,
+    "rsi": 58.87
+   },
+   {
+    "d": "2026-12-25",
+    "o": 0.0825,
+    "h": 0.0889,
+    "l": 0.08218,
+    "c": 0.08871,
+    "v": 16044497.38,
+    "ma20": 0.07464,
+    "ma50": 0.077836,
+    "rsi": 65.27
+   },
+   {
+    "d": "2026-12-26",
+    "o": 0.08871,
+    "h": 0.0925,
+    "l": 0.08833,
+    "c": 0.09028,
+    "v": 10475564.05,
+    "ma20": 0.075511,
+    "ma50": 0.077757,
+    "rsi": 66.67
+   },
+   {
+    "d": "2026-12-27",
+    "o": 0.09028,
+    "h": 0.09105,
+    "l": 0.08962,
+    "c": 0.0907,
+    "v": 538431.86,
+    "ma20": 0.076533,
+    "ma50": 0.077692,
+    "rsi": 67.05
+   }
+  ]
+ }
+}

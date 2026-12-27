@@ -7,14 +7,14 @@ welcoming, motivational ... we can chill out ... not technical questions at all.
   - every line is something one friendly person says to another: hello, how are you, take your time, I am here. It never asks or offers an answer about how Neural
     Bet works, its money, its people or its results, and it never makes MTG look like somebody who knows;
   - it never says that somebody has joined or should join, promises nothing, and presses nobody;
-  - under his name stands "Just one of the members". On the pages where people get stuck (HELP) one small line names Neural Bet's own support, its only
+  - under his name stands "Just a member". On the pages where people get stuck (HELP) one small line names Neural Bet's own support, its only
     official contact by its own guide.
 Every page ends in a small chat: a warm heading (`ask`), a line, and three short openers the visitor can tap; each opens WhatsApp with those words. The green button,
 the top bar, the bottom bar, the menu and the footer carry the page's own hello (`need`). words() adds the page's name and address, so MTG sees where somebody is.
 build.py stops when a page has no entry, when two buttons anywhere would send the same words, or when a link to the group is left on this site."""
 import re, urllib.parse
 NUM, SHOWN = '27721714626', '+27 72 171 4626'
-WHO = 'Just one of the members'
+WHO = 'Just a member'
 HELP = ('app', 'money', 'io', 'start', 'ans')
 SUP = 'For your account or a transfer, Neural Bet\u2019s own support is the right place: <a href="https://t.me/neuralbetsupport" target="_blank" rel="noopener">@neuralbetsupport</a> on Telegram. And never share your wallet key with anyone.'
 TALK = {                                                                             # page: heading, line, hello, three openers

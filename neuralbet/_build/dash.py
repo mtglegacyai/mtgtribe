@@ -1,11 +1,15 @@
 """The dashboard and the pull-down menu: one glass panel of icon tiles, the look of MTG's Parity menu (MTG, 26 Dec 2026: "a proper, professional,
-elegant, premium dashboard similar to the one attached"). build.py calls panel(), menu() and sky().
+elegant, premium dashboard similar to the one attached"). build.py calls panel() and menu().
 
 Rules: every page of the guide is one tile, 3 across on every screen; thin gold line icons (lucide, ISC licence, so nothing of Neural Bet's own look);
 labels of 1 or 2 lines, Every Word Capitalised. Take Action never holds a join, log-in or referral button for Neural Bet (build.py stops on the link)."""
-import random
 
 ICONS = {
+ 'people': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.870"/><path d="M16 3.130a4 4 0 0 1 0 7.750"/>',
+ 'pulse': '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+ 'play': '<circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/>',
+ 'flag': '<path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.330 2q2 0 3.070-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.530"/>',
+ 'chat': '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
  'bot': '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>',
  'scale': '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
  'phone': '<rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/>',
@@ -31,22 +35,22 @@ WA = '<svg class="wm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy=
 ic = lambda n: f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">{ICONS[n]}</svg>'
 
 # key, icon, label on the tile, a few words that show from tablets up
-MAIN = [('what', 'bot', 'What Is Neural Bet?'), ('how', 'scale', 'How It Works'), ('app', 'phone', 'Inside The App'),
+MAIN = [('what', 'bot', 'What Is Neural Bet?'), ('how', 'scale', 'How It Works'), ('team', 'people', 'The Founders'), ('app', 'phone', 'Inside The App'), ('track', 'pulse', 'Your Daily View'),
         ('money', 'wallet', 'Where Your Money Goes'), ('io', 'inout', 'Deposits And Withdrawals'), ('split', 'pie', 'The Profit Split'),
         ('results', 'chart', 'The Results'), ('nums', 'checks', 'The Numbers, Checked'), ('risk', 'umbrella', 'The Risks'), ('terms', 'file', 'The Terms'),
-        ('legit', 'search', 'Is It Legit?'), ('sim', 'calc', 'Try The Simulator')]   # Quick Answers is in the bottom bar and under People Ask
+        ('legit', 'search', 'Is It Legit?'), ('start', 'flag', 'Get Started In 5 Steps'), ('sim', 'calc', 'Try The Simulator')]   # Quick Answers is in the bottom bar and under People Ask
 BASE3 = [('b_what', 'ticket', 'Prediction Markets'), ('b_price', 'tag', 'Reading A Price'), ('b_fees', 'receipt', 'Exchange Fees')]
-MORE = {'sim': 'Two prices, both fees, your half.', 'ans': 'Short answers to what people ask.'}
+MORE = {'sim': 'What $100 or more could add up to.', 'ans': 'Short answers to what people ask.'}
 
 def tile(i, k, icon, label, url, one, no=0, cur=False):
     n = f'<em class="tn" aria-hidden="true">{no}</em>' if no else ''
     return f'<li{f" data-s={k}" if no else ""} style="--i:{i}"><a href="{url}"{" aria-current=page" if cur else ""}>{n}<span class="ti">{ic(icon)}</span><b>{label}</b><small>{one}</small></a></li>'
 
 def tiles(U, order, lines, cur=None):
-    """The 12 tiles, then the three basics: (main list, basics list)."""
+    """The 15 tiles, then the three basics: (main list, basics list)."""
     one = {**lines, **MORE}
     a = ''.join(tile(i, k, icn, lb, U[k], one[k], order.index(k) + 1 if k in order else 0, cur == k) for i, (k, icn, lb) in enumerate(MAIN))
-    b = ''.join(tile(i + 12, k, icn, lb, U[k], one[k], 0, cur == k) for i, (k, icn, lb) in enumerate(BASE3))
+    b = ''.join(tile(i + 15, k, icn, lb, U[k], one[k], 0, cur == k) for i, (k, icn, lb) in enumerate(BASE3))
     return a, b
 
 def act(go):
@@ -59,19 +63,12 @@ def go(url, text, extra=''): return f'<a class="pgo" href="{url}" {extra}><span>
 
 def panel(U, order, lines, mins):
     a, b = tiles(U, order, lines)
-    more = f'<a class="ac wide" href="/dashboard/">{ic("grid")}<span>MTG\u2019s Income Streams And Tools</span></a>'
-    return (f'<div class="gp" id="pages"><h2 class="gl">Neural Bet In {mins} Minutes</h2><ul class="tls" id="tiles">{a}</ul>'
-            f'<h2 class="gl">Take Action</h2>{act(go(U["what"], "Start At Page 1", "data-go data-sim=" + U["sim"]))}'
-            f'<h2 class="gl">New To This? The Basics</h2><ul class="tls">{b}</ul>{more}</div>')
+    more = f'<a class="ac wide" href="{U["tut"]}">{ic("play")}<span>Watch: Deposit And Withdraw</span></a><a class="ac wide" href="/dashboard/">{ic("grid")}<span>MTG\u2019s Income Streams And Tools</span></a>'
+    return (f'<div class="gp" id="pages"><h2 class="gl0">Neural Bet In {mins} Minutes</h2><ul class="tls" id="tiles">{a}</ul>'
+            f'<h2 class="gl0">Take Action</h2>{act(go(U["what"], "Start At Page 1", "data-go data-sim=" + U["sim"]))}'
+            f'<h2 class="gl0">New To This? The Basics</h2><ul class="tls">{b}</ul>{more}</div>')
 
 def menu(U, order, lines, mins, cur):
     a, b = tiles(U, order, lines, cur)
-    return (f'<dialog class="menu gp" id="menu" aria-label="Menu"><div class="mhd"><h2 class="gl">Neural Bet In {mins} Minutes</h2><button type="button" class="mx" data-close aria-label="Close the menu">{ic("x")}</button></div>'
-            f'<ul class="tls">{a}</ul><h2 class="gl">The Basics</h2><ul class="tls">{b}</ul><h2 class="gl">Take Action</h2>{act(go(U["guide"], "Open The Dashboard"))}</dialog>')
-
-def sky():
-    """Stars, two orbits and one gold light that travels along them, slowly. Behind the dashboard only."""
-    r = random.Random(7); st = ''.join(f'<rect x="{r.uniform(0,1200):.0f}" y="{r.uniform(0,900):.0f}" width="{(s := r.choice([1.6, 2, 2.6]))}" height="{s}" opacity="{r.uniform(.18,.6):.2f}"/>' for _ in range(120))
-    return ('<div class="sky" aria-hidden="true"><svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMin slice"><g fill="#a9cfe0">' + st + '</g>'
-            '<g fill="none"><ellipse cx="640" cy="250" rx="520" ry="230" transform="rotate(-14 640 250)" stroke="#e9bd66" stroke-opacity=".28"/><ellipse cx="560" cy="300" rx="380" ry="330" transform="rotate(24 560 300)" stroke="#7cc5d4" stroke-opacity=".2"/></g></svg>'
-            '<i class="orb"></i></div>')
+    return (f'<dialog class="menu gp" id="menu" aria-label="Menu"><div class="mhd"><h2 class="gl0">Neural Bet In {mins} Minutes</h2><button type="button" class="mx" data-close aria-label="Close the menu">{ic("x")}</button></div>'
+            f'<ul class="tls">{a}</ul><h2 class="gl0">The Basics</h2><ul class="tls">{b}</ul><h2 class="gl0">Take Action</h2>{act(go(U["guide"], "Open The Dashboard"))}</dialog>')

@@ -38,8 +38,8 @@ Every Sunday the "Canton CC Weekly Report" scheduled task:
    Chart rules (MTG): candlesticks, MA20 (gold), MA50 (blue), volume and RSI 14, in a 3D tilted panel, clean: **no
    Bollinger Bands** (too busy). The trend and levels scenes use it; support and resistance are drawn on the levels scene.
    **The Bellver card in the ad** (MTG, 27 Dec 2026): from the 3 January 2027 video on it is a gold card with the name **MTG TRIBE** and a
-   masked number: `tools/canton-weekly/assets/card/bellver-gold-card.webp`, drawn by `make_card.py` next to it and used by this video only
-   (`CARD` in video.py). The pages keep their own card picture. Never go back to the black card with a stranger's name.
+   masked number: `tools/canton-weekly/assets/card/bellver-gold-card.webp`, drawn by `make_card.py` next to it (`CARD` in video.py).
+   The pages show the same card from `assets/tribe/bellver-gold-card-960.webp`. Never go back to the black card with a stranger's name.
 1c. **The ending (MTG, 29 Nov 2026: "I love it, approved"; the standard for every weekly video from now on):** video.py's outro runs in stages on his words (cues in
    `CUE_PHRASES["outro"]`): Not financial advice, then Thank you for tuning in with big Like 👍, Share and Comment 💬 icons that pop
    exactly as he says each word (rings and small emoji bursts), Your support means everything 💛, MASSIVE ACTION 🚀 with turning rays,

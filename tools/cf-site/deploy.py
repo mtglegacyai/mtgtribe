@@ -5,12 +5,13 @@
   python3 tools/cf-site/deploy.py SITE worker     upload worker.js with its bucket binding
   python3 tools/cf-site/deploy.py SITE routes     send APEX and www.APEX to the worker
   python3 tools/cf-site/deploy.py SITE forward-off / forward-on   switch the temporary forward to mtgtribe.com off (or back on)
+  python3 tools/cf-site/deploy.py mtglive publisher   upload publish-worker.js at publish.mtgtribe.com (GitHub Actions sends main there: publish.py)
   python3 tools/cf-site/deploy.py SITE bucket / preview   create the private bucket / the private preview host (mtgtribe)
-  SITE: bwp (bitcoinwealthpays.com), cbpus (clickbaitpaysus.com) or mtgtribe (mtgtribe.com: preview and standby copy only)
+  SITE: bwp (bitcoinwealthpays.com), cbpus (clickbaitpaysus.com), mtglive (mtgtribe.com, the live website) or mtgtribe (preview.mtgtribe.com, private previews)
 
 The files are the repo's main branch (git ls-tree origin/main; CF_REF=origin/<branch> publishes a branch), so run `git fetch` first. After every /bw or /cbp
 build and its pull request, run `sync` for that site. The API token is the one saved on MTG's Default cloud environment."""
-import hashlib, json, os, subprocess, sys, urllib.parse, urllib.request
+import concurrent.futures, hashlib, json, os, subprocess, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 
 API = 'https://api.cloudflare.com/client/v4'
@@ -22,9 +23,12 @@ SITES = {
     # mtgtribe.com (4 Dec 2026): GitHub Pages stays the live host; this is the private preview (preview.mtgtribe.com, never indexed)
     # and the standby copy that takes over with `routes` if GitHub ever fails. exclude = _config.yml's exclude list.
     'mtgtribe': dict(apex='mtgtribe.com', account='8d9ff9dc58dffd8b2e6c4cf78df823f3', zone='a3af20362333d2fee2da2a568225d697',
-                     bucket='mtgtribe-site', worker='mtgtribe-site', repo='/home/user/mtgtribe', preview='preview.mtgtribe.com', fallback=True,
-                     exclude=('tools/', 'jetup/media/', 'altruva/media/', 'mint/media/', 'cntn/media/', 'parity/media/', 'Gemfile', 'node_modules/', 'vendor/')),
+                     bucket='mtgtribe-site', worker='mtgtribe-site', repo='/home/user/mtgtribe', preview='preview.mtgtribe.com',
+                     exclude=('tools/', 'jetup/media/', 'altruva/media/', 'mint/media/', 'cntn/media/', 'parity/media/', 'neuralbet/media/', 'Gemfile', 'node_modules/', 'vendor/')),
 }
+# mtgtribe.com itself, served by Cloudflare (27 Dec 2026). Its own bucket and Worker, so a private preview (the bucket above) can never reach visitors.
+# publish.py fills it from main after every merge (GitHub Actions); `sync` here is only for repairs and always publishes main.
+SITES['mtglive'] = {**{k: v for k, v in SITES['mtgtribe'].items() if k != 'preview'}, 'bucket': 'mtgtribe-live', 'worker': 'mtgtribe-live', 'fallback': True, 'live': True}
 SKIP = {'CNAME', 'README.md', 'LICENSE'}
 # What to publish: the repo's main branch, or CF_REF=origin/<branch> while the MusaTheGiant account is offline and pull requests
 # cannot be merged there (4 Dec 2026). Always run `dry` first: it must say 0 to remove unless files really go.
@@ -66,8 +70,27 @@ def stored(c):
         if not (r.get('result_info') or {}).get('is_truncated'): return have
 
 
+def upload_worker(account, name, code, meta):
+    b = 'cfsite' + hashlib.md5(code.encode()).hexdigest()
+    body = (f'--{b}\r\nContent-Disposition: form-data; name="metadata"\r\nContent-Type: application/json\r\n\r\n{json.dumps(meta)}\r\n'
+            f'--{b}\r\nContent-Disposition: form-data; name="worker.js"; filename="worker.js"\r\nContent-Type: application/javascript+module\r\n\r\n{code}\r\n--{b}--\r\n').encode()
+    r = call('PUT', f"{API}/accounts/{account}/workers/scripts/{name}", body, f'multipart/form-data; boundary={b}')
+    return 'uploaded' if r.get('success') else r.get('errors') or r
+
+
+def host_route(c, host, worker, comment):         # a host with no server behind it: an originless proxied record and a route to the worker
+    if not call('GET', f"{API}/zones/{c['zone']}/dns_records?name={host}").get('result'):
+        r = call('POST', f"{API}/zones/{c['zone']}/dns_records", {'type': 'AAAA', 'name': host, 'content': '100::', 'proxied': True, 'comment': comment})
+        print('dns', host, 'added' if r.get('success') else r.get('errors'))
+    if f'{host}/*' in {x['pattern'] for x in call('GET', f"{API}/zones/{c['zone']}/workers/routes").get('result') or []}: print('route ok', f'{host}/*'); return
+    r = call('POST', f"{API}/zones/{c['zone']}/workers/routes", {'pattern': f'{host}/*', 'script': worker})
+    print('route', f'{host}/*', 'added' if r.get('success') else r.get('errors'))
+
+
 def main():
     site, step = sys.argv[1], sys.argv[2]; c = SITES[site]
+    if c.get('live') and REF != 'origin/main': sys.exit('mtglive is the live website: only main is published there. Private previews go to `mtgtribe`.')
+    if site == 'mtgtribe' and step in ('routes', 'proxy-on', 'proxy-off'): sys.exit('`mtgtribe` is the private preview. The live website is `mtglive`.')
     if step in ('dry', 'sync'):
         want = files(c['repo'], c.get('exclude', ())); have = stored(c) if step == 'sync' else {}
         todo = []
@@ -75,16 +98,24 @@ def main():
             data = blob(c['repo'], sha)
             if have.get(k) != hashlib.md5(data).hexdigest(): todo.append((k, data))
         keep = tuple(x for x in os.environ.get('CF_KEEP', '').split(',') if x)   # private preview folders MTG still opens, e.g. parity-remakes/
-        gone = [k for k in have if k not in want and not (keep and k.startswith(keep))]
+        gone = [k for k in have if k not in want and not k.startswith('.publish/') and not (keep and k.startswith(keep))]
         print(f"{c['apex']}: {len(want)} files, {len(todo)} to upload, {len(gone)} to remove")
         if step == 'dry': return
-        for k, data in todo:
-            r = call('PUT', f"{API}/accounts/{c['account']}/r2/buckets/{c['bucket']}/objects/{urllib.parse.quote(k)}", data, 'application/octet-stream')
-            if not r.get('success'): sys.exit(f'upload failed for {k}: {r.get("errors") or r}')
-        for k in gone:
-            call('DELETE', f"{API}/accounts/{c['account']}/r2/buckets/{c['bucket']}/objects/{urllib.parse.quote(k)}")
+        obj = lambda k: f"{API}/accounts/{c['account']}/r2/buckets/{c['bucket']}/objects/{urllib.parse.quote(k)}"
+        def put(kd):
+            for i in range(4):
+                try: r = call('PUT', obj(kd[0]), kd[1], 'application/octet-stream')
+                except OSError as e: r = {'errors': str(e)}
+                if r.get('success'): return
+                time.sleep(3 * 2 ** i)
+            raise SystemExit(f'upload failed for {kd[0]}: {r.get("errors") or r}')
+        with concurrent.futures.ThreadPoolExecutor(8) as ex:      # pictures, styles and scripts first, then the pages that use them
+            list(ex.map(put, [x for x in todo if not x[0].endswith('.html')])); list(ex.map(put, [x for x in todo if x[0].endswith('.html')]))
+        for k in gone: call('DELETE', obj(k))
         after = stored(c)
         bad = [k for k, sha in want.items() if after.get(k) != hashlib.md5(blob(c['repo'], sha)).hexdigest()]
+        if c.get('live') and (todo or gone):      # a new number: the edge cache of worker.js lets go of the old pages
+            call('PUT', f"{API}/accounts/{c['account']}/r2/buckets/{c['bucket']}/objects/.publish/version", f'{int(time.time())}'.encode(), 'text/plain')
         print('checked against the bucket:', 'all files match' if not bad else f'{len(bad)} differ: {bad[:5]}')
         if bad: sys.exit(1)
     elif step == 'worker':
@@ -93,11 +124,12 @@ def main():
                 'bindings': [{'type': 'r2_bucket', 'name': 'SITE', 'bucket_name': c['bucket']}, {'type': 'plain_text', 'name': 'APEX', 'text': c['apex']}]}
         if c.get('preview'): meta['bindings'].append({'type': 'plain_text', 'name': 'PREVIEW', 'text': c['preview']})
         if c.get('fallback'): meta['bindings'].append({'type': 'plain_text', 'name': 'FALLBACK', 'text': c['apex']})
-        b = 'cfsite' + hashlib.md5(code.encode()).hexdigest()
-        body = (f'--{b}\r\nContent-Disposition: form-data; name="metadata"\r\nContent-Type: application/json\r\n\r\n{json.dumps(meta)}\r\n'
-                f'--{b}\r\nContent-Disposition: form-data; name="worker.js"; filename="worker.js"\r\nContent-Type: application/javascript+module\r\n\r\n{code}\r\n--{b}--\r\n').encode()
-        r = call('PUT', f"{API}/accounts/{c['account']}/workers/scripts/{c['worker']}", body, f'multipart/form-data; boundary={b}')
-        print('worker', c['worker'], 'uploaded' if r.get('success') else r.get('errors') or r)
+        if c.get('live'): meta['bindings'].append({'type': 'plain_text', 'name': 'CACHE', 'text': '1'})
+        print('worker', c['worker'], upload_worker(c['account'], c['worker'], code, meta))
+    elif step == 'publisher':                     # the Worker that GitHub Actions sends main's files to (publish-worker.js, publish.py)
+        code = (Path(__file__).parent / 'publish-worker.js').read_text()
+        print('worker', upload_worker(c['account'], 'mtgtribe-publish', code, {'main_module': 'worker.js', 'compatibility_date': '2026-11-01', 'bindings': [{'type': 'r2_bucket', 'name': 'SITE', 'bucket_name': c['bucket']}]}))
+        host_route(c, 'publish.' + c['apex'], 'mtgtribe-publish', 'receives the website from GitHub Actions (Worker), signed runs of main only')
     elif step == 'routes':
         have = {x['pattern']: x for x in call('GET', f"{API}/zones/{c['zone']}/workers/routes").get('result') or []}
         for pat in (f"{c['apex']}/*", f"www.{c['apex']}/*"):
@@ -108,16 +140,7 @@ def main():
         r = call('POST', f"{API}/accounts/{c['account']}/r2/buckets", {'name': c['bucket']})
         print('bucket', c['bucket'], 'created' if r.get('success') else r.get('errors'))
     elif step == 'preview':                       # the private preview host: an originless proxied record and a route to the worker
-        host = c['preview']; have = call('GET', f"{API}/zones/{c['zone']}/dns_records?name={host}").get('result') or []
-        if not have:
-            r = call('POST', f"{API}/zones/{c['zone']}/dns_records", {'type': 'AAAA', 'name': host, 'content': '100::', 'proxied': True,
-                     'comment': 'private preview and standby copy of the site (Worker), never indexed'})
-            print('dns', host, 'added' if r.get('success') else r.get('errors'))
-        routes = {x['pattern'] for x in call('GET', f"{API}/zones/{c['zone']}/workers/routes").get('result') or []}
-        if f'{host}/*' not in routes:
-            r = call('POST', f"{API}/zones/{c['zone']}/workers/routes", {'pattern': f'{host}/*', 'script': c['worker']})
-            print('route', f'{host}/*', 'added' if r.get('success') else r.get('errors'))
-        else: print('route ok', f'{host}/*')
+        host_route(c, c['preview'], c['worker'], 'private preview and standby copy of the site (Worker), never indexed')
     elif step in ('proxy-on', 'proxy-off'):       # the switch itself, after `routes`: the website records through Cloudflare (on) or straight to GitHub Pages (off)
         on = step == 'proxy-on'
         for x in call('GET', f"{API}/zones/{c['zone']}/dns_records?per_page=100").get('result') or []:

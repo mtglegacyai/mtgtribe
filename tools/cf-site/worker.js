@@ -38,13 +38,49 @@ function reply(obj, key, req, status) {
 
 export default {
   async fetch(req, env, ctx) {
-    if (env.FALLBACK && env.FALLBACK === new URL(req.url).hostname) ctx.passThroughOnException();   // an error here: GitHub Pages answers instead
-    const r = await serve(req, env), url = new URL(req.url);
+    const url = new URL(req.url);
+    if (env.FALLBACK) {   // mtgtribe.com's live Worker
+      if (env.FALLBACK === url.hostname) ctx.passThroughOnException();   // an error here: GitHub Pages answers instead
+      if (url.pathname.startsWith('/.well-known/acme-challenge/')) return fetch(req);   // GitHub renews its own certificate through this address
+    }
+    const r = env.CACHE ? await cached(req, env, ctx, url) : await serve(req, env);
     if (!(env.PREVIEW && url.hostname === env.PREVIEW)) return r;
     const h = new Headers(r.headers); h.set('x-robots-tag', 'noindex, nofollow');   // the private preview and standby copy is never indexed
     return new Response(r.body, { status: r.status, headers: h });
   }
 };
+
+// The live site's edge cache (27 Dec 2026): a page is kept at Cloudflare's edge under the number of the last publish, so it opens as fast as
+// GitHub Pages did, and a new publish reaches visitors within about half a minute. The number is the object .publish/version, written by publish.py.
+let V = null;   // each visitor's request asks for itself: on Cloudflare one request may not wait for another one's answer
+async function version(env, ctx) {
+  const ask = async () => { const o = await env.SITE.get('.publish/version'); V = { v: o ? (await o.text()).trim() : 'none', t: Date.now() }; };
+  const age = V ? Date.now() - V.t : Infinity;
+  if (age > 300000) await ask(); else if (age > 20000) { V.t += 10000; ctx.waitUntil(ask().catch(() => {})); }
+  return V.v;
+}
+
+async function cached(req, env, ctx, url) {
+  if (req.method !== 'GET' && req.method !== 'HEAD' || req.headers.has('range') || url.hostname !== env.APEX || url.protocol !== 'https:') return serve(req, env);
+  const key = new Request(`https://${env.APEX}/.edge/${await version(env, ctx)}${url.pathname}`), hit = await caches.default.match(key);
+  let r = hit;
+  if (!r) {
+    r = await serve(new Request(req.url), env);
+    if (r.status !== 200) return req.method === 'HEAD' ? new Response(null, r) : r;
+    if (Number(r.headers.get('content-length')) < 5e6) {
+      const keep = r.clone(), h = new Headers(keep.headers); h.set('cache-control', 'public, max-age=86400');
+      ctx.waitUntil(caches.default.put(key, new Response(keep.body, { status: 200, headers: h })).catch(() => {}));
+    }
+  }
+  const h = new Headers(r.headers); h.set('cache-control', 'public, max-age=600'); h.set('x-edge', hit ? 'hit' : 'miss');
+  for (const k of ['age', 'cf-cache-status', 'expires']) h.delete(k);
+  const tag = x => x.trim().replace(/^W\//, ''), inm = req.headers.get('if-none-match'), etag = h.get('etag');
+  // Cloudflare drops the etag of a page it adds its visitor counter to, so a browser may ask by date instead.
+  const since = inm ? NaN : Date.parse(req.headers.get('if-modified-since') || ''), made = Date.parse(h.get('last-modified') || '');
+  if (inm && etag && inm.split(',').some(x => tag(x) === tag(etag)) || made <= since) { r.body?.cancel(); h.delete('content-length'); return new Response(null, { status: 304, headers: h }); }
+  if (req.method === 'HEAD') { r.body?.cancel(); return new Response(null, { status: 200, headers: h }); }
+  return new Response(r.body, { status: 200, headers: h });
+}
 
 // The private preview (and standby) host, env.PREVIEW (e.g. preview.mtgtribe.com): the same site, never indexed, robots.txt says
 // Disallow: /, redirects stay on that host. The real domain (env.APEX) behaves like GitHub Pages; www and http go to https://APEX.

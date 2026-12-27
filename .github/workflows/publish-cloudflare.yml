@@ -1,0 +1,38 @@
+# mtgtribe.com goes live on Cloudflare after every merge to main (27 Dec 2026). No secrets: tools/cf-site/publish-worker.js checks GitHub's own pass.
+name: Publish mtgtribe.com to Cloudflare
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: publish-cloudflare
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/parity/media/
+            !/jetup/media/
+            !/altruva/media/
+            !/mint/media/
+            !/cntn/media/
+            !/neuralbet/media/
+            !/tools/
+            /tools/cf-site/
+      - run: python3 tools/cf-site/publish.py

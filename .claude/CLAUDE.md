@@ -1095,6 +1095,19 @@ DNSSEC off, every record copied, no email on either domain). **GitHub Pages is s
   robots Disallow). It is the real-preview link for MTG for site changes, and if GitHub ever fails: sync main, set the website records to
   proxied and run `routes` (mtgtribe.com/* and www) so Cloudflare serves the copy.
 
+## mtgtribe.com is published to Cloudflare by itself (MTG, 27 Dec 2026: "Yes, start moving mtgtribe.com onto Cloudflare")
+
+Every merge to main starts the GitHub Action "Publish mtgtribe.com to Cloudflare" (`.github/workflows/publish-cloudflare.yml`): it sends the changed
+files to the live storage, checks all of them (MD5) and stops without changing anything if a large part of the website would disappear. It also runs
+every morning (05:17 SA) as a self-check. No password exists anywhere: `tools/cf-site/publish-worker.js` (publish.mtgtribe.com) only accepts GitHub's own signed pass
+from that workflow on main. **Two separate copies, never mix them:** `mtglive` = the live website (bucket and Worker `mtgtribe-live`, main only);
+`mtgtribe` = private previews (preview.mtgtribe.com, bucket `mtgtribe-site`, branches allowed). The live Worker keeps pages at Cloudflare's edge under the
+number of the last publish, so a new publish shows within about half a minute. Whether visitors already come through it: the last line of this section.
+Repair by hand: `python3 tools/cf-site/deploy.py mtglive sync`. The switch: `mtglive routes`, then `mtglive proxy-on`; **back to GitHub Pages at once:
+`python3 tools/cf-site/deploy.py mtglive proxy-off`**. GitHub Pages keeps publishing too, as the backup. A new private folder at the root goes into
+`_config.yml` AND into `exclude` in deploy.py, or it would be on the live website.
+Status 27 Dec 2026: publisher being tested, visitors still come through GitHub Pages.
+
 ## Standing rule: refresh the Cloudflare standby copy after every mtgtribe.com publish (MTG, 21 Dec 2026)
 
 MTG asked whether all his websites were "safely on Cloudflare". They are not all served by it: mtgtribe.com, musathegiant.com and

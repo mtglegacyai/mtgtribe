@@ -859,7 +859,7 @@ llms.txt. So change the radar here only. Private preview of any musathegiant.com
 
 MTG: "My neuralbet website must be at mtgtribe.com/neuralbet this website is about neuralbet, not primarily about prediction markets." **Live since 26 Dec 2026**
 (MTG: "Correct it & go live", on the corrections and the box below). It replaced the "Prediction Markets, Made Simple" preview of the same day; those lessons are now four small basics pages.
-- **THE FACELIFT (MTG, 27 Dec 2026, his 31 minute recording "Facelift"; on the private preview first, live only after his "put it live"). It wins over every older line below:**
+- **THE FACELIFT (MTG, 27 Dec 2026, his 31 minute recording "Facelift"; he saw the private preview, then "Put it live": live the same day). It wins over every older line below:**
   the top bar on every page and screen is the name, **Menu in the middle, WhatsApp at the right** (no text links); the landing page is the moving picture above the fold, **one button, Dashboard**, the WhatsApp
   card, nothing else; the footer **starts at the disclaimer**; "See The Details" and "All Pages" are gone; a page has **Previous and Next, close together** (page 1 only "How It Works", in the middle) with its
   one short line above them (`NEXT`), the bars top and bottom stay, no second button to the next page; the dashboard's bright button is always **Start At Page 1**. **Videos:** both films as ringed play buttons on

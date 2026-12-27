@@ -5,7 +5,7 @@
   'use strict';
   const d = document, w = window, el = d.querySelector('.flm'), N = w.NBV; if (!el || !N) return;
   const q = s => el.querySelector(s), I = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`, RM = w.matchMedia('(prefers-reduced-motion:reduce)').matches, MQ = w.matchMedia('(max-width:699px) and (orientation:portrait)'), KEY = 'nb-sound', net = navigator.connection || {}, slow = net.saveData || /2g|3g/.test(net.effectiveType || '');
-  const pic = q('.fs'), film = q('.fv'), loop = q('.lp'), go = q('.xpl'), sub = q('.sub'), end = q('.fin'), ctl = q('.fct'), END = N.end, au = d.createElement('audio'); au.preload = 'none'; au.src = N.voice;
+  const pic = q('.fs'), film = q('.flv'), loop = q('.lp'), go = q('.xpl'), sub = q('.sub'), end = q('.fin'), ctl = q('.fct'), END = N.end, au = d.createElement('audio'); au.preload = 'none'; au.src = N.voice;
   let snd = true, k = 'cover', part = null, soft = RM, playing = false, want = false, vis = true, raf = 0, cueN = -2, wi = -1, S = null, idle = 0, big = false; try { snd = localStorage.getItem(KEY) !== 'off'; } catch (e) {}
   const clk = () => soft ? au : film, cls = (c, on) => el.classList.toggle(c, on);
 

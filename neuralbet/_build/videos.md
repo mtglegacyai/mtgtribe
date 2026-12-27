@@ -22,3 +22,12 @@ Where a recording and Neural Bet's own documents disagree, `/neuralbet/numbers/`
 | Insurance | | None that the host knows of [41:12] | | No guarantee |
 
 Never used on the site: the calls' advice about country limits, the names of hosts and callers, and any earnings claim as a promise.
+
+## The app walkthrough on the site (27 Dec 2026)
+
+Neural Bet's own film "NeuralBet App Walkthrough" (4:35, 9:16, sample data only), from MTG's Drive. MTG: "Add to the attached video where it will be useful,
+where it will help someone understand how to navigate the neural pet app, and publish." Whole on `/neuralbet/the-app/#watch` with 12 moments (`MOMENTS`), and one
+part at a time (`PARTS`, it closes itself where the part ends) on the money, deposits, split, results and terms pages. `/neuralbet/the-app/?t=66` opens it at 1:06.
+To swap it: put the new MP4 and its light cut (480p, about 300 kbps) in `neuralbet/media/` (ignored by git), run `python3 tools/media/r2media.py sync`, put
+the first 8 characters of each MD5 in `VID`, check the times in `MOMENTS` and `PARTS`, run `cover.py <mp4>` and `build.py`. To take it off: remove `{tour()}` and
+the `part(...)` buttons in neural.py, `VOBJ` in build.py and the video entry in sitemap-home.xml, then delete the two files from the bucket.

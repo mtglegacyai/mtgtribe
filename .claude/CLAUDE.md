@@ -871,6 +871,10 @@ MTG: "My neuralbet website must be at mtgtribe.com/neuralbet this website is abo
 - **No referral link and no join button for Neural Bet** until there is proof from outside: every account it trades from, an audit, a licence (`build.py` stops on the link). The footer
   says MTG has an affiliate account and that this is not its official website. Its terms (article 18) forbid using its logo, pictures, videos or founders' names without written
   permission: our own robot and drawings instead, no screenshots.
+  **One exception, by MTG's own order (27 Dec 2026: "Add to the attached video where it will be useful, where it will help someone understand how to navigate the neural
+  pet app, and publish"):** Neural Bet's own app walkthrough (4:35, sample data), named as theirs: whole on /neuralbet/the-app/ with 12 moments to tap, one part at a time on the
+  money, deposits, split, results and terms pages (`VID`, `MOMENTS`, `PARTS` in neural.py; how to swap it or take it off: `_build/videos.md`). MTG was told about article 18 and to
+  ask @neuralbetsupport for a written OK. The MP4s are never in this public repository (`neuralbet/media/` is ignored by git); they play from media.mtgtribe.com.
 - **"What The Public Records Show"** (`RECORDS` in neural.py, approved word for word by MTG, 26 Dec 2026) sits on the home, deposits and legit pages: our own reading of the public
   blockchain and of Polymarket's public trades. Three lines were corrected with it: Neural Bet *says* it doesn't guess (its account placed 30 sports bets), one trading account was found, its
   results are still unconfirmed. Change the box only after reading the records again (`REC_DATE`). Wallet addresses never go in this repository or on the site: it is public.

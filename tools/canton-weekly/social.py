@@ -7,7 +7,7 @@ Writes (default OUT_DIR /tmp/canton-social/DATE, never committed, the site does 
   canton-weekly-DATE-square.jpg              1080x1080  WhatsApp groups, Facebook post, WhatsApp Status
   canton-weekly-DATE-x-1600x900.jpg          1600x900   X (Twitter), wide, nothing near the edges so X never crops it
   canton-weekly-DATE-x-portrait-1080x1350.jpg 1080x1350 X on phones, shown big and uncropped
-  canton-weekly-DATE-vertical-1080x1920.jpg  1080x1920  TikTok cover, Facebook and Instagram Reels covers, Telegram and WhatsApp Status
+  canton-weekly-DATE-vertical-1080x1920.jpg  1080x1920  Facebook and Instagram Reels covers, Telegram and WhatsApp Status
                                                         (everything inside the middle 3:4, y 240 to 1680, so the Instagram grid keeps it)
   canton-weekly-DATE-pinterest-1000x1500.jpg 1000x1500  Pinterest pin (2:3)
 Same look as thumb.py (price, weekly move, hook, MTG's photo, the week's chart, the report address). Run after thumb.py,
@@ -69,7 +69,7 @@ f'''<div class="frame"></div>{c["logo"]}<div class="pill"><i></i>WEEKLY REPORT �
 <p class="hook">{HOOK}</p><div class="mtg">{c["ring"]}<div class="who">MTG 👑 <span>| Your Digital Architect</span></div></div>
 <div class="url"><i>▶</i>{URL}</div>''',(40,1040,960,1180))
 
-# 9:16, 1080x1920 (MTG, 13 Dec 2026: TikTok, Instagram, Facebook, Pinterest and YouTube every week). Content stays in y 260 to 1660.
+# 9:16, 1080x1920 (MTG, 13 Dec 2026: Instagram, Facebook, Pinterest and YouTube every week; no TikTok since 21 Dec 2026). Content stays in y 260 to 1660.
 v916=page(1080,1920,""".vig{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,5,6,.95) 0%,rgba(4,5,6,.55) 45%,rgba(4,5,6,.2) 70%,rgba(4,5,6,.85) 100%)}
 .frame{inset:24px}.logo{position:absolute;left:80px;top:270px;height:60px}.pill{position:absolute;right:80px;top:272px;font-size:20px}
 .k{position:absolute;left:80px;top:400px;font-size:32px}.row{position:absolute;left:72px;top:448px;display:flex;align-items:flex-end;gap:24px}.price{font-size:200px}.move{margin-bottom:22px}
@@ -136,11 +136,11 @@ res = {"square": T.shoot(h, S, S, base + "-square.jpg"),
 # One numbered thumbnail per platform, in MTG's order (MTG, 13 Dec 2026: "thumbnails for each social platform, all the time").
 import shutil
 yt = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "canton-weekly", d["date"], "poster.jpg")
-PACK = [("1-tiktok-cover-1080x1920.jpg", res["vertical"]), ("2-pinterest-pin-1000x1500.jpg", res["pinterest"]),
-        ("3-facebook-reels-cover-1080x1920.jpg", res["vertical"]), ("3-facebook-feed-1080x1080.jpg", res["square"]),
-        ("4-telegram-status-1080x1920.jpg", res["vertical"]), ("5-instagram-reels-cover-1080x1920.jpg", res["vertical"]),
-        ("6-youtube-thumbnail-1920x1080.jpg", yt if os.path.exists(yt) else None),
-        ("7-whatsapp-1080x1080.jpg", res["square"]), ("8-x-1600x900.jpg", res["x_wide"])]
+PACK = [("1-pinterest-pin-1000x1500.jpg", res["pinterest"]),
+        ("2-facebook-reels-cover-1080x1920.jpg", res["vertical"]), ("2-facebook-feed-1080x1080.jpg", res["square"]),
+        ("3-telegram-status-1080x1920.jpg", res["vertical"]), ("4-instagram-reels-cover-1080x1920.jpg", res["vertical"]),
+        ("5-youtube-thumbnail-1920x1080.jpg", yt if os.path.exists(yt) else None), ("6-x-1600x900.jpg", res["x_wide"]),
+        ("7-whatsapp-group-1080x1080.jpg", res["square"]), ("8-whatsapp-status-1080x1350.jpg", res["x_portrait"])]
 pack = os.path.join(OUT, "pack"); os.makedirs(pack, exist_ok=True)
 res["pack"] = []
 for name, src in PACK:

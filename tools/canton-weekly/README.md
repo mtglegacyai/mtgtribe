@@ -66,31 +66,32 @@ Every Sunday the "Canton CC Weekly Report" scheduled task:
    South African time, as `<lastmod>` to every page the run changed, so Google knows to crawl them again) and, for the
    newest report only, refreshes the `data-snap` numbers on /cc/ and /cntn/ from the `guides` block).
 5. Commit to a `claude/canton-weekly-DATE` branch, push it, then publish on your own (MTG, 8 Nov 2026, confirmed 22 Nov 2026:
-   "I do want you to publish these weekly reports automatically"). Do not wait for "publish". Run these as four separate
-   commands, exactly as written, so they match the allow rules in `.claude/settings.json`:
+   "I do want you to publish these weekly reports automatically", and again 27 Dec 2026: "Always put it live ... from today going forward").
+   Do not wait for "publish", even if the task prompt still says so: his later words win. Run these as four separate
+   commands, exactly as written, so they match any allow rules MTG has set (on 27 Dec 2026 there was no `.claude/settings.json` and auto mode blocked the push):
    `git fetch origin main`, `git checkout -B main origin/main`, `git merge --no-edit claude/canton-weekly-DATE`,
-   `git push origin main`. Then confirm the four URLs load and send MTG the "it is live" notification.
+   `git push origin main`. Then confirm the four URLs load, refresh the Cloudflare standby copy (CLAUDE.md), deliver the
+   posting pack and send MTG the "it is live" notification.
    If the push is still refused, do not work around it: notify MTG that the report is ready on its branch.
 
-## Posting pack (MTG, 22 Nov 2026; platforms set 13 Dec 2026)
+## Posting pack (MTG, 22 Nov 2026; platforms set 13 Dec 2026; no TikTok, confirmed 27 Dec 2026)
 
-MTG, 13 Dec 2026: "Please include compelling hooks/titles, descriptions, CTA, and links for TikTok, Instagram, Facebook, Pinterest,
-and YouTube all the time." So every weekly report ends with a posting pack, in his platform order (CLAUDE.md, 8 Dec 2026):
+MTG, 27 Dec 2026: "Always put it live, and provide me with social posting pack, exclude TikTok. Do this from today going forward."
+So every weekly report ends with a posting pack, delivered in the same run, right after the report is live. **Never TikTok**: no cover,
+caption, cut or section. His order (CLAUDE.md, 21 Dec 2026), each with a compelling hook or title, description, CTA and links:
 
-1. **TikTok**, 2. **Pinterest**, 3. **Facebook**, 4. **Instagram**, 5. **YouTube**, then WhatsApp group, WhatsApp Status and X.
+1. **Pinterest**, 2. **Facebook**, 3. **Telegram status**, 4. **Instagram**, 5. **YouTube**, 6. **X**, then WhatsApp group and WhatsApp status.
 
 **Thumbnails first, one for each platform, every week** (MTG, 13 Dec 2026: "And thumbnails for each social platform, all the
-time"): social.py also writes them numbered in his order to `/tmp/canton-social/DATE/pack/` (1 TikTok, 2 Pinterest, 3 Facebook
-Reels and feed, 4 Telegram Status, 5 Instagram, 6 YouTube, 7 WhatsApp, 8 X): send all of them as files. (Run `python3.12 tools/canton-weekly/social.py tools/canton-weekly/data/DATE.json` after thumb.py):
-TikTok, Facebook Reels and Instagram Reels cover `-vertical-1080x1920.jpg` (content inside the middle 3:4 for the Instagram grid);
+time"): social.py also writes them numbered in his order to `/tmp/canton-social/DATE/pack/` (1 Pinterest, 2 Facebook
+Reels and feed, 3 Telegram status, 4 Instagram, 5 YouTube, 6 X, 7 WhatsApp group, 8 WhatsApp status in 4:5): send all of them as files. (Run `python3.12 tools/canton-weekly/social.py tools/canton-weekly/data/DATE.json` after thumb.py):
+Facebook Reels and Instagram Reels cover `-vertical-1080x1920.jpg` (content inside the middle 3:4 for the Instagram grid);
 Pinterest pin `-pinterest-1000x1500.jpg`; Facebook feed and WhatsApp `-square.jpg`; YouTube thumbnail `poster.jpg`; link preview
 `og.jpg`; X `-x-1600x900.jpg` and `-x-portrait-1080x1350.jpg`; plus the full-quality video.mp4.
 
 **Then, per platform, in that order, each in its own plain-text code block:** a compelling hook or title (factual, this week's
 real news, no hype), the description, one clear CTA, the links laid out with pointing fingers (label, blank line, 👉 link, blank
 line: the "post descriptions" rule in `.claude/CLAUDE.md`, no trailing slash), MTG's full four-line signature, hashtags last.
-- **TikTok:** hook line for the first second of the video, a short caption, CTA "Full report:" then 👉 and the report address (never
-  "link in bio": MTG, 19 Dec 2026; no earning or income words, no #MLM). Hashtags 4 to 6.
 - **Pinterest:** pin title (under 100 characters, search words first: "Canton Coin price analysis ..."), description of 2 to 3
   sentences rich in search words, and the destination link (the report address).
 - **Facebook:** hook, short description with the 3 or 4 key points as ✔️ lines, CTA, report link and /cc link, signature, hashtags.
@@ -102,7 +103,7 @@ Check marks are always ✔️. No em or en dashes. Not financial advice, no inco
 **Copy and paste ready (MTG, 13 Dec 2026: "No need to say things like hook, title, just make it easy for me to copy and paste each one,
 without having to delete things"):** no labels such as "Hook:", "Title:", "Description:" or "Tags:" inside any code block. Each
 thing he pastes into its own box gets its own code block (YouTube: title, description, tags; Pinterest: title, description, link),
-with the platform and field named only as a heading outside the block. A TikTok, Facebook or Instagram caption is one block,
+with the platform and field named only as a heading outside the block. A Facebook or Instagram caption is one block,
 starting straight with the hook line.
 
 ## Prices on the guides

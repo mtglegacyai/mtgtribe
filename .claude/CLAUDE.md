@@ -17,7 +17,8 @@ PRENET on Zoom daily 11:00 AM and 8:00 PM (Zoom meeting 634 876 7820). When the 
 
 Brand rules live in MTG's "mtg-creative-standard" skill. No em or en dashes anywhere. Never publish or push live
 without MTG's approval, except the weekly Canton report: since 8 November 2026 MTG wants it published automatically,
-then a notification that it is live (see `tools/canton-weekly/README.md`). Slogan, exactly: Let's Get This Crypto! 💪
+then a notification that it is live (see `tools/canton-weekly/README.md`; MTG, 27 Dec 2026: "Always put it live, and provide me with
+social posting pack, exclude TikTok. Do this from today going forward"). Slogan, exactly: Let's Get This Crypto! 💪
 
 ## Reminder for MTG (saved 5 November 2026, at MTG's request)
 

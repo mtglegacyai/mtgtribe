@@ -11,7 +11,9 @@ Sharegain, NRI, LayerZero and Goldman Sachs added 6 December 2026 from each comp
 LSEG and HQLAx added 13 December 2026 from each company's own site (HQLAx also linked from the Canton Foundation's 9 December members post);
 CCIL (Clearing Corporation of India) is named unlinked: its site refused automated checks on 13 December 2026;
 tZERO, Temple Digital Group, World Liberty Financial and Fujitsu added 20 December 2026 from each company's own site (tZERO and Temple linked from
-CantonNews' 19 December sources); Lombard Systems is named unlinked: no official address could be verified on 20 December 2026):
+CantonNews' 19 December sources); Lombard Systems is named unlinked: no official address could be verified on 20 December 2026;
+21shares, Raydium, Deutsche Asset Management, Taurus and Hex Trust added 27 December 2026, each opened and checked on its own site;
+Vala Wallet is named unlinked: it closes on 31 January 2027):
 - Canton Network's official ecosystem directory (cantonecosystem.com, linked from canton.network)
 - Canton Wiki project pages, and each project's own homepage
 - The company's own site for exchanges, brokers and tax offices
@@ -77,6 +79,11 @@ OFFICIAL = {
     "tZERO": ("https://www.tzero.com/", "tzero.com", "Regulated platform for tokenized securities, planning a US Treasury trade on Canton", "noopener"),
     "Temple Digital Group": ("https://templedigitalgroup.com/", "templedigitalgroup.com", "Institutional trading venue on Canton", "noopener"),
     "World Liberty Financial": ("https://worldlibertyfinancial.com/", "worldlibertyfinancial.com", "Issuer of the USD1 stablecoin", "noopener"),
+    "21shares": ("https://www.21shares.com/", "21shares.com", "Crypto fund company, closing its US Canton Network ETF in January 2027", "noopener"),
+    "Raydium": ("https://raydium.io/", "raydium.io", "Exchange on Solana with bridged CC pools", "noopener"),
+    "Deutsche Asset Management": ("https://www.dws.com/", "dws.com", "Asset manager (DWS) planning a tokenized euro fund on Canton", "noopener"),
+    "Taurus": ("https://www.taurushq.com/", "taurushq.com", "Digital asset infrastructure company for banks", "noopener"),
+    "Hex Trust": ("https://www.hextrust.com/", "hextrust.com", "Digital asset custodian", "noopener"),
     "Fujitsu": ("https://www.fujitsu.com/global/", "fujitsu.com", "Japanese technology company, approved as a Canton validator operator", "noopener"),
     "CoinMarketCap": ("https://coinmarketcap.com/currencies/canton-network/", "coinmarketcap.com", "Canton Coin price data", "noopener"),
     # Brokers and markets
@@ -111,7 +118,7 @@ PATTERNS = [
 ] + [(k, r"\b" + re.escape(k) + r"\b") for k in (
     "Nightly", "Bron", "Ledger", "Cypherock", "VALR", "Kraken", "Bybit", "KuCoin", "MEXC", "OneSwap", "Cantex",
     "CaviarNine", "CBTC", "Rocky", "Ligero", "DTCC", "CoinGecko", "CoinMarketCap", "Robinhood", "SoFi",
-    "EasyEquities", "SEC", "SARS", "HMRC", "IRS", "Nomura", "Progmat", "OpenZeppelin", "Talos", "Marex", "Broadridge", "Fairmint", "Sharegain", "NRI", "LayerZero", "LSEG", "HQLAx", "tZERO", "Temple Digital Group", "World Liberty Financial", "Fujitsu")]
+    "EasyEquities", "SEC", "SARS", "HMRC", "IRS", "Nomura", "Progmat", "OpenZeppelin", "Talos", "Marex", "Broadridge", "Fairmint", "Sharegain", "NRI", "LayerZero", "LSEG", "HQLAx", "tZERO", "Temple Digital Group", "World Liberty Financial", "Fujitsu", "21shares", "Raydium", "Deutsche Asset Management", "Taurus", "Hex Trust")]
 _RX = [(k, re.compile(p)) for k, p in PATTERNS]
 
 # Never link inside these elements (links, headings, FAQ questions, buttons, code, scripts).

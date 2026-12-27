@@ -1,68 +1,73 @@
 """Talk to MTG, one on one (MTG, 27 Dec 2026: "each and every single page must have my WhatsApp link on the button ... easily visible, so that at any point they
-can just connect with me, and based on the page they are connecting with me from, I want it to have a customized message ... I want them to connect with me directly";
-later the same day, on the first cards: "not compelling, not good enough ... ask the most relevant question ... the most important questions ... more engaging, more
-short bullet points").
+can just connect with me, and based on the page they are connecting with me from, I want it to have a customized message ... I want them to connect with me directly").
 
-So every page ends in a small chat. MTG asks the question that page leaves open (`ask`, with one `line` under it), and three short questions wait as the visitor's reply.
-A tap on one opens WhatsApp with exactly that question, so MTG knows at once what somebody needs. The green button, the top bar, the bottom bar, the menu and the
-footer carry the page's general message (`need`). link() adds the page's name and address (his rule of 16 Nov 2026: the exact page and what they need).
-build.py stops when a page has no entry, when two buttons anywhere would send the same words, when a page carries another page's message, or when a link to the group
-is left on this site. The rules for the words: a question a visitor would really ask, answered on the page or by MTG in one message; short enough for two lines on a
-phone; no income promise, and nobody says here that they have joined. The pages about money add KEY."""
+MTG IS A MEMBER, NOT NEURAL BET'S SUPPORT (MTG, the same day, on a version with questions such as "Which coin and network do I choose?": "those questions ... should be
+directed to Neural Bet support. I'm not a support guy for them. Just a member, just like everybody else ... I may not have answers ... just a friendly, warm,
+welcoming, motivational ... we can chill out ... not technical questions at all. Not questions that might make someone think that I have that information"). So:
+  - every line is something one friendly person says to another: hello, how are you, take your time, I am here. It never asks or offers an answer about how Neural
+    Bet works, its money, its people or its results, and it never makes MTG look like somebody who knows;
+  - it never says that somebody has joined or should join, promises nothing, and presses nobody;
+  - under his name stands "Just one of the members". On the pages where people get stuck (HELP) one small line names Neural Bet's own support, its only
+    official contact by its own guide.
+Every page ends in a small chat: a warm heading (`ask`), a line, and three short openers the visitor can tap; each opens WhatsApp with those words. The green button,
+the top bar, the bottom bar, the menu and the footer carry the page's own hello (`need`). words() adds the page's name and address, so MTG sees where somebody is.
+build.py stops when a page has no entry, when two buttons anywhere would send the same words, or when a link to the group is left on this site."""
 import re, urllib.parse
 NUM, SHOWN = '27721714626', '+27 72 171 4626'
-KEY = 'Never share your wallet key with anyone, not even with me.'; KEYS = ('app', 'money', 'io', 'start')
-TALK = {                                                                             # page: ask, line, need, three replies
-    'home': ('What Would You Ask Me If We Sat Together?', 'Don\u2019t guess. Ask me, and I\u2019ll answer you myself.', 'I would like to talk to you about Neural Bet. Do you have a few minutes for my questions?',
-             ('Is Neural Bet right for someone like me?', 'What happens to my money after I send it?', 'Is $100 enough to begin?')),
-    'guide': ('All These Pages, Or One Straight Answer?', 'Short on time? Tell me what matters most to you.', 'I would like to know where to begin with Neural Bet. Can you please guide me?',
-              ('What should I read first?', 'Can you explain it to me in two minutes?', 'What do most people ask you first?')),
-    'what': ('Could You Explain Neural Bet To A Friend?', 'Not yet? Then let\u2019s get you there, in simple words.', 'Can you please explain to me, in simple words, what Neural Bet is?',
-             ('How can two tickets cost less than $1.00?', 'Where does the gain come from?', 'Is this betting, or something else?')),
-    'how': ('At Which Step Did You Say, \u201cWait, What If?\u201d', 'That\u2019s the step to talk about. Which one was it?', 'I have a question about how Neural Bet works. Can you please walk me through it?',
-            ('What if only one of the two tickets is bought?', 'How big must the gap be?', 'How do they know it is the same question?')),
-    'team': ('What Would You Ask The Founders?', 'Give me your question. I\u2019ll tell you what is known, and what isn\u2019t.', 'I have a question about the founders of Neural Bet. Can you please help me?',
-             ('Who are they, in plain words?', 'What did they do before Neural Bet?', 'How can I check their background myself?')),
-    'app': ('Which Button Are You Afraid To Tap?', 'Ask me about it first. Tell me which screen you\u2019re on.', 'I need help finding my way around the Neural Bet app. Can you please help me?',
-            ('Where do I see my money?', 'What does the Auto-deposit switch do?', 'How do I know I\u2019m in the right app?')),
-    'track': ('What Would You Do If Today Was A Minus?', 'Losing trades happen. Let\u2019s read one together, calmly.', 'I have a question about what Neural Bet shows each day. Can you please help me read it?',
-              ('What does one line tell me?', 'What does a minus do to my money?', 'How often should I look at it?')),
-    'money': ('Who Holds Your Money After You Send It?', 'If you\u2019re not sure, ask me before you send anything.', 'I have a question about where my money goes with Neural Bet. Can you please explain it to me?',
-              ('Is it still my money, or is it a loan?', 'Can I keep it in my own wallet first?', 'What if the company can\u2019t pay me back?')),
-    'io': ('About To Send Money? Check With Me First.', 'Two minutes now can save you the whole transfer.', 'I need help with a deposit or a withdrawal on Neural Bet. Can you please guide me, step by step?',
-           ('Which coin and network do I choose?', 'How long does a withdrawal take?', 'My transfer hasn\u2019t arrived. What now?')),
-    'split': ('You Keep Half. Who Gets The Other Half?', 'Give me an amount, and I\u2019ll show you every slice.', 'I have a question about how a gain is shared on Neural Bet. Can you please show me an example?',
-              ('How much of a $10 gain is mine?', 'Do I pay anything when there is no gain?', 'What happens when there is a loss?')),
-    'results': ('What Would Make You Believe These Numbers?', 'Tell me. I\u2019ll show you what is proven, and what isn\u2019t yet.', 'I have a question about the results of Neural Bet. Can we talk about them?',
-                ('Has anyone outside checked these results?', 'How bad was the worst day?', 'Can a whole month bring nothing?')),
-    'nums': ('Which Number Made You Look Twice?', 'Send it to me, and I\u2019ll tell you where it comes from.', 'I have a question about one of the Neural Bet numbers. Can you please clear it up for me?',
-             ('Is it $100, $200 or $3,000 to start?', 'Why do the videos and the guide differ?', 'Which number do I go by?')),
-    'risk': ('What Amount Lets You Sleep Well At Night?', 'Let\u2019s talk about it before you decide anything.', 'I would like to talk about the risks of Neural Bet before I decide anything. Can you please help me?',
-             ('How could I lose money here?', 'Can I lose all of it?', 'How do I start small and stay calm?')),
-    'terms': ('Do You Read The Terms, Or Tap \u201cI Accept\u201d?', 'Show me the line that worries you. We\u2019ll read it together.', 'I have a question about the terms of Neural Bet. Can you please help me understand them?',
-              ('What do I agree to with that one tap?', 'What does \u201cunsecured loan\u201d mean for me?', 'Which lines should I read twice?')),
-    'legit': ('What\u2019s Your Hardest Question?', 'Ask me that one first. I\u2019ll tell you what I know, and what I don\u2019t.', 'I am still not sure if Neural Bet is legit, and I have some questions. Can we talk?',
-              ('Is it real, or too good to be true?', 'What proof is still missing?', 'What have you seen with your own eyes?')),
-    'start': ('Want Someone Beside You While You Do It?', 'One step at a time, one question at a time. I\u2019m here.', 'I have seen how a Neural Bet account is opened, and I would like to talk to you before I start. Can you please help me?',
-              ('What must I have ready first?', 'What do I check before I tap \u201cI accept\u201d?', 'How do I test it with a small amount?')),
-    'sim': ('Did That Number Make You Smile?', 'It\u2019s arithmetic, not a forecast. Let\u2019s talk about what is behind it.', 'I tried your Neural Bet simulator, and I have a question about my numbers. Can you please help me?',
-            ('What if one month brings nothing?', 'Do I leave gains in, or take them out?', 'How much of this is realistic?')),
-    'ans': ('Which Question Did You Not Find Here?', 'It may be the most important one. Ask me.', 'I have a question about Neural Bet that I did not find in your answers. Can you please help me?',
-            ('Can I use it in my country?', 'What if I know nothing about crypto?', 'What if I change my mind later?')),
-    'b_what': ('Does It Still Sound Like A Foreign Language?', 'We all started there. No question is too small.', 'I am new to prediction markets, and I have a question. Can you please help me?',
-               ('What is a YES ticket, in plain words?', 'Who decides which answer is right?', 'Who is on the other side of my ticket?')),
-    'b_price': ('What Does 48\u00a2 Tell You?', 'More than a price. Send me one, and we\u2019ll read it together.', 'I have a question about how to read the prices. Can you please help me?',
-                ('Is 48\u00a2 the same as a 48% chance?', 'What makes a price go up or down?', 'Why do I pay more than the price I see?')),
-    'b_fees': ('Can Two Small Fees Eat A Whole Gap?', 'Yes, they can. I\u2019ll show you where every cent goes.', 'I have a question about the fees of the exchanges. Can you please help me?',
-               ('Which fee do people forget?', 'How big must the gap be after fees?', 'Can I pay less by waiting for my price?')),
-    'b_tool': ('Is Your Gap Real, Or Does It Only Look Real?', 'Send me both prices, and we\u2019ll check them together.', 'I have a question about checking two prices with your calculator. Can you please help me?',
-               ('Did I count both fees?', 'Are my two questions the same?', 'What if only one ticket is bought?')),
+WHO = 'Just one of the members'
+HELP = ('app', 'money', 'io', 'start', 'ans')
+SUP = 'For your account or a transfer, Neural Bet\u2019s own support is the right place: <a href="https://t.me/neuralbetsupport" target="_blank" rel="noopener">@neuralbetsupport</a> on Telegram. And never share your wallet key with anyone.'
+TALK = {                                                                             # page: heading, line, hello, three openers
+    'home': ('Hey, Good To Have You Here.', 'If you feel like chatting, my WhatsApp is open. Come and say hi.', 'I found your Neural Bet guide, and I\u2019d love to connect with you.',
+             ('I just wanted to say hello', 'I\u2019m new here, and I\u2019d love to chat', 'I\u2019d love to hear your story')),
+    'guide': ('Take Your Time. I\u2019m Around.', 'Read at your own pace, and message me when you\u2019d like some company.', 'I\u2019m looking around your guide, and I\u2019d like to get to know you.',
+              ('I\u2019m still looking around, but hi', 'I\u2019d like some company while I read', 'Which page is your favourite?')),
+    'what': ('First Time Hearing About This?', 'We all had a first day. Come and tell me about yours.', 'I\u2019ve just heard about Neural Bet for the first time, and I\u2019d like to chat.',
+             ('This is all new to me', 'How did you first hear about it?', 'I\u2019m curious. Can we chat?')),
+    'how': ('Did It Click, Or Not Yet?', 'Either way, you\u2019re doing great. Let\u2019s talk like friends.', 'I\u2019ve been reading for a while, and I\u2019d love to talk it over like friends.',
+            ('It\u2019s starting to click for me', 'I had to read it twice', 'Can we talk like friends?')),
+    'team': ('You\u2019ve Met Them. Now Meet Me.', 'I\u2019m MTG, and I love meeting new people.', 'I\u2019ve read about the founders, and now I\u2019d like to meet you too.',
+             ('So, who is MTG?', 'Where in the world are you?', 'What do you love doing most?')),
+    'app': ('Trying Something New Takes Courage.', 'And here you are. I\u2019d love to hear how it feels.', 'I\u2019m trying something new, and I\u2019d like someone to share it with.',
+            ('I\u2019m trying something new today', 'I\u2019m not a tech person at all', 'Cheer me on, please')),
+    'track': ('And How Was Your Day?', 'That\u2019s the one I\u2019d like to hear about.', 'I\u2019m taking a short break. How has your day been?',
+              ('My day was good. How was yours?', 'I could use some motivation today', 'What keeps you going every day?')),
+    'money': ('Big Decisions Deserve Good Company.', 'Sleep on it, and talk to people you trust. I\u2019m happy to listen too.', 'I\u2019m thinking things over, and I\u2019d like to talk to someone patient.',
+              ('I\u2019m still thinking it over', 'I like to take my time', 'Can I think out loud with you?')),
+    'io': ('No Rush. One Step At A Time.', 'Take a breath, take a break, and say hi if you feel like it.', 'I\u2019m taking it slowly today, and I just wanted to say hi.',
+           ('I\u2019m taking it one step at a time', 'I\u2019m a little nervous, to be honest', 'A kind word would help right now')),
+    'split': ('Good Things Are Better Shared.', 'Ideas, stories, a good laugh. What will you share with me?', 'I like sharing ideas, so here I am. Shall we share a few?',
+              ('I have an idea I\u2019d like to share', 'I enjoy working with other people', 'Let\u2019s learn from each other')),
+    'results': ('Enough Numbers. Let\u2019s Talk About You.', 'Where are you from, and what makes you smile? I\u2019d love to know.', 'Enough numbers for today. I\u2019d like to get to know the person behind this guide.',
+                ('Let\u2019s talk about something else', 'Something good happened to me today', 'I\u2019d like to connect with you')),
+    'nums': ('Head Full Of Numbers?', 'Mine too, sometimes. Take a break and come say hi.', 'My head is full of numbers, so I\u2019m taking a break to say hi.',
+             ('I need a break from numbers', 'Numbers were never my thing', 'Let\u2019s just chat for a bit')),
+    'risk': ('Not Sure Yet? That\u2019s Perfectly Fine.', 'No rush and no pressure here. If you\u2019d like to talk, I\u2019ll listen.', 'I\u2019m not sure yet, and I\u2019d like to talk to someone without any pressure.',
+             ('I\u2019m not sure yet, and that\u2019s okay', 'I\u2019m on the fence', 'I just want to talk, no pressure')),
+    'terms': ('That Was A Lot Of Reading. Well Done.', 'You\u2019re someone who pays attention. I\u2019d like to meet you.', 'I\u2019ve read the page about the terms, all of it. Now I\u2019d like to say hi.',
+              ('I read it all. High five?', 'I always read before I decide', 'My eyes need a break. Let\u2019s chat')),
+    'legit': ('Trust Takes Time. Let\u2019s Start With Hello.', 'I don\u2019t have every answer. But I\u2019m a real person, and I\u2019m here.', 'I like to know who I\u2019m talking to, so I\u2019d like to get to know you first.',
+              ('I\u2019d like to know who you are first', 'I\u2019m careful, and I take my time', 'Are you a real person?')),
+    'start': ('Wherever You Are, You\u2019re Not Alone.', 'Just looking, still deciding, or up for a chat: my door is open.', 'I\u2019ve been reading your guide, and I\u2019d like to talk to you, person to person.',
+              ('I\u2019m just looking for now', 'I\u2019m still making up my mind', 'I\u2019d like to work on something with you')),
+    'sim': ('Had Fun Playing With It?', 'It\u2019s only a calculator. The good conversations are on WhatsApp.', 'I\u2019ve been playing with your simulator, and I thought I\u2019d say hi.',
+            ('I could play with this all day', 'Did you build this yourself?', 'I needed something fun today')),
+    'ans': ('Enough Questions. How Are You?', 'Come over to WhatsApp, and let\u2019s have a normal chat.', 'I\u2019ve read enough answers for today. How are you?',
+            ('I\u2019m good. How are you?', 'I\u2019d like to make a new friend', 'I like your guide. Thank you')),
+    'b_what': ('New To All This? Welcome.', 'Everyone starts somewhere. I\u2019d love to hear where you are.', 'I\u2019m new to all of this, and I\u2019d like to say hi.',
+               ('I\u2019m starting from zero', 'I learn best with other people', 'I\u2019m proud I got this far')),
+    'b_price': ('You Learned Something New Today.', 'That\u2019s worth a smile. Come and tell me about it.', 'I learned something new on your page today, and I wanted to tell you.',
+                ('I learned something new today', 'I love learning new things', 'What did you learn this week?')),
+    'b_fees': ('Still Here? I Like Your Style.', 'You read the small print too. I think we\u2019d get along.', 'I even read the page about the fees, so I think we\u2019d get along.',
+               ('I read the small print too', 'I like to do things properly', 'Let\u2019s connect')),
+    'b_tool': ('Curious People Are Welcome Here.', 'You like to try things for yourself. So do I.', 'I like to try things for myself, and I\u2019d like to connect with someone who does too.',
+               ('I\u2019m the curious type', 'I like to try things for myself', 'What are you curious about these days?')),
 }
 NAME = {'home': 'Home', 'guide': 'Dashboard', 'sim': 'Simulator', 'ans': 'Quick Answers', 'start': 'Get Started In 5 Steps', 'io': 'Deposits And Withdrawals', 'money': 'Where Your Money Goes', 'track': 'What You See Each Day', 'split': 'The Profit Split'}
 
-def words(text, k, name, url): return f'Hi MTG \U0001F44B\n\n{text}\n\nI\u2019m on your Neural Bet guide, page \u201c{NAME.get(k, name)}\u201d:\nmtgtribe.com{url}\n\nThank you \U0001F60A'
+def words(text, k, name, url): return f'Hi MTG \U0001F44B\n\n{text}\n\nI\u2019m writing from your guide, page \u201c{NAME.get(k, name)}\u201d:\nmtgtribe.com{url} \U0001F60A'
 def message(k, name, url): return words(TALK[k][2], k, name, url)
-def questions(k, name, url): return [words('My question: ' + q, k, name, url) for q in TALK[k][3]]
+def questions(k, name, url): return [words(q if q[-1] in '?.' else q + '.', k, name, url) for q in TALK[k][3]]
 def to(text): return f'https://wa.me/{NUM}?text=' + urllib.parse.quote(text, safe='')
 def link(k, name, url): return to(message(k, name, url))
 def said(html): return [urllib.parse.unquote(x) for x in re.findall(r'https://wa\.me/' + NUM + r'\?text=([^"\s]+)"', html)]
@@ -71,8 +76,8 @@ GLYPH = '<svg class="wg" viewBox="0 0 24 24" aria-hidden="true"><path fill="curr
 SEND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.200 19.600 20.500 12 4.200 4.400v5.900l9.300 1.700-9.300 1.700z"/></svg>'
 A = 'target="_blank" rel="noopener"'
 def card(k, wa, face, name, url):
-    """The chat of a page, always the last thing before the button to the next page and never folded away: MTG's face and his question on the left, three replies on
-    the right (each one opens WhatsApp with that question), then the green button for everything else."""
+    """The chat of a page, always the last thing before the button to the next page and never folded away: MTG's face, his name and his hello on the left, three openers
+    on the right (each one opens WhatsApp with those words), then the green button."""
     q, line, _, qs = TALK[k]; rp = ''.join(f'<li><a class="rp" href="{to(m)}" {A}><span>{x}</span><i>{SEND}</i></a></li>' for x, m in zip(qs, questions(k, name, url)))
-    return (f'<section class="wac" id="ask-mtg" aria-label="Talk to MTG on WhatsApp">{face}<div class="say"><h2>{q}</h2><p>{line}</p></div><p class="tapq">Tap a question to send it on WhatsApp</p><ul class="rps">{rp}</ul>'
-            f'<a class="btn wab" href="{wa}" {A}>{GLYPH}<span>Chat With MTG On WhatsApp</span></a>{f"<p class=wak>{KEY}</p>" if k in KEYS else ""}</section>')
+    return (f'<section class="wac" id="ask-mtg" aria-label="Chat with MTG on WhatsApp">{face}<div class="say"><p class="wn"><b>MTG \U0001F451</b> {WHO}</p><h2>{q}</h2><p>{line}</p></div><p class="tapq">Tap one to say hi on WhatsApp</p><ul class="rps">{rp}</ul>'
+            f'<a class="btn wab" href="{wa}" {A}>{GLYPH}<span>Chat With MTG On WhatsApp</span></a>{f"<p class=wak>{SUP}</p>" if k in HELP else ""}</section>')

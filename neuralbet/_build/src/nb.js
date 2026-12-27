@@ -26,8 +26,12 @@
     });
   });
 
-  /* Up and Down also step aside while the hero, the moving picture with its steps, or the simulator fills the screen */
-  $$('.hm0 .acts,.tv .stg,.tv .rc,.smx').forEach(function (e) { seen(e, function (on, i) { e._on = on; d.documentElement.classList.toggle('ud-off', $$('.hm0 .acts,.tv .stg,.tv .rc,.smx').some(function (x) { return x._on; })); }, { rootMargin: '-20% 0px -20% 0px' }); });
+  /* the chat with MTG: its three questions come in like messages, once, when the first of them is on screen */
+  if (!RM) seen($('.rps'), function (on, i) { if (on) i.target.classList.add('go'); });
+
+  /* Up and Down also step aside while the hero, the moving picture with its steps, the simulator or the chat with MTG fills the screen */
+  var aside = []; function stepAside(e, o) { aside.push(e); seen(e, function (on) { e._on = on; d.documentElement.classList.toggle('ud-off', aside.some(function (x) { return x._on; })); }, o); }
+  $$('.hm0 .acts,.tv .stg,.tv .rc,.smx,.wac').forEach(function (e) { stepAside(e, { rootMargin: '-20% 0px -20% 0px' }); });
 
   /* progress: a stop counts once you reach its end */
   var KEY = 'nb-pages', ORDER = (d.body.dataset.order || '').split(' '), here = d.body.dataset.stop, done = store.get(KEY, []);
@@ -62,7 +66,7 @@
       else { b.href = b.dataset.sim; set($('span', b), 'Try The Simulator'); set($('[data-count]'), 'All ' + ORDER.length + ' pages visited. Well done.'); }
       var r = $('[data-reset]'); if (r) r.hidden = false; if (r) r.addEventListener('click', function () { store.set(KEY, []); location.reload(); });
     }
-    if (grid) seen($('#pages'), function (on) { d.documentElement.classList.toggle('ud-off', on); });
+    if (grid) stepAside($('#pages'));
   }
   /* arrow keys move between the tiles, up, down, left and right */
   d.addEventListener('keydown', function (e) {

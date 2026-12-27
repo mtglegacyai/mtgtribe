@@ -869,7 +869,9 @@ MTG: "My neuralbet website must be at mtgtribe.com/neuralbet this website is abo
   kept or withdrawn ("arithmetic, not a forecast"). The old two-price calculator is the fourth basics page, `/basics/check-two-prices/`.
 - **MTG on WhatsApp, one on one, from every page (MTG, 27 Dec 2026: "each and every single page must have my WhatsApp link on the button ... easily visible, so that at any point they can just connect
   with me ... a customized message from each and every single page ... remove the MTG tribe WhatsApp link ... I will add them there once we have established a connection"):** never a link to the group on
-  this site (build.py stops on one). `_build/talk.py` holds one entry a page: the green card's question and line, and what the ready message asks (it names the page and its address by itself). The
+  this site (build.py stops on one). `_build/talk.py` holds one entry a page. **The card is a small chat (MTG, the same day, on the first cards: "not compelling, not good enough ... ask the most relevant question ... more engaging, more
+  short bullet points"):** MTG asks the question that page leaves open, and three short questions wait as the visitor's reply; a tap on one opens WhatsApp with exactly that question (every message names
+  the page and its address by itself; 88 different messages, build.py stops on a double). Questions a visitor would ask, never a promise. The Up and Down buttons step aside while the chat is in view. The
   button is always on screen: the middle of the bottom bar on phones and tablets, the green WhatsApp MTG button in the top bar on computers; also his face in the top bar, Take Action in the menu and on the
   dashboard, the card before the last buttons, the footer. The messages ask, they never say somebody joins, and the money pages say never to share a wallet key. A new page needs its entry in talk.py.
 - **The deposit and withdrawal tutorial (MTG, 27 Dec 2026, on Neural Bet's own: "create a proper, proper, step by step tutorial video based on this one ... much better and much clearer ... a clear

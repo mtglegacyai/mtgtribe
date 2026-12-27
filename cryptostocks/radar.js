@@ -56,7 +56,7 @@ const unit = (s) => s.unit || 1;
 const price = (s) => { const l = live(s.y); return l ? l.p : s.px; };
 const isLive = (s) => !!live(s.y);
 const day = (s) => { const l = live(s.y); return l && typeof l.ch === 'number' ? l.ch : null; };
-const since = (s) => (price(s) / s.px - 1) * 100;
+const since = (s) => (pending(s) ? null : (price(s) / s.px - 1) * 100);
 /* research date of a stock's price: 11 Dec 2026, or its own date (pxd) for the few added later without a confirmed 11 Dec close.
    Those stay out of the "since 11 Dec" averages so every average starts from the same day. */
 const base = (s) => s.pxd || '11 Dec';
@@ -67,7 +67,7 @@ const mcUSD = (s) => toUSD(mcLocal(s), s.cur);
 const usdPx = (s) => toUSD(price(s) / unit(s), s.cur);
 const cheapFirst = (a, b) => usdPx(a) - usdPx(b);
 /* shares priced in HK$, yen, pence, C$ or rand also show their dollar price, so the cheapest-first order is easy to follow */
-const usdNote = (s) => (s.cur === 'USD' ? '' : `<small class="usd">about $${usdPx(s).toFixed(2)}</small>`);
+const usdNote = (s) => (s.cur === 'USD' ? '' : `<small class="usd">${pending(s) ? 'offer price<br>' : ''}about $${usdPx(s).toFixed(2)}</small>`);
 const coinUSD = (s) => { const p = coinPx(s.coin); return p && s.held ? p * s.held : null; };
 /* Peaks never go stale (MTG, 12 Dec 2026): the peak is the highest of the researched peak, the highest weekly close in
    the last 5 years (S.hist, read once from the price service) and the live price, so a new high shows as a new high. */
@@ -91,6 +91,7 @@ function peakTxt(k, mode) {
 }
 
 function metric(s) {
+  if (pending(s)) return { l: 'Status', v: null, h: 'Due to list ' + listDay(s) };
   const mc = mcUSD(s);
   if (s.contract) return { l: 'Signed contracts', v: s.contract / mc, t: 'x', h: (s.contract / mc).toFixed(1) + 'x market value' };
   if (s.parts) { const st = D.stocks.find((x) => x.t === s.parts.stake); const v = mcUSD(st) * s.parts.pct + coinPx(s.parts.coin) * s.parts.held; return { l: 'Holdings vs value', v: v / mc, h: (v / mc).toFixed(2) + 'x market value' }; }
@@ -138,13 +139,34 @@ const yOf = (d) => (d ? d.slice(0, 4) : '');
 const farTxt = (p, ref) => { const v = Math.abs((p / ref - 1) * 100); return v >= 99.5 && p < ref ? 'over 99%' : (v >= 100 ? Math.round(v).toLocaleString('en-US') : v.toFixed(v < 10 ? 1 : 0)) + '%'; };
 const athOf = (s) => { if (!s.ath) return null; const p = price(s); return { v: Math.max(s.ath.p, p), isNew: p > s.ath.p, p, r: s.ath }; };
 const atlOf = (s) => { if (!s.atl) return null; const p = price(s); return { v: Math.min(s.atl.p, p), isNew: p < s.atl.p, p, r: s.atl }; };
+/* a share that is not listed yet (MTG, 27 Dec 2026: Youibot, due to list in Hong Kong on 30 Dec): `lists` in data.json is its first
+   trading day and px is the offer price. Until the feed has a price from that day on, every place says so and shows no day change,
+   gain or X's to ATH. From its first live price the card switches by itself, and its ATH and ATL come from its daily closes (newExt). */
+const pending = (s) => !!s.lists && !live(s.y);
+const listDay = (s) => dLong(s.lists).replace(/ \d{4}$/, '');
+const dayPill = (s) => (pending(s) ? '<span class="pill mu">Not trading yet</span>' : pctPill(day(s)));
+const mcLab = (s) => (pending(s) ? 'Value at offer price' : 'Market value');
+const sinceLab = (s) => (s.lists ? (pending(s) ? 'Since listing' : 'Since offer price') : 'Since ' + base(s));
+async function newExt() {
+  for (const s of D.stocks.filter((x) => x.lists && !pending(x) && !x.ath && !x.extAsked)) {
+    s.extAsked = true;
+    try {
+      const r = await fetch(`${API}/chart?s=${encodeURIComponent(s.y)}&r=1y`); if (!r.ok) throw new Error('chart');
+      const j = await r.json(), t0 = Date.parse(s.lists + 'T00:00:00Z') / 1000, a = j.t.map((t, i) => [j.c[i], t]).filter((x) => x[1] >= t0 && x[0] > 0);
+      if (!a.length) throw new Error('no closes yet');
+      const pick = (f) => { const x = a.reduce((m, v) => (f(v[0], m[0]) ? v : m)); return { p: x[0], d: new Date(x[1] * 1000).toISOString().slice(0, 10), b: 'c', src: 'Yahoo Finance daily closes since listing', u: `https://finance.yahoo.com/quote/${s.y}/history/` }; };
+      s.ath = pick((v, m) => v > m); s.atl = pick((v, m) => v < m); renderAll();
+    } catch (e) { setTimeout(() => { s.extAsked = false; }, 300000); }
+  }
+}
 /* X's to ATH (MTG, 23 Dec 2026: "if the stock all-time high is $50, but currently it's at $2, I want to know how many X's will it be for
    it to get to its all-time high again"): ATH divided by the live price, both in the share's own money and both split-adjusted, like the
    X's to $1 on /path-to-1. Null when the ATH is not confirmed: never show a guess. */
 const xAth = (s) => { const a = athOf(s); return a && a.p > 0 ? a.v / a.p : null; };
 const xTxt = (v) => (v >= 100 ? Math.round(v).toLocaleString('en-US') : v >= 1.1 || v === 1 ? v.toFixed(1) : v.toFixed(2)) + 'x';
 const xBox = (s) => { const x = xAth(s), a = athOf(s);   /* the strip on every card */
-  return x == null ? `<div class="xa na"><div class="n">n/a</div><p>X's to ATH: its ATH is <b>not confirmed yet</b>, so no multiple is shown.</p></div>`
+  return pending(s) ? `<div class="xa na"><div class="n">n/a</div><p>X's to ATH: <b>not trading yet</b>. It is due to list on ${listDay(s)}, so it has no ATH.</p></div>`
+    : x == null ? `<div class="xa na"><div class="n">n/a</div><p>X's to ATH: its ATH is <b>not confirmed yet</b>, so no multiple is shown.</p></div>`
     : a.isNew || x === 1 ? `<div class="xa"><div class="n">1.0x</div><p><b>At its ATH now</b>, at ${px(s)}.</p></div>`
     : `<div class="xa"><div class="n">${xTxt(x)}</div><p><b>X's to ATH:</b> from ${px(s)} now back to its ATH of ${pxR(s, a.v)}.</p></div>`; };
 const xCol = (s) => { const x = xAth(s); return x == null ? '<span class="xc na">n/a<small>to ATH</small></span>' : `<span class="xc">${xTxt(x)}<small>${x === 1 ? 'at ATH' : 'to ATH'}</small></span>`; };
@@ -153,7 +175,7 @@ const BASIS = { c: 'close', i: 'intraday', m: 'monthly close', x: 'approximate' 
 function extTiles(s, full) {
   const a = athOf(s), l = atlOf(s);
   const when = (r) => [dOf(r.d) || 'date not confirmed', BASIS[r.b]].filter(Boolean).join(', ');
-  const line = (o, hi) => !o ? `<small class="mu">Not confirmed yet</small>` : `${pxR(s, o.v)}<small class="mu ext-s">${o.isNew ? `<b class="${hi ? 'up' : 'dn'}">New ${hi ? 'ATH' : 'ATL'} now</b>` : `${farTxt(o.p, o.v)} ${hi ? 'below' : 'above'} it now`} · ${o.isNew ? 'live price' : when(o.r)}</small>`;
+  const line = (o, hi) => !o ? `<small class="mu">${pending(s) ? 'None yet: not trading' : 'Not confirmed yet'}</small>` : `${pxR(s, o.v)}<small class="mu ext-s">${o.isNew ? `<b class="${hi ? 'up' : 'dn'}">New ${hi ? 'ATH' : 'ATL'} now</b>` : `${farTxt(o.p, o.v)} ${hi ? 'below' : 'above'} it now`} · ${o.isNew ? 'live price' : when(o.r)}</small>`;
   const src = (o) => (full && o && !o.isNew && o.r.u ? `<a class="ext-s" href="${esc(o.r.u)}" target="_blank" rel="noopener">${esc(o.r.src)}</a>` : '');
   const note = (n) => (full && n ? `<small class="ext-s mu">${esc(n)}</small>` : '');
   return `${xBox(s)}<div class="xt"><div class="l">ATH · All-time high</div><div class="v">${line(a, true)}${src(a)}${note(s.athNote)}</div></div><div class="xt"><div class="l">ATL · All-time low</div><div class="v">${line(l, false)}${src(l)}${note(s.atlNote)}</div></div>`;
@@ -366,7 +388,7 @@ function ranking() {
   const el = $('#ranklist'); if (!el) return;
   const all = D.stocks.slice().sort(byRank), rows = S.rkAll ? all : all.slice(0, 10);
   el.innerHTML = rows.map((s) => { const a = athOf(s), l = atlOf(s);
-    return `<li><button type="button" class="rr" data-s="${s.t}"><span class="no">${s.sc.n}</span><span class="nm"><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(D.groups[s.g].n)}</small></span><span class="rk ${TIER[s.sc.l]}" title="${esc(s.sc.l)}">${TEMO[s.sc.l]} <b>${s.sc.s}</b></span><span class="pq"><b>${px(s)}</b>${pctPill(day(s))}</span><span class="ea"><span>${a ? (a.isNew ? '<b class="up">New ATH now</b>' : `ATH <b>${pxR(s, a.v)}</b>`) : 'ATH n/a'}</span> <span>${l ? (l.isNew ? '<b class="dn">New ATL now</b>' : `ATL <b>${pxR(s, l.v)}</b>`) : 'ATL n/a'}</span></span>${xCol(s)}</button></li>`; }).join('');
+    return `<li><button type="button" class="rr" data-s="${s.t}"><span class="no">${s.sc.n}</span><span class="nm"><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(D.groups[s.g].n)}</small></span><span class="rk ${TIER[s.sc.l]}" title="${esc(s.sc.l)}">${TEMO[s.sc.l]} <b>${s.sc.s}</b></span><span class="pq"><b>${px(s)}</b>${pending(s) ? `<span class="pill mu">Lists ${listDay(s)}</span>` : pctPill(day(s))}</span><span class="ea"><span>${a ? (a.isNew ? '<b class="up">New ATH now</b>' : `ATH <b>${pxR(s, a.v)}</b>`) : 'ATH n/a'}</span> <span>${l ? (l.isNew ? '<b class="dn">New ATL now</b>' : `ATL <b>${pxR(s, l.v)}</b>`) : 'ATL n/a'}</span></span>${xCol(s)}</button></li>`; }).join('');
   const b = $('#rkmore'); b.textContent = S.rkAll ? 'Show the top 10 only' : `Show all ${all.length} stocks`; b.setAttribute('aria-expanded', String(S.rkAll));
   const cnt = {}; all.forEach((s) => { cnt[s.sc.l] = (cnt[s.sc.l] || 0) + 1; });
   $('#rksum').innerHTML = Object.keys(TIER).map((k) => `<span class="rk ${TIER[k]}">${TEMO[k]} ${esc(k)} <b>${cnt[k] || 0}</b></span>`).join('');
@@ -382,12 +404,12 @@ function divBar(n, v, mx, btc) {
 function screener() {
   const q = S.search.trim().toLowerCase();
   let rows = list().filter((s) => (S.grp === 'all' || (S.grp === 'tokenized' ? !!s.tok : s.g === S.grp)) && (!S.flt || s.flags.includes(S.flt)) && (!q || (s.n + ' ' + s.t + ' ' + s.y + ' ' + s.x + (s.tok ? ' ' + s.tok.t + ' ' + s.tok.n : '')).toLowerCase().includes(q)));
-  const key = { rk: (s) => (s.sc ? s.sc.n : 999), ath: (s) => xAth(s) ?? (S.dir < 0 ? -1 : 1e9), n: (s) => s.n.toLowerCase(), p: usdPx, ch: (s) => day(s) ?? -1e9, si: since, mc: mcUSD, sh: (s) => soG(s) ?? -1e9, m: (s) => metric(s).v ?? -1e9 }[S.sort];
+  const key = { rk: (s) => (s.sc ? s.sc.n : 999), ath: (s) => xAth(s) ?? (S.dir < 0 ? -1 : 1e9), n: (s) => s.n.toLowerCase(), p: usdPx, ch: (s) => day(s) ?? -1e9, si: (s) => since(s) ?? -1e9, mc: mcUSD, sh: (s) => soG(s) ?? -1e9, m: (s) => metric(s).v ?? -1e9 }[S.sort];
   rows.sort((a, b) => { const x = key(a), y = key(b); return (x > y ? 1 : x < y ? -1 : 0) * (S.sort === 'n' ? -S.dir : S.dir); });
   $('#count').textContent = `${rows.length} of ${list().length} companies` + (S.ok ? '' : ' (research prices)');
   document.querySelectorAll('#tbl th').forEach((th) => { const b = th.querySelector('button'); if (b && b.dataset.k === S.sort) th.setAttribute('aria-sort', (S.sort === 'n' ? -S.dir : S.dir) > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); });
-  $('#rows').innerHTML = rows.map((s) => { const m = metric(s); return `<tr data-s="${s.t}" tabindex="0"><td class="co"><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)} · ${esc(D.groups[s.g].n)}</small></td><td class="r">${rkBadge(s, true)}<br><small class="mu">#${s.sc ? s.sc.n : ''} ${s.sc ? esc(s.sc.l) : ''}</small></td><td class="r"><b>${px(s)}</b>${usdNote(s)}${isLive(s) ? '' : '<br><small class="mu">research</small>'}</td><td class="r">${xCol(s)}</td><td class="r">${athAtlCell(s)}</td><td class="r">${pctPill(day(s))}</td><td class="r">${pctTxt(since(s))}${s.pxd ? `<br><small class="mu">since ${esc(s.pxd)}</small>` : ''}</td><td class="r"><b>${big(mcUSD(s))}</b></td><td class="r"><b>${soNow(s)}</b>${soSince(s) ? `<br><small class="mu">${soSince(s)}</small>` : ''}</td><td class="km"><b>${esc(m.h)}</b><small>${esc(m.l)}</small></td><td>${tags(s)}</td></tr>`; }).join('') || '<tr><td colspan="11" class="mu">No company matches. Clear the search or the filters.</td></tr>';
-  $('#mcards').innerHTML = rows.map((s) => { const m = metric(s); return `<button type="button" class="sc" data-s="${s.t}"><div class="t"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)}</small></span><span class="pr"><b>${px(s)}</b><br>${pctPill(day(s))}${usdNote(s)}</span></div><div class="rkl">${rkBadge(s)}</div><div class="st"><div><span>Market value</span><b>${big(mcUSD(s))}</b></div><div><span>Since ${esc(base(s))}</span>${pctTxt(since(s))}</div><div><span>${esc(m.l)}</span><b>${esc(m.h)}</b></div></div><div class="ext">${extTiles(s)}</div>${soLine(s)}<div>${tags(s)}</div></button>`; }).join('') || '<p class="cap">No company matches. Clear the search or the filters.</p>';
+  $('#rows').innerHTML = rows.map((s) => { const m = metric(s); return `<tr data-s="${s.t}" tabindex="0"><td class="co"><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)} · ${esc(D.groups[s.g].n)}</small></td><td class="r">${rkBadge(s, true)}<br><small class="mu">#${s.sc ? s.sc.n : ''} ${s.sc ? esc(s.sc.l) : ''}</small></td><td class="r"><b>${px(s)}</b>${usdNote(s)}${isLive(s) || pending(s) ? '' : '<br><small class="mu">research</small>'}</td><td class="r">${xCol(s)}</td><td class="r">${athAtlCell(s)}</td><td class="r">${dayPill(s)}</td><td class="r">${pctTxt(since(s))}${s.pxd ? `<br><small class="mu">${s.lists ? 'since offer price' : 'since ' + esc(s.pxd)}</small>` : ''}</td><td class="r"><b>${big(mcUSD(s))}</b></td><td class="r"><b>${soNow(s)}</b>${soSince(s) ? `<br><small class="mu">${soSince(s)}</small>` : ''}</td><td class="km"><b>${esc(m.h)}</b><small>${esc(m.l)}</small></td><td>${tags(s)}</td></tr>`; }).join('') || '<tr><td colspan="11" class="mu">No company matches. Clear the search or the filters.</td></tr>';
+  $('#mcards').innerHTML = rows.map((s) => { const m = metric(s); return `<button type="button" class="sc" data-s="${s.t}"><div class="t"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)}</small></span><span class="pr"><b>${px(s)}</b><br>${dayPill(s)}${usdNote(s)}</span></div><div class="rkl">${rkBadge(s)}</div><div class="st"><div><span>${mcLab(s)}</span><b>${big(mcUSD(s))}</b></div><div><span>${esc(sinceLab(s))}</span>${pctTxt(since(s))}</div><div><span>${esc(m.l)}</span><b>${esc(m.h)}</b></div></div><div class="ext">${extTiles(s)}</div>${soLine(s)}<div>${tags(s)}</div></button>`; }).join('') || '<p class="cap">No company matches. Clear the search or the filters.</p>';
 }
 function athAtlCell(s) {
   const a = athOf(s), l = atlOf(s);
@@ -402,7 +424,7 @@ function chipsInit() {
 
 function pcard(s, extra = '') {
   const m = metric(s);
-  return `<div class="pcw"><button type="button" class="pc${s.feature ? ' feat' : ''}" data-s="${s.t}">${s.feature ? '<span class="fx">In focus</span>' : ''}<div class="t"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)}${s.since ? ' · ' + esc(s.since) : ''}</small></span><span class="pr"><b>${px(s)}</b><br>${pctPill(day(s))}${usdNote(s)}</span></div><div class="rkl">${rkBadge(s)}</div><p>${esc(s.what)}</p>${extra}<div class="ext">${extTiles(s)}</div><div>${tags(s)}</div><div class="st"><div><span>Market value</span><b>${big(mcUSD(s))}</b></div><div><span>Since ${esc(base(s))}</span>${pctTxt(since(s))}</div><div><span>${esc(m.l)}</span><b>${esc(m.h)}</b></div></div>${soLine(s)}<span class="more">Full profile</span></button>${realRow(s)}</div>`;
+  return `<div class="pcw"><button type="button" class="pc${s.feature ? ' feat' : ''}" data-s="${s.t}">${s.feature ? '<span class="fx">In focus</span>' : ''}<div class="t"><span><b>${esc(s.n)}</b><small>${esc(s.t)} · ${esc(s.x)}${s.since ? ' · ' + esc(s.since) : ''}</small></span><span class="pr"><b>${px(s)}</b><br>${dayPill(s)}${usdNote(s)}</span></div><div class="rkl">${rkBadge(s)}</div><p>${esc(s.what)}</p>${extra}<div class="ext">${extTiles(s)}</div><div>${tags(s)}</div><div class="st"><div><span>${mcLab(s)}</span><b>${big(mcUSD(s))}</b></div><div><span>${esc(sinceLab(s))}</span>${pctTxt(since(s))}</div><div><span>${esc(m.l)}</span><b>${esc(m.h)}</b></div></div>${soLine(s)}<span class="more">Full profile</span></button>${realRow(s)}</div>`;
 }
 
 /* tokenized stocks: the real share and its token side by side, live (MTG, 16 Dec 2026) */
@@ -562,7 +584,7 @@ function fillStock(t, keepChart) {
   const s = D.stocks.find((x) => x.t === t), m = metric(s), l = live(s.y);
   $('#dn').textContent = s.n;
   $('#dx').textContent = `${s.t} · ${s.x} · ${D.groups[s.g].n}${s.since ? ' · ' + s.since : ''}`;
-  const kv = [['Market value, live', big(mcUSD(s))], [`On ${base(s)} 2026`, big(toUSD(s.mc, s.cur), S.ccy)], [m.l, m.h]];
+  const kv = [...(pending(s) ? [] : [['Market value, live', big(mcUSD(s))]]), [s.lists ? 'Value at the offer price' : `On ${base(s)} 2026`, big(toUSD(s.mc, s.cur), S.ccy)], [m.l, m.h]];
   if (s.coin && s.held) kv.push([`${s.coin} held (${s.heldDate || 'latest'})`, s.held.toLocaleString('en-US') + ' ' + s.coin], ['Coins worth, live', big(coinUSD(s))]);
   if (s.fin) { if (s.debt) kv.push(['About the debt (research)', s.debt]); } else { if (s.cash) kv.push(['Cash', s.cash]); if (s.debt) kv.push(['Debt', s.debt]); }
   if (s.so && s.so.n) {
@@ -574,12 +596,12 @@ function fillStock(t, keepChart) {
   if (s.tok) { const k = tokNow(s); kv.push([`${s.tok.t} token on ${s.tok.on}${s.tok.y ? ', live' : ''}`, !s.tok.y ? `Check the price on ${s.tok.on} (no reliable live feed)` : k.p == null ? 'n/a' : `${money(k.p, S.ccy, 2)} (${gapTxt(k.gap)} vs the share)`], ['Token issuer', s.tok.issuer]); }
   if (s.res) kv.push(['Latest results', s.res]);
   if (s.target) kv.push(['Analyst average target', '$' + s.target + ' (Yahoo, stale after the sell-off)']);
-  const chart = keepChart && $('#chartbox') ? $('#chartbox').outerHTML : `<div class="ch" id="chartbox"><div class="rg">${['1mo', '6mo', '1y', '5y'].map((r) => `<button type="button" data-r="${r}" aria-pressed="${S.range === r}">${r.replace('mo', 'M').replace('y', 'Y')}</button>`).join('')}</div><div class="msg">Loading the chart...</div></div>`;
-  $('#db').innerHTML = `<div class="dp"><span class="p">${px(s)}</span>${pctPill(day(s))}<span class="mu" style="font-size:13.5px">Since ${esc(base(s))} ${pctTxt(since(s))}</span><small>${l ? 'Live, ' + new Date(l.t * 1000).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }) : `Research price, ${esc(base(s))} 2026 (live price unavailable)`}</small></div>
+  const chart = keepChart && $('#chartbox') ? $('#chartbox').outerHTML : `<div class="ch" id="chartbox"><div class="rg">${['1mo', '6mo', '1y', '5y'].map((r) => `<button type="button" data-r="${r}" aria-pressed="${S.range === r}">${r.replace('mo', 'M').replace('y', 'Y')}</button>`).join('')}</div><div class="msg">${pending(s) ? 'No chart yet: it is due to start trading on ' + listDay(s) + '.' : 'Loading the chart...'}</div></div>`;
+  $('#db').innerHTML = `<div class="dp"><span class="p">${px(s)}</span>${dayPill(s)}${pending(s) ? '' : `<span class="mu" style="font-size:13.5px">${esc(sinceLab(s))} ${pctTxt(since(s))}</span>`}<small>${pending(s) ? `Offer price, about $${usdPx(s).toFixed(2)}. Due to list on ${dLong(s.lists)}; the live price takes over from its first trade` : l ? 'Live, ' + new Date(l.t * 1000).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' }) : `Research price, ${esc(base(s))} 2026 (live price unavailable)`}</small></div>
 <div class="dact"><button type="button" class="btn" data-jump="dbuy">Buy ${esc(s.tok ? s.tok.t + ' or ' + s.t : s.t)}</button>${s.web ? out(s.web, 'Official website') : ''}${s.ir ? out(s.ir, 'Investor relations') : ''}</div>
 ${chart}
 <div class="ds"><h3>📊 ATH and ATL</h3><div class="ext">${extTiles(s, true)}</div>${eraNote(s)}</div>
-${s.sc ? `<div class="ds"><h3>🏁 Radar score: ${s.sc.s}/100, ${esc(s.sc.l)} ${TEMO[s.sc.l]}</h3><p class="cap">Rank ${s.sc.n} of ${D.stocks.length}. <a href="#rankh" data-close="1">How the score works</a>. Research, not financial advice.</p>${scoreBox(s)}</div>` : ''}
+${s.sc ? `<div class="ds"><h3>🏁 Radar score: ${s.sc.s}/100, ${esc(s.sc.l)} ${TEMO[s.sc.l]}</h3><p class="cap">Rank ${s.sc.n} of ${D.stocks.length}.${s.lists ? ' Worked out at the offer price, before it had traded, so treat it as provisional.' : ''} <a href="#rankh" data-close="1">How the score works</a>. Research, not financial advice.</p>${scoreBox(s)}</div>` : ''}
 <div class="ds"><h3>🔑 Key facts</h3>${facts(s)}</div>
 <div class="kv">${kv.map(([a, b]) => `<div${String(b).length > 34 ? ' class="w"' : ''}><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
 <div>${tags(s)}</div>
@@ -589,10 +611,10 @@ ${s.sc ? `<div class="ds"><h3>🏁 Radar score: ${s.sc.s}/100, ${esc(s.sc.l)} ${
 <div class="ds" id="dbuy"><h3>🛒 Buy the real ${esc(s.t)} share</h3>${realOf(s).length ? `<p class="cap">${realOf(s).length === 1 ? 'This platform lists' : `These ${realOf(s).length} platforms list`} the real share (checked ${esc(realChk(s))} on each platform's own page):</p><div class="gl">${realBtns(s)}</div>` : `<p class="cap">${s.ib ? 'No direct link to this share yet: eToro and XTB have no page for it, and EasyEquities is not confirmed. Interactive Brokers does list it, see below.' : 'None of the platforms we checked (EasyEquities, eToro, XTB) lists this share yet. The route below is the one to check.'}</p>`}<p class="rnote">${esc(REALNOTE)}</p>
 <h3 class="dbh">${s.tok ? `Or the ${esc(s.tok.t)} token, and every route from South Africa` : `Every route from South Africa`}</h3><p>${esc(buyHow(s))}</p><div class="gl">${s.tok ? tokBtns(s) : ''}${(s.guide || []).map((g, i) => linkBtn(g, i ? 'btn gh' : 'btn')).join('')}${plats(s).filter(([n]) => !realOf(s).some(([k]) => RP[k] === n)).map(([n, u], i) => out(u, 'Open ' + n, i || s.guide || s.tok || realOf(s).length ? 'btn gh' : 'btn')).join('')}<button type="button" class="btn gh" data-copy="${esc(s.t)}">Copy ticker ${esc(s.t)}</button><a class="btn gh" href="#buy">Costs, tax and every step</a></div>${s.tok ? caBox(s) : ''}</div>
 <div class="ds"><h3>Sources</h3><div class="srcs">${s.web ? `<a href="${esc(s.web)}" target="_blank" rel="noopener">Official website</a>` : ''}${s.src.map(([n, u]) => `<a href="${esc(u)}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${esc(n)}</a>`).join('')}${s.so && s.so.u ? `<a href="${esc(s.so.u)}" target="_blank" rel="noopener">Share count: ${esc(s.so.src)}</a>` : ''}<a href="https://finance.yahoo.com/quote/${encodeURIComponent(s.y)}/" target="_blank" rel="noopener">Live quote</a></div></div>
-<p class="cap">General information, not a recommendation. Market value uses the ${esc(base(s))} 2026 share count.</p>`;
+<p class="cap">General information, not a recommendation. Market value uses the ${s.lists ? 'share count expected on listing day' : esc(base(s)) + ' 2026 share count'}.</p>`;
 }
 async function loadChart(s) {
-  const box = $('#chartbox'); if (!box) return;
+  const box = $('#chartbox'); if (!box || pending(s)) return;
   const want = s.t + S.range;
   try {
     const r = await fetch(`${API}/chart?s=${encodeURIComponent(s.y)}&r=${S.range}`, { cache: 'no-store' });
@@ -631,6 +653,8 @@ async function refresh(manual) {
     /* on the day of a reverse split the feed keeps the last price from before it until the first new trade: put that price on the new
        basis too (US open, 14:30 UTC), or the share would look r times too cheap next to its adjusted ATH, ATL and market value */
     ok.forEach((j) => D.stocks.forEach((s) => { const l = j.q[s.y]; if (s.rsOn && l && typeof l.p === 'number' && l.t && l.t < Date.parse(s.rs.d + 'T14:30:00Z') / 1000) { l.p *= s.rs.r; if (l.pc) l.pc *= s.rs.r; } }));
+    /* a share that is not listed yet can already have a placeholder quote: only a price from its first session (Hong Kong opens 01:30 UTC) counts */
+    ok.forEach((j) => D.stocks.forEach((s) => { const l = s.lists && j.q[s.y]; if (l && !(l.t >= Date.parse(s.lists + 'T01:30:00Z') / 1000)) j.q[s.y] = null; }));
     S.q = Object.assign({}, S.q, ...ok.map((j) => j.q)); S.asOf = new Date(ok[0].asOf || Date.now()); S.ok = true;
     setLive('on', 'Live · ' + S.asOf.toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
   } catch (e) {
@@ -638,7 +662,7 @@ async function refresh(manual) {
     setLive('off', S.ok ? 'Last update ' + S.asOf.toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit' }) : 'Research prices');
   }
   S.busy = false; $('#rf').classList.remove('spin'); volumes();
-  renderAll();
+  renderAll(); newExt();
 }
 function schedule() { clearInterval(S.timer); S.timer = setInterval(() => { if (!document.hidden) refresh(); }, 60000); }
 

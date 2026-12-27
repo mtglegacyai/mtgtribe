@@ -1116,6 +1116,10 @@ Pages carry `no-transform` on purpose: without it Cloudflare adds its own visito
 covers 100,000 requests a day; above that GitHub Pages answers by itself (fail-open routes). **Never make the repository private or switch GitHub Pages
 off without telling MTG first that the backup goes with it.** Still on GitHub Pages: musathegiant.com, bellveraffiliates.com.
 
+**Cloudflare's visitor counter (Web Analytics, free, no cookies) stays on bitcoinwealthpays.com and clickbaitpaysus.com** (MTG, 27 Dec 2026: "Keep and correct it"):
+bitcoinwealthpays.com's Disclaimer page says "This site uses no cookies. We count visits anonymously with Cloudflare ..." (`PRIVACY` in `bw/_build/build/pages_do.py`);
+mtgtribe.com/bw has no counter and keeps "no tracking and no cookies". If the counter ever comes to mtgtribe.com, first correct that sentence on /bw, /altruva and llms-full.txt.
+
 ## Private previews on preview.mtgtribe.com (the old standby copy; the refresh rule of 21 Dec 2026 ended on 27 Dec 2026)
 
 **mtgtribe.com now publishes itself (section above), so the refresh after every merge below is no longer needed.** What still counts here: how the preview

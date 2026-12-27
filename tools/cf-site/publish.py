@@ -33,16 +33,19 @@ def stored():
     have, cur = {}, ''
     while True:
         r = call('GET', '/list?cursor=' + urllib.parse.quote(cur or '')); have.update(r['files']); cur = r['cursor']
-        if not cur: return {k: v for k, v in have.items() if not k.startswith('.publish/')}
+        if not cur: return {k: v for k, v in have.items() if k != '.publish/version'}
 
 
-def read(k): return open(os.path.join(ROOT, k), 'rb').read()
+def read(k):
+    b = open(os.path.join(ROOT, k.removeprefix(deploy.GZ)), 'rb').read()
+    return deploy.pack(b) if k.startswith(deploy.GZ) else b
+
 def key(k): return '/f/' + urllib.parse.quote(k)
 def put(k): b = read(k); call('PUT', key(k), b, {'x-md5': hashlib.md5(b).hexdigest(), 'Content-Type': 'application/octet-stream'})
 
 
 def main():
-    want = {k: hashlib.md5(read(k)).hexdigest() for k in deploy.files(ROOT, deploy.SITES['mtglive']['exclude'])}
+    want = {k: hashlib.md5(read(k)).hexdigest() for k in deploy.with_gz(deploy.files(ROOT, deploy.SITES['mtglive']['exclude']))}
     have = stored(); todo = [k for k in want if have.get(k) != want[k]]; gone = [k for k in have if k not in want]
     print(f'{len(want)} files on main, {len(todo)} to send, {len(gone)} to remove')
     if have and (len(want) < 500 or len(gone) > 0.3 * len(have)): sys.exit('STOPPED: this would remove a large part of the website. Nothing was changed.')

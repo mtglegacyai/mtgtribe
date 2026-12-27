@@ -60,26 +60,44 @@ async function version(env, ctx) {
   return V.v;
 }
 
+// Pages go out exactly as they are in the repository: `no-transform` keeps Cloudflare from adding its visitor counter (two of MTG's pages promise
+// "no tracking") or anything else. It also stops Cloudflare from compressing them, so the publisher stores a gzip copy of every page (.publish/gz/).
 async function cached(req, env, ctx, url) {
   if (req.method !== 'GET' && req.method !== 'HEAD' || req.headers.has('range') || url.hostname !== env.APEX || url.protocol !== 'https:') return serve(req, env);
-  const key = new Request(`https://${env.APEX}/.edge/${await version(env, ctx)}${url.pathname}`), hit = await caches.default.match(key);
+  const gz = /\bgzip\b/.test(req.cf?.clientAcceptEncoding ?? req.headers.get('accept-encoding') ?? '');
+  const key = new Request(`https://${env.APEX}/.edge/${await version(env, ctx)}/${gz ? 'gz' : 'id'}${url.pathname}`), hit = await caches.default.match(key);
   let r = hit;
   if (!r) {
     r = await serve(new Request(req.url), env);
-    if (r.status !== 200) return req.method === 'HEAD' ? new Response(null, r) : r;
-    if (Number(r.headers.get('content-length')) < 5e6) {
-      const keep = r.clone(), h = new Headers(keep.headers); h.set('cache-control', 'public, max-age=86400');
-      ctx.waitUntil(caches.default.put(key, new Response(keep.body, { status: 200, headers: h })).catch(() => {}));
+    const page = (r.headers.get('content-type') || '').startsWith('text/html'), h = new Headers(r.headers);
+    if (page) h.set('cache-control', 'public, max-age=600, no-transform');
+    if (r.status !== 200) { if (req.method === 'HEAD') r.body?.cancel(); return new Response(req.method === 'HEAD' ? null : r.body, { status: r.status, headers: h }); }
+    let body = r.body;
+    if (page) {
+      h.set('x-page', '1');
+      const p = decodeURIComponent(url.pathname).slice(1), k = p === '' || p.endsWith('/') ? p + 'index.html' : p.endsWith('.html') ? p : p + '.html';
+      const small = gz && await env.SITE.get('.publish/gz/' + k);
+      if (small) {   // kept as plain bytes, so nothing on the way unpacks them
+        body.cancel(); body = small.body; h.set('content-type', 'application/octet-stream'); h.set('x-page', 'gz');
+        h.set('etag', small.httpEtag); h.set('last-modified', small.uploaded.toUTCString()); h.set('content-length', String(small.size));
+      }
+    }
+    r = new Response(body, { status: 200, headers: h });
+    if (Number(h.get('content-length')) < 5e6) {
+      const keep = r.clone(), kh = new Headers(h); kh.set('cache-control', 'public, max-age=86400');
+      ctx.waitUntil(caches.default.put(key, new Response(keep.body, { status: 200, headers: kh })).catch(() => {}));
     }
   }
-  const h = new Headers(r.headers); h.set('cache-control', 'public, max-age=600'); h.set('x-edge', hit ? 'hit' : 'miss');
-  for (const k of ['age', 'cf-cache-status', 'expires']) h.delete(k);
+  const h = new Headers(r.headers), page = h.get('x-page'), packed = page === 'gz';
+  h.set('cache-control', page ? 'public, max-age=600, no-transform' : 'public, max-age=600'); h.set('x-edge', hit ? 'hit' : 'miss');
+  if (page) { h.set('content-type', TYPES.html); h.set('vary', 'Accept-Encoding'); }
+  for (const k of ['age', 'cf-cache-status', 'expires', 'x-page']) h.delete(k);
   const tag = x => x.trim().replace(/^W\//, ''), inm = req.headers.get('if-none-match'), etag = h.get('etag');
-  // Cloudflare drops the etag of a page it adds its visitor counter to, so a browser may ask by date instead.
   const since = inm ? NaN : Date.parse(req.headers.get('if-modified-since') || ''), made = Date.parse(h.get('last-modified') || '');
   if (inm && etag && inm.split(',').some(x => tag(x) === tag(etag)) || made <= since) { r.body?.cancel(); h.delete('content-length'); return new Response(null, { status: 304, headers: h }); }
+  if (packed) h.set('content-encoding', 'gzip');
   if (req.method === 'HEAD') { r.body?.cancel(); return new Response(null, { status: 200, headers: h }); }
-  return new Response(r.body, { status: 200, headers: h });
+  return new Response(r.body, { status: 200, headers: h, ...(packed ? { encodeBody: 'manual' } : {}) });
 }
 
 // The private preview (and standby) host, env.PREVIEW (e.g. preview.mtgtribe.com): the same site, never indexed, robots.txt says

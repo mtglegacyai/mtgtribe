@@ -11,7 +11,7 @@
 
 The files are the repo's main branch (git ls-tree origin/main; CF_REF=origin/<branch> publishes a branch), so run `git fetch` first. After every /bw or /cbp
 build and its pull request, run `sync` for that site. The API token is the one saved on MTG's Default cloud environment."""
-import concurrent.futures, hashlib, json, os, subprocess, sys, time, urllib.parse, urllib.request
+import concurrent.futures, gzip, hashlib, json, os, subprocess, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 
 API = 'https://api.cloudflare.com/client/v4'
@@ -60,6 +60,12 @@ def files(repo, exclude=()):
 def blob(repo, sha): return subprocess.run(['git', '-C', repo, 'cat-file', 'blob', sha], capture_output=True, check=True).stdout
 
 
+GZ = '.publish/gz/'                              # the live website keeps a gzip copy of every page for worker.js
+def with_gz(want): return {**want, **{GZ + k: v for k, v in want.items() if k.endswith('.html')}}
+def pack(data): return gzip.compress(data, 9, mtime=0)
+def content(repo, k, sha): return pack(blob(repo, sha)) if k.startswith(GZ) else blob(repo, sha)
+
+
 def stored(c):
     have, cur = {}, None
     while True:
@@ -93,12 +99,13 @@ def main():
     if site == 'mtgtribe' and step in ('routes', 'proxy-on', 'proxy-off'): sys.exit('`mtgtribe` is the private preview. The live website is `mtglive`.')
     if step in ('dry', 'sync'):
         want = files(c['repo'], c.get('exclude', ())); have = stored(c) if step == 'sync' else {}
+        if c.get('live'): want = with_gz(want)
         todo = []
         for k, sha in sorted(want.items()):
-            data = blob(c['repo'], sha)
+            data = content(c['repo'], k, sha)
             if have.get(k) != hashlib.md5(data).hexdigest(): todo.append((k, data))
         keep = tuple(x for x in os.environ.get('CF_KEEP', '').split(',') if x)   # private preview folders MTG still opens, e.g. parity-remakes/
-        gone = [k for k in have if k not in want and not k.startswith('.publish/') and not (keep and k.startswith(keep))]
+        gone = [k for k in have if k not in want and k != '.publish/version' and not (keep and k.startswith(keep))]
         print(f"{c['apex']}: {len(want)} files, {len(todo)} to upload, {len(gone)} to remove")
         if step == 'dry': return
         obj = lambda k: f"{API}/accounts/{c['account']}/r2/buckets/{c['bucket']}/objects/{urllib.parse.quote(k)}"
@@ -113,7 +120,7 @@ def main():
             list(ex.map(put, [x for x in todo if not x[0].endswith('.html')])); list(ex.map(put, [x for x in todo if x[0].endswith('.html')]))
         for k in gone: call('DELETE', obj(k))
         after = stored(c)
-        bad = [k for k, sha in want.items() if after.get(k) != hashlib.md5(blob(c['repo'], sha)).hexdigest()]
+        bad = [k for k, sha in want.items() if after.get(k) != hashlib.md5(content(c['repo'], k, sha)).hexdigest()]
         if c.get('live') and (todo or gone):      # a new number: the edge cache of worker.js lets go of the old pages
             call('PUT', f"{API}/accounts/{c['account']}/r2/buckets/{c['bucket']}/objects/.publish/version", f'{int(time.time())}'.encode(), 'text/plain')
         print('checked against the bucket:', 'all files match' if not bad else f'{len(bad)} differ: {bad[:5]}')

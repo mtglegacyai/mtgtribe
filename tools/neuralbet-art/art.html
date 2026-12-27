@@ -1,0 +1,125 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#071022"><canvas id="c"></canvas>
+<script id="fs" type="x">#version 300 es
+precision highp float;precision highp int;
+out vec4 O;uniform vec2 R;uniform int KIND,AA;uniform float YAW,PIT,PH,EYE,ZOOM,SEED;
+#define PI 3.14159265
+mat2 r2(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float smax(float a,float b,float k){return -smin(-a,-b,k);}
+float box(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}
+float box2(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+float cyl(vec3 p,float r,float h,float e){vec2 d=vec2(length(p.xy)-r,abs(p.z)-h)+e;return min(max(d.x,d.y),0.)+length(max(d,0.))-e;}
+float cap(vec3 p,vec3 a,vec3 b,float r1,float r2){vec3 ba=b-a;float l2=dot(ba,ba),rr=r1-r2,a2=l2-rr*rr,il2=1./l2;vec3 pa=p-a;float y=dot(pa,ba),z=y-l2;vec3 xv=pa*l2-ba*y;float x2=dot(xv,xv),y2=y*y*l2,z2=z*z*l2,k=sign(rr)*rr*rr*x2;
+ if(sign(z)*a2*z2>k)return sqrt(x2+z2)*il2-r2;if(sign(y)*a2*y2<k)return sqrt(x2+y2)*il2-r1;return(sqrt(x2*a2*il2)+y*rr)*il2-r1;}
+float ell(vec3 p,vec3 r){float k0=length(p/r),k1=length(p/(r*r));return k0*(k0-1.)/k1;}
+float arc(vec2 p,vec2 sc,float ra,float rb){p.x=abs(p.x);return(sc.y*p.x>sc.x*p.y?length(p-sc*ra):abs(length(p)-ra))-rb;}
+vec2 U(vec2 a,vec2 b){return a.x<b.x?a:b;}
+/* materials: 1 shell metal, 2 visor glass, 3 eye glow, 4 teal glow, 5 violet glow, 6 dark metal, 7 coin body, 8 coin sign, 9 body hologram, 10 screen glow */
+vec2 bot(vec3 p){
+ vec2 d=vec2(box(p,vec3(.86,.72,.66),.44),1.);
+ float cheek=ell(p-vec3(0,-.12,.0),vec3(.93,.60,.66));d.x=smin(d.x,cheek,.12);
+ float f=box2(p.xy-vec2(0,-.02),vec2(.68,.46),.32);                       // the visor: a pool of dark glass set into the face
+ float vis=smax(ell(p-vec3(0,-.02,-.05),vec3(.98,.86,.80)),f,.05);
+ d.x=smax(d.x,-(max(f-.035,-(p.z-.2))),.03);
+ d=U(d,vec2(vis,2.));
+ vec3 q=p;q.x=abs(q.x)-.27;q.y-=.02;
+ float e=EYE<.5?box2(q.xy,vec2(.085,.17),.085):EYE<1.5?arc(vec2(q.x,q.y+.03),vec2(sin(1.15),cos(1.15)),.13,.038):box2(q.xy,vec2(.11,.022),.022);
+ e=max(e,abs(p.z-.735)-.05);d=U(d,vec2(e,3.));
+ if(EYE>.5&&EYE<1.5){float m=arc(vec2(p.x,-(p.y+.12)),vec2(sin(.9),cos(.9)),.16,.026);m=max(m,abs(p.z-.735)-.05);d=U(d,vec2(m,3.));}
+ vec3 er=p;float sx=sign(p.x);er.x=abs(er.x)-.92;float ear=cyl(er.zyx,.30,.10,.05);d=U(d,vec2(ear,6.));
+ float ring=length(vec2(length(er.zy)-.20,er.x-.10))-.032;d=U(d,vec2(ring,sx<0.?4.:5.));
+ float an=cap(p,vec3(0,.70,0),vec3(0,.98,0),.045,.032);d=U(d,vec2(an,6.));d=U(d,vec2(length(p-vec3(0,1.06,0))-.095,4.));
+ return d;}
+vec2 coin(vec3 p){
+ float rim=cyl(p,.92,.12,.045);float in_=cyl(p-vec3(0,0,.12),.76,.05,.02);float in2=cyl(p+vec3(0,0,.12),.76,.05,.02);
+ rim=smax(rim,-in_,.03);rim=smax(rim,-in2,.03);vec2 d=vec2(rim,7.);
+ vec2 s=p.xy;if(p.z<0.)s.x=-s.x;
+ float a=2.18;vec2 u=s-vec2(0,.175);u=r2(.96)*u;vec2 v=-(s+vec2(0,.175));v=r2(.96)*v;
+ float S=min(arc(u,vec2(sin(a),cos(a)),.175,.062),arc(v,vec2(sin(a),cos(a)),.175,.062));
+ S=min(S,box2(s,vec2(.045,.52),.03));
+ float z=max(S,abs(p.z)-.115)-.012;d=U(d,vec2(z,8.));
+ return d;}
+vec3 kn(vec3 h,float a,float l){return h+vec3(0,-cos(a),sin(a))*l;}
+vec2 man(vec3 p){
+ float s=sin(PH),c=cos(PH);float bob=.022*cos(2.*PH);p.y-=bob;vec3 H=vec3(0,.94,0);
+ float hl=.46*s-.02,hr=-.46*s-.02,kl=.10+.92*pow(max(0.,c),1.3),kr=.10+.92*pow(max(0.,-c),1.3);
+ float tw=.10*s;vec3 q=p;q.xz=r2(-tw)*q.xz;                                // the pelvis turns with the step, the chest against it
+ vec3 pL=H+vec3(-.095,0,-.095*tw*-1.),pR=H+vec3(.095,0,-.095*tw);
+ vec3 kL=kn(pL,hl,.45),aL=kn(kL,hl-kl,.44),kR=kn(pR,hr,.45),aR=kn(kR,hr-kr,.44);
+ float d=cap(p,pL,kL,.092,.058);d=smin(d,cap(p,kL,aL,.062,.040),.05);float e=cap(p,pR,kR,.092,.058);e=smin(e,cap(p,kR,aR,.062,.040),.05);
+ float fl=hl-kl*.55+.12*max(0.,s),fr=hr-kr*.55-.12*min(0.,s);
+ d=smin(d,cap(p,aL+vec3(0,-.045,-.03),aL+vec3(0,-.045,0)+vec3(0,sin(fl)*.6,1.)*.17,.045,.034),.05);
+ e=smin(e,cap(p,aR+vec3(0,-.045,-.03),aR+vec3(0,-.045,0)+vec3(0,sin(fr)*.6,1.)*.17,.045,.034),.05);
+ d=min(d,e);
+ vec3 t=p;t.xz=r2(tw)*t.xz;
+ float tor=ell(t-vec3(0,.97,0),vec3(.165,.13,.115));tor=smin(tor,ell(t-vec3(0,1.16,.0),vec3(.142,.19,.098)),.14);
+ tor=smin(tor,ell(t-vec3(0,1.33,-.005),vec3(.19,.165,.118)),.12);tor=smin(tor,cap(t,vec3(-.165,1.43,-.01),vec3(.165,1.43,-.01),.062,.062),.10);
+ d=smin(d,tor,.075);
+ vec3 sL=vec3(-.215,1.415,-.01),sR=vec3(.215,1.415,-.01);
+ float al=-.42*s,el=.32+.22*max(0.,-s);vec3 eL=sL+vec3(-.045,-cos(al),sin(al))*.29,hL=eL+vec3(.0,-cos(al+el),sin(al+el))*.26;
+ float ar=.55+.03*c,er=1.75;vec3 eR=sR+vec3(.02,-cos(ar),sin(ar))*.28,hR=eR+vec3(-.30,-cos(ar+er),sin(ar+er))*.25;   // the other hand holds the phone up
+ float A=cap(t,sL,eL,.055,.040);A=smin(A,cap(t,eL,hL,.041,.028),.03);A=smin(A,ell(t-hL-vec3(0,-.045,.01),vec3(.026,.058,.036)),.03);
+ float B=cap(t,sR,eR,.055,.040);B=smin(B,cap(t,eR,hR,.041,.028),.03);B=smin(B,ell(t-hR-vec3(-.01,.03,.0),vec3(.036,.05,.03)),.03);
+ d=smin(d,A,.05);d=smin(d,B,.05);
+ vec3 h=t-vec3(0,1.665,.02);h.yz=r2(-.16)*h.yz;                             // he looks at the phone
+ float he=ell(h,vec3(.083,.115,.100));he=smin(he,ell(h-vec3(0,-.055,.03),vec3(.060,.070,.068)),.05);he=smin(he,ell(h-vec3(0,-.012,.103),vec3(.014,.026,.018)),.02);
+ he=min(he,ell(h-vec3(0,.035,-.018),vec3(.090,.098,.103)));
+ d=smin(d,cap(t,vec3(0,1.46,-.015),vec3(0,1.60,.005),.056,.050),.05);d=smin(d,he,.03);
+ vec2 r=vec2(d,9.);
+ vec3 ph=t-hR-vec3(-.02,.09,.035);ph.yz=r2(.45)*ph.yz;ph.xz=r2(-.25)*ph.xz;r=U(r,vec2(box(ph,vec3(.042,.085,.006),.012),10.));
+ return r;}
+vec2 map(vec3 p){return KIND==0?bot(p):KIND==1?coin(p):man(p);}
+vec3 nor(vec3 p){vec2 e=vec2(.0012,0);return normalize(vec3(map(p+e.xyy).x-map(p-e.xyy).x,map(p+e.yxy).x-map(p-e.yxy).x,map(p+e.yyx).x-map(p-e.yyx).x));}
+float sb(vec3 d,vec3 c,vec2 s,float k){vec3 z=normalize(c),x=normalize(cross(vec3(0,1,0),z)),y=cross(z,x);float w=dot(d,z);if(w<=0.)return 0.;vec2 q=vec2(dot(d,x),dot(d,y))/w;return smoothstep(k,-k,box2(q,s,.12));}
+vec3 env(vec3 d,float k){
+ vec3 c=mix(vec3(.010,.018,.052),vec3(.050,.082,.19),smoothstep(-.7,.9,d.y));
+ c+=vec3(1.0,1.05,1.2)*2.1*sb(d,vec3(.18,1.,.42),vec2(.62,.26),.12+k);
+ c+=vec3(.12,1.0,.92)*1.7*sb(d,vec3(-1.,.12,.30),vec2(.34,.95),.16+k);
+ c+=vec3(.48,.32,1.35)*2.0*sb(d,vec3(1.,.10,.28),vec2(.34,.95),.16+k);
+ c+=vec3(.16,.38,1.1)*.9*sb(d,vec3(0.,-1.,.25),vec2(1.1,.5),.4+k);
+ c+=vec3(.8,.9,1.2)*.55*sb(d,vec3(-.35,.35,1.),vec2(.10,.45),.06+k);
+ if(KIND==1)c+=vec3(.55,.75,1.25)*.62*sb(d,vec3(-.25,.30,1.),vec2(.9,.55),.6);
+ return c;}
+float h1(float n){return fract(sin(n)*43758.5453);}
+float ao(vec3 p,vec3 n){float o=0.,s=1.;for(int i=1;i<5;i++){float h=.05*float(i);o+=(h-map(p+n*h).x)*s;s*=.6;}return clamp(1.-1.9*o,0.,1.);}
+vec4 shade(vec3 ro,vec3 rd,vec3 V,float seed){
+ float t=0.,glow=0.,gm=0.;vec2 h;bool hit=false;
+ for(int i=0;i<110;i++){vec3 p=ro+rd*t;h=map(p);if(h.x<.0009){hit=true;break;}t+=h.x*(KIND==2?.75:.86);if(t>9.)break;}
+ if(!hit)return vec4(0);
+ vec3 p=ro+rd*t,n=nor(p);float m=h.y;float fr=pow(1.-max(dot(n,-rd),0.),5.);
+ vec3 inv=V;                                                                  // the light rig stays with the camera while the object turns
+ if(m>8.5&&m<9.5){float f=pow(1.-abs(dot(n,rd)),2.1);float sc=.5+.5*sin((p.y*150.));float gr=smoothstep(.30,.0,abs(fract(p.y*34.)-.5))*smoothstep(.34,.0,abs(fract((atan(n.x,n.z)*9.))-.5));
+  vec3 cc=mix(vec3(.24,.90,1.),vec3(.56,.52,1.),smoothstep(-.1,1.,dot(n,normalize(vec3(cos(YAW),.1,-sin(YAW))))));float L=.20+1.15*f+.34*gr+.10*sc+.26*max(0.,n.y)+.12*max(0.,dot(n,-rd));
+  return vec4(cc*(.85+.8*f)+.3*f,clamp(L,0.,1.));}
+ if(m>9.5)return vec4(.85,1.,1.,1.);
+ if(m>2.5&&m<3.5)return vec4(vec3(.62,1.,1.)*1.15,1);
+ if(m>3.5&&m<4.5)return vec4(mix(vec3(.10,.86,.80),vec3(.8,1.,1.),pow(max(dot(n,-rd),0.),3.)*.8),1);
+ if(m>4.5&&m<5.5)return vec4(mix(vec3(.50,.32,1.),vec3(.92,.86,1.),pow(max(dot(n,-rd),0.),3.)*.8),1);
+ float ro_=m<1.5?.13:m<2.5?.015:m<6.5?.22:m<7.5?.12:.09;
+ vec3 rf=reflect(rd,n);
+ vec3 e=env(vec3(dot(rf,vec3(inv.x,0,-inv.y)),rf.y,dot(rf,vec3(inv.y,0,inv.x))),ro_);float a=ao(p,n);
+ vec3 al=m<1.5?vec3(.74,.84,1.):m<2.5?vec3(.05):m<6.5?vec3(.22,.27,.42):m<7.5?vec3(.24,.42,1.):vec3(.92,.97,1.);
+ vec3 c;
+ if(m>1.5&&m<2.5){c=e*(.10+.9*fr)+vec3(.006,.012,.035);float g=exp(-7.*max(0.,min(length((p-vec3(-.27,.02,.7)).xy),length((p-vec3(.27,.02,.7)).xy))));c+=vec3(.05,.36,.42)*g;}
+ else c=e*mix(al,vec3(1),fr)*mix(.45,1.,a)+al*vec3(.045,.070,.15)*a;
+ if(m>7.5&&m<8.5)c+=vec3(.42,.52,.66)*(.35+.65*abs(dot(n,rd)));if(m>6.5&&m<7.5)c+=vec3(.02,.05,.16)*a;
+ c=c/(1.+c*.28);return vec4(pow(c,vec3(.80)),1);}
+void main(){vec4 s=vec4(0);
+ for(int i=0;i<AA;i++)for(int k=0;k<AA;k++){vec2 o=(vec2(i,k)+.5)/float(AA)-.5;vec2 u=(gl_FragCoord.xy+o-.5*R)/R.y*2.;
+  vec3 ta=KIND==2?vec3(0,.92,0):KIND==0?vec3(0,.12,0):vec3(0);float D=KIND==2?5.2:4.6;float cy=cos(YAW),sy=sin(YAW),cp=cos(PIT),sp=sin(PIT);
+  vec3 w=vec3(sy*cp,sp,cy*cp),ro=ta+w*D,f=-w,r=normalize(cross(f,vec3(0,1,0))),up=cross(r,f);vec3 rd=normalize(f*ZOOM+r*u.x+up*u.y);
+  vec4 q=shade(ro,rd,vec3(cy,sy,0),SEED+gl_FragCoord.x*1.3+gl_FragCoord.y*7.7+float(i*9+k)*13.1);s+=vec4(q.rgb*q.a,q.a);}
+ s/=float(AA*AA);O=vec4(s.a>0.?s.rgb/s.a:vec3(0),s.a);}
+</script>
+<script>
+const c=document.getElementById('c'),g=c.getContext('webgl2',{alpha:true,premultipliedAlpha:false,preserveDrawingBuffer:true,antialias:false});
+const sh=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))throw new Error(g.getShaderInfoLog(x));return x;};
+const P=g.createProgram();g.attachShader(P,sh(g.VERTEX_SHADER,'#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0,1);}'));g.attachShader(P,sh(g.FRAGMENT_SHADER,document.getElementById('fs').textContent.trim()));g.linkProgram(P);g.useProgram(P);
+const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+const u=n=>g.getUniformLocation(P,n);
+/* a sheet: frames side by side, saved as one WebP with a clear background */
+window.sheet=function(o){const S=document.createElement('canvas');S.width=o.w*o.f.length;S.height=o.h;const x=S.getContext('2d');c.width=o.w;c.height=o.h;g.viewport(0,0,o.w,o.h);
+ o.f.forEach((f,i)=>{const v=Object.assign({k:0,yaw:0,pit:.06,ph:0,eye:0,z:2.5,aa:3},o.all,f);g.uniform2f(u('R'),o.w,o.h);g.uniform1i(u('KIND'),v.k);g.uniform1i(u('AA'),v.aa);g.uniform1f(u('YAW'),v.yaw);g.uniform1f(u('PIT'),v.pit);g.uniform1f(u('PH'),v.ph);g.uniform1f(u('EYE'),v.eye);g.uniform1f(u('ZOOM'),v.z);g.uniform1f(u('SEED'),1);
+  g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.drawArrays(g.TRIANGLES,0,3);g.finish();x.drawImage(c,i*o.w,0);});
+ return S.toDataURL(o.type||'image/webp',o.q||.86);};
+</script>

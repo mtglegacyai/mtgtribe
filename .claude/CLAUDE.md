@@ -857,21 +857,29 @@ llms.txt. So change the radar here only. Private preview of any musathegiant.com
 ## The Neural Bet guide, mtgtribe.com/neuralbet (MTG, 26 Dec 2026)
 
 MTG: "My neuralbet website must be at mtgtribe.com/neuralbet this website is about neuralbet, not primarily about prediction markets." **Live since 26 Dec 2026**
-(MTG: "Correct it & go live", on the corrections and the box below). It replaced the "Prediction Markets, Made Simple" preview of the same day; those lessons are now three small basics pages.
-- **The dashboard and the pull-down menu have the look of his Parity menu** (MTG, 26 Dec 2026, with a screenshot of it: "a proper, professional, elegant, premium dashboard similar to the
-  one attached, easy to navigate, intuitive, fresh, smooth, modern"): one glass panel, 3 tiles across on every screen, thin gold icons, short labels, Take Action, one gold button; the page you are up to has
-  a gold ring, the read ones a tick; arrow keys move between tiles. `_build/dash.py`; the site's colours are Parity's navy and gold since then. Take Action never holds a Neural Bet join, log-in or referral tile.
-- Tiny landing page, then the dashboard with every page: eleven Neural Bet pages (what it is, how it works, the app, where the money goes, deposits and withdrawals, the split,
-  results, the numbers checked, risks, terms, is it legit), the simulator (4 examples, both exchanges' fees, its 50% share), Quick Answers, three basics.
+(MTG: "Correct it & go live", on the corrections and the box below). It replaced the "Prediction Markets, Made Simple" preview of the same day; those lessons are now four small basics pages.
+- **The look and feel of guide.neural-bet.com, only better (MTG, 27 Dec 2026, his 21 minute screen recording: "I want you to focus on designing my website to look and feel like this
+  website", "make it even hundred times better than these ones", "these people should be on my website too", "I want something simple like this"; live the same day):** glass cards in 3D, our own robot,
+  one moving scene per page with its steps beside it (tap a step, speed, full screen, choices), a list of all pages with progress on wide screens, blue and violet light, Sora and Manrope. It replaced
+  Parity's navy and gold. Sources in `neuralbet/_build/src/` (`nb.css`, `nb.js`, `stage.js` = the engine and the 16 scenes, `people.svg`); build.py squeezes them: never edit `neuralbet/nb.css` by hand.
+  `topics.py` = heading, lead, steps and note of each scene (the build stops when steps and scene differ). A weak phone gets a lighter drawing by itself. Pictures: `tools/neuralbet-art/`.
+- **New pages with it:** The Founders (`/founders/`: Pierre Lavarague and Lucas Caporgno, the photos and words of its public guide, always "as presented by the team"), What You See Each Day
+  (`/daily-tracking/`), Get Started In 5 Steps (`/get-started/`, Ask MTG On WhatsApp, no link), and the simple simulator he asked for: amount from $100, +10% a month to start with, 1, 6 or 12 months,
+  kept or withdrawn ("arithmetic, not a forecast"). The old two-price calculator is the fourth basics page, `/basics/check-two-prices/`.
+- **The dashboard and the pull-down menu are laid out like his Parity menu** (MTG, 26 Dec 2026, with a screenshot of it: "a proper, professional, elegant, premium dashboard similar to the
+  one attached, easy to navigate, intuitive, fresh, smooth, modern"): one glass panel, 3 tiles across on every screen, thin line icons, short labels, Take Action, one bright button; the page you are up to has
+  a bright ring, the read ones a tick; arrow keys move between tiles. `_build/dash.py`. Take Action never holds a Neural Bet join, log-in or referral tile.
+- Tiny landing page, then the dashboard with every page: fourteen Neural Bet pages (what it is, how it works, the founders, the app, each day, where the money goes, deposits and
+  withdrawals, the split, results, the numbers checked, risks, terms, is it legit, get started), the simulator, Quick Answers, four basics.
 - **The numbers come from his videos and calls first** (MTG, 26 Dec 2026: "The minimum to get started with neuralbet is $100, where are you getting the $3000 from?", then "Transcribe
   all the videos that I gave you ... get the correct information and numbers"): $100 with crypto, $200 by card, withdraw from $5 (`NB` in neural.py). All eight recordings are transcribed; the
   facts with their minutes are in `_build/videos.md`. Where its guide says something else, /neuralbet/numbers/ shows both (`DIFFER`). Never name people from the calls. Each page ends on its own
-  line and gold button to the next one (`NEXT`). **The back and forth bar (arrows, "Page 6 of 11") sits at the top and again at the bottom of the eleven pages** (MTG, 26 Dec 2026), in place
+  line and bright button to the next one (`NEXT`). **The back and forth bar (arrows, "6 / 14") sits at the top and again at the bottom of the fourteen pages** (MTG, 26 Dec 2026), in place
   of The Dashboard and Share This Guide buttons there (`bar()` in build.py; sharing stays in the menu, the bar's middle opens the dashboard).
 - **No referral link and no join button for Neural Bet** until there is proof from outside: every account it trades from, an audit, a licence (`build.py` stops on the link). The footer
   says MTG has an affiliate account and that this is not its official website. Its terms (article 18) forbid using its logo, pictures, videos or founders' names without written
   permission: our own robot and drawings instead, no screenshots.
-  **One exception, by MTG's own order (27 Dec 2026: "Add to the attached video where it will be useful, where it will help someone understand how to navigate the neural
+  **Exceptions, by MTG's own order: the two founders with their public photos (27 Dec 2026: "they should be on my website too"), and its videos (27 Dec 2026: "Add to the attached video where it will be useful, where it will help someone understand how to navigate the neural
   pet app, and publish"):** Neural Bet's own app walkthrough (4:35, sample data), named as theirs: whole on /neuralbet/the-app/ with 12 moments to tap, one part at a time on the
   money, deposits, split, results and terms pages (`VID`, `MOMENTS`, `PARTS` in neural.py; how to swap it or take it off: `_build/videos.md`). MTG was told about article 18 and to
   ask @neuralbetsupport for a written OK. The MP4s are never in this public repository (`neuralbet/media/` is ignored by git); they play from media.mtgtribe.com.
@@ -880,7 +888,7 @@ MTG: "My neuralbet website must be at mtgtribe.com/neuralbet this website is abo
   results are still unconfirmed. Change the box only after reading the records again (`REC_DATE`). Wallet addresses never go in this repository or on the site: it is public.
 - Facts only from its own guide, terms (version 7), risk disclosure and website, each with its place, in our words: `NB`, `TERMS`, `ANSW` and the pages in `_build/neural.py`. No total
   return, no forecast, no accusation: what is unproven is called unproven.
-- Built by `python3 neuralbet/_build/build.py`, then `_build/og.py` (previews `assets/og/neuralbet-*.jpg`). Drawings `_build/art.py`, `scenes.py`; look and script `nb.css`, `nb.js`. Exchange fees
+- Built by `python3 neuralbet/_build/build.py`, then `_build/og.py` (previews `assets/og/neuralbet-*.jpg`, each one the page's own scene at its clearest moment). Exchange fees
   and dates: `TOPICS`, `SRC`, `ASOF` in build.py. The measured gaps are ours: `_build/watch.json`, made by `watch.py` from a recording of both order books, dated on the page.
 - It is listed in `sitemap-home.xml`, `llms.txt`, the dashboard's Learn And Tools menu and musathegiant.com's `TOOLS` and dashboard menu. After a change: the standby sync and IndexNow.
 

@@ -10,7 +10,7 @@
   const clk = () => soft ? au : film, cls = (c, on) => el.classList.toggle(c, on);
 
   /* ---- the right file for this screen */
-  const src = () => { const f = N.f[MQ.matches ? 'tall' : 'wide'], small = slow || pic.clientWidth * Math.min(2, w.devicePixelRatio || 1) <= f.s; return N.base + f[small ? 'lite' : 'hd']; };
+  const src = () => { const f = N.f[MQ.matches ? 'tall' : 'wide'], small = slow || pic.clientWidth * (w.devicePixelRatio || 1) <= f.s; return N.base + f[small ? 'lite' : 'hd']; };
   const load = p => { const s = src(); if (film.dataset.s !== s) { const t = film.currentTime || 0; film.dataset.s = s; film.src = s; film.preload = p || 'auto'; if (t > .1) film.addEventListener('loadedmetadata', () => { film.currentTime = t; }, { once: true }); } else if (p !== 'metadata' && film.preload !== 'auto') film.preload = 'auto'; };
   const ready = () => { if (!RM && !slow) load('metadata'); }; if (d.readyState === 'complete') setTimeout(ready, 900); else w.addEventListener('load', () => setTimeout(ready, 900));
   for (const e of ['pointerenter', 'touchstart', 'focusin']) el.addEventListener(e, () => { if (k === 'cover' && !RM) load('auto'); }, { passive: true });

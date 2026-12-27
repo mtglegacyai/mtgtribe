@@ -15,7 +15,8 @@ def film(shape, out, size, crf, rate, aud):
 def cover(shape, out, size):                                                         # 7 seconds, the last one melts into the first: 6 seconds that begin again without a seam
     run('-framerate', '30', '-i', f'{F}/cov_{shape}/f%05d.jpg', '-filter_complex', f'[0]split[a][b];[a]trim=0:6,setpts=PTS-STARTPTS[a1];[b]trim=6:7,setpts=PTS-STARTPTS,format=yuva444p,fade=t=out:st=0:d=1:alpha=1[b1];[a1][b1]overlay=eof_action=pass,{VF % size}[v]', '-map', '[v]', '-an', *X264(25), '-g', '90', M + out)
     run('-i', M + out, '-frames:v', '1', '-quality', '84', IMG + out.replace('-cover.mp4', '-cover.webp'))
-S = {'wide': dict(w=1600, h=900, lite='960:540', s=700), 'tall': dict(w=1080, h=1350, lite='720:900', s=760)}
+# s: a screen that shows fewer real dots than this gets the light film, every other one the full film (and a slow connection always the light one)
+S = {'wide': dict(w=1600, h=900, lite='960:540', s=700), 'tall': dict(w=1080, h=1350, lite='720:900', s=900)}
 jobs = {}
 for sh, o in S.items():
     jobs[sh + '-hd'] = (film, sh, f'{name}-{sh}.mp4', f"{o['w']}:{o['h']}", 21, '5200k', '96k'); jobs[sh + '-lite'] = (film, sh, f'{name}-{sh}-lite.mp4', o['lite'], 26, '1100k', '64k'); jobs[sh + '-cover'] = (cover, sh, f'{name}-{sh}-cover.mp4', f"{o['w'] * 4 // 5 // 2 * 2}:{o['h'] * 4 // 5 // 2 * 2}")

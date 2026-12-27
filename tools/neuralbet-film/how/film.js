@@ -41,7 +41,7 @@ const ring=(lit,col)=>{for(const[r,h]of[[RR-.52,.03],[RR+.52,.03]]){G.save();G.t
 /* ---------- 1, watch ---------- */
 const ROWS=[['btc',48,50],['eth',51,47],['rain',37,64]],BX=wd(3.05,1.93),BS=wd(1,.74);
 const price=(b,t,i,s)=>{const n=floor(t*1.15+i*.37+(s>0?.5:0)),d=[0,1,-1,0,2,1,-1,0][((n%8)+8)%8],u=(t*1.15+i*.37+(s>0?.5:0))%1;return[b+d,u<.16?u/.16:1]};
-const watch=t=>{const row=t<10.2?-1:t<11.55?0:t<12.95?1:t<14.6?2:-1,rw=t<10.2?0:kf(t,[[10.2,0],[11.4,0],[11.7,1],[12.8,1],[13.1,2]]),on=ss(P(t,10.0,.4))*(1-ss(P(t,14.5,.5)));
+const watch=(t,far)=>{/* far: the robot is somewhere else, so nobody looks at the boards */const row=t<10.2?-1:t<11.55?0:t<12.95?1:t<14.6?2:-1,rw=t<10.2?0:kf(t,[[10.2,0],[11.4,0],[11.7,1],[12.8,1],[13.1,2]]),on=far?0:ss(P(t,10.0,.4))*(1-ss(P(t,14.5,.5)));
  for(const[s,n,c]of[[-1,'POLYMARKET',C.teal],[1,'KALSHI',C.vio]]){G.save();G.t(s*BX,0,-.2);G.ry(-s*wd(.26,.20));G.s(BS);isle(2.0,c);G.t(0,.16,0);const H0=wd(4.55,5.6);G.save();G.t(0,H0/2,0);G.box(3.3,H0,.5,.14,{c:'#0b1230',r:.16,k:.05,cc:1});for(const q of[-1,1])G.rod([1.58*q,-H0/2+.2,.27],[1.58*q,H0/2-.2,.27],.028,gem(c,2.6));G.restore();
   G.save();G.t(0,H0-.62,.27);{const w=G.wordW(n,1);G.word(n,min(.42,2.9/w),.10,{c:'#ffffff',r:.25,cc:.6,e:'#ffffff',es:.42})}G.t(s<0?.86:.86,-.40,0);G.word(s<0?'YES':'NO',.24,.06,s<0?TEALW:VIOW);G.restore();
   const rh=wd(1.02,1.34);for(let i=0;i<3;i++){const y=H0-1.60-i*rh,hot=on*cl(1-abs(rw-i)*1.6);G.save();G.t(0,y,.27);G.box(2.94,rh-.14,.08,.06,{c:mixc('#101b44',s<0?'#0c5a55':'#3a2383',hot),r:.2,cc:1,e:c,es:.05+.16*hot});G.t(0,0,.07);G.save();G.t(-.92,0,.05);if(i==0){G.ry(sin(t*1.3+s)*.4);btc(.30)}else if(i==1){G.s(.36);G.ry(sin(t*1.2+1)*.5);eth(1)}else{G.t(0,.05,0);cloud(.46)}G.restore();
@@ -50,7 +50,7 @@ const watch=t=>{const row=t<10.2?-1:t<11.55?0:t<12.95?1:t<14.6?2:-1,rw=t<10.2?0:
   G.restore();G.light([s*BX,2.4,2.2],2.3,c,.6)}
  /* its two looks: a soft beam from each eye to the same row on both boards */
  if(on>.02){const H0=wd(4.55,5.6),rh=wd(1.02,1.34),y=.16*BS+(H0-1.60-rw*rh)*BS,[bx,by,bz]=WB(t);for(const s of[-1,1]){const A=[bx+s*.28,by+.05,bz+.7],B=[s*(BX-.35*BS*1.6),y,.45];for(let i=0;i<14;i++){const p=V.lp(A,B,(i+.5+(t*3)%1)/15);glow(...p,.10+.20*i/14,s<0?C.tealL:C.vioL,.5*on)}G.rod(A,B,.012,gem(s<0?C.tealL:C.vioL,1.5*on))}}
- const e=pop(t,10.6)*(1-ss(P(t,99,.3)));if(e>.01){G.save();G.t(0,wd(1.02,.86),1.55);G.rz(sin(t*2)*.02);plate('EXAMPLE PRICES',1.72,.34,'#ffc14d','#ffe2a8',.145,e);G.restore()}
+ const e=pop(t,10.6);if(e>.01){G.save();G.t(0,wd(1.02,.86),1.55);G.rz(sin(t*2)*.02);plate('EXAMPLE PRICES',1.72,.34,'#ffc14d','#ffe2a8',.145,e);G.restore()}
  title(t,1,'WATCH',8.45,9.05)};
 const WB=t=>[0,wd(2.75,2.55)+sin(t*2.1)*.02,wd(1.1,1.7)];
 /* ---------- 2, match: two pieces of a jigsaw ---------- */
@@ -123,7 +123,7 @@ window.R=t=>{window.NOW=t;G.begin();const c=camAt(t),c0=camAt(max(0,t-1/30)),dh=
  /* the stations: from above all of them, from inside only the one in front */
  const seen=i=>{if(X2)return false;if(hi)return true;const d=abs(((hd/STEP-i)%5+7.5)%5-2.5);return d<.62};const near=i=>!hi||abs(((hd/STEP-i)%5+7.5)%5-2.5)<.3;
  const act=[[0,7.3,14.9],[1,14,24],[2,23,34.5],[3,33.5,41],[4,39.9,45.6]],idle=[13.5,20.4,33.72,39.6,44.7],F=[watch,match,compute,buy,report];
- for(let i=0;i<5;i++)if(seen(i)){const on=t>=act[i][1]&&t<act[i][2]&&!(hi&&t<44);const go=()=>{if(X1&&i==3){buy(t,1);soldOut(t);return}TITLE=!hi&&t<47;F[i](on?t:idle[i]+(i==0?t:0))};hi?atTop(i,hd,go):at(i,go)}
+ for(let i=0;i<5;i++)if(seen(i)){const on=t>=act[i][1]&&t<act[i][2]&&!(hi&&t<44);const go=()=>{if(X1&&i==3){buy(t,1);soldOut(t);return}TITLE=!hi&&t<47;i?F[i](on?t:idle[i]):watch(on?t:idle[0]+t,!on)};hi?atTop(i,hd,go):at(i,go)}
  /* from above: five numbers stand over the five stations */if(!X2&&(t>3.9&&t<8.4||t>44.9&&t<48.4)){const out=t<10?1-ss(P(t,7.45,.5)):(1-ss(P(t,47.3,.5)))*ss(P(t,45.2,.5));for(let i=0;i<5;i++)medal(i,hd,pop(t,t<10?4.14+i*.12:45.3+i*.04,.5)*out,t<10?(i==0?pu(t,5.1,1.0):i==4?pu(t,6.15,1.3):0):pu(t,45.7+i*.22,.7))}
  /* the middle: the book, the two who built it, the day in numbers */
  G.save();G.ry(-4.5*STEP);book(t);G.restore();G.save();G.ry(-5.5*STEP);who(t);G.restore();
@@ -149,7 +149,7 @@ window.R=t=>{window.NOW=t;G.begin();const c=camAt(t),c0=camAt(max(0,t-1/30)),dh=
 const rank=(()=>{const a=[...Array(N96).keys()].sort((x,y)=>rnd(x*7+3)-rnd(y*7+3)),r=[];a.forEach((v,i)=>r[v]=i);return r})();
 /* the cover: the ring from above, a light runs round it, the play button (real HTML) sits in its middle. Six seconds that begin again */
 window.COVER=t=>{const k=t/6,W2=k*2*PI,hd=-.06*STEP+.05*sin(W2);window.NOW=k*6;G.begin();const[e,a,f]=topV(0);G.cam([e[0],e[1]*wd(1.06,1.0),e[2]*wd(1.06,1.0)],[a[0],a[1]-wd(.2,.4),a[2]],f,wd(.02,.06),null);G.floor(0,{r:.16,c:'#02030a',k:.10});G.save();G.ry(hd);const n=(k*N96)%N96;ring(i=>max(.05,Math.pow(max(0,1-((n-i+N96)%N96)/36),1.4)*1.7));
- const F=[watch,match,compute,buy,report],idle=[13.5,20.4,33.72,39.6,44.7];TITLE=false;F.forEach((g,i)=>atTop(i,hd,()=>g(idle[i])));for(let i=0;i<5;i++)medal(i,hd,1,max(0,1-abs(((n/N96*5-i+7.5)%5)-2.5)*1.6));
+ const F=[watch,match,compute,buy,report],idle=[13.5,20.4,33.72,39.6,44.7];TITLE=false;F.forEach((g,i)=>atTop(i,hd,()=>i?g(idle[i]):g(idle[0],1)));for(let i=0;i<5;i++)medal(i,hd,1,max(0,1-abs(((n/N96*5-i+7.5)%5)-2.5)*1.6));
  G.save();G.ry(-n/N96*2*PI);G.t(0,1.6,-RR);G.ry(-1.0);G.s(1.5);bot(k*6,{face:'joy',lean:.2});G.restore();G.restore();
  for(let i=0;i<120;i++){const a=(rnd(i)-.5)*2.6,x=sin(a)*46,z=-cos(a)*46;glow(x,.25+rnd(i+50)**2.4*8.5,z,.24+.34*rnd(i+3),rnd(i+31)>.86?C.gold:x<0?C.teal:C.vio,(.12+.42*rnd(i+4))*(.7+.3*sin(W2+i)),{nf:1,tx:orb()})}
  G.end({...NIGHT,t:k*6,sc:[0,0,0],sz:19,dof:.004,fog:[42,.02],foc:0,fade:[.012,.02,.06,0]})};

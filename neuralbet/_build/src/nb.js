@@ -26,9 +26,6 @@
     });
   });
 
-  /* the chat with MTG: its three questions come in like messages, once, when the first of them is on screen */
-  if (!RM) seen($('.rps'), function (on, i) { if (on) i.target.classList.add('go'); });
-
   /* Up and Down also step aside while the hero, the moving picture with its steps, the simulator or the chat with MTG fills the screen */
   var aside = []; function stepAside(e, o) { aside.push(e); seen(e, function (on) { e._on = on; d.documentElement.classList.toggle('ud-off', aside.some(function (x) { return x._on; })); }, o); }
   $$('.hm0 .acts,.tv .stg,.tv .rc,.smx,.wac').forEach(function (e) { stepAside(e, { rootMargin: '-20% 0px -20% 0px' }); });

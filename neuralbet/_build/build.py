@@ -222,7 +222,7 @@ def stage(k):
 SENT = {}
 def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home', src=(), bare=False, note=None, more=(), above='', head=''):
     assert len(title) <= 60, (len(title), title); assert len(desc) <= 160, (len(desc), url)
-    wa = TK.link(key, h1, url); talk = TK.card(key, wa, FACE)
+    wa = TK.link(key, h1, url); talk = TK.card(key, wa, FACE, h1, url)
     i = ORDER.index(key) if stop else -1; O = f'{SITE}/assets/og/neuralbet-{og}.jpg'; so = (lambda: sources(src, note) if note else sources(src)) if src else (lambda: '')
     if stop:
         chev = lambda p: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{p}"/></svg>'; LP, RP = 'M15 5l-7 7 7 7', 'M9 5l7 7-7 7'
@@ -266,8 +266,10 @@ def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home'
     bad = re.search('[\u2013\u2014]', H); assert not bad, (url, H[max(0, bad.start()-60):bad.start()+40])
     assert not re.search(r'ref317|neuralbettingbot|[?&](ref|start)=', H, re.I), url
     assert H.count('<h1') == 1, url
-    s = TK.said(H.replace('@WA@', wa)); assert len(s) >= 4 and set(s) == {TK.message(key, h1, url)} and H.count('wa.me/') == len(s), (url, len(s))   # every WhatsApp button of a page carries that page's own message
-    assert SENT.setdefault(TK.TALK[key][2], url) == url and '/group' not in H and 'chat.whatsapp' not in H, url                    # no two pages ask the same thing, and nothing leads to the group (MTG, 27 Dec 2026)
+    s = TK.said(H.replace('@WA@', wa)); gen, qs = TK.message(key, h1, url), TK.questions(key, h1, url)
+    assert set(s) == {gen, *qs} and s.count(gen) >= 4 and all(s.count(q) == 1 for q in qs) and len(qs) == 3 and H.count('wa.me/') == len(s), (url, len(s))   # every WhatsApp button of a page carries that page's own words
+    for x in (TK.TALK[key][0], TK.TALK[key][2], *TK.TALK[key][3]): assert SENT.setdefault(x, url) == url, (url, x)                                          # no two pages ask the same thing
+    assert '/group' not in H and 'chat.whatsapp' not in H, url                         # and nothing leads to the group (MTG, 27 Dec 2026)
     f = os.path.join(OUT, url[len(BASE):], 'index.html'); os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w').write(H)
     words = len(re.sub(r'<[^>]+>', ' ', re.sub(r'<(svg|script|details|dialog)\b.*?</\1>', ' ', body, flags=re.S)).split())
     print(f'{url:58}{len(H)//1024:4} KB {words:5} words  title {len(title)}, description {len(desc)}'); return words

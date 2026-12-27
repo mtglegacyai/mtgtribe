@@ -1,5 +1,8 @@
 """Upload a built site folder to its R2 bucket: new or changed files only (MD5), never deletes (client copies and old pages stay).
-python3 r2patch.py ACCOUNT BUCKET FOLDER dry|sync"""
+python3 r2patch.py ACCOUNT BUCKET FOLDER dry        list what would change
+python3 r2patch.py ACCOUNT BUCKET FOLDER sync N     upload, only when exactly N files would change
+Always use a NEW, empty folder holding only what this job changed, made from the live files. On 27 Dec 2026 a folder left from
+15 Dec put 37 old pages back on bitcoinwealthpays.com for a few minutes: that is why sync asks for the number dry showed."""
 import hashlib, json, os, sys, urllib.request, urllib.parse
 API = 'https://api.cloudflare.com/client/v4'
 acc, bucket, root, step = sys.argv[1:5]
@@ -28,6 +31,8 @@ new = [k for k, _ in todo if k not in have]; only_live = sorted(k for k in have 
 print(f'{bucket}: {len(want)} built, {len(have)} live, {len(todo)} to upload ({len(new)} new), {len(only_live)} live-only kept')
 if step == 'dry':
     print('upload:', [k for k, _ in todo][:60]); print('live only (kept):', only_live[:40]); sys.exit()
+if len(sys.argv) < 6 or sys.argv[5] != str(len(todo)):
+    sys.exit(f'STOPPED, nothing uploaded: {len(todo)} files would change. Run dry, read the list, then: sync {len(todo)}')
 for k, p in todo:
     r = call('PUT', f'{API}/accounts/{acc}/r2/buckets/{bucket}/objects/{urllib.parse.quote(k)}', open(p, 'rb').read())
     if not r.get('success'): sys.exit(f'upload failed {k}: {r}')

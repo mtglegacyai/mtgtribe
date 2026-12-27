@@ -107,3 +107,12 @@ const company=(t,o={})=>{isle(1.35,'#5aa8ff');G.save();G.t(0,.16,0);G.save();G.t
  /* the glass room where they rest */G.save();G.t(0,.52,.42);const n=o.n||0;for(let i=0;i<9;i++){const u=o.in?o.in(i):i<n?1:0;if(u<=0)continue;const a=[-.45+(i%3)*.45,-.40+floor(i/3)*.09,.05+((i*7)%3-1)*.10];G.save();G.t(...a);G.rx(-PI/2);G.s(ss(u));usd(.19);G.restore()}G.box(1.7,1.0,.95,.08,{gl:.22,ti:'#bfe0ff',r:.05,c:'#9fd0ff',a:.05,ns:1,solo:1});G.restore();
  G.restore()};
 const floor=Math.floor;
+/* ---------- what every film uses to move and to write ---------- */
+const LIFT=wd(.13,.10);
+/* something rises out of the water and goes back into it */
+const rise=(t,a,b,h=5.4)=>-h*(1-s5(P(t,a,1.0)))-h*s5(P(t,b,.9));
+const fly=(a,b,u,h=1)=>{const p=V.lp(a,b,u);p[1]+=4*h*u*(1-u);return p};
+const pop=(t,a,d=.45)=>bk(P(t,a,d)),UP=(t,a)=>t>=a;
+const letters={c:'#f4f7ff',r:.24,k:.05,cc:1,e:'#dfe8ff',es:.16};
+const word3=(s,h,x,y,z,o={})=>{const u=o.u??1;if(u<=.01)return;G.save();G.t(x,y,z);G.s(u);if(o.ry)G.ry(o.ry);if(o.rx)G.rx(o.rx);const w=G.wordW(s,h);if(o.al=='l')G.t(w/2,0,0);if(o.al=='r')G.t(-w/2,0,0);G.word(s,h,o.d||h*.28,o.m||letters);G.restore();return w};
+const GOLDW=mm(M.gold,{e:'#ff9a1f',es:.22,r:.24}),GRNW={c:'#19d884',r:.22,mt:.5,cc:1,e:'#19ff94',es:.35},TEALW={c:'#10d6c0',r:.22,mt:.5,cc:1,e:'#12ffe4',es:.3},VIOW={c:'#8a5cff',r:.22,mt:.5,cc:1,e:'#8a5cff',es:.42};

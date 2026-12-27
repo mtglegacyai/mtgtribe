@@ -5,7 +5,8 @@ FRAMES_DIR holds full_wide/, full_tall/, cov_wide/, cov_tall/ (render.js range).
 (her voice inside, ready for the web), the covers in neuralbet/img/ and neuralbet/_build/voice/<page>.film.json, which build.py reads (addresses with a fingerprint)."""
 import hashlib, json, os, subprocess, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); NB = ROOT + '/neuralbet'
-PAGE = {'what': ('what-is-neural-bet-explained', 'what-is-neural-bet.mp3', [76.9, 83.7])}
+PAGE = {'what': ('what-is-neural-bet-explained', 'what-is-neural-bet.mp3', [76.9, 83.7]),
+        'how': ('how-neural-bet-works-explained', 'how-neural-bet-works.mp3', [59.02, 67.78])}
 page, F = sys.argv[1:3]; ONLY = sys.argv[3:]; name, voice, cuts = PAGE[page]; M = NB + '/media/'; IMG = NB + '/img/'; os.makedirs(M, exist_ok=True)
 run = lambda *a: subprocess.run(['ffmpeg', '-v', 'error', '-y', *a], check=True)
 X264 = lambda crf, lvl='4.1': ['-c:v', 'libx264', '-preset', os.environ.get('PRESET', 'slow'), '-profile:v', 'high', '-level', lvl, '-crf', str(crf), '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-x264-params', 'aq-mode=3:aq-strength=0.9:deblock=-1,-1', '-movflags', '+faststart']

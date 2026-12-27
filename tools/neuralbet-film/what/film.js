@@ -20,16 +20,8 @@ const SH=[[0,0,[.5,2.3,6.9],[0,2.15,3.4],.5,0],
  [73.85,1.1,wd([0,2.5,11.6],[0,2.6,12.8]),wd([0,2.25,.4],[0,2.3,.4]),wd(.5,.62),.05],
  [76.9,.01,wd([-.8,4.3,14.4],[-.5,4.3,14.6]),wd([0,2.35,3.4],[0,2.35,3.4]),wd(.5,.62),.04],
  [83.7,.01,wd([.8,4.3,14.4],[.5,4.3,14.6]),wd([0,2.35,3.4],[0,2.35,3.4]),wd(.5,.62),.04]];
-const LIFT=wd(.13,.10);
 const camAt=t=>{let e,a,f;for(let i=0;i<SH.length;i++){const s=SH[i],u=i?s5(P(t,s[0],s[1])):1;if(u<=0)break;const T0=s[0],T1=i+1<SH.length?SH[i+1][0]+SH[i+1][1]:91,k=1-s[5]*cl((t-T0)/(T1-T0)),d=.42*(1-abs(P(t,T0,T1-T0)-.5)),w=sin(t*.55)*.22,at=s[3],E=[at[0]+(s[2][0]-at[0])*k+w,at[1]+(s[2][1]-at[1])*k+sin(t*.41)*.08,at[2]+(s[2][2]-at[2])*k];if(!i){const z=o3(P(t,-.2,1.6));E[2]=lp(5.7,8.6,z);E[0]=lp(-.55,.35,ss(P(t,-.2,1.7)));E[1]=lp(2.32,2.25,z)}
   if(u>=1){e=E;a=at;f=s[4]}else{const D=hypot(E[0]-e[0],E[2]-e[2]);e=V.lp(e,E,u);a=V.lp(a,at,u);f=lp(f,s[4],u);e[1]+=sin(u*PI)*min(1.2,D*.07)}}return[e,a,f]};
-/* something rises out of the water and goes back into it */
-const rise=(t,a,b,h=5.4)=>-h*(1-s5(P(t,a,1.0)))-h*s5(P(t,b,.9));
-const fly=(a,b,u,h=1)=>{const p=V.lp(a,b,u);p[1]+=4*h*u*(1-u);return p};
-const pop=(t,a,d=.45)=>bk(P(t,a,d)),UP=(t,a)=>t>=a;
-const letters={c:'#f4f7ff',r:.24,k:.05,cc:1,e:'#dfe8ff',es:.16};
-const word3=(s,h,x,y,z,o={})=>{const u=o.u??1;if(u<=.01)return;G.save();G.t(x,y,z);G.s(u);if(o.ry)G.ry(o.ry);if(o.rx)G.rx(o.rx);const w=G.wordW(s,h);if(o.al=='l')G.t(w/2,0,0);if(o.al=='r')G.t(-w/2,0,0);G.word(s,h,o.d||h*.28,o.m||letters);G.restore();return w};
-const GOLDW=mm(M.gold,{e:'#ff9a1f',es:.22,r:.24}),GRNW={c:'#19d884',r:.22,mt:.5,cc:1,e:'#19ff94',es:.35},TEALW={c:'#10d6c0',r:.22,mt:.5,cc:1,e:'#12ffe4',es:.3},VIOW={c:'#8a5cff',r:.22,mt:.5,cc:1,e:'#8a5cff',es:.42};
 /* a ticket that turns once round and comes back with another price */
 const tick=(k,p,s,o)=>{const{t}=o;let txt=o.txt,st=0,on=1,ry=0;for(const[a,x,q]of o.turn||[]){const u=P(t,a,.62);if(u>0){ry=2*PI*s5(u);if(u>.5){txt=x;st=q;on=ss(P(t,a+.31,.4))}}}G.save();G.t(...p);G.s(s);G.ry((o.ry||0)+ry);if(o.rz)G.rz(o.rz);G.rx(o.rx||0);ticket(k,txt,{st,on,gw:o.gw??1});G.restore()};
 /* what the two screens show */

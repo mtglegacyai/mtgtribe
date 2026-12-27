@@ -203,7 +203,8 @@ VOBJ = [vobj(N.VID, 'app', '#video', N.MOMENTS, {'@type': 'Organization', 'name'
 VTUT = [vobj(N.TUT, 'io', '#video', N.TUTM, {'@type': 'Person', 'name': 'MTG', 'url': SITE + '/'})]
 
 segs = lambda i: ''.join('<i class="' + ('on' if j < i else 'now' if j == i else '') + '"></i>' for j in range(len(STOPS)))
-FILMED = {'what': 'what-is-neural-bet'}                                               # pages with a film of their own (MTG, 27 Dec 2026; src/film.js, tools/neuralbet-film/README.md); the other pages follow when he likes page 1
+FILMED = {'what': 'what-is-neural-bet', 'how': 'how-neural-bet-works'}                                               # pages with a film of their own (MTG, 27 Dec 2026; src/film.js, tools/neuralbet-film/README.md); one page at a time, in page order. EXTRA: the buttons at the end of a film, each one an extra answer (when it starts, its name)
+EXTRA = {'what': {'y': (76.93, 'If Bitcoin Rises'), 'n': (83.75, 'If Bitcoin Falls')}, 'how': {'one': (59.05, 'If One Sells Out'), 'day': (67.81, 'How Many A Day?')}}
 SCN = open(SRCD + 'stage.js', encoding='utf-8').read(); GROUP = {k: t for t, ks in N.GROUPS for k in ks}; PARTS_IN = {}
 for k in T.TOPIC:                                                                    # a scene and its steps: the same number, or the build stops
     if k in FILMED: continue
@@ -221,10 +222,11 @@ mmss = lambda x: f'{round(x) // 60}:{round(x) % 60:02d}'
 def told(k):
     '''The page's film: no words beside it, they are spoken and run as subtitles. The words stay in the page for screen readers and search engines, and show when there is no JavaScript.'''
     h, lead, steps, note = T.TOPIC[k]; X = TOLD[k]; F = X['film']; c = lambda L: [dict(a=q['a'], b=q['b'], w=q['w']) for q in L]
-    data = json.dumps(dict(end=X['end'], voice=f'{X["u"]}?v={X["v"]}', base=MB, f={a: {z: b[z] for z in ('hd', 'lite', 'cover', 's')} for a, b in F.items()}, cues=c(X['cues']), x={a: c(b) for a, b in X['x'].items()}), ensure_ascii=False, separators=(',', ':'))
-    name = re.sub('<[^>]+>', '', h); W, L = F['wide'], F['tall']
+    data = json.dumps(dict(end=X['end'], voice=f'{X["u"]}?v={X["v"]}', base=MB, f={a: {z: b[z] for z in ('hd', 'lite', 'cover', 's')} for a, b in F.items()}, cues=c(X['cues']), x=[dict(at=EXTRA[k][a][0], n=EXTRA[k][a][1], c=c(b)) for a, b in X['x'].items()]), ensure_ascii=False, separators=(',', ':'))
+    name = re.sub('<[^>]+>', '', h); W, L = F['wide'], F['tall']; m = re.search(r'<a href="[^"]+">', note)
+    seen = f'<p class="chk">{fill(m[0])}What We Could Check Ourselves<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></p>' if m else ''     # a link she names out loud stays in sight, under the film
     return (h, '', f'''<div class="flm cov" role="group" aria-label="{esc(name)} A film, told by a voice, with subtitles."><div class="fs"><picture><source media="(max-width:699px) and (orientation:portrait)" srcset="{BASE}img/{L['poster']}" width="{L['w']}" height="{L['h']}"><img src="{BASE}img/{W['poster']}" width="{W['w']}" height="{W['h']}" alt="" fetchpriority="high"></picture><video class="lp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><video class="flv" playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button type="button" class="xpl" aria-label="Watch It Explained, {mmss(X['end'])}, with sound"><span class="orb"><u></u><u></u><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 5l11.500 7-11.500 7z"/></svg></span><span class="xlb"><span class="wv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>Watch It Explained</b><small>{mmss(X['end'])}</small></span></button><div class="fct"></div></div><div class="bd"><p class="sub" aria-hidden="true"></p><div class="fin" hidden></div></div></div><script>window.NBV={data}</script>''',
-            f'<div class="sr said"><p>{fill(lead)}</p><ol>{"".join(f"<li><b>{fill(a)}.</b> {fill(b)}</li>" for a, b in steps)}</ol><p>{fill(note)}</p></div>{N.vrow(k)}')
+            f'<div class="sr said"><p>{fill(lead)}</p><ol>{"".join(f"<li><b>{fill(a)}.</b> {fill(b)}</li>" for a, b in steps)}</ol><p>{fill(note)}</p></div>{seen}{N.vrow(k)}')
 def fobj(k, h1):
     '''The film in the page's search data.'''
     X = TOLD[k]; F = X['film']; return {'@type': 'VideoObject', '@id': SITE + U[k] + '#film', 'name': X['title'], 'description': X['desc'], 'thumbnailUrl': [f'{SITE}{BASE}img/{FILMED[k]}-explained-cover-1280.jpg'], 'uploadDate': X['up'], 'duration': 'PT{}M{}S'.format(*divmod(round(X["end"]), 60)), 'contentUrl': _M + F['wide']['hd'], 'url': SITE + U[k], 'inLanguage': 'en', 'isFamilyFriendly': True, 'creator': {'@type': 'Person', 'name': 'MTG', 'url': SITE + '/'}, 'transcript': X['said']}

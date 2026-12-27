@@ -28,7 +28,7 @@
 
   /* Up and Down also step aside while the hero, the moving picture with its steps, the simulator or the chat with MTG fills the screen */
   var aside = []; function stepAside(e, o) { aside.push(e); seen(e, function (on) { e._on = on; d.documentElement.classList.toggle('ud-off', aside.some(function (x) { return x._on; })); }, o); }
-  $$('.hm0 .acts,.tv .stg,.tv .rc,.tv .nv,.smx,.wac,.fv').forEach(function (e) { stepAside(e, { rootMargin: '-20% 0px -20% 0px' }); });
+  $$('.hm0 .acts,.tv .stg,.flm,.tv .rc,.tv .nv,.smx,.wac,.fv').forEach(function (e) { stepAside(e, { rootMargin: '-20% 0px -20% 0px' }); });
 
   /* the voice has finished: the button to the next page lights up */
   d.addEventListener('told', function () { var n = $('.nv'); if (n) { n.classList.remove('go'); void n.offsetWidth; n.classList.add('go'); } });

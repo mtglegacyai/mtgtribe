@@ -1,7 +1,7 @@
 # The voice of mtgtribe.com/neuralbet (27 Dec 2026)
 
 MTG: "create a nice smooth voice, probably a lady's voice ... narrate what is happening here and just get rid of this text that appears here altogether ... I don't want any text to be left out ... not from my HeyGen."
-So a page's picture is told by a voice: the words that stood beside it are spoken and shown as subtitles inside it. Page 1 (What Is Neural Bet?) is the first; the other pages follow only when MTG says so.
+So a page's picture is told by a voice: the words that stood beside it are spoken and shown as subtitles. Page 1 (What Is Neural Bet?) is the first; the other pages follow only when MTG says so.
 
 - **Her voice alone.** Never a sound effect, music or a chime, on any page of this guide, and the landing page is silent. MTG, 27 Dec 2026, on the first version: "too loud and too sharp ... disturbing in the ear ... just remove all the sound
   effects and just leave the voice narrator only."
@@ -23,12 +23,11 @@ The two model files (`kokoro-v1.0.onnx` as `kokoro.onnx`, `voices-v1.0.bin` as `
 $W/v/bin/python record.py what $W/models $W && $W/v/bin/python check.py $W/what && $W/v/bin/python align.py $W/what && sh master.sh $W/what.wav ../../neuralbet/audio/what-is-neural-bet.mp3
 ```
 
-Copy `$W/what.json` to `neuralbet/_build/voice/what.json` and run `python3 neuralbet/_build/build.py`. A new word: look it up in `misaki/data/us_gold.json` (inside the `misaki` package, a data file) and add it to `SAY`, with ɾ written as T.
+Copy the cues of `$W/what.json` into `neuralbet/_build/voice/what.json` (keep its `end`, `title`, `desc`, `up`) and run `python3 neuralbet/_build/build.py`. A new word: look it up in `misaki/data/us_gold.json` (inside the `misaki` package, a data file) and add it to `SAY`, with ɾ written as T.
 
 ## How the picture follows her
 
-`S.what` in `neuralbet/_build/src/stage.js` places every move on a spoken word: `a(7, '48')` is the second at which "48" is said in line 7. So a new recording moves the whole picture with it. `tell()` in the same file is
-the player (the recording is the clock, subtitles in their own band, sound, pause and full screen in the corners, no slider). A new page told by a voice: its lines in `script.py`, its scene with `n: 1` and `a(line, word)`,
-and its name in `TOLD` (build.py).
+Her words are the clock of the page's film (`tools/neuralbet-film/README.md`): every move sits on the second its word is spoken, and build.py writes the same times into the page for the subtitles. A new recording moves those seconds, so the
+film is adjusted and rendered again after it.
 
 A browser plays sound only after the visitor's first tap: from another page of the guide the voice begins by itself where that is allowed, everybody else sees the play button.

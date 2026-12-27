@@ -1081,7 +1081,7 @@ on main): start the next change from the branch that is live (compare a live pag
 ## mtgtribe.com and musathegiant.com on Cloudflare; the videos on media.mtgtribe.com (MTG, 4 Dec 2026)
 
 MTG: "let's start", then "Go". Both domains moved their nameservers from GoDaddy to his **Mtglegacyai Cloudflare account** (Free plan,
-DNSSEC off, every record copied, no email on either domain). **GitHub Pages is still the live host**: the website records are
+DNSSEC off, every record copied, no email on either domain). **Until 27 Dec 2026 GitHub Pages was the live host (now Cloudflare: see "mtgtribe.com is published to Cloudflare by itself")**: the website records were
 "DNS only" (grey cloud), so every merge to main still goes live by itself.
 - **The videos (the site had reached 872 MB of Pages' 1 GB, 794 MB of it MP4s):** the JetUP, ALTRUVA and MoveMint videos (50 files) stay
   in the repo for the builders but `_config.yml` excludes `jetup/media`, `altruva/media` and `mint/media` from the website; the pages load
@@ -1106,9 +1106,16 @@ number of the last publish, so a new publish shows within about half a minute. W
 Repair by hand: `python3 tools/cf-site/deploy.py mtglive sync`. The switch: `mtglive routes`, then `mtglive proxy-on`; **back to GitHub Pages at once:
 `python3 tools/cf-site/deploy.py mtglive proxy-off`**. GitHub Pages keeps publishing too, as the backup. A new private folder at the root goes into
 `_config.yml` AND into `exclude` in deploy.py, or it would be on the live website.
-Status 27 Dec 2026: publisher being tested, visitors still come through GitHub Pages.
+**Live since 27 Dec 2026, 12:15 PM SA: visitors come through Cloudflare** (checked: every file, 30 pages on phone and laptop, videos, redirects, link previews, bots).
+After a merge: wait for the "publish" check on the merge commit (about 40 seconds), then test the live page. No standby sync any more.
+Pages carry `no-transform` on purpose: without it Cloudflare adds its own visitor counter, and /altruva and /bw promise "no tracking". The free plan
+covers 100,000 requests a day; above that GitHub Pages answers by itself (fail-open routes). **Never make the repository private or switch GitHub Pages
+off without telling MTG first that the backup goes with it.** Still on GitHub Pages: musathegiant.com, bellveraffiliates.com.
 
-## Standing rule: refresh the Cloudflare standby copy after every mtgtribe.com publish (MTG, 21 Dec 2026)
+## Private previews on preview.mtgtribe.com (the old standby copy; the refresh rule of 21 Dec 2026 ended on 27 Dec 2026)
+
+**mtgtribe.com now publishes itself (section above), so the refresh after every merge below is no longer needed.** What still counts here: how the preview
+bucket works, `CF_KEEP`, and never leaving MTG a stale preview. The text below is the history.
 
 MTG asked whether all his websites were "safely on Cloudflare". They are not all served by it: mtgtribe.com, musathegiant.com and
 bellveraffiliates.com are served by GitHub Pages; bitcoinwealthpays.com and clickbaitpaysus.com by Cloudflare. mtgtribe.com's safety net is

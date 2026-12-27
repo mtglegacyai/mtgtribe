@@ -88,7 +88,7 @@ def dd(d):
     return dl(d)
 def ext(x, k):
     r = x.get(k)
-    if not r: return "not confirmed"
+    if not r: return "none yet, due to list " + dd(x["lists"]) if x.get("lists") else "not confirmed"
     b = {"i": ", intraday", "m": ", monthly close", "x": ", approximate"}.get(r.get("b"), "")
     return f"{pr(x, r['p'])} ({dd(r.get('d'))}{b})"
 def usd(v):
@@ -106,6 +106,7 @@ RK = ["", "## Every stock ranked, with its ATH and ATL", "",
       "Research, not financial advice: a high score means stronger finances today, not that the price will rise.", "",
       "| # | Company | Score | X's to ATH | Price used | ATH | ATL | Cash minus debt | Profit or loss, 12 months |", "|---|---|---|---|---|---|---|---|---|"]
 def xs(x):
+    if x.get("lists") and not x.get("ath"): return "n/a, not trading yet"
     if not x.get("ath"): return "n/a, ATH not confirmed"
     v = max(1, x["ath"]["p"] / x["px"])
     return (f"{v:,.0f}" if v >= 100 else f"{v:.1f}" if v >= 1.1 else f"{v:.2f}") + "x"
@@ -114,7 +115,7 @@ for x in sorted(D["stocks"], key=cheap):
     net = f["cash"] - f["debt"] if f.get("cash") is not None and f.get("debt") is not None else None
     era = f" Counted from {dd(x['era']['d'])}." if x.get("era") else ""
     if x.get("rs"): era += f" Prices are from before its 1 for {x['rs']['r']} reverse split of {dd(x['rs']['d'])}."
-    RK.append(f"| {x['sc']['n']} | {x['n']} ({x['t']}){era} | {EMO[x['sc']['l']]} {x['sc']['s']}, {x['sc']['l']} | {xs(x)} | {pr(x, x['px'])} ({x.get('pxd') or '11 Dec'}) | {ext(x, 'ath')} | {ext(x, 'atl')} | {usd(net)} | {usd(f.get('ni'))} |")
+    RK.append(f"| {x['sc']['n']} | {x['n']} ({x['t']}){era} | {EMO[x['sc']['l']]} {x['sc']['s']}, {x['sc']['l']} | {xs(x)} | {pr(x, x['px'])} ({'offer price' if x.get('lists') else x.get('pxd') or '11 Dec'}) | {ext(x, 'ath')} | {ext(x, 'atl')} | {usd(net)} | {usd(f.get('ni'))} |")
 RK.append("")
 W = ["", "## Official websites, and where to buy each one", "",
      "Every company's own website, its investor relations page where it has one, and the simplest route from South Africa. "
@@ -136,7 +137,7 @@ for g in GN:
 # real stocks can be purchased, besides on Binance"); the same "real" field draws the dashboard's buttons (see platforms.py)
 RPN = {"ee": "EasyEquities", "etoro": "eToro", "xtb": "XTB"}
 W += ["### Buy the real share: platforms checked " + dd(D["realChecked"]), "",
-      "Each company's real share (not a token or CFD) on the platforms whose own page lists it, checked on " + dd(D["realChecked"]) + " (Agility Robotics, WeRide, AEVEX, Hesai, Geek+ and Kraken Robotics on 23 Dec 2026). "
+      "Each company's real share (not a token or CFD) on the platforms whose own page lists it, checked on " + dd(D["realChecked"]) + " (Agility Robotics, WeRide, AEVEX, Hesai, Geek+ and Kraken Robotics on 23 Dec 2026; New Era and Youibot Robotics on 27 Dec 2026). "
       "EasyEquities has no public page per share, so it is named only where its own posts name the share. These are third-party "
       "platforms: availability depends on your country, and this is not financial advice.", "",
       "| # | Company | Ticker and exchange | Buy the real share on |", "|---|---|---|---|"]

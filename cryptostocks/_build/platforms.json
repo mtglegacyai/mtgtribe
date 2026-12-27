@@ -916,5 +916,16 @@
  },
  "PNG": {
   "_none": "Checked 23 Dec 2026: no eToro or XTB page found by search. EasyEquities not confirmed. Interactive Brokers trades on the TSX Venture Exchange, PNG not seen by name."
+ },
+ "NUAI": {
+  "_checked": "2026-12-27",
+  "etoro": {
+   "u": "https://www.etoro.com/markets/nuai",
+   "name": "New Era Energy & Digital Inc",
+   "note": "Page says prices by NASDAQ. xtb.com/int/stocks/nuai-us shows only the general stocks page, so XTB is not counted"
+  }
+ },
+ "3671": {
+  "_none": "Checked 27 Dec 2026, before its listing on 30 Dec 2026: etoro.com/markets/3671.hk names no company, no XTB page found by search, EasyEquities not confirmed. Interactive Brokers trades on the Hong Kong exchange, 3671 not seen by name."
  }
 }

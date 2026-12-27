@@ -2830,5 +2830,65 @@
    "d": "2027-01-15",
    "w": "Shareholders vote on its sales to Sharpa, a company its founders control. Next results: no date found"
   }
+ },
+ "NUAI": {
+  "ath": {
+   "p": 8.06,
+   "d": "2026-01-22",
+   "b": "c",
+   "src": "Quiver Quantitative and StatMuse daily closes",
+   "u": "https://www.quiverquant.com/stock/NUAI/historical-prices/"
+  },
+  "atl": {
+   "p": 0.33,
+   "d": "2025-09-08",
+   "b": "c",
+   "src": "StatMuse",
+   "u": "https://www.statmuse.com/money/ask/nuai-all-time-low"
+  },
+  "era": {
+   "d": "2025-08",
+   "w": "changed its name from New Era Helium and turned to AI data centres"
+  },
+  "all": {
+   "ath": {
+    "p": 11.88,
+    "d": "2024-11-19"
+   },
+   "w": "the empty listed company that New Era Helium merged with in December 2024"
+  },
+  "athNote": "As New Era Helium it closed at $8.50 on 9 Dec 2024. The highest price during a day was $9.45, on 22 Jan 2026.",
+  "fin": {
+   "q": "2026-09-30",
+   "cash": 117570836,
+   "debt": 20600000,
+   "rev": 889178,
+   "revG": 0.5,
+   "ni": -64740000,
+   "src": "Q3 2026 10-Q (SEC) and Stock Analysis (last 12 months)",
+   "u": "https://www.sec.gov/Archives/edgar/data/2028336/000119312526456806/nuai-20260930.htm",
+   "note": "Most of this cash is locked now: on 31 Oct 2026 only $49m was free to spend. Growth is the first nine months of 2026 against 2025"
+  },
+  "nx": {
+   "d": "2027-09",
+   "w": "Planned handover of phase 1 to its AI tenant. Rent starts within 60 days after that"
+  }
+ },
+ "3671": {
+  "fin": {
+   "q": "2026-06-30",
+   "cash": 27603401,
+   "debtNc": true,
+   "rev": 56782758,
+   "revG": 32.3,
+   "ni": -57767171,
+   "src": "HKEX prospectus (Chinese), figures also as reported by Longbridge",
+   "u": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1221/2026122100044_c.pdf",
+   "note": "Converted at RMB 6.7045 to the dollar. Last 12 months worked out from the 2025 year and the two half years, so approximate. Growth is the first half of 2026 against the first half of 2025. About RMB 249m of the 2025 loss was not cash"
+  },
+  "nx": {
+   "d": "2026-12-30",
+   "w": "First day of trading in Hong Kong, if the listing goes ahead as planned"
+  }
  }
 }

@@ -13,6 +13,7 @@ facts.json holds the research of 18 to 20 Dec 2026, one entry per ticker:
   athNote, atlNote, spl [[date, what]], rs {d, r}: a reverse split still to come (prices get multiplied by r from that day).
   fin          {q quarter end, cash (without crypto), debt (loans and convertible notes), rev (revenue, last 12 months), revG (% a year),
                 ni (profit or loss, last 12 months), src, u, gross: revenue counts the full value of crypto sold}. US dollars.
+  fin.debtNc true: debt could not be confirmed, so the money part scores 8, never "No real debt".
   gc true      the latest filing warns it may not keep going without new money. nx {d, w}: the next dated event.
 
 The score (0 to 100) is plain arithmetic on the research figures, so anyone can check it. Five parts of up to 20 points each,
@@ -54,6 +55,8 @@ def score(s, f):
     # 1. Money and debt: what it owns in cash (and coins, for treasury companies) against what it owes
     if debt is None and cash is None:
         b, w = 8, "Cash and debt not confirmed"
+    elif debt is None and fin.get("debtNc"):
+        b, w = 8, "Debt not confirmed"
     elif not debt or debt <= 0.02 * mc:
         b, w = 20, "No real debt"
     else:

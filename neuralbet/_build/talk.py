@@ -3,6 +3,7 @@ can just connect with me, and based on the page they are connecting with me from
 
 ONE HEADLINE AND ONE BUTTON, NOTHING ELSE (MTG, the same day, on a chat card with a line, his title and three openers to tap: "It's too much ... Just one question, and the CTA
 button just say ... chat with me on WhatsApp ... Just a link works. One question or one headline ... The rest on WhatsApp. That's all. Tone it down"). Never add to this card.
+The button is two words, WhatsApp Me and a wave (MTG, the same day: "make the CTA text on the WhatsApp button shorter, punchier, and compelling").
 
 MTG IS A MEMBER, NOT NEURAL BET'S SUPPORT (MTG, the same day: "I'm not a support guy for them. Just a member, just like everybody else ... a friendly, warm, welcoming,
 motivational ... not technical questions at all. Not questions that might make someone think that I have that information"). So the headline and the hello are what one friendly
@@ -49,4 +50,4 @@ A = 'target="_blank" rel="noopener"'
 def card(k, wa, face):
     """The last thing before the button to the next page: MTG's face, one headline, one green button. A headline of two sentences breaks between them."""
     h = ' '.join(f'<span>{x}</span>' for x in re.split(r'(?<=[.?]) ', TALK[k][0]))
-    return f'<section class="wac" id="ask-mtg" aria-label="Chat with MTG on WhatsApp">{face}<h2>{h}</h2><a class="btn wab" href="{wa}" {A}>{GLYPH}<span>Chat With Me On WhatsApp</span></a></section>'
+    return f'<section class="wac" id="ask-mtg" aria-label="Chat with MTG on WhatsApp">{face}<h2>{h}</h2><a class="btn wab" href="{wa}" {A}>{GLYPH}<span>WhatsApp Me <i aria-hidden="true">\U0001F44B</i></span></a></section>'

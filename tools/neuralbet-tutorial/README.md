@@ -21,7 +21,7 @@ ending are banked lines from `tools/parity-proof`), in the look of mtgtribe.com/
 | `timeline.py`, `make_data.py`, `place_voice.py` | times of every paragraph and word, the stage's data, the voice placed on them |
 | `stage/stage.html`, `stage/nb.js` | the film: scenes, phone screens, taps (`TAPS`), rings (`RINGS`), notes, captions, sounds, all placed on spoken words |
 | `render.js`, `mix.py` | frames and sound (from `tools/parity-deposit`; mix.py needs numpy and scipy) |
-| `covers.js` | the 16:9 covers and 9:16 posters of this video and of the original (the middle clear for the play button) |
+| `covers.js` | the tall cover on the pages and in the pop-up phone (the middle clear for the play button), and the wide one for the search data |
 
 ## Build it again (B = a work folder with new.wav, proof.wav, new_voice.json, theme.mp3)
 

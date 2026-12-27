@@ -31,3 +31,10 @@ part at a time (`PARTS`, it closes itself where the part ends) on the money, dep
 To swap it: put the new MP4 and its light cut (480p, about 300 kbps) in `neuralbet/media/` (ignored by git), run `python3 tools/media/r2media.py sync`, put
 the first 8 characters of each MD5 in `VID`, check the times in `MOMENTS` and `PARTS`, run `cover.py <mp4>` and `build.py`. To take it off: remove `{tour()}` and
 the `part(...)` buttons in neural.py, `VOBJ` in build.py and the video entry in sitemap-home.xml, then delete the two files from the bucket.
+
+## The deposit and withdrawal tutorials (27 Dec 2026)
+
+MTG, on Neural Bet's own 3:58 tutorial: "I want you to create a proper, proper, step by step tutorial video based on this one. And make sure that my one is much better and much clearer. I
+don't like the accent of the presenter on this one. So, on my one, make sure that you use a clear voice, a male voice." His is `TUT` in neural.py (4:09, 9:16, his own V3 voice, our own drawings
+of the screens, example amounts; kit and words: `tools/neuralbet-tutorial/`). It plays on `/neuralbet/deposits-and-withdrawals/#tutorial` with 12 moments (`TUTM`); the company's own film stays
+beside it as a second, quiet button (`ORIG`). A new cut: put the files in `neuralbet/media/` (ignored by git), run `python3 tools/media/r2media.py sync`, then change `v` and `lv`.

@@ -7,6 +7,7 @@ labels of 1 or 2 lines, Every Word Capitalised. Take Action never holds a join, 
 ICONS = {
  'people': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.870"/><path d="M16 3.130a4 4 0 0 1 0 7.750"/>',
  'pulse': '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+ 'play': '<circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/>',
  'flag': '<path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.330 2q2 0 3.070-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.530"/>',
  'chat': '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
  'bot': '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>',
@@ -62,7 +63,7 @@ def go(url, text, extra=''): return f'<a class="pgo" href="{url}" {extra}><span>
 
 def panel(U, order, lines, mins):
     a, b = tiles(U, order, lines)
-    more = f'<a class="ac wide" href="/dashboard/">{ic("grid")}<span>MTG\u2019s Income Streams And Tools</span></a>'
+    more = f'<a class="ac wide" href="{U["tut"]}">{ic("play")}<span>Watch: Deposit And Withdraw</span></a><a class="ac wide" href="/dashboard/">{ic("grid")}<span>MTG\u2019s Income Streams And Tools</span></a>'
     return (f'<div class="gp" id="pages"><h2 class="gl0">Neural Bet In {mins} Minutes</h2><ul class="tls" id="tiles">{a}</ul>'
             f'<h2 class="gl0">Take Action</h2>{act(go(U["what"], "Start At Page 1", "data-go data-sim=" + U["sim"]))}'
             f'<h2 class="gl0">New To This? The Basics</h2><ul class="tls">{b}</ul>{more}</div>')

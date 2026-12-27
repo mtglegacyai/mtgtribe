@@ -193,6 +193,22 @@
   var ap = $('#app3');
   if (ap) { var SAY = ['Everything together: what is still in your wallet, and what you have lent. Deposit, Receive and Send are here, and so is the Auto-deposit switch.', 'What you have lent, with the gains added to it, day by day. To ask for money back, tap Withdraw here.', 'Every movement of your own money, with its date, network and status. The trades themselves are in the menu, under Performance.'];
     $$('[data-tab]', ap).forEach(function (b) { b.addEventListener('click', function () { var k = +b.dataset.tab; $$('[data-tab]', ap).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); $$('.v', ap).forEach(function (v, i) { v.hidden = i !== k; }); set($('[data-tabsay]', ap), SAY[k]); }); }); }
+  /* the app walkthrough: the shared player (mtg-player.js) opens it in the pop-up phone. A button with data-at starts it there; with data-to the
+     part closes itself where it ends. A slow line or Save-Data gets the light file, and ?t=66 in the address opens it at 1:06. */
+  var T = w.MTGV, pop = $('#pl-pop');
+  if (T && pop) {
+    var cn = navigator.connection; if (cn && (cn.saveData || /(^|-)2g$|^3g$/.test(cn.effectiveType || ''))) T.app.s = T.app.l;
+    var aim = function (at, to, n) { var o = T.now, k = function (x) { x = Math.round(x); return Math.floor(x / 60) + ':' + ('0' + x % 60).slice(-2); }; o.s = T.app.s + '#t=' + at + (to ? ',' + to : ''); o.t = 'Neural Bet app walkthrough: ' + n; o.bar = n; o.d = to ? k(to - at) : 'from ' + k(at); };
+    d.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-at]'); if (b) aim(b.dataset.at, b.dataset.to, b.dataset.n); }, true);
+    var was = 0;
+    d.addEventListener('timeupdate', function (e) {
+      var v = e.target, m = pop.contains(v) && /#t=[\d.]+,([\d.]+)/.exec(v.getAttribute('src') || ''), z = m ? +m[1] - .06 : 0, now = v.currentTime;
+      if (z && now >= z && was < z && was > z - 2) { was = 0; $('[data-pl-x]', pop).click(); return; }
+      was = now;
+    }, true);
+    var tq = /[?&]t=(\d+)/.exec(location.search), sec = $('#watch');
+    if (tq && sec) w.addEventListener('load', function () { sec.scrollIntoView(); var b = d.createElement('button'); b.hidden = true; b.dataset.play = 'now'; b.dataset.at = tq[1]; b.dataset.n = 'the part you chose'; sec.appendChild(b); b.click(); b.remove(); });
+  }
   /* a link to one answer opens it */
   if (/^#q\d+$/.test(location.hash)) { var fq = $(location.hash); if (fq) { fq.open = true; fq.scrollIntoView({ block: 'center' }); } }
 

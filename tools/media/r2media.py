@@ -18,7 +18,7 @@ ACCOUNT = '8d9ff9dc58dffd8b2e6c4cf78df823f3'   # Mtglegacyai@gmail.com's Account
 BUCKET = 'mtgtribe-media'
 BASE = 'https://media.mtgtribe.com/'
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-FOLDERS = ['jetup/media', 'altruva/media', 'mint/media', 'cntn/media', 'parity/media']
+FOLDERS = ['jetup/media', 'altruva/media', 'mint/media', 'cntn/media', 'parity/media', 'neuralbet/media']
 TYPES = {'.mp4': 'video/mp4', '.webm': 'video/webm', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4'}
 # the videos offered with a Download button (found 4 Dec 2026): a saving copy at download/<path>
 DOWNLOADS = ['jetup/media/jetup-tag-markets-signup-training-mtg-v4-4.mp4', 'jetup/media/jetup-profit-share-explained.mp4',
@@ -47,6 +47,7 @@ def md5(p):
 def local():
     out = {}
     for d in FOLDERS:
+        if not os.path.isdir(os.path.join(ROOT, d)): continue      # neuralbet/media is not in the repository: it only exists where the video was made
         for n in sorted(os.listdir(os.path.join(ROOT, d))):
             if os.path.splitext(n)[1].lower() in TYPES: out[f'{d}/{n}'] = os.path.join(ROOT, d, n)
     return out

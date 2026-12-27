@@ -3,12 +3,12 @@
 about prediction markets"): a tiny landing page, the dashboard with every page, eleven Neural Bet pages (words in neural.py), three basics, the simulator and the
 answers. Run: python3 neuralbet/_build/build.py
 Rules: an independent guide, never dressed up as Neural Bet's own site; no referral or join link until there is outside proof (the build stops on one); every
-number has a source and a date; both exchanges' fees are always counted; no dashes; calm words (inform, never frighten). Drawings: art.py, scenes.py. Styles
+number has a source and a date; both exchanges' fees are always counted; no dashes; calm words (inform, never frighten). Drawings: art.py, scenes.py. One film is not ours, Neural Bet's own app walkthrough, shown at MTG's request (27 Dec 2026): VID in neural.py. Styles
 and script: ../nb.css, ../nb.js. The measured gaps come from watch.json (watch.py reads the recording). Facts were checked on ASOF: check them again before changing it."""
 import math, hashlib, html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 import scenes as S, neural as N, dash as D
-SITE, BASE, ASOF, ISO = 'https://mtgtribe.com', '/neuralbet/', '26 December 2026', '2026-12-26'
+SITE, BASE, ASOF, ISO, UPD = 'https://mtgtribe.com', '/neuralbet/', '26 December 2026', '2026-12-27', '27 December 2026'   # ASOF: the facts were checked; UPD, ISO: the pages last changed
 W = json.load(open(HERE + '/watch.json'))
 esc = html.escape
 fee = lambda r, p: r * p * (1 - p)
@@ -19,7 +19,7 @@ V = lambda f: hashlib.md5(open(os.path.join(OUT, f), 'rb').read()).hexdigest()[:
 # ------------------------------------------------------------------ pages
 STOPS, BASICS = N.STOPS, N.BASICS
 LINES = {s[0]: s[-1] for s in STOPS + BASICS}
-U = {k: BASE + s + '/' for k, s, *_ in STOPS}; U.update({k: f'{BASE}basics/{s}/' for k, s, *_ in BASICS}); U.update(long=U['io'] + '#long', rec=U['legit'] + '#records', home=BASE, guide=BASE + 'dashboard/', sim=BASE + 'simulator/', ans=BASE + 'answers/')
+U = {k: BASE + s + '/' for k, s, *_ in STOPS}; U.update({k: f'{BASE}basics/{s}/' for k, s, *_ in BASICS}); U.update(tour=U['app'] + '#watch', long=U['io'] + '#long', rec=U['legit'] + '#records', home=BASE, guide=BASE + 'dashboard/', sim=BASE + 'simulator/', ans=BASE + 'answers/')
 TOPICS = {  # Polymarket's fee rate (docs.polymarket.com/trading/fees); kw = Kalshi's rate for an order that waits (0.07 x 0.25 on the markets that charge it)
     'btc15': dict(n='Bitcoin, up or down in 5 or 15 minutes', p=P5, kw=0), 'crypto': dict(n='Other crypto questions', p=P1, kw=0), 'sports': dict(n='Sports', p=P5, kw=.0175),
     'elections': dict(n='Elections', p=P5, kw=0), 'econ': dict(n='The economy: rates and inflation', p=P1, kw=.0175), 'weather': dict(n='The weather', p=P1, kw=0),
@@ -157,7 +157,22 @@ def dock(cur):
     return f'<nav class="dock" aria-label="Guide"><div>{a("home","Home","home")}{a("guide","Dashboard","guide")}<a class="mid" href="{U["sim"]}"{" aria-current=page" if cur == "sim" else ""}><span>{CALC}</span>Simulator</a>{a("legit","Legit?","legit")}{a("ans","Answers","ans")}</div></nav>'
 TOPB = lambda k: '' if k == 'guide' else '<button type="button" class="mbtn" data-menu aria-haspopup="dialog"><i aria-hidden="true"></i><span>Menu</span></button>'   # the dashboard is the menu
 def menu(cur): return '' if cur == 'guide' else D.menu(U, ORDER, LINES, sum(MIN.values()), cur)
-FOOT = f'<footer class="foot"><div><nav aria-label="Footer"><a href="{U["guide"]}">The Dashboard</a><a href="{U["sim"]}">Simulator</a><a href="{U["legit"]}">Is It Legit?</a><a href="{U["ans"]}">Answers</a><a href="/">MTG TRIBE</a><a href="/disclaimer/">Disclaimer</a></nav><p>An independent guide, not Neural Bet\u2019s website. MTG has an affiliate account with Neural Bet. There is no referral link here.</p><p>For learning, not financial advice. You can lose the money you put in. Last updated {ASOF}.</p><p class="sig">MTG \U0001F451 | Your Digital Architect</p></div></footer>'
+FOOT = f'<footer class="foot"><div><nav aria-label="Footer"><a href="{U["guide"]}">The Dashboard</a><a href="{U["sim"]}">Simulator</a><a href="{U["legit"]}">Is It Legit?</a><a href="{U["ans"]}">Answers</a><a href="/">MTG TRIBE</a><a href="/disclaimer/">Disclaimer</a></nav><p>An independent guide, not Neural Bet\u2019s website. MTG has an affiliate account with Neural Bet. There is no referral link here.</p><p>For learning, not financial advice. You can lose the money you put in. Last updated {UPD}.</p><p class="sig">MTG \U0001F451 | Your Digital Architect</p></div></footer>'
+
+# ---- the app walkthrough: which file each page plays, the pop-up phone, and what search engines are told about it
+_M = 'https://media.mtgtribe.com/neuralbet/media/' + N.VID['name']; VSRC, VLITE = f"{_M}.mp4?v={N.VID['v']}", f"{_M}-lite.mp4?v={N.VID['lv']}"; N.VID['src'] = VSRC; VIMG = f"{BASE}img/{N.VID['name']}-"
+_v = dict(t='Neural Bet app walkthrough', bar='Neural Bet app walkthrough', d=N.VID['d'], o='v', s=VSRC, l=VLITE, p=VIMG + 'poster.webp')
+PSYM = lambda i, p: f'<symbol id="{i}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{p}"/></symbol>'
+PIC = lambda i, c='ic': f'<svg class="{c}" aria-hidden="true" focusable="false"><use href="#{i}"/></svg>'
+SHEET = (f'<svg width="0" height="0" style="position:absolute" aria-hidden="true">{PSYM("i-max", "M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7")}{PSYM("i-min", "M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7")}{PSYM("i-x", "M6 6l12 12M18 6L6 18")}</svg>'
+         f'<div class="sheet player" id="player" role="dialog" aria-modal="true" aria-label="Video player" hidden><div class="sheet-in"><div class="pl pl-v" id="pl-pop"><div class="pl-dev"><div class="pl-bar"><span class="pl-l"><span class="pl-tx"></span><button type="button" class="pl-b pl-max" data-pl-max aria-label="Full Screen">{PIC("i-max", "ic i-max")}{PIC("i-min", "ic i-min")}<span class="t t-max">Full Screen</span><span class="t t-min">Exit Full Screen</span></button></span>'
+         f'<i class="pl-cam" aria-hidden="true"></i><span class="pl-r"><span class="pl-tx"></span><button type="button" class="pl-b pl-x" data-pl-x aria-label="Close the video"><span class="t">Close</span>{PIC("i-x")}</button></span></div><div class="pl-scr"></div></div><i class="pl-deck" aria-hidden="true"><i></i></i></div></div></div>'
+         f'<script>window.MTGV={json.dumps({"app": _v, "now": _v}, separators=(",", ":"))}</script>')
+R = lambda f: hashlib.md5(open(os.path.join(os.path.dirname(OUT), f), 'rb').read()).hexdigest()[:8]
+PCSS = f'<link rel="stylesheet" href="/assets/tribe/mtg-player.css?v={R("assets/tribe/mtg-player.css")}">'; PJS = f'<script src="/assets/tribe/mtg-player.js?v={R("assets/tribe/mtg-player.js")}" defer></script><script src="/assets/video-return.js?v={R("assets/video-return.js")}" defer></script>'
+_c = [(0, 'Welcome')] + N.MOMENTS
+VOBJ = [{'@type': 'VideoObject', '@id': SITE + U['app'] + '#video', 'name': N.VID['t'], 'description': N.VID['desc'], 'thumbnailUrl': [SITE + VIMG + 'cover-1280.jpg'], 'uploadDate': N.VID['up'], 'duration': N.VID['iso'], 'contentUrl': VSRC, 'url': SITE + U['app'], 'inLanguage': 'en', 'isFamilyFriendly': True, 'creator': {'@type': 'Organization', 'name': 'Neural Bet', 'url': N.HOME},
+         'hasPart': [{'@type': 'Clip', 'name': t, 'startOffset': a, 'endOffset': _c[i + 1][0] if i + 1 < len(_c) else N.VID['sec'], 'url': f'{SITE}{U["app"]}?t={a}'} for i, (a, t) in enumerate(_c)]}]
 
 segs = lambda i: ''.join('<i class="' + ('on' if j < i else 'now' if j == i else '') + '"></i>' for j in range(len(STOPS)))
 def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home', src=(), bare=False, note=None, more=()):
@@ -174,10 +189,11 @@ def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home'
     elif not bare:
         body = f'<div class="wrap"><header class="head"><h1>{h1}</h1></header><div style="height:12px"></div>{body}{so()}</div>'
     crumbs = [('MTG TRIBE', SITE + '/'), ('Neural Bet Guide', SITE + BASE)] + ([] if url == BASE else [(h1, SITE + url)])
-    graph = [dict(ld, **{'@id': SITE + url + '#page', 'url': SITE + url, 'name': title, 'description': desc, 'inLanguage': 'en-ZA', 'dateModified': ISO, 'datePublished': ISO, 'image': O, 'isAccessibleForFree': True, 'author': {'@type': 'Person', 'name': 'MTG', 'url': SITE + '/'}, 'publisher': {'@type': 'Organization', 'name': 'MTG TRIBE', 'url': SITE + '/', 'logo': SITE + '/assets/icon-512.png'}}),
+    graph = [dict(ld, **{'@id': SITE + url + '#page', 'url': SITE + url, 'name': title, 'description': desc, 'inLanguage': 'en-ZA', 'dateModified': ISO, 'datePublished': '2026-12-26', 'image': O, 'isAccessibleForFree': True, 'author': {'@type': 'Person', 'name': 'MTG', 'url': SITE + '/'}, 'publisher': {'@type': 'Organization', 'name': 'MTG TRIBE', 'url': SITE + '/', 'logo': SITE + '/assets/icon-512.png'}}),
              {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': j + 1, 'name': n, 'item': u} for j, (n, u) in enumerate(crumbs)]}]
     graph += more
     if url == U['ans']: graph[0]['mainEntity'] = [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a, _ in faqs()]; graph.append({'@type': 'DefinedTermSet', 'name': 'Neural Bet words in plain English', 'hasDefinedTerm': [{'@type': 'DefinedTerm', 'name': a, 'description': b} for a, b in GLOSS]})
+    vid = 'data-play="' in body
     H = f'''<!DOCTYPE html>
 <html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{esc(title)}</title>
@@ -189,12 +205,12 @@ def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home'
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{O}">
 <meta name="theme-color" content="#07151c"><link rel="icon" href="/assets/favicon-32.png?v=2" sizes="32x32"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
 <link rel="preload" href="{BASE}fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{BASE}fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{BASE}nb.css?v={V('nb.css')}"></head>
+<link rel="stylesheet" href="{BASE}nb.css?v={V('nb.css')}">{PCSS if vid else ''}</head>
 <body data-order="{' '.join(ORDER)}"{f' data-stop="{key}"' if stop else ''}><a class="skip" href="#main">Skip to the page</a>
 <header class="top"><div><a class="brand" href="{BASE}"><img src="/mint/img/mtg-tribe-logo-96.webp" width="36" height="36" alt="MTG TRIBE"><span><b>Neural Bet Guide</b><small>Independent, by MTG</small></span></a><span class="fw"><a class="face" href="/dashboard/" aria-label="MTG\u2019s dashboard"><img src="/parity/img/mtg-face-96.webp" width="40" height="40" alt=""></a></span>{TOPB(key)}</div></header>
 <main id="main">{body}</main>
 {FOOT}{dock(cur or key)}{menu(cur or key)}
-<script src="{BASE}nb.js?v={V('nb.js')}" defer></script><script src="/assets/updown.js?v=1" defer></script>
+{SHEET if vid else ''}<script src="{BASE}nb.js?v={V('nb.js')}" defer></script>{PJS if vid else ''}<script src="/assets/updown.js?v=1" defer></script>
 <script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)}</script></body></html>'''
     bad = re.search('[\u2013\u2014]', H); assert not bad, (url, H[max(0, bad.start()-60):bad.start()+40])
     assert not re.search(r'ref317|neuralbettingbot|[?&](ref|start)=', H, re.I), url
@@ -210,7 +226,7 @@ bare_t = lambda x: re.sub('<[^>]+>', '', x)
 HOWTO = [{'@type': 'HowTo', 'name': n, 'step': [{'@type': 'HowToStep', 'position': i + 1, 'name': bare_t(a), 'text': bare_t(b)} for i, (a, b) in enumerate(L)]} for n, L in (('How to deposit crypto on Neural Bet', N.DEP), ('How to withdraw from Neural Bet', N.WDR))]
 MIN = {}
 for k, slug, sh, h1, t, dsc, one in STOPS * 2:                                       # twice: the menu says how many minutes they all take
-    n = page(k, U[k], t, dsc, getattr(PG, k)(), {'@type': 'Article', 'headline': h1, 'about': NB, 'isPartOf': PART, 'position': ORDER.index(k) + 1}, h1=h1, stop=True, og=slug, src=SRCS[k], note=N.NOTE, more=HOWTO if k == 'io' else ())
+    n = page(k, U[k], t, dsc, getattr(PG, k)(), {'@type': 'Article', 'headline': h1, 'about': NB, 'isPartOf': PART, 'position': ORDER.index(k) + 1}, h1=h1, stop=True, og=slug, src=SRCS[k], note=N.NOTE, more=HOWTO if k == 'io' else VOBJ if k == 'app' else ())
     MIN[k] = max(1, round(n / 220 + .3))
 nb3 = dict(b_what=p_what, b_price=p_price, b_fees=p_fees)
 for i, (k, slug, h1, t, dsc, one) in enumerate(BASICS):

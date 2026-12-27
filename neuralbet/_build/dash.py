@@ -61,12 +61,12 @@ def act(go, wa):
 
 def go(url, text, extra=''): return f'<a class="pgo" href="{url}" {extra}><span>{text}</span>{ic("arrow")}</a>'
 
-def panel(U, order, lines, mins, wa):
+def panel(U, order, lines, mins, wa, vids):
     a, b = tiles(U, order, lines)
-    more = f'<a class="ac wide" href="{U["tut"]}">{ic("play")}<span>Watch: Deposit And Withdraw</span></a><a class="ac wide" href="/dashboard/">{ic("grid")}<span>MTG\u2019s Income Streams And Tools</span></a>'
+    more = f'<a class="ac wide" href="/dashboard/">{ic("grid")}<span>MTG\u2019s Income Streams And Tools</span></a>'
     return (f'<div class="gp" id="pages"><h2 class="gl0">Neural Bet In {mins} Minutes</h2><ul class="tls" id="tiles">{a}</ul>'
-            f'<h2 class="gl0">Take Action</h2>{act(go(U["what"], "Start At Page 1", "data-go data-sim=" + U["sim"]), wa)}'
-            f'<h2 class="gl0">New To This? The Basics</h2><ul class="tls">{b}</ul>{more}</div>')
+            f'<h2 class="gl0">Take Action</h2>{act(go(U["what"], "Start At Page 1"), wa)}'   # always page 1, wherever somebody stopped (MTG, 27 Dec 2026)
+            f'<h2 class="gl0">Watch It</h2>{vids}<h2 class="gl0">New To This? The Basics</h2><ul class="tls">{b}</ul>{more}</div>')
 
 def menu(U, order, lines, mins, cur, wa):
     a, b = tiles(U, order, lines, cur)

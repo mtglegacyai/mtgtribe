@@ -4,7 +4,9 @@ about prediction markets"): a tiny landing page, the dashboard with every page, 
 answers. The look (27 Dec 2026) comes from MTG's own recording of guide.neural-bet.com ("to look and feel like this website ... make it even hundred times better"): glass cards, a 3D robot,
 one moving scene per page with its steps, a list of pages with progress, our own drawings throughout. Run: python3 neuralbet/_build/build.py
 Rules: an independent guide, never dressed up as Neural Bet's own site; no referral or join link until there is outside proof (the build stops on one); every
-number has a source and a date; both exchanges' fees are always counted; no dashes; calm words (inform, never frighten). The moving scenes: src/stage.js; the words beside them: topics.py; src/people.svg is the 100 people of the price page. One film is not ours, Neural Bet's own app walkthrough, shown at MTG's request (27 Dec 2026): VID in neural.py. Styles and
+number has a source and a date; both exchanges' fees are always counted; no dashes; calm words (inform, never frighten: topics.py). The facelift of 27 Dec 2026 (MTG's 31 minute
+recording) set the frame: the top bar holds the name, Menu in the middle and WhatsApp at the right, on every screen; the landing page is the picture, one Dashboard button and the WhatsApp card; the footer
+starts at the disclaimer; a page has Previous and Next, and no other button to the next page. The moving scenes: src/stage.js; the words beside them: topics.py; src/people.svg is the 100 people of the price page. One film is not ours, Neural Bet's own app walkthrough, shown at MTG's request (27 Dec 2026): VID in neural.py. Styles and
 scripts are written in src/ and squeezed into ../nb.css, ../nb.js, ../stage.js: change them in src/ only. The measured gaps come from watch.json (watch.py reads the recording). Facts were checked on ASOF: check them again before changing it."""
 import math, hashlib, html, json, os, re, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.dirname(HERE); sys.path.insert(0, HERE)
@@ -33,7 +35,7 @@ V = lambda f: hashlib.md5(open(os.path.join(OUT, f), 'rb').read()).hexdigest()[:
 # ------------------------------------------------------------------ pages
 STOPS, BASICS = N.STOPS, N.BASICS
 LINES = {s[0]: s[-1] for s in STOPS + BASICS}
-U = {k: BASE + s + '/' for k, s, *_ in STOPS}; U.update({k: f'{BASE}basics/{s}/' for k, s, *_ in BASICS}); U.update(tour=U['app'] + '#watch', long=U['io'] + '#long', rec=U['legit'] + '#records', tut=U['io'] + ('#tutorial' if N.TUT else '#in'), home=BASE, guide=BASE + 'dashboard/', sim=BASE + 'simulator/', ans=BASE + 'answers/')
+U = {k: BASE + s + '/' for k, s, *_ in STOPS}; U.update({k: f'{BASE}basics/{s}/' for k, s, *_ in BASICS}); U.update(rec=U['legit'] + '#records', tut=U['io'] + '#tutorial', home=BASE, guide=BASE + 'dashboard/', sim=BASE + 'simulator/', ans=BASE + 'answers/')
 TOPICS = {  # Polymarket's fee rate (docs.polymarket.com/trading/fees); kw = Kalshi's rate for an order that waits (0.07 x 0.25 on the markets that charge it)
     'btc15': dict(n='Bitcoin, up or down in 5 or 15 minutes', p=P5, kw=0), 'crypto': dict(n='Other crypto questions', p=P1, kw=0), 'sports': dict(n='Sports', p=P5, kw=.0175),
     'elections': dict(n='Elections', p=P5, kw=0), 'econ': dict(n='The economy: rates and inflation', p=P1, kw=.0175), 'weather': dict(n='The weather', p=P1, kw=0),
@@ -43,7 +45,6 @@ PRESETS = [dict(t='btc15', y=48, n=49, l='Its guide\u2019s example'), dict(t='bt
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>'
 CHEV = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
 CALC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg>'
-TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7"/></svg>'
 btn = lambda u, t, a='', i=ARROW: f'<a class="btn" href="{u}" {a}><span>{t}</span>{i}</a>'
 alt = lambda u, t, a='': f'<a class="alt" href="{u}" {a}>{t}</a>'
 
@@ -81,15 +82,6 @@ def p_price():
 <section class="sec" id="now"><h2>Now Read A Real One</h2><p>One question, one exchange, both tickets. These are the prices you would pay at once.</p>
 <div class="pan live" id="live"><b data-lq style="font-size:1.12rem">{L['q']}</b><div class="two"><div><span><i class="sw y"></i>YES</span><b class="num" data-lu>{L['y']}\u00a2</b></div><div><span><i class="sw n"></i>NO</span><b class="num" data-ld>{L['n']}\u00a2</b></div></div><p>Both together: <b data-ls>{L['s']}\u00a2</b></p><div class="st"><i></i><span>Saved from Polymarket on {ASOF}</span></div></div>
 <p style="margin-top:16px">On one exchange the pair costs $1.00 or a little more. To find a gap, somebody has to compare two exchanges. That is what Neural Bet says its engine does.</p><p style="margin-top:14px">{alt(U['how'],'See How Neural Bet Works')}</p></section>'''
-
-def gaps():
-    """The best moment of each minute: what was left (gold, up) or missing (grey, down) after both fees, in cents a pair."""
-    M = W['mins']; lo, hi = min(-3.0, -math.ceil(-min(v for _, v in M))), max(1.0, math.ceil(max(v for _, v in M))); w, h, x0, y1 = 400, 190, 38, 8; y = lambda v: y1 + (hi - max(lo, v)) / (hi - lo) * (h - 34); bw = (w - x0) / len(M)
-    bars = ''.join(f'<rect class="{"up" if v > .0005 else "dn"}" x="{x0+i*bw+bw*.12:.2f}" width="{bw*.76:.2f}" y="{min(y(v), y(0)):.2f}" height="{max(1.2, abs(y(v)-y(0))):.2f}"/>' for i, (_, v) in enumerate(M))
-    ax = ''.join(f'<text class="ax" x="{x0-7}" y="{y(v)+5:.1f}" text-anchor="end">{t}</text>' for v, t in ((hi if hi > 1 else 1, f'{hi:.0f}\u00a2'), (0, '0'), (lo, f'\u2212{-lo:.0f}\u00a2')))
-    st = [0, len(M) // 2, len(M) - 1]; ax += ''.join(f'<text class="ax" x="{x0+(i+.5)*bw:.1f}" y="{h-4}" text-anchor="{a}">{M[i][0]}</text>' for i, a in zip(st, ('start', 'middle', 'end')))
-    return (f'<div class="pan gaps" id="gaps" data-m=\'{json.dumps(M)}\' data-g="{x0},{bw:.4f},{w}"><p style="margin:0 0 8px;min-height:0"><b>What was left after fees, at the best moment of each minute</b></p><div class="key"><span style="display:flex;align-items:center;gap:7px"><i class="sw" style="--c:var(--gold)"></i>Something left</span><span style="display:flex;align-items:center;gap:7px"><i class="sw" style="--c:#6d7dac"></i>Short</span></div>'
-            f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="Bars for each minute from {M[0][0]} to {M[-1][0]}. In {sum(v > .0005 for _, v in M)} of {len(M)} minutes there was a moment with something left after both fees.">{bars}<path class="z" d="M{x0},{y(0):.1f} H{w}"/>{ax}<rect class="hit" y="{y1}" height="{h-34}" width="{bw:.2f}" x="0"/></svg><p class="mut" data-read>Touch a bar to read it. Cents a pair, South African time.</p></div>')
 
 def chart():
     g = dict(w=400, x0=42, x1=390, y0=222, y1=20, max=2.0); X = lambda p: g['x0'] + (g['x1'] - g['x0']) * p / 100; Y = lambda v: g['y0'] - (g['y0'] - g['y1']) * v / g['max']
@@ -143,23 +135,25 @@ def p_tool():
 def p_sim():
     """MTG, 27 Dec 2026: "The simulator you created for me ... I don't understand it ... The minimum is $100 ... kept means compounding ... withdrawing. I want something simple like this ... one month, six months, twelve months, at ten percent". The percentage is the visitor's own, and it goes below zero."""
     o = lambda n, v, t, on: f'<button type="button" class="opt" data-{n}="{v}" aria-pressed="{"true" if on else "false"}">{t}</button>'
-    return f'''<header class="head"><h1>What Could It <em>Add Up To?</em></h1></header><p class="lead">Four choices, one picture. You put in the percentage yourself, because nobody can promise one.</p>
+    return f'''<header class="head"><h1>What Could It <em>Add Up To?</em></h1></header><p class="lead">Four choices, one picture. The percentage is yours to choose.</p>
 <div class="smx" id="smx" data-nbg><div class="stg" id="smst"><div class="out"><b data-o="tot" aria-live="polite">$313.84</b><span data-o="tl">12 months at +10% each</span></div></div>
 <div class="ctls pan"><div><div class="rowh"><label for="amt">You lend</label></div><div class="amt4">{o("amt", 100, "$100", 1)}{o("amt", 500, "$500", 0)}{o("amt", 1000, "$1,000", 0)}{o("amt", 5000, "$5,000", 0)}</div><span class="dlr"><input type="number" id="amt" inputmode="decimal" min="100" max="1000000" step="50" value="100" aria-describedby="amtn"></span><small id="amtn" class="mut">From $100 with crypto, or $200 by card.</small></div>
 <div class="sl"><div class="rowh"><label for="pct">Result of each month</label><output for="pct" data-o="pct">+10%</output></div><input type="range" id="pct" min="-10" max="20" step="0.5" value="10"><small class="mut">Your own assumption. Slide it to 0% or below as well.</small></div>
 <div><div class="rowh"><span id="lm">For how long?</span></div><div class="seg3" role="group" aria-labelledby="lm">{o("mon", 1, "1 Month", 0)}{o("mon", 6, "6 Months", 0)}{o("mon", 12, "12 Months", 1)}</div></div>
 <div><div class="rowh"><span id="lk">Each month\u2019s gain is</span></div><div class="seg2" role="group" aria-labelledby="lk">{o("keep", 1, "Kept", 1)}{o("keep", 0, "Withdrawn", 0)}</div><small class="mut" data-o="kw">Kept: next month works on the larger amount. That is compounding.</small></div></div>
 <dl class="three"><div><dt>You lend</dt><dd data-o="in">$100.00</dd></div><div><dt data-o="gl">Gain</dt><dd data-o="gain">+$213.84</dd></div><div><dt data-o="el">In the loan</dt><dd data-o="end">$313.84</dd></div></dl>
-<p class="own"><b>This is arithmetic, not a forecast.</b> A month can be zero or below, and because it is a loan, you can lose all of it. Neural Bet\u2019s own site shows 11.7% to 22.7% a month in 2026; nobody outside the company has confirmed that. <a href="{U["results"]}">Look at the results closely</a>.</p></div>
-<section class="sec" id="calc"><h2>How It Works Things Out</h2><table class="tb"><thead><tr><th scope="col">$100 at +10% a month</th><th scope="col">Kept</th><th scope="col">With&shy;drawn</th></tr></thead><tbody><tr><td>After 1 month</td><td>$110.00</td><td>$100 + $10 paid out</td></tr><tr><td>After 6 months</td><td>{usd(100*1.1**6)}</td><td>$100 + $60 paid out</td></tr><tr><td>After 12 months</td><td>{usd(100*1.1**12)}</td><td>$100 + $120 paid out</td></tr></tbody></table><p style="margin-top:14px">The percentage is your own half, after the fees and the split. A month below zero is taken from the loan, whichever button is on. Nothing you type is stored.</p><p style="margin-top:14px">{alt(U["b_tool"], "Check A Single Trade: Two Prices, Both Fees")}</p></section>'''
+<p class="own"><b>This is arithmetic, not a forecast.</b> Real months go up and down, and one can be zero or below. It is a loan, so play with an amount you could leave there. <a href="{U["results"]}">See the months Neural Bet publishes</a>.</p></div>{N.vrow("sim")}
+<section class="sec" id="calc"><h2>How It Works Things Out</h2><table class="tb"><thead><tr><th scope="col">$100 at +10% a month</th><th scope="col">Kept</th><th scope="col">With&shy;drawn</th></tr></thead><tbody><tr><td>After 1 month</td><td>$110.00</td><td>$100 + $10 paid out</td></tr><tr><td>After 6 months</td><td>{usd(100*1.1**6)}</td><td>$100 + $60 paid out</td></tr><tr><td>After 12 months</td><td>{usd(100*1.1**12)}</td><td>$100 + $120 paid out</td></tr></tbody></table><p style="margin-top:14px">The percentage is your own half, after the fees and the split. A month below zero comes off the loan. Nothing you type is stored.</p><p style="margin-top:14px">{alt(U["b_tool"], "Check A Single Trade: Two Prices, Both Fees")}</p></section>'''
 
 GLOSS = [('Arbitrage', 'Buying the same thing in two places whose prices don\u2019t match, and keeping the difference.'), ('Pair', 'One YES ticket and one NO ticket on the same question. Together they pay $1.00.'), ('Market Terms', 'The conditions of the loan itself, shown in the app. They come first when documents differ.'), ('ULENDY', 'The lending program between your wallet and the company that borrows.'), ('Ticket', 'What this guide calls one share (Polymarket) or one contract (Kalshi). It pays $1.00 or $0.'), ('Settlement', 'The moment the answer becomes official and the winning tickets are paid.'), ('Settlement source', 'The judge: the website, index or agency whose number decides the answer.'), ('Order book', 'The two queues behind a price: everyone offering to buy, and everyone offering to sell.'), ('Bid', 'The highest price a buyer is offering right now.'), ('Ask', 'The lowest price a seller will take right now. It is what you pay when you buy at once.'), ('Spread', 'The difference between the bid and the ask.'), ('Taker', 'Someone who buys or sells at once, at a price already on offer. Takers pay the fee.'), ('Maker', 'Someone who names a price and waits. Usually no fee, and no promise that it fills.'), ('Fill', 'When your order is matched and you own the ticket. An order can be filled in part.'), ('Limit', 'The highest price you agree to pay. The order never goes past it.'), ('Gap', '$1.00 minus the cost of the pair. It has to be bigger than both fees.'), ('USDC', 'A digital dollar on a blockchain, worth about $1.')]
 faqs = lambda: N.faqs(ASOF)
 def p_ans():
-    f = ''.join(f'<details name="faq" id="q{i+1}"><summary>{q}</summary><div><p>{a}</p>{f"<p><a href={U[k]}>{N.LINKS[k]}</a></p>" if k else ""}</div></details>' for i, (q, a, k) in enumerate(faqs()))
-    return f'''<section class="sec faq" style="padding-top:26px" id="questions"><h2 class="sr">Questions</h2>{f}</section>
-<section class="sec" id="words"><h2>The Words, In Plain English</h2><dl class="glo">{''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a, b in GLOSS)}</dl></section>
-<section class="next"><div>{alt(U['guide'],'Back To The Dashboard')}<button type="button" class="alt" data-share><span>Share This Guide</span></button></div></section>'''
+    F = list(enumerate(faqs()))
+    one = lambda i, q, a, k, more: f'<details name="faq" id="q{i+1}"><summary>{q}</summary><div><p>{a}</p>{more}{f"<p><a href={U[k]}>{N.LINKS[k]}</a></p>" if k else ""}</div></details>'
+    g = ''.join(f'<section class="sec faq" id="g{n+1}"><h2>{t}</h2>{"".join(one(i, q, a, k, m) for i, (q, a, k, gr, m) in F if gr == n)}</section>' for n, t in enumerate(N.FGROUPS))
+    return f'''<p class="lead ctr">{len(F)} short answers. Tap one to open it.</p>{N.vrow("ans")}{g}
+<section class="sec faq" id="words"><h2>The Words, In Plain English</h2><details><summary>{len(GLOSS)} words, one line each</summary><div><dl class="glo">{''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a, b in GLOSS)}</dl></div></details></section>
+<section class="next"><div>{alt(U['guide'],'Dashboard')}</div></section>'''
 
 # ------------------------------------------------------------------ the frame around every page
 SRC = {
@@ -174,24 +168,23 @@ def dock(cur, wa):
     I = {'home': '<path d="M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H14v-6h-4v6H4.5a.5.5 0 0 1-.5-.5z"/>', 'guide': '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>', 'old': '<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10M11 5h9M11 12h9M11 19h9"/>', 'sim': CALC, 'ans': '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M10 9.2a2 2 0 1 1 2.6 2c-.5.2-.6.5-.6 1"/>'}
     a = lambda k, t: f'<a href="{U[k]}"{" aria-current=page" if cur == k else ""}>' + (I[k] if k == 'sim' else f'<svg viewBox="0 0 24 24" aria-hidden="true">{I[k]}</svg>') + f'{t}</a>'
     return f'<nav class="dock" aria-label="Guide"><div>{a("home","Home")}{a("guide","Dashboard")}<a class="mid" href="{wa}" {TK.A} aria-label="Chat with MTG on WhatsApp"><span>{TK.GLYPH}</span>WhatsApp</a>{a("sim","Simulator")}{a("ans","Answers")}</div></nav>'
-TOPB = lambda k: '' if k == 'guide' else '<button type="button" class="mbtn" data-menu aria-haspopup="dialog"><i aria-hidden="true"></i><span>Menu</span></button>'   # the dashboard is the menu
-def menu(cur, wa): return '' if cur == 'guide' else D.menu(U, ORDER, LINES, sum(MIN.values()), cur, wa)
-HEADNAV = [('what', 'What It Is'), ('how', 'How It Works'), ('app', 'The App'), ('io', 'In And Out'), ('results', 'Results'), ('legit', 'Is It Legit?'), ('sim', 'Simulator')]
+TOPB = '<button type="button" class="mbtn" data-menu aria-haspopup="dialog"><i aria-hidden="true"></i><span>Menu</span></button>'   # in the middle of the top bar, on every page and every screen (MTG, 27 Dec 2026)
+def menu(cur, wa): return D.menu(U, ORDER, LINES, sum(MIN.values()), cur, wa)
 SVGT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7"/></svg>'
 def side(cur):
     """The list beside every page on a wide screen: progress first, then the 14 pages in their three groups."""
     li = lambda k, no, t: f'<li data-s="{k}"><a href="{U[k]}"{" aria-current=page" if k == cur else ""}><i>{no}</i>{t}{SVGT}</a></li>'
     g = ''.join(f'<h2>{t}</h2><ul>{"".join(li(k, ORDER.index(k) + 1, SHORT[k]) for k in ks)}</ul>' for t, ks in N.GROUPS)
-    return f'<aside class="side" aria-label="Every page"><p class="pg"><span>Your progress</span><b data-done>0 / {len(STOPS)}</b></p><div class="pb"><i></i></div><div class="slst">{g}<h2>Tools</h2><ul><li><a href="{U["sim"]}"{" aria-current=page" if cur == "sim" else ""}><i>+</i>Simulator</a></li><li><a href="{U["ans"]}"{" aria-current=page" if cur == "ans" else ""}><i>?</i>Quick Answers</a></li><li><a href="{U["guide"]}"><i>=</i>All Pages</a></li></ul></div></aside>'
-FOOT = f'''<footer class="foot"><div><a class="ftl" href="/" aria-label="MTG TRIBE, home"><img src="/mint/img/mtg-tribe-logo-96.webp" width="64" height="64" alt="MTG TRIBE" loading="lazy"></a><nav aria-label="Footer"><a href="{U["guide"]}">All Pages</a><a href="{U["start"]}">Get Started</a><a href="{U["sim"]}">Simulator</a><a href="{U["legit"]}">Is It Legit?</a><a href="{U["ans"]}">Answers</a><a href="@WA@" {TK.A}>WhatsApp MTG</a><a href="/disclaimer/">Disclaimer</a></nav><p>An independent guide, not Neural Bet\u2019s website. MTG has an affiliate account with Neural Bet. There is no referral link here.</p><p>For learning, not financial advice. You can lose the money you put in. Last updated {UPD}.</p><p class="sig">MTG \U0001F451 | Your Digital Architect</p></div></footer>'''
+    return f'<aside class="side" aria-label="Every page"><p class="pg"><span>Your progress</span><b data-done>0 / {len(STOPS)}</b></p><div class="pb"><i></i></div><div class="slst">{g}<h2>Tools</h2><ul><li><a href="{U["sim"]}"{" aria-current=page" if cur == "sim" else ""}><i>+</i>Simulator</a></li><li><a href="{U["ans"]}"{" aria-current=page" if cur == "ans" else ""}><i>?</i>Quick Answers</a></li><li><a href="{U["guide"]}"><i>=</i>Dashboard</a></li></ul></div></aside>'
+FOOT = f'''<footer class="foot"><div><a class="fd" href="/disclaimer/">Disclaimer</a><p>An independent guide, not Neural Bet\u2019s website. MTG has an affiliate account with Neural Bet. There is no referral link here.</p><p>For learning, not financial advice. You can lose the money you put in. Last updated {UPD}.</p><p class="sig">MTG \U0001F451 | Your Digital Architect</p></div></footer>'''   # only from the disclaimer down (MTG, 27 Dec 2026)
 
 # ---- the app walkthrough: which file each page plays, the pop-up phone, and what search engines are told about it
 _M = 'https://media.mtgtribe.com/neuralbet/media/'
 def film(v, extra=None):
     """One film for the player: its file, its light cut for slow lines, its cover. Every address carries its fingerprint, so a rebuilt film reaches everyone."""
     v['src'] = f"{_M}{v['name']}.mp4?v={v['v']}"; v['img'] = f"{BASE}img/{v['name']}-"
-    return dict(t=v['bar'], bar=v['bar'], d=v['d'], o='v', s=v['src'], l=f"{_M}{v['name']}-lite.mp4?v={v['lv']}", p=v['img'] + 'poster.webp')
-FILMS = {k: film(v) for k, v in (('app', N.VID), ('tut', N.TUT), ('orig', N.ORIG)) if v and v['v']}
+    return dict(t=v['bar'], bar=v['bar'], d=v['d'], o='v', s=v['src'], l=f"{_M}{v['name']}-lite.mp4?v={v['lv']}", p=v['img'] + 'poster.webp?v=' + v['pv'])
+FILMS = {k: film(v) for k, v in (('app', N.VID), ('tut', N.TUT))}
 PSYM = lambda i, p: f'<symbol id="{i}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{p}"/></symbol>'
 PIC = lambda i, c='ic': f'<svg class="{c}" aria-hidden="true" focusable="false"><use href="#{i}"/></svg>'
 SHEET = (f'<svg width="0" height="0" style="position:absolute" aria-hidden="true">{PSYM("i-max", "M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7")}{PSYM("i-min", "M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7")}{PSYM("i-x", "M6 6l12 12M18 6L6 18")}</svg>'
@@ -205,7 +198,7 @@ def vobj(v, k, at, moments, who):
     return {'@type': 'VideoObject', '@id': SITE + U[k] + at, 'name': v['t'], 'description': v['desc'], 'thumbnailUrl': [SITE + v['img'] + 'cover-1280.jpg'], 'uploadDate': v['up'], 'duration': v['iso'], 'contentUrl': v['src'], 'url': SITE + U[k], 'inLanguage': 'en', 'isFamilyFriendly': True, 'creator': who,
             'hasPart': [{'@type': 'Clip', 'name': t, 'startOffset': a, 'endOffset': c[i + 1][0] if i + 1 < len(c) else v['sec'], 'url': f'{SITE}{U[k]}?t={a}'} for i, (a, t) in enumerate(c)]}
 VOBJ = [vobj(N.VID, 'app', '#video', N.MOMENTS, {'@type': 'Organization', 'name': 'Neural Bet', 'url': N.HOME})]
-VTUT = [vobj(N.TUT, 'io', '#video', N.TUTM, {'@type': 'Person', 'name': 'MTG', 'url': SITE + '/'})] if N.TUT else []
+VTUT = [vobj(N.TUT, 'io', '#video', N.TUTM, {'@type': 'Person', 'name': 'MTG', 'url': SITE + '/'})]
 
 segs = lambda i: ''.join('<i class="' + ('on' if j < i else 'now' if j == i else '') + '"></i>' for j in range(len(STOPS)))
 SCN = open(SRCD + 'stage.js', encoding='utf-8').read(); GROUP = {k: t for t, ks in N.GROUPS for k in ks}; PARTS_IN = {}
@@ -218,23 +211,22 @@ def stage(k):
     """The moving scene with its steps beside it. Without JavaScript the steps are a plain list; `on` marks the one that is open."""
     h, lead, steps, note = T.TOPIC[k]; li = ''.join(f'<li{" class=on" if i == 0 else ""}><button type="button"><i>{i+1}</i><b>{fill(a)}</b><u></u></button><p>{fill(b)}</p></li>' for i, (a, b) in enumerate(steps))
     return (h, fill(lead), f'<div class="stg" data-scene="{"rain" if k == "b_what" else k}" data-steps="st" data-say="stsay" role="group" aria-label="{esc(re.sub("<[^>]+>", "", h))} A moving picture in {len(steps)} parts, explained in the list."></div>',
-            f'<div class="rc"><ol class="stp" id="st" style="--n:{len(steps)}">{li}</ol><p class="stsay" id="stsay" hidden></p>{f"<p class=note>{fill(note)}</p>" if note else ""}</div>')
+            f'<div class="rc"><ol class="stp" id="st" style="--n:{len(steps)}">{li}</ol><p class="stsay" id="stsay" hidden></p>{f"<p class=note>{fill(note)}</p>" if note else ""}{N.vrow(k)}</div>')
 SENT = {}
-def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home', src=(), bare=False, note=None, more=(), above='', head=''):
+def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home', src=(), bare=False, note=None, more=(), head=''):
     assert len(title) <= 60, (len(title), title); assert len(desc) <= 160, (len(desc), url)
     wa = TK.link(key, h1, url); talk = TK.card(key, wa, FACE)
     i = ORDER.index(key) if stop else -1; O = f'{SITE}/assets/og/neuralbet-{og}.jpg'; so = (lambda: sources(src, note) if note else sources(src)) if src else (lambda: '')
     if stop:
         chev = lambda p: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{p}"/></svg>'; LP, RP = 'M15 5l-7 7 7 7', 'M9 5l7 7-7 7'
-        pu, pn = (U[ORDER[i-1]], SHORT[ORDER[i-1]]) if i else (U['guide'], 'All Pages'); nu, nn = (U[ORDER[i+1]], SHORT[ORDER[i+1]]) if i < LAST else (U['sim'], 'The Simulator')
+        pu, pn = (U[ORDER[i-1]], SHORT[ORDER[i-1]]) if i else (U['guide'], 'Dashboard'); nu, nn = (U[ORDER[i+1]], SHORT[ORDER[i+1]]) if i < LAST else (U['sim'], 'The Simulator')
         L = f'<a class="pa" href="{pu}" rel="prev" aria-label="Back to: {pn}">{chev(LP)}</a>'; R = f'<a class="pa" href="{nu}" rel="next" aria-label="Next: {nn}">{chev(RP)}</a>'
         bar = lambda name: f'<nav class="pgn" aria-label="{name}">{L}<a class="pm" href="{U["guide"]}"><span><span class="gn">{GROUP[key]}</span><span class="ct" aria-label="Page {i+1} of {len(STOPS)}">{i+1} / {len(STOPS)}</span></span><span class="seg" aria-hidden="true">{segs(i)}</span></a>{R}</nav>'   # at the top and again at the bottom of every page (MTG, 26 Dec 2026)
         hh, lead, st, rc = stage(key)
-        nv = f'<nav class="nv" aria-label="Back, details, next"><a href="{pu}">{chev(LP)}<span>{pn}</span></a><button type="button" data-dt aria-expanded="false" aria-controls="details"><span>See The Details</span>{chev("M5 9l7 7 7-7")}</button><a class="gx" href="{nu}"><span>{nn}</span>{chev(RP)}</a></nav>'
-        tease, go = N.NEXT[key]; last = i == LAST                                      # one open question, then the button that answers it
-        nxt = btn(U['sim'], go, '', CALC) if last else btn(U[ORDER[i+1]], go, f'aria-label="{esc(go)}. Next page: {esc(STOPS[i+1][3])}"')
-        end = f'<section class="next"><p>{tease}</p>{nxt}{bar("Pages, at the end")}</section>'
-        body = f'<div class="shell">{side(key)}<div class="mn"><section class="tv">{bar("Pages")}<h1>{hh}</h1><p class="lead">{lead}</p>{st}{rc}{nv}</section>{f"<div class=dtw>{above}</div>" if above else ""}<div class="dt" id="details"><div class="dtw">{body}{so()}</div></div>{talk}{end}</div></div>'
+        prev = f'<a href="{pu}">{chev(LP)}<span>{pn}</span></a>' if i else ''            # page 1 has one button, in the middle; every other page has two, side by side (MTG, 27 Dec 2026)
+        nv = f'<nav class="nv{"" if i else " solo"}" aria-label="Previous and next page"><p>{N.NEXT[key]}</p>{prev}<a class="gx" href="{nu}"><span>{nn}</span>{chev(RP)}</a></nav>'
+        ab = N.above(key); srcs = so() if key in ('terms', 'nums', 'legit', 'results') else ''
+        body = f'<div class="shell">{side(key)}<div class="mn"><section class="tv">{bar("Pages")}<h1>{hh}</h1><p class="lead">{lead}</p>{st}{rc}{nv}</section>{f"<div class=dtw>{ab}{srcs}</div>" if ab or srcs else ""}{talk}<section class="next">{bar("Pages, at the end")}</section></div></div>'
     else:                                                                            # its card comes right before the last buttons, or closes the page
         a, z, c = body.rpartition('<section class="next">'); body = a + talk + z + c if z else body + f'<div class="wrap">{talk}</div>'
     if not stop and not bare:
@@ -243,7 +235,7 @@ def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home'
     graph = [dict(ld, **{'@id': SITE + url + '#page', 'url': SITE + url, 'name': title, 'description': desc, 'inLanguage': 'en-ZA', 'dateModified': ISO, 'datePublished': '2026-12-26', 'image': O, 'isAccessibleForFree': True, 'author': {'@type': 'Person', 'name': 'MTG', 'url': SITE + '/'}, 'publisher': {'@type': 'Organization', 'name': 'MTG TRIBE', 'url': SITE + '/', 'logo': SITE + '/assets/icon-512.png'}}),
              {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': j + 1, 'name': n, 'item': u} for j, (n, u) in enumerate(crumbs)]}]
     graph += more
-    if url == U['ans']: graph[0]['mainEntity'] = [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a, _ in faqs()]; graph.append({'@type': 'DefinedTermSet', 'name': 'Neural Bet words in plain English', 'hasDefinedTerm': [{'@type': 'DefinedTerm', 'name': a, 'description': b} for a, b in GLOSS]})
+    if url == U['ans']: graph[0]['mainEntity'] = [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub(r'\s+', ' ', re.sub('<[^>]+>', ' ', a + ' ' + m)).strip()}} for q, a, _, _, m in faqs()]; graph.append({'@type': 'DefinedTermSet', 'name': 'Neural Bet words in plain English', 'hasDefinedTerm': [{'@type': 'DefinedTerm', 'name': a, 'description': b} for a, b in GLOSS]})
     vid = 'data-play="' in body; mov = 'data-scene="' in body or 'data-nbg' in body; res = 'data-scene="results"' in body
     H = f'''<!DOCTYPE html>
 <html lang="en-ZA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -256,9 +248,9 @@ def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home'
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{O}">
 <meta name="theme-color" content="#050a1a"><link rel="icon" href="/assets/favicon-32.png?v=2" sizes="32x32"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
 <link rel="preload" href="{BASE}fonts/sora.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{BASE}fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.className="js"</script><noscript><style>.stg,.nv button{{display:none!important}}</style></noscript><link rel="stylesheet" href="{BASE}nb.css?v={V('nb.css')}">{PCSS if vid else ''}</head>
+<script>document.documentElement.className="js"</script><noscript><style>.stg{{display:none!important}}</style></noscript><link rel="stylesheet" href="{BASE}nb.css?v={V('nb.css')}">{PCSS if vid else ''}</head>
 <body data-order="{' '.join(ORDER)}"{f' data-stop="{key}"' if stop else ''}><a class="skip" href="#main">Skip to the page</a>
-<header class="top"><div><a class="brand" href="{BASE}"><i class="bm" aria-hidden="true"></i><span><b>Neural Bet Guide</b><small>Independent, by MTG</small></span></a><nav aria-label="Guide">{''.join(f'<a href="{U[k]}"{" aria-current=page" if k == (cur or key) else ""}>{t}</a>' for k, t in HEADNAV)}</nav><a class="twa" href="{wa}" {TK.A}><img src="/parity/img/mtg-face-96.webp" width="36" height="36" alt="">{TK.GLYPH}<span>WhatsApp MTG</span></a><span class="fw"><a class="face" href="{wa}" {TK.A} aria-label="Chat with MTG on WhatsApp"><img src="/parity/img/mtg-face-96.webp" width="40" height="40" alt="">{D.WA}</a></span>{TOPB(key)}</div></header>
+<header class="top"><div><a class="brand" href="{BASE}"><i class="bm" aria-hidden="true"></i><span><b>Neural Bet <span>Guide</span></b><small>Independent, by MTG</small></span></a>{TOPB}<a class="twa" href="{wa}" {TK.A} aria-label="Chat with MTG on WhatsApp"><span class="fc"><img src="/parity/img/mtg-face-96.webp" width="40" height="40" alt="">{D.WA}</span><span class="tw1">WhatsApp MTG</span></a></div></header>
 <main id="main">{body}</main>
 {FOOT.replace('@WA@', wa)}{dock(cur or key, wa)}{menu(cur or key, wa)}
 {SHEET if vid else ''}{DAYS_JS if res else ''}{f'<script src="{BASE}stage.js?v={V("stage.js")}" defer></script>' if mov else ''}<script src="{BASE}nb.js?v={V('nb.js')}" defer></script>{PJS if vid else ''}<script src="/assets/updown.js?v=1" defer></script>
@@ -274,12 +266,13 @@ def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home'
     words = len(re.sub(r'<[^>]+>', ' ', re.sub(r'<(svg|script|details|dialog)\b.*?</\1>', ' ', body, flags=re.S)).split())
     print(f'{url:58}{len(H)//1024:4} KB {words:5} words  title {len(title)}, description {len(desc)}'); return words
 
+L8 = dict((int(a), b) for a, b in re.findall(r"(\d): '(\w)'", re.search(r'const L8 = \{([^}]+)\}', SCN)[1])); assert [L8[i] for i in range(8)] == [x[1] for x in N.ANSW], 'the eight answers: neural.py and the scene differ'
 DAYS = json.load(open(HERE + '/days.json')); assert len(DAYS['D']) == N.NB['days'] and sum(v > 0 for v in DAYS['D']) == N.NB['up'], 'days.json and NB differ'
 _m = []
 for (n, v), x in zip(N.MONTHS, DAYS['M']): assert x[0] == n, (x, n); _m.append([n, v, x[2], x[3]])
 assert sum(x[2] for x in _m) == len(DAYS['D'])
 DAYS_JS = f'<script>window.NBDAYS={json.dumps(DAYS["D"], separators=(",", ":"))};window.NBMONTHS={json.dumps(_m, separators=(",", ":"))}</script>'
-X = dict(U=U, alt=alt, dbar=dbar, gaps=gaps, fee=fee, usd=usd, asof=ASOF, W=W, TICK=TICK); PG = N.Pages(X); PART = {'@id': SITE + BASE + '#page'}
+PART = {'@id': SITE + BASE + '#page'}
 NB = {'@type': 'Thing', 'name': 'Neural Bet', 'alternateName': ['NeuralBet', 'Neural Bet arbitrage'], 'url': N.HOME, 'description': 'An automated prediction market arbitrage service used through Telegram.'}
 SRCS = dict(what=('ng', 'nl'), team=('ng', 'nl'), track=('ng', 'nt', 'nw'), start=('ng', 'nl', 'nt'), how=('ng', 'pf', 'k22', 'ka'), app=('ng', 'nl', 'nd'), money=('ng', 'nl'), io=('ng', 'nt', 'nf', 'nl'), split=('ng', 'nl', 'nd'), results=('nw', 'ng'), nums=('ng', 'nf', 'nl', 'nt', 'nw'), risk=('ng', 'nl', 'ka', 'pr', 'pf', 'k22'), terms=('nl', 'ng', 'nf'), legit=('ng', 'nl', 'nf', 'nw'), b_tool=('ng', 'pf', 'k22', 'ks', 'ka', 'kd'), b_what=('ka', 'pr', 'pg'), b_price=('pp',), b_fees=('pf', 'k22', 'ks', 'ka', 'kd', 'kh'))
 bare_t = lambda x: re.sub('<[^>]+>', '', x)
@@ -288,28 +281,24 @@ HSTART = [{'@type': 'HowTo', 'name': 'How a Neural Bet account is opened', 'step
 PEOPLE = [{'@type': 'Person', 'name': n, 'jobTitle': 'Co-founder', 'worksFor': NB, 'image': f'{SITE}{BASE}img/neural-bet-co-founder-{f}.webp', 'mainEntityOfPage': SITE + U['team']} for n, f in (('Pierre Lavarague', 'pierre-lavarague'), ('Lucas Caporgno', 'lucas-caporgno'))]
 MIN = {}
 for k, slug, sh, h1, t, dsc, one in STOPS * 2:                                       # twice: the menu says how many minutes they all take
-    n = page(k, U[k], t, dsc, getattr(PG, k)(), {'@type': 'Article', 'headline': h1, 'about': NB, 'isPartOf': PART, 'position': ORDER.index(k) + 1}, h1=h1, stop=True, og=slug, src=SRCS[k], note=N.NOTE, more={'io': HOWTO + VTUT, 'app': VOBJ, 'start': HSTART, 'team': PEOPLE}.get(k, ()), above=PG.above(k))
+    n = page(k, U[k], t, dsc, '', {'@type': 'Article', 'headline': h1, 'about': NB, 'isPartOf': PART, 'position': ORDER.index(k) + 1}, h1=h1, stop=True, og=slug, src=SRCS[k], note=N.NOTE, more={'io': VTUT, 'app': VOBJ, 'start': HSTART, 'team': PEOPLE}.get(k, ()))
     MIN[k] = max(1, round(n / 220 + .3))
 nb3 = dict(b_what=p_what, b_price=p_price, b_fees=p_fees, b_tool=p_tool)
 for i, (k, slug, h1, t, dsc, one) in enumerate(BASICS):
     nx = btn(U[BASICS[i+1][0]], f'Next: {BASICS[i+1][2]}') if i < len(BASICS) - 1 else btn(U['how'], 'See How Neural Bet Works')
     hh, top = h1, ''
     if k in T.TOPIC: hh, ld_, st_, rc_ = stage(k); top = f'<div class="tv one"><p class="lead">{ld_}</p>{st_}{rc_}</div>'
-    page(k, U[k], t, dsc, top + nb3[k]() + sources(SRCS[k]) + f'<section class="next">{nx}<div>{alt(U["guide"], "The Dashboard")}</div></section>', {'@type': 'WebApplication', 'applicationCategory': 'FinanceApplication', 'operatingSystem': 'Any', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}} if k == 'b_tool' else {'@type': 'Article', 'headline': h1, 'isPartOf': PART}, h1=h1, head=hh, og='basics-' + slug)
-page('sim', U['sim'], 'Neural Bet Simulator: Kept Or Withdrawn, In Dollars', 'Choose an amount from $100, a monthly result and a period, and see what it would add up to, kept or withdrawn. Your own assumptions, free, nothing stored.', f'<div class="shell">{side("sim")}<div class="mn">{p_sim()}{sources(SRCS["b_tool"][:1] + ("nl", "nw"), N.NOTE)}<section class="next">{btn(U["guide"], "See Every Page")}</section></div></div>', {'@type': 'WebApplication', 'about': NB, 'applicationCategory': 'FinanceApplication', 'operatingSystem': 'Any', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}, h1='Neural Bet Simulator', bare=True, og='simulator')
-page('ans', U['ans'], 'Neural Bet FAQ: Minimum, Withdrawals, Login, Legit?', 'Is Neural Bet legit? What is the minimum? How long does a withdrawal take? How do I log in? Short, straight answers, each with the page that shows it.', p_ans(), {'@type': 'FAQPage', 'about': NB}, h1='Quick Answers', og='answers', src=('ng', 'nl', 'nf', 'nw'))
+    page(k, U[k], t, dsc, top + nb3[k]() + sources(SRCS[k]) + f'<section class="next">{nx}<div>{alt(U["guide"], "Dashboard")}</div></section>', {'@type': 'WebApplication', 'applicationCategory': 'FinanceApplication', 'operatingSystem': 'Any', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}} if k == 'b_tool' else {'@type': 'Article', 'headline': h1, 'isPartOf': PART}, h1=h1, head=hh, og='basics-' + slug)
+page('sim', U['sim'], 'Neural Bet Simulator: Kept Or Withdrawn, In Dollars', 'Choose an amount from $100, a monthly result and a period, and see what it would add up to, kept or withdrawn. Your own assumptions, free, nothing stored.', f'<div class="shell">{side("sim")}<div class="mn">{p_sim()}{sources(SRCS["b_tool"][:1] + ("nl", "nw"), N.NOTE)}<section class="next">{btn(U["guide"], "Dashboard")}</section></div></div>', {'@type': 'WebApplication', 'about': NB, 'applicationCategory': 'FinanceApplication', 'operatingSystem': 'Any', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}, h1='Neural Bet Simulator', bare=True, og='simulator')
+page('ans', U['ans'], 'Neural Bet FAQ: Minimum, Withdrawals, Login, Legit?', 'Is Neural Bet legit? What is the minimum? How long does a withdrawal take? How do I log in? Short, straight answers, each with the page that shows it.', p_ans(), {'@type': 'FAQPage', 'about': NB}, h1='Quick Answers', og='answers', src=('ng', 'nl', 'nf', 'nw', 'nd', 'nt', 'pf', 'k22'), note=N.NOTE, more=HOWTO)
 
 tot = sum(MIN.values())
 Q3 = ['What is the minimum deposit?', 'How long does a Neural Bet withdrawal take?', 'How much can I earn with Neural Bet?', 'Can I use Neural Bet in South Africa?']; assert all(q in [f[0] for f in faqs()] for q in Q3)
 dash = f'''<div class="dbd"><header class="dh"><div><h1>Neural Bet Dashboard</h1><p data-count>{len(STOPS)} short pages, one tap away</p><span class="seg" aria-hidden="true">{'<i></i>' * len(STOPS)}</span></div><i class="bh" aria-hidden="true"></i></header>
-{D.panel(U, ORDER, LINES, tot, TK.link('guide', 'Neural Bet Dashboard', U['guide']))}
+{D.panel(U, ORDER, LINES, tot, TK.link('guide', 'Neural Bet Dashboard', U['guide']), N.vrow('guide'))}
 <section class="gp gq" id="quick"><h2 class="gl0">People Ask</h2><ul class="qs">{''.join(f'<li><a href="{U["ans"]}#q{[f[0] for f in faqs()].index(q)+1}">{q}{CHEV}</a></li>' for q in Q3)}<li><a href="{U['ans']}">All {len(faqs())} answers{CHEV}</a></li></ul></section>
 <p class="rs"><button type="button" class="alt" data-reset hidden>Clear My Progress</button></p></div>'''
 page('guide', U['guide'], 'Neural Bet Dashboard: Every Page In One Place', f'Every Neural Bet page in one place: how it works, the app, deposits and withdrawals, results, risks, terms, and a free simulator. About {tot} minutes.', dash, {'@type': 'CollectionPage', 'about': NB, 'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': s[3], 'url': SITE + U[s[0]]} for i, s in enumerate(STOPS)]}}, h1='Neural Bet Dashboard', bare=True, og='dashboard')
 
-HI = {'what': 'bot', 'how': 'scale', 'team': 'people', 'app': 'phone', 'track': 'pulse', 'money': 'wallet', 'io': 'inout', 'split': 'pie', 'results': 'chart', 'nums': 'checks', 'risk': 'umbrella', 'terms': 'file', 'legit': 'search', 'start': 'flag'}
-g3 = ''.join(f'<div><h3><i>0{n+1}</i>{t}</h3><ul>{"".join(f"""<li data-s="{k}"><a href="{U[k]}">{D.ic(HI[k])}<span><b>{SHORT[k]}</b><small>{LINES[k]}</small></span>{CHEV}</a></li>""" for k in ks)}</ul></div>' for n, (t, ks) in enumerate(N.GROUPS))
-home = f'''<section class="hm0"><div class="tx0"><p class="kick"><i></i>An independent guide, by MTG</p><h1>Neural Bet, <em>Explained In Motion</em></h1><p class="lead">What it does with your money, who gets the gain, and what is proven so far. {NW} short pages you can watch, touch and understand. Free to read.</p><div class="acts">{btn(U['what'],'Start At Page 1','data-go data-sim='+U['sim'])}{alt(U['guide'],'See All Pages')}</div></div><div class="stg free" data-scene="hero" role="img" aria-label="A YES ticket at 48 cents and a NO ticket at 49 cents around Neural Bet\u2019s robot. Together they cost 97 cents."></div></section>
-<section class="exp" id="explore"><div class="hd0"><h2>Explore The Guide</h2><p><span data-done>0 / {len(STOPS)}</span><i><u></u></i></p></div><div class="g3">{g3}</div><div class="hmx"><a class="hx" href="{U['sim']}">{D.ic('calc')}<span><b>Try The Simulator</b><small>What $100 or more could add up to.</small></span>{CHEV}</a><a class="hx" href="{U['ans']}">{D.ic('chat')}<span><b>Quick Answers</b><small>{len(faqs())} short answers to what people ask.</small></span>{CHEV}</a></div></section>
-<div class="wrap">{N.records(TICK)}</div>'''
-page('home', BASE, 'Neural Bet Guide: How It Works, Minimum, Withdrawals', f'What Neural Bet does, how the app works, the $100 minimum, withdrawals, who gets the gain, the risks and the proof so far. {NW} short pages, free.', home, {'@type': 'WebPage', 'about': NB, 'hasPart': [{'@id': SITE + U[k] + '#page'} for k in ORDER + ['guide', 'sim', 'ans']]}, bare=True, og='home')
+home = f'''<section class="hm0"><div class="tx0"><p class="kick"><i></i>An independent guide, by MTG</p><h1>Neural Bet, <em>Explained In Motion</em></h1><p class="lead">See what it does, how it works and who gets the gain, one moving picture at a time.</p></div><div class="stg free" data-scene="hero" role="img" aria-label="A YES ticket at 48 cents and a NO ticket at 49 cents around Neural Bet\u2019s robot. Together they cost 97 cents."></div><div class="acts">{btn(U['guide'],'Dashboard')}</div></section>'''   # the picture stays above the fold on a phone, and there is one button (MTG, 27 Dec 2026)
+page('home', BASE, 'Neural Bet Guide: How It Works, Minimum, Withdrawals', f'What Neural Bet does, how the app works, the $100 minimum, withdrawals, and who gets the gain. {NW} short pages you can watch and touch, free.', home, {'@type': 'WebPage', 'about': NB, 'hasPart': [{'@id': SITE + U[k] + '#page'} for k in ORDER + ['guide', 'sim', 'ans']]}, bare=True, og='home')

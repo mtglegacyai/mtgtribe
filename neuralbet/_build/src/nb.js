@@ -20,7 +20,7 @@
   }
   $$('[data-share]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var u = 'https://mtgtribe.com/neuralbet/', o = { title: 'Neural Bet, Explained', text: 'What Neural Bet does, where your money goes, and what is proven so far. A free, independent guide.', url: u };
+      var u = 'https://mtgtribe.com/neuralbet/', o = { title: 'Neural Bet, Explained', text: 'What Neural Bet does, how it works and where your money goes, in moving pictures. A free, independent guide.', url: u };
       if (navigator.share) navigator.share(o).catch(function () {});
       else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { set($('span', b) || b, 'Link Copied'); });
     });
@@ -28,7 +28,7 @@
 
   /* Up and Down also step aside while the hero, the moving picture with its steps, the simulator or the chat with MTG fills the screen */
   var aside = []; function stepAside(e, o) { aside.push(e); seen(e, function (on) { e._on = on; d.documentElement.classList.toggle('ud-off', aside.some(function (x) { return x._on; })); }, o); }
-  $$('.hm0 .acts,.tv .stg,.tv .rc,.smx,.wac').forEach(function (e) { stepAside(e, { rootMargin: '-20% 0px -20% 0px' }); });
+  $$('.hm0 .acts,.tv .stg,.tv .rc,.tv .nv,.smx,.wac,.fv').forEach(function (e) { stepAside(e, { rootMargin: '-20% 0px -20% 0px' }); });
 
   /* progress: a stop counts once you reach its end */
   var KEY = 'nb-pages', ORDER = (d.body.dataset.order || '').split(' '), here = d.body.dataset.stop, done = store.get(KEY, []);
@@ -37,33 +37,22 @@
   seen($('.next'), function (on) { d.documentElement.classList.toggle('ud-end', on); }, { rootMargin: -Math.max(0, w.innerHeight - 190) + 'px 0px -60px 0px' });
   /* the list beside the page, and the home page: what was visited, and how far along */
   var cnt = done.filter(function (s) { return ORDER.indexOf(s) > -1; }).length;
-  $$('.side li[data-s],.g3 li[data-s]').forEach(function (li) { if (done.indexOf(li.dataset.s) > -1) { li.classList.add('seen'); $('a', li).insertAdjacentHTML('beforeend', '<span class="sr">, visited</span>'); } });
-  $$('[data-done]').forEach(function (e) { e.textContent = cnt + ' / ' + ORDER.length; }); $$('.pb i,.hd0 u').forEach(function (e) { e.style.setProperty('--v', cnt / ORDER.length); });
+  $$('.side li[data-s]').forEach(function (li) { if (done.indexOf(li.dataset.s) > -1) { li.classList.add('seen'); $('a', li).insertAdjacentHTML('beforeend', '<span class="sr">, visited</span>'); } });
+  $$('[data-done]').forEach(function (e) { e.textContent = cnt + ' / ' + ORDER.length; }); $$('.pb i').forEach(function (e) { e.style.setProperty('--v', cnt / ORDER.length); });
   var now = $('.side [aria-current]'), sd = $('.side .slst'); if (now && sd.scrollHeight > sd.clientHeight) sd.scrollTop = now.offsetTop - sd.clientHeight / 2;
-  /* See The Details: the button opens the rest of the page, and so does a link to anything inside it */
-  var dt = $('#details'), db = $('[data-dt]');
-  var open = function (on) { dt.classList.toggle('open', on); db.setAttribute('aria-expanded', on); set($('span', db), on ? 'Hide The Details' : 'See The Details'); };
-  if (dt && db) {
-    db.addEventListener('click', function () { var on = !dt.classList.contains('open'); open(on); if (on) setTimeout(function () { dt.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }, 30); });
-    var find = function (h) { var t = null; try { t = h && h.length > 1 && d.getElementById(decodeURIComponent(h.slice(1))); } catch (e) {} if (t && dt.contains(t)) { open(true); t.scrollIntoView(); } };
-    find(location.hash); w.addEventListener('hashchange', function () { find(location.hash); });
-    d.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href*="#"]'); if (a && a.pathname === location.pathname) find(a.hash); });
-  }
-  var grid = $('#tiles'), goB = $('[data-go]');
-  if (goB) {
+  var grid = $('#tiles');                                                             // the dashboard: what was visited, and which page comes next. Its bright button always starts at page 1
+  if (grid) {
     var nxt = ORDER.filter(function (s) { return done.indexOf(s) < 0; })[0], n = done.filter(function (s) { return ORDER.indexOf(s) > -1; }).length;
-    if (grid) $$('li[data-s]', grid).forEach(function (li) {
+    $$('li[data-s]', grid).forEach(function (li) {
       var s = li.dataset.s; li.classList.toggle('here', s === nxt);
       if (done.indexOf(s) > -1) { li.classList.add('seen'); $('.tn', li).innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7"/></svg>'; $('b', li).insertAdjacentHTML('beforeend', '<span class="sr"> (visited)</span>'); }
     });
     $$('.dh .seg i').forEach(function (e, i) { if (i < n) e.className = 'now'; });
     if (n) {
-      var b = $('[data-go]'), li = nxt && $((grid ? '#tiles' : '.g3') + ' li[data-s="' + nxt + '"]');
-      if (li) { b.href = $('a', li).getAttribute('href'); set($('span', b), 'Continue: Page ' + (ORDER.indexOf(nxt) + 1)); set($('[data-count]'), n + ' of ' + ORDER.length + ' pages visited'); }
-      else { b.href = b.dataset.sim; set($('span', b), 'Try The Simulator'); set($('[data-count]'), 'All ' + ORDER.length + ' pages visited. Well done.'); }
+      set($('[data-count]'), nxt ? n + ' of ' + ORDER.length + ' pages visited' : 'All ' + ORDER.length + ' pages visited. Well done.');
       var r = $('[data-reset]'); if (r) r.hidden = false; if (r) r.addEventListener('click', function () { store.set(KEY, []); location.reload(); });
     }
-    if (grid) stepAside($('#pages'));
+    stepAside($('#pages'));
   }
   /* arrow keys move between the tiles, up, down, left and right */
   d.addEventListener('keydown', function (e) {
@@ -99,36 +88,6 @@
     return left;
   }
 
-  /* landing: the story of a 3 cent gap, told once */
-  var st = $('#story');
-  if (st) {
-    var S = JSON.parse(st.dataset.steps), cap = $('.say', st), btn = $('[data-again]', st), T = [], rows = $$('.db-row', st);
-    var show = function (i) {
-      var s = S[i], B = $('.db-bar', st);
-      cap.innerHTML = s; $('.y', B).style.width = '48%'; $('.n', B).style.width = i > 0 ? '49%' : '0%'; $('.n', B).textContent = i > 0 ? 'NO 49\u00a2' : ''; $('.z', B).style.width = i > 1 ? '3%' : '0%';
-      rows.forEach(function (r, k) { r.style.opacity = i >= k + 2 ? 1 : .18; }); $('.db-lens', st).style.opacity = i > 1 ? 1 : 0;
-    };
-    var play = function () { T.forEach(clearTimeout); T = []; S.forEach(function (_, i) { T.push(setTimeout(function () { show(i); if (i === S.length - 1) btn.hidden = false; }, i * 2700)); }); };
-    btn.addEventListener('click', play); btn.hidden = false;
-    if (!RM) { var once = 0; seen(st, function (on) { if (on && !once) { once = 1; btn.hidden = true; play(); } }, { threshold: .45 }); }
-  }
-
-  /* stop 1: pick a ticket, send the bus */
-  var g1 = $('#game1');
-  if (g1) {
-    var sc = $('.scene', g1), pick = '', out = $('.say', g1), sb = $('[data-bus-set]', g1), P = { y: .48, n: .53 };
-    $$('[data-pick]', g1).forEach(function (b) { b.addEventListener('click', function () {
-      pick = b.dataset.pick; $$('[data-pick]', g1).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); $$('[data-bus]', g1).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-      sc.classList.remove('go', 'late', 'py', 'pn'); sc.classList.add('p' + pick); sb.hidden = false;
-      out.innerHTML = 'You paid <b>' + cents(P[pick], 0) + '</b> for a <b>' + (pick === 'y' ? 'YES' : 'NO') + '</b> ticket. Now send the bus.';
-    }); });
-    $$('[data-bus]', g1).forEach(function (b) { b.addEventListener('click', function () {
-      var late = b.dataset.bus === 'late', win = late === (pick === 'n'); $$('[data-bus]', g1).forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-      sc.classList.remove('go'); void sc.getBoundingClientRect(); sc.classList.toggle('late', late); sc.classList.add('go'); set($('.stamp-t', sc), late ? '7:09, late' : '7:00, on time');
-      out.innerHTML = 'The bus is <b>' + (late ? 'late' : 'on time') + '</b>, so the answer is <b>' + (late ? 'NO' : 'YES') + '</b>. ' + (win ? 'Your ticket pays <b>$1.00</b>. You paid ' + usd(P[pick]) + ', so you are up <b>' + usd(1 - P[pick]) + '</b> before fees.' : 'Your ticket pays <b>$0</b>, and the ' + usd(P[pick]) + ' you paid is gone.');
-    }); });
-  }
-
   /* stop 2: 100 people, and one live question */
   var cr = $('.crowd');
   if (cr) {
@@ -156,29 +115,6 @@
     seen(lv, function (on) { vis = on; if (on) tick(); }); d.addEventListener('visibilitychange', tick);
   }
 
-  /* stop 3: move two prices */
-  var g3 = $('#game3');
-  if (g3) {
-    var a3 = $('#p3y'), b3 = $('#p3n'), paint3 = function () {
-      var y = +a3.value / 100, n = +b3.value / 100, sum = Math.round((y + n) * 100); a3.style.setProperty('--p', a3.value + '%'); b3.style.setProperty('--p', b3.value + '%');
-      set($('.st-y .tk-p', g3), a3.value + '\u00a2'); set($('.st-n .tk-p', g3), b3.value + '\u00a2'); set($('[for=p3y]+output', g3), a3.value + '\u00a2'); set($('[for=p3n]+output', g3), b3.value + '\u00a2');
-      var B = $('.db-bar', g3), D = Math.max(100, sum); $('.y', B).style.width = +a3.value / D * 100 + '%'; $('.n', B).style.width = +b3.value / D * 100 + '%'; $('.z', B).style.width = Math.max(0, 100 - sum) / D * 100 + '%';
-      $('.y', B).textContent = +a3.value > 16 ? 'YES ' + a3.value + '\u00a2' : ''; $('.n', B).textContent = +b3.value > 16 ? 'NO ' + b3.value + '\u00a2' : ''; $('.db-one', B).hidden = sum <= 100; $('.db-one', B).style.left = 1e4 / D + '%';
-      B.setAttribute('aria-label', 'YES ' + a3.value + ' cents plus NO ' + b3.value + ' cents is ' + sum + ' cents. One of them pays 100 cents.');
-      $('.say', g3).innerHTML = 'The pair costs <b>' + sum + '\u00a2</b>. One of the two pays <b>100\u00a2</b>. ' + (sum < 100 ? 'That leaves a <b>' + (100 - sum) + '\u00a2</b> gap before fees.' : sum === 100 ? 'There is no gap here.' : 'You would pay <b>' + (sum - 100) + '\u00a2 more</b> than you get back, so there is nothing to do here but wait.');
-    };
-    [a3, b3].forEach(function (x) { x.addEventListener('input', paint3); }); paint3();
-  }
-
-  /* stop 3: read one minute of the measured gaps */
-  var gp = $('#gaps');
-  if (gp) {
-    var M = JSON.parse(gp.dataset.m), gg = gp.dataset.g.split(',').map(Number), gs = $('svg', gp), hit = $('.hit', gs);
-    var rd = function (e) { var r = gs.getBoundingClientRect(), i = Math.floor(((e.clientX - r.left) / r.width * gg[2] - gg[0]) / gg[1]); if (i < 0 || i >= M.length) return; hit.setAttribute('x', gg[0] + i * gg[1]); hit.classList.add('on');
-      set($('[data-read]', gp), M[i][0] + ': at its best, ' + (M[i][1] > .0005 ? M[i][1].toFixed(2) + '\u00a2 left a pair' : 'short by ' + Math.abs(M[i][1]).toFixed(2) + '\u00a2 a pair')); };
-    gs.addEventListener('pointermove', rd); gs.addEventListener('pointerdown', rd);
-  }
-
   /* stop 4: the fee curve */
   var ch = $('#fees');
   if (ch) {
@@ -190,34 +126,12 @@
     rg.addEventListener('input', function () { at(+rg.value); }); at(48);
   }
 
-  /* what is neural bet: the gate, and the message to copy */
-  var nbs = $('#nbs');
-  if (nbs) $$('[data-auto]').forEach(function (b) { b.addEventListener('click', function () {
-    var off = b.dataset.auto === 'off'; nbs.classList.toggle('off', off); $$('[data-auto]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-    set($('[data-autosay]'), off ? 'The gate is closed. New money stays in your wallet, and only you hold the key. Loans you already made carry on.' : 'The gate is open. Money that reaches your wallet is lent to the company without asking you again.'); }); });
-  $$('[data-copy]').forEach(function (c) { var m = c.dataset.copy && $('#' + c.dataset.copy); if (m) c.addEventListener('click', function () { if (navigator.clipboard) navigator.clipboard.writeText(m.textContent).then(function () { set($('span', c), 'Copied'); setTimeout(function () { set($('span', c), 'Copy The Message'); }, 2200); }); }); });
-
-  /* deposits: crypto or card; the split; the parts of the app */
-  var io = $('#nio');
-  if (io) { var pay = function (k) { io.classList.toggle('card', k === 'k'); $$('[data-pay]', io).forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.pay === k); }); $('div.only-c', io).hidden = k === 'k'; $('div.only-k', io).hidden = k !== 'k'; }; $$('[data-pay]', io).forEach(function (b) { b.addEventListener('click', function () { pay(b.dataset.pay); }); }); }
-  var sp = $('#spl');
-  if (sp) { var gn = $('#gain'), ps = function () { gn.style.setProperty('--p', gn.value + '%'); set($('output', sp), usd(+gn.value)); $$('[data-p]', sp).forEach(function (x) { x.textContent = usd(gn.value * x.dataset.p / 100); }); }; gn.addEventListener('input', ps); ps(); }
-  var ap = $('#app3');
-  if (ap) { var SAY = ['Everything together: what is still in your wallet, and what you have lent. Deposit, Receive and Send are here, and so is the Auto-deposit switch.', 'What you have lent, with the gains added to it, day by day. To ask for money back, tap Withdraw here.', 'Every movement of your own money, with its date, network and status. The trades themselves are in the menu, under Performance.'];
-    $$('[data-tab]', ap).forEach(function (b) { b.addEventListener('click', function () { var k = +b.dataset.tab; $$('[data-tab]', ap).forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); $$('.v', ap).forEach(function (v, i) { v.hidden = i !== k; }); set($('[data-tabsay]', ap), SAY[k]); }); }); }
-  /* the app walkthrough: the shared player (mtg-player.js) opens it in the pop-up phone. A button with data-at starts it there; with data-to the
-     part closes itself where it ends. A slow line or Save-Data gets the light file, and ?t=66 in the address opens it at 1:06. */
+  /* the app walkthrough: the shared player (mtg-player.js) opens it in the pop-up phone. A button with data-at starts it there. A slow line or Save-Data gets the light file, and ?t=66 in the address opens it at 1:06. */
   var T = w.MTGV, pop = $('#pl-pop');
   if (T && pop) {
     var cn = navigator.connection; if (cn && (cn.saveData || /(^|-)2g$|^3g$/.test(cn.effectiveType || ''))) Object.keys(T).forEach(function (k) { T[k].s = T[k].l; });
-    var aim = function (at, to, n, v) { var o = T.now, z = T[v || 'app'], k = function (x) { x = Math.round(x); return Math.floor(x / 60) + ':' + ('0' + x % 60).slice(-2); }; o.p = z.p; o.s = z.s + '#t=' + at + (to ? ',' + to : ''); o.t = z.t + ': ' + n; o.bar = n; o.d = to ? k(to - at) : 'from ' + k(at); };
-    d.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-at]'); if (b) aim(b.dataset.at, b.dataset.to, b.dataset.n, b.dataset.v); }, true);
-    var was = 0;
-    d.addEventListener('timeupdate', function (e) {
-      var v = e.target, m = pop.contains(v) && /#t=[\d.]+,([\d.]+)/.exec(v.getAttribute('src') || ''), z = m ? +m[1] - .06 : 0, now = v.currentTime;
-      if (z && now >= z && was < z && was > z - 2) { was = 0; $('[data-pl-x]', pop).click(); return; }
-      was = now;
-    }, true);
+    var aim = function (at, n, v) { var o = T.now, z = T[v || 'app'], k = function (x) { x = Math.round(x); return Math.floor(x / 60) + ':' + ('0' + x % 60).slice(-2); }; o.p = z.p; o.s = z.s + '#t=' + at; o.t = z.t + ': ' + n; o.bar = n; o.d = 'from ' + k(at); };
+    d.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-at]'); if (b) aim(b.dataset.at, b.dataset.n, b.dataset.v); }, true);
     var tq = /[?&]t=(\d+)/.exec(location.search), sec = $('#watch,#tutorial');
     if (tq && sec) w.addEventListener('load', function () { sec.scrollIntoView(); var b = d.createElement('button'); b.hidden = true; b.dataset.play = 'now'; b.dataset.at = tq[1]; b.dataset.n = 'the part you chose'; if (sec.id === 'tutorial') b.dataset.v = 'tut'; sec.appendChild(b); b.click(); b.remove(); });
   }

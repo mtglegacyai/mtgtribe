@@ -304,7 +304,7 @@
     const A = Moves(vp, D); sc.i(v, A); const an = A.build();
     const ctl = d.createElement('div'); ctl.className = 'ctl'; ctl.innerHTML = `<button type="button" data-p aria-label="Pause the animation">${I('<path class="p1" d="M8 5v14M16 5v14"/><path class="p2" d="M7 4.500l12 7.500-12 7.500z" fill="currentColor" stroke-linejoin="round"/>')}</button>` + (N ? `<button type="button" data-mx aria-label="Full screen">${I('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}</button>` : sc.free ? '' : `<button type="button" data-sp aria-label="Speed: normal">1\u00d7</button><div class="tl" aria-hidden="true">${M.map((m, i) => `<i style="flex:${E[i + 1] - m}"><u></u></i>`).join('')}<s></s></div><span class="tm"></span><button type="button" data-mx aria-label="Full screen">${I('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}</button>`); el.append(ctl);
     const cap = d.createElement('div'); cap.className = 'cap'; if (!N) el.append(cap);
-    const told = N ? tell() : null, hum = el.dataset.sound ? sing() : null;
+    const told = N ? tell() : null;
     const pb = ctl.querySelector('[data-p]'), us = [].slice.call(ctl.querySelectorAll('u')), kn = ctl.querySelector('s'), tm = ctl.querySelector('.tm'), tl = ctl.querySelector('.tl');
     const wide = w.matchMedia('(min-width:1100px)');
     /* a weak phone (under about 34 pictures a second): the canvas gets plain colours, one dot per pixel and every second picture, so the page stays smooth */
@@ -314,9 +314,9 @@
     const draw = skip => { if (!W) return; if (sc.c && !skip) { x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); const s = k * dpr; x.setTransform(s, 0, 0, s, cv.width / 2, parseFloat(v.cy) * dpr); sc.c(x, t, v); } if (sc.k && !chip) sc.k(v, t); else if (sc.k && chip && v.bot) look(v.bot, [[0, 3]], t); if (sc.k && !chip === false && sc.chipk) sc.chipk(v, t);
       let i = 0; while (i < M.length - 1 && t >= M[i + 1]) i++; step(i); const p = (t - M[i]) / (E[i + 1] - M[i]); us.forEach((u, n) => { u.style.transform = `scaleX(${n < i ? 1 : n === i ? p : 0})`; }); const u = li[i] && li[i].querySelector('u'); if (u) u.style.transform = wide.matches ? `scaleY(${p})` : `scaleX(${p})`;
       if (kn && tl) { const s = tl.children[i]; kn.style.transform = `translateX(${s.offsetLeft + s.offsetWidth * p}px)`; } if (tm) txt(tm, mm(t) + ' / ' + mm(D)); if (told) told.words(t); };
-    const loop = n => { if (told && told.loop) return told.loop(n); raf = requestAnimationFrame(loop); const e = Math.min(.1, (n - last) / 1000); last = n; pace += (e - pace) * .06; seen++; if (!lite && sc.c && seen > 40 && pace > .029) { lite = 1; size(); } const c = an.length ? an[0].currentTime / 1000 : t + e * rate; t = Math.min(D, c); if (t >= D - .02) { hold += e; if (hold > 1.8) { hold = 0; seek(0); go(); if (hum) hum.turn(); } } draw(lite && seen % 2); };
+    const loop = n => { if (told && told.loop) return told.loop(n); raf = requestAnimationFrame(loop); const e = Math.min(.1, (n - last) / 1000); last = n; pace += (e - pace) * .06; seen++; if (!lite && sc.c && seen > 40 && pace > .029) { lite = 1; size(); } const c = an.length ? an[0].currentTime / 1000 : t + e * rate; t = Math.min(D, c); if (t >= D - .02) { hold += e; if (hold > 1.8) { hold = 0; seek(0); go(); } } draw(lite && seen % 2); };
     const seek = s => { t = cl(s, 0, D); hold = 0; an.forEach(a => { a.currentTime = t * 1000; }); draw(); };
-    const go = () => { if (told) return told.go(); const on = user && vis && !d.hidden && !RM; v.on = on; el.classList.toggle('off', !on); pb.setAttribute('aria-label', on ? 'Pause the animation' : 'Play the animation'); if (on) { an.forEach(a => { a.playbackRate = rate; if (t < D) a.play(); }); if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } } else { an.forEach(a => a.pause()); cancelAnimationFrame(raf); raf = 0; } if (hum) hum.go(); };
+    const go = () => { if (told) return told.go(); const on = user && vis && !d.hidden && !RM; v.on = on; el.classList.toggle('off', !on); pb.setAttribute('aria-label', on ? 'Pause the animation' : 'Play the animation'); if (on) { an.forEach(a => { a.playbackRate = rate; if (t < D) a.play(); }); if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } } else { an.forEach(a => a.pause()); cancelAnimationFrame(raf); raf = 0; } };
     const unchip = () => { if (!chip) return; chip.off(); chip = null; v.note = ''; cb.forEach(b => b.setAttribute('aria-pressed', 'false')); if (say) { say.hidden = true; if (li[cur]) li[cur].querySelector('p').hidden = false; } cur = -1; };
     v.seek = seek; const cb = []; let say = null;
     v.say = s => { v.note = s; if (el.dataset.say) { say = d.getElementById(el.dataset.say); if (say) { say.textContent = s; say.hidden = false; } } cap.innerHTML = s; };
@@ -329,24 +329,6 @@
     new ResizeObserver(size).observe(el); new IntersectionObserver(z => { vis = z[z.length - 1].isIntersecting; go(); }, { threshold: .15 }).observe(el); d.addEventListener('visibilitychange', go);
     if (sc.free && w.matchMedia('(hover:hover)').matches && !RM) { const g = v.q('.grp'); el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); g.style.transform = `translate(-50%,-50%) rotateY(${((e.clientX - r.left) / r.width - .5) * 14}deg) rotateX(${-((e.clientY - r.top) / r.height - .5) * 10}deg)`; }); g.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1)'; }
     size(); seek(N ? told.cover : RM ? E[1] - .15 : sc.free ? .6 : .001); if (told) told.start(); go(); el.classList.add('up'); w.NBSTAGE = w.NBSTAGE || []; w.NBSTAGE.push({ el, seek, D, M, pause() { user = false; go(); } });
-
-    /* ---- the home scene's own soft sound (MTG, 27 Dec 2026): one recording as long as one turn of the scene (../audio/, made by tools/neuralbet-voice/sound.py), started again with every turn, so a coin always lands
-       on the price that changes. It begins by itself where the browser allows that, otherwise with the visitor's first tap; the button switches it off and the browser remembers */
-    function sing() {
-      const KEY = 'nb-sound', b = d.createElement('button'), AC = w.AudioContext || w.webkitAudioContext; let want = true, ctx = null, buf = null, cur = null, busy = false; try { want = localStorage.getItem(KEY) !== 'off'; } catch (e) {} if (!AC) return null;
-      b.type = 'button'; b.className = 'snd hums'; el.append(b);
-      const live = () => !!(want && ctx && ctx.state === 'running' && buf), face = () => { const on = live() || busy; b.innerHTML = I('<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/>' + (on ? '<path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>' : '<path d="M16 9.500l5 5M21 9.500l-5 5"/>')) + (on ? '' : '<span>Sound</span>'); b.classList.toggle('wt', !on && want); b.setAttribute('aria-label', on ? 'Turn the sound off' : 'Turn the sound on'); b.setAttribute('aria-pressed', on); };
-      const quiet = s => { if (!cur) return; const c = cur, n = ctx.currentTime; cur = null; c.g.gain.cancelScheduledValues(n); c.g.gain.setValueAtTime(c.g.gain.value, n); c.g.gain.linearRampToValueAtTime(0, n + s); c.s.stop(n + s + .05); };
-      const play = (at, s) => { quiet(s); if (at > buf.duration - .8) return; const n = ctx.currentTime, c = { s: ctx.createBufferSource(), g: ctx.createGain() }; c.s.buffer = buf; c.g.gain.setValueAtTime(0, n); c.g.gain.linearRampToValueAtTime(1, n + s); c.s.connect(c.g); c.g.connect(ctx.destination); c.s.start(n, at); cur = c; };
-      const me = {
-        go() { const on = live() && vis && !d.hidden && (v.on || RM); if (on && !cur) play(RM ? 0 : t + hold, .7); else if (!on && cur) quiet(.35); },
-        turn() { if (live() && cur) play(0, .5); },
-        wake() { if (!want || live() || busy) return; busy = true; if (!ctx) ctx = new AC(); const r = ctx.resume ? ctx.resume() : 0; Promise.race([Promise.resolve(r), new Promise(k => setTimeout(k, 600))]).then(() => { if (ctx.state !== 'running') throw 0; return buf || fetch(el.dataset.sound).then(q => q.arrayBuffer()).then(q => new Promise((k, x) => ctx.decodeAudioData(q, k, x))); }).then(q => { buf = q; busy = false; ['pointerup', 'keydown'].forEach(k => d.removeEventListener(k, first)); face(); me.go(); }).catch(() => { busy = false; face(); }); face(); }
-      };
-      const first = e => { if (e.target.closest && e.target.closest('a,.snd')) return; me.wake(); };
-      b.addEventListener('click', () => { if (live()) { want = false; quiet(.3); } else want = true; try { localStorage.setItem(KEY, want ? 'on' : 'off'); } catch (e) {} if (want) { user = true; go(); me.wake(); me.go(); } face(); });
-      face(); if (want) { ['pointerup', 'keydown'].forEach(k => d.addEventListener(k, first)); if (d.referrer.indexOf(location.origin) === 0) setTimeout(me.wake, 700); } w.NBHUM = { me, state: () => ({ live: live(), ctx: ctx && ctx.state, playing: !!cur }) }; return me;
-    }
 
     /* ---- a scene that is told: the recording is the clock, the words are the subtitles in their own band under the picture, and nothing else lies on it */
     function tell() {

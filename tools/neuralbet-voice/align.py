@@ -19,6 +19,10 @@ for c in J['cues'] + [c for v in J.get('x', {}).values() for c in v]:
         a = max(q for q in K if q <= k); b = min([q for q in K if q > k] or [None], key=lambda q: q or 0) if [q for q in K if q > k] else None
         if b is None: new.append(fix[a] + (t - old[a]) * min(1, (c['b'] - fix[a]) / max(.01, c['b'] - old[a])))
         else: new.append(fix[a] + (t - old[a]) * (fix[b] - fix[a]) / max(.01, old[b] - old[a]))
+    for k in range(1, len(new)):                                                                    # after a comma or a colon, and at YES and NO, the word starts where the breath before it ends
+        if ws[k - 1][1][-1] in ',:.' or ws[k][1] in ('YES', 'NO'):
+            q = np.arange(max(new[k] - .32, new[k - 1] + .1), min(new[k] + .22, c['b'] - .1), .01); e = np.array([20 * np.log10(np.sqrt(np.mean(x[int(v * sr):int(v * sr) + int(.02 * sr)] ** 2)) + 1e-5) for v in q])
+            if len(e) > 8 and e.max() - e.min() > 12: j = int(np.argmin(e)); up = [i for i in range(j, len(e)) if e[i] > e[j] + 10]; new[k] = q[up[0]] if up else new[k]
     for k in range(1, len(new)): new[k] = max(new[k], new[k - 1] + .06)
     moved = max(moved, max(abs(a - b) for a, b in zip(old, new))); c['w'] = [[round(t, 2), w] for t, (_, w) in zip(new, ws)]
 json.dump(J, open(f + '.json', 'w'), ensure_ascii=False); print('aligned; largest correction', round(moved, 2), 's')

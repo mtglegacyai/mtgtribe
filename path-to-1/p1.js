@@ -39,7 +39,7 @@ const PICKS = [
  { id: 'spark-2', sym: 'SPK', name: 'Spark', pin: 3, tag: 'Big lending and savings platform in the Sky family, the makers of the DAI dollar coin (launched Jun 2025)', cap: 'max',
    warn: 'Real business with buybacks and burns, but only about a third of the max supply is circulating.',
    snap: { p: 0.0130, circ: 3.586e9, sup: 10e9, ath: 0.1845, atl: 0.01032, rank: 394 },
-   lift: ['Billions of dollars are deposited with it, earning about $172 million a year in fees', 'Part of its revenue buys back SPK, and a vote has proposed burning about 204 million coins', 'Listed on Binance, Coinbase, OKX and Bybit'],
+   lift: ['Billions of dollars are deposited with it, earning about $172 million a year in fees', 'Part of its revenue buys back SPK, and 203.8 million SPK were burned on 25 Dec 2026', 'Listed on Binance, Coinbase, OKX and Bybit'],
    hold: ['Only about 36% of the max supply is circulating, and farming rewards and team unlocks keep adding more', 'At $1 its FDV would be $10 billion', 'Deposits fell about 42% in the month to mid December 2026'],
    cg: 'https://www.coingecko.com/en/coins/spark' },
  { id: 'sign-global', sym: 'SIGN', name: 'Sign', pin: 10, tag: 'Digital ID and signing tools used by governments, backed by Sequoia and YZi Labs (launched Apr 2025)', cap: 'max',
@@ -181,7 +181,7 @@ function coin(c) {
   return { ...c, cap, t, p: c.snap.p, vol: null, circ, tot: t && t.total_supply, sup, mc: c.snap.mc || (circ ? c.snap.p * circ : null), rank: c.snap.rank, ath: c.snap.ath || (t && t.ath), atl: c.snap.atl || (t && t.atl), athD: t && t.ath_date, atlD: t && t.atl_date, live: false };
  }
  const sup = t ? (t.max_supply || l.total_supply || t.total_supply) : (l.max_supply || l.total_supply || c.snap.sup);
- return { ...c, cap, t, tot: l.total_supply || (t && t.total_supply), p: l.current_price, vol: l.total_volume, volT: l.last_updated, circ: l.circulating_supply || c.snap.circ || (t && t.circulating_supply), sup, mc: l.market_cap || null, rank: l.market_cap_rank, ath: l.ath || c.snap.ath, atl: l.atl || c.snap.atl, athD: l.ath_date, atlD: l.atl_date, img: l.image,
+ return { ...c, cap, t, tot: (t && t.total_supply_source && t.total_supply) || l.total_supply || (t && t.total_supply), p: l.current_price, vol: l.total_volume, volT: l.last_updated, circ: l.circulating_supply || c.snap.circ || (t && t.circulating_supply), sup, mc: l.market_cap || null, rank: l.market_cap_rank, ath: l.ath || c.snap.ath, atl: l.atl || c.snap.atl, athD: l.ath_date, atlD: l.atl_date, img: l.image,
   d24: l.price_change_percentage_24h_in_currency, d7: l.price_change_percentage_7d_in_currency, spark: l.sparkline_in_7d && l.sparkline_in_7d.price, live: true };
 }
 function logo(c, cls) { return c.img ? `<img class="${cls || ''}" src="${esc(c.img)}" alt="" loading="lazy" width="44" height="44">` : `<span class="${cls || ''}" style="display:grid;place-items:center;border-radius:50%;background:#2a2014;color:#ffd98e;font-weight:800;width:28px;height:28px;flex:none">${esc(c.sym[0])}</span>`; }
@@ -347,7 +347,7 @@ if ('IntersectionObserver' in window) {
  document.querySelectorAll('main > section').forEach((s) => io.observe(s));
 }
 
-fetch('/path-to-1/tokenomics.json?v=9', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
+fetch('/path-to-1/tokenomics.json?v=10', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
  if (j && j.coins) { j.coins.forEach((x) => { TOK[x.sym] = x; }); TOKD = j.updated || ''; render(); }
 }).catch(() => { /* page works without the tokenomics file */ });
 render();

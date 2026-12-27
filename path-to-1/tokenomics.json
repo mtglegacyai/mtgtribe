@@ -1,6 +1,6 @@
 {
  "page": "https://mtgtribe.com/path-to-1/",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "about": "Stored tokenomics for every coin on the Path to $1 Radar, both the picks and the Ruled out list. Prices on the page are live from CoinGecko; the values here change only when MTG approves an update. max_supply null means no max supply (unlimited supply). Prices in USD.",
  "fields_to_watch": [
   "ath",
@@ -89,18 +89,18 @@
    "coingecko_id": "spark-2",
    "list": "pick",
    "max_supply": 10000000000,
-   "total_supply": 10000000000,
+   "total_supply": 9787799442,
    "circulating_supply": 3628000000,
-   "supply_as_of": "2026-12-19",
+   "supply_as_of": "2026-12-27",
    "tge": "2025-06-17",
-   "inflation": "None: 10 billion minted at genesis, new emissions disabled. Sky farming pays pre-minted SPK over 10 years",
+   "inflation": "None planned: 10 billion minted at genesis. Any new SPK would need a Spark DAO vote. Sky farming pays pre-minted SPK over 10 years",
    "buyback": {
     "status": "yes",
     "note": "Revenue funded buybacks since Feb 2026, over 100 million SPK by Aug 2026. 70% goes to stSPK stakers"
    },
    "burn": {
     "status": "yes",
-    "note": "30% of monthly buybacks burned (SAEP 27, Dec 2026). A one-off burn of about 204 million SPK was also voted"
+    "note": "203.8 million SPK burned on 25 Dec 2026, so total supply is now about 9.79 billion (Etherscan). 30% of monthly buybacks are also burned (SAEP 27)"
    },
    "vesting": "Team: 25% at the 12 month cliff (Jun 2026), the rest streams about 5.75 million a week until about Jun 2029",
    "next_unlock": null,
@@ -109,12 +109,14 @@
    "ath_date": "2025-07-23",
    "atl": 0.01032,
    "atl_date": "2026-12-05",
-   "checked": "2026-12-19",
+   "checked": "2026-12-27",
    "sources": [
     "https://www.coingecko.com/en/coins/spark",
-    "https://docs.spark.finance/governance/spk-token",
-    "https://defillama.com/unlocks/spark"
-   ]
+    "https://etherscan.io/token/0xc20059e0317DE91738d13af027DfC4a50781b066",
+    "https://phemex.com/news/article/spark-burns-2038m-spk-tokens-cutting-supply-by-2-in-onetime-treasury-cleanup-107713",
+    "https://blockworks.com/token-transparency/filing/spark"
+   ],
+   "total_supply_source": "etherscan"
   },
   {
    "sym": "WAL",
@@ -1095,8 +1097,8 @@
    "list": "ruled_out",
    "max_supply": 10000000000,
    "total_supply": 10000000000,
-   "circulating_supply": 4489000000,
-   "supply_as_of": "2026-12-19",
+   "circulating_supply": 4989000000,
+   "supply_as_of": "2026-12-26",
    "tge": "2025-06-26",
    "inflation": "None: fixed 10 billion max supply. New supply comes only from unlocks",
    "buyback": {
@@ -1109,20 +1111,21 @@
    },
    "vesting": "Team unlocks delayed 6 months, backers 3 months (Jun 2026). Monthly unlocks into 2029",
    "next_unlock": {
-    "date": "2026-12-26",
+    "date": "2027-01-26",
     "amount": 156660000,
-    "pct_circ": 3.5,
-    "who": "Ecosystem, early backers, community, core team"
+    "pct_circ": 3.1,
+    "who": "Ecosystem development, early backers, community incentives, core team (Tokenomist, about 2.92% of released supply)"
    },
    "ath": 0.1605,
    "ath_date": "2025-07-23",
    "atl": 0.00326,
    "atl_date": "2026-12-05",
-   "checked": "2026-12-19",
+   "checked": "2026-12-27",
    "sources": [
     "https://www.coingecko.com/en/coins/sahara-ai",
-    "https://tokenomist.ai/sahara-ai",
-    "https://docs.saharaai.com/tokenomics"
+    "https://tokenomist.ai/sahara-ai/unlock-events",
+    "https://docs.saharaai.com/tokenomics",
+    "https://defillama.com/unlocks/sahara-ai"
    ]
   },
   {

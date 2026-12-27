@@ -28,7 +28,10 @@
 
   /* Up and Down also step aside while the hero, the moving picture with its steps, the simulator or the chat with MTG fills the screen */
   var aside = []; function stepAside(e, o) { aside.push(e); seen(e, function (on) { e._on = on; d.documentElement.classList.toggle('ud-off', aside.some(function (x) { return x._on; })); }, o); }
-  $$('.hm0 .acts,.tv .stg,.tv .rc,.tv .nv,.smx,.wac,.fv').forEach(function (e) { stepAside(e, { rootMargin: '-20% 0px -20% 0px' }); });
+  $$('.hm0 .acts,.tv .stg,.flm,.tv .rc,.tv .nv,.smx,.wac,.fv').forEach(function (e) { stepAside(e, { rootMargin: '-20% 0px -20% 0px' }); });
+
+  /* the voice has finished: the button to the next page lights up */
+  d.addEventListener('told', function () { var n = $('.nv'); if (n) { n.classList.remove('go'); void n.offsetWidth; n.classList.add('go'); } });
 
   /* progress: a stop counts once you reach its end */
   var KEY = 'nb-pages', ORDER = (d.body.dataset.order || '').split(' '), here = d.body.dataset.stop, done = store.get(KEY, []);
@@ -37,8 +40,10 @@
   seen($('.next'), function (on) { d.documentElement.classList.toggle('ud-end', on); }, { rootMargin: -Math.max(0, w.innerHeight - 190) + 'px 0px -60px 0px' });
   /* the list beside the page, and the home page: what was visited, and how far along */
   var cnt = done.filter(function (s) { return ORDER.indexOf(s) > -1; }).length;
-  $$('.side li[data-s]').forEach(function (li) { if (done.indexOf(li.dataset.s) > -1) { li.classList.add('seen'); $('a', li).insertAdjacentHTML('beforeend', '<span class="sr">, visited</span>'); } });
-  $$('[data-done]').forEach(function (e) { e.textContent = cnt + ' / ' + ORDER.length; }); $$('.pb i').forEach(function (e) { e.style.setProperty('--v', cnt / ORDER.length); });
+  /* a tick stands at a page you have visited; on a page of the guide only at those before it, so the ticks and the number beside "Your progress" (written by build.py) say the same */
+  var hi = here ? ORDER.indexOf(here) : ORDER.length;
+  $$('.side li[data-s]').forEach(function (li) { if (done.indexOf(li.dataset.s) > -1 && ORDER.indexOf(li.dataset.s) < hi) { li.classList.add('seen'); $('a', li).insertAdjacentHTML('beforeend', '<span class="sr">, visited</span>'); } });
+  $$('[data-done]').forEach(function (e) { e.textContent = cnt + ' / ' + ORDER.length; }); if (!here) $$('.pb i').forEach(function (e) { e.style.setProperty('--v', cnt / ORDER.length); });
   var now = $('.side [aria-current]'), sd = $('.side .slst'); if (now && sd.scrollHeight > sd.clientHeight) sd.scrollTop = now.offsetTop - sd.clientHeight / 2;
   var grid = $('#tiles');                                                             // the dashboard: what was visited, and which page comes next. Its bright button always starts at page 1
   if (grid) {

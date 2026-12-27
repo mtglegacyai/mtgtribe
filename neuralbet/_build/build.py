@@ -7,7 +7,7 @@ Rules: an independent guide, never dressed up as Neural Bet's own site; no refer
 number has a source and a date; both exchanges' fees are always counted; no dashes; calm words (inform, never frighten: topics.py). The facelift of 27 Dec 2026 (MTG's 31 minute
 recording) set the frame: the top bar holds the name, Menu in the middle and WhatsApp at the right, on every screen; the landing page is the picture, one Dashboard button and the WhatsApp card; the footer
 starts at the disclaimer; a page has Previous and Next, and no other button to the next page. The moving scenes: src/stage.js; the words beside them: topics.py; src/people.svg is the 100 people of the price page. One film is not ours, Neural Bet's own app walkthrough, shown at MTG's request (27 Dec 2026): VID in neural.py. Styles and
-scripts are written in src/ and squeezed into ../nb.css, ../nb.js, ../stage.js: change them in src/ only. The measured gaps come from watch.json (watch.py reads the recording). Facts were checked on ASOF: check them again before changing it."""
+scripts are written in src/ and squeezed into ../nb.css, ../nb.js, ../stage.js, ../film.js: change them in src/ only. The measured gaps come from watch.json (watch.py reads the recording). Facts were checked on ASOF: check them again before changing it."""
 import math, hashlib, html, json, os, re, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 import neural as N, dash as D, talk as TK, topics as T
@@ -28,7 +28,7 @@ def squeeze(f):
         if not os.path.isfile(k): open(k, 'w').write(subprocess.run(['npx', '-y', 'terser@5', SRCD + f, '-c', '-m'], capture_output=True, text=True, check=True, timeout=240).stdout.strip())
         t = open(k).read(); assert len(t) > 1000
     open(os.path.join(OUT, f), 'w', encoding='utf-8').write(t)
-for f in ('nb.css', 'nb.js', 'stage.js'): squeeze(f)
+for f in ('nb.css', 'nb.js', 'stage.js', 'film.js'): squeeze(f)
 FACE = f'<span class="fcb"><img class="fcw" src="/parity/img/mtg-face-192.webp" width="72" height="72" alt="MTG" loading="lazy">{D.WA}</span>'
 V = lambda f: hashlib.md5(open(os.path.join(OUT, f), 'rb').read()).hexdigest()[:8]
 
@@ -172,10 +172,12 @@ TOPB = '<button type="button" class="mbtn" data-menu aria-haspopup="dialog"><i a
 def menu(cur, wa): return D.menu(U, ORDER, LINES, sum(MIN.values()), cur, wa)
 SVGT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7"/></svg>'
 def side(cur):
-    """The list beside every page on a wide screen: progress first, then the 14 pages in their three groups."""
+    """The list beside every page on a wide screen: progress first, then the 14 pages in their three groups. The number is the page you are on (MTG, 27 Dec 2026: "Why does it say your
+    progress 14 of 14 when I'm on page one?"), and a tick stands only at a visited page before it (nb.js); beside the simulator, which is no page of the 14, it counts the pages visited."""
+    at = ORDER.index(cur) + 1 if cur in ORDER else 0
     li = lambda k, no, t: f'<li data-s="{k}"><a href="{U[k]}"{" aria-current=page" if k == cur else ""}><i>{no}</i>{t}{SVGT}</a></li>'
     g = ''.join(f'<h2>{t}</h2><ul>{"".join(li(k, ORDER.index(k) + 1, SHORT[k]) for k in ks)}</ul>' for t, ks in N.GROUPS)
-    return f'<aside class="side" aria-label="Every page"><p class="pg"><span>Your progress</span><b data-done>0 / {len(STOPS)}</b></p><div class="pb"><i></i></div><div class="slst">{g}<h2>Tools</h2><ul><li><a href="{U["sim"]}"{" aria-current=page" if cur == "sim" else ""}><i>+</i>Simulator</a></li><li><a href="{U["ans"]}"{" aria-current=page" if cur == "ans" else ""}><i>?</i>Quick Answers</a></li><li><a href="{U["guide"]}"><i>=</i>Dashboard</a></li></ul></div></aside>'
+    return f'<aside class="side" aria-label="Every page"><p class="pg"><span>Your progress</span><b{"" if at else " data-done"}>{at} / {len(STOPS)}</b></p><div class="pb"><i style="--v:{at / len(STOPS):.4f}"></i></div><div class="slst">{g}<h2>Tools</h2><ul><li><a href="{U["sim"]}"{" aria-current=page" if cur == "sim" else ""}><i>+</i>Simulator</a></li><li><a href="{U["ans"]}"{" aria-current=page" if cur == "ans" else ""}><i>?</i>Quick Answers</a></li><li><a href="{U["guide"]}"><i>=</i>Dashboard</a></li></ul></div></aside>'
 FOOT = f'''<footer class="foot"><div><a class="fd" href="/disclaimer/">Disclaimer</a><p>An independent guide, not Neural Bet\u2019s website. MTG has an affiliate account with Neural Bet. There is no referral link here.</p><p>For learning, not financial advice. You can lose the money you put in. Last updated {UPD}.</p><p class="sig">MTG \U0001F451 | Your Digital Architect</p></div></footer>'''   # only from the disclaimer down (MTG, 27 Dec 2026)
 
 # ---- the app walkthrough: which file each page plays, the pop-up phone, and what search engines are told about it
@@ -201,18 +203,37 @@ VOBJ = [vobj(N.VID, 'app', '#video', N.MOMENTS, {'@type': 'Organization', 'name'
 VTUT = [vobj(N.TUT, 'io', '#video', N.TUTM, {'@type': 'Person', 'name': 'MTG', 'url': SITE + '/'})]
 
 segs = lambda i: ''.join('<i class="' + ('on' if j < i else 'now' if j == i else '') + '"></i>' for j in range(len(STOPS)))
+FILMED = {'what': 'what-is-neural-bet'}                                               # pages with a film of their own (MTG, 27 Dec 2026; src/film.js, tools/neuralbet-film/README.md); the other pages follow when he likes page 1
 SCN = open(SRCD + 'stage.js', encoding='utf-8').read(); GROUP = {k: t for t, ks in N.GROUPS for k in ks}; PARTS_IN = {}
 for k in T.TOPIC:                                                                    # a scene and its steps: the same number, or the build stops
+    if k in FILMED: continue
     x = 'rain' if k == 'b_what' else k; m = re.search(r'\n  S\.' + x + r' = \{[^\n]*?\bm: \[([^\]]+)\]', SCN) or re.search(r'\n  S\.' + x + r' = \{.*?\bm: \[([^\]]+)\]', SCN, re.S)
     PARTS_IN[k] = len(m[1].split(',')); assert PARTS_IN[k] == len(T.TOPIC[k][2]), (k, m[1], len(T.TOPIC[k][2]))
 FILL = dict(rec=U['legit'] + '#records', terms_u=U['terms'], days=N.NB['days'], up=N.NB['up'], dn=N.NB['days'] - N.NB['up'], lo=min(v for _, v in N.MONTHS), hi=max(v for _, v in N.MONTHS), read=N.NB['read'], terms=N.NB['terms'])
 def fill(t): return re.sub(r'\{(\w+)\}', lambda m: str(FILL[m[1]]), t)
+TOLD = {}; MB = '/neuralbet/media/' if os.environ.get('NB_LOCAL') else _M               # voice/<page>.json has her words and their times, voice/<page>.film.json the film's files (written by tools/neuralbet-film/encode.py), ../audio/ her voice alone. NB_LOCAL=1: films from this folder, for local checks only
+for k, name in FILMED.items():
+    J = json.load(open(f'{HERE}/voice/{k}.json')); u = f'{BASE}audio/{name}.mp3'; TOLD[k] = dict(J, u=u, v=hashlib.md5(open(os.path.join(OUT, 'audio', name + '.mp3'), 'rb').read()).hexdigest()[:8], said=' '.join(c['show'] for c in J['cues']), film=json.load(open(f'{HERE}/voice/{k}.film.json')))
+    flat = lambda t: re.sub(r'[^a-z0-9$\u00a2.]+', ' ', re.sub('<[^>]+>', '', t).lower().replace('\u2019', '')).replace('. ', ' ').strip('. ')
+    for t in [T.TOPIC[k][1], T.TOPIC[k][3]] + [y for x in T.TOPIC[k][2] for y in x]:    # every word that used to stand beside the picture is spoken: the build stops when one is missing
+        gone = [w for w in flat(t).split() if w not in flat(TOLD[k]['said']).split()]; assert not gone, (k, gone, t)
+mmss = lambda x: f'{round(x) // 60}:{round(x) % 60:02d}'
+def told(k):
+    '''The page's film: no words beside it, they are spoken and run as subtitles. The words stay in the page for screen readers and search engines, and show when there is no JavaScript.'''
+    h, lead, steps, note = T.TOPIC[k]; X = TOLD[k]; F = X['film']; c = lambda L: [dict(a=q['a'], b=q['b'], w=q['w']) for q in L]
+    data = json.dumps(dict(end=X['end'], voice=f'{X["u"]}?v={X["v"]}', base=MB, f={a: {z: b[z] for z in ('hd', 'lite', 'cover', 's')} for a, b in F.items()}, cues=c(X['cues']), x={a: c(b) for a, b in X['x'].items()}), ensure_ascii=False, separators=(',', ':'))
+    name = re.sub('<[^>]+>', '', h); W, L = F['wide'], F['tall']
+    return (h, '', f'''<div class="flm cov" role="group" aria-label="{esc(name)} A film, told by a voice, with subtitles."><div class="fs"><picture><source media="(max-width:699px) and (orientation:portrait)" srcset="{BASE}img/{L['poster']}" width="{L['w']}" height="{L['h']}"><img src="{BASE}img/{W['poster']}" width="{W['w']}" height="{W['h']}" alt="" fetchpriority="high"></picture><video class="lp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><video class="flv" playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button type="button" class="xpl" aria-label="Watch It Explained, {mmss(X['end'])}, with sound"><span class="orb"><u></u><u></u><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 5l11.500 7-11.500 7z"/></svg></span><span class="xlb"><span class="wv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>Watch It Explained</b><small>{mmss(X['end'])}</small></span></button><div class="fct"></div></div><div class="bd"><p class="sub" aria-hidden="true"></p><div class="fin" hidden></div></div></div><script>window.NBV={data}</script>''',
+            f'<div class="sr said"><p>{fill(lead)}</p><ol>{"".join(f"<li><b>{fill(a)}.</b> {fill(b)}</li>" for a, b in steps)}</ol><p>{fill(note)}</p></div>{N.vrow(k)}')
+def fobj(k, h1):
+    '''The film in the page's search data.'''
+    X = TOLD[k]; F = X['film']; return {'@type': 'VideoObject', '@id': SITE + U[k] + '#film', 'name': X['title'], 'description': X['desc'], 'thumbnailUrl': [f'{SITE}{BASE}img/{FILMED[k]}-explained-cover-1280.jpg'], 'uploadDate': X['up'], 'duration': 'PT{}M{}S'.format(*divmod(round(X["end"]), 60)), 'contentUrl': _M + F['wide']['hd'], 'url': SITE + U[k], 'inLanguage': 'en', 'isFamilyFriendly': True, 'creator': {'@type': 'Person', 'name': 'MTG', 'url': SITE + '/'}, 'transcript': X['said']}
 def stage(k):
     """The moving scene with its steps beside it. Without JavaScript the steps are a plain list; `on` marks the one that is open."""
     h, lead, steps, note = T.TOPIC[k]; li = ''.join(f'<li{" class=on" if i == 0 else ""}><button type="button"><i>{i+1}</i><b>{fill(a)}</b><u></u></button><p>{fill(b)}</p></li>' for i, (a, b) in enumerate(steps))
     return (h, fill(lead), f'<div class="stg" data-scene="{"rain" if k == "b_what" else k}" data-steps="st" data-say="stsay" role="group" aria-label="{esc(re.sub("<[^>]+>", "", h))} A moving picture in {len(steps)} parts, explained in the list."></div>',
             f'<div class="rc"><ol class="stp" id="st" style="--n:{len(steps)}">{li}</ol><p class="stsay" id="stsay" hidden></p>{f"<p class=note>{fill(note)}</p>" if note else ""}{N.vrow(k)}</div>')
-SENT = {}
+SENT = {}; SAIDCSS = '.said{position:static!important;width:auto;height:auto;clip-path:none;white-space:normal}'
 def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home', src=(), bare=False, note=None, more=(), head=''):
     assert len(title) <= 60, (len(title), title); assert len(desc) <= 160, (len(desc), url)
     wa = TK.link(key, h1, url); talk = TK.card(key, wa, FACE)
@@ -222,11 +243,11 @@ def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home'
         pu, pn = (U[ORDER[i-1]], SHORT[ORDER[i-1]]) if i else (U['guide'], 'Dashboard'); nu, nn = (U[ORDER[i+1]], SHORT[ORDER[i+1]]) if i < LAST else (U['sim'], 'The Simulator')
         L = f'<a class="pa" href="{pu}" rel="prev" aria-label="Back to: {pn}">{chev(LP)}</a>'; R = f'<a class="pa" href="{nu}" rel="next" aria-label="Next: {nn}">{chev(RP)}</a>'
         bar = lambda name: f'<nav class="pgn" aria-label="{name}">{L}<a class="pm" href="{U["guide"]}"><span><span class="gn">{GROUP[key]}</span><span class="ct" aria-label="Page {i+1} of {len(STOPS)}">{i+1} / {len(STOPS)}</span></span><span class="seg" aria-hidden="true">{segs(i)}</span></a>{R}</nav>'   # at the top and again at the bottom of every page (MTG, 26 Dec 2026)
-        hh, lead, st, rc = stage(key)
+        hh, lead, st, rc = told(key) if key in TOLD else stage(key)
         prev = f'<a href="{pu}">{chev(LP)}<span>{pn}</span></a>' if i else ''            # page 1 has one button, in the middle; every other page has two, side by side (MTG, 27 Dec 2026)
         nv = f'<nav class="nv{"" if i else " solo"}" aria-label="Previous and next page"><p>{N.NEXT[key]}</p>{prev}<a class="gx" href="{nu}"><span>{nn}</span>{chev(RP)}</a></nav>'
         ab = N.above(key); srcs = so() if key in ('terms', 'nums', 'legit', 'results') else ''
-        body = f'<div class="shell">{side(key)}<div class="mn"><section class="tv">{bar("Pages")}<h1>{hh}</h1><p class="lead">{lead}</p>{st}{rc}{nv}</section>{f"<div class=dtw>{ab}{srcs}</div>" if ab or srcs else ""}{talk}<section class="next">{bar("Pages, at the end")}</section></div></div>'
+        body = f'<div class="shell">{side(key)}<div class="mn"><section class="tv{" told" if key in TOLD else ""}">{bar("Pages")}<h1>{hh}</h1>{f"<p class=lead>{lead}</p>" if lead else ""}{st}{rc}{nv}</section>{f"<div class=dtw>{ab}{srcs}</div>" if ab or srcs else ""}{talk}<section class="next">{bar("Pages, at the end")}</section></div></div>'
     else:                                                                            # its card comes right before the last buttons, or closes the page
         a, z, c = body.rpartition('<section class="next">'); body = a + talk + z + c if z else body + f'<div class="wrap">{talk}</div>'
     if not stop and not bare:
@@ -235,6 +256,7 @@ def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home'
     graph = [dict(ld, **{'@id': SITE + url + '#page', 'url': SITE + url, 'name': title, 'description': desc, 'inLanguage': 'en-ZA', 'dateModified': ISO, 'datePublished': '2026-12-26', 'image': O, 'isAccessibleForFree': True, 'author': {'@type': 'Person', 'name': 'MTG', 'url': SITE + '/'}, 'publisher': {'@type': 'Organization', 'name': 'MTG TRIBE', 'url': SITE + '/', 'logo': SITE + '/assets/icon-512.png'}}),
              {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': j + 1, 'name': n, 'item': u} for j, (n, u) in enumerate(crumbs)]}]
     graph += more
+    if key in TOLD: graph.append(fobj(key, h1))
     if url == U['ans']: graph[0]['mainEntity'] = [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub(r'\s+', ' ', re.sub('<[^>]+>', ' ', a + ' ' + m)).strip()}} for q, a, _, _, m in faqs()]; graph.append({'@type': 'DefinedTermSet', 'name': 'Neural Bet words in plain English', 'hasDefinedTerm': [{'@type': 'DefinedTerm', 'name': a, 'description': b} for a, b in GLOSS]})
     vid = 'data-play="' in body; mov = 'data-scene="' in body or 'data-nbg' in body; res = 'data-scene="results"' in body
     H = f'''<!DOCTYPE html>
@@ -248,12 +270,12 @@ def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home'
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{O}">
 <meta name="theme-color" content="#050a1a"><link rel="icon" href="/assets/favicon-32.png?v=2" sizes="32x32"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
 <link rel="preload" href="{BASE}fonts/sora.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{BASE}fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.className="js"</script><noscript><style>.stg{{display:none!important}}</style></noscript><link rel="stylesheet" href="{BASE}nb.css?v={V('nb.css')}">{PCSS if vid else ''}</head>
+<script>document.documentElement.className="js"</script><noscript><style>.stg,.flm{{display:none!important}}{SAIDCSS if key in TOLD else ''}</style></noscript><link rel="stylesheet" href="{BASE}nb.css?v={V('nb.css')}">{PCSS if vid else ''}</head>
 <body data-order="{' '.join(ORDER)}"{f' data-stop="{key}"' if stop else ''}><a class="skip" href="#main">Skip to the page</a>
 <header class="top"><div><a class="brand" href="{BASE}"><i class="bm" aria-hidden="true"></i><span><b>Neural Bet <span>Guide</span></b><small>Independent, by MTG</small></span></a>{TOPB}<a class="twa" href="{wa}" {TK.A} aria-label="Chat with MTG on WhatsApp"><span class="fc"><img src="/parity/img/mtg-face-96.webp" width="40" height="40" alt="">{D.WA}</span><span class="tw1">WhatsApp MTG</span></a></div></header>
 <main id="main">{body}</main>
 {FOOT.replace('@WA@', wa)}{dock(cur or key, wa)}{menu(cur or key, wa)}
-{SHEET if vid else ''}{DAYS_JS if res else ''}{f'<script src="{BASE}stage.js?v={V("stage.js")}" defer></script>' if mov else ''}<script src="{BASE}nb.js?v={V('nb.js')}" defer></script>{PJS if vid else ''}<script src="/assets/updown.js?v=1" defer></script>
+{SHEET if vid else ''}{DAYS_JS if res else ''}{f'<script src="{BASE}stage.js?v={V("stage.js")}" defer></script>' if mov else ''}{f'<script src="{BASE}film.js?v={V("film.js")}" defer></script>' if key in TOLD else ''}<script src="{BASE}nb.js?v={V('nb.js')}" defer></script>{PJS if vid else ''}<script src="/assets/updown.js?v=1" defer></script>
 <script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)}</script></body></html>'''
     bad = re.search('[\u2013\u2014]', H); assert not bad, (url, H[max(0, bad.start()-60):bad.start()+40])
     assert not re.search(r'ref317|neuralbettingbot|[?&](ref|start)=', H, re.I), url

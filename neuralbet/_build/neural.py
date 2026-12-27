@@ -125,7 +125,7 @@ LINKS = {'rec': 'See what the public records show', 'team': 'Meet the founders',
 VID = dict(name='neural-bet-app-walkthrough', bar='Neural Bet app walkthrough', d='4:35', iso='PT4M35S', sec=275, v='9523fed0', lv='98eb0722', up='2026-12-27T06:00:00+02:00',
            t='Neural Bet App Walkthrough: Every Screen, Step By Step', desc='Neural Bet\u2019s own tour of its app inside Telegram: the three tabs, the private key, receiving and sending digital dollars, the Auto-deposit switch, lending, the trade list, a withdrawal, transfers, referrals and support. All amounts are sample data.')
 # The two films about deposits and withdrawals (MTG, 27 Dec 2026). TUT is his own, made in tools/neuralbet-tutorial/. ORIG is Neural Bet's (3:58), named as theirs.
-TUT = dict(name='neural-bet-deposit-withdraw-tutorial', bar='Deposit And Withdraw', d='4:09', iso='PT4M9S', sec=249, v='a80ee38c', lv='636b8010', up='2026-12-27T07:00:00+02:00',
+TUT = dict(name='neural-bet-deposit-withdraw-tutorial', bar='Deposit And Withdraw', d='4:09', iso='PT4M9S', sec=249, v='5c9a7a7c', lv='8857830b', up='2026-12-27T07:00:00+02:00',
            t='How To Deposit And Withdraw On Neural Bet, Step By Step', desc='MTG shows every tap, one at a time: open the Neural Wallet, check the Auto-deposit switch, copy the address, match the network, send a small test, follow it, lend from $100, ask for a withdrawal from $5, and send it back to an exchange. Our own drawings of the screens, example amounts.')
 TUTM = [(25, 'Picture A Train'), (38, 'Open Your Wallet'), (45, 'Check The Switch'), (57, 'Copy Your Address'), (71, 'Paste And Compare'), (92, 'Send A Small Test'), (114, 'Lend, From $100'), (134, 'Paying By Card'), (144, 'Ask To Withdraw'), (164, 'See It Arrive'), (171, 'Send It Home'), (192, '3 Habits To Keep')]
 ORIG = dict(name='neural-bet-deposit-withdrawal-tutorial', bar='Neural Bet\u2019s own tutorial', d='3:58', iso='PT3M58S', sec=238, v='eaa550ad', lv='e8b2f4cc', up='2026-12-27T12:00:00+02:00', t='Deposits And Withdrawals, Neural Bet\u2019s Own Tutorial')
@@ -159,8 +159,7 @@ def road(rows): return '<ol class="road">' + ''.join(f'<li><h3>{a}</h3><p>{b}</p
 class Pages:
     """One method a page: what opens under "See The Details" (the top of the page, its scene and steps, is in topics.py). X carries build.py's helpers. above(k): what stays in sight, never folded."""
     def __init__(s, X): s.X = X
-    def above(s, k): return {'app': tour, 'io': lambda: tutorial() + records(s.X['TICK']), 'legit': lambda: records(s.X['TICK']), 'start': s.ask}.get(k, lambda: '')()
-    def ask(s): return f'''<section class="sec" id="ask-mtg"><div class="pan askm">{s.X['face']}<div><h2>Stuck On A Step?</h2><p>MTG is one message away. Ask before you tap.</p></div><a class="btn" href="{s.X['wa']}" rel="noopener" target="_blank"><span>Ask MTG On WhatsApp</span></a></div></section>'''
+    def above(s, k): return {'app': tour, 'io': lambda: tutorial() + records(s.X['TICK']), 'legit': lambda: records(s.X['TICK'])}.get(k, lambda: '')()
     def what(s):
         X = s.X; U = X['U']
         return f'''<p class="own">This is an independent guide, and you will also see the name written as one word, NeuralBet. MTG has an affiliate account with Neural Bet. There is no referral link here.</p>

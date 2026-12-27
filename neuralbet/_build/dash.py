@@ -53,22 +53,22 @@ def tiles(U, order, lines, cur=None):
     b = ''.join(tile(i + 15, k, icn, lb, U[k], one[k], 0, cur == k) for i, (k, icn, lb) in enumerate(BASE3))
     return a, b
 
-def act(go):
-    """Take Action: the tribe, sharing, then the gold button."""
-    return (f'<div class="acs"><a class="ac" href="/group"><span class="fc"><img src="/parity/img/mtg-face-96.webp" width="38" height="38" alt="">{WA}</span><span>Join The MTG TRIBE</span></a>'
+def act(go, wa):
+    """Take Action: MTG on WhatsApp, with this page's own message, sharing, then the bright button. Never the group (MTG, 27 Dec 2026)."""
+    return (f'<div class="acs"><a class="ac wa" href="{wa}" target="_blank" rel="noopener"><span class="fc"><img src="/parity/img/mtg-face-96.webp" width="38" height="38" alt="">{WA}</span><span>WhatsApp MTG</span></a>'
             f'<button type="button" class="ac" data-share>{ic("share")}<span>Share This Guide</span></button>'
             f'</div>{go}')
 
 def go(url, text, extra=''): return f'<a class="pgo" href="{url}" {extra}><span>{text}</span>{ic("arrow")}</a>'
 
-def panel(U, order, lines, mins):
+def panel(U, order, lines, mins, wa):
     a, b = tiles(U, order, lines)
     more = f'<a class="ac wide" href="{U["tut"]}">{ic("play")}<span>Watch: Deposit And Withdraw</span></a><a class="ac wide" href="/dashboard/">{ic("grid")}<span>MTG\u2019s Income Streams And Tools</span></a>'
     return (f'<div class="gp" id="pages"><h2 class="gl0">Neural Bet In {mins} Minutes</h2><ul class="tls" id="tiles">{a}</ul>'
-            f'<h2 class="gl0">Take Action</h2>{act(go(U["what"], "Start At Page 1", "data-go data-sim=" + U["sim"]))}'
+            f'<h2 class="gl0">Take Action</h2>{act(go(U["what"], "Start At Page 1", "data-go data-sim=" + U["sim"]), wa)}'
             f'<h2 class="gl0">New To This? The Basics</h2><ul class="tls">{b}</ul>{more}</div>')
 
-def menu(U, order, lines, mins, cur):
+def menu(U, order, lines, mins, cur, wa):
     a, b = tiles(U, order, lines, cur)
     return (f'<dialog class="menu gp" id="menu" aria-label="Menu"><div class="mhd"><h2 class="gl0">Neural Bet In {mins} Minutes</h2><button type="button" class="mx" data-close aria-label="Close the menu">{ic("x")}</button></div>'
-            f'<ul class="tls">{a}</ul><h2 class="gl0">The Basics</h2><ul class="tls">{b}</ul><h2 class="gl0">Take Action</h2>{act(go(U["guide"], "Open The Dashboard"))}</dialog>')
+            f'<ul class="tls">{a}</ul><h2 class="gl0">Take Action</h2>{act(go(U["guide"], "Open The Dashboard"), wa)}<h2 class="gl0">The Basics</h2><ul class="tls">{b}</ul></dialog>')

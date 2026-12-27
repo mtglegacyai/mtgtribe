@@ -1236,5 +1236,11 @@
     "rsi": 67.05
    }
   ]
+ },
+ "video": {
+  "src": "video.mp4",
+  "poster": "poster.jpg",
+  "title": "Canton Coin weekly analysis, 27 December 2026",
+  "duration_iso": "PT3M39S"
  }
 }

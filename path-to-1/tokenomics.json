@@ -1,6 +1,6 @@
 {
  "page": "https://mtgtribe.com/path-to-1/",
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "about": "Stored tokenomics for every coin on the Path to $1 Radar, both the picks and the Ruled out list. Prices on the page are live from CoinGecko; the values here change only when MTG approves an update. max_supply null means no max supply (unlimited supply). Prices in USD.",
  "fields_to_watch": [
   "ath",
@@ -486,6 +486,53 @@
     "https://handlpay.gitbook.io/handl-lightpaper/usdhandl-token",
     "https://app.tokenomics.com/tokenomics/handl-prev-transfermole/unlocks",
     "https://cryptorank.io/price/transfermole/vesting"
+   ]
+  },
+  {
+   "sym": "ETHFI",
+   "name": "ether.fi",
+   "coingecko_id": "ether-fi",
+   "list": "ruled_out",
+   "list_order": 1,
+   "list_note": "First in Ruled out at MTG's choice (28 Dec 2026)",
+   "max_supply": 1000000000,
+   "total_supply": 998535999,
+   "circulating_supply": 998535999,
+   "supply_as_of": "2026-12-27",
+   "tge": "2024-03-18",
+   "inflation": "None: fixed 1 billion max supply. About 1.46 million ETHFI were burned once in Aug and Sep 2025",
+   "buyback": {
+    "status": "yes",
+    "note": "Weekly buybacks with part of the revenue since Sep 2026: about 3.04 million ETHFI for about $1.13 million in the 30 days to 27 Dec 2026. The bought ETHFI is paid out to users as cashback, not burned, so holders get no direct share"
+   },
+   "burn": {
+    "status": "one-off",
+    "note": "About 1.46 million ETHFI burned once, in Aug and Sep 2025. No regular burn"
+   },
+   "vesting": "Investors fully unlocked. The last core contributor tokens unlock in small steps until about 15 Mar 2027. Trackers count 97% to 100% of the max supply as already out",
+   "next_unlock": null,
+   "next_unlock_note": "No big unlock ahead. The last team tokens, about 27 million ETHFI in all (Tokenomics.com), finish unlocking around 15 Mar 2027. Trackers differ on weekly or monthly steps",
+   "revenue": {
+    "revenue_30d_usd": 2690000,
+    "fees_30d_usd": 13630000,
+    "revenue_12m_usd": 26200000,
+    "holders_revenue_30d_usd": 0,
+    "incentives_30d_usd": 2030000,
+    "as_of": "2026-12-27",
+    "note": "Revenue is what ether.fi keeps from fees. No profit figure is published: costs are not public. Holders revenue has been $0 since May 2026 (DefiLlama)"
+   },
+   "ath": 8.53,
+   "ath_date": "2024-03-27",
+   "atl": 0.2665,
+   "atl_date": "2026-06-05",
+   "checked": "2026-12-28",
+   "sources": [
+    "https://www.coingecko.com/en/coins/ether-fi",
+    "https://defillama.com/protocol/ether.fi",
+    "https://app.tokenomics.com/tokenomics/ether-fi/unlocks",
+    "https://terminal.blockpinned.com/en/ethfi/",
+    "https://crypto.news/ether-fi-revenue-ethfi-buybacks-token-holder-revenue/",
+    "https://etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts"
    ]
   },
   {

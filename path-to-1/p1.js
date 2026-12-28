@@ -1,4 +1,4 @@
-/* Path to $1 Radar (mtgtribe.com/path-to-1). Research facts: 13 to 14 Dec 2026 (fixed supply coins, full check 13 to 14 Dec 2026). Canton Coin added 18 Dec 2026 at MTG's request: it has no max supply, so its card says so. HandlPay (HANDL) added 19 Dec 2026 at MTG's request (fixed 1 billion supply, very small). Ethena (ENA) moved from Ruled out to the main list 26 Dec 2026 at MTG's request: TGE before the April 2024 halving and above 10 cents, so its card says so. Live prices: CoinGecko public API, read in the visitor's browser every 60 seconds.
+/* Path to $1 Radar (mtgtribe.com/path-to-1). Research facts: 13 to 14 Dec 2026 (fixed supply coins, full check 13 to 14 Dec 2026). Canton Coin added 18 Dec 2026 at MTG's request: it has no max supply, so its card says so. HandlPay (HANDL) added 19 Dec 2026 at MTG's request (fixed 1 billion supply, very small). Ethena (ENA) moved from Ruled out to the main list 26 Dec 2026 at MTG's request: TGE before the April 2024 halving and above 10 cents, so its card says so. ether.fi (ETHFI) added 28 Dec 2026 as the first Ruled out row at MTG's choice (pin 1 keeps it first). Live prices: CoinGecko public API, read in the visitor's browser every 60 seconds.
    If CoinGecko cannot be reached, the page shows the dated research snapshot below and says so. */
 'use strict';
 const CG = 'https://api.coingecko.com/api/v3';
@@ -87,6 +87,7 @@ const PICKS = [
    cg: 'https://www.coingecko.com/en/coins/handlpay' }
 ];
 const OUT = [
+ { id: 'ether-fi', sym: 'ETHFI', name: 'ether.fi', pin: 1, why: 'First here at MTG\'s choice: a real business with about $26 million revenue in the last 12 months (DefiLlama). Ruled out by this page\'s rules: TGE 18 Mar 2024, before the April 2024 halving, and the price is above 10 cents', snap: { p: 0.3465, sup: 1e9 } },
  { id: 'solv-protocol', sym: 'SOLV', name: 'Solv Protocol', why: 'Two security incidents in 2026, TVL down about 90%, and no buyback or fee share for holders', snap: { p: 0.0034, sup: 9.66e9 } },
  { id: 'renzo', sym: 'REZ', name: 'Renzo', why: 'TVL down about 98% from its peak, and buybacks stopped in March 2026', snap: { p: 0.0025, sup: 10e9 } },
  { id: 'treehouse', sym: 'TREE', name: 'Treehouse', why: 'TVL fell 94%, and its buyback was reported suspended in May 2026', snap: { p: 0.0215, sup: 1e9 } },
@@ -122,7 +123,8 @@ const REF = [
 ];
 // 24h volume in USD, CoinGecko, 25 Dec 2026: shown with its date only until the live figures load (MTG, 25 Dec 2026)
 const VOL_DAY = '25 Dec 2026';
-const VOLS = { 'midnight-3': 13072265, 'walrus-2': 1840559, 'falcon-finance-ff': 8014640, 'kamino': 3120592, 'bubblemaps': 32186180, 'spark-2': 5092473, 'sign-global': 3033635, 'kgen': 1120641, 'lista': 9402829, 'canton-network': 12474127, 'handlpay': 164085, 'space-and-time': 3606565, 'solv-protocol': 1807457, 'renzo': 3636691, 'treehouse': 2212749, 'magic-eden': 1953053, 'plume': 8670448, 'hyperlane': 824694, 'zerobase': 2242896, 'solayer': 9237288, 'plasma': 31099571, 'nillion': 9222257, 'lagrange': 1810446, 'starknet': 235065121, 'sei-network': 21736489, 'sonic-3': 16889704, 'zksync': 4603281, 'drift-protocol': 1715145, 'taiko': 2661504, 'babylon': 24118728, 'sahara-ai': 3779322, 'movement': 2073664, 'stable-2': 6981193, 'monad': 18469170, 'huma-finance': 2344080, 'aethir': 4750025, 'ethena': 307888268, 'edel': 298949, 'rain': 13264675, 'linea': 6226362, 'ripple': 2218235983, 'solana': 3010248779, 'bitcoin': 38419139615 };
+const VOLD = { 'ether-fi': '27 Dec 2026' }; // added after 25 Dec, so its fallback volume carries its own date
+const VOLS = { 'midnight-3': 13072265, 'walrus-2': 1840559, 'falcon-finance-ff': 8014640, 'kamino': 3120592, 'bubblemaps': 32186180, 'spark-2': 5092473, 'sign-global': 3033635, 'kgen': 1120641, 'lista': 9402829, 'canton-network': 12474127, 'handlpay': 164085, 'space-and-time': 3606565, 'solv-protocol': 1807457, 'renzo': 3636691, 'treehouse': 2212749, 'magic-eden': 1953053, 'plume': 8670448, 'hyperlane': 824694, 'zerobase': 2242896, 'solayer': 9237288, 'plasma': 31099571, 'nillion': 9222257, 'lagrange': 1810446, 'starknet': 235065121, 'sei-network': 21736489, 'sonic-3': 16889704, 'zksync': 4603281, 'drift-protocol': 1715145, 'taiko': 2661504, 'babylon': 24118728, 'sahara-ai': 3779322, 'movement': 2073664, 'stable-2': 6981193, 'monad': 18469170, 'huma-finance': 2344080, 'aethir': 4750025, 'ethena': 307888268, 'edel': 298949, 'rain': 13264675, 'linea': 6226362, 'ether-fi': 8927929, 'ripple': 2218235983, 'solana': 3010248779, 'bitcoin': 38419139615 };
 const DATES = [
  { d: '2026-12-18', sym: 'BMT', t: 'Bubblemaps unlock: about 10 million BMT', s: 'About 1.2% of circulating supply for early investors. Small, because most of the max supply is already circulating.' },
  { d: '2026-12-19', sym: 'CC', t: 'Canton upgrade: post-quantum signing goes live', s: 'Canton\'s main network adds signing that is built to resist future quantum computers. A network upgrade, not an unlock.' },
@@ -165,7 +167,7 @@ function money(usd) {
 function count(n) { if (n == null || !isFinite(n)) return 'not known'; return n >= 1e12 ? (n / 1e12).toFixed(2) + ' trillion' : n >= 999.5e6 ? (n / 1e9).toFixed(n >= 1e11 ? 0 : 1) + ' billion' : n >= 1e8 ? (n / 1e6).toFixed(0) + ' million' : (n / 1e6).toFixed(1) + ' million'; }
 // 24h trading volume. No figure or no trades is said in words, never shown as a guess or a bare zero
 function volume(c) {
- if (!c.live) return VOLS[c.id] ? `${money(VOLS[c.id])}<small class="mu ext-s">${VOL_DAY}</small>` : '<small class="mu">Not available right now</small>';
+ if (!c.live) return VOLS[c.id] ? `${money(VOLS[c.id])}<small class="mu ext-s">${VOLD[c.id] || VOL_DAY}</small>` : '<small class="mu">Not available right now</small>';
  if (typeof c.vol !== 'number') return '<small class="mu">Not shown on CoinGecko</small>';
  if (c.vol === 0 || Date.now() - Date.parse(c.volT) > 1296e5) return '<small class="mu">No recent trades</small>';
  return c.vol < 1 ? 'under ' + sign() + '1' : money(c.vol).replace(/^(\D\d{1,3})\.\d\d$/, '$1');
@@ -226,7 +228,7 @@ function offi(sym, small) { return window.MTGCoins ? MTGCoins.html(sym, small) :
 function daysTo(iso) { const t = new Date(iso + 'T00:00:00+02:00').getTime(); return Math.ceil((t - Date.now()) / 864e5); }
 
 function render() {
- const picks = PICKS.map(coin).sort((a, b) => ((a.pin || 9) - (b.pin || 9)) || (b.p - a.p)), outs = OUT.map(coin).sort((a, b) => b.p - a.p), refs = REF.map(coin);
+ const picks = PICKS.map(coin).sort((a, b) => ((a.pin || 9) - (b.pin || 9)) || (b.p - a.p)), outs = OUT.map(coin).sort((a, b) => ((a.pin || 99) - (b.pin || 99)) || (b.p - a.p)), refs = REF.map(coin);
  const btc = refs[2], xrp = refs[0], sol = refs[1];
  const g = S.glob;
  // KPIs
@@ -348,7 +350,7 @@ if ('IntersectionObserver' in window) {
  document.querySelectorAll('main > section').forEach((s) => io.observe(s));
 }
 
-fetch('/path-to-1/tokenomics.json?v=11', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
+fetch('/path-to-1/tokenomics.json?v=12', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
  if (j && j.coins) { j.coins.forEach((x) => { TOK[x.sym] = x; }); TOKD = j.updated || ''; render(); }
 }).catch(() => { /* page works without the tokenomics file */ });
 render();

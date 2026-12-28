@@ -16,3 +16,4 @@ In his own voice, without his face, everything he says acted out, "a step-by-ste
 - Nothing about earnings: "never promise anyone money" is one of its lessons. Pay-plan topic: never on TikTok.
 - Page cut only (it says "right here on this page"). It carries his name and his song, so a client copy needs its own cut: the last paragraph of `script.txt`
   (`@client`) is a neutral greeting already recorded for it.
+- Sent to MTG for review 28 Dec 2026. Finished films, his take and its word times, and the cover: privately on R2, `prenet-media/parity-explainers/lead09/`.

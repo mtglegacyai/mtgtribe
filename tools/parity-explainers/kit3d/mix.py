@@ -40,7 +40,7 @@ if __name__=='__main__' and sys.argv[1]=='voice':
     fc+=[mixb('v',f',highpass=f=60,apad=whole_dur={T}'),mixb('m',f",volume='{gain}':eval=frame"),mixb('f'),'[v]asplit=2[v1][k]','[m][k]sidechaincompress=threshold=0.03:ratio=3.5:attack=15:release=380:knee=4[md]',f'[v1][md][f]amix=inputs=3:normalize=0:duration=longest,apad=whole_dur={T},atrim=0:{T}[o]']
     t=f'{W}/pre-{va}.wav'; sp.run(['ffmpeg','-v','error','-y']+sum((['-i',p] for p in ins),[])+['-filter_complex',';'.join(fc),'-map','[o]','-ar','48000',t],check=True)
     e=sp.run(['ffmpeg','-hide_banner','-i',t,'-af','loudnorm=I=-15:TP=-1.5:LRA=11:print_format=json','-f','null','-'],capture_output=True,text=True).stderr; j=json.loads(e[e.rindex('{'):e.rindex('}')+1])
-    sp.run(['ffmpeg','-v','error','-y','-i',t,'-af',f"loudnorm=I=-15:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true",'-ar','48000',f'{W}/mix-{va}.wav'],check=True); print('mix',va,T,'s from',j['input_i'],'LUFS')
+    sp.run(['ffmpeg','-v','error','-y','-i',t,'-af',f"loudnorm=I=-15:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,alimiter=limit=.8:attack=2:release=60:level=disabled",'-ar','48000',f'{W}/mix-{va}.wav'],check=True); print('mix',va,T,'s from',j['input_i'],'LUFS')
 elif __name__=='__main__' and sys.argv[1]=='srt':
     setup(sys.argv[2]); g=[[]]
     for x in W0:

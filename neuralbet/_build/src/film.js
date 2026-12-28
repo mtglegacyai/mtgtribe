@@ -44,7 +44,7 @@
   const tick = () => {
     raf = requestAnimationFrame(tick); const t = clk().currentTime, L = part ? part.c : N.cues; let i = -1; L.forEach((c, n) => { if (t >= c.a - .12) i = n; });
     if (i !== cueN) { cueN = i; show(L[i]); } if (i >= 0) lit(L[i], t); if (soft && RM && film.readyState) { const s = still(t); if (s !== S) { S = s; film.currentTime = s; } }
-    if (t >= (part ? L[L.length - 1].b + .2 : END)) finish();
+    if (t >= (part ? L[L.length - 1].b + 1 : END)) finish();
   };
   for (const c of [film, au]) {
     c.addEventListener('playing', () => { if (c !== clk()) return; cls('wait', false); if (k === 'cover') { state('play'); if (RM) load('auto'); } if (!playing) run(true); });

@@ -204,7 +204,7 @@ VTUT = [vobj(N.TUT, 'io', '#video', N.TUTM, {'@type': 'Person', 'name': 'MTG', '
 
 segs = lambda i: ''.join('<i class="' + ('on' if j < i else 'now' if j == i else '') + '"></i>' for j in range(len(STOPS)))
 FILMED = {'what': 'what-is-neural-bet', 'how': 'how-neural-bet-works'}                                               # pages with a film of their own (MTG, 27 Dec 2026; src/film.js, tools/neuralbet-film/README.md); one page at a time, in page order. EXTRA: the buttons at the end of a film, each one an extra answer (when it starts, its name)
-EXTRA = {'what': {'y': (76.93, 'If Bitcoin Rises'), 'n': (83.75, 'If Bitcoin Falls')}, 'how': {'one': (59.05, 'If One Sells Out'), 'day': (67.81, 'How Many A Day?')}}
+EXTRA = {'what': {'y': (82.93, 'If Bitcoin Rises'), 'n': (96.85, 'If Bitcoin Falls')}, 'how': {'one': (67.03, 'If One Sells Out'), 'day': (76.9, 'How Many A Day?')}}
 SCN = open(SRCD + 'stage.js', encoding='utf-8').read(); GROUP = {k: t for t, ks in N.GROUPS for k in ks}; PARTS_IN = {}
 for k in T.TOPIC:                                                                    # a scene and its steps: the same number, or the build stops
     if k in FILMED: continue

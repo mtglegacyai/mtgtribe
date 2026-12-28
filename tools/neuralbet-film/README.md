@@ -5,9 +5,21 @@ touching my agent credits ... without necessarily making it longer than it is. I
 
 Page 1, What Is Neural Bet?, is live since 27 Dec 2026. MTG the same day: "do the next page, one page at a time, show me the preview first, if I like it, I'll tell you to put it live."
 
-Page 2, How Does Neural Bet Work? (`how/film.js`, 59 seconds and two extra answers): its method as a place. One ring of light on black water (96 marks, one for every quarter of an hour of a day) with five stations; the robot rides
+Page 2, How Does Neural Bet Work? (`how/film.js`, 1:07 and two extra answers): its method as a place. One ring of light on black water (96 marks, one for every quarter of an hour of a day) with five stations; the robot rides
 the ring, the camera stands inside it and turns from station to station: two boards of prices, two jigsaw pieces that fit only when question, deadline and rules agree, an adding machine and a gauge with a gold line at 3%, two orders
 that leave in the same instant and come back chained together, and the list (one small loss among the sample lines). The two builders are seen from behind, unlit: page 3 shows them.
+
+## Every film ends properly (MTG, 28 Dec 2026)
+
+MTG on page 2's first ending ("A robot does the work. Next: who built it?"): "sounds like it was cut off before it actually finished what it was explaining. Fix this such that this and all videos end properly." So, on every film:
+
+1. **The idea is closed:** one short line that sums it up ("So, that's the whole loop: watch, match, compute, buy both and report."). Never end on a question or a bare "Next".
+2. **What the next page gives you**, as a full sentence ("On the next page, you'll meet the two people behind it.").
+3. **"Thank you for watching."**, with THANK YOU FOR WATCHING in the picture, the robot waving, and a picture that closes too (page 1: the coin that opened the film clicks shut).
+4. **A calm hold** of about 1.9 seconds after her last word (`end` in `voice/<page>.json`) before the buttons come.
+5. **The extra answers finish their sum** as well (page 1: $1.00 comes back, the fees first, the rest is the gain) and hold for 1 second (`tick` in film.js).
+
+Listen to the last ten seconds alone before showing it: does it sound finished with the screen off?
 
 - **What it is:** one connected 3D world (black water, two market towers, the robot in its phone, one person, a coin that parts into YES and NO), one camera that never stops, every move on the word it belongs to. Her voice alone, no sound
   effects, no music. No HeyGen, no credits, no stock pictures: our own WebGL2 renderer, drawn with the Chromium that is already here.
@@ -25,7 +37,7 @@ that leave in the same instant and come back chained together, and the list (one
 | `what/film.js` | page 1: the 18 shots (`SH`), what happens when, `COVER` (the 6 second loop behind the play button) |
 | `how/film.js` | page 2: the shots go by station (a heading, `STEP`), the whole ring is turned under the lens so the light always comes from the camera's side; `atTop` turns every station to the camera when it is seen from above |
 | `render.js` | pictures: `node render.js what wide .4 test 8.6,33.4 OUT` for a look, `range` for the film |
-| `farm.sh` | every picture of the film: `bash farm.sh what 90.6 $W` (about 2 hours) |
+| `farm.sh` | every picture of the film: `bash farm.sh what 111 $W` (about 2 hours) |
 | `encode.py` | pictures and her voice become the films, the covers and `neuralbet/_build/voice/what.film.json` |
 
 ## Change something

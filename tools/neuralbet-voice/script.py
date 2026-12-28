@@ -10,6 +10,7 @@ for=fɔɹ forty=fˈɔɹTi from=fɹʌm gain=ɡˈAn gap=ɡˈæp give=ɡˈɪv guide
 kalshi=kˈælʃi leave=lˈiv left=lˈɛft lend=lˈɛnd less=lˈɛs let's=lˈɛts loan=lˈOn minutes=mˈɪnəts money=mˈʌni neural=nˈʊɹᵊl next=nˈɛkst nine=nˈIn ninety=nˈInTi no=nˈO not=nˌɑt now=nˈW of=ʌv on=ˌɔn one=wˈʌn own=ˈOn paid=pˈAd
 pays=pˈAz plus=plˈʌs polymarket=pˈɑlimˌɑɹkət prices=pɹˈIsᵻz question=kwˈɛsʧᵊn rises=ɹˈIzᵻz robot=ɹˈObˌɑt same=sˈAm second=sˈɛkənd see=sˈi service=sˈɜɹvəs seven=sˈɛvən share=ʃˈɛɹ so=sˌO start=stˈɑɹt team=tˈim
 telegram=tˈɛləɡɹˌæm than=ðən there=ðɛɹ this=ðɪs three=θɹˈi ticket=tˈɪkət together=təɡˈɛðəɹ trade=tɹˈAd two=tˈu website=wˈɛbsˌIt what=wˌʌt when=wˌɛn will=wɪl with=wɪð works=wˈɜɹks yes=jˈɛs you=ju yours=jˈɔɹz zero=zˈɪɹO
+pay=pˈA that's=ðˈæts page=pˈAʤ you'll=jul thank=θˈæŋk watching=wˈɑʧɪŋ meet=mˈit people=pˈipᵊl behind=bəhˈInd comes=kˈʌmz back=bˈæk step=stˈɛp whole=hˈOl
 adds=ˈædz appears=əpˈɪɹz describes=dəskɹˈIbz differs=dˈɪfəɹz hours=ˈWəɹz orders=ˈɔɹdəɹz others=ˈʌðəɹz rules=ɹˈulz runs=ɹˈʌnz sides=sˈIdz starts=stˈɑɹts steps=stˈɛps waits=wˈAts again=əɡˈɛn all=ˈɔl alone=əlˈOn app=ˈæp at=æt back=bˈæk because=bəkˈʌz below=bəlˈO bought=bˈɔt built=bˈɪlt buy=bˈI by=bI check=ʧˈɛk compute=kəmpjˈut could=kʊd day=dˈA deadline=dˈɛdlˌIn does=dˈʌz eighty=ˈATi engine=ˈɛnʤən fifty=fˈɪfti five=fˈIv four=fˈɔɹ go=ɡˌO gone=ɡˈɔn has=hæz isn't=ˈɪzᵊnt just=ʤˈʌst line=lˈIn list=lˈɪst loop=lˈup loss=lˈɔs match=mˈæʧ method=mˈɛθəd must=mˈʌst once=wˈʌns ourselves=Wɹsˈɛlvz out=ˈWt pair=pˈɛɹ percent=pəɹsˈɛnt quarter=kwˈɔɹTəɹ reach=ɹˈiʧ reads=ɹˈidz report=ɹəpˈɔɹt say=sˈA says=sˈɛz six=sˈɪks skipped=skˈɪpt small=smˈɔl sold=sˈOld sometimes=sˈʌmtˌImz that=ðæt them=ðˌɛm too=tˈu up=ˌʌp used=jˈuzd watch=wˈɑʧ we=wi who=hˌu work=wˈɜɹk your=jʊɹ""".split())
 LINES = {
  'what': [
@@ -38,7 +39,9 @@ LINES = {
     ('It is a loan, so start with an amount you can leave there.', 'It is a loan, so start with an amount you can leave there.', .8),
     ('This is an independent guide, not Neural Bet\'s website.', 'This is an independent guide, not Neural Bet’s website.', .4),
     ('The prices are the example from its own guide.', 'The prices are the example from its own guide.', .7),
-    ('Next, let\'s see how it works.', 'Next, let’s see how it works.', 1.2)],
+    ('And that\'s Neural Bet.', 'And that’s Neural Bet.', .5),
+    ('On the next page, you\'ll see how it works, step by step.', 'On the next page, you’ll see how it works, step by step.', .75),
+    ('Thank you for watching.', 'Thank you for watching.', 2.2)],
  'how': [
     ('How does Neural Bet work?', 'How does Neural Bet work?', .5),
     ('It\'s one loop that runs all day:', 'It’s one loop that runs all day:', .2),
@@ -60,15 +63,20 @@ LINES = {
     ('And the loop starts again.', 'And the loop starts again.', 1.2),
     ('This is how Neural Bet describes its own method.', 'This is how Neural Bet describes its own method.', .4),
     ('See what we could check ourselves, just below.', 'See what we could check ourselves, just below.', 1.15),
-    ('A robot does the work. Next: who built it?', 'A robot does the work. Next: who built it?', 1.2)],
+    ('So, that\'s the whole loop:', 'So, that’s the whole loop:', .2),
+    ('watch, match, compute, buy both, and report.', 'watch, match, compute, buy both and report.', .85),
+    ('On the next page, you\'ll meet the two people behind it.', 'On the next page, you’ll meet the two people behind it.', .75),
+    ('Thank you for watching.', 'Thank you for watching.', 2.2)],
 }
 
 # how a number on the screen is said: it tells the subtitles how long each word lasts
 SAID = {'48¢': 'forty-eight cents', '49¢': 'forty-nine cents', '97¢': 'ninety-seven cents', '3¢': 'three cents', '$1.00': 'one dollar', '$0': 'zero', '$100': 'one hundred dollars', '15': 'fifteen', '+': 'plus', '=': 'is', '3%': 'three percent', '96': 'ninety-six', '50': 'fifty', '80': 'eighty'}
 # spoken after the narration, when a visitor taps one of the picture's own buttons
 EXTRA = {'what': {
-    'y': [('If Bitcoin rises, “yes” pays one dollar, and “no” pays zero.', 'If Bitcoin rises, YES pays $1.00, and NO pays $0.', .35), ('Together, you paid ninety-seven cents.', 'Together, you paid 97¢.', .5)],
-    'n': [('If Bitcoin falls, “no” pays one dollar, and “yes” pays zero.', 'If Bitcoin falls, NO pays $1.00, and YES pays $0.', .35), ('Together, you paid ninety-seven cents.', 'Together, you paid 97¢.', .5)]},
+    'y': [('If Bitcoin rises, “yes” pays one dollar, and “no” pays zero.', 'If Bitcoin rises, YES pays $1.00, and NO pays $0.', .35), ('Together, you paid ninety-seven cents.', 'Together, you paid 97¢.', .75),
+          ('One dollar comes back. The three cents pay the fees first,', '$1.00 comes back. The 3¢ pay the fees first,', .15), ('and what is left is the gain.', 'and what is left is the gain.', 1.6)],
+    'n': [('If Bitcoin falls, “no” pays one dollar, and “yes” pays zero.', 'If Bitcoin falls, NO pays $1.00, and YES pays $0.', .35), ('Together, you paid ninety-seven cents.', 'Together, you paid 97¢.', .75),
+          ('One dollar comes back. The three cents pay the fees first,', '$1.00 comes back. The 3¢ pay the fees first,', .15), ('and what is left is the gain.', 'and what is left is the gain.', 1.6)]},
  'how': {
-    'one': [('Say “yes” is bought, and “no” is gone.', 'Say YES is bought, and NO is gone.', .35), ('Neural Bet says the ticket left alone is sold back at once, sometimes at a small loss.', 'Neural Bet says the ticket left alone is sold back at once, sometimes at a small loss.', .5)],
-    'day': [('A day has ninety-six quarter hours.', 'A day has 96 quarter hours.', .35), ('Its guide says fifty to eighty of them are used.', 'Its guide says 50 to 80 of them are used.', .35), ('The others are skipped, because the gap is too small.', 'The others are skipped, because the gap is too small.', .5)]}}
+    'one': [('Say “yes” is bought, and “no” is gone.', 'Say YES is bought, and NO is gone.', .35), ('Neural Bet says the ticket left alone is sold back at once, sometimes at a small loss.', 'Neural Bet says the ticket left alone is sold back at once, sometimes at a small loss.', 1.6)],
+    'day': [('A day has ninety-six quarter hours.', 'A day has 96 quarter hours.', .35), ('Its guide says fifty to eighty of them are used.', 'Its guide says 50 to 80 of them are used.', .35), ('The others are skipped, because the gap is too small.', 'The others are skipped, because the gap is too small.', 1.6)]}}

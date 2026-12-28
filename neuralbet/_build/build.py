@@ -249,7 +249,7 @@ def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home'
         prev = f'<a href="{pu}">{chev(LP)}<span>{pn}</span></a>' if i else ''            # page 1 has one button, in the middle; every other page has two, side by side (MTG, 27 Dec 2026)
         nv = f'<nav class="nv{"" if i else " solo"}" aria-label="Previous and next page"><p>{N.NEXT[key]}</p>{prev}<a class="gx" href="{nu}"><span>{nn}</span>{chev(RP)}</a></nav>'
         ab = N.above(key); srcs = so() if key in ('terms', 'nums', 'legit', 'results') else ''
-        body = f'<div class="shell">{side(key)}<div class="mn"><section class="tv{" told" if key in TOLD else ""}">{bar("Pages")}<h1>{hh}</h1>{f"<p class=lead>{lead}</p>" if lead else ""}{st}{rc}{nv}</section>{f"<div class=dtw>{ab}{srcs}</div>" if ab or srcs else ""}{talk}<section class="next">{bar("Pages, at the end")}</section></div></div>'
+        body = f'<div class="shell">{side(key)}<div class="mn"><section class="tv{" told" if key in TOLD else ""}">{bar("Pages")}<h1{' class="ln"' if key in TOLD and len(re.sub("<[^>]+>", "", hh)) > 20 else ""}>{hh}</h1>{f"<p class=lead>{lead}</p>" if lead else ""}{st}{rc}{nv}</section>{f"<div class=dtw>{ab}{srcs}</div>" if ab or srcs else ""}{talk}<section class="next">{bar("Pages, at the end")}</section></div></div>'
     else:                                                                            # its card comes right before the last buttons, or closes the page
         a, z, c = body.rpartition('<section class="next">'); body = a + talk + z + c if z else body + f'<div class="wrap">{talk}</div>'
     if not stop and not bare:

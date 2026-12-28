@@ -28,3 +28,5 @@ chapters, closing card) and `sfx.py` (a soft sound per picture). The words set t
 Publishing order (25 Dec 2026: the Download button of a new video answered 404 for a few minutes): run `parity/_build/build.py` first, THEN
 `tools/media/r2media.py sync`, never both at once: the build writes `parity/_build/downloads.json`, the list of saving copies the sync uploads.
 In a headline (`hl()` in core.js) write an equals sign as `&#61;`: a bare `=` ties a word to a spoken word and prints nothing.
+
+**MTG's own coaching film, `lead09/`** (28 Dec 2026, his V3 voice, his signature ending and closing track; its pictures are listed in its README).

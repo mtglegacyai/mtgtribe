@@ -11,6 +11,10 @@ that leave in the same instant and come back chained together, and the list (one
 
 ## Every film ends properly (MTG, 28 Dec 2026)
 
+**A new cut gets a new file name** (`TAKE` in encode.py: `...-explained-2-wide.mp4`), never the old one: media.mtgtribe.com is one storage for the live website and the
+private preview, so uploading a changed film under a live name would put it on the live page before MTG said yes, with the old subtitles. `r2media.py dry` first: it must only add.
+At the end THANK YOU FOR WATCHING stands at the top, so Full Screen and Close wait in the bottom corner (`.flm.end .fct` in nb.css): keep the bottom right of an end picture free.
+
 MTG on page 2's first ending ("A robot does the work. Next: who built it?"): "sounds like it was cut off before it actually finished what it was explaining. Fix this such that this and all videos end properly." So, on every film:
 
 1. **The idea is closed:** one short line that sums it up ("So, that's the whole loop: watch, match, compute, buy both and report."). Never end on a question or a bare "Next".

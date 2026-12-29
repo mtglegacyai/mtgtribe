@@ -371,5 +371,6 @@ def client(B, W, c, V):
     s = re.sub(r'<link rel="canonical"[^>]*>\n', '', s, count=1)
     s, k = re.subn(r'https://mtgtribe\.com/parity/img/' + re.escape(W.ART['team']['og_file']) + r'\?v=\w+', root + SLUG + '/og.jpg', s); assert k == 3
     sub('<a class="brand" href="/parity/" aria-label="Parity Arbitrage, MTG\'s Parity page">', f'<a class="brand" href="../" aria-label="Parity Arbitrage, {N}\'s Parity page">')
+    sub('class="menu-b" href="/parity/dashboard/"', 'class="menu-b" href="../dashboard/"')          # their own dashboard
     sub('href="/assets/favicon-32.png?v=2"', 'href="/parity/img/app-192.png"')
     return s

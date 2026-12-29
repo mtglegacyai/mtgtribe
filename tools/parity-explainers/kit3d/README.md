@@ -30,3 +30,6 @@ Publishing order (25 Dec 2026: the Download button of a new video answered 404 f
 In a headline (`hl()` in core.js) write an equals sign as `&#61;`: a bare `=` ties a word to a spoken word and prints nothing.
 
 **MTG's own coaching film, `lead09/`** (28 Dec 2026, his V3 voice, his signature ending and closing track; its pictures are listed in its README).
+
+**Never send an `@label` to the voice** (29 Dec 2026): labels such as `@site`, `@mtg` and `@client` are for our scripts only. One was read aloud after
+the last line of the coaching film and went live. Strip them from the text first, and listen to the very end of every finished film.

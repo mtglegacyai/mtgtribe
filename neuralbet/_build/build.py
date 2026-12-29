@@ -12,7 +12,7 @@ import math, hashlib, html, json, os, re, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 import neural as N, dash as D, talk as TK, topics as T
 REPO = os.path.dirname(OUT)
-SITE, BASE, ASOF, ISO, UPD = 'https://mtgtribe.com', '/neuralbet/', '26 December 2026', '2026-12-27', '27 December 2026'   # ASOF: the facts were checked; UPD, ISO: the pages last changed
+SITE, BASE, ASOF, ISO, UPD = 'https://mtgtribe.com', '/neuralbet/', '26 December 2026', '2026-12-29', '29 December 2026'   # ASOF: the facts were checked; UPD, ISO: the pages last changed
 W = json.load(open(HERE + '/watch.json'))
 esc = html.escape
 fee = lambda r, p: r * p * (1 - p)

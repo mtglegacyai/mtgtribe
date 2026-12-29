@@ -447,6 +447,9 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   the checkout as the output folder), one new commit on its main, never a forced push: 30 video files with their light cuts, about 561 MB. **Before
   rebuilding it again, look first** (`git fetch`, compare with the last commit made here): the friend had changed nothing this time; if he has put his
   own link, number or name in, rebuild with those instead of the placeholders so nothing of his is lost. His page address was not published yet (404).
+  **Never update the friend's copy again (MTG, 29 Dec 2026: "never update [the friend's] copy, I don't want to give him something he didn't ask for, plus I
+  don't want to take up too much of his GitHub storage"):** it stays as it was on 21 Dec 2026. No rebuild, no push, no new videos, and never offer it. This
+  replaces the rebuild steps above. Only if MTG himself says the friend asked for something.
 - **The order form for Parity page copies, mtgtribe.com/paritycopy (MTG, 20 Dec 2026: "Annie just paid $1,000 for her 10 team members. So create a form
   that I can send to her and anyone else who's interested in the copy of my Parity page ... if they want me to include their profile pic ... they will
   send their images separately directly on WhatsApp"; live the same day):** one hand-written page (`paritycopy/index.html`, noindex, its own `og.jpg`),

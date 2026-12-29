@@ -13,3 +13,7 @@ the follow-up after two days, a kind no; then the honest answers to four questio
   inviting, the chase in the garden, five presents, the parcel of links on the doorstep, the garden fence, the message cards, the door knocker and the window climber, the
   kitchen, the two alarm clocks, the turning question boards, the soap bubbles, the kite, the house with the light on, the rolled out page, seven letterboxes, the retired
   running shoes, the five candle cake, the ten names on a line, the Team Room with its doors, the chalkboard, the thank you party.
+
+- **Finished 29 Dec 2026 and sent to MTG for review** (3:53, 6,986 frames). On the private Team Room preview only (`draft()` in team.py shows it while its files are in `parity/team-room/`, which
+  git ignores). The film, the smaller file, his take, the sound and the cover: privately on R2, `prenet-media/parity-explainers/invite10/`. The cover: `node kit3d/cover.js invite10 OUT.jpg` (the alarm
+  clocks chasing Sam); its small picture: `SCENES['invite']` in tools/parity/covers.py. The first Full HD file is over GitHub's 100 MB: encode it again (crf 21, at most 6 Mbit/s) when it is published.

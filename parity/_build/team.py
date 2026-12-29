@@ -340,7 +340,20 @@ def write(B, W):
     """MTG's own Team Room"""
     who = dict(name='MTG', own=True, ref=B.REF, wa='https://wa.me/' + B.WA_NUM, face=B.face, wav=B.wav, home='/parity/', url=B.URL + SLUG + '/')
     d = os.path.join(B.REPO, 'parity', SLUG); os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, 'index.html'), 'w').write(page(B, W, who, B.VIDEOS))
+    open(os.path.join(d, 'index.html'), 'w').write(page(B, W, who, draft(B, W, d)))
+
+
+def draft(B, W, d):
+    """Until MTG publishes it, his video "How To Invite Without Chasing" (tools/parity-explainers/invite10/) lives only in this private folder: its two files, its
+    covers and its small picture. When he says publish: VIDEOS['invite'] in build.py, its files on R2, SLUG, PAGES, ART and CARD in watch.py, SHORT in dash.py, and this goes away."""
+    V, r = dict(B.VIDEOS), f'/parity/{SLUG}/invite'
+    if 'invite' in V or not os.path.isfile(os.path.join(d, 'invite-1080p.mp4')): return V
+    V['invite'] = dict(file='invite.mp4', hd='invite-1080p.mp4', d='3:53', iso='PT3M53S', sec=233, o='h', cover=r + '-cover-{}.webp', t='Invite Without Chasing', bar='Parity \u00b7 Invite Without Chasing')
+    for f in ('invite.mp4', 'invite-1080p.mp4'): B._MED[f] = B.a(f'/parity/{SLUG}/{f}')
+    W.CARD['invite'] = ('How To Invite Without Chasing', 'The exact words to send, in five simple steps.', 'For Builders')
+    W.THUMBS['invite'] = f'../{SLUG}/invite-400.webp'
+    import dash; dash.SHORT['invite'] = 'The exact words, in five steps'
+    return V
 
 
 def client(B, W, c, V):

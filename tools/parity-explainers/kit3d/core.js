@@ -35,7 +35,7 @@ const CAP=[];{let g=[];const push=()=>{if(g.length)CAP.push(g);g=[]};VO.words.fo
 const cE=$('cap');cE.style.cssText=`top:${TALL?1560:1215}px;width:${W-80}px;font-size:${TALL?56:50}px`;
 function cap(t){if(WIDE)return;let on='';for(let i=0;i<CAP.length;i++){const g=CAP[i],a=g[0][1]-.04,b=Math.min(g[g.length-1][2]+.4,CAP[i+1]?CAP[i+1][0][1]-.04:1e9);if(t>=a&&t<b&&t<ED.a-.1){on='<span>'+g.map(q=>t>=q[1]-.03&&t<q[2]+.12?`<b>${q[0]}</b>`:q[0]).join(' ')+'</span>';break}}if(cE._h!==on){cE._h=on;cE.innerHTML=on}}
 /* ---------- the closing card. site: the next step is on this page; mtg: the address. ED = {a: it starts, q: the title, l1, s: {n, b, u}, m: {n, u}, risk, t:[l1,n,btn,pop,u,risk]} ---------- */
-let ED=null;const site=VAR=='site';
+let ED=null;const site=VAR!='mtg';
 function ending(o){ED=o;const c=site?o.s:o.m;$('e0').textContent=o.q;$('e1').innerHTML=o.l1||'Now you <u>know.</u>';$('e2').innerHTML=`<b>${c.n}</b>`+(site&&o.ar?'<em id="ar">↓</em>':'');$('btn').textContent=site?'JOIN PARITY NOW':'mtgtribe.com/parity';$('e4').textContent=c.u;$('e5').innerHTML=o.risk.replace('|',WIDE?' ':'<br>');
  const pos=WIDE?[170,226,452,610,790,960]:TALL?[430,500,760,990,1180,1400]:[190,250,480,680,850,1080],fz=WIDE?[30,170,50,66,46,25]:TALL?[36,150,54,64,50,30]:[32,140,48,62,46,28];['e0','e1','e2','e3','e4','e5'].forEach((k,i)=>{$(k).style.top=pos[i]+'px';$(k).style.fontSize=fz[i]+'px'})}
 function endR(t){const a=ED.a,on=t>=a-.1;$('end').style.visibility=on?'visible':'hidden';$('hud').style.opacity=on?0:1;if(!on)return;const st=(i,b,dy=46)=>{const q=eo(P(t,b,.7));$(i).style.opacity=cl(q*1.3);$(i).style.transform=`translateY(${(1-q)*dy}px)`};const[t1,tn,tb,tp,tu,tr]=ED.t;st('e0',a);st('e1',t1,70);st('e2',tn);st('e3',tb,70);st('e4',tu);st('e5',tr);

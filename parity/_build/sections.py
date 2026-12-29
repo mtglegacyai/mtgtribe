@@ -234,7 +234,7 @@ def build(B, X):
 </section>'''
 
     # MTG's coaching for team builders (29 Dec 2026): "its own prominent section with a short, compelling, punchy, scroll-stopping, and powerful main heading,
-    # short description, bullet list, and the CTA button linked to my referral link". On his page only: a copy has no 'lead' video (build.OWN), so no section.
+    # short description, bullet list, and the CTA button linked to my referral link". A client copy has it too, with its own cut of the video and "this video" for his name (copykit).
     lead = ''
     if 'lead' in V:
         steps = ''.join(f'<li>{ic("check")}<span><b>{t}</b>{s}</span></li>' for t, s in LEAD)

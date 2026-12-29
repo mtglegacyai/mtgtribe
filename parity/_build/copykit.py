@@ -321,6 +321,7 @@ def dashboard(c, out, mod=None, hosted=True):
     s = sub(s, MTG_REF, c['ref'])
     s = sub(s, "MTG's own dashboard as", f"{N}'s own dashboard as", 1)
     s = sub(s, '<p class="mtg">MTG 👑 | Your Digital Architect</p>', f'<p class="mtg">{N}</p>', 1)
+    s = sub(s, '<small>Dashboard by MTG 👑</small>', f'<small>Dashboard by {N}</small>', 1)
     for a, b in [("<b>MTG's Own $1,000 Deposit</b>", '<b>A Real $1,000 Deposit</b>'), ('Watch My Real Deposit', 'Watch A Real Deposit'),
                  ('And MTG made his own $1,000 deposit and shows it on this page, from Binance to his credited balance.', 'And this page shows a real $1,000 deposit, from Binance to the credited balance.'),
                  ('MTG&#x27;s real deposit video walks you through it', 'the real deposit video walks you through it'),

@@ -995,7 +995,7 @@ if __name__ == '__main__':
     import app                                         # the website app, mtgtribe.com/parity/app/ (MTG, 24 Dec 2026)
     app.write(sys.modules[__name__], watch)
     import team                                        # the Team Room for members, mtgtribe.com/parity/team-room/ (MTG, 29 Dec 2026)
-    team.write(sys.modules[__name__], watch)
+    if team.READY: team.write(sys.modules[__name__], watch)
     if not LOCAL: update_sitemap(entries)
     print('parity/index.html', len(out) // 1024, 'KB' + ('' if LOCAL else '; sitemap-home.xml updated'), '(LOCAL videos)' if LOCAL else '')
     # the hosted copies for other builders (parity/_build/clients/<slug>.json -> mtgtribe.com/parity/<slug>/): rebuilt from this page every time

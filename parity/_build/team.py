@@ -15,6 +15,7 @@ No em or en dashes. No income promises, no rates."""
 import html, json, os, re, urllib.parse
 
 SLUG = 'team-room'
+READY = os.environ.get('PARITY_TEAM') == '1'          # private until MTG says to publish it (29 Dec 2026): then READY = True, and add parity/team-room/ and its pictures to git
 LIVE = []          # e.g. ('Every Tuesday', '7:00 PM South Africa', 'Team call: questions and answers', 'https://...')
 BREAK = 'Our live calls are taking a short break, and they resume in 2027. Ask MTG for the first date, and bring someone with you.'   # MTG, 29 Dec 2026; '' once LIVE is filled
 

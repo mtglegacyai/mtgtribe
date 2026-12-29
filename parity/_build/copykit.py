@@ -327,7 +327,9 @@ def build_client(cfg_path, srv=None, mod=None):
             if os.path.exists(os.path.join(out, f)): os.remove(os.path.join(out, f))
     manifest(os.path.join(out, 'manifest.webmanifest'), '/parity/')
     og(c, os.path.join(out, 'og.jpg'), 'Join Parity Today')
-    bad = check(os.path.join(out, 'index.html'), True, c['slug']) + check(team_room(c, out, mod), True, c['slug'])
+    bad = check(os.path.join(out, 'index.html'), True, c['slug'])
+    import team
+    if team.READY: bad += check(team_room(c, out, mod), True, c['slug'])
     if bad:
         print('\n'.join(bad[:40])); sys.exit(f'STOPPED: {len(bad)} traces of MTG left in parity/{c["slug"]}/')
     print(f'parity/{c["slug"]}/: {c["name"]}, {c["ref"]}, WhatsApp +{c["wa"]}; name shown from {w + 1 if w else 320} px; nothing of MTG left')

@@ -1,0 +1,20 @@
+{
+ "wide": {
+  "w": 1600,
+  "h": 900,
+  "s": 700,
+  "poster": "who-is-behind-neural-bet-explained-wide-cover.webp?v=4040b9a0",
+  "hd": "who-is-behind-neural-bet-explained-wide.mp4?v=ca106fb8",
+  "lite": "who-is-behind-neural-bet-explained-wide-lite.mp4?v=b32bd6dd",
+  "cover": "who-is-behind-neural-bet-explained-wide-cover.mp4?v=54c9e66b"
+ },
+ "tall": {
+  "w": 1080,
+  "h": 1350,
+  "s": 900,
+  "poster": "who-is-behind-neural-bet-explained-tall-cover.webp?v=a4f4ac9e",
+  "hd": "who-is-behind-neural-bet-explained-tall.mp4?v=6f1f6571",
+  "lite": "who-is-behind-neural-bet-explained-tall-lite.mp4?v=14415b3e",
+  "cover": "who-is-behind-neural-bet-explained-tall-cover.mp4?v=488b6bfe"
+ }
+}

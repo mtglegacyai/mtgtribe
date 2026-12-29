@@ -719,6 +719,9 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
 - **The top (hero) video ends without "Ask your referrer for their link" (MTG, 26 Dec 2026: "remove just that part ... Just that part only", then "Put the top video live"):** Parity's film
   is otherwise untouched: the sound stops after "... the strategy behind Parity Arbitrage", the closing picture holds, 2:16 instead of 2:18. The same files play on the dashboard, its
   video page, the downloads page, the app and the client copies. Its last picture still shows parity.club (he was told; change it only if he asks).
+- **Parity Club Support on this page (28 Dec 2026, their written reply to MTG):** mtgtribe.com/parity "is great and very professional as it is"; no domain with "Parity" in its name
+  (so never parityaffiliates.com or similar, for him or for client copies: /parity on his own site is what they like). Their condition: the link is shared directly with people he knows and
+  trusts, not posted publicly. What that means for the page's own address on socials and in ads is MTG's to clear up with them: ask him for their answer before preparing new public Parity posts or ads.
 - **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,

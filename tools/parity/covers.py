@@ -196,6 +196,28 @@ await p.screenshot({path:process.argv[2]});await b.close()})()""")
         if os.path.getsize(p) < 200 * 1024: break
     print(p, os.path.getsize(p) // 1024, 'KB')
 
+# The dashboard's link preview (mtgtribe.com/parity/dashboard/, 29 Dec 2026): the real page in a laptop. copykit.dashboard draws a client's with it too.
+# Build first, and run the local server (npx -y http-server . -p 8765 -c-1 -s). python3 tools/parity/covers.py boardog
+def boardog(url='http://localhost:8765/parity/dashboard/', out=None, label='mtgtribe.com/parity/dashboard'):
+    tmp = tempfile.mkdtemp(); shot, js = os.path.join(tmp, 'd.png'), os.path.join(tmp, 'd.js')
+    open(js, 'w').write("""const{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1180,height:738},deviceScaleFactor:1.5});
+await p.goto(process.argv[2]);await p.evaluate(()=>{document.getElementById('greet').textContent='Good Morning'});await p.addStyleTag({content:'.mtg-ud,.hnd{display:none!important}'});await p.waitForTimeout(1200);
+await p.screenshot({path:process.argv[3]});await b.close()})()""")
+    subprocess.run(['node', js, url, shot], check=True, env=dict(os.environ, NODE_PATH=subprocess.check_output(['npm', 'root', '-g'], text=True).strip()))
+    body = """<div class="c"><div style="position:absolute;left:56px;top:52px;display:flex;align-items:center;gap:14px;font-weight:800;font-size:20px;letter-spacing:.2em;color:#cfdde8">
+ <span style="width:44px;height:44px;display:block">MARK</span>PARITY ARBITRAGE</div>
+<div style="position:absolute;left:56px;top:158px;width:540px;font-weight:800;letter-spacing:-.04em;line-height:1.02;font-size:76px">Everything<br>Parity. <span style="color:#e9bd66">In One<br>Place.</span></div>
+<div style="position:absolute;left:56px;top:414px;width:480px;font-weight:600;font-size:27px;line-height:1.35;color:#d5e3ec">Every topic, video and answer,<br>one tap away.</div>
+<div style="position:absolute;left:56px;bottom:52px;display:inline-flex;align-items:center;padding:0 28px;height:62px;border-radius:999px;background:linear-gradient(180deg,#ffe08a,#e9b04a);color:#1d1400;font-weight:800;font-size:24px;box-shadow:0 16px 36px rgba(233,176,74,.4)">LABEL</div>
+<div style="position:absolute;left:600px;top:92px;width:680px;height:425px;padding:11px;border-radius:26px 26px 6px 6px;background:#05090c;box-shadow:0 0 0 2px #b98a3e,0 40px 90px rgba(0,0,0,.75)">
+ <div style="width:100%;height:100%;border-radius:16px 16px 3px 3px;background:url(SHOT) top left/100% auto"></div></div>
+<div style="position:absolute;left:566px;top:539px;width:760px;height:17px;border-radius:2px 2px 16px 16px;background:linear-gradient(180deg,#e2b264,#7d5a22)"></div></div>""".replace('SHOT', 'file://' + shot).replace('LABEL', label)
+    im = shoot(body, 1200, 630, 1); p = out or os.path.join(IMG, 'og-parity-dashboard.jpg')
+    for q in (88, 84, 80, 76):
+        im.save(p, 'JPEG', quality=q, optimize=True, progressive=True)
+        if os.path.getsize(p) < 200 * 1024: break
+    print(p, os.path.getsize(p) // 1024, 'KB')
+
 # The tile for MTG's income streams on the ClickBaitPays guide (MTG, 15 Dec 2026: Parity Arbitrage is his #2 stream): the gold style of the
 # PRENET tile there (Anton, a gold frame), Parity's mark where PRENET has its sparkle. Written to cbp/assets/s/ and tools/cbp/brand/streams/.
 ANTON = 'file://' + os.path.join(REPO, 'tools', 'youtube-thumbnails', 'Anton-Regular.ttf')

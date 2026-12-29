@@ -306,7 +306,7 @@ def write_all(B):
 {B.SPRITE}
 <div class="appbar"><header class="top">
  <a class="brand" href="/parity/" aria-label="Parity Arbitrage, MTG's Parity page">{B.mark()}<span class="bn">Parity</span><span class="bt">Arbitrage</span></a>
- <div class="tr"><a class="login" {L}>{ic("login")}<span>Log In</span>{NT}</a></div>
+ <div class="tr"><a class="login" {L}>{ic("login")}<span>Log In</span>{NT}</a>{B.DASH}</div>
 </header></div>
 <main id="main" class="wv">
 '''

@@ -447,6 +447,9 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   the checkout as the output folder), one new commit on its main, never a forced push: 30 video files with their light cuts, about 561 MB. **Before
   rebuilding it again, look first** (`git fetch`, compare with the last commit made here): the friend had changed nothing this time; if he has put his
   own link, number or name in, rebuild with those instead of the placeholders so nothing of his is lost. His page address was not published yet (404).
+  **Never update the friend's copy again (MTG, 29 Dec 2026: "never update [the friend's] copy, I don't want to give him something he didn't ask for, plus I
+  don't want to take up too much of his GitHub storage"):** it stays as it was on 21 Dec 2026. No rebuild, no push, no new videos, and never offer it. This
+  replaces the rebuild steps above. Only if MTG himself says the friend asked for something.
 - **The order form for Parity page copies, mtgtribe.com/paritycopy (MTG, 20 Dec 2026: "Annie just paid $1,000 for her 10 team members. So create a form
   that I can send to her and anyone else who's interested in the copy of my Parity page ... if they want me to include their profile pic ... they will
   send their images separately directly on WhatsApp"; live the same day):** one hand-written page (`paritycopy/index.html`, noindex, its own `og.jpg`),
@@ -661,6 +664,15 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   (`COPY['lead']`, lead09/client.py); its section and menu button come with it. Anything he keeps for himself alone: its key in `OWN` (build.py), copykit takes it out first. Pay-plan topic: never on TikTok. The 1080p file is a slightly smaller encode (GitHub refuses files over 100 MB).
   **Its button in the page's menu (MTG, the same day: "add a button on the dashboard as well for it ... just like other buttons that take a visitor straight to that particular section"):** "Build Your Team Of
   Ten", a row of its own under the twelve tiles (`.dt.dw`), opens `#lead`. When he says "the dashboard" about this page he can mean this menu. Screens under 790px tall get the tighter menu, so its Join button stays in view.
+- **The Team Room, mtgtribe.com/parity/team-room (MTG, 29 Dec 2026: "Yes, cook it"; private preview first, not live until he says so):** a page for people who already joined:
+  the first 7 days (days 1 to 3 for everyone, 4 to 7 for people who want a team), My Ten Names (kept in the visitor's own browser), the exact messages with Copy and WhatsApp
+  buttons, the videos in order, live team calls. `parity/_build/team.py` (its opening comment has the rules), run by build.py; every client copy gets its own (`copykit.team_room`).
+  noindex. **The live call times are not known:** `LIVE` is empty and the page says "Ask MTG For The Times"; never invent one (MTG, 29 Dec 2026: he sends them "once they resume in 2027"; the scheduled task "Team call times reminder" asks him every Tuesday and Friday: turn it off once
+  they are in, and empty `BREAK`). The words are those of his coaching video
+  "How To Invite Without Chasing" (3:53, his V3 voice, kit `tools/parity-explainers/invite10/`).
+- **Ten is written 10 on every Parity page (MTG, 29 Dec 2026: "Make ten a number like this 'My 10 Names' across the parity website pages where it appears on titles, descriptions, etc"):**
+  titles, descriptions, buttons, key moments, covers and link previews ("Build Your Team Of 10", "Find Your 10", "One voice teaches 10"). Only page addresses (build-your-team-of-ten) and the
+  word for word transcripts keep the word. New headlines in videos: 10 too.
 - **The play buttons have the Join button's ring (MTG, 24 Dec 2026: "the play buttons on the video thumbnails are just sitting there ... animate them ... so
   that they capture attention"):** he compared two versions on the preview and chose this one, "smooth and less intrusive": the button stays still, a gold
   ring grows out of it (`dkp`, the last block of parity.css), on every thumbnail and cover, big and small. The other one (the button tapping itself, with

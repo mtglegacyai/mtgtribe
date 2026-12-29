@@ -31,7 +31,7 @@ MTG_WA = '27721714626'
 LEFT = [r'\bMTG\b', 'mtgtribe', 'musathegiant', MTG_WA, '64A37BC04B7F', 'Digital Architect', r'\bMusa', 'mtg-face', 'mtg-photo',
         'mtg-player', 'MTG TRIBE', '👑']
 # the folders of /parity/ that are not client copies (a client's slug can never be one of these)
-RESERVED = {'videos', 'downloads', 'img', 'media', 'fonts', 'pdf', 'assets', 'app', 'join', 'login', 'copy', 'copies', 'clients', 'demo', 'parity'}
+RESERVED = {'videos', 'downloads', 'img', 'media', 'fonts', 'pdf', 'assets', 'app', 'join', 'login', 'copy', 'copies', 'clients', 'demo', 'parity', 'team-room'}
 SLUG_RX = re.compile(r'[a-z0-9]{3,24}')
 
 
@@ -263,8 +263,21 @@ def manifest(out_path, prefix):
 
 
 # addresses on a hosted copy that are files of the site, not links to MTG: the check leaves them out before it looks for MTG
-ASSET = re.compile(r'(?:https://media\.mtgtribe\.com/parity/media/|/parity/img/|/prenet/fonts/|/assets/tribe/mtg-player\.js|/assets/[\w.-]+\.js)'
+ASSET = re.compile(r'(?:https://media\.mtgtribe\.com/(?:download/)?parity/media/|/parity/img/|/prenet/fonts/|/assets/tribe/mtg-player\.js|/assets/[\w.-]+\.js)'
                    r'[^"\'\s)]*')
+
+
+def team_room(c, out, mod):
+    """their Team Room (MTG, 29 Dec 2026), at <their page>team-room/: team.py draws it with their name, face, number and link; the videos are the copy cuts"""
+    import team, watch
+    if not hasattr(watch, 'H'): watch.write_all(mod)
+    V = {k: {**v, **mod.COPY.get(k, {})} for k, v in mod.VIDEOS.items() if k not in mod.OWN}
+    d = os.path.join(out, team.SLUG); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(team.client(mod, watch, c, V))
+    import covers
+    im = covers.shoot(covers.og_card(watch.ART['team'], html.escape(c['name']) + '&#x27;s Team Room'), 1200, 630, 1)        # its own link preview, with their name
+    im.save(os.path.join(d, 'og.jpg'), 'JPEG', quality=86, optimize=True, progressive=True)
+    return os.path.join(d, 'index.html')
 
 
 def check(path, hosted, slug=None):
@@ -315,6 +328,8 @@ def build_client(cfg_path, srv=None, mod=None):
     manifest(os.path.join(out, 'manifest.webmanifest'), '/parity/')
     og(c, os.path.join(out, 'og.jpg'), 'Join Parity Today')
     bad = check(os.path.join(out, 'index.html'), True, c['slug'])
+    import team
+    if team.READY: bad += check(team_room(c, out, mod), True, c['slug'])
     if bad:
         print('\n'.join(bad[:40])); sys.exit(f'STOPPED: {len(bad)} traces of MTG left in parity/{c["slug"]}/')
     print(f'parity/{c["slug"]}/: {c["name"]}, {c["ref"]}, WhatsApp +{c["wa"]}; name shown from {w + 1 if w else 320} px; nothing of MTG left')

@@ -52,9 +52,9 @@ PAGES = {
               lead="A gambler needs a winner. Arbitrage needs a gap. A roulette wheel and one coin show the difference, the risks included, in 2:28.",
               sd='A gambler needs a winner. Arbitrage needs a gap. A roulette wheel and one coin show the difference, the risks included, in a 2:28 video.',
               sec=('#diff', 'The Difference')),
- 'lead': dict(h1='How To Build A Strong Parity Team: Find Your Ten In 7 Steps',
+ 'lead': dict(h1='How To Build A Strong Parity Team: Find Your 10 In 7 Steps',
               title='How To Build A Strong Parity Arbitrage Team: 7 Simple Steps With MTG (Video, 5 Minutes)', st='How To Build A Parity Arbitrage Team: 7 Steps (Video)',
-              lead="Has even one person joined through your link? Then you're already a leader. MTG's seven steps to find your ten, teach them, and lift them up, in 4:56.",
+              lead="Has even one person joined through your link? Then you're already a leader. MTG's seven steps to find your 10, teach them, and lift them up, in 4:56.",
               sec=('#lead', 'Build Your Team')),
  'whynow': dict(h1='Who Is The Founder And CEO Of Parity Arbitrage? Meet JD Osorio',
                 title='Parity Arbitrage Founder And CEO: JD Osorio (Video) | Why Now', st='Parity Arbitrage Founder And CEO: JD Osorio (Video)',
@@ -73,8 +73,8 @@ PAGES = {
                 sec=('#timing', 'Timing Is Everything')),
  'plan': dict(h1='Parity Arbitrage Compensation Plan Explained: 9%, 4% And 2% On 3 Levels',
               title='Parity Arbitrage Compensation Plan Explained (Video): 3 Levels, Worked Out With An Example', st='Parity Arbitrage Compensation Plan Explained (Video)',
-              lead="One voice teaches ten, and each of them teaches ten more. That is how Parity's optional 3-level plan adds up, worked out with a $100 example in 2:12. An example, not a promise.",
-              sd="One voice teaches ten, and each teaches ten more: how Parity's optional 3-level plan adds up, with a $100 example. An example, not a promise.",
+              lead="One voice teaches 10, and each of them teaches 10 more. That is how Parity's optional 3-level plan adds up, worked out with a $100 example in 2:12. An example, not a promise.",
+              sd="One voice teaches 10, and each teaches 10 more: how Parity's optional 3-level plan adds up, with a $100 example. An example, not a promise.",
               sec=('#plan', 'For Builders')),
  'deposit': dict(h1='How To Deposit On Parity Arbitrage From Binance, Step By Step',
                  title='How To Deposit On Parity Arbitrage From Binance (Video): A Real $1,000 Deposit, Step By Step', st='How To Deposit On Parity Arbitrage From Binance (Video)',
@@ -106,7 +106,7 @@ ART = {
               sub='The rider guesses the next move. The engineer measures a price gap that is already there.', wide='is-parity-arbitrage-crypto-trading-explained-cover-1280.webp'),
  'luck': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:28', og=['Is Parity', '<span class="g">Gambling?</span>', 'See The Difference'],
               sub='One crosses their fingers. One checks the numbers.', wide='is-parity-arbitrage-gambling-cover-1280.webp'),
- 'lead': dict(eye='PARITY ARBITRAGE VIDEO &middot; 4:56', og=['Stop Chasing', 'People. <span class="g">Find</span>', '<span class="g">Your Ten.</span>'],
+ 'lead': dict(eye='PARITY ARBITRAGE VIDEO &middot; 4:56', og=['Stop Chasing', 'People. <span class="g">Find</span>', '<span class="g">Your 10.</span>'],
               sub='Seven simple steps to build a strong team, with MTG.', wide='how-to-build-a-parity-arbitrage-team-cover-1280.webp'),
  'whynow': dict(eye='PARITY ARBITRAGE VIDEO &middot; 1:55', og=['Who Is The', '<span class="g">Founder &amp; CEO</span>', 'Of Parity Arbitrage?'], os=60,
                 sub='Meet JD Osorio, and see how prediction markets grew in 2026.', wide='parity-arbitrage-why-now-founder-ceo-jd-osorio-explained-cover-1280.webp',
@@ -117,7 +117,7 @@ ART = {
  'timing': dict(eye='PARITY ARBITRAGE VIDEO &middot; 1:39', og=['When Does', '<span class="g">My Deposit</span>', 'Start Trading?'],
                 sub='Posted, trades, results: three days, like a good bakery. And the 7 PM Panama cutoff.', wide='when-does-parity-arbitrage-start-trading-cover-1280.webp'),
  'plan': dict(eye='PARITY ARBITRAGE VIDEO &middot; 2:12', og=['The Parity', '<span class="g">Compensation</span>', '<span class="g">Plan</span>'],
-              sub='One voice teaches ten. How big is the choir? The 3 levels in one example, not a promise.', wide='parity-arbitrage-compensation-plan-3-levels-explained-cover-1280.webp',
+              sub='One voice teaches 10. How big is the choir? The 3 levels in one example, not a promise.', wide='parity-arbitrage-compensation-plan-3-levels-explained-cover-1280.webp',
               poster='parity-arbitrage-compensation-plan-3-levels-explained-phone.webp'),
  'deposit': dict(eye='PARITY ARBITRAGE VIDEO &middot; 4:10', og=['How To', '<span class="g">Deposit</span>', 'On Parity'],
                  sub='A real $1,000 deposit from Binance, every tap shown. Then the proof of payment.', poster='how-to-deposit-on-parity-arbitrage-from-binance-poster.webp',
@@ -147,6 +147,15 @@ ART['downloads'] = dict(eye='DOWNLOADS &middot; 14 VIDEOS', og=['Download', 'The
                         fan=['parity-arbitrage-2fa-setup-tutorial-poster.webp', 'what-is-a-prediction-market-explained-phone.webp', 'how-to-start-parity-arbitrage-explained-phone.webp'],
                         url='mtgtribe.com/parity/downloads', og_file='og-parity-downloads.jpg')
 
+# the Team Room's social preview (team.py; `tools/parity/covers.py watch team`): the club house of the video "How To Invite Without Chasing"
+ART['team'] = dict(eye='FOR PARITY MEMBERS', og=['The', '<span class="g">Team Room</span>'], os=92, subtop=322,
+                   sub='Your first 7 days, the exact words to send, and your 10 names. All in one place.', wide='parity-team-room-art.webp', nopl=True,
+                   url='mtgtribe.com/parity/team-room', og_file='og-parity-team-room.jpg')
+
+def dl_mb(B, f):
+    from downloads import mb
+    return mb(os.path.getsize(os.path.join(B.REPO, 'parity', 'media', f)))
+
 # The titles of the videos on the dashboard (dash.py: its sections, order and one line per video) and on the downloads page (downloads.py).
 CARD = {
  'explainer': ('Parity Arbitrage Explained', "Parity's own explainer: one event, two prices, and the gap Parity's technology looks for.", "Parity's Own Video"),
@@ -155,14 +164,14 @@ CARD = {
  'diff': ('Is This Crypto Trading?', "No. Crypto trading guesses where a price goes; Parity measures a price gap that's already there.", 'Explainer'),
  'luck': ('Is This Gambling?', 'A gambler needs a winner, arbitrage needs a gap: a roulette wheel and one coin show the difference.', 'Explainer'),
  'game': ('Everybody Sees The Game', "Parity's own story in one basketball shot: the opportunity is the gap between the prices, not the score.", 'Explainer'),
- 'lead': ('Build Your Team Of Ten', "One person joined through your link? You're already a leader. MTG's seven steps to find your ten.", 'For Builders'),
+ 'lead': ('Build Your Team Of 10', "One person joined through your link? You're already a leader. MTG's seven steps to find your 10.", 'For Builders'),
  'whynow': ('Why Now? Meet The Founder', 'The road that grew, JD Osorio, founder and CEO, and what comes next.', 'Explainer'),
  'week': ('How Do I Start?', 'If you can catch a flight, you can do this: your account, 2FA, your funds and your proof of payment.', 'Explainer'),
  'timing': ('When Does My Money Start Working?', 'Posted, trades, results: three days like a good bakery, and the 7 PM Panama time cutoff.', 'Explainer'),
  'twofa': ('Turn On 2FA', 'Protect your withdrawals with Google Authenticator: the QR code, your six-digit code, your backup codes.', 'Tutorial'),
  'deposit': ('Deposit From Binance', 'A real $1,000 deposit, every tap shown: your own address, the right network, and why you send $1,001.', 'Tutorial'),
  'proof': ('Submit Your Proof Of Payment', 'Amount sent and your transaction hash, so Parity can verify and credit your deposit.', 'Tutorial'),
- 'plan': ('How Does The Compensation Plan Work?', "One voice teaches ten: 9%, 4% and 2% on 3 levels, worked out with a $100 example. An example, not a promise.", 'For Builders'),
+ 'plan': ('How Does The Compensation Plan Work?', "One voice teaches 10: 9%, 4% and 2% on 3 levels, worked out with a $100 example. An example, not a promise.", 'For Builders'),
 }
 assert sorted(CARD) == sorted(SLUG), 'every video has its title'
 

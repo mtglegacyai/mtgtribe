@@ -627,6 +627,16 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   the main page's menu ("Get The App") and footer; not in client copies (copykit takes the links out). The video dashboard's styles are kept to the Watch screen (`scoped()`): two
   parts using one style name spoiled a row once. Preview card: `python3 tools/parity/covers.py appog`. Checks: `tools/parity/qa/app.js` and `app-same.js`. An app store
   app would need his own Google and Apple developer accounts: only if he asks.
+- **The Parity dashboard, mtgtribe.com/parity/dashboard (MTG, 29 Dec 2026: "give Parity a decent, nice, clean dashboard like we have on" his Bitcoin Wealth and ClickBaitPays websites,
+  "change the hamburger icon at the top right ... an icon of a dashboard ... lists all the topics on the left, that has the expand and collapse menu button ... Once you've done it, put it live"):** the top bar's
+  icon on the main page, the video pages and the downloads page opens it; **the pull-down menu is gone** (every line above about "the menu's tiles" is history: a button he wants "on the dashboard" is now a topic here).
+  `parity/_build/board.py` (the topics: `GROUPS`; its screens are the app's and the website's own parts, so the words always match), `board.css`, `board.js`, run by build.py. A menu of 18 topics on the left that folds to
+  its icons (remembered) on computers and slides in on phones and tablets under 1024px, Find (/), one topic at a time with arrows and Previous and Next, ticks for what was read (their own browser only), the app's Welcome.
+  Content stays one column. noindex. Every client copy has its own (`copykit.dashboard`, its icon opens it; `dashboard` is a reserved slug). A new section or video for the website: give it a topic in `GROUPS`.
+  **Second look, the same day (MTG, with screenshots of bellveraffiliates.com/learn: "not as beautiful as I thought ... it has the beautiful buttons at the bottom. It has the button in the middle of it that allows for
+  expanding and minimizing the menu to the left"): his Bellver dashboard is the model for every dashboard.** The gold button in the middle of the menu's edge on every screen size (phones too), an icon tile and one short line per topic
+  (`SHORT`: one line at 360px), the coloured outline buttons at the menu's foot (Log In, WhatsApp, Telegram, Main Page, TikTok, YouTube; a client's: Log In, WhatsApp, Main Page, All Videos), icons on lit rings, the main page's globe top right.
+  Preview: `python3 tools/parity/covers.py boardog`. Check: `node tools/parity/qa/dashboard.js [/parity/<slug>/dashboard/]` must say ALL OK.
 - **A sample explainer in the hero video's style, code only (MTG, 24 Dec 2026: "in that style, in that same voice ... without using my agent credits, just
   using code only ... just as a sample, so that then I can decide"):** 58 s, 16:9, sent to him, not published; kit and findings in
   `tools/parity-explainers/code01/README.md`. The narrator is Parity's own recording, cut from the hero video (dry track, no music under it), so it can only say

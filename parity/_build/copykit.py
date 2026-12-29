@@ -19,7 +19,7 @@ check() stops the build if anything of MTG is left.
 
 A client json: name (12 letters or less), ref (https://parity.club/join?ref=CODE), whatsapp (digits with the country code), optional photo
 (a picture file, square works best; kept outside the website) and team (who sent them, for MTG's records). No em or en dashes."""
-import glob, hashlib, html, http.server, json, os, re, shutil, socketserver, subprocess, sys, tempfile, threading, urllib.parse
+import contextlib, glob, hashlib, html, http.server, json, os, re, shutil, socketserver, subprocess, sys, tempfile, threading, urllib.parse
 from PIL import Image, ImageOps
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -31,7 +31,7 @@ MTG_WA = '27721714626'
 LEFT = [r'\bMTG\b', 'mtgtribe', 'musathegiant', MTG_WA, '64A37BC04B7F', 'Digital Architect', r'\bMusa', 'mtg-face', 'mtg-photo',
         'mtg-player', 'MTG TRIBE', '👑']
 # the folders of /parity/ that are not client copies (a client's slug can never be one of these)
-RESERVED = {'videos', 'downloads', 'img', 'media', 'fonts', 'pdf', 'assets', 'app', 'join', 'login', 'copy', 'copies', 'clients', 'demo', 'parity', 'team-room'}
+RESERVED = {'videos', 'downloads', 'img', 'media', 'fonts', 'pdf', 'assets', 'app', 'join', 'login', 'copy', 'copies', 'clients', 'demo', 'parity', 'team-room', 'dashboard'}
 SLUG_RX = re.compile(r'[a-z0-9]{3,24}')
 
 
@@ -65,12 +65,9 @@ def strip_notes(s):
 _BASE = None
 
 
-def base(mod=None):
-    """MTG's page, built again with the copies' videos, his code notes out (once per run)"""
-    global _BASE
-    if _BASE is not None: return _BASE
-    if mod is None:
-        import build as mod
+@contextlib.contextmanager
+def copies_videos(mod):
+    """the page's videos as the copies play them, for the time of a with block"""
     keep = dict(mod.VIDEOS)
     for k in mod.OWN: mod.VIDEOS.pop(k)                                   # on MTG's page only: the copies never carry it (none today)
     missing = [k for k in mod.VIDEOS if k not in mod.COPY and k not in mod.CLEAN]
@@ -83,18 +80,25 @@ def base(mod=None):
         if 'poster' in c: assert os.path.isfile(os.path.join(REPO, c['poster'].lstrip('/'))), f'missing {c["poster"]}'
         mod.VIDEOS[k] = {**mod.VIDEOS[k], **c}
     try:
-        s = mod.page(readable=True)                                       # the scripts as written: strip_notes() takes the notes out, builders can read the rest
+        yield
     finally:
         mod.VIDEOS.clear(); mod.VIDEOS.update(keep)
+
+
+def base(mod=None):
+    """MTG's page, built again with the copies' videos, his code notes out (once per run)"""
+    global _BASE
+    if _BASE is not None: return _BASE
+    if mod is None:
+        import build as mod
+    with copies_videos(mod):
+        s = mod.page(readable=True)                                       # the scripts as written: strip_notes() takes the notes out, builders can read the rest
     s = sub(s, mod.hero_words(mod.HERO), mod.hero_words(mod.HERO_COPY), 1)      # "I Put In My Own $1,000" is MTG's own story: a copy keeps the neutral headline
     s = rsub(s, r'<script type="application/ld\+json">.*?</script>\n?', '', flags=re.S)
     s = rsub(s, r'<a class="vall".*?</a>', '', 1)                       # the video dashboard is MTG's own too
-    s = rsub(s, r'<a class="da ap".*?</a>', '', 1)                      # and so is the app (mtgtribe.com/parity/app/, 24 Dec 2026)
     s = rsub(s, r'<nav class="vids".*?</nav>', '', 1)                        # the video pages are MTG's own: a copy is one page
     s = rsub(s, r'<script type="speculationrules">.*?</script>\n?', '', 1, flags=re.S)   # and so there is no next page to load ahead
-    # the menu's first tile opens MTG's video dashboard on his page; on a copy it plays the explainer, as it did before 21 Dec 2026
-    s = sub(s, '<a class="dt" href="/parity/videos/" style="--i:0">', '<button class="dt" type="button" data-watch style="--i:0">', 1)
-    s = rsub(s, r'(<button class="dt" type="button" data-watch style="--i:0">.*?<span>)Watch The Videos(</span>)</a>', r'\1Watch The Video\2</button>', 1, flags=re.S)
+    s = sub(s, 'class="menu-b" href="/parity/dashboard/"', 'class="menu-b" href="dashboard/"', 1)        # the top bar's icon opens their own dashboard (dashboard())
     s = sub(s, ' <a href="https://www.musathegiant.com/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>', '', 1)
     for a, b in [("MTG&#x27;s step-by-step video shows every tap.", "The step-by-step video shows every tap."),
                  ("MTG's step-by-step video shows every tap.", "The step-by-step video shows every tap.")]:
@@ -163,11 +167,11 @@ def personalise(s, c, mode):
         if c['photo']:
             return f'<img class="pf" src="{p96}" srcset="{p96} 96w, {p192} 192w" sizes="{n}px" width="{n}" height="{n}"{lazy} decoding="async" alt="">'
         return f'<span class="pf ini" aria-hidden="true">{html.escape(c["name"][0].upper())}</span>'
-    s = rsub(s, r'<img class="pf" src="[^"]*mtg-face-96\.webp[^>]*? width="(\d+)" height="\d+"[^>]*>', theirs, 7)
+    s = rsub(s, r'<img class="pf" src="[^"]*mtg-face-96\.webp[^>]*? width="(\d+)" height="\d+"[^>]*>', theirs, 6)
     s = sub(s, '<span class="it">Invited By </span><b>MTG</b>', f'<span class="it">Invited By </span><b>{N}</b>', 1)
     s = rsub(s, r'https://wa\.me/' + MTG_WA + r'\?text=[^"\']*', WA.replace('\\', '\\\\'))
     for old, new, n in [
-            ('WhatsApp MTG', f'WhatsApp {N}', 2),
+            ('WhatsApp MTG', f'WhatsApp {N}', 1),
             ('<b>MTG Helps You</b>', f'<b>{N} Helps You</b>', 1),
             ('Questions? Chat With MTG', f'Questions? Chat With {N}', 2),
             ("MTG's link is your invitation", f"{N}'s link is your invitation", None),
@@ -280,6 +284,67 @@ def team_room(c, out, mod):
     return os.path.join(d, 'index.html')
 
 
+_DASH = None
+
+
+def dashboard(c, out, mod=None, hosted=True):
+    """their dashboard (MTG, 29 Dec 2026), at <their page>dashboard/: board.py's, with the copies' videos, their link, number, name and face"""
+    global _DASH
+    if mod is None:
+        import build as mod
+    import board, watch
+    if _DASH is None:
+        if not hasattr(watch, 'H'): watch.write_all(mod)
+        with copies_videos(mod):
+            mod.page()                                                    # the parts (answers, links) with the copies' videos
+            _DASH = strip_notes(board.page(mod, watch, home='../', own=False))
+    s, N = _DASH, html.escape(c['name'], quote=True)
+    url = (f"https://mtgtribe.com/parity/{c['slug']}/" if hosted else c['site'])
+    s = rsub(s, r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex, nofollow">', 1)
+    s = sub(s, '<meta name="author" content="MTG">', f'<meta name="author" content="{N}">', 1)
+    s = sub(s, '<meta property="og:site_name" content="MTG TRIBE">', '<meta property="og:site_name" content="Parity Arbitrage">', 1)
+    s = rsub(s, r'<meta property="og:url" content="[^"]*">\n', f'<meta property="og:url" content="{url}dashboard/">\n' if url else '', 1)
+    s = rsub(s, r'https://mtgtribe\.com/parity/img/og-parity-dashboard\.jpg\?v=\w+', (url + 'dashboard/og.jpg') if hosted else url + 'img/og-parity.jpg', 2)
+    s = sub(s, 'one topic at a time. mtgtribe.com/parity/dashboard">', 'one topic at a time">', 1)
+    s = sub(s, 'href="/assets/favicon-32.png?v=2"', 'href="/parity/img/app-192.png"', 1)
+    pre = '../' if hosted else '../img/inviter-'
+    p96, p192 = ('../photo-96.webp', '../photo-192.webp') if hosted else (pre + '96.webp', pre + '192.webp')
+    def theirs(m):
+        k, lazy = m.group(1), ' loading="lazy"' if 'loading="lazy"' in m.group(0) else ''
+        if c['photo']: return f'<img class="pf" src="{p96}" srcset="{p96} 96w, {p192} 192w" sizes="{k}px" width="{k}" height="{k}"{lazy} decoding="async" alt="">'
+        return f'<span class="pf ini" aria-hidden="true">{html.escape(c["name"][0].upper())}</span>'
+    s = rsub(s, r'<img class="pf" src="[^"]*mtg-face-96\.webp[^>]*? width="(\d+)" height="\d+"[^>]*>', theirs)
+    WA = 'https://wa.me/' + c['wa'] + '?text=' + urllib.parse.quote("Hi, I'm on your Parity dashboard and I have a question." if c['ph'] else f"Hi {c['name']}, I'm on your Parity dashboard and I have a question.")
+    s = rsub(s, r'https://wa\.me/' + MTG_WA + r'\?text=[^"\']*', WA)
+    s = sub(s, "encodeURIComponent('Hi MTG, a question about Parity: '" if "encodeURIComponent('Hi MTG" in s else 'encodeURIComponent("Hi MTG, a question about Parity: "', 'encodeURIComponent("Hi, a question about Parity: "', 1)
+    s = rsub(s, r' <a href="[^"]*privacy-policy\.html"[^>]*>Privacy Policy</a>', '')
+    s = sub(s, MTG_REF, c['ref'])
+    s = sub(s, "MTG's own dashboard as", f"{N}'s own dashboard as", 1)
+    s = sub(s, '<p class="mtg">MTG 👑 | Your Digital Architect</p>', f'<p class="mtg">{N}</p>', 1)
+    s = sub(s, '<small>Dashboard by MTG 👑</small>', f'<small>Dashboard by {N}</small>', 1)
+    for a, b in [("<b>MTG's Own $1,000 Deposit</b>", '<b>A Real $1,000 Deposit</b>'), ('Watch My Real Deposit', 'Watch A Real Deposit'),
+                 ('And MTG made his own $1,000 deposit and shows it on this page, from Binance to his credited balance.', 'And this page shows a real $1,000 deposit, from Binance to the credited balance.'),
+                 ('MTG&#x27;s real deposit video walks you through it', 'the real deposit video walks you through it'),
+                 (', in MTG&#x27;s voice.', '.'), ('MTG shows you how to build a strong team', 'this video shows you how to build a strong team'),
+                 ('Message MTG on WhatsApp and he will walk you through it, step by step.', f'Message {N} on WhatsApp, and you&#x27;ll be guided through it, step by step.'),
+                 ("MTG&#x27;s step-by-step video shows every tap.", 'The step-by-step video shows every tap.'), ("MTG's step-by-step video shows every tap.", 'The step-by-step video shows every tap.')]:
+        s = s.replace(a, b)
+    s = re.sub(r'\bMTG\b(?=(?:&#x27;|\')s link| Helps You| is one| is with you| anything| as your| As Your|</b></span><a class="login"|</span></a>|</a></p></details>| On WhatsApp|</b>A real| can answer)', N, s)
+    if not hosted:                                                        # a folder of its own: every file from the copy's folders, one level up
+        s = s.replace('<link rel="preconnect" href="https://media.mtgtribe.com">\n', '').replace("if(location.protocol==='http:'&&location.hostname==='mtgtribe.com')location.replace('https:'+location.href.slice(5));", '')
+        s = s.replace('/parity/img/', '../img/').replace('https://media.mtgtribe.com/parity/media/', '../media/').replace('/prenet/fonts/', '../fonts/')
+        s = re.sub(r'/assets/tribe/mtg-player\.js\?v=\w+', '../assets/player.js', s); s = re.sub(r'/assets/(video-return|updown)\.js\?v=\w+', r'../assets/\1.js', s)
+    else: s = squeeze(s, mod)
+    d = os.path.join(out, board.SLUG); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(s)
+    if hosted:
+        import covers
+        srv = serve()
+        try: covers.boardog(f'http://127.0.0.1:{srv.server_address[1]}/parity/{c["slug"]}/dashboard/', os.path.join(d, 'og.jpg'), html.escape(c['name']) + '&#x27;s Dashboard')
+        finally: srv.shutdown()
+    return os.path.join(d, 'index.html')
+
+
 def check(path, hosted, slug=None):
     """nothing of MTG may be left; a hosted copy may load the site's files, but may not link to any page of MTG's"""
     bad = []
@@ -328,6 +393,7 @@ def build_client(cfg_path, srv=None, mod=None):
     manifest(os.path.join(out, 'manifest.webmanifest'), '/parity/')
     og(c, os.path.join(out, 'og.jpg'), 'Join Parity Today')
     bad = check(os.path.join(out, 'index.html'), True, c['slug'])
+    bad += check(dashboard(c, out, mod), True, c['slug'])
     import team
     if team.READY: bad += check(team_room(c, out, mod), True, c['slug'])
     if bad:

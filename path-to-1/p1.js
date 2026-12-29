@@ -39,7 +39,7 @@ const PICKS = [
    cg: 'https://www.coingecko.com/en/coins/bubblemaps' },
  { id: 'falcon-finance-ff', sym: 'FF', name: 'Falcon Finance', pin: 6, tag: 'Synthetic dollar USDf, backed by crypto and tokenised assets (launched Sep 2025)', cap: 'max',
    warn: 'Watch only for now: it hit an all time low this week, and 209 million FF unlock on 29 Dec.',
-   snap: { p: 0.0430, circ: 3.749e9, sup: 10e9, ath: 0.7708, atl: 0.03477, rank: 162 },
+   snap: { p: 0.0430, circ: 3.749e9, sup: 10e9, ath: 0.7708, atl: 0.02924, rank: 162 },
    lift: ['Runs USDf, a dollar coin with about $1.5 billion in circulation', 'Already a top 200 coin, listed on Binance, Upbit, Bybit and Kraken', 'A fixed max supply of 10 billion FF, so no new FF can be minted'],
    hold: ['About 209 million FF (5.6% of circulating supply) unlock on 29 Dec 2026, and FF unlocks every month', 'Fell about 54% in the week to 11 Dec 2026', 'Run by people from DWF Labs, and USDf briefly lost its dollar link in July 2025'],
    cg: 'https://www.coingecko.com/en/coins/falcon-finance-ff' },
@@ -59,7 +59,7 @@ const PICKS = [
    warn: 'Strong backers and real customers, but a big unlock of backer and team coins lands on 15 Jan 2027.',
    snap: { p: 0.00882, circ: 2.843e9, sup: 10e9, ath: 0.1311, atl: 0.00622, rank: 604 },
    lift: ['The company says it earned about $15 million in 2024, and it spent $12 million buying back SIGN in Aug 2025', 'Building a national digital ID with Sierra Leone and Bhutan, and works with Thailand and Abu Dhabi', 'Backed by Sequoia and YZi Labs (formerly Binance Labs), and listed on Binance, Coinbase and Bybit'],
-   hold: ['About 667 million SIGN for backers and the team unlock on 15 Jan 2027, about 23% of circulating supply', 'Its revenue is reported by the company only, and no buyback has been confirmed in 2026', 'At $1 its FDV would be $10 billion'],
+   hold: ['About 667 to 750 million SIGN for backers and early team members unlock on 15 Jan 2027, about 23% to 26% of circulating supply (DefiLlama and CoinGecko disagree)', 'Its revenue is reported by the company only, and no buyback has been confirmed in 2026', 'At $1 its FDV would be $10 billion'],
    cg: 'https://www.coingecko.com/en/coins/sign' },
  { id: 'lista', sym: 'LISTA', name: 'Lista DAO', pin: 10, tag: 'BNB staking and lisUSD lending on BNB Chain, backed by Binance Labs (launched Jun 2024)', cap: 'max',
    warn: 'High risk: real fees, but money held in it is down 67% from its peak and it has only one backer.',
@@ -147,7 +147,7 @@ const DATES = [
  { d: '2027-01-08', sym: 'CC', t: 'Canton Coin ETF: REX-Osprey filing date', s: 'The date REX-Osprey set for its Canton Coin ETF filing to take effect. It has moved before and can move again.' },
  { d: '2027-01-15', sym: 'ETHFI', approx: true, t: 'ether.fi team unlock: about 8.9 million ETHFI (mid January)', s: 'Under 1% of the supply, for core contributors. Trackers differ on the exact day and on weekly or monthly steps, and the last team tokens unlock around 15 Mar 2027.' },
  { d: '2027-01-18', sym: 'BMT', t: 'Bubblemaps unlock: about 9.7 million BMT', s: 'About 1.2% of circulating supply, for investors. Small.' },
- { d: '2027-01-15', sym: 'SIGN', t: 'Sign unlock: about 667 million SIGN', s: 'About 23% of circulating supply, for backers and the team. A big unlock, so watch for sell pressure around this date.' },
+ { d: '2027-01-15', sym: 'SIGN', t: 'Sign unlock: about 667 to 750 million SIGN', s: 'About 23% to 26% of circulating supply, for backers and early team members. DefiLlama shows 666.67 million, CoinGecko 750 million (500 million for backers in both). A big unlock, so watch for sell pressure around this date.' },
  { d: '2027-01-31', sym: 'NIGHT', approx: true, t: 'Midnight reserve may start paying out (around January)', s: 'Expected when anyone can start running the network. The reserve is a large share of all NIGHT, so watch how fast it pays out.' },
  { d: '2027-03-01', sym: 'NIGHT', approx: true, t: 'Midnight airdrop claims close (early March)', s: 'About 2.5 billion NIGHT were still unclaimed in mid September. What happens to unclaimed NIGHT matters for circulating supply.' }
 ];
@@ -357,7 +357,7 @@ if ('IntersectionObserver' in window) {
  document.querySelectorAll('main > section').forEach((s) => io.observe(s));
 }
 
-fetch('/path-to-1/tokenomics.json?v=14', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
+fetch('/path-to-1/tokenomics.json?v=15', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
  if (j && j.coins) { j.coins.forEach((x) => { TOK[x.sym] = x; }); TOKD = j.updated || ''; render(); }
 }).catch(() => { /* page works without the tokenomics file */ });
 render();

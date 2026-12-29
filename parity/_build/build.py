@@ -155,6 +155,8 @@ JD_IMG = ('<img class="jdp" src="/parity/img/parity-arbitrage-founder-ceo-jd-oso
           'width="112" height="112" loading="lazy" decoding="async" alt="JD Osorio, founder and CEO of Parity Arbitrage">')
 JD_SIZE = 'sizes="112px" width="112" height="112"'    # the page draws him at 168 (sections.py, watch.py)
 assert JD_SIZE in JD_IMG
+# the dashboard's button, in the top bar of every Parity page (MTG, 29 Dec 2026); a client copy's opens its own (copykit.py)
+DASH = '<a class="menu-b" href="/parity/dashboard/" aria-label="Open the dashboard: every topic in one place" title="Dashboard"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-dash"/></svg></a>'
 # moving between the Parity pages starts loading the next one the moment a link is hovered or touched (browsers that can; the others as before)
 SPEC = '<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/parity/*"},"eagerness":"moderate"}]}</script>'
 # every video's own page, for the footer of the main page (all of them: three were missing before 21 Dec 2026)
@@ -169,6 +171,7 @@ ICONS = {
  'plane': '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
  'arrow': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
  'check': '<path d="M20 6 9 17l-5-5"/>',
+ 'dash': '<rect width="7" height="9" x="3" y="3" rx="1.6"/><rect width="7" height="5" x="14" y="3" rx="1.6"/><rect width="7" height="9" x="14" y="12" rx="1.6"/><rect width="7" height="5" x="3" y="16" rx="1.6"/>',
  'menu': '<line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>',
  'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
  'play': '<polygon points="6 3 20 12 6 21 6 3"/>',
@@ -741,24 +744,8 @@ def page(readable=False):
     vol_aria = 'Monthly prediction market trading volume in 2026, in billions of dollars: ' + ', '.join(f'{m} {v:g}' for m, v in VOL) + '.'
     story = ''.join(f'<li>{ic("check")}<p class="when">{w}</p><b>{t}</b><small>{h}</small></li>' for w, t, h in STORY)
     tape = ''.join(f'<span class="tk"><b>{n}</b><em>{p}</em><i class="{d}">{"&#9650;" if d == "up" else "&#9660;"}{c}</i></span>' for n, p, d, c in TAPE)
-    tiles = [('play', 'Watch The Videos', 'href="/parity/videos/"'), ('scale', 'How It Works', 'href="#how"'), ('zap', 'Not Crypto Trading', 'href="#diff"'),
-             ('clock', 'Why Now', 'href="#now"'), ('steps', '3 Simple Steps', 'href="#start"'), ('file', 'The Terms', 'href="#terms"'),
-             ('shield', 'Secure With 2FA', 'type="button" data-play="twofa"'), ('receipt', 'Proof Of Payment', 'type="button" data-play="proof"'),
-             ('calendar', 'Timing Is Everything', 'href="#timing"'), ('net', 'Comp Plan', 'href="#plan"'), ('coins', 'Who Earns Commissions', 'href="#eligible"'),
-             ('help', 'Quick Answers', 'href="#faq"')]
-    # MTG, 29 Dec 2026: "add a button on the dashboard as well for it ... just like other buttons that take a visitor straight to that particular
-    # section": his coaching video's section, one row of its own under the twelve. The client copies have it too, with their own cut of the video (COPY).
-    if 'lead' in VIDEOS: tiles.append(('users', 'Build Your Team Of 10', 'href="#lead"'))
-    # MTG, 21 Dec 2026: "The pull-down menu has a button that says 'Watch the video' I want that button to link to a clean video dashboard":
-    # the first tile opens the dashboard, mtgtribe.com/parity/videos/ (watch.py). The client copies keep playing the explainer (copykit.py).
-    def tile(i, icon, label, attrs):
-        tag = 'button' if attrs.startswith('type=') else 'a'
-        return f'<{tag} class="dt{" dw" if i == 12 else ""}" {attrs} style="--i:{i}">{ic(icon)}<span>{label}</span></{tag}>'
-    drop = ('<nav class="drop" id="drop" aria-label="Menu"><p class="dhead">Parity In 2 Minutes</p>' + ''.join(tile(i, *t) for i, t in enumerate(tiles)) +
-            f'<p class="dhead">Take Action</p><a class="da wa" {W} style="--i:9">{wav(34)}<span>WhatsApp MTG</span></a>'
-            f'<a class="da li" {L} style="--i:10">{ic("login")}<span>Log In To Parity{NT}</span></a>'
-            f'<a class="da ap" href="/parity/app/" style="--i:11">{ic("download")}<span>Get The App: Free, No App Store</span></a>'
-            f'<a class="cta dgo" {R} style="--i:11">Join Parity Now{NT} {ic("arrow", "go")}</a></nav>')
+    # The dashboard (MTG, 29 Dec 2026: "change the hamburger icon at the top right ... an icon of a dashboard, such that when clicked it takes the visitor
+    # into the professionally designed dashboard that lists all the topics on the left"): it took the place of the pull-down menu; board.py draws it.
     # App navigation (MTG, 18 Dec 2026): the section strip and the side rail were removed the same day (MTG: "we overdid the navigation ...
     # the top one that pops up once you start scrolling down is too much ... on bigger screens ... it must be at the bottom"). The bottom
     # bar is the navigation on every screen size; the left and right arrow keys stay (parity.js).
@@ -804,10 +791,9 @@ def page(readable=False):
 <div class="appbar" id="appbar">
 <header class="top">
  <a class="brand" href="#top" aria-label="Parity Arbitrage, back to the top">{mark()}<span class="bn">Parity</span><span class="bt">Arbitrage</span></a>
- <div class="tr"><span class="inv">{face(40)}<span class="it">Invited By </span><b>MTG</b></span><a class="login" {L}>{ic("login")}<span>Log In</span>{NT}</a><button class="menu-b" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drop">{ic("menu", "i-open")}{ic("x", "i-close")}</button></div>
+ <div class="tr"><span class="inv">{face(40)}<span class="it">Invited By </span><b>MTG</b></span><a class="login" {L}>{ic("login")}<span>Log In</span>{NT}</a>{DASH}</div>
 </header>
 </div>
-{drop}
 {dock}
 
 <main id="main">
@@ -994,6 +980,8 @@ if __name__ == '__main__':
     entries.append(downloads.write(sys.modules[__name__], watch))
     import app                                         # the website app, mtgtribe.com/parity/app/ (MTG, 24 Dec 2026)
     app.write(sys.modules[__name__], watch)
+    import board                                       # the dashboard, mtgtribe.com/parity/dashboard/ (MTG, 29 Dec 2026)
+    board.write(sys.modules[__name__], watch)
     import team                                        # the Team Room for members, mtgtribe.com/parity/team-room/ (MTG, 29 Dec 2026)
     if team.READY: team.write(sys.modules[__name__], watch)
     if not LOCAL: update_sitemap(entries)

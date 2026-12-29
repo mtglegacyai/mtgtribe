@@ -39,7 +39,7 @@ w = copykit.fit(s, os.path.join(OUT, 'index.html'), 'file://' + os.path.join(OUT
 print(f"top bar: {c['name']} shown from {w + 1 if w else 320} px wide" + (', initial or photo only below' if w else ''))
 open(os.path.join(OUT, '.nojekyll'), 'w').write('')
 P = lambda *a: os.path.join(REPO, *a)
-page = open(os.path.join(OUT, 'index.html'), encoding='utf-8').read()
+page = open(os.path.join(OUT, 'index.html'), encoding='utf-8').read() + open(copykit.dashboard(c, OUT, hosted=False), encoding='utf-8').read()     # and their dashboard
 imgs = set(re.findall(r'img/([A-Za-z0-9._-]+\.(?:webp|png|jpg|svg))', page)) | {'app-192.png', 'app-512.png', 'app-maskable-512.png', 'app-apple-180.png'}
 for f in sorted(imgs - {'og-parity.jpg', 'inviter-96.webp', 'inviter-192.webp'}):
     shutil.copy2(P('parity', 'img', f), os.path.join(OUT, 'img', f))

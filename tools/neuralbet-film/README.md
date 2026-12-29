@@ -14,6 +14,12 @@ the team lists about each founder flies in as blocks, word by word, and slides i
 the app, which opens like a door for page 4. **Real people:** their two public photos stand still in a gold frame, exactly as on the page; nobody here moves, redraws, lights or speaks for them, there is no 3D likeness, and AS
 PRESENTED BY THE TEAM stands over each photo from the first fact on. Company names in letters only, never a logo. Extra answer: the two companies behind the app, from Quick Answers.
 
+Page 4, How Does The App Work? (`app/film.js`, 0:57 and one extra answer): the app is one giant telephone on black water. Its screen parts, we fly in, and its three cards are three small living worlds. **Open:** the way home, the queue, the
+sofa, the button in the chat. **Fund:** digital dollars roll along a rail from the exchange, and the Auto-deposit switch is a real one: green, the points lead to the company and LENT rises in gold as big as anything on the card; grey, they
+lead to a glass that waits. **Follow:** a board whose lines turn over, day by day, with losses among the gains; SAMPLE DATA stands on the board from its first moment and NOT A FORECAST joins it on the word. The address is dots, never
+letters. At the end we fly out the same way and the screen closes. Wide: the telephone lies on its side, cards next to each other. Tall: it stands, cards one under the other, and the camera scrolls. Extra answer: how you log in. The
+walkthrough video of the same page stays under the film; `sitemap.py` keeps both.
+
 ## Every film ends properly (MTG, 28 Dec 2026)
 
 **A new cut gets a new file name** (`TAKE` in encode.py: `...-explained-2-wide.mp4`), never the old one: media.mtgtribe.com is one storage for the live website and the
@@ -46,6 +52,7 @@ Listen to the last ten seconds alone before showing it: does it sound finished w
 | `what/film.js` | page 1: the 18 shots (`SH`), what happens when, `COVER` (the 6 second loop behind the play button) |
 | `how/film.js` | page 2: the shots go by station (a heading, `STEP`), the whole ring is turned under the lens so the light always comes from the camera's side; `atTop` turns every station to the camera when it is seen from above |
 | `team/film.js` | page 3: two towers, one bridge (`pylon`, `bridge`, `app3`), the small people who walk over it (`crowd`), the robot's places (`BP`), the two companies in its extra answer (`answer`). The founders' photos are the ones of the page, never moved, lit or changed: `PHOTO` undoes the film's own tone so they look the same here |
+| `app/film.js` | page 4: the telephone (`giant`), its three cards (`open1`, `fund`, `follow`), what is not in use waits under the water (`sunk`), names over the cards (`names`) and inside them (`here`), the login in its extra answer (`answer`) |
 | `render.js` | pictures: `node render.js what wide .4 test 8.6,33.4 OUT` for a look, `range` for the film |
 | `farm.sh` | every picture of the film: `bash farm.sh what 111 $W` (about 2 hours) |
 | `encode.py` | pictures and her voice become the films, the covers and `neuralbet/_build/voice/what.film.json` |

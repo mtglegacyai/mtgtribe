@@ -1,0 +1,20 @@
+{
+ "wide": {
+  "w": 1600,
+  "h": 900,
+  "s": 700,
+  "poster": "how-the-neural-bet-app-works-explained-wide-cover.webp?v=7ba48a38",
+  "hd": "how-the-neural-bet-app-works-explained-wide.mp4?v=0a6ef22a",
+  "lite": "how-the-neural-bet-app-works-explained-wide-lite.mp4?v=35907afd",
+  "cover": "how-the-neural-bet-app-works-explained-wide-cover.mp4?v=7b328080"
+ },
+ "tall": {
+  "w": 1080,
+  "h": 1350,
+  "s": 900,
+  "poster": "how-the-neural-bet-app-works-explained-tall-cover.webp?v=3b8d9a9c",
+  "hd": "how-the-neural-bet-app-works-explained-tall.mp4?v=97533f67",
+  "lite": "how-the-neural-bet-app-works-explained-tall-lite.mp4?v=8e07bfd3",
+  "cover": "how-the-neural-bet-app-works-explained-tall-cover.mp4?v=c9f4fc35"
+ }
+}

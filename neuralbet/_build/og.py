@@ -10,7 +10,7 @@ P = {'home': ('', 'Neural Bet, <em>Explained In Motion</em>', '14 short pages yo
      'what-is-neural-bet': ('what-is-neural-bet/', 'What Is <em>Neural Bet?</em>', 'The whole idea, explained in 3D.', '/tools/neuralbet-film/what/og.webp', ''),
      'how-it-works': ('how-it-works/', 'How Does <em>Neural Bet Work?</em>', 'Five steps, explained in 3D.', '/tools/neuralbet-film/how/og.webp', ''),
      'founders': ('founders/', 'Who Is Behind <em>Neural Bet?</em>', 'Meet the two co-founders. Explained in 3D.', '/tools/neuralbet-film/team/og.webp', ''),
-     'the-app': ('the-app/', 'Inside The <em>Neural Bet App</em>', 'Every tab, screen by screen.', 14.5, '/the-app'),
+     'the-app': ('the-app/', 'Inside The <em>Neural Bet App</em>', 'Open it, fund it, follow it. In 3D.', '/tools/neuralbet-film/app/og.webp', ''),
      'daily-tracking': ('daily-tracking/', 'What Will You <em>See Each Day?</em>', 'One day, line by line.', 7.6, ''),
      'where-your-money-goes': ('where-your-money-goes/', 'Where Does <em>Your Money Go?</em>', 'Your wallet, the switch, the loan.', 3.4, ''),
      'deposits-and-withdrawals': ('deposits-and-withdrawals/', 'Deposits And <em>Withdrawals</em>', 'Every tap, in and out. From $100.', 4.4, ''),

@@ -7,7 +7,8 @@ import hashlib, json, os, subprocess, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); NB = ROOT + '/neuralbet'
 PAGE = {'what': ('what-is-neural-bet-explained', 'what-is-neural-bet.mp3', [82.9, 96.8]),
         'how': ('how-neural-bet-works-explained', 'how-neural-bet-works.mp3', [67.0, 76.8667]),
-        'team': ('who-is-behind-neural-bet-explained', 'who-is-behind-neural-bet.mp3', [59.5])}
+        'team': ('who-is-behind-neural-bet-explained', 'who-is-behind-neural-bet.mp3', [59.5]),
+        'app': ('how-the-neural-bet-app-works-explained', 'how-the-neural-bet-app-works.mp3', [57.55])}
 # the take in a film's file name: a new cut of a published film gets the next number, never the old name, or the live page would play it before MTG's OK (the storage is shared by the live website and the preview)
 TAKE = {'what': '-2', 'how': '-2'}
 page, F = sys.argv[1:3]; ONLY = sys.argv[3:]; name, voice, cuts = PAGE[page]; NT = name + TAKE.get(page, ''); M = NB + '/media/'; IMG = NB + '/img/'; os.makedirs(M, exist_ok=True)

@@ -203,8 +203,8 @@ VOBJ = [vobj(N.VID, 'app', '#video', N.MOMENTS, {'@type': 'Organization', 'name'
 VTUT = [vobj(N.TUT, 'io', '#video', N.TUTM, {'@type': 'Person', 'name': 'MTG', 'url': SITE + '/'})]
 
 segs = lambda i: ''.join('<i class="' + ('on' if j < i else 'now' if j == i else '') + '"></i>' for j in range(len(STOPS)))
-FILMED = {'what': 'what-is-neural-bet', 'how': 'how-neural-bet-works', 'team': 'who-is-behind-neural-bet'}                                               # pages with a film of their own (MTG, 27 Dec 2026; src/film.js, tools/neuralbet-film/README.md); one page at a time, in page order. EXTRA: the buttons at the end of a film, each one an extra answer (when it starts, its name)
-EXTRA = {'what': {'y': (82.93, 'If Bitcoin Rises'), 'n': (96.85, 'If Bitcoin Falls')}, 'how': {'one': (67.03, 'If One Sells Out'), 'day': (76.9, 'How Many A Day?')}, 'team': {'co': (59.5, 'Which Companies?')}}
+FILMED = {'what': 'what-is-neural-bet', 'how': 'how-neural-bet-works', 'team': 'who-is-behind-neural-bet', 'app': 'how-the-neural-bet-app-works'}                                               # pages with a film of their own (MTG, 27 Dec 2026; src/film.js, tools/neuralbet-film/README.md); one page at a time, in page order. EXTRA: the buttons at the end of a film, each one an extra answer (when it starts, its name)
+EXTRA = {'what': {'y': (82.93, 'If Bitcoin Rises'), 'n': (96.85, 'If Bitcoin Falls')}, 'how': {'one': (67.03, 'If One Sells Out'), 'day': (76.9, 'How Many A Day?')}, 'team': {'co': (59.5, 'Which Companies?')}, 'app': {'log': (57.55, 'How Do I Log In?')}}
 SCN = open(SRCD + 'stage.js', encoding='utf-8').read(); GROUP = {k: t for t, ks in N.GROUPS for k in ks}; PARTS_IN = {}
 for k in T.TOPIC:                                                                    # a scene and its steps: the same number, or the build stops
     if k in FILMED: continue

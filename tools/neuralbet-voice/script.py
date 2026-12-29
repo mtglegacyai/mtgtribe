@@ -12,7 +12,8 @@ pays=pˈAz plus=plˈʌs polymarket=pˈɑlimˌɑɹkət prices=pɹˈIsᵻz questio
 telegram=tˈɛləɡɹˌæm than=ðən there=ðɛɹ this=ðɪs three=θɹˈi ticket=tˈɪkət together=təɡˈɛðəɹ trade=tɹˈAd two=tˈu website=wˈɛbsˌIt what=wˌʌt when=wˌɛn will=wɪl with=wɪð works=wˈɜɹks yes=jˈɛs you=ju yours=jˈɔɹz zero=zˈɪɹO
 pay=pˈA that's=ðˈæts page=pˈAʤ you'll=jul thank=θˈæŋk watching=wˈɑʧɪŋ meet=mˈit people=pˈipᵊl behind=bəhˈInd comes=kˈʌmz back=bˈæk step=stˈɛp whole=hˈOl
 adds=ˈædz appears=əpˈɪɹz describes=dəskɹˈIbz differs=dˈɪfəɹz hours=ˈWəɹz orders=ˈɔɹdəɹz others=ˈʌðəɹz rules=ɹˈulz runs=ɹˈʌnz sides=sˈIdz starts=stˈɑɹts steps=stˈɛps waits=wˈAts again=əɡˈɛn all=ˈɔl alone=əlˈOn app=ˈæp at=æt back=bˈæk because=bəkˈʌz below=bəlˈO bought=bˈɔt built=bˈɪlt buy=bˈI by=bI check=ʧˈɛk compute=kəmpjˈut could=kʊd day=dˈA deadline=dˈɛdlˌIn does=dˈʌz eighty=ˈATi engine=ˈɛnʤən fifty=fˈɪfti five=fˈIv four=fˈɔɹ go=ɡˌO gone=ɡˈɔn has=hæz isn't=ˈɪzᵊnt just=ʤˈʌst line=lˈIn list=lˈɪst loop=lˈup loss=lˈɔs match=mˈæʧ method=mˈɛθəd must=mˈʌst once=wˈʌns ourselves=Wɹsˈɛlvz out=ˈWt pair=pˈɛɹ percent=pəɹsˈɛnt quarter=kwˈɔɹTəɹ reach=ɹˈiʧ reads=ɹˈidz report=ɹəpˈɔɹt say=sˈA says=sˈɛz six=sˈɪks skipped=skˈɪpt small=smˈɔl sold=sˈOld sometimes=sˈʌmtˌImz that=ðæt them=ðˌɛm too=tˈu up=ˌʌp used=jˈuzd watch=wˈɑʧ we=wi who=hˌu work=wˈɜɹk your=jʊɹ
-advisory=ədvˈIzəɹi apps=ˈæps asks=ˈæsks backgrounds=bˈækɡɹˌWndz bitpanda=bˈɪtpˌændə borrows=bˈɑɹOz build=bˈɪld caporgno=kəpˈɔɹnjO co=kˈO companies=kˈʌmpəniz crypto=kɹˈɪptˌO either=ˈiðəɹ everyday=ˈɛvɹidˌA expert=ˈɛkspˌɜɹt founders=fˈWndəɹz fund=fˈʌnd kiln=kˈɪln knows=nˈOz lavarague=lˌævəɹˈɑɡ lists=lˈɪsts lucas=lˈukəs manager=mˈænɪʤəɹ markets=mˈɑɹkəts million=mˈɪljᵊn mobula=mˈɑbjələ other=ˈʌðəɹ oversees=ˌOvəɹsˈiz photos=fˈOtOz pierre=piˈɛɹ prediction=pɹidˈɪkʃən presented=pɹəzˈɛntᵻd presents=pɹəzˈɛnts product=pɹˈɑdˌʌkt publishes=pˈʌblɪʃᵻz puts=pˈʊts real=ɹˈiᵊl sheridan=ʃˈɛɹədᵊn side=sˈId software=sˈɔftwˌɛɹ solutions=səlˈuʃənz stand=stˈænd states=stˈAts the=ðə then=ðˈɛn trading=tɹˈAdɪŋ trust=tɹˈʌst united=junˈITəd use=jˈuz wallet=wˈɑlət wyoming=wIˈOmɪŋ years=jˈɪɹz yield=jˈild""".split())
+advisory=ədvˈIzəɹi apps=ˈæps asks=ˈæsks backgrounds=bˈækɡɹˌWndz bitpanda=bˈɪtpˌændə borrows=bˈɑɹOz build=bˈɪld caporgno=kəpˈɔɹnjO co=kˈO companies=kˈʌmpəniz crypto=kɹˈɪptˌO either=ˈiðəɹ everyday=ˈɛvɹidˌA expert=ˈɛkspˌɜɹt founders=fˈWndəɹz fund=fˈʌnd kiln=kˈɪln knows=nˈOz lavarague=lˌævəɹˈɑɡ lists=lˈɪsts lucas=lˈukəs manager=mˈænɪʤəɹ markets=mˈɑɹkəts million=mˈɪljᵊn mobula=mˈɑbjələ other=ˈʌðəɹ oversees=ˌOvəɹsˈiz photos=fˈOtOz pierre=piˈɛɹ prediction=pɹidˈɪkʃən presented=pɹəzˈɛntᵻd presents=pɹəzˈɛnts product=pɹˈɑdˌʌkt publishes=pˈʌblɪʃᵻz puts=pˈʊts real=ɹˈiᵊl sheridan=ʃˈɛɹədᵊn side=sˈId software=sˈɔftwˌɛɹ solutions=səlˈuʃənz stand=stˈænd states=stˈAts the=ðə then=ðˈɛn trading=tɹˈAdɪŋ trust=tɹˈʌst united=junˈITəd use=jˈuz wallet=wˈɑlət wyoming=wIˈOmɪŋ years=jˈɪɹz yield=jˈild
+account=əkˈWnt address=ədɹˈɛs alike=əlˈIk along=əlˈɔŋ amounts=əmˈWnts arrives=əɹˈIvz auto=ˈɔTO chat=ʧˈæt code=kˈOd copy=kˈɑpi dashboard=dˈæʃbˌɔɹd data=dˈATə deposit=dəpˈɑzət download=dˈWnlˌOd each=ˈiʧ exchange=ɪksʧˈAnʤ fills=fˈɪlz follow=fˈɑlO forecast=fˈɔɹkˌæst gains=ɡˈAnz green=ɡɹˈin grey=ɡɹˈA home=hˈOm keeps=kˈips know=nˈO lent=lˈɛnt login=lˈɔɡˌɪn losses=lˈɔsᵻz new=nˈu nothing=nˈʌθɪŋ only=ˈOnli open=ˈOpᵊn opens=ˈOpᵊnz password=pˈæswˌɜɹd phone=fˈOn protect=pɹətˈɛkt queue=kjˈu receive=ɹəsˈiv result=ɹəzˈʌlt sample=sˈæmpᵊl screen=skɹˈin send=sˈɛnd shows=ʃˈOz sofa=sˈOfə switch=swˈɪʧ tap=tˈæp turn=tˈɜɹn verification=vˌɛɹəfəkˈAʃən way=wˈA while=wˌIl""".split())
 LINES = {
  'what': [
     ('What is Neural Bet?', 'What is Neural Bet?', .45),
@@ -89,6 +90,29 @@ LINES = {
     ('one for the product, and one for the markets.', 'one for the product, and one for the markets.', .85),
     ('On the next page, you\'ll step inside the app.', 'On the next page, you’ll step inside the app.', .75),
     ('Thank you for watching.', 'Thank you for watching.', 2.2)],
+ 'app': [
+    ('How does the app work?', 'How does the app work?', .5),
+    ('It opens inside Telegram:', 'It opens inside Telegram:', .2),
+    ('nothing to download, no new password.', 'nothing to download, no new password.', .55),
+    ('You open it, you fund it, you follow it.', 'You open it, you fund it, you follow it.', 1.1),
+    ('One: you open it.', 'One: You Open It.', .45),
+    ('On the way home, in a queue, on the sofa.', 'On the way home, in a queue, on the sofa.', .5),
+    ('Tap Open Dashboard in the Telegram chat,', 'Tap Open Dashboard in the Telegram chat,', .15),
+    ('and the app fills your screen.', 'and the app fills your screen.', 1.1),
+    ('Two: you fund it.', 'Two: You Fund It.', .45),
+    ('Tap Receive, copy your address,', 'Tap Receive, copy your address,', .15),
+    ('and send digital dollars from your exchange.', 'and send digital dollars from your exchange.', .75),
+    ('While the Auto-deposit switch is green, what arrives is lent at once.', 'While the Auto-deposit switch is green, what arrives is lent at once.', 1.0),
+    ('Tap it to grey, and it waits for you.', 'Tap it to grey, and it waits for you.', 1.1),
+    ('Three: you follow it.', 'Three: You Follow It.', .45),
+    ('Every trade is a line with its result,', 'Every trade is a line with its result,', .15),
+    ('gains, and small losses alike,', 'gains and small losses alike,', .2),
+    ('so you can follow along, day by day.', 'so you can follow along, day by day.', .8),
+    ('The amounts are sample data, not a forecast.', 'The amounts are sample data, not a forecast.', 1.0),
+    ('So, that\'s the app:', 'So, that’s the app:', .2),
+    ('you open it, you fund it, and you follow it.', 'you open it, you fund it, and you follow it.', .85),
+    ('On the next page, you\'ll see what it shows you each day.', 'On the next page, you’ll see what it shows you each day.', .75),
+    ('Thank you for watching.', 'Thank you for watching.', 2.2)],
 }
 
 # how a number on the screen is said: it tells the subtitles how long each word lasts
@@ -104,4 +128,7 @@ EXTRA = {'what': {
     'day': [('A day has ninety-six quarter hours.', 'A day has 96 quarter hours.', .35), ('Its guide says fifty to eighty of them are used.', 'Its guide says 50 to 80 of them are used.', .35), ('The others are skipped, because the gap is too small.', 'The others are skipped, because the gap is too small.', 1.6)]},
  'team': {
     'co': [('Two companies stand behind the app.', 'Two companies stand behind the app.', .4), ('Neural Yield runs it, and borrows the money.', 'Neural Yield runs it, and borrows the money.', .4),
-          ('Neural Software Solutions publishes the wallet.', 'Neural Software Solutions publishes the wallet.', .5), ('Both are in Sheridan, Wyoming, in the United States.', 'Both are in Sheridan, Wyoming, in the US.', 1.6)]}}
+          ('Neural Software Solutions publishes the wallet.', 'Neural Software Solutions publishes the wallet.', .5), ('Both are in Sheridan, Wyoming, in the United States.', 'Both are in Sheridan, Wyoming, in the US.', 1.6)]},
+ 'app': {
+    'log': [('Your Telegram account is the login.', 'Your Telegram account is the login.', .45), ('So protect it: turn on two-step verification in Telegram.', 'So protect it: turn on two-step verification in Telegram.', .5),
+          ('On a new phone, Telegram then asks for your code,', 'On a new phone, Telegram then asks for your code,', .15), ('and for a password only you know.', 'and for a password only you know.', .5), ('That keeps your app yours.', 'That keeps your app yours.', 1.6)]}}

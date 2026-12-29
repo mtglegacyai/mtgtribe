@@ -664,6 +664,11 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   (`COPY['lead']`, lead09/client.py); its section and menu button come with it. Anything he keeps for himself alone: its key in `OWN` (build.py), copykit takes it out first. Pay-plan topic: never on TikTok. The 1080p file is a slightly smaller encode (GitHub refuses files over 100 MB).
   **Its button in the page's menu (MTG, the same day: "add a button on the dashboard as well for it ... just like other buttons that take a visitor straight to that particular section"):** "Build Your Team Of
   Ten", a row of its own under the twelve tiles (`.dt.dw`), opens `#lead`. When he says "the dashboard" about this page he can mean this menu. Screens under 790px tall get the tighter menu, so its Join button stays in view.
+- **The Team Room, mtgtribe.com/parity/team-room (MTG, 29 Dec 2026: "Yes, cook it"; private preview first, not live until he says so):** a page for people who already joined:
+  the first 7 days (days 1 to 3 for everyone, 4 to 7 for people who want a team), My Ten Names (kept in the visitor's own browser), the exact messages with Copy and WhatsApp
+  buttons, the videos in order, live team calls. `parity/_build/team.py` (its opening comment has the rules), run by build.py; every client copy gets its own (`copykit.team_room`).
+  noindex. **The live call times are not known:** `LIVE` is empty and the page says "Ask MTG For The Times"; never invent one. The words are those of his coaching video
+  "How To Invite Without Chasing" (3:53, his V3 voice, kit `tools/parity-explainers/invite10/`).
 - **The play buttons have the Join button's ring (MTG, 24 Dec 2026: "the play buttons on the video thumbnails are just sitting there ... animate them ... so
   that they capture attention"):** he compared two versions on the preview and chose this one, "smooth and less intrusive": the button stays still, a gold
   ring grows out of it (`dkp`, the last block of parity.css), on every thumbnail and cover, big and small. The other one (the button tapping itself, with

@@ -679,7 +679,10 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   buttons, the videos in order, live team calls. `parity/_build/team.py` (its opening comment has the rules), run by build.py; every client copy gets its own (`copykit.team_room`).
   noindex. **The live call times are not known:** `LIVE` is empty and the page says "Ask MTG For The Times"; never invent one (MTG, 29 Dec 2026: he sends them "once they resume in 2027"; the scheduled task "Team call times reminder" asks him every Tuesday and Friday: turn it off once
   they are in, and empty `BREAK`). The words are those of his coaching video
-  "How To Invite Without Chasing" (3:53, his V3 voice, kit `tools/parity-explainers/invite10/`).
+  "How To Invite Without Chasing" (version 2: 4:54, his V3 voice, kit `tools/parity-explainers/invite10/`).
+  **Never "what do you think?" or "tell me what you think" in any message, video or page: always "What did you like best?"** (MTG, 29 Dec 2026, from Eric Worre: "it kind of forces them to tell
+  you what they liked best"; he also asked us to use the best of that teaching in his marketing, team building and coaching). The lines and what was left out: the skill library's
+  `references/inviting-and-team.md`; read it before any prospect message, follow up or coaching piece.
 - **Ten is written 10 on every Parity page (MTG, 29 Dec 2026: "Make ten a number like this 'My 10 Names' across the parity website pages where it appears on titles, descriptions, etc"):**
   titles, descriptions, buttons, key moments, covers and link previews ("Build Your Team Of 10", "Find Your 10", "One voice teaches 10"). Only page addresses (build-your-team-of-ten) and the
   word for word transcripts keep the word. New headlines in videos: 10 too.

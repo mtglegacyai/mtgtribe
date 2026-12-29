@@ -42,6 +42,7 @@ Read the files for the job before starting, and check the work against them befo
 | Tutorials, explainers, promos, reels, shorts | `references/video-story.md` + `voice-pass.md` for the script |
 | SEO, AI search (ChatGPT, Google AI Overviews, Perplexity), rankings, new pages, content optimisation, YouTube titles and descriptions | `references/ai-search.md` |
 | Traffic generation: social posts, WhatsApp, Telegram, email, referrals | `references/conversion-copy.md` (Traffic) + `ai-search.md` (Presence) |
+| Prospect messages, invites, follow ups, team coaching videos, team pages, calls for new members | `references/inviting-and-team.md` + `voice-pass.md` |
 | Covers, thumbnails, social previews, ad and reel inserts, hero pictures with one object; any of MTG's shot commands (`/blueprint`, `/explodedview`, `/orbit` ...) | `references/shot-library.md` + `design-review.md` |
 
 Need more depth than a library file gives? `references/sources.md` lists each upstream playbook worth reading for that
@@ -137,6 +138,7 @@ checks above, read the best one, and bring him the verdict.
 | 001 | "5 Claude skills to get ahead of 99%" reel, 59 s (25 Nov 2026) | Impeccable: `design-review.md`. Stop Slop: `voice-pass.md`. Marketing Skills: `conversion-copy.md`, `ai-search.md`. Herk Edit Kit and HyperFrames: `video-story.md`. Details and verdicts: `sources.md` #001 |
 | 002 | "Type this, get this" AI product-shot reel, 33 s (27 Nov 2026) | The "slash commands" are prompt shorthand, not features; kept as MTG's own named looks with full recipes: `shot-library.md`. Details: `sources.md` #002 |
 | 003 | "Find Skills" reel, 73 s (22 Dec 2026) | find-skills (vercel-labs) is real and careful, but we keep its vetting checklist, not the tool: "Is it the real skill?" above. Its honest on-screen labels: `video-story.md`. Details: `sources.md` #003 |
+| 004 | Eric Worre's public teaching on inviting and following up (MTG's request, 29 Dec 2026, not a video) | "What did you like best?" and the lines around it: `inviting-and-team.md`. Details: `sources.md` #004 |
 
 ## Tools tested with MTG's OK (26 Nov 2026)
 

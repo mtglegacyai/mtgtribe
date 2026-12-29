@@ -258,8 +258,8 @@ def og_card(a, url):
                '<div style="margin-top:4px;font-weight:800;font-size:18px;letter-spacing:.16em;color:#e9bd66">FOUNDER &amp; CEO</div></div>')
     elif a.get('wide'):
         vis = (f'<div class="frame" style="left:700px;top:120px;width:450px;height:265px"><div style="background-image:url({_img(a["wide"])})"></div></div>'
-               f'<div style="position:absolute;left:888px;top:216px;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ffe08a,#e9b04a);box-shadow:0 0 0 10px rgba(233,189,102,.25)">'
-               '<svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#1d1400"/></svg></div>')
+               + ('' if a.get('nopl') else f'<div style="position:absolute;left:888px;top:216px;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ffe08a,#e9b04a);box-shadow:0 0 0 10px rgba(233,189,102,.25)">'
+               '<svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#1d1400"/></svg></div>'))
     elif a.get('fan'):
         vis = ''.join(f'<div class="ph" style="left:{x}px;top:{y}px;width:200px;height:356px;transform:rotate({r}deg);padding:6px;border-radius:28px"><div style="border-radius:22px;background-image:url({_img(p)})"></div></div>'
                       for (x, y, r), p in zip([(700, 92, -9), (980, 92, 9), (842, 64, 0)], a['fan']))

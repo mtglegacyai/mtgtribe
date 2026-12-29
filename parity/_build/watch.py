@@ -147,6 +147,15 @@ ART['downloads'] = dict(eye='DOWNLOADS &middot; 14 VIDEOS', og=['Download', 'The
                         fan=['parity-arbitrage-2fa-setup-tutorial-poster.webp', 'what-is-a-prediction-market-explained-phone.webp', 'how-to-start-parity-arbitrage-explained-phone.webp'],
                         url='mtgtribe.com/parity/downloads', og_file='og-parity-downloads.jpg')
 
+# the Team Room's social preview (team.py; `tools/parity/covers.py watch team`): the club house of the video "How To Invite Without Chasing"
+ART['team'] = dict(eye='FOR PARITY MEMBERS', og=['The', '<span class="g">Team Room</span>'], os=92, subtop=322,
+                   sub='Your first 7 days, the exact words to send, and your ten names. All in one place.', wide='parity-team-room-art.webp', nopl=True,
+                   url='mtgtribe.com/parity/team-room', og_file='og-parity-team-room.jpg')
+
+def dl_mb(B, f):
+    from downloads import mb
+    return mb(os.path.getsize(os.path.join(B.REPO, 'parity', 'media', f)))
+
 # The titles of the videos on the dashboard (dash.py: its sections, order and one line per video) and on the downloads page (downloads.py).
 CARD = {
  'explainer': ('Parity Arbitrage Explained', "Parity's own explainer: one event, two prices, and the gap Parity's technology looks for.", "Parity's Own Video"),

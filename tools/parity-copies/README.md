@@ -86,3 +86,8 @@ The form opens WhatsApp to MTG with the client's name, Parity invitation link, W
 4. Give MTG the link and a short message for the client.
 
 A demo client starts with `_` (`clients/_thandi.json`): built only with `PARITY_COPY_DEMO=1`, for the private preview, never published.
+
+## The Team Room (29 Dec 2026)
+
+Every client copy also gets its own Team Room at mtgtribe.com/parity/<slug>/team-room/ (`copykit.team_room()`, drawn by `parity/_build/team.py`): their name, face,
+WhatsApp number, invitation link and link preview, the client cuts of the videos, nothing of MTG. A video in `build.OWN` leaves the room's tasks and list by itself.

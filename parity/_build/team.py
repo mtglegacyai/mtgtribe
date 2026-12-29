@@ -17,7 +17,7 @@ No em or en dashes. No income promises, no rates."""
 import html, json, os, re, urllib.parse
 
 SLUG = 'team-room'
-READY = os.environ.get('PARITY_TEAM') == '1'          # private until MTG says to publish it (29 Dec 2026): then READY = True, and add parity/team-room/ and its pictures to git
+READY = True          # live since 29 Dec 2026 (MTG: "Put both live"); before that it was a private preview
 LIVE = []          # e.g. ('Every Tuesday', '7:00 PM South Africa', 'Team call: questions and answers', 'https://...')
 BREAK = 'Our live calls are taking a short break, and they resume in 2027. Ask MTG for the first date, and bring someone with you.'   # MTG, 29 Dec 2026; '' once LIVE is filled
 
@@ -43,8 +43,9 @@ DAYS = [
  ('Join A Live Call', 'calendar', 0, 'You learn faster in the room, and your people do too.', [
     ('times', "Ask when the next call is", ('#', 'live', 'Live Calls')),
     ('call', 'Join one call, and bring one question', None)]),
- ('Follow Up, Once', 'clock', 0, "Day 5 was two days ago. One friendly reminder, then leave it.", [
+ ('Follow Up, Once', 'clock', 0, "Keep to the time they gave you. No time? Day 5 was two days ago. One friendly reminder, then leave it.", [
     ('follow', 'Send Message 3 to anyone who has not replied', ('#', 'm3', 'Message 3')),
+    ('best', 'They watched it? Ask what they liked best, and listen', ('#', 'mb', 'Message 4')),
     ('lead', 'Watch: how to build your team of 10', ('v', 'lead')),
     ('next', 'Choose your next two names', ('#', 'names', 'My List'))]),
 ]
@@ -347,20 +348,7 @@ def write(B, W):
     """MTG's own Team Room"""
     who = dict(name='MTG', own=True, ref=B.REF, wa='https://wa.me/' + B.WA_NUM, face=B.face, wav=B.wav, home='/parity/', url=B.URL + SLUG + '/')
     d = os.path.join(B.REPO, 'parity', SLUG); os.makedirs(d, exist_ok=True)
-    open(os.path.join(d, 'index.html'), 'w').write(page(B, W, who, draft(B, W, d)))
-
-
-def draft(B, W, d):
-    """Until MTG publishes it, his video "How To Invite Without Chasing" (tools/parity-explainers/invite10/) lives only in this private folder: its two files, its
-    covers and its small picture. When he says publish: VIDEOS['invite'] in build.py, its files on R2, SLUG, PAGES, ART and CARD in watch.py, SHORT in dash.py, and this goes away."""
-    V, r = dict(B.VIDEOS), f'/parity/{SLUG}/invite'
-    if 'invite' in V or not os.path.isfile(os.path.join(d, 'invite-1080p.mp4')): return V
-    V['invite'] = dict(file='invite.mp4', hd='invite-1080p.mp4', d='4:54', iso='PT4M54S', sec=294, o='h', cover=r + '-cover-{}.webp', t='Invite Without Chasing', bar='Parity \u00b7 Invite Without Chasing')
-    for f in ('invite.mp4', 'invite-1080p.mp4'): B._MED[f] = B.a(f'/parity/{SLUG}/{f}')
-    W.CARD['invite'] = ('How To Invite Without Chasing', 'The exact words to send, in six simple steps.', 'For Builders')
-    W.THUMBS['invite'] = f'../{SLUG}/invite-400.webp'
-    import dash; dash.SHORT['invite'] = 'The exact words, in six steps'
-    return V
+    open(os.path.join(d, 'index.html'), 'w').write(page(B, W, who, B.VIDEOS))
 
 
 def client(B, W, c, V):

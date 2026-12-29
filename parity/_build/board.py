@@ -48,7 +48,8 @@ GROUPS = [
  ('For Builders', [
     ('plan', 'net', 'Compensation Plan', '3 levels, plain and simple', 'plan', ['Do I have to recruit anyone?']),
     ('eligible', 'coins', 'Who Earns Commissions', 'The one thing you need first', 'plan', ['Do I earn commissions just by sharing my link?']),
-    ('lead', 'users', 'Build Your Team Of 10', 'Leadership, step by step', 'lead', ['Do I have to recruit anyone?'])]),
+    ('lead', 'users', 'Build Your Team Of 10', 'Leadership, step by step', 'lead', ['Do I have to recruit anyone?']),
+    ('invite', 'plane', 'Invite, Never Chase', 'The exact words to send', 'invite', ['Do I earn commissions just by sharing my link?'])]),
  ('Videos And Answers', [
     ('watch', 'play', 'All Videos', 'In the order to watch them', 'predict', []),
     ('answers', 'help', 'Quick Answers', 'Search, or choose a topic', 'luck', [])]),
@@ -131,7 +132,9 @@ def page(B, W, home='/parity/', own=True):
     elig = A.one(plan, r'<div class="elig rv" id="eligible">.*?\n </div>', 'who earns commissions')
     S['plan'] = A.swap(plan, elig, '')
     S['eligible'] = wrap('s-te', elig)
-    S['lead'] = sec('lead')
+    room = f'<p class="ldt"><a href="{home}team-room/">{ic("users")}<span><b>Open The Team Room</b>Every message written out, ready to copy, and your first 7 days</span>{ic("arrow", "go")}</a></p>'
+    S['lead'] = sec('lead').replace('href="/parity/team-room/"', f'href="{home}team-room/"')
+    S['invite'] = wrap('s-go', head('Invite People. <span class="g">Never Chase Them.</span>', 'Invite people to your business the way you invite them to your birthday: the exact words, from the first message to a kind no, in six simple steps.') + lap('invite') + moments('invite') + room)
     S['watch'] = A.swap(inner('watch'), 'id="h-watch">Watch</h2>', 'id="h-watch">All Videos</h2>')
     S['answers'] = A.swap(inner('answers'), 'id="h-answers">Answers</h2>', 'id="h-answers">Quick Answers</h2>')
     assert set(S) == {t[0] for _, t in TOPICS}, 'every topic has its screen'

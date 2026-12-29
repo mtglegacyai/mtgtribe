@@ -14,9 +14,9 @@ import html, json, os
 import sys as _sys
 
 SLUG = {'explainer': 'parity-arbitrage-explained', 'predict': 'what-is-a-prediction-market', 'arb': 'how-does-arbitrage-work', 'game': 'everybody-sees-the-game',
-        'diff': 'is-parity-arbitrage-crypto-trading', 'luck': 'is-parity-arbitrage-gambling', 'whynow': 'founder-ceo-jd-osorio', 'week': 'how-to-start-parity-arbitrage', 'timing': 'when-does-parity-start-trading', 'plan': 'compensation-plan', 'lead': 'build-your-team-of-ten',
+        'diff': 'is-parity-arbitrage-crypto-trading', 'luck': 'is-parity-arbitrage-gambling', 'whynow': 'founder-ceo-jd-osorio', 'week': 'how-to-start-parity-arbitrage', 'timing': 'when-does-parity-start-trading', 'plan': 'compensation-plan', 'lead': 'build-your-team-of-ten', 'invite': 'how-to-invite-without-chasing',
         'deposit': 'how-to-deposit-on-parity-arbitrage', 'proof': 'proof-of-payment', 'twofa': '2fa-setup'}
-ORDER = ['explainer', 'predict', 'arb', 'game', 'diff', 'luck', 'whynow', 'week', 'timing', 'plan', 'lead', 'deposit', 'proof', 'twofa']
+ORDER = ['explainer', 'predict', 'arb', 'game', 'diff', 'luck', 'whynow', 'week', 'timing', 'plan', 'lead', 'invite', 'deposit', 'proof', 'twofa']
 TITLE_MAX, DESC_MAX = 60, 160
 HUB = 'https://mtgtribe.com/parity/videos/'
 
@@ -56,6 +56,10 @@ PAGES = {
               title='How To Build A Strong Parity Arbitrage Team: 7 Simple Steps With MTG (Video, 5 Minutes)', st='How To Build A Parity Arbitrage Team: 7 Steps (Video)',
               lead="Has even one person joined through your link? Then you're already a leader. MTG's seven steps to find your 10, teach them, and lift them up, in 4:56.",
               sec=('#lead', 'Build Your Team')),
+ 'invite': dict(h1='How To Invite People Without Chasing Them: The Exact Words',
+                title='How To Invite People To Your Business Without Chasing: The Exact Words, In 6 Steps (Video)', st='How To Invite People Without Chasing: 6 Steps (Video)',
+                lead="Invite people the way you invite them to your birthday. MTG gives you the exact words, from the first message to a kind no, in six steps and 4:54.",
+                sec=('#lead', 'Build Your Team')),
  'whynow': dict(h1='Who Is The Founder And CEO Of Parity Arbitrage? Meet JD Osorio',
                 title='Parity Arbitrage Founder And CEO: JD Osorio (Video) | Why Now', st='Parity Arbitrage Founder And CEO: JD Osorio (Video)',
                 lead="JD Osorio is the founder and CEO of Parity Arbitrage. This 1:55 video shows how prediction markets grew in 2026, who is behind Parity, the story so far, and what comes next.",
@@ -108,6 +112,8 @@ ART = {
               sub='One crosses their fingers. One checks the numbers.', wide='is-parity-arbitrage-gambling-cover-1280.webp'),
  'lead': dict(eye='PARITY ARBITRAGE VIDEO &middot; 4:56', og=['Stop Chasing', 'People. <span class="g">Find</span>', '<span class="g">Your 10.</span>'],
               sub='Seven simple steps to build a strong team, with MTG.', wide='how-to-build-a-parity-arbitrage-team-cover-1280.webp'),
+ 'invite': dict(eye='PARITY ARBITRAGE VIDEO &middot; 4:54', og=['Invite People.', '<span class="g">Never Chase</span>', '<span class="g">Them.</span>'],
+                sub='The exact words to send, in six simple steps, with MTG.', wide='how-to-invite-people-without-chasing-cover-1280.webp'),
  'whynow': dict(eye='PARITY ARBITRAGE VIDEO &middot; 1:55', og=['Who Is The', '<span class="g">Founder &amp; CEO</span>', 'Of Parity Arbitrage?'], os=60,
                 sub='Meet JD Osorio, and see how prediction markets grew in 2026.', wide='parity-arbitrage-why-now-founder-ceo-jd-osorio-explained-cover-1280.webp',
                 poster='parity-arbitrage-why-now-founder-ceo-jd-osorio-explained-phone.webp', face=True),
@@ -131,7 +137,7 @@ ART = {
                sub='Google Authenticator, the QR code, your 8 backup codes. Every tap shown.', poster='parity-arbitrage-2fa-setup-tutorial-poster.webp',
                title='Turn On <span class="g">2FA</span> Step By Step', pts=['Google Authenticator', 'Scan the QR code', 'Save 8 backup codes'],
                cover='parity-arbitrage-2fa-setup-tutorial-cover', d='2:35'),
- 'hub': dict(eye='VIDEO DASHBOARD &middot; 14 VIDEOS', og=['Parity Arbitrage', '<span class="g">Video</span>', '<span class="g">Dashboard</span>'], os=66,
+ 'hub': dict(eye='VIDEO DASHBOARD &middot; 15 VIDEOS', og=['Parity Arbitrage', '<span class="g">Video</span>', '<span class="g">Dashboard</span>'], os=66,
              sub='Understand Parity, then every step: 2FA, a real $1,000 deposit, your proof of payment.',
              fan=['what-is-a-prediction-market-explained-phone.webp', 'how-to-deposit-on-parity-arbitrage-from-binance-poster.webp', 'parity-arbitrage-why-now-founder-ceo-jd-osorio-explained-phone.webp']),
 }
@@ -142,7 +148,7 @@ for k, s in SLUG.items():
     ART[k].update(url='mtgtribe.com/parity/videos/' + s, og_file='og-parity-video-' + s + '.jpg')
 ART['hub'].update(url='mtgtribe.com/parity/videos', og_file='og-parity-videos.jpg')
 # the downloads page's social preview (downloads.py; drawn by `tools/parity/covers.py watch downloads`)
-ART['downloads'] = dict(eye='DOWNLOADS &middot; 14 VIDEOS', og=['Download', 'The <span class="g">Parity</span>', '<span class="g">Videos</span>'], os=76, subtop=372,
+ART['downloads'] = dict(eye='DOWNLOADS &middot; 15 VIDEOS', og=['Download', 'The <span class="g">Parity</span>', '<span class="g">Videos</span>'], os=76, subtop=372,
                         sub='Every tutorial and explainer in full HD. One tap saves it to your phone.',
                         fan=['parity-arbitrage-2fa-setup-tutorial-poster.webp', 'what-is-a-prediction-market-explained-phone.webp', 'how-to-start-parity-arbitrage-explained-phone.webp'],
                         url='mtgtribe.com/parity/downloads', og_file='og-parity-downloads.jpg')
@@ -165,6 +171,7 @@ CARD = {
  'luck': ('Is This Gambling?', 'A gambler needs a winner, arbitrage needs a gap: a roulette wheel and one coin show the difference.', 'Explainer'),
  'game': ('Everybody Sees The Game', "Parity's own story in one basketball shot: the opportunity is the gap between the prices, not the score.", 'Explainer'),
  'lead': ('Build Your Team Of 10', "One person joined through your link? You're already a leader. MTG's seven steps to find your 10.", 'For Builders'),
+ 'invite': ('How To Invite Without Chasing', 'The exact words to send, from the first message to a kind no, in six simple steps.', 'For Builders'),
  'whynow': ('Why Now? Meet The Founder', 'The road that grew, JD Osorio, founder and CEO, and what comes next.', 'Explainer'),
  'week': ('How Do I Start?', 'If you can catch a flight, you can do this: your account, 2FA, your funds and your proof of payment.', 'Explainer'),
  'timing': ('When Does My Money Start Working?', 'Posted, trades, results: three days like a good bakery, and the 7 PM Panama time cutoff.', 'Explainer'),
@@ -387,6 +394,7 @@ def write_all(B):
         top = (f'<div class="trail"><a href="/parity/videos/#{sc["id"]}">{ic("arrow")}All Videos</a><span class="num">{sc["unit"]} {number(k)} of {len(sc["keys"])}</span></div>'
                f'<header class="wh"><h1>{h1}</h1><p class="wl">{esc(P["lead"])}</p></header>')
         acts = ('<p class="acts">' + (f'<a href="#moments">{ic("clock")}Key Moments</a>' if ms else f'<a href="#transcript">{ic("file")}Transcript</a>')
+                + (f'<a href="/parity/team-room/#messages">{ic("users")}Copy The Messages</a>' if k == 'invite' else '')          # the Team Room (29 Dec 2026)
                 + f'<a href="/parity/downloads/#dl-{SLUG[k]}">{ic("download")}Download</a></p>')
         sec = f'<p class="acts"><a href="/parity/{P["sec"][0]}">{ic("home")}Read more on the Parity page: {esc(P["sec"][1])}</a></p>'
         thumbs = [B.SITE + c1280, B.SITE + '/parity/img/' + A['og_file']] + ([B.SITE + B.poster(v)] if v['o'] == 'v' else [])

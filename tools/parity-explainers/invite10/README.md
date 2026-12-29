@@ -7,7 +7,10 @@ the follow-up after two days, a kind no; then the honest answers to four questio
 - **The messages in the film and on the Team Room page are the same words.** Change both or neither.
 - Made with `kit3d` like `lead09`. `words.js` carries `"hold": 5.2, "theme": 0.85`: put them back after running voice.py again.
 - Two new sounds, `s_click.mp3` and `s_knock.mp3`, made by code (short filtered bursts), in the film's own sounds folder.
-- `scenes.js` has `CLI` branches ready for a client cut (no name, no song, no signature); it is not made yet.
+- **The client cut (29 Dec 2026):** 4:52, `client.py`. The same film from second 7.6 to 283, his recorded neutral greeting, a WELCOME board and "Hi, and thank you.", no name, no theme song, and a closing card with
+  the gold button, "Invite. Never chase." and "Questions? Message the person who shared Parity with you, on WhatsApp." No new credits. Steps: `client.py voice WORK`, `kit3d/mix.py invite10 voice WORK client SND`,
+  `kit3d/render.js invite10 16x9 client range 71 228 WORK/cl` and `range 8490 8818 WORK/cl`, `client.py join WORK OUT.mp4`. After a change to the film, make this cut again too.
+- **Live since 29 Dec 2026** (MTG: "Yes" to the video and the Team Room together): `VIDEOS['invite']` in build.py, files `how-to-invite-people-without-chasing{,-client}{,-1080p}.mp4`.
 - Nothing about earnings: "I can't promise you that" is one of the answers. Pay-plan topic: never on TikTok.
 - **Pictures used, never again:** the birthday party and its invitation, the envelope with his name, the zebra crossing, the washing line with three letters, selling, begging and
   inviting, the chase in the garden, five presents, the parcel of links on the doorstep, the garden fence, the message cards, the door knocker and the window climber, the

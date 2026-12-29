@@ -674,12 +674,14 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   (`COPY['lead']`, lead09/client.py); its section and menu button come with it. Anything he keeps for himself alone: its key in `OWN` (build.py), copykit takes it out first. Pay-plan topic: never on TikTok. The 1080p file is a slightly smaller encode (GitHub refuses files over 100 MB).
   **Its button in the page's menu (MTG, the same day: "add a button on the dashboard as well for it ... just like other buttons that take a visitor straight to that particular section"):** "Build Your Team Of
   Ten", a row of its own under the twelve tiles (`.dt.dw`), opens `#lead`. When he says "the dashboard" about this page he can mean this menu. Screens under 790px tall get the tighter menu, so its Join button stays in view.
-- **The Team Room, mtgtribe.com/parity/team-room (MTG, 29 Dec 2026: "Yes, cook it"; private preview first, not live until he says so):** a page for people who already joined:
+- **The Team Room, mtgtribe.com/parity/team-room (MTG, 29 Dec 2026: "Yes, cook it"; live since 29 Dec 2026 with the video below, after he saw both):** a page for people who already joined:
   the first 7 days (days 1 to 3 for everyone, 4 to 7 for people who want a team), My Ten Names (kept in the visitor's own browser), the exact messages with Copy and WhatsApp
   buttons, the videos in order, live team calls. `parity/_build/team.py` (its opening comment has the rules), run by build.py; every client copy gets its own (`copykit.team_room`).
   noindex. **The live call times are not known:** `LIVE` is empty and the page says "Ask MTG For The Times"; never invent one (MTG, 29 Dec 2026: he sends them "once they resume in 2027"; the scheduled task "Team call times reminder" asks him every Tuesday and Friday: turn it off once
   they are in, and empty `BREAK`). The words are those of his coaching video
-  "How To Invite Without Chasing" (version 2: 4:54, his V3 voice, kit `tools/parity-explainers/invite10/`).
+  "How To Invite Without Chasing" (4:54, his V3 voice, kit `tools/parity-explainers/invite10/`), **live since 29 Dec 2026**: `VIDEOS['invite']`, a "Watch Next" card in `#lead` with the way into the
+  Team Room under it, its own page /parity/videos/how-to-invite-without-chasing/, the dashboard (topic "Invite, Never Chase", and 15 videos, 12 explainers, on the video dashboard), the downloads page, the app. The client
+  copies play their own cut (4:52, no name, song, signature or address: `COPY['invite']`, invite10/client.py). Pay-plan topic: never on TikTok.
   **Never "what do you think?" or "tell me what you think" in any message, video or page: always "What did you like best?"** (MTG, 29 Dec 2026, from Eric Worre: "it kind of forces them to tell
   you what they liked best"; he also asked us to use the best of that teaching in his marketing, team building and coaching). The lines and what was left out: the skill library's
   `references/inviting-and-team.md`; read it before any prospect message, follow up or coaching piece.

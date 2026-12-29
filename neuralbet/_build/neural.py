@@ -59,7 +59,7 @@ TK = '<svg class="tkc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.4 12.4
 def ticks(rows): return '<ul class="tkl">' + ''.join(f'<li>{TK}<span>{x}</span></li>' for x in rows) + '</ul>'
 LIVE_DATE = '29 December 2026'  # the live demonstration of 23 December, compared with the public record on this day; the three lines are approved word for word by MTG (29 Dec 2026)
 LIVE = ['On 23 December 2026, a co-founder showed live trades on a small test account.', 'We found that account\u2019s Polymarket trades on the public record.', 'The account that trades members\u2019 money was not shown.']
-def records(): return f'<section class="sec" id="records"><h2>What The Public Records Show</h2><p class="mut">Checked {REC_DATE}</p>{ticks(RECORDS)}<p class="mut">The live demonstration, checked {LIVE_DATE}</p>{ticks(LIVE)}</section>'
+def records(): return f'<section class="sec" id="records"><h2>What The Public Records Show</h2><p class="mut">Checked {REC_DATE}</p>{ticks(RECORDS)}<p class="mut" style="margin-top:22px">The live demonstration, checked {LIVE_DATE}</p>{ticks(LIVE)}</section>'
 # the eight questions of the legit page: g = yes, b = partly, n = not yet. The moving scene (S.legit in stage.js) lights them up in the same colours: change both together.
 STATE = {'g': 'Yes', 'b': 'Partly', 'n': 'Not Yet'}
 ANSW = [('Can you see the real trades?', 'b', 'One of its Polymarket accounts is public, and we could read its trades. It may use others that we can’t see.'),

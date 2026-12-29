@@ -16,7 +16,7 @@ import html, json, os, re, urllib.parse
 
 SLUG = 'team-room'
 LIVE = []          # e.g. ('Every Tuesday', '7:00 PM South Africa', 'Team call: questions and answers', 'https://...')
-EXPL = 'parity-arbitrage-explained.mp4'          # Parity's own explainer: the video to send with Message 2
+BREAK = 'Our live calls are taking a short break, and they resume in 2027. Ask MTG for the first date, and bring someone with you.'   # MTG, 29 Dec 2026; '' once LIVE is filled
 
 # (title, icon, for everyone?, one line, tasks); a task: (id, words, action) and the action: ('v', video key) plays it, ('#', section, label) goes there
 DAYS = [
@@ -38,7 +38,7 @@ DAYS = [
     ('two', 'Choose two names from your list', ('#', 'names', 'My List')),
     ('send', 'Send each one Message 1, in your own words', ('#', 'messages', 'Message 1'))]),
  ('Join A Live Call', 'calendar', 0, 'You learn faster in the room, and your people do too.', [
-    ('times', "Get this week's call times", ('#', 'live', 'Live Calls')),
+    ('times', "Ask when the next call is", ('#', 'live', 'Live Calls')),
     ('call', 'Join one call, and bring one question', None)]),
  ('Follow Up, Once', 'clock', 0, "Day 5 was two days ago. One friendly reminder, then leave it.", [
     ('follow', 'Send Message 3 to anyone who has not replied', ('#', 'm3', 'Message 3')),
@@ -295,13 +295,13 @@ def page(B, W, who, V):
                       f'<div class="vr-t"><h3><button type="button" data-play="{k}" aria-label="{esc("Play: " + t + " (" + v["d"] + ")")}">{esc(t)}</button></h3><span class="vr-l">{esc(D.SHORT[k])}</span><div class="vm"><span class="du">{ic("pf")}{v["d"]}</span></div></div></li>')
         vl += f'<p class="grp">{g}</p><ul class="vl" style="margin-top:4px">{rows_}</ul>'
     videos = (f'<section class="vs" id="videos" aria-labelledby="h-vid"><div class="vsh"><p class="cnt">{ic("play")}{pos} short videos</p><h2 id="h-vid">Watch In This Order</h2><p class="sl">Tap a video. It plays right here.</p></div>{vl}</section>')
-    ask = who['wa'] + '?text=' + urllib.parse.quote(f"Hi {N}, I'm in the Team Room. What are this week's live call times?")
+    ask = who['wa'] + '?text=' + urllib.parse.quote(f"Hi {N}, I'm in the Team Room. When is the next live call?")
     stuck = who['wa'] + '?text=' + urllib.parse.quote(f"Hi {N}, I'm in the Team Room, and I have a question.")
     if LIVE and own:
         lv = '<ul class="lvs">' + ''.join(f'<li><b>{esc(dy)}</b><span>{esc(tm)}<br>{esc(wt)}</span>' + (f'<a class="go2" href="{esc(l)}" target="_blank" rel="noopener">Join The Call{NT}</a>' if l else '') + '</li>' for dy, tm, wt, l in LIVE) + '</ul>'
         lv += f'<div class="lv"><a class="wal" href="{stuck}" target="_blank" rel="noopener">{who["wav"](52)}<span>Ask {esc(N)} A Question</span>{NT}</a></div>'
     else:
-        lv = (f'<div class="lv"><p>Times can change from week to week. Ask {esc(N)} for this week\'s call, and bring someone with you.</p>'
+        lv = (f'<div class="lv"><p>{BREAK if own and BREAK else f"Times can change from week to week. Ask {esc(N)} for the next call, and bring someone with you."}</p>'
               f'<a class="wal" href="{ask}" target="_blank" rel="noopener">{who["wav"](52)}<span>Ask {esc(N)} For The Times</span>{NT}</a></div>')
     live = (f'<section class="vs tu" id="live" aria-labelledby="h-live"><div class="vsh"><p class="cnt">{ic("calendar")}You learn faster together</p><h2 id="h-live">Live Team Calls</h2></div>{lv}</section>')
     ownpage = (f'<a class="own" href="/paritycopy/"><b>Want A Page Like This With Your Own Link?</b><span>Your name, your photo, your WhatsApp and your invitation link on every button, with this Team Room for your own people.</span><span class="go2">See How It Works</span></a>') if own else ''

@@ -9,6 +9,11 @@ Page 2, How Does Neural Bet Work? (`how/film.js`, 1:07 and two extra answers): i
 the ring, the camera stands inside it and turns from station to station: two boards of prices, two jigsaw pieces that fit only when question, deadline and rules agree, an adding machine and a gauge with a gold line at 3%, two orders
 that leave in the same instant and come back chained together, and the list (one small loss among the sample lines). The two builders are seen from behind, unlit: page 3 shows them.
 
+Page 3, Who Is Behind Neural Bet? (`team/film.js`, 0:59 and one extra answer): two towers on black water, a teal one for the product side and a violet one for the markets side. The robot finds them with a torch, a shutter opens, and what
+the team lists about each founder flies in as blocks, word by word, and slides into the tower. On "together" the cables meet in the middle, the deck closes, and six small people walk over it with their phones; between the two sides stands
+the app, which opens like a door for page 4. **Real people:** their two public photos stand still in a gold frame, exactly as on the page; nobody here moves, redraws, lights or speaks for them, there is no 3D likeness, and AS
+PRESENTED BY THE TEAM stands over each photo from the first fact on. Company names in letters only, never a logo. Extra answer: the two companies behind the app, from Quick Answers.
+
 ## Every film ends properly (MTG, 28 Dec 2026)
 
 **A new cut gets a new file name** (`TAKE` in encode.py: `...-explained-2-wide.mp4`), never the old one: media.mtgtribe.com is one storage for the live website and the
@@ -40,6 +45,7 @@ Listen to the last ten seconds alone before showing it: does it sound finished w
 | `world.js` | the actors: robot, phone, tickets, towers, person, chair, Bitcoin, the YES and NO coin |
 | `what/film.js` | page 1: the 18 shots (`SH`), what happens when, `COVER` (the 6 second loop behind the play button) |
 | `how/film.js` | page 2: the shots go by station (a heading, `STEP`), the whole ring is turned under the lens so the light always comes from the camera's side; `atTop` turns every station to the camera when it is seen from above |
+| `team/film.js` | page 3: two towers, one bridge (`pylon`, `bridge`, `app3`), the small people who walk over it (`crowd`), the robot's places (`BP`), the two companies in its extra answer (`answer`). The founders' photos are the ones of the page, never moved, lit or changed: `PHOTO` undoes the film's own tone so they look the same here |
 | `render.js` | pictures: `node render.js what wide .4 test 8.6,33.4 OUT` for a look, `range` for the film |
 | `farm.sh` | every picture of the film: `bash farm.sh what 111 $W` (about 2 hours) |
 | `encode.py` | pictures and her voice become the films, the covers and `neuralbet/_build/voice/what.film.json` |
@@ -61,3 +67,5 @@ its side fills the screen. A slow connection or Data Saver gets the light film a
 
 A page gets a film by its name in `FILMED` (build.py), the buttons at its end in `EXTRA` there (when each extra answer starts, its name: 16 letters or less, two fit side by side on a phone), its words in `voice/<page>.json` and its files in `voice/<page>.film.json`. `NB_LOCAL=1 python3 neuralbet/_build/build.py` plays the films from this folder, for local checks
 only: build without it before publishing.
+
+**Before sending films to storage, look at the names, not only the count** (29 Dec 2026): `r2media.py sync` sends every file that differs from storage, so a checkout that is behind main can put an older video of another page back on the live site. Bring the branch level with main first; if a name that is not yours is still on the list, send only your own new files.

@@ -11,7 +11,8 @@ kalshi=kˈælʃi leave=lˈiv left=lˈɛft lend=lˈɛnd less=lˈɛs let's=lˈɛts
 pays=pˈAz plus=plˈʌs polymarket=pˈɑlimˌɑɹkət prices=pɹˈIsᵻz question=kwˈɛsʧᵊn rises=ɹˈIzᵻz robot=ɹˈObˌɑt same=sˈAm second=sˈɛkənd see=sˈi service=sˈɜɹvəs seven=sˈɛvən share=ʃˈɛɹ so=sˌO start=stˈɑɹt team=tˈim
 telegram=tˈɛləɡɹˌæm than=ðən there=ðɛɹ this=ðɪs three=θɹˈi ticket=tˈɪkət together=təɡˈɛðəɹ trade=tɹˈAd two=tˈu website=wˈɛbsˌIt what=wˌʌt when=wˌɛn will=wɪl with=wɪð works=wˈɜɹks yes=jˈɛs you=ju yours=jˈɔɹz zero=zˈɪɹO
 pay=pˈA that's=ðˈæts page=pˈAʤ you'll=jul thank=θˈæŋk watching=wˈɑʧɪŋ meet=mˈit people=pˈipᵊl behind=bəhˈInd comes=kˈʌmz back=bˈæk step=stˈɛp whole=hˈOl
-adds=ˈædz appears=əpˈɪɹz describes=dəskɹˈIbz differs=dˈɪfəɹz hours=ˈWəɹz orders=ˈɔɹdəɹz others=ˈʌðəɹz rules=ɹˈulz runs=ɹˈʌnz sides=sˈIdz starts=stˈɑɹts steps=stˈɛps waits=wˈAts again=əɡˈɛn all=ˈɔl alone=əlˈOn app=ˈæp at=æt back=bˈæk because=bəkˈʌz below=bəlˈO bought=bˈɔt built=bˈɪlt buy=bˈI by=bI check=ʧˈɛk compute=kəmpjˈut could=kʊd day=dˈA deadline=dˈɛdlˌIn does=dˈʌz eighty=ˈATi engine=ˈɛnʤən fifty=fˈɪfti five=fˈIv four=fˈɔɹ go=ɡˌO gone=ɡˈɔn has=hæz isn't=ˈɪzᵊnt just=ʤˈʌst line=lˈIn list=lˈɪst loop=lˈup loss=lˈɔs match=mˈæʧ method=mˈɛθəd must=mˈʌst once=wˈʌns ourselves=Wɹsˈɛlvz out=ˈWt pair=pˈɛɹ percent=pəɹsˈɛnt quarter=kwˈɔɹTəɹ reach=ɹˈiʧ reads=ɹˈidz report=ɹəpˈɔɹt say=sˈA says=sˈɛz six=sˈɪks skipped=skˈɪpt small=smˈɔl sold=sˈOld sometimes=sˈʌmtˌImz that=ðæt them=ðˌɛm too=tˈu up=ˌʌp used=jˈuzd watch=wˈɑʧ we=wi who=hˌu work=wˈɜɹk your=jʊɹ""".split())
+adds=ˈædz appears=əpˈɪɹz describes=dəskɹˈIbz differs=dˈɪfəɹz hours=ˈWəɹz orders=ˈɔɹdəɹz others=ˈʌðəɹz rules=ɹˈulz runs=ɹˈʌnz sides=sˈIdz starts=stˈɑɹts steps=stˈɛps waits=wˈAts again=əɡˈɛn all=ˈɔl alone=əlˈOn app=ˈæp at=æt back=bˈæk because=bəkˈʌz below=bəlˈO bought=bˈɔt built=bˈɪlt buy=bˈI by=bI check=ʧˈɛk compute=kəmpjˈut could=kʊd day=dˈA deadline=dˈɛdlˌIn does=dˈʌz eighty=ˈATi engine=ˈɛnʤən fifty=fˈɪfti five=fˈIv four=fˈɔɹ go=ɡˌO gone=ɡˈɔn has=hæz isn't=ˈɪzᵊnt just=ʤˈʌst line=lˈIn list=lˈɪst loop=lˈup loss=lˈɔs match=mˈæʧ method=mˈɛθəd must=mˈʌst once=wˈʌns ourselves=Wɹsˈɛlvz out=ˈWt pair=pˈɛɹ percent=pəɹsˈɛnt quarter=kwˈɔɹTəɹ reach=ɹˈiʧ reads=ɹˈidz report=ɹəpˈɔɹt say=sˈA says=sˈɛz six=sˈɪks skipped=skˈɪpt small=smˈɔl sold=sˈOld sometimes=sˈʌmtˌImz that=ðæt them=ðˌɛm too=tˈu up=ˌʌp used=jˈuzd watch=wˈɑʧ we=wi who=hˌu work=wˈɜɹk your=jʊɹ
+advisory=ədvˈIzəɹi apps=ˈæps asks=ˈæsks backgrounds=bˈækɡɹˌWndz bitpanda=bˈɪtpˌændə borrows=bˈɑɹOz build=bˈɪld caporgno=kəpˈɔɹnjO co=kˈO companies=kˈʌmpəniz crypto=kɹˈɪptˌO either=ˈiðəɹ everyday=ˈɛvɹidˌA expert=ˈɛkspˌɜɹt founders=fˈWndəɹz fund=fˈʌnd kiln=kˈɪln knows=nˈOz lavarague=lˌævəɹˈɑɡ lists=lˈɪsts lucas=lˈukəs manager=mˈænɪʤəɹ markets=mˈɑɹkəts million=mˈɪljᵊn mobula=mˈɑbjələ other=ˈʌðəɹ oversees=ˌOvəɹsˈiz photos=fˈOtOz pierre=piˈɛɹ prediction=pɹidˈɪkʃən presented=pɹəzˈɛntᵻd presents=pɹəzˈɛnts product=pɹˈɑdˌʌkt publishes=pˈʌblɪʃᵻz puts=pˈʊts real=ɹˈiᵊl sheridan=ʃˈɛɹədᵊn side=sˈId software=sˈɔftwˌɛɹ solutions=səlˈuʃənz stand=stˈænd states=stˈAts the=ðə then=ðˈɛn trading=tɹˈAdɪŋ trust=tɹˈʌst united=junˈITəd use=jˈuz wallet=wˈɑlət wyoming=wIˈOmɪŋ years=jˈɪɹz yield=jˈild""".split())
 LINES = {
  'what': [
     ('What is Neural Bet?', 'What is Neural Bet?', .45),
@@ -67,10 +68,31 @@ LINES = {
     ('watch, match, compute, buy both, and report.', 'watch, match, compute, buy both and report.', .85),
     ('On the next page, you\'ll meet the two people behind it.', 'On the next page, you’ll meet the two people behind it.', .75),
     ('Thank you for watching.', 'Thank you for watching.', 2.2)],
+ 'team': [
+    ('Who is behind Neural Bet?', 'Who is behind Neural Bet?', .5),
+    ('Two co-founders:', 'Two co-founders:', .3),
+    ('one from the product side of crypto,', 'one from the product side of crypto,', .2),
+    ('and one from the markets side.', 'and one from the markets side.', 1.0),
+    ('Meet Pierre Lavarague: the product side.', 'Meet Pierre Lavarague: the product side.', .6),
+    ('The team lists three years at Trust Wallet,', 'The team lists three years at Trust Wallet,', .15),
+    ('then Bitpanda,', 'then Bitpanda,', .2),
+    ('and advisory work for Kiln, and Mobula.', 'and advisory work for Kiln and Mobula.', 1.1),
+    ('And meet Lucas Caporgno: the markets side.', 'And meet Lucas Caporgno: the markets side.', .6),
+    ('The team presents Lucas as a fund manager, who oversees ninety million dollars,', 'The team presents Lucas as a fund manager who oversees $90 million,', .2),
+    ('and an expert in prediction markets.', 'and an expert in prediction markets.', 1.1),
+    ('Now, together.', 'Now, together.', .75),
+    ('One knows how to build a crypto app that people use every day.', 'One knows how to build a crypto app that people use every day.', .5),
+    ('The other knows what trading on real markets asks for.', 'The other knows what trading on real markets asks for.', .4),
+    ('That is how its guide puts it.', 'That is how its guide puts it.', .75),
+    ('The photos and backgrounds are as presented by the team, in its own guide.', 'The photos and backgrounds are as presented by the team, in its own guide.', 1.0),
+    ('So, that\'s who is behind Neural Bet:', 'So, that’s who is behind Neural Bet:', .2),
+    ('one for the product, and one for the markets.', 'one for the product, and one for the markets.', .85),
+    ('On the next page, you\'ll step inside the app.', 'On the next page, you’ll step inside the app.', .75),
+    ('Thank you for watching.', 'Thank you for watching.', 2.2)],
 }
 
 # how a number on the screen is said: it tells the subtitles how long each word lasts
-SAID = {'48¢': 'forty-eight cents', '49¢': 'forty-nine cents', '97¢': 'ninety-seven cents', '3¢': 'three cents', '$1.00': 'one dollar', '$0': 'zero', '$100': 'one hundred dollars', '15': 'fifteen', '+': 'plus', '=': 'is', '3%': 'three percent', '96': 'ninety-six', '50': 'fifty', '80': 'eighty'}
+SAID = {'48¢': 'forty-eight cents', '49¢': 'forty-nine cents', '97¢': 'ninety-seven cents', '3¢': 'three cents', '$1.00': 'one dollar', '$0': 'zero', '$100': 'one hundred dollars', '15': 'fifteen', '+': 'plus', '=': 'is', '3%': 'three percent', '96': 'ninety-six', '50': 'fifty', '80': 'eighty', '$90': 'ninety', 'US': 'united states'}
 # spoken after the narration, when a visitor taps one of the picture's own buttons
 EXTRA = {'what': {
     'y': [('If Bitcoin rises, “yes” pays one dollar, and “no” pays zero.', 'If Bitcoin rises, YES pays $1.00, and NO pays $0.', .35), ('Together, you paid ninety-seven cents.', 'Together, you paid 97¢.', .75),
@@ -79,4 +101,7 @@ EXTRA = {'what': {
           ('One dollar comes back. The three cents pay the fees first,', '$1.00 comes back. The 3¢ pay the fees first,', .15), ('and what is left is the gain.', 'and what is left is the gain.', 1.6)]},
  'how': {
     'one': [('Say “yes” is bought, and “no” is gone.', 'Say YES is bought, and NO is gone.', .35), ('Neural Bet says the ticket left alone is sold back at once, sometimes at a small loss.', 'Neural Bet says the ticket left alone is sold back at once, sometimes at a small loss.', 1.6)],
-    'day': [('A day has ninety-six quarter hours.', 'A day has 96 quarter hours.', .35), ('Its guide says fifty to eighty of them are used.', 'Its guide says 50 to 80 of them are used.', .35), ('The others are skipped, because the gap is too small.', 'The others are skipped, because the gap is too small.', 1.6)]}}
+    'day': [('A day has ninety-six quarter hours.', 'A day has 96 quarter hours.', .35), ('Its guide says fifty to eighty of them are used.', 'Its guide says 50 to 80 of them are used.', .35), ('The others are skipped, because the gap is too small.', 'The others are skipped, because the gap is too small.', 1.6)]},
+ 'team': {
+    'co': [('Two companies stand behind the app.', 'Two companies stand behind the app.', .4), ('Neural Yield runs it, and borrows the money.', 'Neural Yield runs it, and borrows the money.', .4),
+          ('Neural Software Solutions publishes the wallet.', 'Neural Software Solutions publishes the wallet.', .5), ('Both are in Sheridan, Wyoming, in the United States.', 'Both are in Sheridan, Wyoming, in the US.', 1.6)]}}

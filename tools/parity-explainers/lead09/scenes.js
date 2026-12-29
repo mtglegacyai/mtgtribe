@@ -2,7 +2,7 @@
    a field of a hundred, a magnet, a bicycle, a platform that goes up, a forest. Everything is drawn from the time t. */
 'use strict';
 const X={A:0,B:60,C:120,D:180,D2:236,E:296,E2:352,E3:402,F:462,F2:526,F3:586,F4:630,G0:674,G1:724,G2:800,G3:856,G4:910,H:964,I:1020,I2:1068,J:1130,K:1240,L:1310,L2:1360,P1:1440,P2:1500,P3:1570,P4:1630,Q1:1700,Q2:1760,Q3:1822,Q4:1900,Q5:1960,R:2020,S1:2090,S2:2140,S3:2190,S4:2250,S5:2310,S6:2370};
-const tEnd=q('and',285.3)-.12;
+const CLI=VAR=='client',tEnd=q('and',285.3)-.12;   // the client cut: the same film without MTG's name, signature and song (client.py)
 const ANA={...GIRL,co:'#d9695a',sc:'#ffd27a'},SIP={i:3,co:'#3f7f8f',sc:'#f1e4c9',sk:'#b97c52',hs:0,hair:'#2a1a12',pt:'#2a3f4a'},MAM={i:4,co:'#6f5aa0',sc:'#ffd27a',sk:'#8f5b3a',hs:2,hair:'#1a100c',pt:'#3a3040'},KID={i:5,co:'#2fbf87',sc:'#ffd27a',sk:'#8f5b3a',hs:0,hair:'#1a100c',pt:'#22364f',cap:'#e7a93c'};
 /* ---------- the camera ---------- */
 const sh=(a,da,b,db,x,e0,l0,e1,l1,f,o)=>{[[e0,l0],[e1,l1]].forEach(([e,l])=>{if(e[2]<=11.3&&e[2]>7){e[2]*=1.1;l[1]-=.04}});return shot(a+da,b+db,[x+e0[0],e0[1],e0[2]],[x+l0[0],l0[1],l0[2]],[x+e1[0],e1[1],e1[2]],[x+l1[0],l1[1],l1[2]],f,o)};
@@ -108,10 +108,10 @@ const tag=(t,a,x,y,z,s,w0,bg,fg,o={})=>at(x,y,z,()=>popIn(P(t,a-.2,.42)*(1-(o.ou
 const ACC=['#e7a93c','#2b1a05'],TEA=['#1f6f82','#ffffff'],WHI=['#f4f7fb','#0d2542'],GRN=['#2fbf87','#06301f'],REDD=['#d9524a','#ffffff'];
 
 /* ---------- A: MTG says hello; one person came through your link ---------- */
-function sceneA(t){const nm=q('mtg',1.3),dg=q('digital',2.4),th=q('thank',4.6),lt=q('let',7.5),jn=q('joined',9.6),ln=q('link',10.5),on=q('one',11.5),ld=q('leader',13.7),b=P(t,lt-.35,.5);
+function sceneA(t){const nm=CLI?q('hi',3.9):q('mtg',1.3),dg=CLI?3:q('digital',2.4),th=q('thank',4.6),lt=q('let',7.5),jn=q('joined',9.6),ln=q('link',10.5),on=q('one',11.5),ld=q('leader',13.7),b=P(t,lt-.35,.5);
  dirt(0,16,.5,4.2);
- if(b<1){at(0,0,-.4,()=>{G.s(1-ss(b)*.999);for(const s of[-1,1])G.rod([s*2.5,0,0],[s*2.5,2.4,0],.09,wd());at(0,2.0,.02,()=>{G.box(5.9,1.95,.16,.12,m('#7a4b2e',{r:.8}));G.box(5.65,1.7,.2,.1,m('#123247',{r:.5,k:.4}))});at(0,2.32,.14,()=>{G.s(1+.05*pu(t,nm+.05,.6));G.quad(5.2,.95,cardT('mtg9',1040,190,x=>{const g=x.createLinearGradient(0,0,0,190);g.addColorStop(0,'#ffe9b4');g.addColorStop(1,'#eaa93c');txt(x,'MTG',520,98,196,g,{w:900,ls:.02})}))});
-   at(0,1.52,.14,()=>popIn(P(t,dg-.45,.45),()=>G.quad(5.3,.42,cardT('dga9',1272,100,x=>txt(x,'YOUR DIGITAL ARCHITECT',636,50,74,'#bfe6f0',{ls:.06})))))});
+ if(b<1){at(0,0,-.4,()=>{G.s(1-ss(b)*.999);for(const s of[-1,1])G.rod([s*2.5,0,0],[s*2.5,2.4,0],.09,wd());at(0,2.0,.02,()=>{G.box(5.9,1.95,.16,.12,m('#7a4b2e',{r:.8}));G.box(5.65,1.7,.2,.1,m('#123247',{r:.5,k:.4}))});at(0,2.32,.14,()=>{G.s(1+.05*pu(t,nm+.05,.6));G.quad(5.2,.95,cardT(CLI?'wel9':'mtg9',1040,190,x=>{const g=x.createLinearGradient(0,0,0,190);g.addColorStop(0,'#ffe9b4');g.addColorStop(1,'#eaa93c');txt(x,CLI?'WELCOME':'MTG',520,98,CLI?168:196,g,{w:900,ls:.02})}))});
+   at(0,1.52,.14,()=>popIn(P(t,dg-.45,.45),()=>G.quad(5.3,.42,cardT(CLI?'bld9':'dga9',1272,100,x=>txt(x,CLI?"LET'S BUILD YOUR TEAM OF TEN":'YOUR DIGITAL ARCHITECT',636,50,CLI?67:74,'#bfe6f0',{ls:.06})))))});
   [ANA,SIP,MAM].forEach((p,i)=>{const x=[-3.75,3.7,4.75][i];at(x,0,[.7,.9,.2][i],()=>man({...p,t:t+i,face:'joy',hop:t>th?Math.max(0,sin(t*5+i*1.3))*.12*(1-P(t,lt-.6,.3)):0,aR:t>.6-.1*i?[.36,.92+sin(t*8+i)*.07,.08]:null,head:[-x*.06,-.06]}),-x*.05)});at(-4.8,0,.3,()=>{plant(t,1,{i:3})});if(t>th-.1)spark(t,th-.05,0,3.1,.6,18,{v:2.6})}
  if(t>lt-.2){const e=P(t,lt-.2,.6),w0=P(t,jn-.2,on-jn-.1),hx=lp(0,-.9,ss(P(t,jn-.3,.8)));at(hx,0,.6,()=>popIn(e,()=>{man({...HERO,t,face:t>on?'joy':'joy',head:[t>jn?.5:0,-.05],aL:[-.13,.26,.36],aR:[.13,.26,.36],hold:potIn(t),hop:pu(t,ld,.5)*.25})}));
   /* the link: a gold chain between the two */if(w0>0){const gx=lp(6.5,.95,ss(w0));at(gx,0,.6,()=>man({...ANA,t,face:'joy',walk:w0<1?t*10:null,head:[w0<1?0:-.5,-.05],aL:w0<1?null:[-.13,.26,.36],aR:w0<1?null:[.13,.26,.36],hold:w0<1?null:potIn(t,{c:'#3f8fa3',i:2}),hop:pu(t,ld+.12,.5)*.22}),w0<1?-PI/2:0);}

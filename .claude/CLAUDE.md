@@ -656,8 +656,9 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
 - **MTG's coaching video for team builders, "Build Your Team Of Ten": live since 29 Dec 2026** (MTG: "Put it live on my website, simply don't put it on my client's template. Put it above the "Quick
   Answers" section such that it has it's own prominent section"): 4:56, 16:9, his V3 voice, no face, seven steps, his signature ending and closing track (`VIDEOS['lead']`, kit `tools/parity-explainers/lead09/README.md`).
   Its section is `#lead` (sections.py, `LEAD`): "Stop Chasing People. Find Your Ten.", the big laptop (it plays in place), the seven steps, the gold Join button. Also its own page
-  /parity/videos/build-your-team-of-ten/, the dashboard (14 videos, 11 explainers), the downloads page and the app. **MTG's page only: a video in `OWN` (build.py) and its section never reach a client copy**
-  (copykit takes it out first); use `OWN` for anything else he keeps for himself. Pay-plan topic: never on TikTok. The 1080p file is a slightly smaller encode (GitHub refuses files over 100 MB).
+  /parity/videos/build-your-team-of-ten/, the dashboard (14 videos, 11 explainers), the downloads page and the app. **The client copies have it too since the same day, in their own cut**
+  (MTG: "I want my clients to also have the same video ... but without my branding ... removes my intro as MTG, and also towards the end of the video"): 4:52, neutral hello, no name, song, signature or address
+  (`COPY['lead']`, lead09/client.py); its section and menu button come with it. Anything he keeps for himself alone: its key in `OWN` (build.py), copykit takes it out first. Pay-plan topic: never on TikTok. The 1080p file is a slightly smaller encode (GitHub refuses files over 100 MB).
   **Its button in the page's menu (MTG, the same day: "add a button on the dashboard as well for it ... just like other buttons that take a visitor straight to that particular section"):** "Build Your Team Of
   Ten", a row of its own under the twelve tiles (`.dt.dw`), opens `#lead`. When he says "the dashboard" about this page he can mean this menu. Screens under 790px tall get the tighter menu, so its Join button stays in view.
 - **The play buttons have the Join button's ring (MTG, 24 Dec 2026: "the play buttons on the video thumbnails are just sitting there ... animate them ... so

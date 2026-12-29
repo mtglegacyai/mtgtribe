@@ -1,7 +1,7 @@
 # How To Build Your Team Of Ten (MTG's coaching for team builders)
 
 MTG, 28 Dec 2026: a second video for builders, after the choir (the compensation plan): how to find and build ten strong leaders who teach their ten.
-In his own voice, without his face, everything he says acted out, "a step-by-step guide", no fluff, up to 5 minutes. **Live on his Parity page since 29 Dec 2026** (his own section `#lead`, above Quick Answers; never on the client copies: `OWN` in parity/_build/build.py).
+In his own voice, without his face, everything he says acted out, "a step-by-step guide", no fluff, up to 5 minutes. **Live on his Parity page since 29 Dec 2026** (his own section `#lead`, above Quick Answers; the client copies play their own cut: `COPY` in parity/_build/build.py).
 
 - **Version 2 (28 Dec 2026), 4:56, seven steps.** MTG on version 1 (3:44, five steps): "powerful ... everything is on point ... I'm not saying that you must change the
   entire script ... add to what is already there ... strategically, make it flow", never over 5 minutes. Added: step 3 lead by example, step 6 build with partners
@@ -22,6 +22,11 @@ In his own voice, without his face, everything he says acted out, "a step-by-ste
   the four sailing boats, hats off, the three food trucks and the recipe book, the well done stage, two mugs under the trees, the builders with hammers, the halfway
   post, the live event hall, the chess game.
 - Nothing about earnings: "never promise anyone money" is one of its lessons. Pay-plan topic: never on TikTok.
-- Page cut only (it says "right here on this page"). It carries his name and his song, so a client copy needs its own cut: the last paragraph of `script.txt`
-  (`@client`) is a neutral greeting already recorded for it.
+- Page cut only (it says "right here on this page"). It carries his name and his song, so the client copies play their own cut (below).
+- **The client cut (MTG, 29 Dec 2026: "I want my clients to also have the same video ... but without my branding ... removes my intro as MTG, and also towards the end
+  of the video"):** 4:52, `client.py`. The same film on the same clock from second 3.5: his recorded neutral greeting ("Hi, and thank you for taking the time to watch this
+  video.", the `@client` paragraph, no new credits), a WELCOME board, no name, no theme song (the series' soft music runs to the end), and a closing card with You are the best,
+  the gold button, "Now, go and find your ten." and "Questions? Message the person who shared Parity with you, on WhatsApp." Only seconds 3.5 to 8 and 284.9 to the end are
+  drawn again; the other frames are his film's. Steps: `client.py voice WORK`, `kit3d/mix.py lead09 voice WORK client SND`,
+  `kit3d/render.js lead09 16x9 client range 105 241 WORK/cl` and `range 8545 8878 WORK/cl`, `client.py join WORK OUT.mp4`. After a change to the film, make this cut again too.
 - Both versions sent to MTG for review 28 Dec 2026 (version 2 in the folder's `v2/`). Finished films, his take and its word times, and the cover: privately on R2, `prenet-media/parity-explainers/lead09/`.

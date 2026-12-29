@@ -27,7 +27,7 @@ if __name__=='__main__' and sys.argv[1]=='voice':
         if fo: f+=f',afade=t=out:st={d-fo:.3f}:d={fo}'
         fc.append(f+f',volume={g},adelay={int(max(0,at)*1000)}:all=1[a{i}]'); bus[b].append(f'[a{i}]')
     add('v',f'{W}/voice-{va}.wav',0,1)
-    M=D+'/m_2143f.wav'; bar=.71982*4; th=VO.get('theme'); o=T-19 if not th else T-51.36+.6; n=23*bar; st=6.6+(-(o+6.6-78))%bar        # joined on the bar; the last piece ends the tune with the film
+    M=D+'/m_2143f.wav'; bar=.71982*4; th=None if va=='client' else VO.get('theme'); o=T-19 if not th else T-51.36+.6; n=23*bar; st=6.6+(-(o+6.6-78))%bar        # joined on the bar; the last piece ends the tune with the film
     pos=0; s0=st
     while pos<o-.01:
         d=min(n,o-pos); add('m',M,pos,1,s0,d+.06,.5 if pos==0 else .06,.06); pos+=d; s0=st+3*bar if s0==st else st

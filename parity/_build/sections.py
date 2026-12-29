@@ -75,6 +75,12 @@ CLOCK = ('<svg class="clock" viewBox="0 0 120 120" aria-hidden="true" focusable=
 MAN = '<svg class="man" viewBox="0 0 24 26" aria-hidden="true" focusable="false"><circle cx="12" cy="7.2" r="5.6"/><path d="M1.6 25a10.4 10.4 0 0 1 20.8 0z"/></svg>'
 
 
+# MTG's coaching video, its seven steps (the film's own words, short)
+LEAD = [('Know Your Why', 'The reason that keeps you going'), ('Stay Up To Date', 'Follow the news, join the live calls'), ('Lead By Example', "They do what they see you do"),
+        ('Find Your Ten', 'Show many, never chase, never beg'), ('Duplicate Yourself', 'Teach them to teach others'), ('Build With Partners', 'No bosses. You build together'),
+        ('Lift Them Up', 'Celebrate their first small win')]
+
+
 def build(B, X):
     """B: build.py; X: the page's parts made there (links, the answers, the game card, the chart). Returns the page from the doors to the invitation."""
     import watch as W
@@ -227,6 +233,19 @@ def build(B, X):
  </div>
 </section>'''
 
+    # MTG's coaching for team builders (29 Dec 2026): "its own prominent section with a short, compelling, punchy, scroll-stopping, and powerful main heading,
+    # short description, bullet list, and the CTA button linked to my referral link". On his page only: a copy has no 'lead' video (build.OWN), so no section.
+    lead = ''
+    if 'lead' in V:
+        steps = ''.join(f'<li>{ic("check")}<span><b>{t}</b>{s}</span></li>' for t, s in LEAD)
+        lead = f'''<section class="sec s-go" id="lead" aria-labelledby="h-lead">
+ {head('lead', 'users', 'For Team Builders', 'Stop Chasing People. <span class="g ten">Find Your Ten.</span>', "Has even one person joined through your link? Then you're already a leader. In under 5 minutes, MTG shows you how to build a strong team, step by step.")}
+ <div class="ldv rv">{B.lead_video()}</div>
+ <ul class="lds rv">{steps}</ul>
+ <div class="ldj"><p>Not a member yet?<br><b>Your first step is one tap away.</b></p>
+  {join}</div>
+</section>'''
+
     qs = X['faq']                                            # {question: its <details>}
     assert sorted(q for _, _, l in TOPICS for q in l) == sorted(qs), 'every question in one topic'
     chips = ''.join(f'<input type="radio" name="tq" id="tq{i}" class="sr"{" checked" if i == 0 else ""}><label for="tq{i}">{t}</label>' for i, (t, _, _) in enumerate(TOPICS))
@@ -257,4 +276,4 @@ def build(B, X):
   </div>
  </div>
 </section>'''
-    return '\n\n'.join([doors, how, diff, now, start, timing, plan, faq, inv])
+    return '\n\n'.join(x for x in (doors, how, diff, now, start, timing, plan, lead, faq, inv) if x)

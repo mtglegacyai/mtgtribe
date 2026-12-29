@@ -1,7 +1,7 @@
 # How To Build Your Team Of Ten (MTG's coaching for team builders)
 
 MTG, 28 Dec 2026: a second video for builders, after the choir (the compensation plan): how to find and build ten strong leaders who teach their ten.
-In his own voice, without his face, everything he says acted out, "a step-by-step guide", no fluff, up to 5 minutes. **Waiting for his review: not published.**
+In his own voice, without his face, everything he says acted out, "a step-by-step guide", no fluff, up to 5 minutes. **Live on his Parity page since 29 Dec 2026** (his own section `#lead`, above Quick Answers; never on the client copies: `OWN` in parity/_build/build.py).
 
 - **Version 2 (28 Dec 2026), 4:56, seven steps.** MTG on version 1 (3:44, five steps): "powerful ... everything is on point ... I'm not saying that you must change the
   entire script ... add to what is already there ... strategically, make it flow", never over 5 minutes. Added: step 3 lead by example, step 6 build with partners

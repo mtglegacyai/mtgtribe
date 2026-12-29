@@ -55,7 +55,7 @@
   var bar = $('.dock');
   if (bar) {
     var tabs = {}; $$('a[data-k]', bar).forEach(function (a) { tabs[a.getAttribute('data-k')] = a; });
-    var parts = [['how', d.getElementById('how')], ['how', d.getElementById('diff')], ['how', d.getElementById('now')], ['start', d.getElementById('start')], ['start', d.getElementById('timing')], ['start', d.getElementById('plan')], ['faq', d.getElementById('faq')]];
+    var parts = [['how', d.getElementById('how')], ['how', d.getElementById('diff')], ['how', d.getElementById('now')], ['start', d.getElementById('start')], ['start', d.getElementById('timing')], ['start', d.getElementById('plan')], ['start', d.getElementById('lead')], ['faq', d.getElementById('faq')]];
     var tick = false;
     var paint = function () {
       tick = false; var mid = w.innerHeight * 0.45, k = 'top';
@@ -74,7 +74,7 @@
   var udCheck = function () {};
   (function () {
     var bar = d.getElementById('appbar'), hero = d.getElementById('top');
-    var ids = ['top', 'how', 'diff', 'now', 'start', 'timing', 'plan', 'faq', 'join'].filter(function (k) { return d.getElementById(k); });
+    var ids = ['top', 'how', 'diff', 'now', 'start', 'timing', 'plan', 'lead', 'faq', 'join'].filter(function (k) { return d.getElementById(k); });
     var lastY = w.pageYOffset || 0, ticking = false;
     function at() {
       var mid = w.innerHeight * 0.38, k = 0;

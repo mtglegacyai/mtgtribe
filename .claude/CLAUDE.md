@@ -653,6 +653,11 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   shows the words being said, and the video makes sense with the screen off; check the longest pause and read the transcript alone before sending. Version 2, "What Is
   Prediction Market Arbitrage?", 1:46, longest pause 0.72 s; four cuts (his page 16:9, YouTube 16:9, 9:16, WhatsApp 4:5), kit and posting pack in
   `tools/parity-explainers/gap01/`. Sent to him, on no page yet. **This series never uses HeyGen: no cloned voice, no credits.**
+- **MTG's coaching video for team builders, "Build Your Team Of Ten": live since 29 Dec 2026** (MTG: "Put it live on my website, simply don't put it on my client's template. Put it above the "Quick
+  Answers" section such that it has it's own prominent section"): 4:56, 16:9, his V3 voice, no face, seven steps, his signature ending and closing track (`VIDEOS['lead']`, kit `tools/parity-explainers/lead09/README.md`).
+  Its section is `#lead` (sections.py, `LEAD`): "Stop Chasing People. Find Your Ten.", the big laptop (it plays in place), the seven steps, the gold Join button. Also its own page
+  /parity/videos/build-your-team-of-ten/, the dashboard (14 videos, 11 explainers), the downloads page and the app. **MTG's page only: a video in `OWN` (build.py) and its section never reach a client copy**
+  (copykit takes it out first); use `OWN` for anything else he keeps for himself. Pay-plan topic: never on TikTok. The 1080p file is a slightly smaller encode (GitHub refuses files over 100 MB).
 - **The play buttons have the Join button's ring (MTG, 24 Dec 2026: "the play buttons on the video thumbnails are just sitting there ... animate them ... so
   that they capture attention"):** he compared two versions on the preview and chose this one, "smooth and less intrusive": the button stays still, a gold
   ring grows out of it (`dkp`, the last block of parity.css), on every thumbnail and cover, big and small. The other one (the button tapping itself, with

@@ -72,10 +72,11 @@ def base(mod=None):
     if mod is None:
         import build as mod
     keep = dict(mod.VIDEOS)
+    for k in mod.OWN: mod.VIDEOS.pop(k)                                   # on MTG's page only (29 Dec 2026: his coaching video): the copies never carry it
     missing = [k for k in mod.VIDEOS if k not in mod.COPY and k not in mod.CLEAN]
     if missing:
         sys.exit(f'STOPPED: the video(s) {missing} on MTG\'s Parity page have no copy cut. Put each in build.CLEAN (nothing of MTG in it) '
-                 'or make its copy cut and add it to build.COPY (tools/parity-copies/client_cut.py for a tutorial in his voice).')
+                 'or in build.OWN (MTG\'s page only), or make its copy cut and add it to build.COPY (tools/parity-copies/client_cut.py for a tutorial in his voice).')
     for k, c in mod.COPY.items():
         assert k in mod.VIDEOS, f'COPY has {k}, which is not on the page'
         for f in (c['file'], c['hd']): assert os.path.isfile(os.path.join(REPO, 'parity', 'media', f)), f'missing parity/media/{f}'

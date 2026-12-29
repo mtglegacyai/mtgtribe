@@ -1,4 +1,4 @@
-/* Path to $1 Radar (mtgtribe.com/path-to-1). Research facts: 13 to 14 Dec 2026 (fixed supply coins, full check 13 to 14 Dec 2026). Canton Coin added 18 Dec 2026 at MTG's request: it has no max supply, so its card says so. HandlPay (HANDL) added 19 Dec 2026 at MTG's request (fixed 1 billion supply, very small). Ethena (ENA) moved from Ruled out to the main list 26 Dec 2026 at MTG's request: TGE before the April 2024 halving and above 10 cents, so its card says so. ether.fi (ETHFI) added 28 Dec 2026 as the first Ruled out row at MTG's choice (pin 1 keeps it first). Live prices: CoinGecko public API, read in the visitor's browser every 60 seconds.
+/* Path to $1 Radar (mtgtribe.com/path-to-1). Research facts: 13 to 14 Dec 2026 (fixed supply coins, full check 13 to 14 Dec 2026). Canton Coin added 18 Dec 2026 at MTG's request: it has no max supply, so its card says so. HandlPay (HANDL) added 19 Dec 2026 at MTG's request (fixed 1 billion supply, very small). Ethena (ENA) moved from Ruled out to the main list 26 Dec 2026 at MTG's request: TGE before the April 2024 halving and above 10 cents, so its card says so. ether.fi (ETHFI) added 28 Dec 2026 as the first Ruled out row at MTG's choice (pin 1 keeps it first). Magma Finance (MAGMA) added to Ruled out 29 Dec 2026 at MTG's request, to keep track of it. Live prices: CoinGecko public API, read in the visitor's browser every 60 seconds.
    If CoinGecko cannot be reached, the page shows the dated research snapshot below and says so. */
 'use strict';
 const CG = 'https://api.coingecko.com/api/v3';
@@ -88,6 +88,7 @@ const PICKS = [
 ];
 const OUT = [
  { id: 'ether-fi', sym: 'ETHFI', name: 'ether.fi', pin: 1, why: 'First here at MTG\'s choice: a real business with about $26 million revenue in the last 12 months (DefiLlama). Ruled out by this page\'s rules: TGE 18 Mar 2024, before the April 2024 halving, and the price is above 10 cents', snap: { p: 0.3465, sup: 1e9 } },
+ { id: 'magma-finance', sym: 'MAGMA', name: 'Magma Finance', why: 'Here so MTG can keep track of it. TGE Dec 2025 and a fixed 1 billion max supply, but far above 10 cents after a jump from about $0.20 to an ATH of $1.24 in two days (26 to 28 Dec 2026) with heavy leveraged trading. About 90% of the supply sits in seven wallets that look linked to the project (not confirmed), and revenue was only about $48,000 in the last 12 months (DefiLlama)', snap: { p: 1.004, sup: 1e9 } },
  { id: 'solv-protocol', sym: 'SOLV', name: 'Solv Protocol', why: 'Two security incidents in 2026, TVL down about 90%, and no buyback or fee share for holders', snap: { p: 0.0034, sup: 9.66e9 } },
  { id: 'renzo', sym: 'REZ', name: 'Renzo', why: 'TVL down about 98% from its peak, and buybacks stopped in March 2026', snap: { p: 0.0025, sup: 10e9 } },
  { id: 'treehouse', sym: 'TREE', name: 'Treehouse', why: 'TVL fell 94%, and its buyback was reported suspended in May 2026', snap: { p: 0.0215, sup: 1e9 } },
@@ -123,8 +124,8 @@ const REF = [
 ];
 // 24h volume in USD, CoinGecko, 25 Dec 2026: shown with its date only until the live figures load (MTG, 25 Dec 2026)
 const VOL_DAY = '25 Dec 2026';
-const VOLD = { 'ether-fi': '27 Dec 2026' }; // added after 25 Dec, so its fallback volume carries its own date
-const VOLS = { 'midnight-3': 13072265, 'walrus-2': 1840559, 'falcon-finance-ff': 8014640, 'kamino': 3120592, 'bubblemaps': 32186180, 'spark-2': 5092473, 'sign-global': 3033635, 'kgen': 1120641, 'lista': 9402829, 'canton-network': 12474127, 'handlpay': 164085, 'space-and-time': 3606565, 'solv-protocol': 1807457, 'renzo': 3636691, 'treehouse': 2212749, 'magic-eden': 1953053, 'plume': 8670448, 'hyperlane': 824694, 'zerobase': 2242896, 'solayer': 9237288, 'plasma': 31099571, 'nillion': 9222257, 'lagrange': 1810446, 'starknet': 235065121, 'sei-network': 21736489, 'sonic-3': 16889704, 'zksync': 4603281, 'drift-protocol': 1715145, 'taiko': 2661504, 'babylon': 24118728, 'sahara-ai': 3779322, 'movement': 2073664, 'stable-2': 6981193, 'monad': 18469170, 'huma-finance': 2344080, 'aethir': 4750025, 'ethena': 307888268, 'edel': 298949, 'rain': 13264675, 'linea': 6226362, 'ether-fi': 8927929, 'ripple': 2218235983, 'solana': 3010248779, 'bitcoin': 38419139615 };
+const VOLD = { 'ether-fi': '27 Dec 2026', 'magma-finance': '29 Dec 2026' }; // added after 25 Dec, so its fallback volume carries its own date
+const VOLS = { 'magma-finance': 214813000, 'midnight-3': 13072265, 'walrus-2': 1840559, 'falcon-finance-ff': 8014640, 'kamino': 3120592, 'bubblemaps': 32186180, 'spark-2': 5092473, 'sign-global': 3033635, 'kgen': 1120641, 'lista': 9402829, 'canton-network': 12474127, 'handlpay': 164085, 'space-and-time': 3606565, 'solv-protocol': 1807457, 'renzo': 3636691, 'treehouse': 2212749, 'magic-eden': 1953053, 'plume': 8670448, 'hyperlane': 824694, 'zerobase': 2242896, 'solayer': 9237288, 'plasma': 31099571, 'nillion': 9222257, 'lagrange': 1810446, 'starknet': 235065121, 'sei-network': 21736489, 'sonic-3': 16889704, 'zksync': 4603281, 'drift-protocol': 1715145, 'taiko': 2661504, 'babylon': 24118728, 'sahara-ai': 3779322, 'movement': 2073664, 'stable-2': 6981193, 'monad': 18469170, 'huma-finance': 2344080, 'aethir': 4750025, 'ethena': 307888268, 'edel': 298949, 'rain': 13264675, 'linea': 6226362, 'ether-fi': 8927929, 'ripple': 2218235983, 'solana': 3010248779, 'bitcoin': 38419139615 };
 const DATES = [
  { d: '2026-12-18', sym: 'BMT', t: 'Bubblemaps unlock: about 10 million BMT', s: 'About 1.2% of circulating supply for early investors. Small, because most of the max supply is already circulating.' },
  { d: '2026-12-19', sym: 'CC', t: 'Canton upgrade: post-quantum signing goes live', s: 'Canton\'s main network adds signing that is built to resist future quantum computers. A network upgrade, not an unlock.' },
@@ -285,7 +286,7 @@ function render() {
   return `<div class="date"><div class="cal"><b>${mon}</b><span>${x.approx ? '~' : dt.getDate()}</span></div><div><h3>${esc(x.t)}</h3><p>${esc(x.s)}</p><span class="left">${n > 0 ? (x.approx ? 'About ' : '') + n + ' days left' : n === 0 ? 'Today' : 'Passed'}</span></div></div>`;
  }).join('');
  // ruled out
- $('#outtbl tbody').innerHTML = outs.map((c) => `<tr><td data-l="Coin"><b>${esc(c.name)} <span class="mu">${esc(c.sym)}</span></b><small>${esc(c.why)}</small>${offi(c.sym, true)}${c.t ? `<details class="tokd"><summary>Tokenomics, ATH and ATL</summary><div class="stats">${extLines(c)}</div>${tokPanel(c)}</details>` : ''}</td><td data-l="Price">${money(c.p)} ${c.d24 != null ? pct(c.d24) : ''}</td><td data-l="24h volume"><span class="vol">${volume(c)}</span></td><td data-l="Max supply">${c.cap === 'none' ? '<span class="dn">No max supply</span>' : count(c.sup)}</td><td data-l="FDV at $1">${money(c.sup)}${c.cap === 'none' ? '<small> at today\'s supply</small>' : ''}</td><td data-l="Needs"><span class="xx">${times(c.p)}x</span></td></tr>`).join('');
+ $('#outtbl tbody').innerHTML = outs.map((c) => `<tr><td data-l="Coin"><b>${esc(c.name)} <span class="mu">${esc(c.sym)}</span></b><small>${esc(c.why)}</small>${offi(c.sym, true)}${c.t ? `<details class="tokd"><summary>Tokenomics, ATH and ATL</summary><div class="stats">${extLines(c)}</div>${tokPanel(c)}</details>` : ''}</td><td data-l="Price">${money(c.p)} ${c.d24 != null ? pct(c.d24) : ''}</td><td data-l="24h volume"><span class="vol">${volume(c)}</span></td><td data-l="Max supply">${c.cap === 'none' ? '<span class="dn">No max supply</span>' : count(c.sup)}</td><td data-l="FDV at $1">${money(c.sup)}${c.cap === 'none' ? '<small> at today\'s supply</small>' : ''}</td><td data-l="Needs"><span class="xx">${c.p >= 1 ? 'At $1 now' : times(c.p) + 'x'}</span></td></tr>`).join('');
 }
 
 function setLive(state, text) { const el = $('#live'); el.className = 'live ' + state; $('#lt').textContent = text; }
@@ -350,7 +351,7 @@ if ('IntersectionObserver' in window) {
  document.querySelectorAll('main > section').forEach((s) => io.observe(s));
 }
 
-fetch('/path-to-1/tokenomics.json?v=12', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
+fetch('/path-to-1/tokenomics.json?v=13', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
  if (j && j.coins) { j.coins.forEach((x) => { TOK[x.sym] = x; }); TOKD = j.updated || ''; render(); }
 }).catch(() => { /* page works without the tokenomics file */ });
 render();

@@ -745,11 +745,14 @@ def page(readable=False):
              ('shield', 'Secure With 2FA', 'type="button" data-play="twofa"'), ('receipt', 'Proof Of Payment', 'type="button" data-play="proof"'),
              ('calendar', 'Timing Is Everything', 'href="#timing"'), ('net', 'Comp Plan', 'href="#plan"'), ('coins', 'Who Earns Commissions', 'href="#eligible"'),
              ('help', 'Quick Answers', 'href="#faq"')]
+    # MTG, 29 Dec 2026: "add a button on the dashboard as well for it ... just like other buttons that take a visitor straight to that particular
+    # section": his coaching video's section, one row of its own under the twelve. On his page only (OWN), so a client copy keeps the twelve.
+    if 'lead' in VIDEOS: tiles.append(('users', 'Build Your Team Of Ten', 'href="#lead"'))
     # MTG, 21 Dec 2026: "The pull-down menu has a button that says 'Watch the video' I want that button to link to a clean video dashboard":
     # the first tile opens the dashboard, mtgtribe.com/parity/videos/ (watch.py). The client copies keep playing the explainer (copykit.py).
     def tile(i, icon, label, attrs):
         tag = 'button' if attrs.startswith('type=') else 'a'
-        return f'<{tag} class="dt" {attrs} style="--i:{i}">{ic(icon)}<span>{label}</span></{tag}>'
+        return f'<{tag} class="dt{" dw" if i == 12 else ""}" {attrs} style="--i:{i}">{ic(icon)}<span>{label}</span></{tag}>'
     drop = ('<nav class="drop" id="drop" aria-label="Menu"><p class="dhead">Parity In 2 Minutes</p>' + ''.join(tile(i, *t) for i, t in enumerate(tiles)) +
             f'<p class="dhead">Take Action</p><a class="da wa" {W} style="--i:9">{wav(34)}<span>WhatsApp MTG</span></a>'
             f'<a class="da li" {L} style="--i:10">{ic("login")}<span>Log In To Parity{NT}</span></a>'

@@ -919,7 +919,7 @@ MTG: "My neuralbet website must be at mtgtribe.com/neuralbet this website is abo
   ask @neuralbetsupport for a written OK. The MP4s are never in this public repository (`neuralbet/media/` is ignored by git); they play from media.mtgtribe.com.
 - **"What The Public Records Show"** (`RECORDS` in neural.py, approved word for word by MTG, 26 Dec 2026) sits on the legit page only (since the facelift): our own reading of the public
   blockchain and of Polymarket's public trades. Three lines were corrected with it: Neural Bet *says* it doesn't guess (its account placed 30 sports bets), one trading account was found, its
-  results are still unconfirmed. Change the box only after reading the records again (`REC_DATE`). Wallet addresses never go in this repository or on the site: it is public.
+  results are still unconfirmed. Change the box only after reading the records again (`REC_DATE`). Three more lines on the live demonstration of 23 December 2026 (`LIVE`, approved by MTG, 29 Dec 2026): real trades on a small test account, the account with members' money not shown. Wallet addresses never go in this repository or on the site: it is public.
 - Facts only from its own guide, terms (version 7), risk disclosure and website, each with its place, in our words: `NB`, `TERMS`, `ANSW` and the pages in `_build/neural.py`. No total
   return, no forecast, no accusation: what is unproven is called unproven.
 - Built by `python3 neuralbet/_build/build.py`, then `_build/og.py` (previews `assets/og/neuralbet-*.jpg`, each one the page's own scene at its clearest moment). Exchange fees

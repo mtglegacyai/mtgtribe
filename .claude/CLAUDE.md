@@ -633,6 +633,9 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   `parity/_build/board.py` (the topics: `GROUPS`; its screens are the app's and the website's own parts, so the words always match), `board.css`, `board.js`, run by build.py. A menu of 18 topics on the left that folds to
   its icons (remembered) on computers and slides in on phones and tablets under 1024px, Find (/), one topic at a time with arrows and Previous and Next, ticks for what was read (their own browser only), the app's Welcome.
   Content stays one column. noindex. Every client copy has its own (`copykit.dashboard`, its icon opens it; `dashboard` is a reserved slug). A new section or video for the website: give it a topic in `GROUPS`.
+  **Second look, the same day (MTG, with screenshots of bellveraffiliates.com/learn: "not as beautiful as I thought ... it has the beautiful buttons at the bottom. It has the button in the middle of it that allows for
+  expanding and minimizing the menu to the left"): his Bellver dashboard is the model for every dashboard.** The gold button in the middle of the menu's edge on every screen size (phones too), an icon tile and one short line per topic
+  (`SHORT`: one line at 360px), the coloured outline buttons at the menu's foot (Log In, WhatsApp, Telegram, Main Page, TikTok, YouTube; a client's: Log In, WhatsApp, Main Page, All Videos), icons on lit rings, the main page's globe top right.
   Preview: `python3 tools/parity/covers.py boardog`. Check: `node tools/parity/qa/dashboard.js [/parity/<slug>/dashboard/]` must say ALL OK.
 - **A sample explainer in the hero video's style, code only (MTG, 24 Dec 2026: "in that style, in that same voice ... without using my agent credits, just
   using code only ... just as a sample, so that then I can decide"):** 58 s, 16:9, sent to him, not published; kit and findings in

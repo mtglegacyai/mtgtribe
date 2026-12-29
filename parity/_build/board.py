@@ -56,6 +56,15 @@ GROUPS = [
 TOPICS = [(g, t) for g, ts in GROUPS for t in ts]
 
 
+# the marks on MTG's own buttons at the foot of the menu (never in a client copy)
+SOCIAL = '''<symbol id="i-tiktok" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol><symbol id="i-youtube" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol><symbol id="i-telegram" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 3.4 2.9 10.6c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.5ZM9.8 14.4l-.4 4 -1.4-4.6 10.1-6.4-8.3 7Z"/></symbol>'''
+
+
+# the same line, short enough for the menu (one line at 360px)
+SHORT = {'how': 'Two prices, one gap', 'who': 'Meet the founder and CEO', 'road': 'What comes next', 'join': 'What you get', 'start': 'From account to deposit', 'twofa': 'Lock your account',
+         'proof': 'Get your deposit credited', 'terms': 'Fees and withdrawals', 'timing': 'When trading starts', 'eligible': 'What you need first'}
+
+
 def shared():
     """the parts of the app's script the dashboard uses as they are: what was watched, the two prices of The Gap, the search in the answers, the clock"""
     s = open(os.path.join(HERE, 'app.js'), encoding='utf-8').read()
@@ -150,7 +159,8 @@ def page(B, W, home='/parity/', own=True):
             f'<li><a href="/parity/app/"><span class="ri">{ic("i-app")}</span><span><b>Get The App</b>Free, and no app store needed</span>{ic("chev", "rt")}</a></li>'.replace('i-i-app', 'i-phone') if own else '')
     welcome = f'''<section class="scr" id="s-home" data-title="Welcome" data-group="" aria-labelledby="h-home">
 <header class="wel"><p class="wk1"><span id="greet">Welcome</span>, And Welcome To</p><h1 id="h-home">Your Parity <span class="g">Dashboard</span></h1>
-<p class="wl">Everything about Parity Arbitrage, one topic at a time. Start at the top, or go straight to what you need.</p></header>
+<p class="wl">Everything about Parity Arbitrage, one topic at a time. Start at the top, or go straight to what you need.</p>
+<p class="wj">{join}</p></header>
 <a class="nxt" id="nxt" href="#/{f0[0]}"><span class="th" aria-hidden="true"><img id="nx-i" src="{pic(f0[4])}" width="400" height="225" decoding="async" alt=""></span>
 <span class="nxw"><small id="nx-k">Start Here</small><b id="nx-t">{esc(f0[2])}</b><span id="nx-l">{esc(f0[3])}</span><em>Open {ic("arrow")}</em></span></a>
 <div class="prog"><p><b id="rn">0</b> of {n} topics read<button type="button" class="vreset" id="rreset" hidden>Start over</button></p><span class="pb" aria-hidden="true"><i id="rbar"></i></span></div>
@@ -166,18 +176,27 @@ def page(B, W, home='/parity/', own=True):
 </section>'''
 
     # ------------------------------------------------------------------ the menu
-    item = lambda k, i, t: f'<li><a href="#/{k}" data-t="{k}">{ic(i)}<span>{esc(t)}</span>{ic("check", "rd") if k != "home" else ""}</a></li>'
-    menu = f'<ul class="mg0">{item("home", "dash", "Welcome")}</ul>' + ''.join(
-        f'<div class="mg"><button type="button" class="mgh" aria-expanded="true" aria-controls="mg{j}"><span>{esc(g)}</span>{ic("chev")}</button><ul id="mg{j}">{"".join(item(*t[:3]) for t in ts)}</ul></div>' for j, (g, ts) in enumerate(GROUPS))
+    item = lambda k, i, t, l: f'<li><a href="#/{k}" data-t="{k}"><span class="mi" aria-hidden="true">{ic(i)}</span><span class="mt"><b>{esc(t)}</b><small>{esc(SHORT.get(k, l))}</small></span>{ic("check", "rd") if k != "home" else ""}</a></li>'
+    menu = f'<ul class="mg0">{item("home", "dash", "Welcome", "Everything in one place")}</ul>' + ''.join(
+        f'<div class="mg"><button type="button" class="mgh" aria-expanded="true" aria-controls="mg{j}"><span>{esc(g)}</span>{ic("chev")}</button><ul id="mg{j}">{"".join(item(*t[:4]) for t in ts)}</ul></div>' for j, (g, ts) in enumerate(GROUPS))
+    EXT = 'target="_blank" rel="noopener"'
+    # the coloured buttons at the foot of the menu (MTG, 29 Dec 2026, on his Bellver dashboard: "it has the beautiful buttons at the bottom")
+    sk = [f'<a class="k-lg" {L}>{ic("login")}<span>Log In</span>{NT}</a>', f'<a class="k-wa" {WA}>{B.wav(28)}<span>WhatsApp MTG</span></a>']
+    if own:
+        sk += [f'<a class="k-tg" href="https://t.me/mtgtribe" {EXT}>{ic("telegram")}<span>Telegram MTG</span>{NT}</a>', f'<a class="k-mp" href="{home}">{ic("home")}<span>Main Page</span></a>',
+               f'<a class="k-tt" href="https://www.tiktok.com/@musathegiant" {EXT}>{ic("tiktok")}<span>TikTok</span>{NT}</a>', f'<a class="k-yt" href="https://www.youtube.com/@mtgtribe" {EXT}>{ic("youtube")}<span>YouTube</span>{NT}</a>']
+    else: sk += [f'<a class="k-mp" href="{home}">{ic("home")}<span>Main Page</span></a>', f'<a class="k-vd" href="#/watch">{ic("play")}<span>All Videos</span></a>']
     side = f'''<aside class="side" id="side" aria-label="Dashboard menu">
-<div class="sb"><a class="brand" href="{home}" aria-label="Parity Arbitrage, the main page">{B.mark()}<span class="bw"><span class="bn">Parity</span><small>Dashboard</small></span></a><button type="button" class="sx" id="sx" aria-label="Close the menu">{ic("x")}</button></div>
+<div class="sb"><a class="brand" href="{home}" aria-label="Parity Arbitrage, the main page">{B.mark()}<span class="bw"><span class="bn">Parity</span><small>Dashboard by MTG 👑</small></span></a></div>
+<div class="sscr" id="sscr">
 <form class="sfind" role="search" action="#/answers"><label class="sr" for="fq">Find a topic or an answer</label><button type="button" class="fic" id="fic" aria-label="Find a topic or an answer">{ic("search")}</button><input type="search" id="fq" placeholder="Find a topic or answer" autocomplete="off" enterkeyhint="search"><kbd aria-hidden="true">/</kbd></form>
 <div class="fres" id="res" hidden><p class="rc" id="rc" aria-live="polite"></p><ul id="rl"></ul></div>
 <nav class="topics" id="topics" aria-label="Topics">{menu}</nav>
+</div>
 <div class="sfoot"><a class="cta" {R} aria-label="Join Parity Now: opens Parity's sign-up page in a new tab">{ic("userplus", "uj")}<span>Join Parity Now</span></a>
-<div class="sl2"><a {WA}>{B.wav(30)}<span>WhatsApp MTG</span></a><a href="{home}">{ic("home")}<span>Main Page</span></a></div></div>
+<div class="sl2">{"".join(sk)}</div></div>
 </aside>
-<button type="button" class="hnd" id="hnd" aria-controls="side" aria-expanded="true" aria-label="Fold the menu">{ic("back")}</button>
+<button type="button" class="hnd" id="hnd" aria-controls="side" aria-expanded="false" aria-label="Open the menu">{ic("back")}</button>
 <div class="shade" id="shade"></div>'''
     dock = (f'<nav class="dock" aria-label="Quick links"><a href="{home}">{ic("home")}<span>Main Page</span></a><button type="button" id="dmenu" aria-controls="side" aria-expanded="false">{ic("dash")}<span>Topics</span></button>'
             f'<a class="go" {R} aria-label="Join Parity: opens Parity\'s sign-up page in a new tab"><span class="disc">{ic("userplus")}</span><span>Join</span></a>'
@@ -190,11 +209,15 @@ def page(B, W, home='/parity/', own=True):
     css = B.mincss(read('parity.css') + read('sections.css')) + B.mincss(A.scoped(D.CSS)) + B.mincss(read('app.css') + read('board.css'))
     js = read('board.js'); assert '/*SHARED*/' in js
     js = B.minjs(js.replace('/*SHARED*/', shared()))
+    # the main page's globe (MTG loves it): top right, turning on Welcome, still behind a topic
+    sky = re.sub(r"    if \(W >= 980\) G = .*?\n    else G = .*?\n", "    G = W >= 1024 ? { x: W - Math.max(210, (W - 308) * .17), y: 250, r: 215 } : { x: W * .9, y: 190, r: Math.min(W * .42, 210) };\n", read('sky.js'))
+    sky = sky.replace("d.getElementById('top')", "d.getElementById('s-home')"); assert 'W - 308' in sky and "'s-home'" in sky, 'sky.js changed'
+    sky = B.minjs(sky)
     font = a('/prenet/fonts/manrope-latin.woff2')
     og = B.SITE + a('/parity/img/og-parity-dashboard.jpg')
     sprite = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + ''.join(
         f'<symbol id="i-{k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{v}</symbol>'
-        for k, v in {**A.EXTRA, **ICONS}.items()) + '</defs></svg>'
+        for k, v in {**A.EXTRA, **ICONS}.items()) + (SOCIAL if own else '') + '</defs></svg>'
     out = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -222,7 +245,7 @@ def page(B, W, home='/parity/', own=True):
 </head>
 <body>
 <a class="skip" href="#main">Skip to the topic</a>
-<div class="sky" aria-hidden="true"></div>
+<div class="sky" aria-hidden="true"><canvas></canvas></div>
 {B.SPRITE}{sprite}
 {side}
 <div class="work" id="work">
@@ -244,6 +267,7 @@ def page(B, W, home='/parity/', own=True):
 <div class="sheet player" id="player" role="dialog" aria-modal="true" aria-label="Video player" hidden><div class="sheet-in"><div class="pl pl-h" id="pl-pop"><div class="pl-dev">{B.bar('', '')}<div class="pl-scr"></div></div><i class="pl-deck" aria-hidden="true"><i></i></i></div></div></div>
 <script>{mtgv}window.PAPP={json.dumps(data, separators=(',', ':'))}</script>
 <script>{js}</script>
+<script>{sky}</script>
 <script src="{a('/assets/tribe/mtg-player.js')}" defer></script>
 <script src="{a('/assets/video-return.js')}" defer></script>
 <script src="{a('/assets/updown.js')}" defer></script>

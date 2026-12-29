@@ -195,6 +195,8 @@ def personalise(s, c, mode):
             ('MTG is one WhatsApp message away', f'{N} is one WhatsApp message away', 2)]:
         s = sub(s, old, new, n)
     s = sub(s, MTG_REF, c['ref'])
+    # their own Team Room beside their page; a folder for another host has none
+    s = sub(s, 'href="/parity/team-room/"', 'href="team-room/"', 1) if hosted else rsub(s, r' <p class="ldt">.*?</p>\n', '', 1, flags=re.S)
     # (their initial is styled by the page's own .pf.ini rule since 21 Dec 2026)
     s = sub(s, '.mk{width:34px;height:34px}', '.mk{flex:none;width:34px;height:34px}', 1)  # a name longer than MTG's must not squeeze the logo
     return re.sub(r'\n{3,}', '\n\n', s)
@@ -330,6 +332,7 @@ def dashboard(c, out, mod=None, hosted=True):
                  ("MTG&#x27;s step-by-step video shows every tap.", 'The step-by-step video shows every tap.'), ("MTG's step-by-step video shows every tap.", 'The step-by-step video shows every tap.')]:
         s = s.replace(a, b)
     s = re.sub(r'\bMTG\b(?=(?:&#x27;|\')s link| Helps You| is one| is with you| anything| as your| As Your|</b></span><a class="login"|</span></a>|</a></p></details>| On WhatsApp|</b>A real| can answer)', N, s)
+    if not hosted: s = rsub(s, r' ?<p class="ldt">.*?</p>\n?', '', flags=re.S)       # no Team Room in a folder for another host
     if not hosted:                                                        # a folder of its own: every file from the copy's folders, one level up
         s = s.replace('<link rel="preconnect" href="https://media.mtgtribe.com">\n', '').replace("if(location.protocol==='http:'&&location.hostname==='mtgtribe.com')location.replace('https:'+location.href.slice(5));", '')
         s = s.replace('/parity/img/', '../img/').replace('https://media.mtgtribe.com/parity/media/', '../media/').replace('/prenet/fonts/', '../fonts/')

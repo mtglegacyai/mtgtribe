@@ -6,7 +6,9 @@ WHAT TO KEEP
 - Days 1 to 3 are for everyone. Days 4 to 7 are for people who want to build a team: sharing is optional, and the page says so.
 - The messages carry no link to MTG's page: a member who sends mtgtribe.com/parity sends their friend to MTG's invitation, not their own. So Message 2
   goes with Parity's own explainer (nothing of MTG in it), and "When they are ready" carries the member's own Parity invitation link (they paste it once).
-- The words of messages 1 to 4 and of the honest answers are the video's words. Change them in both places or in neither (tools/parity-explainers/invite10/script.txt).
+- MTG, 29 Dec 2026: never "tell me what you think" anywhere, always "what did you like best?" (a question that makes a friend look for the good, not the wrong).
+  With it came: one honest compliment, let them choose the time, 1 to 10, ask why they said yes, agree on the next talk (sources: the skill library's sources.md).
+- The words of messages 1 to 5 and of the honest answers are the video's words. Change them in both places or in neither (tools/parity-explainers/invite10/script.txt).
 - Names, ticks and the link stay in the visitor's own browser (localStorage parity-team-room). Nothing is sent anywhere, and the page says so.
 - LIVE holds the live team calls: (day, times, what, link). Empty until MTG gives them: the page then says "ask for this week's times". Never invent a time.
 - noindex, not in the sitemap: it is for members. Its own link preview: ART['team'] in watch.py (python3 tools/parity/covers.py watch team).
@@ -15,7 +17,7 @@ No em or en dashes. No income promises, no rates."""
 import html, json, os, re, urllib.parse
 
 SLUG = 'team-room'
-READY = os.environ.get('PARITY_TEAM') == '1'          # private until MTG says to publish it (29 Dec 2026): then READY = True, and add parity/team-room/ and its pictures to git
+READY = True          # live since 29 Dec 2026 (MTG: "Put both live"); before that it was a private preview
 LIVE = []          # e.g. ('Every Tuesday', '7:00 PM South Africa', 'Team call: questions and answers', 'https://...')
 BREAK = 'Our live calls are taking a short break, and they resume in 2027. Ask MTG for the first date, and bring someone with you.'   # MTG, 29 Dec 2026; '' once LIVE is filled
 
@@ -41,18 +43,21 @@ DAYS = [
  ('Join A Live Call', 'calendar', 0, 'You learn faster in the room, and your people do too.', [
     ('times', "Ask when the next call is", ('#', 'live', 'Live Calls')),
     ('call', 'Join one call, and bring one question', None)]),
- ('Follow Up, Once', 'clock', 0, "Day 5 was two days ago. One friendly reminder, then leave it.", [
+ ('Follow Up, Once', 'clock', 0, "Keep to the time they gave you. No time? Day 5 was two days ago. One friendly reminder, then leave it.", [
     ('follow', 'Send Message 3 to anyone who has not replied', ('#', 'm3', 'Message 3')),
+    ('best', 'They watched it? Ask what they liked best, and listen', ('#', 'mb', 'Message 4')),
     ('lead', 'Watch: how to build your team of 10', ('v', 'lead')),
     ('next', 'Choose your next two names', ('#', 'names', 'My List'))]),
 ]
-# (id, title, when, words); {n} is the person's name, {l} the member's own invitation link
+# (id, title, when, words, more); {n} is the person's name, {l} the member's own invitation link; more: (id, heading, words) under the same card
 MSGS = [
- ('m1', 'The First Message', 'Start with the person, not the link.', 'Hi {n}, how have you been? I\'ve joined something called Parity, and I thought of you. Can I send you a short video that explains it?'),
- ('m2', 'When They Say Yes', 'Send one video. Not seven.', 'Thank you, {n}. This video explains it better than I can. Watch it when you have a moment, and tell me what you think.'),
- ('m3', 'Two Days Later', 'Once, like a friend. Then leave it there.', 'Hi {n}, did you get a chance to watch the video? No rush. I\'d love to hear what you think.'),
+ ('m1', 'The First Message', 'Start with the person, not the link. If there is a true compliment, add it. Only if you mean it.', 'Hi {n}, how have you been? I\'ve joined something called Parity, and I thought of you. Can I send you a short video that explains it?'),
+ ('m2', 'When They Say Yes', 'Send one video. Not seven. And let them choose the time.', 'Thank you, {n}. This video explains it better than I can. Watch it, and tell me what you like best. When do you think you\'ll have time?'),
+ ('m3', 'The Follow Up', 'They gave you a time? Keep to it. If not, give it two days. Once, like a friend, then leave it there.', 'Hi {n}, did you get a chance to watch the video? No rush. I\'d love to hear what you liked best.'),
+ ('mb', 'When They Have Watched It', 'Never "what do you think?" That makes a friend a judge. Ask this, then stop talking, and listen.', 'I\'m glad you watched it, {n}. What did you like best?'),
+ ('mt', 'Then Ask: 1 To 10', 'After they have told you what they liked best.', 'From 1 to 10, {n}, how interested are you?', [('mk', 'They say 6? Don\'t ask why it\'s not a 10. Ask this, and send only that:', 'What would you like to know, to make it a 7?')]),
  ('m4', 'When They Say No', 'Friendship first. A no today is only a no for today.', 'No problem at all, {n}. Thank you for taking the time to look.'),
- ('m5', 'When They Are Ready', 'Open it together, and go through it step by step.', 'That\'s great, {n}. Parity joins by personal invitation, and this is mine for you: {l} When are you free? Let\'s open it together, and go through it step by step.'),
+ ('m5', 'When They Are Ready', 'Open it together, and go through it step by step.', 'That\'s great, {n}. Parity joins by personal invitation, and this is mine for you: {l} When are you free? Let\'s open it together, and go through it step by step.', [('my', 'When you are together, ask them why:', 'Before we start, {n}, why did you say yes? Write it down, because one day you\'ll need to hear it again.'), ('mg', 'Before you say goodbye:', 'I enjoyed that, {n}. When shall we talk again?')]),
 ]
 ANS = [
  ('a1', 'What does it cost?', 'It starts with $1,000. And like anything you put money into, there are risks, so read everything first.'),
@@ -61,7 +66,7 @@ ANS = [
  ('a4', 'When you don\'t know', 'Good question. Let me find out, and I\'ll come back to you.'),
 ]
 WATCH = [('Do These First', 'tu', ['twofa', 'deposit', 'proof']), ('Then Understand Parity', 'xp', ['explainer', 'predict', 'arb', 'timing']), ('When You Start Sharing', 'tu', ['invite', 'lead', 'plan'])]
-STATUS = [('', 'Not messaged yet'), ('sent', 'Message sent'), ('yes', 'Said yes'), ('later', 'Not now'), ('in', 'Joined')]
+STATUS = [('', 'Not messaged yet'), ('sent', 'Message sent'), ('yes', 'Said yes to the video'), ('seen', 'Has watched it'), ('later', 'Not now'), ('in', 'Joined')]
 
 COPY_I = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="3" fill="none" stroke="currentColor"/><path d="M15.5 5.2A2.6 2.6 0 0 0 13 4H6.6A2.6 2.6 0 0 0 4 6.6V13c0 1 .5 1.900 1.300 2.400" fill="none" stroke="currentColor" stroke-linecap="round"/></svg>'
 
@@ -142,6 +147,8 @@ CSS = """
 .btx.wa{color:#fff;background:#12805a}
 .btx:active{transform:scale(.98)}
 .btx:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wv .mor{margin:22px 0 0;padding:16px 0 0;border-top:1px solid rgba(150,205,215,.2);font-weight:800;font-size:1rem;line-height:1.35;color:var(--gold2)}
+.mor+.bub{margin-top:11px}
 .att{display:grid;grid-template-columns:minmax(64px,118px) minmax(0,1fr);gap:0 14px;align-items:center;margin:14px 0 0;padding:12px;border-radius:18px;background:rgba(0,0,0,.24)}
 .att button.th{width:100%;border:0;cursor:pointer}
 .att b{display:block;font-size:.98rem;line-height:1.25}
@@ -210,8 +217,8 @@ $('ng').querySelector('span').textContent=nx?'Open '+nx.querySelector('.d').text
 function day(x){var a=new Date(x);return a.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}
 function list(){var c=0;names.forEach(function(r,i){var p=S.n[i]||{},v=(p.n||'').trim(),f=r.querySelector('.fu'),s='';r.classList.toggle('has',!!v);r.classList.toggle('in',!!v&&p.s==='in');if(v)c++;
 $('tl').children[i].className=v?(p.s==='in'?'jn':'on'):'';
-if(v&&p.s==='sent'&&p.d){var g=p.d+2*864e5,z=new Date();z.setHours(23,59,59,999);s=g<=z.getTime()?'Two days have passed. Follow up once, today.':'Follow up once, on '+day(g)+'.'}
-if(v&&p.s==='yes')s='Send one video, then open the page together.';if(v&&p.s==='later')s='Leave the door open. Ask how they are next month.';if(v&&p.s==='in')s='Wonderful. Send them this page, and start their Day 1.';
+if(v&&p.s==='sent'&&p.d){var g=p.d+2*864e5,z=new Date();z.setHours(23,59,59,999);s=g<=z.getTime()?'Two days have passed. Follow up once, today.':'They gave you a time? Follow up then. If not, once, on '+day(g)+'.'}
+if(v&&p.s==='yes')s='Send one video, and let them choose the time.';if(v&&p.s==='seen')s='Ask what they liked best. Then listen.';if(v&&p.s==='later')s='Leave the door open. Ask how they are next month.';if(v&&p.s==='in')s='Wonderful. Send them this page, and start their Day 1.';
 f.classList.toggle('on',!!s);f.querySelector('span').textContent=s});$('nc').textContent=c+' of 10 names'}
 function go(id){var x=$(id);if(!x)return;if(x.tagName==='DETAILS'){days.forEach(function(o){if(o!==x)o.open=false});x.open=true}
 x.scrollIntoView({behavior:w.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
@@ -220,7 +227,7 @@ if(!was&&x.classList.contains('done')){say(x.querySelector('.d').textContent+' d
 names.forEach(function(r,i){var a=r.querySelector('input'),s=r.querySelector('select'),p=S.n[i]||{};a.value=p.n||'';s.value=p.s||'';
 a.addEventListener('input',function(){S.n[i]=S.n[i]||{};S.n[i].n=a.value;save();list()});
 s.addEventListener('change',function(){S.n[i]=S.n[i]||{};S.n[i].s=s.value;S.n[i].d=s.value==='sent'?Date.now():0;save();list()});
-r.querySelector('button').addEventListener('click',function(){S.w=(a.value||'').trim();$('who').value=S.w;save();words();var k={'':'m1',sent:'m3',yes:'m2',later:'m4'}[s.value]||'m1';go(k);say('The messages now say '+S.w+'.')})});
+r.querySelector('button').addEventListener('click',function(){S.w=(a.value||'').trim();$('who').value=S.w;save();words();var k={'':'m1',sent:'m3',yes:'m2',seen:'mb',later:'m4'}[s.value]||'m1';go(k);say('The messages now say '+S.w+'.')})});
 $('who').value=S.w;$('who').addEventListener('input',function(){S.w=this.value;save();words()});
 $('lnk').value=S.l;function lk(){var v=$('lnk').value.trim();S.l=v;save();$('lbad').hidden=!v||RX.test(v);words()}$('lnk').addEventListener('input',lk);
 function copied(b){var t=b.querySelector('span'),o=t.getAttribute('data-o')||t.textContent;t.setAttribute('data-o',o);t.textContent='Copied';b.classList.add('ok');say('Copied. Paste it, and send.');setTimeout(function(){t.textContent=o;b.classList.remove('ok')},2200)}
@@ -273,7 +280,8 @@ def page(B, W, who, V):
     lf = ('<div class="fld"><label for="lnk">Your Own Invitation Link</label><input id="lnk" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://parity.club/join?ref=" aria-describedby="lhelp lbad">'
           '<small id="lhelp">Copy it from your Parity dashboard and paste it here once. Your people then join with you.</small><small class="bad" id="lbad" role="status" hidden>It looks like https://parity.club/join?ref= followed by your own code.</small></div>')
     msgs = ''.join(f'<li class="mc" id="{k}"><div class="mh"><span class="no" aria-hidden="true">{i + 1}</span><div><h3>{esc(t)}</h3><p>{esc(l)}</p></div></div>'
-                   + (lf if k == 'm5' else '') + f'<p class="bub" data-m="{k}">{say(s)}</p>' + (att if k == 'm2' else '') + btns(k, t) + '</li>' for i, (k, t, l, s) in enumerate(MSGS))
+                   + (lf if k == 'm5' else '') + f'<p class="bub" data-m="{k}">{say(s)}</p>' + (att if k == 'm2' else '') + btns(k, t)
+                   + ''.join(f'<p class="mor">{esc(h)}</p><p class="bub" data-m="{q}">{say(z)}</p>' + btns(q, z) for q, h, z in (x[0] if x else [])) + '</li>' for i, (k, t, l, s, *x) in enumerate(MSGS))
     ans = ''.join(f'<details class="qa" name="ans"><summary><span>{esc(q)}</span>{ic("chev")}</summary><p class="bub" data-m="{k}">{say(s)}</p><button type="button" class="btx cp" data-cp="{k}" aria-label="{esc("Copy the answer: " + q)}">{COPY_I}<span>Copy</span></button></details>' for k, q, s in ANS)
     messages = (f'<section class="vs" id="messages" aria-labelledby="h-msg"><div class="vsh"><p class="cnt">{ic("plane")}Copy, change, send</p><h2 id="h-msg">The Exact Words</h2>'
                 '<p class="sl">Change them a little, so that they sound like you.</p></div>'
@@ -326,7 +334,7 @@ def page(B, W, who, V):
            .replace('</head>', '<style>' + D.squeeze(B, D.BASE + D.CSS + CSS) + '</style>\n</head>', 1)
            .replace('<main id="main" class="wv">', '<div class="sky" aria-hidden="true"><canvas></canvas></div>\n<main id="main" class="wv vb mtgp">', 1)
            .replace('<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">', '<meta name="robots" content="noindex, follow">', 1))
-    js = (JS.replace('__NAV__', D.NAV).replace('__M__', json.dumps({**{k: s for k, _, _, s in MSGS}, **{k: s for k, _, s in ANS}}, ensure_ascii=False).replace('</', '<\\/')))
+    js = (JS.replace('__NAV__', D.NAV).replace('__M__', json.dumps({**{m[0]: m[3] for m in MSGS}, **{q: z for m in MSGS for q, _, z in (m[4] if len(m) > 4 else [])}, **{k: s for k, _, s in ANS}}, ensure_ascii=False).replace('</', '<\\/')))
     doc += (hero + days + names + messages + videos + live + ownpage + end + links + foot + dock + H['sheet'] + '<p class="toast" id="toast" role="status" aria-live="polite"></p>'
             + f'\n<script>window.MTGV={json.dumps(dv, separators=(",", ":"))};{B.SLOW_JS}</script>\n<script src="{a("/assets/tribe/mtg-player.js")}" defer></script>'
             + f'\n<script>{js}{B.UD_JS}</script>\n<script>{B.minjs(open(os.path.join(B.HERE, "sky.js")).read())}</script>'
@@ -363,5 +371,6 @@ def client(B, W, c, V):
     s = re.sub(r'<link rel="canonical"[^>]*>\n', '', s, count=1)
     s, k = re.subn(r'https://mtgtribe\.com/parity/img/' + re.escape(W.ART['team']['og_file']) + r'\?v=\w+', root + SLUG + '/og.jpg', s); assert k == 3
     sub('<a class="brand" href="/parity/" aria-label="Parity Arbitrage, MTG\'s Parity page">', f'<a class="brand" href="../" aria-label="Parity Arbitrage, {N}\'s Parity page">')
+    sub('class="menu-b" href="/parity/dashboard/"', 'class="menu-b" href="../dashboard/"')          # their own dashboard
     sub('href="/assets/favicon-32.png?v=2"', 'href="/parity/img/app-192.png"')
     return s

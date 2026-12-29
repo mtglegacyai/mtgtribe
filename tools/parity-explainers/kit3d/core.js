@@ -10,7 +10,7 @@ function camAt(t){let i=0;while(i<S.length-1&&t>=S[i+1].a)i++;const s=sF(S[i],t)
 /* the moments when the camera flies fast: these frames are the average of several moments (a real shutter) */
 const FAST=[];const fastR=()=>{for(let i=0;i<S.length-1;i++){const d=V.ln(V.sub(sF(S[i+1],S[i+1].a).l0,sF(S[i],S[i].b).l1));if(d>4&&S[i+1].a-S[i].b>.05)FAST.push([S[i].b+.08*(S[i+1].a-S[i].b),S[i+1].a-.08*(S[i+1].a-S[i].b),d])}};
 /* how long the film runs: a breath after his last word */
-const TT=Math.round((VO.end+(VAR=='site'?1.6:2.6))*30)/30;
+const TT=Math.round((VO.end+(VOICE.hold??(VAR=='site'?1.6:2.6)))*30)/30;
 const at=(x,y,z,f,ry=0)=>{G.save();G.t(x,y,z);if(ry)G.ry(ry);f();G.restore()};
 const popIn=(p,f)=>{if(p<=0)return;G.save();G.s(Math.max(.01,bk(p)));f();G.restore()};
 const near=(cx,x,r=17)=>Math.abs(cx-x)<r;

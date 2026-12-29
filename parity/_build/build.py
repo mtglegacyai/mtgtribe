@@ -39,7 +39,7 @@ def med(f):
         _MED[f] = MEDIA + f + ('' if LOCAL or not os.path.isfile(q) else '?v=' + hashlib.md5(open(q, 'rb').read()).hexdigest()[:8])
     return _MED[f]
 PUBLISHED = '2026-12-15'
-MODIFIED = '2026-12-24'
+MODIFIED = '2026-12-29'
 UPLOADED = '2026-12-15T09:00:00+02:00'
 PRIVACY = 'https://www.musathegiant.com/privacy-policy.html'
 MIN = '$1,000'                                             # MTG: "the minimum to get started with Parity is $1,000"
@@ -162,7 +162,7 @@ VIDEO_LINKS = [('parity-arbitrage-explained', 'Parity Explained'), ('what-is-a-p
                ('how-does-arbitrage-work', 'How Arbitrage Works'), ('is-parity-arbitrage-crypto-trading', 'Not Crypto Trading'), ('is-parity-arbitrage-gambling', 'Is This Gambling?'), ('everybody-sees-the-game', 'Everybody Sees The Game'),
                ('founder-ceo-jd-osorio', 'Founder &amp; CEO JD Osorio'), ('how-to-start-parity-arbitrage', 'How To Start'), ('when-does-parity-start-trading', 'When Trading Starts'),
                ('2fa-setup', '2FA Setup'), ('how-to-deposit-on-parity-arbitrage', 'How To Deposit'), ('proof-of-payment', 'Proof Of Payment'),
-               ('compensation-plan', 'The Compensation Plan')]
+               ('compensation-plan', 'The Compensation Plan'), ('build-your-team-of-ten', 'Build Your Team')]
 
 # ------------------------------------------------------------------ icons (lucide, ISC licence), plus the player's own
 ICONS = {
@@ -177,6 +177,7 @@ ICONS = {
  'clock': '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
  'steps': '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
  'shield': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+ 'users': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
  'help': '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
  'login': '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/>',
  'trend': '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
@@ -458,6 +459,22 @@ VIDEOS['luck'] = dict(file='is-parity-arbitrage-gambling.mp4', hd='is-parity-arb
          'Parity Arbitrage', 'Parity Club'],
    moments=[(0, '$1 on every number of the wheel'), (8, '$37 in, $36 back: that lost dollar'), (22, 'What makes something a gamble?'), (32, 'One coin: the gambler buys heads'), (45, 'Someone else looks at the prices'),
             (61, 'She buys both: 96 cents'), (74, 'Side by side: the roulette table and two prices'), (93, "What Parity's technology looks for"), (104, 'Is it free of risk? No'), (118, 'One question you can use anywhere'), (131, 'So now you know')])
+# Build Your Team Of Ten (MTG, 29 Dec 2026: "Put it live on my website, simply don't put it on my client's template. Put it above the "Quick Answers"
+# section such that it has it's own prominent section"): his coaching for team builders, in his own voice (kit: tools/parity-explainers/lead09/). Its section
+# is #lead (sections.py). MTG's page only: its name is in OWN below, so the copies are built without it.
+VIDEOS['lead'] = dict(file='how-to-build-a-parity-arbitrage-team.mp4', hd='how-to-build-a-parity-arbitrage-team-1080p.mp4', d='4:56', iso='PT4M56S', sec=296, o='h', by='mtg',
+   cover='/parity/img/how-to-build-a-parity-arbitrage-team-cover-{}.webp', up='2026-12-29T12:00:00+02:00', anchor='#v-lead',
+   t='Build Your Team Of Ten', bar='Parity · Build Your Team Of Ten',
+   name='How to build a strong Parity Arbitrage team: 7 simple steps to find your ten leaders, with MTG (4:56)',
+   desc=("If one person ever joined through your link, you are already a leader. MTG's seven steps to build a strong team: know your why, stay up to date, lead by example, "
+         "show many and find your ten, duplicate yourself, build with partners, and lift them up. With pictures anyone can follow: a child learning to ride a bicycle, a "
+         "franchise kitchen, and one small seed that becomes a forest. The steps work in any business you build. Building a team is optional, and nobody is promised money."),
+   transcript="Hi, my name is MTG, Your Digital Architect. First of all, thank you for taking the time to watch this video. Let me ask you something. Has anyone ever joined anything through your link? Even one person? Then you are already a leader. You don't need to be famous. You don't need to be a celebrity, or an influencer. One person trusted you, and followed you. That's an organization. So take yourself seriously, from day one. And think about it. You opened your account, you funded it, you sent your proof of payment, and it started trading. So you already know enough to show the next person. Here's how to build, in seven steps. Step one: know your why. What brought you here? Is it the debt you want to settle? The school fees? That house? That car? Is it lobola, for the person you want to marry? Write it down, and turn it into a goal. And if you miss it, don't kick yourself. Learn, and go again. Step two: stay up to date. Follow the company's official social media pages. Join the official Telegram channel, and the official groups. That's where you get the announcements, the Zoom links, and the marketing material. Then show up on the live sessions, and learn the basics. You don't have to be technical, and you're not the support team. When you don't know something, just say: 'I don't know, let's find out together.' Step three: lead by example. Your team won't do what you tell them. They'll do what they see you do. If you skip the live calls, so will they. If you don't share the links, neither will they. So keep everything simple enough to copy. And do a little every day, because a little every day beats a lot, once in a while. Step four: show many, and find your ten. Speaking to ten people doesn't give you ten leaders. Your ten may come from twenty people, from fifty, or from a hundred, and you never know who they are. So don't chase, and don't beg. Be a magnet: share what you're learning, because people follow people who teach them something. Show them what you did. Be honest about the costs and the risks, and never promise anyone money. Then let them decide. Step five: duplicate yourself. It's a big word for something simple. Think of a child learning to ride a bicycle. If you push that bicycle every day, now you have a job. But teach that child to pedal, and off they go. It's the same with your team. If you do everything for them, every withdrawal, every new sign up, they will always come back to you. So first, you do it, and they watch. Then they do it, and you watch. Then they teach someone else. Remember, you came here for an income stream, not for another full-time job. Step six: build with partners. We don't have uplines and downlines. We have business partners, building together. You're not their boss, and you're not their parent. So don't push, and don't control. They know their own why, and they took their own risk. Treat them as adults, because respect goes both ways. Think of a franchise. They train you, and they give you the recipes. But once your doors open, it's your kitchen. You're in business for yourself, but not by yourself. Step seven: lift them up. Answer their questions. Share the videos. Celebrate their first small win. Praise them in front of everyone, and correct them in private. And look for your builders, even if they're more than ten. When they come halfway, meet them there, and go even further. Then go to the live events together, because some things you can only feel in the room. And when someone in your team does better than you, be happy. I get excited when that happens, because now I can learn from them too. Joining first doesn't make me smarter. It only means I joined first. Zig Ziglar said it best: you can have everything in life you want, if you will just help enough other people get what they want. And these seven steps work in any business you ever build, not only this one. Look at this one little seed. Plant it, water it, and give it time. One day, it gives you ten more seeds. Plant those ten, and teach others to plant theirs. That's how one small seed becomes a whole forest. So, let's recap. Know your why. Stay up to date. Lead by example. Show many, and find your ten. Teach them, so they can teach others. Treat them as partners. And lift them up. Here's your homework for tonight. Write down ten names. Then call the first one, and show them what you did. Everything you need to show them is right here on this page, step by step. And if you're not a member yet, tap any gold Join button, and start today. We learn best when we teach others. It pays to pay attention, and take action. This is education, not financial advice, so always do your own research. Thank you for watching to the end. And thank yourself for taking massive action. You are the best, and I'll see you in the next one.",
+   tags=['how to build a team in network marketing', 'how to build a Parity Arbitrage team', 'team building tips', 'leadership for beginners', 'duplication in network marketing',
+         'how to find leaders for your team', 'Parity Arbitrage', 'Parity Club'],
+   moments=[(0, 'Hi, my name is MTG'), (9, 'One person joined? You are a leader'), (38, 'Step 1: Know your why'), (57, 'Step 2: Stay up to date'), (81, 'Step 3: Lead by example'),
+            (99, 'Step 4: Show many, find your ten'), (126, 'Step 5: Duplicate yourself, like a bicycle'), (157, 'Step 6: Build with partners'), (176, 'Think of a franchise'),
+            (186, 'Step 7: Lift them up'), (231, 'One small seed becomes a forest'), (245, 'The seven steps again'), (259, 'Your homework: write down ten names')])
 # The copies of this page for other builders (MTG, 20 Dec 2026: "create a template for the copies of my clients ... all the videos, and get updated
 # MTG's real $1,000 deposit (20 Dec 2026: his narrated screen recording, "make it so that it's not this long ... just goes through to the point and shows
 # them exactly how to do what I'm doing ... be very very careful because the transactions are not reversible ... be very patient", then his screenshots of
@@ -482,6 +499,9 @@ VIDEOS['deposit'] = dict(file='how-to-deposit-on-parity-arbitrage-from-binance.m
 # voice introduction, theme song, signature, address or socials; questions go to the person who shared Parity). A new video in neither stops the
 # copies from building until its copy cut exists (MTG's voice tutorials: tools/parity-copies/client_cut.py; Leo's explainers: the neutral cut).
 CLEAN = {'explainer', 'predict', 'arb', 'whynow', 'diff', 'luck', 'week', 'timing', 'plan'}
+# On MTG's page only (29 Dec 2026): copykit.base() takes these out before it builds a copy, and their section goes with them (sections.py draws it only
+# when the video is there). The video pages, the dashboard, the downloads and the app are MTG's own too, so they keep them.
+OWN = {'lead'}
 COPY = {
  'twofa': dict(file='parity-arbitrage-2fa-setup-client.mp4', hd='parity-arbitrage-2fa-setup-client-1080p.mp4', d='2:28', iso='PT2M28S', sec=148,
                poster='/parity/img/parity-arbitrage-2fa-setup-client-poster.webp'),
@@ -525,6 +545,17 @@ def game_video():
     return (f'<figure class="vid mtgp" id="v-game"><div class="pl pl-h"><div class="pl-dev">{bar(v["bar"], v["d"])}<div class="pl-scr">{img}{btn}</div></div>'
             '<i class="pl-deck" aria-hidden="true"><i></i></i></div></figure>')
 
+def lead_video():
+    """MTG's coaching video in the big laptop of its own section: it is wide, so it plays right there, like the explainer at the top"""
+    v = VIDEOS['lead']
+    s640, s768, s960, s1280 = (v['cover'].format(w) for w in (640, 768, 960, 1280))
+    img = (f'<img src="{a(s640)}" srcset="{a(s640)} 640w, {a(s768)} 768w, {a(s960)} 960w, {a(s1280)} 1280w" sizes="(max-width:700px) 86vw, 620px" width="1280" height="720" '
+           'loading="lazy" decoding="async" alt="Build Your Team Of Ten: seven people, each with a small plant, in front of the forest that grew from one seed">')
+    btn = (f'<button type="button" class="vplay pulse" data-code="lead" data-src="{med(v["file"])}" data-src-hd="{med(v["hd"])}"{lite_attr(v["file"])} '
+           f'aria-label="{esc("Play: " + v["t"] + " (" + v["d"] + ")")}"><span class="pbtn">{ic("pf")}</span></button>')
+    return (f'<figure class="vid mtgp" id="v-lead"><div class="pl pl-h"><div class="pl-dev">{bar(v["bar"], v["d"])}<div class="pl-scr">{img}{btn}</div></div>'
+            '<i class="pl-deck" aria-hidden="true"><i></i></i></div></figure>')
+
 # ------------------------------------------------------------------ words
 TITLE = 'Parity Arbitrage: Join Parity Club With MTG ($1,000 To Start)'
 DESC = ('What is Parity Arbitrage (Parity Club)? AI built to spot price gaps between prediction markets like Polymarket and Kalshi. '
@@ -538,7 +569,7 @@ KEYWORDS = ['Parity Arbitrage', 'when does Parity Arbitrage start trading', 'how
             'prediction market arbitrage vs crypto trading', 'is Parity gambling', 'arbitrage vs gambling', 'Parity Arbitrage $10,000', 'Parity Arbitrage compensation plan', 'Parity commission eligibility', 'Parity deposit posting time', 'Parity trading cycle', 'Parity 7 PM cutoff', 'Parity Panama time', 'when do Parity results post', 'Parity automatic compounding', 'Parity minimum trading balance', 'Parity referral commission requirements', 'Parity comp plan', 'Parity referral bonus', 'Parity Arbitrage 2FA', 'Parity Arbitrage login', 'what is a prediction market', 'prediction markets explained', 'parity.club account', 'Parity Arbitrage $5,000', 'Parity Panama Leaders Summit', 'prediction market arbitrage', 'Polymarket Kalshi arbitrage',
             'AI arbitrage platform', 'cross-platform arbitrage', 'JD Osorio', 'Eduardo Castillo', 'who is behind Parity Arbitrage', 'Parity Arbitrage founder', 'Parity Arbitrage CEO', 'Parity Arbitrage founder and CEO', 'Parity Arbitrage owner', 'who owns Parity Arbitrage', 'JD Osorio Parity Arbitrage', 'Parity Club founder', 'Parity Arbitrage CTO',
             'prediction market growth 2026', 'prediction market volume', 'is Parity Arbitrage legit', 'Parity Arbitrage review', 'Parity Arbitrage legit or not',
-            'do I have to recruit Parity', 'how to buy USDT for Parity', 'MTG']
+            'do I have to recruit Parity', 'how to buy USDT for Parity', 'how to build a Parity Arbitrage team', 'MTG']
 # the link preview's words (MTG, 22 Dec 2026: the "Watches The Gap" version; tools/parity/covers.py OG draws its picture)
 OG_T = 'Everyone Watches The Game. Parity Watches The Gap.'
 OG_D = 'AI that spots price gaps between prediction markets. Not crypto trading. $1,000 to start, by invitation. See how it works in 2 minutes.'
@@ -714,11 +745,14 @@ def page(readable=False):
              ('shield', 'Secure With 2FA', 'type="button" data-play="twofa"'), ('receipt', 'Proof Of Payment', 'type="button" data-play="proof"'),
              ('calendar', 'Timing Is Everything', 'href="#timing"'), ('net', 'Comp Plan', 'href="#plan"'), ('coins', 'Who Earns Commissions', 'href="#eligible"'),
              ('help', 'Quick Answers', 'href="#faq"')]
+    # MTG, 29 Dec 2026: "add a button on the dashboard as well for it ... just like other buttons that take a visitor straight to that particular
+    # section": his coaching video's section, one row of its own under the twelve. On his page only (OWN), so a client copy keeps the twelve.
+    if 'lead' in VIDEOS: tiles.append(('users', 'Build Your Team Of Ten', 'href="#lead"'))
     # MTG, 21 Dec 2026: "The pull-down menu has a button that says 'Watch the video' I want that button to link to a clean video dashboard":
     # the first tile opens the dashboard, mtgtribe.com/parity/videos/ (watch.py). The client copies keep playing the explainer (copykit.py).
     def tile(i, icon, label, attrs):
         tag = 'button' if attrs.startswith('type=') else 'a'
-        return f'<{tag} class="dt" {attrs} style="--i:{i}">{ic(icon)}<span>{label}</span></{tag}>'
+        return f'<{tag} class="dt{" dw" if i == 12 else ""}" {attrs} style="--i:{i}">{ic(icon)}<span>{label}</span></{tag}>'
     drop = ('<nav class="drop" id="drop" aria-label="Menu"><p class="dhead">Parity In 2 Minutes</p>' + ''.join(tile(i, *t) for i, t in enumerate(tiles)) +
             f'<p class="dhead">Take Action</p><a class="da wa" {W} style="--i:9">{wav(34)}<span>WhatsApp MTG</span></a>'
             f'<a class="da li" {L} style="--i:10">{ic("login")}<span>Log In To Parity{NT}</span></a>'

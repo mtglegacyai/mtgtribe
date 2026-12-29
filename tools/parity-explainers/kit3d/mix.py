@@ -8,7 +8,7 @@ from concurrent.futures import ProcessPoolExecutor
 H=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..',sys.argv.pop(1)) if len(sys.argv)>2 else None; VO=json.loads(open(H+'/words.js').read().split('=',1)[1].rstrip().rstrip(';'))
 def setup(va):
     global W0,END,T
-    W0=VO[va]['words']; END=VO[va]['end']; T=round((END+(1.6 if va=='site' else 2.6))*30)/30
+    W0=VO[va]['words']; END=VO[va]['end']; T=round((END+VO.get('hold',1.6 if va=='site' else 2.6))*30)/30
 def w(k,a):
     c=[x for x in W0 if re.sub(r"[^a-z']",'',x[0].lower())==k]; b=min(c,key=lambda x:abs(x[1]-a)); assert abs(b[1]-a)<1.2,(k,a,b); return b[1]
 def blur(b):   # the moments of one fast frame, averaged, then smeared sideways by the step between two of them so no ghosts show; what stands still (headline, labels) stays sharp
@@ -27,19 +27,20 @@ if __name__=='__main__' and sys.argv[1]=='voice':
         if fo: f+=f',afade=t=out:st={d-fo:.3f}:d={fo}'
         fc.append(f+f',volume={g},adelay={int(max(0,at)*1000)}:all=1[a{i}]'); bus[b].append(f'[a{i}]')
     add('v',f'{W}/voice-{va}.wav',0,1)
-    M=D+'/m_2143f.wav'; bar=.71982*4; o=T-19; n=23*bar; st=6.6+(-(o+6.6-78))%bar        # joined on the bar; the last piece ends the tune with the film
+    M=D+'/m_2143f.wav'; bar=.71982*4; th=VO.get('theme'); o=T-19 if not th else T-51.36+.6; n=23*bar; st=6.6+(-(o+6.6-78))%bar        # joined on the bar; the last piece ends the tune with the film
     pos=0; s0=st
     while pos<o-.01:
         d=min(n,o-pos); add('m',M,pos,1,s0,d+.06,.5 if pos==0 else .06,.06); pos+=d; s0=st+3*bar if s0==st else st
-    add('m',M,o,1.8,78,19,.75,.9)
+    if th: add('m',W+'/theme.wav',T-51.36,th,0,51.36,.8,0)      # MTG's own films: his closing track is the last 51.36 seconds
+    else: add('m',M,o,1.8,78,19,.75,.9)
     fx=lambda n,at,g:add('f',f'{D}/s_{n}.mp3',at,g)
     exec(open(H+'/sfx.py').read(),dict(fx=fx,w=w,va=va,T=T,END=END,add=add,W=W,D=D))
     mixb=lambda k,x='':f'anullsrc=r=48000:cl=stereo,atrim=0:{T}[z{k}];[z{k}]'+''.join(bus[k])+f'amix=inputs={len(bus[k])+1}:normalize=0:duration=longest{x}[{k}]'   # a silent base, or amix slides the layer early
-    gain=f'0.17+0.13*max(0,min(1,(t-{END-.1})/.5))'
+    gain=f'0.17+{.46 if th else .13}*max(0,min(1,(t-{END-.1})/.5))'
     fc+=[mixb('v',f',highpass=f=60,apad=whole_dur={T}'),mixb('m',f",volume='{gain}':eval=frame"),mixb('f'),'[v]asplit=2[v1][k]','[m][k]sidechaincompress=threshold=0.03:ratio=3.5:attack=15:release=380:knee=4[md]',f'[v1][md][f]amix=inputs=3:normalize=0:duration=longest,apad=whole_dur={T},atrim=0:{T}[o]']
     t=f'{W}/pre-{va}.wav'; sp.run(['ffmpeg','-v','error','-y']+sum((['-i',p] for p in ins),[])+['-filter_complex',';'.join(fc),'-map','[o]','-ar','48000',t],check=True)
     e=sp.run(['ffmpeg','-hide_banner','-i',t,'-af','loudnorm=I=-15:TP=-1.5:LRA=11:print_format=json','-f','null','-'],capture_output=True,text=True).stderr; j=json.loads(e[e.rindex('{'):e.rindex('}')+1])
-    sp.run(['ffmpeg','-v','error','-y','-i',t,'-af',f"loudnorm=I=-15:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true",'-ar','48000',f'{W}/mix-{va}.wav'],check=True); print('mix',va,T,'s from',j['input_i'],'LUFS')
+    sp.run(['ffmpeg','-v','error','-y','-i',t,'-af',f"loudnorm=I=-15:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,alimiter=limit=.8:attack=2:release=60:level=disabled",'-ar','48000',f'{W}/mix-{va}.wav'],check=True); print('mix',va,T,'s from',j['input_i'],'LUFS')
 elif __name__=='__main__' and sys.argv[1]=='srt':
     setup(sys.argv[2]); g=[[]]
     for x in W0:

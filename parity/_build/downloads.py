@@ -54,6 +54,7 @@ DL = {
              dict(hd='how-to-start-parity-arbitrage-explained-1080p.mp4', sd='how-to-start-parity-arbitrage-explained.mp4')],
  'timing': [dict(hd='when-does-parity-arbitrage-start-trading-mtg-1080p.mp4', sd='when-does-parity-arbitrage-start-trading-mtg.mp4', share=True),
              dict(hd='when-does-parity-arbitrage-start-trading-1080p.mp4', sd='when-does-parity-arbitrage-start-trading.mp4')],
+ 'lead': [dict(hd='how-to-build-a-parity-arbitrage-team-1080p.mp4', sd='how-to-build-a-parity-arbitrage-team.mp4')],    # his page's cut: it says "right here on this page"
  'twofa': [dict(hd='parity-arbitrage-2fa-setup-tutorial-1080p.mp4', sd='parity-arbitrage-2fa-setup-tutorial.mp4', share=True)],     # his tutorials end on his address
  'deposit': [dict(hd='how-to-deposit-on-parity-arbitrage-from-binance-1080p.mp4', sd='how-to-deposit-on-parity-arbitrage-from-binance.mp4', share=True)],
  'proof': [dict(hd='parity-arbitrage-proof-of-payment-deposit-tutorial-1080p.mp4', sd='parity-arbitrage-proof-of-payment-deposit-tutorial.mp4', share=True)],

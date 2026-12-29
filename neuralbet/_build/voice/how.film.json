@@ -1,0 +1,20 @@
+{
+ "wide": {
+  "w": 1600,
+  "h": 900,
+  "s": 700,
+  "poster": "how-neural-bet-works-explained-wide-cover.webp?v=840dd679",
+  "hd": "how-neural-bet-works-explained-2-wide.mp4?v=bf94e409",
+  "lite": "how-neural-bet-works-explained-2-wide-lite.mp4?v=a4ce34b7",
+  "cover": "how-neural-bet-works-explained-wide-cover.mp4?v=83b2fe38"
+ },
+ "tall": {
+  "w": 1080,
+  "h": 1350,
+  "s": 900,
+  "poster": "how-neural-bet-works-explained-tall-cover.webp?v=d1857cb9",
+  "hd": "how-neural-bet-works-explained-2-tall.mp4?v=fc668097",
+  "lite": "how-neural-bet-works-explained-2-tall-lite.mp4?v=a4507ec5",
+  "cover": "how-neural-bet-works-explained-tall-cover.mp4?v=cfa88f01"
+ }
+}

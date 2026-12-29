@@ -18,18 +18,13 @@ const SH=[[0,0,[.5,2.3,6.9],[0,2.15,3.4],.5,0],
  [66.7,1.15,wd([12.2,2.5,9.6],[12.5,3.1,13.6]),wd([13,2.0,0],[13,2.95,0]),wd(.5,.62),.05],
  [70.4,1.2,wd([1.5,2.7,10.6],[1.0,2.9,12.6]),wd([0,2.2,.4],[0,2.25,.4]),wd(.5,.62),.05],
  [73.85,1.1,wd([0,2.5,11.6],[0,2.6,12.8]),wd([0,2.25,.4],[0,2.3,.4]),wd(.5,.62),.05],
- [76.9,.01,wd([-.8,4.3,14.4],[-.5,4.3,14.6]),wd([0,2.35,3.4],[0,2.35,3.4]),wd(.5,.62),.04],
- [83.7,.01,wd([.8,4.3,14.4],[.5,4.3,14.6]),wd([0,2.35,3.4],[0,2.35,3.4]),wd(.5,.62),.04]];
-const LIFT=wd(.13,.10);
-const camAt=t=>{let e,a,f;for(let i=0;i<SH.length;i++){const s=SH[i],u=i?s5(P(t,s[0],s[1])):1;if(u<=0)break;const T0=s[0],T1=i+1<SH.length?SH[i+1][0]+SH[i+1][1]:91,k=1-s[5]*cl((t-T0)/(T1-T0)),d=.42*(1-abs(P(t,T0,T1-T0)-.5)),w=sin(t*.55)*.22,at=s[3],E=[at[0]+(s[2][0]-at[0])*k+w,at[1]+(s[2][1]-at[1])*k+sin(t*.41)*.08,at[2]+(s[2][2]-at[2])*k];if(!i){const z=o3(P(t,-.2,1.6));E[2]=lp(5.7,8.6,z);E[0]=lp(-.55,.35,ss(P(t,-.2,1.7)));E[1]=lp(2.32,2.25,z)}
+ [79.0,1.3,wd([0,2.6,12.2],[0,2.9,14.2]),wd([0,2.62,0],[0,3.0,0]),wd(.5,.62),.04],
+ [82.9,.01,wd([-.8,4.3,14.4],[-.5,4.3,14.6]),wd([0,2.35,3.4],[0,2.35,3.4]),wd(.5,.62),.04],
+ [96.8,.01,wd([.8,4.3,14.4],[.5,4.3,14.6]),wd([0,2.35,3.4],[0,2.35,3.4]),wd(.5,.62),.04]];
+const camAt=t=>{let e,a,f;for(let i=0;i<SH.length;i++){const s=SH[i],u=i?s5(P(t,s[0],s[1])):1;if(u<=0)break;const T0=s[0],T1=i+1<SH.length?SH[i+1][0]+SH[i+1][1]:111.3,k=1-s[5]*cl((t-T0)/(T1-T0)),d=.42*(1-abs(P(t,T0,T1-T0)-.5)),w=sin(t*.55)*.22,at=s[3],E=[at[0]+(s[2][0]-at[0])*k+w,at[1]+(s[2][1]-at[1])*k+sin(t*.41)*.08,at[2]+(s[2][2]-at[2])*k];if(!i){const z=o3(P(t,-.2,1.6));E[2]=lp(5.7,8.6,z);E[0]=lp(-.55,.35,ss(P(t,-.2,1.7)));E[1]=lp(2.32,2.25,z)}
   if(u>=1){e=E;a=at;f=s[4]}else{const D=hypot(E[0]-e[0],E[2]-e[2]);e=V.lp(e,E,u);a=V.lp(a,at,u);f=lp(f,s[4],u);e[1]+=sin(u*PI)*min(1.2,D*.07)}}return[e,a,f]};
-/* something rises out of the water and goes back into it */
-const rise=(t,a,b,h=5.4)=>-h*(1-s5(P(t,a,1.0)))-h*s5(P(t,b,.9));
-const fly=(a,b,u,h=1)=>{const p=V.lp(a,b,u);p[1]+=4*h*u*(1-u);return p};
-const pop=(t,a,d=.45)=>bk(P(t,a,d)),UP=(t,a)=>t>=a;
-const letters={c:'#f4f7ff',r:.24,k:.05,cc:1,e:'#dfe8ff',es:.16};
-const word3=(s,h,x,y,z,o={})=>{const u=o.u??1;if(u<=.01)return;G.save();G.t(x,y,z);G.s(u);if(o.ry)G.ry(o.ry);if(o.rx)G.rx(o.rx);const w=G.wordW(s,h);if(o.al=='l')G.t(w/2,0,0);if(o.al=='r')G.t(-w/2,0,0);G.word(s,h,o.d||h*.28,o.m||letters);G.restore();return w};
-const GOLDW=mm(M.gold,{e:'#ff9a1f',es:.22,r:.24}),GRNW={c:'#19d884',r:.22,mt:.5,cc:1,e:'#19ff94',es:.35},TEALW={c:'#10d6c0',r:.22,mt:.5,cc:1,e:'#12ffe4',es:.3},VIOW={c:'#8a5cff',r:.22,mt:.5,cc:1,e:'#8a5cff',es:.42};
+/* the film's own end is over at C1; the two extra answers start at C1 and C2, their first word at A1 and A2 */
+const C1=82.9,C2=96.8,A1=82.992,A2=97.013;
 /* a ticket that turns once round and comes back with another price */
 const tick=(k,p,s,o)=>{const{t}=o;let txt=o.txt,st=0,on=1,ry=0;for(const[a,x,q]of o.turn||[]){const u=P(t,a,.62);if(u>0){ry=2*PI*s5(u);if(u>.5){txt=x;st=q;on=ss(P(t,a+.31,.4))}}}G.save();G.t(...p);G.s(s);G.ry((o.ry||0)+ry);if(o.rz)G.rz(o.rz);G.rx(o.rx||0);ticket(k,txt,{st,on,gw:o.gw??1});G.restore()};
 /* what the two screens show */
@@ -61,15 +56,17 @@ const you=(t)=>{const in1=t<13,a=in1?-.75*(1-s5(P(t,11.02,.4))):t<30?rise(t,0,14
  if(rel&&!give&&!take){aL=[-.36,.20,.24];aR=[.36,.20,.24]}if(lie>0){aL=V.lp(aL||[-.3,.1,.1],[-.27,.90,-.10],lie);aR=V.lp(aR||[.3,.1,.1],[.27,.90,-.10],lie)}
  man({...YOU,t,sit:rel?1:0,back:rel?.10+.20*lie:0,aL,aR,face:(t>13.4&&t<30)||t>55?'joy':t<12?'wow':'joy',hop:t<30?pu(t,13.62,.45)*.14:0,head:[t<30?.12:.18+.1*sin(t*.7),lie?-.12:0]});G.restore()};
 const handY=t=>[PX[0]+wd(.75,.62),(t>53?1.35:2.0),PX[2]+.55];
-window.INFO={T:90.6};
+window.INFO={T:111};
 window.MTG='';window.PREP=async()=>{if(window.FACE){const im=new Image();im.src=window.FACE;await im.decode();T('face',512,512,(x,w)=>{x.drawImage(im,0,0,w,w)})}else T('face',512,512,(x,w)=>{x.fillStyle='#8a5534';x.fillRect(0,0,w,w)})};
 window.R=t=>{G.begin();const c=camAt(t),c0=camAt(t-1/30),fast=V.ln(V.sub(c[0],c0[0]))>.012;G.cam(c[0],c[1],c[2],LIFT,fast&&t>.05?c0:null);G.floor(0,{r:.16,c:'#02030a',k:.10});
- const X=t>=76.9,XN=t>=83.7,far=t>66.9&&t<71.2,sky=t>15.2&&t<19.4;
+ const X=t>=C1,XN=t>=C2,far=t>66.9&&t<71.2,sky=t>15.2&&t<19.4;
  /* ---- the coin that opens ---- */
- const oh=t<3?1:0,cb=ss(P(t,74.0,.9))*(X?0:1);if(oh||cb>0){const cut=-.5+.48,gp=t<3?kf(t,[[.60,0],[1.0,.012],[1.22,.05],[2.1,2.9]]):lp(4.5,wd(1.75,1.30),cb),R0=1.25,z=t<3?3.4:1.0,S=t<3?1:wd(1.30,1.02),R1=R0*S;for(const[s,mt]of[[-1,M.teal],[1,M.vio]]){const x0=R1*(2*.48-1),x1=R1*(2*.51-1);G.save();G.t(s*gp,t<3?2.15:2.2,z+(t<3?0:0));G.ry(t<3?-s*.9*ss(P(t,1.25,.9)):s*lp(-1.4,-.42,cb)+sin(t*1.4)*.05);if(s<0)coin(R1,mt,-R1,x0);else coin(R1,mt,x1,R1);G.restore()}
+ const oh=t<3?1:0,cb=ss(P(t,74.0,.9))*(X?0:1),bh=X?0:s5(P(t,78.95,.85)),shut=X?0:kf(t,[[79.55,0],[80.12,1]])**2;if(oh||cb>0){const gp=t<3?kf(t,[[.60,0],[1.0,.012],[1.22,.05],[2.1,2.9]]):lp(lp(lp(4.5,wd(1.75,1.30),cb),wd(2.6,1.85),bh),0,shut),R0=1.25,z=t<3?3.4:lp(1.0,-1.0,bh),S=t<3?1:lp(wd(1.30,1.02),wd(1.44,1.66),bh),R1=R0*S,jolt=X?0:pu(t,80.12,.45),y=t<3?2.15:lp(2.2,wd(2.28,2.62),bh);
+  for(const[s,mt]of[[-1,M.teal],[1,M.vio]]){const x0=R1*(2*.48-1),x1=R1*(2*.51-1),nr=shut>.0;G.save();G.t(s*gp,y,z);G.s(1+.05*jolt);G.ry(t<3?-s*.9*ss(P(t,1.25,.9)):(s*lp(-1.4,-.42,cb)+sin(t*1.4)*.05)*(1-shut)+(shut>=1?sin((t-80.12)*1.1)*.10:0));if(s<0)coin(R1,mt,-R1,nr?-.012*R1:x0);else coin(R1,mt,nr?.012*R1:x1,R1);G.restore()}
+  /* it is whole again: light runs round its edge, and stays */if(shut>0){const f=pu(t,80.10,.9),st=ss(P(t,80.12,.5));glow(0,y,z-.4,R1*1.9,'#bfe6ff',.38*f+.16*st);glow(-R1*.7,y,z-.5,R1*1.3,C.teal,.30*st);glow(R1*.7,y,z-.5,R1*1.3,C.vio,.30*st);if(f>0)for(let i=0;i<26;i++){const a=i/26*2*PI+rnd(i)*.2,q=o3(P(t,80.12,.55+.5*rnd(i+7))),d=R1*(1.0+q*(.55+.5*rnd(i+3)));glow(cos(a)*d,y+sin(a)*d,z+.2,.16+.12*rnd(i+5),i%3?i%2?C.teal:C.vio:C.gold,(1-q)*1.4)}}
   if(t<3){const k=ss(P(t,.30,.6))*(1-P(t,1.35,.35));glow(0,2.15,3.2,1.7,'#bfe6ff',.45*k);G.save();G.t(-.006,2.15,3.36);G.box(.038+gp*1.5,2.36,.04,0,{...gem('#eafcff',2.2*k*(1-P(t,1.1,.35))),a:1-P(t,1.05,.35)});G.restore()}}
  /* ---- the robot in its telephone ---- */
- if(!sky&&!far){const py=X?-6:t<37?0:rise(t,30,37.2,5.6)+0;const ph=t<37.3?0:t<53?rise(t,30,37.0,6):t<67?rise(t,53.2,56.5,6):0;G.save();G.t(0,ph,-1.15);if(ph>-5.8)phone(lp(.62,.24,ss(P(t,4.3,1))));G.restore();
+ if(!sky&&!far){const py=X?-6:t<37?0:rise(t,30,37.2,5.6)+0;const ph=t<37.3?0:t<53?rise(t,30,37.0,6):t<67?rise(t,53.2,56.5,6):0;G.save();G.t(0,ph,-1.15);if(ph>-5.8&&(X||t<80))G.t(0,X?0:-7*s5(P(t,78.85,.95)),0),phone(lp(.62,.24,ss(P(t,4.3,1))));G.restore();
   let o={look:[sin(t*.7)*.14,.02],face:'eyes'},pos=[0,2.18,0],sc=1.06,back=t>=37&&t<53.4;if(X){pos=[0,wd(3.5,3.85),.2];sc=.95}
   if(t<4.4){o.face=t>1.9?'joy':'eyes';o.look=[lp(0,.18,ss(P(t,2.6,.6))),0];const w=ss(P(t,2.0,.3))*(1-ss(P(t,3.7,.4)));o.aR=[lp(.86,1.08,w),lp(-.98,-.34+sin(t*11)*.16*w,w),lp(.12,.35,w)]}
   else if(t<11.2){const y=ss(P(t,6.7,.3)),n=ss(P(t,7.3,.3));o.look=[t<7.2?-.42*y:t<8.2?.42*n:0,.06];o.face=t>9.3?'joy':'eyes';o.aL=[lp(-.86,-1.12,y),lp(-.98,-.62,y),.45*y+.12];o.aR=[lp(.86,1.12,n),lp(-.98,-.62,n),.45*n+.12];pos[1]+=pu(t,5.9,.45)*.35;o.sq=pu(t,6.3,.2)*.05}
@@ -78,8 +75,8 @@ window.R=t=>{G.begin();const c=camAt(t),c0=camAt(t-1/30),fast=V.ln(V.sub(c[0],c0
   else if(t<53.4){o.look=[0,.30];o.face=t>46.8&&t<48||t>52.3?'joy':t>38.1&&t<39.6?'wow':'eyes';{const a=s5(P(t,46.25,.9));pos=[lp(0,wd(1.85,1.22),a),lp(wd(3.05,3.2),wd(2.75,3.0),a),1.2];o.look=[lp(0,-.5,a),.30]}}
   else if(t<66.9){pos[1]+=rise(t,30,62.55,6);const k=t*4.2;o.look=[sin(k*.5)*.35,.14];o.aL=[-1.0,-.60+sin(k)*.22,.5];o.aR=[1.0,-.60+sin(k+2)*.22,.5]}
   else if(t<74){o.look=[sin(t*.9)*.2,.06];o.aL=[-1.10,-.72,.4];o.aR=[1.10,-.72,.4]}
-  else if(!X){o.face='joy';o.look=[0,0];const w=ss(P(t,74.3,.3));o.aR=[lp(.86,1.05,w),lp(-.98,-.28+sin(t*10)*.18*w,w),lp(.12,.45,w)];pos[1]+=pu(t,75.2,.5)*.22}
-  else{o.look=[0,.34];o.face=t-(XN?83.93:76.98)>1.4?'joy':'eyes'}
+  else if(!X){o.face='joy';o.look=[0,0];const w=ss(P(t,74.3,.3))*(1-ss(P(t,75.7,.4)))+ss(P(t,79.3,.35))*(1-ss(P(t,81.7,.5))),g=ss(P(t,75.9,.3))*(1-ss(P(t,78.6,.4)));o.aL=[lp(-.86,-1.10,g),lp(-.98,-.55,g),lp(.12,.55,g)];pos[1]+=pu(t,80.12,.5)*.2-.12*ss(P(t,79,.8));o.aR=[lp(.86,1.05,w),lp(-.98,-.28+sin(t*10)*.18*w,w),lp(.12,.45,w)];pos[1]+=pu(t,75.2,.5)*.22}
+  else{o.look=[0,.34];o.face=t-(XN?A2:A1)>1.4?'joy':'eyes';pos[1]+=pu(t,(XN?A2:A1)+11.95,.5)*.25}
   G.save();G.t(...pos);G.s(sc);bot(t,o);G.restore();
   if(t<5.6){const u=pop(t,2.95,.55)*(1-ss(P(t,4.6,.6)));if(u>.01){G.save();G.t(wd(2.35,1.62),wd(3.75,4.05)+sin(t*2)*.06,1.1);G.s(u);G.ry(-.35+(1-u)*2);plane(.62);G.restore()}}
   if(t>53.4&&t<62.9){/* it works: two small tickets go round between its hands */for(let i=0;i<4;i++){const a=t*1.7+i*PI/2;G.save();G.t(sin(a)*1.6,1.30+cos(a)*.24,1.1+cos(a)*.35);G.s(.32*(1-ss(P(t,62.2,.6))));G.ry(sin(a)*.6);ticket(i%2?'NO':'YES','',{gw:0});G.restore()}}}
@@ -119,13 +116,15 @@ window.R=t=>{G.begin();const c=camAt(t),c0=camAt(t-1/30),fast=V.ln(V.sub(c[0],c0
   if(n>.01){G.save();G.t(...wd([0,2.45,.5],[0,2.92,.6]));G.s(n*wd(1,.62));for(const y of[.14,-.14])G.rod([-.30,y,0],[.30,y,0],.055,letters);G.rod([-.17,-.36,.03],[.17,.36,.03],.055,mm(GRNW,{c:'#ff6b7c',e:'#ff4d63',es:.6}));G.restore()}G.restore()}
  /* ---- example prices ---- */
  if(t>70.7&&t<75){const out=1-ss(P(t,74.0,.6));for(const[s,k,p]of[[-1,'YES','48¢'],[1,'NO','49¢']]){const u=pop(t,71.0+(s>0?.12:0),.5)*out,B=wd([s*2.35,1.95,1.5],[s*1.12,1.02,3.0]);if(u<=.01)continue;tick(k,B,wd(1.05,.96)*u,{t,txt:p,ry:s*-.14});const e=pop(t,71.85+(s>0?.1:0),.5)*out;if(e>.01){G.save();G.t(B[0],B[1]+wd(.98,.94),B[2]+.1);G.rz(s*-.05+sin(t*2.4+s)*.03);G.s(e);G.box(1.5,.36,.10,.06,{...M.gold,e:'#ff9a1f',es:.12});G.t(0,-.085,.07);G.word('EXAMPLE',.17,.04,{c:'#1c1003',r:.5});G.restore()}}}
+ /* ---- thank you for watching ---- */
+ if(!X&&t>79.5){const u=pop(t,79.62),v=pop(t,80.0),y=wd(4.36,5.62);if(WIDE){const h=.36,a=G.wordW('THANK YOU',h),b=G.wordW('FOR WATCHING',h),L=(a+b+.24)/2;if(u>.01)word3('THANK YOU',h*u,-L+a/2,y,.2,{m:GOLDW});if(v>.01)word3('FOR WATCHING',h*v,L-b/2,y,.2,{})}else{if(u>.01)word3('THANK YOU',.56*u,0,y,.2,{m:GOLDW});if(v>.01)word3('FOR WATCHING',.36*v,0,y-.60,.2,{})}}
  /* ---- the two answers ---- */
- if(X){const a=XN?83.93:76.98,d=XN?-1:1,w=wd(5.0,3.7),wa=XN?[85.0,87.05]:[78.2,80.2];G.save();G.t(0,wd(2.75,2.9),3.4);way(s5(P(t,a+.15,1.5)),d,w,1.25,{r:.034,b:.27,n:44});G.restore();const win=XN?'NO':'YES';for(const[s,k,p]of[[-1,'YES','48¢'],[1,'NO','49¢']]){const good=k==win,at=good?wa[0]:wa[1]-.35;tick(k,[s*wd(2.0,1.06),1.12,4.4],wd(1.06,.98),{t,txt:p,turn:t>at?[[at,good?'$1.00':'$0',good?1:-1]]:[],ry:s*-.10})}
-  const u=pop(t,XN?88.8:81.9,.5);if(u>.01){const y=wd(2.28,2.22),z=4.7;word3('TOGETHER 97¢',.30*u,0,y,z,{m:mm(letters,{es:.26})})}}
+ if(X){const a=XN?A2:A1,d=XN?-1:1,w=wd(5.0,3.7),wa=XN?[98.08,100.13]:[84.21,86.21];G.save();G.t(0,wd(2.75,2.9),3.4);way(s5(P(t,a+.15,1.5)),d,w,1.25,{r:.034,b:.27,n:44});G.restore();const win=XN?'NO':'YES';for(const[s,k,p]of[[-1,'YES','48¢'],[1,'NO','49¢']]){const good=k==win,at=good?wa[0]:wa[1]-.35;tick(k,[s*wd(2.0,1.06),1.12,4.4],wd(1.06,.98),{t,txt:p,turn:t>at?[[at,good?'$1.00':'$0',good?1:-1]]:[],ry:s*-.10})}
+  const u=pop(t,XN?A2+4.87:A1+4.92,.5);const y=wd(2.28,2.22),z=4.7,W=(s,a0,b0,h,m)=>{const v=pop(t,a+a0,.45)*(b0?1-ss(P(t,a+b0,.2)):1);if(v>.01){const w=G.wordW(s,h);G.save();G.t(0,y+h*.5,z-.12);G.s(v);G.box(w+.46,h*1.95,.10,.07,{c:'#0a1233',r:.2,cc:1,e:'#5a78ff',es:.10});G.restore();word3(s,h*v,0,y,z,{m})}};if(u>.01)W('TOGETHER 97¢',XN?4.87:4.92,7.0,.30,mm(letters,{es:.34}));W('$1.00 COMES BACK',7.24,8.75,wd(.30,.27),mm(GRNW,{c:'#5dffb4',es:.55}));W('3¢: FEES FIRST',8.98,10.75,.30,mm(GOLDW,{c:'#ffd166',mt:.3,es:.45}));W('THE REST: THE GAIN',11.0,0,wd(.30,.25),mm(GRNW,{c:'#5dffb4',es:.55}));{const v=pop(t,a+11.75,.6);if(v>.01){G.save();G.t(wd(0,1.28),wd(1.26,4.45)+.04*sin(t*2.2),wd(4.9,3.4));G.ry((1-v)*4+sin(t*1.6)*.35);G.s(v);gain(wd(.52,.50),0,{});G.restore()}}}
  /* ---- the night ---- */
  for(let i=0;i<120;i++){const x=c[1][0]*.6+(rnd(i)-.5)*70;glow(x,.25+rnd(i+50)**2.4*6.5,-26-rnd(i+9)*8,.16+.22*rnd(i+3),rnd(i+31)>.86?C.gold:x<c[1][0]*.6?C.teal:C.vio,(.12+.42*rnd(i+4))*(.7+.3*sin(t*1.3+i)),{nf:1,tx:orb()})}
  dust(t,46,[c[1][0],c[1][1]-3,c[1][2]+1,11,6.5,9]);
- const at=c[1],S0=t<2?.35:1;G.end({...NIGHT,t,sc:[at[0],1.6,at[2]],sz:t>4&&t<11.3||t>43.5&&t<48?10:7.5,dof:t<1.6?.024:t>48.6&&t<53.8?.022:(t>4.4&&t<11.2)||(t>43.2&&t<48)||X||far?.006:t>20&&t<37.2?.010:t>71.2&&t<74&&!WIDE?.006:.014,foc:t<1.6?V.ln(V.sub([c[0][0],c[0][1],3.45],c[0])):t>71.2&&t<74&&!WIDE?c[0][2]-1.8:0,fade:[.012,.02,.06,1-P(t,-.05,.25)]})};
+ const at=c[1],S0=t<2?.35:1;G.end({...NIGHT,t,sc:[at[0],1.6,at[2]],sz:t>4&&t<11.3||t>43.5&&t<48?10:7.5,dof:t<1.6?.024:!X&&t>79?.014-.009*ss(P(t,79,.6)):t>48.6&&t<53.8?.022:(t>4.4&&t<11.2)||(t>43.2&&t<48)||X||far?.006:t>20&&t<37.2?.010:t>71.2&&t<74&&!WIDE?.006:.014,foc:t<1.6?V.ln(V.sub([c[0][0],c[0][1],3.45],c[0])):t>71.2&&t<74&&!WIDE?c[0][2]-1.8:0,fade:[.012,.02,.06,1-P(t,-.05,.25)]})};
 
 /* the cover: the coin breathes in the dark, light in the gap, the play button (it is real HTML) sits in its middle. Six seconds that begin again: render 0 to 7 s, the last second melts into the first */
 window.COVER=t=>{const k=t/6*2*PI,R1=1.25;G.begin();G.cam([.30+.34*sin(k),2.34+.05*cos(k),wd(10.3,12.3)],[0,2.15,3.4],wd(.5,.5),wd(.085,.10),null);G.floor(0,{r:.16,c:'#02030a',k:.10});const gp=.15+.035*sin(k);

@@ -3,7 +3,27 @@
 MTG: "design something that is just breathtaking ... that will stop the scroll and explain whatever topic needs to be explained ... almost impossible to misunderstand ... even use the 3D art effect, HD art effect, again, without
 touching my agent credits ... without necessarily making it longer than it is. It is 1 minute 17 seconds." And on the play button: "designed differently from the other videos ... I want that little distinction."
 
-Page 1, What Is Neural Bet?, is the first film. The other pages follow only when he says he likes it.
+Page 1, What Is Neural Bet?, is live since 27 Dec 2026. MTG the same day: "do the next page, one page at a time, show me the preview first, if I like it, I'll tell you to put it live."
+
+Page 2, How Does Neural Bet Work? (`how/film.js`, 1:07 and two extra answers): its method as a place. One ring of light on black water (96 marks, one for every quarter of an hour of a day) with five stations; the robot rides
+the ring, the camera stands inside it and turns from station to station: two boards of prices, two jigsaw pieces that fit only when question, deadline and rules agree, an adding machine and a gauge with a gold line at 3%, two orders
+that leave in the same instant and come back chained together, and the list (one small loss among the sample lines). The two builders are seen from behind, unlit: page 3 shows them.
+
+## Every film ends properly (MTG, 28 Dec 2026)
+
+**A new cut gets a new file name** (`TAKE` in encode.py: `...-explained-2-wide.mp4`), never the old one: media.mtgtribe.com is one storage for the live website and the
+private preview, so uploading a changed film under a live name would put it on the live page before MTG said yes, with the old subtitles. `r2media.py dry` first: it must only add.
+At the end THANK YOU FOR WATCHING stands at the top, so Full Screen and Close wait in the bottom corner (`.flm.end .fct` in nb.css): keep the bottom right of an end picture free.
+
+MTG on page 2's first ending ("A robot does the work. Next: who built it?"): "sounds like it was cut off before it actually finished what it was explaining. Fix this such that this and all videos end properly." So, on every film:
+
+1. **The idea is closed:** one short line that sums it up ("So, that's the whole loop: watch, match, compute, buy both and report."). Never end on a question or a bare "Next".
+2. **What the next page gives you**, as a full sentence ("On the next page, you'll meet the two people behind it.").
+3. **"Thank you for watching."**, with THANK YOU FOR WATCHING in the picture, the robot waving, and a picture that closes too (page 1: the coin that opened the film clicks shut).
+4. **A calm hold** of about 1.9 seconds after her last word (`end` in `voice/<page>.json`) before the buttons come.
+5. **The extra answers finish their sum** as well (page 1: $1.00 comes back, the fees first, the rest is the gain) and hold for 1 second (`tick` in film.js).
+
+Listen to the last ten seconds alone before showing it: does it sound finished with the screen off?
 
 - **What it is:** one connected 3D world (black water, two market towers, the robot in its phone, one person, a coin that parts into YES and NO), one camera that never stops, every move on the word it belongs to. Her voice alone, no sound
   effects, no music. No HeyGen, no credits, no stock pictures: our own WebGL2 renderer, drawn with the Chromium that is already here.
@@ -19,8 +39,9 @@ Page 1, What Is Neural Bet?, is the first film. The other pages follow only when
 | `gl.js` | the renderer: metal, glass, letters with real depth, water that mirrors, soft light, lens blur, glow |
 | `world.js` | the actors: robot, phone, tickets, towers, person, chair, Bitcoin, the YES and NO coin |
 | `what/film.js` | page 1: the 18 shots (`SH`), what happens when, `COVER` (the 6 second loop behind the play button) |
+| `how/film.js` | page 2: the shots go by station (a heading, `STEP`), the whole ring is turned under the lens so the light always comes from the camera's side; `atTop` turns every station to the camera when it is seen from above |
 | `render.js` | pictures: `node render.js what wide .4 test 8.6,33.4 OUT` for a look, `range` for the film |
-| `farm.sh` | every picture of the film: `bash farm.sh what 90.6 $W` (about 2 hours) |
+| `farm.sh` | every picture of the film: `bash farm.sh what 111 $W` (about 2 hours) |
 | `encode.py` | pictures and her voice become the films, the covers and `neuralbet/_build/voice/what.film.json` |
 
 ## Change something
@@ -38,5 +59,5 @@ its side fills the screen. A slow connection or Data Saver gets the light film a
 
 **The explainers' play button (`.xpl`)** is a round glass jewel, teal to violet, with a turning ring and a small voice beside "Watch It Explained". Every explainer of this guide gets this one. Gold stays for the tutorial and app films.
 
-A page gets a film by its name in `FILMED` (build.py), its words in `voice/<page>.json` and its files in `voice/<page>.film.json`. `NB_LOCAL=1 python3 neuralbet/_build/build.py` plays the films from this folder, for local checks
+A page gets a film by its name in `FILMED` (build.py), the buttons at its end in `EXTRA` there (when each extra answer starts, its name: 16 letters or less, two fit side by side on a phone), its words in `voice/<page>.json` and its files in `voice/<page>.film.json`. `NB_LOCAL=1 python3 neuralbet/_build/build.py` plays the films from this folder, for local checks
 only: build without it before publishing.

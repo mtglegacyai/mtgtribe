@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-29",
  "coins": {
   "NIGHT": {
    "name": "Midnight",
@@ -1820,6 +1820,30 @@
     }
    ],
    "notes": "ETHFI is the governance token; eETH and weETH are different tokens. Main token is on Ethereum."
+  },
+  "MAGMA": {
+   "name": "Magma Finance",
+   "status": "token",
+   "website": "https://magmafinance.io/",
+   "site_sources": [
+    "https://magma-finance-1.gitbook.io/magma-finance",
+    "https://www.coingecko.com/en/coins/magma-finance"
+   ],
+   "checked": "2026-12-29",
+   "contracts": [
+    {
+     "chain": "Sui",
+     "kind": "coin type",
+     "address": "0x9f854b3ad20f8161ec0886f15f4a1752bf75d22261556f14cc8d3a1c5d50e529::magma::MAGMA",
+     "official_source": "https://magma-finance-1.gitbook.io/magma-finance/tokenomics/introducing-usdmagma",
+     "independent_source": "https://www.coingecko.com/en/coins/magma-finance",
+     "also_matched": [
+      "Suiscan",
+      "CoinMarketCap"
+     ]
+    }
+   ],
+   "notes": "Sui only. Not the same project as Magma on Monad (gMON) or the older Magma on IoTeX."
   },
   "LIT": {
    "name": "Lighter",

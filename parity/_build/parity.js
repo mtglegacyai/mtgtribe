@@ -1,4 +1,4 @@
-/* mtgtribe.com/parity page script (MTG, 15 Dec 2026): the menu, the bottom bar, parts that rise into view, the gap bar that fills,
+/* mtgtribe.com/parity page script (MTG, 15 Dec 2026): the bottom bar, parts that rise into view, the gap bar that fills,
    the figures that count up, and a key moment from search (?t=47#v-explainer) starting the explainer there. */
 (function () {
   'use strict';
@@ -20,36 +20,6 @@
   holdBox(); w.addEventListener('load', holdBox); w.addEventListener('resize', holdLater);
   ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) { d.addEventListener(ev, holdLater); });
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(holdBox);
-
-  /* the menu: the button opens the glass panel right under itself; any choice, a tap outside or Escape closes it */
-  var b = $('.menu-b'), p = d.getElementById('drop');
-  if (b && p) {
-    var isOpen = function () { return html.classList.contains('menu-open'); };
-    var place = function () {
-      var r = b.getBoundingClientRect();
-      p.style.setProperty('--mt', Math.max(8, Math.round(r.bottom + 10)) + 'px');
-      p.style.setProperty('--mr', Math.max(10, Math.round(w.innerWidth - r.right)) + 'px');
-    };
-    var menu = function (open, back) {
-      if (open) place();
-      html.classList.toggle('menu-open', open);
-      b.setAttribute('aria-expanded', open ? 'true' : 'false');
-      b.setAttribute('aria-label', open ? 'Close the menu' : 'Menu');
-      if (!open && back) b.focus();
-    };
-    b.addEventListener('click', function (e) {
-      var open = !isOpen(); menu(open);
-      if (open && e.detail === 0) { var f = p.querySelector('.dt'); if (f) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (x) { f.focus(); } }, 80); }
-    });
-    p.addEventListener('click', function (e) { if (e.target.closest('a,button')) menu(false); });
-    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) menu(false, true); });
-    d.addEventListener('click', function (e) {
-      if (!isOpen() || e.target.closest('#drop, .menu-b')) return;
-      e.preventDefault(); e.stopPropagation(); menu(false);
-    }, true);
-    w.addEventListener('resize', function () { if (isOpen()) place(); });
-    w.addEventListener('scroll', function () { if (isOpen()) place(); }, { passive: true });
-  }
 
   /* the bottom bar: the tab of the part you are reading glows gold */
   var bar = $('.dock');
@@ -86,7 +56,7 @@
       ticking = false;
       var y = w.pageYOffset || 0, hb = hero ? hero.getBoundingClientRect().bottom : 0;
       html.classList.toggle('scrolled', y > 8);
-      if (bar && !html.classList.contains('menu-open')) {
+      if (bar) {
         if (hb > 90 || y < lastY - 6) html.classList.remove('bar-up');
         else if (y > lastY + 6) html.classList.add('bar-up');
       }
@@ -95,7 +65,7 @@
     /* Up and Down (updown.js) never lie on the hero's gold button and tiles, or on any gold Join button (21 Dec 2026): on a phone they sat on
        the third tile on the first screen, and on the end of the last card's button. They step aside while one of those is under them and come
        back the moment it has scrolled past. The gold buttons on screen are the ones marked .vis (further down). */
-    var act = hero && hero.querySelector('.act'), uds = [], golds = $$('.cta').filter(function (x) { return !x.classList.contains('dgo'); });
+    var act = hero && hero.querySelector('.act'), uds = [], golds = $$('.cta');
     function clearUD() {
       if (!uds.length) uds = $$('.mtg-ud');
       if (!uds.length) return;
@@ -123,7 +93,7 @@
     d.addEventListener('keydown', function (e) {
       if ((e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
       var t = e.target, tag = t && t.tagName;
-      if (/^(INPUT|TEXTAREA|SELECT|VIDEO|AUDIO)$/.test(tag || '') || (t && t.isContentEditable) || html.classList.contains('menu-open') || html.classList.contains('vid-on')) return;
+      if (/^(INPUT|TEXTAREA|SELECT|VIDEO|AUDIO)$/.test(tag || '') || (t && t.isContentEditable) || html.classList.contains('vid-on')) return;
       if (t && t.closest && t.closest('.pl, .sheet')) return;
       if (d.fullscreenElement || d.webkitFullscreenElement) return;
       e.preventDefault(); go(at() + (e.key === 'ArrowRight' ? 1 : -1));
@@ -226,12 +196,6 @@
       })();
     });
   })();
-
-  /* the menu's Watch The Video starts the explainer in the hero laptop (the player brings it into view itself) */
-  d.addEventListener('click', function (e) {
-    if (!e.target.closest || !e.target.closest('[data-watch]')) return;
-    var go = $('#v-explainer .vplay'); if (go) go.click();
-  });
 
   /* a key moment from search (?t=47#v-explainer, ?t=34#v-game): that video starts at that second when the visitor presses play */
   var qt = /[?&]t=(\d+)/.exec(location.search), hid = /^#v-[a-z]+$/.test(location.hash) && $(location.hash + ' .pl') ? location.hash : '#v-explainer',

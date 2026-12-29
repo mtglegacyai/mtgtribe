@@ -1,0 +1,272 @@
+"""The Parity dashboard, mtgtribe.com/parity/dashboard/ (MTG, 29 Dec 2026: "give Parity a decent, nice, clean dashboard like we have on
+bellveraffiliates.com, clickbaitpays, bitcoinwealthpays.com ... change the hamburger icon at the top right ... an icon of a dashboard, such that when
+clicked it takes the visitor into the professionally designed dashboard that lists all the topics on the left, that has the expand and collapse menu
+button ... even more professional, more clean, more elegant, and more sleek ... Once you've done it, put it live").
+
+One page of screens, one topic each, like his other dashboards, but instant: every topic is already there, with its own address (#/timing), so Back works.
+- The menu on the left lists every topic in GROUPS. Its handle folds it to a strip of icons on a computer (remembered); under 1024 px it slides in over the page.
+- Find: type a word, and the topics and the answers that have it are listed.
+- Read topics get a tick, and Welcome always offers the next one. Ticks stay in the visitor's own browser (parity-dash-read).
+- Nothing is written twice: the screens are the app's (app.py), and those are the website's own sections (sections.py), answers and videos. Change the words there.
+- It replaced the pull-down menu of the main page (29 Dec 2026): the top bar's dashboard icon opens it.
+- noindex: the website's own pages are the ones for search. Client copies get their own at mtgtribe.com/parity/<slug>/dashboard/ (copykit.dashboard).
+Look: board.css, after parity.css, sections.css, the video dashboard's and app.css. Behaviour: board.js, plus the parts of app.js it shares (shared()).
+MTG's rules hold: one gold Join button on a screen of its own, a face on every WhatsApp link, the independent member line, no returns, no dashes."""
+import json, os, re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SLUG = 'dashboard'
+PATH = '/parity/dashboard/'
+TITLE = 'Parity Arbitrage Dashboard: Every Topic, In Order'
+DESC = 'Every Parity Arbitrage topic in one clean dashboard: how it works, the steps, the terms, the timing, the videos and quick answers.'
+
+ICONS = {
+ 'compass': '<circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/>',
+ 'info': '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+ 'map': '<path d="M9 4 3 6.5v14L9 18l6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v14"/><path d="M15 6.5v14"/>',
+ 'mail': '<rect width="20" height="16" x="2" y="4" rx="2.4"/><path d="m22 7.5-8.9 5.7a2 2 0 0 1-2.2 0L2 7.5"/>',
+}
+
+# (group, [(key, icon, title, one line, the video whose picture stands for it, the questions shown under it)])
+GROUPS = [
+ ('Start Here', [
+    ('what', 'info', 'What Is Parity?', 'The whole idea, in 2 minutes', 'explainer', ['Is Parity Arbitrage legit?', 'Are returns guaranteed?']),
+    ('how', 'scale', 'How It Works', 'One event, two prices, one gap', 'arb', ['What is a prediction market?', 'How does prediction market arbitrage work?']),
+    ('diff', 'zap', 'Not Crypto Trading', 'Measuring, not guessing', 'diff', ['Is Parity crypto trading?', 'Is Parity gambling?'])]),
+ ('Why Now', [
+    ('now', 'chart', 'A Booming Market', 'The numbers behind it', 'whynow', ['How big are prediction markets?']),
+    ('who', 'user', 'Who Is Behind Parity', 'Meet JD Osorio, founder and CEO', 'whynow', ['Who is the founder and CEO of Parity Arbitrage?']),
+    ('road', 'rocket', 'The Road To Launch', 'What happened, and what comes next', 'whynow', ['When does Parity launch?'])]),
+ ('Get Started', [
+    ('join', 'mail', 'Your Invitation', 'What you get, and where to join', 'week', ['How do I join Parity?', 'Can I talk to someone first?']),
+    ('start', 'steps', '3 Simple Steps', 'From your account to your first deposit', 'week', ['How much do I need to start?', "I've never bought crypto. Can I still join?"]),
+    ('twofa', 'shield', 'Secure With 2FA', 'A second lock on your account', 'twofa', ['How is my account protected?', 'I already have an account. Where do I log in?']),
+    ('fund', 'wallet', 'Make A Deposit', 'A real one, tap by tap', 'deposit', ['How do deposits and withdrawals work?', 'What are the minimum deposit and withdrawal amounts?']),
+    ('proof', 'receipt', 'Proof Of Payment', 'So your deposit gets credited', 'proof', ['When will my deposit show, and when does it start trading?']),
+    ('terms', 'file', 'The Terms', 'Fees, minimums and withdrawals', 'week', ['What are the minimum deposit and withdrawal amounts?', 'Are returns guaranteed?']),
+    ('timing', 'calendar', 'Timing', 'When a deposit starts trading', 'timing', ['When will my deposit show, and when does it start trading?'])]),
+ ('For Builders', [
+    ('plan', 'net', 'Compensation Plan', '3 levels, plain and simple', 'plan', ['Do I have to recruit anyone?']),
+    ('eligible', 'coins', 'Who Earns Commissions', 'The one thing you need first', 'plan', ['Do I earn commissions just by sharing my link?']),
+    ('lead', 'users', 'Build Your Team Of 10', 'Leadership, step by step', 'lead', ['Do I have to recruit anyone?'])]),
+ ('Videos And Answers', [
+    ('watch', 'play', 'All Videos', 'In the order to watch them', 'predict', []),
+    ('answers', 'help', 'Quick Answers', 'Search, or choose a topic', 'luck', [])]),
+]
+TOPICS = [(g, t) for g, ts in GROUPS for t in ts]
+
+
+def shared():
+    """the parts of the app's script the dashboard uses as they are: what was watched, the two prices of The Gap, the search in the answers, the clock"""
+    s = open(os.path.join(HERE, 'app.js'), encoding='utf-8').read()
+    a, b = s.index('  /* ------------------------------------------------------------ watched, and'), s.index('  /* ------------------------------------------------------------ installing')
+    return s[a:b]
+
+
+def page(B, W, home='/parity/', own=True):
+    """home: the address of the main page (a client copy's own); own=False leaves out the links only MTG has (the app, the downloads)"""
+    import app as A, dash as D, sections as SEC
+    esc, ic, a, V = B.esc, B.ic, B.a, B.VIDEOS
+    app = A.page(B, W)                                          # the app's screens are the source
+    X = B.page.X
+    R, L, NT, WA = X['R'], X['L'], X['NT'], X['W']
+    body = app.split('<main id="main" tabindex="-1">', 1)[1].split('</main>', 1)[0]
+    scr = {re.search(r'id="s-([a-z]+)"', p).group(1): p for p in re.split(r'\n(?=<section class="scr)', body.strip())}
+    inner = lambda k: re.sub(r'<ul class="rows nx">.*?</ul>', '', re.sub(r'^<section class="scr[^>]*>|</section>\s*$', '', scr[k]), flags=re.S)
+    full = SEC.build(B, X)
+    sec = lambda k: A.one(full, rf'<section class="sec[^"]*" id="{k}".*?</section>', 'section #' + k)
+    join = f'<a class="cta" {R}>Join Parity Now{NT} {ic("arrow", "go")}</a>'
+    faq = dict(B.FAQ)
+
+    def cover(k):
+        pat = V[k]['cover'] if 'cover' in V[k] else B.COVER if k == 'explainer' else '/parity/img/' + W.ART[k]['cover'] + '-{}.webp'
+        return ' '.join([f'src="{a(pat.format(640))}"', f'srcset="{a(pat.format(640))} 640w, {a(pat.format(1280))} 1280w"', 'sizes="(max-width:820px) 90vw, 760px"'])
+    def lap(k):
+        """a video in the big laptop; a vertical one opens the pop-up's phone"""
+        return (f'<div class="big1"><div class="pl pl-h"><div class="pl-dev"><div class="pl-bar"><span class="pl-l"><span class="pl-tx">{esc(V[k]["bar"])}</span></span><i class="pl-cam" aria-hidden="true"></i>'
+                f'<span class="pl-r"><span class="pl-tx">{V[k]["d"]}</span></span></div><div class="pl-scr"><img {cover(k)} width="1280" height="720" loading="lazy" decoding="async" alt="">'
+                f'<button type="button" class="vplay pulse" data-play="{k}" aria-label="{esc("Play: " + V[k]["t"] + " (" + V[k]["d"] + ")")}"><span class="pbtn">{ic("pf")}</span></button></div></div><i class="pl-deck" aria-hidden="true"><i></i></i></div></div>')
+    def moments(k):
+        """the moments of a tutorial, each one starts the video there; a client's cut has other times, so not there"""
+        if not own or not V[k]['moments']: return ''
+        rows = ''.join(f'<li><button type="button" data-play="{k}" data-at="{s}"><b>{s // 60}:{s % 60:02d}</b><span>{esc(t)}</span></button></li>' for s, t in V[k]['moments'] if s)
+        return f'<div class="mom"><h3>Jump To A Moment</h3><ol>{rows}</ol></div>'
+    def head(t, sub=''): return f'<header class="hd"><h2>{t}</h2>' + (f'<p class="sub">{sub}</p>' if sub else '') + '</header>'
+    wrap = lambda c, h: f'<div class="sec {c}">{h}</div>'
+    tiles = (f'<div class="tiles"><p class="tile tl-min"><span class="tk2">Minimum To Start</span><b>{B.MIN}</b></p><p class="tile tl-rise"><span class="tk2">Expected To Rise</span><b>{B.RISE_PILL}</b></p>'
+             f'<p class="tile tl-free"><span class="tk2">Free Account</span><b>MTG Helps You</b></p></div>')
+
+    # ------------------------------------------------------------------ the screens
+    S = {}
+    S['what'] = wrap('s-te', head('What Is Parity?', esc(faq['What is Parity Arbitrage?'])) + f'<div class="big1">{B.hero_video().replace("loading=" + chr(34) + "eager" + chr(34) + " fetchpriority=" + chr(34) + "high" + chr(34), "loading=" + chr(34) + "lazy" + chr(34))}</div>' + tiles)
+    S['how'] = inner('gap')
+    S['diff'] = inner('diff')
+    now = sec('now')
+    who = A.one(now, r'<div class="who rv" id="who">.*?\n </div>', 'the founder')
+    road = A.one(now, r'<h3 class="tlh rv">.*?(?=\n</section>)', 'the road to launch')
+    S['now'] = A.swap(A.swap(now, who, ''), road, '')
+    S['who'] = wrap('s-go', who)
+    S['road'] = wrap('s-go', head('The Road To Launch', 'Parity is in pre-launch today. Here is what already happened, and what comes next.') + road.split('</h3>', 1)[1])
+    S['join'] = sec('join')
+    start = sec('start')
+    S['start'] = A.swap(start, A.one(start, r'<div class="terms rv" id="terms">.*?</p></div>', 'the terms'), '').replace('<li class="rv', '<li class="now rv')
+    S['twofa'] = wrap('s-go', head('Secure Your Account With 2FA', 'Two-factor authentication is a second lock: even with your password, nobody gets in without your phone. It takes a few minutes with Google Authenticator.') + lap('twofa') + moments('twofa'))
+    S['fund'] = wrap('s-go', head('Make Your First Deposit', f'In your Parity dashboard, tap <b>Funds</b>: USDT or USDC on ERC20 or BEP20, no deposit fee. {B.MIN} is today\'s minimum, expected to rise to <b>{B.RISE}</b>. Already funded? Add more from <b>{B.ADD_MIN}</b>.')
+                     + lap('deposit') + moments('deposit'))
+    steps = '<ol class="psteps">' + ''.join(f'<li><span class="pn" aria-hidden="true">{l}</span><p>{B.rich(t)}</p></li>' for l, t in zip('abc', B.PROOF_STEPS)) + '</ol>'
+    S['proof'] = wrap('s-go', head('Submit Your Proof Of Payment', f'{esc(B.PROOF_LEAD)} Under <b>Funds</b> in your Parity dashboard:') + steps
+                      + f'<div class="pns"><p class="pnote">{ic("hash")}<span>{B.rich(B.PROOF_HASH)}</span></p><p class="pnote">{ic("shield")}<span>{esc(B.PROOF_KEEP)}</span></p></div>' + lap('proof'))
+    S['terms'] = inner('terms').replace(f'<div class="mid">{join}</div>', '')
+    S['timing'] = inner('timing')
+    plan = inner('plan')
+    elig = A.one(plan, r'<div class="elig rv" id="eligible">.*?\n </div>', 'who earns commissions')
+    S['plan'] = A.swap(plan, elig, '')
+    S['eligible'] = wrap('s-te', elig)
+    S['lead'] = sec('lead')
+    S['watch'] = A.swap(inner('watch'), 'id="h-watch">Watch</h2>', 'id="h-watch">All Videos</h2>')
+    S['answers'] = A.swap(inner('answers'), 'id="h-answers">Answers</h2>', 'id="h-answers">Quick Answers</h2>')
+    assert set(S) == {t[0] for _, t in TOPICS}, 'every topic has its screen'
+    # the app's own words, said for a dashboard
+    say = lambda h: (h.replace('his photo is in this app', 'his photo is on this page').replace('shows it in this app', 'shows it on this page')
+                     .replace('Tap Log In at the top of this app', 'Tap Log In at the top of this page'))
+    S = {k: say(v) for k, v in S.items()}
+    qs = {q: say(h) for q, h in X['faq'].items()}
+
+    n, screens = len(TOPICS), ''
+    for i, (g, (k, icon, t, line, vid, ask)) in enumerate(TOPICS):
+        rel = f'<div class="sec s-te rel"><h3 class="relh">Quick Answers On This</h3>{"".join(qs[q] for q in ask)}</div>' if ask else ''
+        def card(j, cls, word):
+            if not 0 <= j < n: return f'<a class="pn1 {cls}" href="#/home"><span><small>{word}</small><b>{"Welcome" if j < 0 else "Back To Welcome"}</b></span>{ic("arrow")}</a>'
+            return f'<a class="pn1 {cls}" href="#/{TOPICS[j][1][0]}"><span><small>{word}</small><b>{esc(TOPICS[j][1][2])}</b></span>{ic("arrow")}</a>'
+        screens += (f'\n<section class="scr deep{" wv" if k == "watch" else ""}" id="s-{k}" data-title="{esc(t)}" data-group="{esc(g)}" aria-label="{esc(t)}">{S[k]}{rel}'
+                    f'<nav class="pager" aria-label="Topics before and after this one">{card(i - 1, "pv1", "Previous")}{card(i + 1, "nx1", "Next" if i < n - 1 else "All Done")}</nav></section>')
+
+    clock = A.one(scr['home'], r'<a class="cutc".*?</a>', 'the deposit clock')
+    grid = ''.join(f'<h2 class="gh2">{esc(g)}</h2><ul class="cards">' + ''.join(
+        f'<li><a href="#/{k}" data-c="{k}"><span class="ci1">{ic(i)}</span><span class="ct"><b>{esc(t)}</b><small>{esc(l)}</small></span><span class="tkd">{ic("check")}<span class="sr">Read</span></span></a></li>' for k, i, t, l, _, _ in ts) + '</ul>' for g, ts in GROUPS)
+    pic = lambda k: a('/parity/img/' + W.THUMBS[k])
+    f0 = TOPICS[0][1]
+    mine = (f'<li><a href="/parity/downloads/"><span class="ri">{ic("download")}</span><span><b>Downloads</b>Every video, to keep or share</span>{ic("chev", "rt")}</a></li>'
+            f'<li><a href="/parity/app/"><span class="ri">{ic("i-app")}</span><span><b>Get The App</b>Free, and no app store needed</span>{ic("chev", "rt")}</a></li>'.replace('i-i-app', 'i-phone') if own else '')
+    welcome = f'''<section class="scr" id="s-home" data-title="Welcome" data-group="" aria-labelledby="h-home">
+<header class="wel"><p class="wk1"><span id="greet">Welcome</span>, And Welcome To</p><h1 id="h-home">Your Parity <span class="g">Dashboard</span></h1>
+<p class="wl">Everything about Parity Arbitrage, one topic at a time. Start at the top, or go straight to what you need.</p></header>
+<a class="nxt" id="nxt" href="#/{f0[0]}"><span class="th" aria-hidden="true"><img id="nx-i" src="{pic(f0[4])}" width="400" height="225" decoding="async" alt=""></span>
+<span class="nxw"><small id="nx-k">Start Here</small><b id="nx-t">{esc(f0[2])}</b><span id="nx-l">{esc(f0[3])}</span><em>Open {ic("arrow")}</em></span></a>
+<div class="prog"><p><b id="rn">0</b> of {n} topics read<button type="button" class="vreset" id="rreset" hidden>Start over</button></p><span class="pb" aria-hidden="true"><i id="rbar"></i></span></div>
+{tiles}
+{grid}
+{clock}
+<ul class="rows">
+<li><a {WA}>{B.wav(46)}<span><b>Chat With MTG</b>A real person, on WhatsApp</span>{ic("chev", "rt")}</a></li>
+<li><a {L}><span class="ri">{ic("login")}</span><span><b>Log In To Parity</b>Opens your account on parity.club{NT}</span>{ic("chev", "rt")}</a></li>
+{mine}
+<li><a href="{home}"><span class="ri">{ic("home")}</span><span><b>The Main Page</b>The whole story, from top to bottom</span>{ic("chev", "rt")}</a></li>
+</ul>
+</section>'''
+
+    # ------------------------------------------------------------------ the menu
+    item = lambda k, i, t: f'<li><a href="#/{k}" data-t="{k}">{ic(i)}<span>{esc(t)}</span>{ic("check", "rd") if k != "home" else ""}</a></li>'
+    menu = f'<ul class="mg0">{item("home", "dash", "Welcome")}</ul>' + ''.join(
+        f'<div class="mg"><button type="button" class="mgh" aria-expanded="true" aria-controls="mg{j}"><span>{esc(g)}</span>{ic("chev")}</button><ul id="mg{j}">{"".join(item(*t[:3]) for t in ts)}</ul></div>' for j, (g, ts) in enumerate(GROUPS))
+    side = f'''<aside class="side" id="side" aria-label="Dashboard menu">
+<div class="sb"><a class="brand" href="{home}" aria-label="Parity Arbitrage, the main page">{B.mark()}<span class="bw"><span class="bn">Parity</span><small>Dashboard</small></span></a><button type="button" class="sx" id="sx" aria-label="Close the menu">{ic("x")}</button></div>
+<form class="sfind" role="search" action="#/answers"><label class="sr" for="fq">Find a topic or an answer</label><button type="button" class="fic" id="fic" aria-label="Find a topic or an answer">{ic("search")}</button><input type="search" id="fq" placeholder="Find a topic or answer" autocomplete="off" enterkeyhint="search"><kbd aria-hidden="true">/</kbd></form>
+<div class="fres" id="res" hidden><p class="rc" id="rc" aria-live="polite"></p><ul id="rl"></ul></div>
+<nav class="topics" id="topics" aria-label="Topics">{menu}</nav>
+<div class="sfoot"><a class="cta" {R} aria-label="Join Parity Now: opens Parity's sign-up page in a new tab">{ic("userplus", "uj")}<span>Join Parity Now</span></a>
+<div class="sl2"><a {WA}>{B.wav(30)}<span>WhatsApp MTG</span></a><a href="{home}">{ic("home")}<span>Main Page</span></a></div></div>
+</aside>
+<button type="button" class="hnd" id="hnd" aria-controls="side" aria-expanded="true" aria-label="Fold the menu">{ic("back")}</button>
+<div class="shade" id="shade"></div>'''
+    dock = (f'<nav class="dock" aria-label="Quick links"><a href="{home}">{ic("home")}<span>Main Page</span></a><button type="button" id="dmenu" aria-controls="side" aria-expanded="false">{ic("dash")}<span>Topics</span></button>'
+            f'<a class="go" {R} aria-label="Join Parity: opens Parity\'s sign-up page in a new tab"><span class="disc">{ic("userplus")}</span><span>Join</span></a>'
+            f'<a href="#/watch" data-k="watch">{ic("play")}<span>Videos</span></a><a href="#/answers" data-k="answers">{ic("help")}<span>Answers</span></a></nav>')
+
+    data = {'order': [k for s in D.SECTIONS for k in s['keys']], 'card': {}, 'topics': [[t[0], t[2], t[3], pic(t[4])] for _, t in TOPICS]}
+    old = json.loads(re.search(r'window\.PAPP=(\{.*?\})</script>', app, flags=re.S).group(1)); data['card'] = old['card']
+    mtgv = re.search(r'window\.MTGV=.*?(?=window\.PAPP=)', app, flags=re.S).group(0)
+    read = lambda f: open(os.path.join(HERE, f), encoding='utf-8').read()
+    css = B.mincss(read('parity.css') + read('sections.css')) + B.mincss(A.scoped(D.CSS)) + B.mincss(read('app.css') + read('board.css'))
+    js = read('board.js'); assert '/*SHARED*/' in js
+    js = B.minjs(js.replace('/*SHARED*/', shared()))
+    font = a('/prenet/fonts/manrope-latin.woff2')
+    og = B.SITE + a('/parity/img/og-parity-dashboard.jpg')
+    sprite = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + ''.join(
+        f'<symbol id="i-{k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{v}</symbol>'
+        for k, v in {**A.EXTRA, **ICONS}.items()) + '</defs></svg>'
+    out = f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{esc(TITLE)}</title>
+<meta name="description" content="{esc(DESC)}">
+<meta name="robots" content="noindex,follow">
+<meta name="author" content="MTG">
+<meta name="theme-color" content="#071821">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MTG TRIBE">
+<meta property="og:title" content="The Parity Dashboard: Every Topic, In Order"><meta property="og:description" content="{esc(DESC)}">
+<meta property="og:url" content="{B.SITE}{PATH}">
+<meta property="og:image" content="{og}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Parity Arbitrage dashboard: every topic on the left, one topic at a time. mtgtribe.com/parity/dashboard">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{og}">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="/parity/img/app-apple-180.png">
+<link rel="preload" href="{font}" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://media.mtgtribe.com">
+<style>{B.PLAYER_CSS}</style>
+<script>(function(h){{if(location.protocol==='http:'&&location.hostname==='mtgtribe.com')location.replace('https:'+location.href.slice(5));h.classList.add('app','bd');try{{if(localStorage.getItem('parity-dash-menu')==='rail')h.classList.add('rail')}}catch(e){{}}if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))h.classList.add('js')}})(document.documentElement);</script>
+<style>@font-face{{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url({font}) format('woff2')}}{css}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the topic</a>
+<div class="sky" aria-hidden="true"></div>
+{B.SPRITE}{sprite}
+{side}
+<div class="work" id="work">
+<div class="appbar" id="appbar"><header class="top">
+ <button type="button" class="mb1" id="mb" aria-controls="side" aria-expanded="false" aria-label="Open the topics menu">{ic("dash")}</button>
+ <a class="brand" href="{home}" aria-label="Parity Arbitrage, the main page">{B.mark()}<span class="bn">Parity</span></a>
+ <p class="crumb"><a href="#/home">Dashboard</a><span id="cg"></span><b id="ct">Welcome</b></p>
+ <div class="tr"><span class="inv">{B.face(40)}<span class="it">Invited By </span><b>MTG</b></span><a class="login" {L}>{ic("login")}<span>Log In</span>{NT}</a></div>
+</header></div>
+<main id="main" tabindex="-1">
+<nav class="stepper" id="stepper" aria-label="Move between topics"><span class="chip" id="chip"></span><span class="arrows"><a id="prev" href="#/home" aria-label="Previous topic">{ic("back")}</a><span class="cn" id="cn"></span><a id="next" href="#/what" aria-label="Next topic">{ic("back")}</a></span></nav>
+{welcome}{screens}
+</main>
+<footer class="foot"><p>MTG's own dashboard as an independent Parity member, not Parity's official website (parity.club). Invited by someone else? Please use their link. Trading and arbitrage involve risk, including loss of capital, and returns are not guaranteed. What you read and watch here is remembered in your own browser only. <a href="{B.PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p><p class="mtg">MTG 👑 | Your Digital Architect</p></footer>
+</div>
+{dock}
+<div class="tip" id="tip" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sheet player" id="player" role="dialog" aria-modal="true" aria-label="Video player" hidden><div class="sheet-in"><div class="pl pl-h" id="pl-pop"><div class="pl-dev">{B.bar('', '')}<div class="pl-scr"></div></div><i class="pl-deck" aria-hidden="true"><i></i></i></div></div></div>
+<script>{mtgv}window.PAPP={json.dumps(data, separators=(',', ':'))}</script>
+<script>{js}</script>
+<script src="{a('/assets/tribe/mtg-player.js')}" defer></script>
+<script src="{a('/assets/video-return.js')}" defer></script>
+<script src="{a('/assets/updown.js')}" defer></script>
+<script>{B.UD_JS}</script>
+</body>
+</html>
+'''
+    keys = {t[0] for _, t in TOPICS} | {'home'}
+    lost = {k for k in re.findall(r'href="#/([a-z]+)"', out) if k not in keys}
+    assert not lost, 'links to screens the dashboard does not have: ' + repr(lost)
+    dead = {h for h in re.findall(r'href="#([^"/]+)"', out) if f'id="{h}"' not in out}
+    assert not dead, 'links to parts the dashboard does not have: ' + repr(dead)
+    bare = [x[:120] for x in re.findall(r'<a\b[^>]*href="https://wa\.me/[^>]*>.*?</a>', out, flags=re.S) if 'class="wav"' not in x]
+    assert not bare, 'a WhatsApp link without the photo in the dashboard: ' + repr(bare)
+    for c in ('\u2014', '\u2013'): assert c not in out, 'em or en dash in the dashboard'
+    assert 'in this app' not in out and 'of this app' not in out, 'the dashboard calls itself an app'
+    ids = re.findall(r'\bid="([^"]+)"', out); dup = sorted({i for i in ids if ids.count(i) > 1})
+    assert not dup, 'the same id twice in the dashboard: ' + repr(dup)
+    return out
+
+
+def write(B, W):
+    out = page(B, W)
+    d = os.path.join(B.REPO, 'parity', SLUG); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(out)
+    print(f'parity/{SLUG}/index.html {len(out) // 1024} KB, {len(TOPICS)} topics')

@@ -8,7 +8,7 @@ const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),P=(t,a,d)=>cl((t-a)/d),io=x=>x<.
  bnc=x=>{if(x>=1)return 1;const n=7.5625,d=2.75;return x<1/d?n*x*x:x<2/d?n*(x-=1.5/d)*x+.75:x<2.5/d?n*(x-=2.25/d)*x+.9375:n*(x-=2.625/d)*x+.984375};
 const pu=(t,a,d=.6)=>sin(P(t,a,d)*PI);   // a pulse: up and down once
 /* the narrator's words: w('gap',59.6) is when he says the "gap" nearest to second 59.6 */
-const VO=VOICE[VAR=='site'?'site':'mtg'],nz=s=>s.toLowerCase().replace(/[^a-z']/g,'');
+const VO=VOICE[VAR]||VOICE.mtg,nz=s=>s.toLowerCase().replace(/[^a-z']/g,'');
 const w=(s,x)=>{let b=null;for(const q of VO.words)if(nz(q[0])==s&&(b==null||Math.abs(q[1]-x)<Math.abs(b-x)))b=q[1];if(b==null||Math.abs(b-x)>1.2)throw Error('no word '+s+' near '+x+' '+b);return b};
 const C={gold:'#e7a93c',goldL:'#ffd27a',teal:'#3f8fa3',tealL:'#7fcadb',tealD:'#1f5566',navy:'#122c47',cream:'#f1e4c9',red:'#d9524a',grn:'#2fbf87',wood:'#8a5a34',woodD:'#5a3a22',stone:'#5f7f8c',dark:'#0f2032'};
 const m=(c,o)=>({c,r:.7,k:.2,...o});

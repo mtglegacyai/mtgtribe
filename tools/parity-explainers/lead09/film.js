@@ -1,7 +1,7 @@
 /* How To Build Your Team Of Ten: the headlines, the chapters and MTG's signature. */
 'use strict';
-hl('My name is g:MTG.',0.9,q('first',3.9)-.3,{at0:1});
-hl('First of all, | g:thank g:you.',4.1,q('let',7.5)-.3);
+if(CLI)hl('Hi, and | g:thank g:you.',3.9,q('let',7.5)-.3,{at0:1});
+else{hl('My name is g:MTG.',0.9,q('first',3.9)-.3,{at0:1});hl('First of all, | g:thank g:you.',4.1,q('let',7.5)-.3)}
 hl('Has anyone joined | through your t:link?',9.1,q('even',11.3)-.25);
 hl('Even t:one t:person?',11.3,q('then',12.8)-.25);
 hl('You are already | a g:leader.',13.0,q('you',14.6)-.3);
@@ -122,7 +122,7 @@ hl('This is t:education.',279.0,q('thank',283.5)-.3);
 hl('Thank g:you.',283.5,tEnd-.1);
 CHN=[[0,'👋','HELLO'],[q('has',8.9)-.3,'','YOU ARE A LEADER'],[q('step',38.4)-.2,'1','KNOW YOUR WHY'],[q('step',57.2)-.2,'2','STAY UP TO DATE'],[q('step',81)-.2,'3','LEAD BY EXAMPLE'],[q('step',99)-.2,'4','SHOW MANY, FIND YOUR TEN'],[q('step',126.2)-.2,'5','DUPLICATE YOURSELF'],[q('step',157.3)-.2,'6','BUILD WITH PARTNERS'],[q('step',186.1)-.2,'7','LIFT THEM UP'],[q('zig',220.5)-.2,'','HELP OTHERS'],[q('so',244.8)-.2,'','THE RECAP'],[q("here's",258.7)-.2,'','YOUR HOMEWORK'],[q('we',273.9)-.2,'','TEACH OTHERS']];
 NOTE=t=>t>q('and',269.4)-.3&&t<q('we',273.9)-.3?'MINIMUM TO START: $1,000':t>q('this',279.0)-.3&&t<q('thank',283.5)-.3?'EDUCATION, NOT FINANCIAL ADVICE':'';
-{const a=tEnd,EM=',"Noto Color Emoji"',S0=TT-2.75;ending({a,q:'THANK YOURSELF FOR TAKING MASSIVE ACTION',l1:'You are the <u>best.</u>',s:{n:"Let's Get This Crypto! 💪",u:''},m:{n:"Let's Get This Crypto! 💪",u:''},risk:'x',t:[q('best',288.2)-.45,S0,q('see',289.0)-.1,q('next',289.4),VO.end+.15,VO.end+.6]});
- $('e4').innerHTML='Crypto-Regards,<br>MTG 👑 | Your Digital Architect<br>ℹ️ mtgtribe.com';$('e5').textContent='Education, not financial advice. Results vary and are never guaranteed. Minimum to start: $1,000.';
+{const a=tEnd,EM=',"Noto Color Emoji"',S0=CLI?q('next',289.4)+.3:TT-2.75,N=CLI?'Now, go and find your ten. 💪':"Let's Get This Crypto! 💪";ending({a,q:'THANK YOURSELF FOR TAKING MASSIVE ACTION',l1:'You are the <u>best.</u>',s:{n:N,u:''},m:{n:N,u:''},risk:'x',t:[q('best',288.2)-.45,S0,q('see',289.0)-.1,q('next',289.4),VO.end+.15,VO.end+.6]});
+ $('e4').innerHTML=CLI?'Questions? Message the person who shared Parity<br>with you, on WhatsApp. They\'ll help you, step by step.':'Crypto-Regards,<br>MTG 👑 | Your Digital Architect<br>ℹ️ mtgtribe.com';$('e5').textContent='Education, not financial advice. Results vary and are never guaranteed. Minimum to start: $1,000.';
  [['e0',112,44],['e1',178,158],['e3',392,60],['e2',560,66],['e4',684,44],['e5',930,25]].forEach(([k,y,f])=>{$(k).style.top=y+'px';$(k).style.fontSize=f+'px'});$('e4').style.lineHeight=1.42;for(const k of['e2','e4'])$(k).style.fontFamily='"Inter"'+EM;$('e2').style.color='#ffd27a';$('e0').style.color='#ffe2a6';$('e0').style.letterSpacing='.1em'}
 START();

@@ -72,7 +72,7 @@ def base(mod=None):
     if mod is None:
         import build as mod
     keep = dict(mod.VIDEOS)
-    for k in mod.OWN: mod.VIDEOS.pop(k)                                   # on MTG's page only (29 Dec 2026: his coaching video): the copies never carry it
+    for k in mod.OWN: mod.VIDEOS.pop(k)                                   # on MTG's page only: the copies never carry it (none today)
     missing = [k for k in mod.VIDEOS if k not in mod.COPY and k not in mod.CLEAN]
     if missing:
         sys.exit(f'STOPPED: the video(s) {missing} on MTG\'s Parity page have no copy cut. Put each in build.CLEAN (nothing of MTG in it) '
@@ -171,6 +171,7 @@ def personalise(s, c, mode):
             ('<b>MTG Helps You</b>', f'<b>{N} Helps You</b>', 1),
             ('Questions? Chat With MTG', f'Questions? Chat With {N}', 2),
             ("MTG's link is your invitation", f"{N}'s link is your invitation", None),
+            ('MTG shows you how to build a strong team', 'this video shows you how to build a strong team', 1),        # the coaching section (29 Dec 2026)
             ('MTG is one message away', f'{N} is one message away', 1),
             ('with MTG as your inviter', f'with {N} as your inviter', None),
             ('ask MTG anything before you start', f'ask {N} anything before you start', None),

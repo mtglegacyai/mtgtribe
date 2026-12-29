@@ -461,7 +461,7 @@ VIDEOS['luck'] = dict(file='is-parity-arbitrage-gambling.mp4', hd='is-parity-arb
             (61, 'She buys both: 96 cents'), (74, 'Side by side: the roulette table and two prices'), (93, "What Parity's technology looks for"), (104, 'Is it free of risk? No'), (118, 'One question you can use anywhere'), (131, 'So now you know')])
 # Build Your Team Of Ten (MTG, 29 Dec 2026: "Put it live on my website, simply don't put it on my client's template. Put it above the "Quick Answers"
 # section such that it has it's own prominent section"): his coaching for team builders, in his own voice (kit: tools/parity-explainers/lead09/). Its section
-# is #lead (sections.py). MTG's page only: its name is in OWN below, so the copies are built without it.
+# is #lead (sections.py). The client copies play their own cut of it (COPY below): "I want my clients to also have the same video ... but without my branding".
 VIDEOS['lead'] = dict(file='how-to-build-a-parity-arbitrage-team.mp4', hd='how-to-build-a-parity-arbitrage-team-1080p.mp4', d='4:56', iso='PT4M56S', sec=296, o='h', by='mtg',
    cover='/parity/img/how-to-build-a-parity-arbitrage-team-cover-{}.webp', up='2026-12-29T12:00:00+02:00', anchor='#v-lead',
    t='Build Your Team Of Ten', bar='Parity · Build Your Team Of Ten',
@@ -501,7 +501,7 @@ VIDEOS['deposit'] = dict(file='how-to-deposit-on-parity-arbitrage-from-binance.m
 CLEAN = {'explainer', 'predict', 'arb', 'whynow', 'diff', 'luck', 'week', 'timing', 'plan'}
 # On MTG's page only (29 Dec 2026): copykit.base() takes these out before it builds a copy, and their section goes with them (sections.py draws it only
 # when the video is there). The video pages, the dashboard, the downloads and the app are MTG's own too, so they keep them.
-OWN = {'lead'}
+OWN = set()        # empty since the client cut of the coaching video (the same day)
 COPY = {
  'twofa': dict(file='parity-arbitrage-2fa-setup-client.mp4', hd='parity-arbitrage-2fa-setup-client-1080p.mp4', d='2:28', iso='PT2M28S', sec=148,
                poster='/parity/img/parity-arbitrage-2fa-setup-client-poster.webp'),
@@ -509,6 +509,7 @@ COPY = {
                poster='/parity/img/parity-arbitrage-proof-of-payment-client-poster.webp'),
  'deposit': dict(file='parity-arbitrage-deposit-tutorial-client.mp4', hd='parity-arbitrage-deposit-tutorial-client-1080p.mp4', d='4:03', iso='PT4M3S', sec=243,
                  poster='/parity/img/parity-arbitrage-deposit-tutorial-client-poster.webp'),
+ 'lead': dict(file='how-to-build-a-parity-arbitrage-team-client.mp4', hd='how-to-build-a-parity-arbitrage-team-client-1080p.mp4', d='4:52', iso='PT4M52S', sec=292),
  'game': dict(file='parity-everybody-sees-the-game-9x16-720p.mp4', hd='parity-everybody-sees-the-game-9x16.mp4', d='1:57', iso='PT1M57S', sec=117),
 }
 COVER = '/parity/img/parity-arbitrage-explained-cover-{}.webp'
@@ -746,7 +747,7 @@ def page(readable=False):
              ('calendar', 'Timing Is Everything', 'href="#timing"'), ('net', 'Comp Plan', 'href="#plan"'), ('coins', 'Who Earns Commissions', 'href="#eligible"'),
              ('help', 'Quick Answers', 'href="#faq"')]
     # MTG, 29 Dec 2026: "add a button on the dashboard as well for it ... just like other buttons that take a visitor straight to that particular
-    # section": his coaching video's section, one row of its own under the twelve. On his page only (OWN), so a client copy keeps the twelve.
+    # section": his coaching video's section, one row of its own under the twelve. The client copies have it too, with their own cut of the video (COPY).
     if 'lead' in VIDEOS: tiles.append(('users', 'Build Your Team Of Ten', 'href="#lead"'))
     # MTG, 21 Dec 2026: "The pull-down menu has a button that says 'Watch the video' I want that button to link to a clean video dashboard":
     # the first tile opens the dashboard, mtgtribe.com/parity/videos/ (watch.py). The client copies keep playing the explainer (copykit.py).

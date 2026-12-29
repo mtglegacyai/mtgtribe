@@ -1,5 +1,5 @@
 """The Team Room: mtgtribe.com/parity/team-room/ (MTG, 29 Dec 2026: "Yes, cook it"). For people who have already joined: what to do in the first seven
-days, the exact words to send (the same words as MTG's coaching video "How To Invite Without Chasing"), a list for their ten names, the videos in the
+days, the exact words to send (the same words as MTG's coaching video "How To Invite Without Chasing"), a list for their 10 names, the videos in the
 order they need them, and the live team calls.
 
 WHAT TO KEEP
@@ -31,9 +31,9 @@ DAYS = [
     ('predict', 'What is a prediction market?', ('v', 'predict')),
     ('arb', 'How does arbitrage work?', ('v', 'arb')),
     ('timing', 'When does my money start working?', ('v', 'timing'))]),
- ('Write Down Ten Names', 'users', 0, 'People who trust you. Not strangers, and not a list of numbers.', [
+ ('Write Down 10 Names', 'users', 0, 'People who trust you. Not strangers, and not a list of numbers.', [
     ('invite', 'Watch: how to invite without chasing', ('v', 'invite')),
-    ('ten', 'Write your ten names', ('#', 'names', 'My List'))]),
+    ('ten', 'Write your 10 names', ('#', 'names', 'My List'))]),
  ('Send Two First Messages', 'plane', 0, 'Only two. Two a day is fourteen in a week.', [
     ('two', 'Choose two names from your list', ('#', 'names', 'My List')),
     ('send', 'Send each one Message 1, in your own words', ('#', 'messages', 'Message 1'))]),
@@ -42,7 +42,7 @@ DAYS = [
     ('call', 'Join one call, and bring one question', None)]),
  ('Follow Up, Once', 'clock', 0, "Day 5 was two days ago. One friendly reminder, then leave it.", [
     ('follow', 'Send Message 3 to anyone who has not replied', ('#', 'm3', 'Message 3')),
-    ('lead', 'Watch: how to build your team of ten', ('v', 'lead')),
+    ('lead', 'Watch: how to build your team of 10', ('v', 'lead')),
     ('next', 'Choose your next two names', ('#', 'names', 'My List'))]),
 ]
 # (id, title, when, words); {n} is the person's name, {l} the member's own invitation link
@@ -205,7 +205,7 @@ $('dn').textContent=n;$('ring').style.strokeDashoffset=276.5*(1-n/7);
 $('nk').textContent=nx?(n||nx!==days[0]||nx.querySelector('input:checked')?'Your next step':'Start here'):'All seven days done';
 $('nt').textContent=nx?nx.querySelector('.d').textContent+': '+nx.querySelector('.h').textContent:'You did it. Now do it again.';
 $('nl').textContent=nx?nx.querySelector('.in>p').textContent:'Two names a day, and somebody new to teach.';
-$('ng').querySelector('span').textContent=nx?'Open '+nx.querySelector('.d').textContent:'Open My Ten Names';$('ng').setAttribute('href',nx?'#'+nx.id:'#names');return nx}
+$('ng').querySelector('span').textContent=nx?'Open '+nx.querySelector('.d').textContent:'Open My 10 Names';$('ng').setAttribute('href',nx?'#'+nx.id:'#names');return nx}
 function day(x){var a=new Date(x);return a.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}
 function list(){var c=0;names.forEach(function(r,i){var p=S.n[i]||{},v=(p.n||'').trim(),f=r.querySelector('.fu'),s='';r.classList.toggle('has',!!v);r.classList.toggle('in',!!v&&p.s==='in');if(v)c++;
 $('tl').children[i].className=v?(p.s==='in'?'jn':'on'):'';
@@ -281,7 +281,7 @@ def page(B, W, who, V):
     opts = ''.join(f'<option value="{k}">{t}</option>' for k, t in STATUS)
     rows = ''.join(f'<li class="nm"><span class="no" aria-hidden="true">{i}</span><input type="text" autocomplete="off" autocapitalize="words" maxlength="24" placeholder="{"Someone who trusts you" if i == 1 else "Name " + str(i)}" aria-label="Name {i}">'
                    f'<select aria-label="Where are you with name {i}?">{opts}</select><button type="button" class="go2">Message</button><p class="fu">{ic("clock")}<span></span></p></li>' for i in range(1, 11))
-    names = (f'<section class="vs tu" id="names" aria-labelledby="h-names"><div class="vsh"><p class="cnt">{ic("users")}<span id="nc">0 of 10 names</span></p><h2 id="h-names">My Ten Names</h2>'
+    names = (f'<section class="vs tu" id="names" aria-labelledby="h-names"><div class="vsh"><p class="cnt">{ic("users")}<span id="nc">0 of 10 names</span></p><h2 id="h-names">My 10 Names</h2>'
              '<p class="sl">Write them down, then message two a day. The list tells you when to follow up.</p></div>'
              f'<div class="tally" id="tl" aria-hidden="true">{"<i></i>" * 10}</div><ol class="nms">{rows}</ol>'
              f'<div class="priv">{ic("lock")}<div>Only you can see this. Your names stay on your own device, in this browser. Nothing is sent to anyone. <button type="button" id="clr">Clear everything</button></div></div></section>')
@@ -311,17 +311,17 @@ def page(B, W, who, V):
     foot = (f'</main>\n<footer class="foot"><p>{esc(N)}\'s own page as an independent Parity member, not Parity\'s official website (parity.club). Invited by someone else? Please use their link. '
             'Sharing is optional. Trading and arbitrage involve risk, including loss of capital, and returns are not guaranteed.'
             + (f' <a href="{B.PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a>' if own else '') + f'</p><p class="mtg">{"MTG 👑 | Your Digital Architect" if own else esc(N)}</p></footer>\n')
-    dock = (f'<nav class="dock" aria-label="Quick links"><a href="#days" data-k="days">{ic("steps")}<span>7 Days</span></a><a href="#names" data-k="names">{ic("users")}<span>My Ten</span></a>'
+    dock = (f'<nav class="dock" aria-label="Quick links"><a href="#days" data-k="days">{ic("steps")}<span>7 Days</span></a><a href="#names" data-k="names">{ic("users")}<span>My 10</span></a>'
             f'<a class="go" href="#messages" aria-label="The messages to copy"><span class="disc">{ic("plane")}</span><span>Messages</span></a>'
             f'<a href="#videos" data-k="videos">{ic("play")}<span>Videos</span></a><a href="#live" data-k="live">{ic("calendar")}<span>Live Calls</span></a></nav>')
     hero = (f'<section class="vh" id="top" aria-labelledby="h-team"><p class="eyeb">{ic("users")}For Members</p><h1 id="h-team">The Team Room</h1>'
-            '<p class="wl">Welcome to the team. Your first seven days, the exact words to send, and your ten names, all in one place.</p>'
+            '<p class="wl">Welcome to the team. Your first seven days, the exact words to send, and your 10 names, all in one place.</p>'
             '<div class="today"><div class="ring"><svg viewBox="0 0 104 104" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a6"/><stop offset="1" stop-color="#e9a93c"/></linearGradient></defs><circle class="r0" cx="52" cy="52" r="44"/><circle class="r1" id="ring" cx="52" cy="52" r="44"/></svg>'
             '<p><b><span class="sr">Days done: </span><span id="dn" style="all:unset">0</span></b><span>of 7 days</span></p></div>'
             f'<div><p class="k" id="nk">Start here</p><p class="t" id="nt">Day 1: {esc(DAYS[0][0])}</p><p class="l" id="nl">{esc(DAYS[0][3])}</p></div>'
             f'<a class="mini" id="ng" href="#day1"><span>Open Day 1</span>{ic("arrow")}</a></div></section>')
-    st, sd = 'The Team Room: Your First 7 Days With Parity', 'For Parity members: your first seven days step by step, the exact messages to send, your ten names, the videos in order and the live team calls.'
-    doc = (H['head'](st, sd, who['url'], W.ART['team']['og_file'], 'The Team Room: your first seven days, the exact words to send, and your ten names')
+    st, sd = 'The Team Room: Your First 7 Days With Parity', 'For Parity members: your first seven days step by step, the exact messages to send, your 10 names, the videos in order and the live team calls.'
+    doc = (H['head'](st, sd, who['url'], W.ART['team']['og_file'], 'The Team Room: your first seven days, the exact words to send, and your 10 names')
            .replace('</head>', '<style>' + D.squeeze(B, D.BASE + D.CSS + CSS) + '</style>\n</head>', 1)
            .replace('<main id="main" class="wv">', '<div class="sky" aria-hidden="true"><canvas></canvas></div>\n<main id="main" class="wv vb mtgp">', 1)
            .replace('<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">', '<meta name="robots" content="noindex, follow">', 1))

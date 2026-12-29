@@ -51,7 +51,7 @@ hl('Give it g:two g:days.',110.0,q('then',111.4)-.2);
 hl('Then t:say t:this:',111.5,q('then',117.7)-.25);
 hl('Then g:leave g:it.',117.8,q('one',119.0)-.3);
 hl('One is a | g:follow g:up.',119.1,q('ten',121.0)-.25);
-hl('Ten is a r:chase.',121.0,q('step',123.2)-.35);
+hl('10=ten is a r:chase.',121.0,q('step',123.2)-.35);
 hl('Tell the g:truth.',124.1,q('if',126.1)-.3);
 hl('"What does | it t:cost?"',126.4,q('it',128.2)-.2);
 hl('$1,000=thousand to start.',128.4,q('and',130.4)-.2);

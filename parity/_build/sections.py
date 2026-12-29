@@ -77,7 +77,7 @@ MAN = '<svg class="man" viewBox="0 0 24 26" aria-hidden="true" focusable="false"
 
 # MTG's coaching video, its seven steps (the film's own words, short)
 LEAD = [('Know Your Why', 'The reason that keeps you going'), ('Stay Up To Date', 'Follow the news, join the live calls'), ('Lead By Example', "They do what they see you do"),
-        ('Find Your Ten', 'Show many, never chase, never beg'), ('Duplicate Yourself', 'Teach them to teach others'), ('Build With Partners', 'No bosses. You build together'),
+        ('Find Your 10', 'Show many, never chase, never beg'), ('Duplicate Yourself', 'Teach them to teach others'), ('Build With Partners', 'No bosses. You build together'),
         ('Lift Them Up', 'Celebrate their first small win')]
 
 
@@ -208,7 +208,7 @@ def build(B, X):
     lv = ''.join(f'<li class="l{n}"><span class="ppl" aria-hidden="true">{MAN * people[n]}</span><span class="lvl"><b class="lpc" data-to="{v}" data-suf="%">{pc}</b><span><strong>Level {n}</strong>{esc(who)}</span></span></li>' for n, pc, v, who in B.LEVELS)
     plan = f'''<section class="sec s-te" id="plan" aria-labelledby="h-plan">
  {head('plan', 'net', 'For Builders', 'The Compensation Plan, Plain And Simple', 'Building a team is optional: you can take part without inviting anyone. If you do share Parity, a simple 3&#8209;level plan pays referral bonuses <b>daily</b>, calculated on your team' + "'s daily income.")}
- <div class="rv">{vcard('plan', 'In Pictures', 'How Does The Compensation Plan Work?', 'One voice teaches ten. How big is the choir?')}</div>
+ <div class="rv">{vcard('plan', 'In Pictures', 'How Does The Compensation Plan Work?', 'One voice teaches 10. How big is the choir?')}</div>
  <div class="comp rv" id="compviz">
   <p class="you"><span class="yp">{MAN}</span><b>You</b></p>
   <ol class="pyr">{lv}</ol>
@@ -239,7 +239,7 @@ def build(B, X):
     if 'lead' in V:
         steps = ''.join(f'<li>{ic("check")}<span><b>{t}</b>{s}</span></li>' for t, s in LEAD)
         lead = f'''<section class="sec s-go" id="lead" aria-labelledby="h-lead">
- {head('lead', 'users', 'For Team Builders', 'Stop Chasing People. <span class="g ten">Find Your Ten.</span>', "Has even one person joined through your link? Then you're already a leader. In under 5 minutes, MTG shows you how to build a strong team, step by step.")}
+ {head('lead', 'users', 'For Team Builders', 'Stop Chasing People. <span class="g ten">Find Your 10.</span>', "Has even one person joined through your link? Then you're already a leader. In under 5 minutes, MTG shows you how to build a strong team, step by step.")}
  <div class="ldv rv">{B.lead_video()}</div>
  <ul class="lds rv">{steps}</ul>
  <div class="ldj"><p>Not a member yet?<br><b>Your first step is one tap away.</b></p>

@@ -670,6 +670,9 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   noindex. **The live call times are not known:** `LIVE` is empty and the page says "Ask MTG For The Times"; never invent one (MTG, 29 Dec 2026: he sends them "once they resume in 2027"; the scheduled task "Team call times reminder" asks him every Tuesday and Friday: turn it off once
   they are in, and empty `BREAK`). The words are those of his coaching video
   "How To Invite Without Chasing" (3:53, his V3 voice, kit `tools/parity-explainers/invite10/`).
+- **Ten is written 10 on every Parity page (MTG, 29 Dec 2026: "Make ten a number like this 'My 10 Names' across the parity website pages where it appears on titles, descriptions, etc"):**
+  titles, descriptions, buttons, key moments, covers and link previews ("Build Your Team Of 10", "Find Your 10", "One voice teaches 10"). Only page addresses (build-your-team-of-ten) and the
+  word for word transcripts keep the word. New headlines in videos: 10 too.
 - **The play buttons have the Join button's ring (MTG, 24 Dec 2026: "the play buttons on the video thumbnails are just sitting there ... animate them ... so
   that they capture attention"):** he compared two versions on the preview and chose this one, "smooth and less intrusive": the button stays still, a gold
   ring grows out of it (`dkp`, the last block of parity.css), on every thumbnail and cover, big and small. The other one (the button tapping itself, with

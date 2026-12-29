@@ -29,7 +29,7 @@ SHORT = {
  'whynow': 'The road that grew, and JD Osorio',
  'week': 'If you can catch a flight, you can do this',
  'timing': 'Three days, just like a good bakery',
- 'plan': 'Optional: one voice teaches ten',
+ 'plan': 'Optional: one voice teaches 10',
  'lead': 'Seven steps, one small seed',
  'twofa': 'Protect your account and your withdrawals with Google Authenticator.',
  'deposit': 'A real $1,000 deposit, every tap shown',

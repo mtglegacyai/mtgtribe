@@ -862,6 +862,22 @@ llms.txt. So change the radar here only. Private preview of any musathegiant.com
 
 MTG: "My neuralbet website must be at mtgtribe.com/neuralbet this website is about neuralbet, not primarily about prediction markets." **Live since 26 Dec 2026**
 (MTG: "Correct it & go live", on the corrections and the box below). It replaced the "Prediction Markets, Made Simple" preview of the same day; those lessons are now four small basics pages.
+- **THE FACELIFT (MTG, 27 Dec 2026, his 31 minute recording "Facelift"; he saw the private preview, then "Put it live": live the same day). It wins over every older line below:**
+  the top bar on every page and screen is the name, **Menu in the middle, WhatsApp at the right** (no text links); the landing page is the moving picture above the fold, **one button, Dashboard**, the WhatsApp
+  card, nothing else; the footer **starts at the disclaimer**; "See The Details" and "All Pages" are gone; a page has **Previous and Next, close together** (page 1 only "How It Works", in the middle) with its
+  one short line above them (`NEXT`), the bars top and bottom stay, no second button to the next page; the dashboard's bright button is always **Start At Page 1**. **Videos:** both films as ringed play buttons on
+  the pages where they help (`VIDS_ON`, `vbtn()`), whole with their moments on the app and deposits pages in a **small tall phone** (`film()`); Neural Bet's own deposit video is off the site. **Check marks
+  always sit in a clean circle** (`.tkc`). **Tone:** "any text that sounds intimidating or negative or doubting ... re-write this in a way that is compelling, but not scaring away my visitors". The
+  material facts stay, each once, calmly: an unsecured loan you could lose, its own figures, no audit and no licence yet, the records box word for word on the legit page only. What the folds held is now in
+  35 closed questions on Quick Answers (`faqs()`), and one short list on the terms, numbers and legit pages (`ABOVE`).
+- **Page 1 is a 3D film told by a lady's voice (MTG, 27 Dec 2026: "design something that is just breathtaking ... that will stop the scroll and explain whatever topic needs to be explained ... almost impossible to misunderstand ... 3D art
+  effect, HD ... without touching my agent credits ... without necessarily making it longer than it is"; page 1 only: "if I'm happy with that, then we're going to do the rest"; private preview first):** 1:17, one connected world, wide and tall
+  versions, her words as subtitles, no text beside it, no slider, nothing on the picture while it plays. Drawn by our own code in `tools/neuralbet-film/` (README), 0 credits: **never HeyGen for this site's films or narration.** Honest
+  pictures only: the gap to scale, IT'S A LOAN as big as the gain, no piles of money. **The explainers' play button is their own** (a round glass jewel, teal to violet, "Watch It Explained": "I want that little distinction"); gold stays for
+  the tutorial and app films. **Page 1 is live since 27 Dec 2026** ("Put page 1 live and do the next page, one page at a time, show me the preview first, if I like it, I'll tell you to put it live"): the other 13 pages get their film one at a time, in page order, each on the private preview first, live only on his word.
+- **Voice only: no sound effects or music anywhere on this guide, and the landing page is silent** (MTG, the same day: "too loud and too sharp ... disturbing in the ear"). The voice is free (Kokoro, `af_heart`; "I'm happy with the voice"),
+  **every word is said properly** (it had spelled "Y, E, S": `SAY` in script.py holds the sounds of each word, `check.py` listens back) and no word of the page is left out (build.py stops): `tools/neuralbet-voice/README.md`.
+  "Your progress" beside a page is the page you are on (1 / 14 on page 1), and ticks stand only at visited pages before it.
 - **The look and feel of guide.neural-bet.com, only better (MTG, 27 Dec 2026, his 21 minute screen recording: "I want you to focus on designing my website to look and feel like this
   website", "make it even hundred times better than these ones", "these people should be on my website too", "I want something simple like this"; live the same day):** glass cards in 3D, our own robot,
   one moving scene per page with its steps beside it (tap a step, speed, full screen, choices), a list of all pages with progress on wide screens, blue and violet light, Sora and Manrope. It replaced
@@ -876,11 +892,11 @@ MTG: "My neuralbet website must be at mtgtribe.com/neuralbet this website is abo
   a chat card with a line, his title and three openers to tap: "It's too much ... Just one question, and the CTA button just say ... chat with me on WhatsApp ... Just a link works ... The rest on WhatsApp. That's all. Tone it down"):
   his face, one short friendly headline ("Feel Like A Chat?"), **WhatsApp Me 👋** (MTG, the same day: "make the CTA text on the WhatsApp button shorter, punchier, and compelling"), one row on wide screens. Never add to it. The button opens WhatsApp with the page's own hello, its name and its address (22 different, build.py stops on a double). Never a question about how Neural Bet works, its money or its results, never a line that makes him look like he has inside knowledge or every answer, never a promise. 
   Neural Bet's own support (@neuralbetsupport) is named in the text of the app, deposits and legit pages, never in the card. The same tone in every video, caption and message about Neural Bet. **Live since 27 Dec 2026** (MTG: "Put them live, and do not cut that line from the video": the tutorial keeps "if you get stuck, message me on WhatsApp"). The Up and Down buttons step aside while the card is in view. The
-  button is always on screen: the middle of the bottom bar on phones and tablets, the green WhatsApp MTG button in the top bar on computers; also his face in the top bar, Take Action in the menu and on the
-  dashboard, the card before the last buttons, the footer. The messages never say somebody joins. A new page needs its entry in talk.py.
+  button is always on screen: the middle of the bottom bar on phones and tablets, the green WhatsApp MTG button (his face on phones) at the right of the top bar; Take Action in the menu and on the
+  dashboard, the card before the last bar. The messages never say somebody joins. A new page needs its entry in talk.py.
 - **The deposit and withdrawal tutorial (MTG, 27 Dec 2026, on Neural Bet's own: "create a proper, proper, step by step tutorial video based on this one ... much better and much clearer ... a clear
   voice, a male voice"):** 4:09, 9:16, his V3 voice, our own drawings of the screens, 9 taps in and 5 taps out, the train picture for address and network, his signature ending. On
-  `/deposits-and-withdrawals/#tutorial` (`TUT`, `TUTM` in neural.py), Neural Bet's own film beside it as a quiet button (`ORIG`). Kit: `tools/neuralbet-tutorial/` (README).
+  `/deposits-and-withdrawals/#tutorial` (`TUT`, `TUTM` in neural.py), and as a play button on seven more pages and the dashboard. Kit: `tools/neuralbet-tutorial/` (README).
 - **The dashboard and the pull-down menu are laid out like his Parity menu** (MTG, 26 Dec 2026, with a screenshot of it: "a proper, professional, elegant, premium dashboard similar to the
   one attached, easy to navigate, intuitive, fresh, smooth, modern"): one glass panel, 3 tiles across on every screen, thin line icons, short labels, Take Action, one bright button; the page you are up to has
   a bright ring, the read ones a tick; arrow keys move between tiles. `_build/dash.py`. Take Action never holds a Neural Bet join, log-in or referral tile.
@@ -888,17 +904,16 @@ MTG: "My neuralbet website must be at mtgtribe.com/neuralbet this website is abo
   withdrawals, the split, results, the numbers checked, risks, terms, is it legit, get started), the simulator, Quick Answers, four basics.
 - **The numbers come from his videos and calls first** (MTG, 26 Dec 2026: "The minimum to get started with neuralbet is $100, where are you getting the $3000 from?", then "Transcribe
   all the videos that I gave you ... get the correct information and numbers"): $100 with crypto, $200 by card, withdraw from $5 (`NB` in neural.py). All eight recordings are transcribed; the
-  facts with their minutes are in `_build/videos.md`. Where its guide says something else, /neuralbet/numbers/ shows both (`DIFFER`). Never name people from the calls. Each page ends on its own
-  line and bright button to the next one (`NEXT`). **The back and forth bar (arrows, "6 / 14") sits at the top and again at the bottom of the fourteen pages** (MTG, 26 Dec 2026), in place
-  of The Dashboard and Share This Guide buttons there (`bar()` in build.py; sharing stays in the menu, the bar's middle opens the dashboard).
+  facts with their minutes are in `_build/videos.md`. Where its guide says something else, /neuralbet/numbers/ shows both (`DIFFER`). Never name people from the calls.
+  **The back and forth bar (arrows, "6 / 14") sits at the top and again at the bottom of the fourteen pages** (MTG, 26 Dec 2026; `bar()` in build.py; its middle opens the dashboard).
 - **No referral link and no join button for Neural Bet** until there is proof from outside: every account it trades from, an audit, a licence (`build.py` stops on the link). The footer
   says MTG has an affiliate account and that this is not its official website. Its terms (article 18) forbid using its logo, pictures, videos or founders' names without written
   permission: our own robot and drawings instead, no screenshots.
   **Exceptions, by MTG's own order: the two founders with their public photos (27 Dec 2026: "they should be on my website too"), and its videos (27 Dec 2026: "Add to the attached video where it will be useful, where it will help someone understand how to navigate the neural
-  pet app, and publish"):** Neural Bet's own app walkthrough (4:35, sample data), named as theirs: whole on /neuralbet/the-app/ with 12 moments to tap, one part at a time on the
-  money, deposits, split, results and terms pages (`VID`, `MOMENTS`, `PARTS` in neural.py; how to swap it or take it off: `_build/videos.md`). MTG was told about article 18 and to
+  pet app, and publish"):** Neural Bet's own app walkthrough (4:35, sample data), named as theirs: whole on /neuralbet/the-app/ with 12 moments to tap, and as a play button on other pages
+  (`VID`, `MOMENTS`, `VIDS_ON` in neural.py; how to swap it or take it off: `_build/videos.md`). MTG was told about article 18 and to
   ask @neuralbetsupport for a written OK. The MP4s are never in this public repository (`neuralbet/media/` is ignored by git); they play from media.mtgtribe.com.
-- **"What The Public Records Show"** (`RECORDS` in neural.py, approved word for word by MTG, 26 Dec 2026) sits on the home, deposits and legit pages: our own reading of the public
+- **"What The Public Records Show"** (`RECORDS` in neural.py, approved word for word by MTG, 26 Dec 2026) sits on the legit page only (since the facelift): our own reading of the public
   blockchain and of Polymarket's public trades. Three lines were corrected with it: Neural Bet *says* it doesn't guess (its account placed 30 sports bets), one trading account was found, its
   results are still unconfirmed. Change the box only after reading the records again (`REC_DATE`). Wallet addresses never go in this repository or on the site: it is public.
 - Facts only from its own guide, terms (version 7), risk disclosure and website, each with its place, in our words: `NB`, `TERMS`, `ANSW` and the pages in `_build/neural.py`. No total
@@ -907,7 +922,7 @@ MTG: "My neuralbet website must be at mtgtribe.com/neuralbet this website is abo
   and dates: `TOPICS`, `SRC`, `ASOF` in build.py. The measured gaps are ours: `_build/watch.json`, made by `watch.py` from a recording of both order books, dated on the page.
 - It is listed in `sitemap-home.xml`, `llms.txt`, the dashboard's Learn And Tools menu and musathegiant.com's `TOOLS` and dashboard menu. After a change: wait for the "publish" check, test the live pages, IndexNow.
 - **No independent audit, in its own words (27 Dec 2026; MTG: "Update and publish"):** its public FAQ (faq.neural-bet.com) says "No, not to date. Neither for the results nor for the technology."
-  Quoted on the legit page and in Quick Answers (`ANSW`, `SRC['nf']`); the count is 2 yes, 3 no, 3 still open, also in the `legit` scene of stage.js: change both together.
+  Quoted on the legit page and in Quick Answers (`ANSW`, `SRC['nf']`); the count is 2 yes, 4 partly, 2 not yet, also in the `legit` scene of stage.js (`L8`): change both together, build.py compares them.
 - **The minimum is $100, settled (MTG, 27 Dec 2026: "definitely $100 ... they have not yet updated their slides and some of their documentation"):** never leave it open on a page again. The guide
   and FAQ still show $3,000: one calm line says so.
 

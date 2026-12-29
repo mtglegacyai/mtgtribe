@@ -1,6 +1,6 @@
 /* MTG's Bellver Card promo for the Canton pages (/cc/, /cntn/, Canton Weekly hub and reports).
    Big version mid-page (.bvp), compact version in the footer (.bvp.bvp-sm). The card image and the
-   button both open bellveraffiliates.com. Image: /assets/tribe/bellver-card-640.webp (same as the dashboard). */
+   button both open bellveraffiliates.com. Image: /assets/tribe/bellver-gold-card-960.webp (same as the dashboard). */
 .bvp{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:28px;margin:56px 0;padding:30px 30px 30px 18px;border-radius:26px;border:1px solid rgba(242,173,60,.45);background:radial-gradient(520px circle at 18% 40%,rgba(242,173,60,.16),transparent 62%),linear-gradient(160deg,#16120b 0%,#0b0c0f 55%,#08090b 100%);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.03) inset;overflow:hidden;isolation:isolate}
 .bvp-stage{position:relative;display:grid;place-items:center;min-height:230px;perspective:1100px;border-radius:18px}
 .bvp-stage:before{content:"";position:absolute;left:50%;bottom:4%;width:72%;height:34px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(242,173,60,.38),transparent 70%);z-index:-1}

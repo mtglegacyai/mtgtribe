@@ -1,91 +1,93 @@
-/* Path to $1 Radar (mtgtribe.com/path-to-1). Research facts: 13 to 14 Dec 2026 (fixed supply coins, full check 13 to 14 Dec 2026). Canton Coin added 18 Dec 2026 at MTG's request: it has no max supply, so its card says so. HandlPay (HANDL) added 19 Dec 2026 at MTG's request (fixed 1 billion supply, very small). Ethena (ENA) moved from Ruled out to the main list 26 Dec 2026 at MTG's request: TGE before the April 2024 halving and above 10 cents, so its card says so. Live prices: CoinGecko public API, read in the visitor's browser every 60 seconds.
+/* Path to $1 Radar (mtgtribe.com/path-to-1). Research facts: 13 to 14 Dec 2026 (fixed supply coins, full check 13 to 14 Dec 2026). Canton Coin added 18 Dec 2026 at MTG's request: it has no max supply, so its card says so. HandlPay (HANDL) added 19 Dec 2026 at MTG's request (fixed 1 billion supply, very small). Ethena (ENA) moved from Ruled out to the main list 26 Dec 2026 at MTG's request: TGE before the April 2024 halving and above 10 cents, so its card says so. ether.fi (ETHFI) added 28 Dec 2026 as the first Ruled out row at MTG's choice (pin 1 keeps it first). Live prices: CoinGecko public API, read in the visitor's browser every 60 seconds.
    If CoinGecko cannot be reached, the page shows the dated research snapshot below and says so. */
 'use strict';
 const CG = 'https://api.coingecko.com/api/v3';
 const RESEARCH = '19 Dec 2026';
 
+// Main list order set by MTG 27 Dec 2026: Canton Coin first, Midnight second, then the rest by 24h volume (CoinGecko, read 27 Dec 2026 13:59 SAST). Fixed, not re-sorted live.
 // Research snapshot (CoinGecko, 12 to 13 Dec 2026). p = price in USD, circ = coins circulating, sup = coins counted for the $1 size.
 const PICKS = [
- { id: 'midnight-3', sym: 'NIGHT', name: 'Midnight', pin: 1, tag: 'Privacy chain from the founder of Cardano (launched Dec 2025)', cap: 'max',
-   warn: 'Keep with care: insiders control most of the supply, and a big reserve starts paying out in 2027.',
-   snap: { p: 0.03846, circ: 16.607e9, sup: 24e9, ath: 0.1185, atl: 0.01524, rank: 84 },
-   lift: ['Main network live since March 2026, with Google and Vodafone among the computers running it', 'Built by the Cardano team, and listed on Binance, OKX and Kraken', 'Fixed max supply: all 24 billion NIGHT were minted at TGE, so no new NIGHT can be minted'],
-   hold: ['The Midnight Foundation and insiders control about 80% of the supply', 'A large reserve is expected to start paying out block rewards around January 2027', 'An outside bridge was hacked in July 2026 and 515 million NIGHT were taken (Midnight itself was not hit)'],
-   cg: 'https://www.coingecko.com/en/coins/midnight-3' },
- { id: 'walrus-2', sym: 'WAL', name: 'Walrus', tag: 'Data storage for AI, built by the makers of Sui (launched Mar 2025)', cap: 'max',
-   warn: 'Keep with care: WAL unlocks every month until 2033, and it earns very little in fees so far.',
-   snap: { p: 0.0195, circ: 2.724e9, sup: 5e9, ath: 0.7592, atl: 0.0172, rank: 357 },
-   lift: ['Built by Mysten Labs, the team that made the Sui blockchain', 'Raised $140 million from a16z, Standard Crypto, Franklin Templeton and others', 'Listed on Binance, Coinbase, Upbit and Kraken, with a hard limit of 5 billion WAL'],
-   hold: ['WAL unlocks every month: the community reserve vests until about Mar 2033', 'Fees were only about $112 thousand over the last year', 'It is 97% below its peak of $0.76'],
-   cg: 'https://www.coingecko.com/en/coins/walrus-2' },
- { id: 'falcon-finance-ff', sym: 'FF', name: 'Falcon Finance', tag: 'Synthetic dollar USDf, backed by crypto and tokenised assets (launched Sep 2025)', cap: 'max',
-   warn: 'Watch only for now: it hit an all time low this week, and 209 million FF unlock on 29 Dec.',
-   snap: { p: 0.0430, circ: 3.749e9, sup: 10e9, ath: 0.7708, atl: 0.03477, rank: 162 },
-   lift: ['Runs USDf, a dollar coin with about $1.5 billion in circulation', 'Already a top 200 coin, listed on Binance, Upbit, Bybit and Kraken', 'A fixed max supply of 10 billion FF, so no new FF can be minted'],
-   hold: ['About 209 million FF (5.6% of circulating supply) unlock on 29 Dec 2026, and FF unlocks every month', 'Fell about 54% in the week to 11 Dec 2026', 'Run by people from DWF Labs, and USDf briefly lost its dollar link in July 2025'],
-   cg: 'https://www.coingecko.com/en/coins/falcon-finance-ff' },
- { id: 'kamino', sym: 'KMNO', name: 'Kamino', tag: 'Lending and trading app on Solana (launched 30 Apr 2024, ten days after the halving)', cap: 'max',
-   warn: 'Strongest business here, but 10 billion coins make $1 a big ask.',
-   snap: { p: 0.01844, circ: 6.203e9, sup: 10e9, ath: 0.2478, atl: 0.01343, rank: 209 },
-   lift: ['About $963 million sits in its app, earning about $59 million a year in fees', 'Listed on Binance, Coinbase and OKX', 'Team rewards are tied to the coin reaching a total value of $1 billion to $10 billion'],
-   hold: ['At $1 its FDV would be $10 billion', 'About 229 million KMNO (3.7% of circulating supply) unlock on 30 Dec 2026, and KMNO unlocks every month', 'Coin holders get none of the fees today'],
-   cg: 'https://www.coingecko.com/en/coins/kamino' },
- { id: 'bubblemaps', sym: 'BMT', name: 'Bubblemaps', tag: 'Tool that maps who holds a coin and spots insider wallets (launched Mar 2025)', cap: 'max',
-   warn: 'The most speculative pick: a well used tool, but a very small market cap.',
-   snap: { p: 0.01368, circ: 785.63e6, sup: 1e9, ath: 0.3173, atl: 0.01087, rank: 1005 },
-   lift: ['Widely used to expose insider wallets in crypto investigations', 'About 79% of the max supply is already circulating, so unlocks are small', 'Max supply of only 1 billion BMT, so $1 means a $1 billion FDV'],
-   hold: ['Small market cap, about $11 million, so the price can swing hard', 'No big product update since May 2025'],
-   cg: 'https://www.coingecko.com/en/coins/bubblemaps' },
- { id: 'spark-2', sym: 'SPK', name: 'Spark', pin: 3, tag: 'Big lending and savings platform in the Sky family, the makers of the DAI dollar coin (launched Jun 2025)', cap: 'max',
-   warn: 'Real business with buybacks and burns, but only about a third of the max supply is circulating.',
-   snap: { p: 0.0130, circ: 3.586e9, sup: 10e9, ath: 0.1845, atl: 0.01032, rank: 394 },
-   lift: ['Billions of dollars are deposited with it, earning about $172 million a year in fees', 'Part of its revenue buys back SPK, and 203.8 million SPK were burned on 25 Dec 2026', 'Listed on Binance, Coinbase, OKX and Bybit'],
-   hold: ['Only about 36% of the max supply is circulating, and farming rewards and team unlocks keep adding more', 'At $1 its FDV would be $10 billion', 'Deposits fell about 42% in the month to mid December 2026'],
-   cg: 'https://www.coingecko.com/en/coins/spark' },
- { id: 'sign-global', sym: 'SIGN', name: 'Sign', pin: 10, tag: 'Digital ID and signing tools used by governments, backed by Sequoia and YZi Labs (launched Apr 2025)', cap: 'max',
-   warn: 'Strong backers and real customers, but a big unlock of backer and team coins lands on 15 Jan 2027.',
-   snap: { p: 0.00882, circ: 2.843e9, sup: 10e9, ath: 0.1311, atl: 0.00622, rank: 604 },
-   lift: ['The company says it earned about $15 million in 2024, and it spent $12 million buying back SIGN in Aug 2025', 'Building a national digital ID with Sierra Leone and Bhutan, and works with Thailand and Abu Dhabi', 'Backed by Sequoia and YZi Labs (formerly Binance Labs), and listed on Binance, Coinbase and Bybit'],
-   hold: ['About 667 million SIGN for backers and the team unlock on 15 Jan 2027, about 23% of circulating supply', 'Its revenue is reported by the company only, and no buyback has been confirmed in 2026', 'At $1 its FDV would be $10 billion'],
-   cg: 'https://www.coingecko.com/en/coins/sign' },
- { id: 'kgen', sym: 'KGEN', name: 'KGeN', pin: 11, tag: 'Verified human network that supplies people made data to AI labs, backed by Accel and Jump (launched Oct 2025)', cap: 'max',
-   warn: 'High risk: strong backers, but its big revenue claim does not show up on outside trackers.',
-   snap: { p: 0.06152, circ: 265.659e6, sup: 978e6, ath: 0.6499, atl: 0.05407, rank: 795 },
-   lift: ['About $50 million raised from Accel, Jump Crypto, Aptos and Polygon, with Prosus Ventures also named', 'The company says its yearly revenue reached $85.8 million in March 2026, and part of its AI lab income buys back KGEN', 'Max supply of 978 million KGEN after a 22 million burn in June 2026'],
-   hold: ['Outside trackers show almost no revenue since March 2026, and the revenue has not been checked by an independent auditor', 'Team and investor coins started unlocking in October 2026 and keep coming for 4 years', 'The price is close to its lowest ever, about 90% below its peak'],
-   cg: 'https://www.coingecko.com/en/coins/kgen' },
- { id: 'lista', sym: 'LISTA', name: 'Lista DAO', pin: 12, tag: 'BNB staking and lisUSD lending on BNB Chain, backed by Binance Labs (launched Jun 2024)', cap: 'max',
-   warn: 'High risk: real fees, but money held in it is down 67% from its peak and it has only one backer.',
-   snap: { p: 0.08132, circ: 430.044e6, sup: 8e8, ath: 0.8428, atl: 0.04363, rank: 465 },
-   lift: ['Earns real fees of about $13.7 million a year, shown on DefiLlama, and part of its BNB staking income buys back LISTA', 'Max supply cut from 1 billion to 800 million after about 200 million LISTA were burned in Aug 2025', 'Buybacks funded by protocol revenue were voted in on 2 Apr 2026 (LIP 024)'],
-   hold: ['Money held in it fell from $2.5 billion in Oct 2025 to about $840 million in Dec 2026', 'Only one known backer, Binance Labs ($10 million), and holders get only a small share of the fees', 'Hit by problems with outside coins it accepts as security in Oct 2025, Nov 2025 and Mar 2026 (most of the Mar 2026 loans were repaid)'],
-   cg: 'https://www.coingecko.com/en/coins/lista-dao' },
- { id: 'canton-network', sym: 'CC', name: 'Canton Coin', pin: 13, tag: 'Coin of the Canton Network, the blockchain big banks use for tokenised assets (launched Jul 2024)', cap: 'none',
+ { id: 'canton-network', sym: 'CC', name: 'Canton Coin', pin: 1, tag: 'Coin of the Canton Network, the blockchain big banks use for tokenised assets (launched Jul 2024)', cap: 'none',
    warn: 'Breaks this page\'s supply rule: no max supply (unlimited supply), and new CC are minted every day. On the list at MTG\'s request.',
    snap: { p: 0.07268, circ: 40.242e9, sup: 40.242e9, ath: 0.1942, atl: 0.059, rank: 28 },
    lift: ['Big finance is building on it: Goldman Sachs was approved to help run the network (8 Dec 2026), and India\'s clearing house CCIL chose Canton for settlement (10 Dec 2026)', 'Every network fee burns CC, so more usage means more burn', 'A Canton Coin ETF from REX-Osprey has a filing date of 8 Jan 2027, and Nasdaq listed CNTN holds CC'],
    hold: ['No max supply: about 40.2 billion CC today, with up to 10 billion CC a year minted as rewards until mid 2029', 'At $1 its market cap would be over $40 billion at today\'s supply', 'About 63% below its Feb 2026 peak of $0.19, and down about 20% in the month to 13 Dec 2026'],
    cg: 'https://www.coingecko.com/en/coins/canton-network', more: { href: '/canton-weekly/', t: 'Read MTG\'s Canton weekly report' } },
- { id: 'handlpay', alt: 'handl-pay', sym: 'HANDL', name: 'HandlPay', pin: 14, tag: 'Payments app that sends dollar coins to a WhatsApp number, email or social media name (TGE 2026)', cap: 'max',
-   warn: 'High risk: the smallest market cap on this list, about $1 million, so the price can swing hard.',
-   snap: { p: 0.00195, circ: 695.1e6, sup: 1e9, ath: 0.01164, atl: 0.0002929, rank: 2487 },
-   lift: ['Send dollar coins to a WhatsApp number, email or social media name, with no wallet address needed', 'HANDL pays the app\'s fees and unlocks premium features, and the app works with the Canton Network for private payments', 'Fixed max supply of 1 billion HANDL, about 70% already circulating, and HANDL is burned on app payments'],
-   hold: ['Tiny market cap, about $1 million, and about 38 million HANDL (about 5.5% of circulating supply) unlock on 25 Jan 2027', 'More than 80% below its June 2026 peak of about 1.2 cents', 'At $1 its FDV would be $1 billion, hundreds of times today\'s price'],
-   cg: 'https://www.coingecko.com/en/coins/handlpay' },
- { id: 'ethena', sym: 'ENA', name: 'Ethena', pin: 15, tag: 'Synthetic dollar USDe, which earns yield from crypto funding rates (TGE Apr 2024)', cap: 'max',
+ { id: 'midnight-3', sym: 'NIGHT', name: 'Midnight', pin: 2, tag: 'Privacy chain from the founder of Cardano (launched Dec 2025)', cap: 'max',
+   warn: 'Keep with care: insiders control most of the supply, and a big reserve starts paying out in 2027.',
+   snap: { p: 0.03846, circ: 16.607e9, sup: 24e9, ath: 0.1185, atl: 0.01524, rank: 84 },
+   lift: ['Main network live since March 2026, with Google and Vodafone among the computers running it', 'Built by the Cardano team, and listed on Binance, OKX and Kraken', 'Fixed max supply: all 24 billion NIGHT were minted at TGE, so no new NIGHT can be minted'],
+   hold: ['The Midnight Foundation and insiders control about 80% of the supply', 'A large reserve is expected to start paying out block rewards around January 2027', 'An outside bridge was hacked in July 2026 and 515 million NIGHT were taken (Midnight itself was not hit)'],
+   cg: 'https://www.coingecko.com/en/coins/midnight-3' },
+ { id: 'ethena', sym: 'ENA', name: 'Ethena', pin: 3, tag: 'Synthetic dollar USDe, which earns yield from crypto funding rates (TGE Apr 2024)', cap: 'max',
    warn: 'Breaks two of this page\'s rules: its TGE was on 2 Apr 2024, before the April 2024 halving, and the price is above 10 cents. On the list at MTG\'s request.',
    snap: { p: 0.129, circ: 13.594e9, sup: 15e9, ath: 1.52, atl: 0.07023, rank: 44 },
    lift: ['Runs USDe, a synthetic dollar with about $5 billion in circulation, one of the biggest dollar coins outside the classic stablecoins', 'Holders passed the fee switch vote in Sep 2026: Foundation revenue funds ENA buybacks once USDe supply averages $7.5 billion over 14 days', 'Fixed max supply of 15 billion ENA, about 91% already circulating, and listed on Binance, OKX, Bybit and Kraken'],
    hold: ['TGE 2 Apr 2024, before the April 2024 halving, so the 2028 halving will not be its first', 'USDe supply fell from about $15 billion at its 2025 peak to about $5 billion in Dec 2026, so the buybacks are not running yet', 'At $1 its FDV would be $15 billion, and it is more than 90% below its ATH of $1.52'],
    cg: 'https://www.coingecko.com/en/coins/ethena' },
- { id: 'space-and-time', sym: 'SXT', name: 'Space and Time', pin: 2, tag: 'Proven data and database answers, backed by Microsoft (launched May 2025)', cap: 'max',
+ { id: 'bubblemaps', sym: 'BMT', name: 'Bubblemaps', pin: 4, tag: 'Tool that maps who holds a coin and spots insider wallets (launched Mar 2025)', cap: 'max',
+   warn: 'The most speculative pick: a well used tool, but a very small market cap.',
+   snap: { p: 0.01368, circ: 785.63e6, sup: 1e9, ath: 0.3173, atl: 0.01087, rank: 1005 },
+   lift: ['Widely used to expose insider wallets in crypto investigations', 'About 79% of the max supply is already circulating, so unlocks are small', 'Max supply of only 1 billion BMT, so $1 means a $1 billion FDV'],
+   hold: ['Small market cap, about $11 million, so the price can swing hard', 'No big product update since May 2025'],
+   cg: 'https://www.coingecko.com/en/coins/bubblemaps' },
+ { id: 'falcon-finance-ff', sym: 'FF', name: 'Falcon Finance', pin: 5, tag: 'Synthetic dollar USDf, backed by crypto and tokenised assets (launched Sep 2025)', cap: 'max',
+   warn: 'Watch only for now: it hit an all time low this week, and 209 million FF unlock on 29 Dec.',
+   snap: { p: 0.0430, circ: 3.749e9, sup: 10e9, ath: 0.7708, atl: 0.03477, rank: 162 },
+   lift: ['Runs USDf, a dollar coin with about $1.5 billion in circulation', 'Already a top 200 coin, listed on Binance, Upbit, Bybit and Kraken', 'A fixed max supply of 10 billion FF, so no new FF can be minted'],
+   hold: ['About 209 million FF (5.6% of circulating supply) unlock on 29 Dec 2026, and FF unlocks every month', 'Fell about 54% in the week to 11 Dec 2026', 'Run by people from DWF Labs, and USDf briefly lost its dollar link in July 2025'],
+   cg: 'https://www.coingecko.com/en/coins/falcon-finance-ff' },
+ { id: 'spark-2', sym: 'SPK', name: 'Spark', pin: 6, tag: 'Big lending and savings platform in the Sky family, the makers of the DAI dollar coin (launched Jun 2025)', cap: 'max',
+   warn: 'Real business with buybacks and burns, but only about a third of the max supply is circulating.',
+   snap: { p: 0.0130, circ: 3.586e9, sup: 10e9, ath: 0.1845, atl: 0.01032, rank: 394 },
+   lift: ['Billions of dollars are deposited with it, earning about $172 million a year in fees', 'Part of its revenue buys back SPK, and 203.8 million SPK were burned on 25 Dec 2026', 'Listed on Binance, Coinbase, OKX and Bybit'],
+   hold: ['Only about 36% of the max supply is circulating, and farming rewards and team unlocks keep adding more', 'At $1 its FDV would be $10 billion', 'Deposits fell about 42% in the month to mid December 2026'],
+   cg: 'https://www.coingecko.com/en/coins/spark' },
+ { id: 'space-and-time', sym: 'SXT', name: 'Space and Time', pin: 7, tag: 'Proven data and database answers, backed by Microsoft (launched May 2025)', cap: 'max',
    warn: 'Little unlock pressure left, but it needs one of the biggest jumps on this list.',
    snap: { p: 0.007022, circ: 4.647e9, sup: 5e9, ath: 0.1621, atl: 0.005788, rank: 493 },
    lift: ['About 93% of the max supply is already circulating, so little unlock pressure is left', 'Launched a product for big companies in November 2026, with Maple Finance among the first users', 'Listed on Binance, Coinbase, Kraken and Upbit'],
    hold: ['It needs one of the biggest jumps on this list, well over 100 times', 'Companies can use its product without buying SXT'],
-   cg: 'https://www.coingecko.com/en/coins/space-and-time' }
+   cg: 'https://www.coingecko.com/en/coins/space-and-time' },
+ { id: 'sign-global', sym: 'SIGN', name: 'Sign', pin: 8, tag: 'Digital ID and signing tools used by governments, backed by Sequoia and YZi Labs (launched Apr 2025)', cap: 'max',
+   warn: 'Strong backers and real customers, but a big unlock of backer and team coins lands on 15 Jan 2027.',
+   snap: { p: 0.00882, circ: 2.843e9, sup: 10e9, ath: 0.1311, atl: 0.00622, rank: 604 },
+   lift: ['The company says it earned about $15 million in 2024, and it spent $12 million buying back SIGN in Aug 2025', 'Building a national digital ID with Sierra Leone and Bhutan, and works with Thailand and Abu Dhabi', 'Backed by Sequoia and YZi Labs (formerly Binance Labs), and listed on Binance, Coinbase and Bybit'],
+   hold: ['About 667 million SIGN for backers and the team unlock on 15 Jan 2027, about 23% of circulating supply', 'Its revenue is reported by the company only, and no buyback has been confirmed in 2026', 'At $1 its FDV would be $10 billion'],
+   cg: 'https://www.coingecko.com/en/coins/sign' },
+ { id: 'lista', sym: 'LISTA', name: 'Lista DAO', pin: 9, tag: 'BNB staking and lisUSD lending on BNB Chain, backed by Binance Labs (launched Jun 2024)', cap: 'max',
+   warn: 'High risk: real fees, but money held in it is down 67% from its peak and it has only one backer.',
+   snap: { p: 0.08132, circ: 430.044e6, sup: 8e8, ath: 0.8428, atl: 0.04363, rank: 465 },
+   lift: ['Earns real fees of about $13.7 million a year, shown on DefiLlama, and part of its BNB staking income buys back LISTA', 'Max supply cut from 1 billion to 800 million after about 200 million LISTA were burned in Aug 2025', 'Buybacks funded by protocol revenue were voted in on 2 Apr 2026 (LIP 024)'],
+   hold: ['Money held in it fell from $2.5 billion in Oct 2025 to about $840 million in Dec 2026', 'Only one known backer, Binance Labs ($10 million), and holders get only a small share of the fees', 'Hit by problems with outside coins it accepts as security in Oct 2025, Nov 2025 and Mar 2026 (most of the Mar 2026 loans were repaid)'],
+   cg: 'https://www.coingecko.com/en/coins/lista-dao' },
+ { id: 'walrus-2', sym: 'WAL', name: 'Walrus', pin: 10, tag: 'Data storage for AI, built by the makers of Sui (launched Mar 2025)', cap: 'max',
+   warn: 'Keep with care: WAL unlocks every month until 2033, and it earns very little in fees so far.',
+   snap: { p: 0.0195, circ: 2.724e9, sup: 5e9, ath: 0.7592, atl: 0.0172, rank: 357 },
+   lift: ['Built by Mysten Labs, the team that made the Sui blockchain', 'Raised $140 million from a16z, Standard Crypto, Franklin Templeton and others', 'Listed on Binance, Coinbase, Upbit and Kraken, with a hard limit of 5 billion WAL'],
+   hold: ['WAL unlocks every month: the community reserve vests until about Mar 2033', 'Fees were only about $112 thousand over the last year', 'It is 97% below its peak of $0.76'],
+   cg: 'https://www.coingecko.com/en/coins/walrus-2' },
+ { id: 'kamino', sym: 'KMNO', name: 'Kamino', pin: 11, tag: 'Lending and trading app on Solana (launched 30 Apr 2024, ten days after the halving)', cap: 'max',
+   warn: 'Strongest business here, but 10 billion coins make $1 a big ask.',
+   snap: { p: 0.01844, circ: 6.203e9, sup: 10e9, ath: 0.2478, atl: 0.01343, rank: 209 },
+   lift: ['About $963 million sits in its app, earning about $59 million a year in fees', 'Listed on Binance, Coinbase and OKX', 'Team rewards are tied to the coin reaching a total value of $1 billion to $10 billion'],
+   hold: ['At $1 its FDV would be $10 billion', 'About 229 million KMNO (3.7% of circulating supply) unlock on 30 Dec 2026, and KMNO unlocks every month', 'Coin holders get none of the fees today'],
+   cg: 'https://www.coingecko.com/en/coins/kamino' },
+ { id: 'kgen', sym: 'KGEN', name: 'KGeN', pin: 12, tag: 'Verified human network that supplies people made data to AI labs, backed by Accel and Jump (launched Oct 2025)', cap: 'max',
+   warn: 'High risk: strong backers, but its big revenue claim does not show up on outside trackers.',
+   snap: { p: 0.06152, circ: 265.659e6, sup: 978e6, ath: 0.6499, atl: 0.05407, rank: 795 },
+   lift: ['About $50 million raised from Accel, Jump Crypto, Aptos and Polygon, with Prosus Ventures also named', 'The company says its yearly revenue reached $85.8 million in March 2026, and part of its AI lab income buys back KGEN', 'Max supply of 978 million KGEN after a 22 million burn in June 2026'],
+   hold: ['Outside trackers show almost no revenue since March 2026, and the revenue has not been checked by an independent auditor', 'Team and investor coins started unlocking in October 2026 and keep coming for 4 years', 'The price is close to its lowest ever, about 90% below its peak'],
+   cg: 'https://www.coingecko.com/en/coins/kgen' },
+ { id: 'handlpay', alt: 'handl-pay', sym: 'HANDL', name: 'HandlPay', pin: 13, tag: 'Payments app that sends dollar coins to a WhatsApp number, email or social media name (TGE 2026)', cap: 'max',
+   warn: 'High risk: the smallest market cap on this list, about $1 million, so the price can swing hard.',
+   snap: { p: 0.00195, circ: 695.1e6, sup: 1e9, ath: 0.01164, atl: 0.0002929, rank: 2487 },
+   lift: ['Send dollar coins to a WhatsApp number, email or social media name, with no wallet address needed', 'HANDL pays the app\'s fees and unlocks premium features, and the app works with the Canton Network for private payments', 'Fixed max supply of 1 billion HANDL, about 70% already circulating, and HANDL is burned on app payments'],
+   hold: ['Tiny market cap, about $1 million, and about 38 million HANDL (about 5.5% of circulating supply) unlock on 25 Jan 2027', 'More than 80% below its June 2026 peak of about 1.2 cents', 'At $1 its FDV would be $1 billion, hundreds of times today\'s price'],
+   cg: 'https://www.coingecko.com/en/coins/handlpay' }
 ];
 const OUT = [
+ { id: 'ether-fi', sym: 'ETHFI', name: 'ether.fi', pin: 1, why: 'First here at MTG\'s choice: a real business with about $26 million revenue in the last 12 months (DefiLlama). Ruled out by this page\'s rules: TGE 18 Mar 2024, before the April 2024 halving, and the price is above 10 cents', snap: { p: 0.3465, sup: 1e9 } },
  { id: 'solv-protocol', sym: 'SOLV', name: 'Solv Protocol', why: 'Two security incidents in 2026, TVL down about 90%, and no buyback or fee share for holders', snap: { p: 0.0034, sup: 9.66e9 } },
  { id: 'renzo', sym: 'REZ', name: 'Renzo', why: 'TVL down about 98% from its peak, and buybacks stopped in March 2026', snap: { p: 0.0025, sup: 10e9 } },
  { id: 'treehouse', sym: 'TREE', name: 'Treehouse', why: 'TVL fell 94%, and its buyback was reported suspended in May 2026', snap: { p: 0.0215, sup: 1e9 } },
@@ -121,7 +123,8 @@ const REF = [
 ];
 // 24h volume in USD, CoinGecko, 25 Dec 2026: shown with its date only until the live figures load (MTG, 25 Dec 2026)
 const VOL_DAY = '25 Dec 2026';
-const VOLS = { 'midnight-3': 13072265, 'walrus-2': 1840559, 'falcon-finance-ff': 8014640, 'kamino': 3120592, 'bubblemaps': 32186180, 'spark-2': 5092473, 'sign-global': 3033635, 'kgen': 1120641, 'lista': 9402829, 'canton-network': 12474127, 'handlpay': 164085, 'space-and-time': 3606565, 'solv-protocol': 1807457, 'renzo': 3636691, 'treehouse': 2212749, 'magic-eden': 1953053, 'plume': 8670448, 'hyperlane': 824694, 'zerobase': 2242896, 'solayer': 9237288, 'plasma': 31099571, 'nillion': 9222257, 'lagrange': 1810446, 'starknet': 235065121, 'sei-network': 21736489, 'sonic-3': 16889704, 'zksync': 4603281, 'drift-protocol': 1715145, 'taiko': 2661504, 'babylon': 24118728, 'sahara-ai': 3779322, 'movement': 2073664, 'stable-2': 6981193, 'monad': 18469170, 'huma-finance': 2344080, 'aethir': 4750025, 'ethena': 307888268, 'edel': 298949, 'rain': 13264675, 'linea': 6226362, 'ripple': 2218235983, 'solana': 3010248779, 'bitcoin': 38419139615 };
+const VOLD = { 'ether-fi': '27 Dec 2026' }; // added after 25 Dec, so its fallback volume carries its own date
+const VOLS = { 'midnight-3': 13072265, 'walrus-2': 1840559, 'falcon-finance-ff': 8014640, 'kamino': 3120592, 'bubblemaps': 32186180, 'spark-2': 5092473, 'sign-global': 3033635, 'kgen': 1120641, 'lista': 9402829, 'canton-network': 12474127, 'handlpay': 164085, 'space-and-time': 3606565, 'solv-protocol': 1807457, 'renzo': 3636691, 'treehouse': 2212749, 'magic-eden': 1953053, 'plume': 8670448, 'hyperlane': 824694, 'zerobase': 2242896, 'solayer': 9237288, 'plasma': 31099571, 'nillion': 9222257, 'lagrange': 1810446, 'starknet': 235065121, 'sei-network': 21736489, 'sonic-3': 16889704, 'zksync': 4603281, 'drift-protocol': 1715145, 'taiko': 2661504, 'babylon': 24118728, 'sahara-ai': 3779322, 'movement': 2073664, 'stable-2': 6981193, 'monad': 18469170, 'huma-finance': 2344080, 'aethir': 4750025, 'ethena': 307888268, 'edel': 298949, 'rain': 13264675, 'linea': 6226362, 'ether-fi': 8927929, 'ripple': 2218235983, 'solana': 3010248779, 'bitcoin': 38419139615 };
 const DATES = [
  { d: '2026-12-18', sym: 'BMT', t: 'Bubblemaps unlock: about 10 million BMT', s: 'About 1.2% of circulating supply for early investors. Small, because most of the max supply is already circulating.' },
  { d: '2026-12-19', sym: 'CC', t: 'Canton upgrade: post-quantum signing goes live', s: 'Canton\'s main network adds signing that is built to resist future quantum computers. A network upgrade, not an unlock.' },
@@ -164,7 +167,7 @@ function money(usd) {
 function count(n) { if (n == null || !isFinite(n)) return 'not known'; return n >= 1e12 ? (n / 1e12).toFixed(2) + ' trillion' : n >= 999.5e6 ? (n / 1e9).toFixed(n >= 1e11 ? 0 : 1) + ' billion' : n >= 1e8 ? (n / 1e6).toFixed(0) + ' million' : (n / 1e6).toFixed(1) + ' million'; }
 // 24h trading volume. No figure or no trades is said in words, never shown as a guess or a bare zero
 function volume(c) {
- if (!c.live) return VOLS[c.id] ? `${money(VOLS[c.id])}<small class="mu ext-s">${VOL_DAY}</small>` : '<small class="mu">Not available right now</small>';
+ if (!c.live) return VOLS[c.id] ? `${money(VOLS[c.id])}<small class="mu ext-s">${VOLD[c.id] || VOL_DAY}</small>` : '<small class="mu">Not available right now</small>';
  if (typeof c.vol !== 'number') return '<small class="mu">Not shown on CoinGecko</small>';
  if (c.vol === 0 || Date.now() - Date.parse(c.volT) > 1296e5) return '<small class="mu">No recent trades</small>';
  return c.vol < 1 ? 'under ' + sign() + '1' : money(c.vol).replace(/^(\D\d{1,3})\.\d\d$/, '$1');
@@ -225,7 +228,7 @@ function offi(sym, small) { return window.MTGCoins ? MTGCoins.html(sym, small) :
 function daysTo(iso) { const t = new Date(iso + 'T00:00:00+02:00').getTime(); return Math.ceil((t - Date.now()) / 864e5); }
 
 function render() {
- const picks = PICKS.map(coin).sort((a, b) => ((a.pin || 9) - (b.pin || 9)) || (b.p - a.p)), outs = OUT.map(coin).sort((a, b) => b.p - a.p), refs = REF.map(coin);
+ const picks = PICKS.map(coin).sort((a, b) => ((a.pin || 9) - (b.pin || 9)) || (b.p - a.p)), outs = OUT.map(coin).sort((a, b) => ((a.pin || 99) - (b.pin || 99)) || (b.p - a.p)), refs = REF.map(coin);
  const btc = refs[2], xrp = refs[0], sol = refs[1];
  const g = S.glob;
  // KPIs
@@ -347,7 +350,7 @@ if ('IntersectionObserver' in window) {
  document.querySelectorAll('main > section').forEach((s) => io.observe(s));
 }
 
-fetch('/path-to-1/tokenomics.json?v=10', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
+fetch('/path-to-1/tokenomics.json?v=12', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
  if (j && j.coins) { j.coins.forEach((x) => { TOK[x.sym] = x; }); TOKD = j.updated || ''; render(); }
 }).catch(() => { /* page works without the tokenomics file */ });
 render();

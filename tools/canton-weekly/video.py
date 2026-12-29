@@ -19,7 +19,8 @@ voice and fades out with the video. Output: canton-weekly/<date>/video.mp4 + pos
 import json, os, re, subprocess, sys, tempfile
 
 ROOT = os.getcwd()
-CARD = os.path.join(ROOT, "assets", "tribe", "bellver-card-640.webp")
+# The gold Bellver card, name MTG TRIBE (MTG, 27 Dec 2026), for this video only; the pages keep assets/tribe/bellver-card-640.webp.
+CARD = os.path.join(ROOT, "tools", "canton-weekly", "assets", "card", "bellver-gold-card.webp")
 
 FPS = 25
 TAIL = 4.0  # seconds of closing music and the reaction shower after MTG's last word (MTG, 29 Nov 2026)

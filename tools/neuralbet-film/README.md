@@ -1,0 +1,42 @@
+# The 3D films of mtgtribe.com/neuralbet (27 Dec 2026)
+
+MTG: "design something that is just breathtaking ... that will stop the scroll and explain whatever topic needs to be explained ... almost impossible to misunderstand ... even use the 3D art effect, HD art effect, again, without
+touching my agent credits ... without necessarily making it longer than it is. It is 1 minute 17 seconds." And on the play button: "designed differently from the other videos ... I want that little distinction."
+
+Page 1, What Is Neural Bet?, is the first film. The other pages follow only when he says he likes it.
+
+- **What it is:** one connected 3D world (black water, two market towers, the robot in its phone, one person, a coin that parts into YES and NO), one camera that never stops, every move on the word it belongs to. Her voice alone, no sound
+  effects, no music. No HeyGen, no credits, no stock pictures: our own WebGL2 renderer, drawn with the Chromium that is already here.
+- **Honest pictures:** 48¢ + 49¢ lie in a tray that is one dollar wide, to scale; the 3¢ gap is as small as it really is, the fees fill it first, the gain is what is left. IT'S A LOAN is the biggest word of the film. No growing piles
+  of money, nothing that looks like a promised return. The prices carry EXAMPLE.
+- **Two shapes:** wide (16 to 9) and tall (4 to 5, phones), each with its own cameras and places (`wd(wide, tall)` in film.js), never one cropped out of the other. Her subtitles run on the lowest fifth of the wide picture and under the tall
+  one, so nothing important goes there.
+
+## The files
+
+| File | What it does |
+|---|---|
+| `gl.js` | the renderer: metal, glass, letters with real depth, water that mirrors, soft light, lens blur, glow |
+| `world.js` | the actors: robot, phone, tickets, towers, person, chair, Bitcoin, the YES and NO coin |
+| `what/film.js` | page 1: the 18 shots (`SH`), what happens when, `COVER` (the 6 second loop behind the play button) |
+| `render.js` | pictures: `node render.js what wide .4 test 8.6,33.4 OUT` for a look, `range` for the film |
+| `farm.sh` | every picture of the film: `bash farm.sh what 90.6 $W` (about 2 hours) |
+| `encode.py` | pictures and her voice become the films, the covers and `neuralbet/_build/voice/what.film.json` |
+
+## Change something
+
+1. Change `what/film.js`, look at a few seconds with `render.js ... test`, in both shapes.
+2. Delete the pictures of the seconds that changed (30 a second, `f00000.jpg` on), start `farm.sh` again: it only makes the missing ones.
+3. `python3 tools/neuralbet-film/encode.py what $W`, then `python3 tools/media/r2media.py sync` (the films play from media.mtgtribe.com and are never in git), then `python3 neuralbet/_build/build.py`, `python3 tools/neuralbet-film/sitemap.py` and `og.py what-is-neural-bet`.
+
+A new recording of her voice moves the words: the times in `what/film.js` follow `neuralbet/_build/voice/what.json` and are changed by hand.
+
+## The player and its play button
+
+`neuralbet/_build/src/film.js`, styles in `nb.css` ("a page's film"). The film is the clock; words, sound, pause and Full Screen are ours. The buttons leave the picture while it plays and come back when you move or tap; a phone turned on
+its side fills the screen. A slow connection or Data Saver gets the light film and a still cover; somebody who asked for less movement gets one still picture per line; a film that cannot be loaded leaves the cover, the voice and the words.
+
+**The explainers' play button (`.xpl`)** is a round glass jewel, teal to violet, with a turning ring and a small voice beside "Watch It Explained". Every explainer of this guide gets this one. Gold stays for the tutorial and app films.
+
+A page gets a film by its name in `FILMED` (build.py), its words in `voice/<page>.json` and its files in `voice/<page>.film.json`. `NB_LOCAL=1 python3 neuralbet/_build/build.py` plays the films from this folder, for local checks
+only: build without it before publishing.

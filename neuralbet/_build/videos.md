@@ -26,18 +26,18 @@ Never used on the site: the calls' advice about country limits, the names of hos
 ## The app walkthrough on the site (27 Dec 2026)
 
 Neural Bet's own film "NeuralBet App Walkthrough" (4:35, 9:16, sample data only), from MTG's Drive. MTG: "Add to the attached video where it will be useful,
-where it will help someone understand how to navigate the neural pet app, and publish." Whole on `/neuralbet/the-app/#watch` with 12 moments (`MOMENTS`), and one
-part at a time (`PARTS`, it closes itself where the part ends) on the money, deposits, split, results and terms pages. `/neuralbet/the-app/?t=66` opens it at 1:06.
+where it will help someone understand how to navigate the neural pet app, and publish." Whole on `/neuralbet/the-app/#watch` with 12 moments (`MOMENTS`), and since
+the facelift (27 Dec 2026) as a play button on the pages listed in `VIDS_ON`. `/neuralbet/the-app/?t=66` opens it at 1:06.
 To swap it: put the new MP4 and its light cut (480p, about 300 kbps) in `neuralbet/media/` (ignored by git), run `python3 tools/media/r2media.py sync`, put
-the first 8 characters of each MD5 in `VID`, check the times in `MOMENTS` and `PARTS`, run `cover.py <mp4>` and `build.py`. To take it off: remove `{tour()}` and
-the `part(...)` buttons in neural.py, `VOBJ` in build.py and the video entry in sitemap-home.xml, then delete the two files from the bucket.
+the first 8 characters of each MD5 in `VID`, check the times in `MOMENTS`, run `cover.py <mp4>`, put the first 6 characters of the new cover's MD5 in `pv`, run `build.py`. To take it off: remove `tour`
+from `ABOVE` and 'app' from `VIDS_ON` in neural.py, `VOBJ` in build.py and the video entry in sitemap-home.xml, then delete the two files from the bucket.
 
 ## The deposit and withdrawal tutorials (27 Dec 2026)
 
 MTG, on Neural Bet's own 3:58 tutorial: "I want you to create a proper, proper, step by step tutorial video based on this one. And make sure that my one is much better and much clearer. I
 don't like the accent of the presenter on this one. So, on my one, make sure that you use a clear voice, a male voice." His is `TUT` in neural.py (4:09, 9:16, his own V3 voice, our own drawings
-of the screens, example amounts; kit and words: `tools/neuralbet-tutorial/`). It plays on `/neuralbet/deposits-and-withdrawals/#tutorial` with 12 moments (`TUTM`); the company's own film stays
-beside it as a second, quiet button (`ORIG`). A new cut: put the files in `neuralbet/media/` (ignored by git), run `python3 tools/media/r2media.py sync`, then change `v` and `lv`.
+of the screens, example amounts; kit and words: `tools/neuralbet-tutorial/`). It plays on `/neuralbet/deposits-and-withdrawals/#tutorial` with 12 moments (`TUTM`); the company's own film
+came off the site on 27 Dec 2026 (MTG, the facelift). A new cut: put the files in `neuralbet/media/` (ignored by git), run `python3 tools/media/r2media.py sync`, then change `v` and `lv`.
 
 **After uploading a new film, wait a minute before opening its new address** (27 Dec 2026): the first check came seconds after the upload, Cloudflare still handed out the old file and kept it under the
 new address for 4 hours. The way out: a longer fingerprint in `TUT['v']` (10 characters instead of 8), so the address is new again.

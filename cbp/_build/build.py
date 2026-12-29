@@ -181,7 +181,7 @@ MY_STREAMS = [
          cta='Open The Parity Guide', url=HUB + '/parity/', ext=False, menu='Parity Arbitrage', sub='AI arbitrage, by invitation', icon='pulse'),
     dict(key='bellver', name='BellverCards', tag='The crypto cards that can pay your bills', img='bellver-card.webp', w=640, h=385, accent='gold',
          line='Spend your crypto like cash with your own card, and earn monthly rewards when the people you refer use theirs. MTG found it through an ad on ClickBaitPays.',
-         facts=['Spend crypto like cash', 'Monthly rewards from your referrals', 'Order from $99'],
+         facts=['Spend crypto like cash', 'Monthly rewards from your referrals', 'Cards from $99, Gold from $1,400'],
          cta='Open The BellverCards Guide', url='https://bellveraffiliates.com/', ext=True, menu='Bellver Cards', sub='Spend your crypto', icon='card'),
     dict(key='movemint', name='MoveMint', tag='Hold MINT, get stocks dropped in your wallet', img='movemint-tile.webp', w=640, h=382, accent='lime',
          line='Hold MINT on Solana and a share of every trade\'s fee lands in your own wallet as tokenized stocks from 20+ companies, plus gold, silver and cash. Nothing to claim, sell any time.',

@@ -39,7 +39,8 @@ def med(f):
         _MED[f] = MEDIA + f + ('' if LOCAL or not os.path.isfile(q) else '?v=' + hashlib.md5(open(q, 'rb').read()).hexdigest()[:8])
     return _MED[f]
 PUBLISHED = '2026-12-15'
-MODIFIED = '2026-12-29'
+MODIFIED = '2026-12-30'
+MODIFIED_SAY = '30 December 2026'                         # the line at the foot of MTG's page
 UPLOADED = '2026-12-15T09:00:00+02:00'
 PRIVACY = 'https://www.musathegiant.com/privacy-policy.html'
 MIN = '$1,000'                                             # MTG: "the minimum to get started with Parity is $1,000"
@@ -68,9 +69,22 @@ TIMING = [
  ('New Deposit, After 7 PM', 'Example: sent at 11 PM on Monday.',
   [('Mon', 'sent', 'Sent 11 PM'), ('Tue', 'post', 'Deposit Posted'), ('Wed', 'trade', 'Funds Trade'), ('Thu', 'res', 'Results Posted')]),
 ]
+TIMING_COPY = TIMING
+TIMING = [(TIMING[0][0], "Like a baker who keeps a little dough for tomorrow's bread: profits posted on Monday are added to what trades on Tuesday.", TIMING[0][2]), *TIMING[1:]]
 RISE = 'between $5,000 and $10,000'                        # in sentences: "expected to rise to between $5,000 and $10,000"
 RISE_PILL = '$5,000 To $10,000'                            # on the gold pills
 LOGIN = 'https://parity.club/account'                      # MTG, 15 Dec 2026: "so that those who already have accounts can login directly"
+
+# TWO VOICES (MTG, 30 Dec 2026: "it sounds like someone is telling Parity's story on my behalf because it says MTG says ... I want it to come directly
+# from me ... like I'm sitting next to the person, explaining it face to face ... don't touch my client's one ... CTA buttons, leave them as they are").
+# MTG's own pages speak as him (I, my, me), to one person, in plain words with everyday examples; the client copies keep the neutral words they had.
+# say(his words, the copies' words) picks one: MINE is True, and copykit.py switches it off, with the lists in COPY_WORDS, while it builds a copy.
+# Writing for him: no "MTG says", no fluff, no pressure, no income promise, facts of Parity's stay named as Parity's, buttons never change.
+MINE = True
+def say(mine, copies): return mine if MINE else copies
+# Said in two places (the plan's intro and "Do I have to recruit anyone?"), so it is written once. His own case, without numbers or amounts:
+# ask him before changing it.
+TEAM_SO_FAR = os.environ.get('PARITY_OWN_CASE') or 'I can tell you that from my own seat: mine works every day, whether anyone joins with my link or not.'   # PARITY_OWN_CASE: another wording for a private preview
 
 def ver(rel):
     p = os.path.join(REPO, rel.lstrip('/'))
@@ -576,10 +590,12 @@ def lead_video():
             '<i class="pl-deck" aria-hidden="true"><i></i></i></div></figure>')
 
 # ------------------------------------------------------------------ words
-TITLE = 'Parity Arbitrage: Join Parity Club With MTG ($1,000 To Start)'
-DESC = ('What is Parity Arbitrage (Parity Club)? AI built to spot price gaps between prediction markets like Polymarket and Kalshi. '
+TITLE = 'Parity Arbitrage Explained By A Member Who Put In $1,000'
+DESC = ("I joined Parity Club with my own $1,000 and filmed it. Here's what Parity Arbitrage is, how it works, the terms and every step, in plain words.")
+TITLE_COPY = 'Parity Arbitrage: Join Parity Club With MTG ($1,000 To Start)'          # the copies': copykit puts their name in it
+DESC_COPY = ('What is Parity Arbitrage (Parity Club)? AI built to spot price gaps between prediction markets like Polymarket and Kalshi. '
         'Not crypto trading. $1,000 to start.')
-assert len(DESC) <= 160, len(DESC)                         # search shows about 160 characters (21 Dec 2026 audit)
+assert max(len(DESC), len(DESC_COPY)) <= 160 and len(TITLE) <= 60, (len(DESC), len(TITLE))                         # search shows about 160 characters (21 Dec 2026 audit)
 # Search and AI search (MTG, 15 Dec 2026: "make sure it's optimised for search engines discovery plus AI search results ... Don't change
 # anything on the front end"): the phrases people type about Parity. Head tags and structured data only; the page itself stays as approved.
 KEYWORDS = ['Parity Arbitrage', 'when does Parity Arbitrage start trading', 'how to start with Parity Arbitrage', 'Parity Club', 'parity.club', 'what is Parity Arbitrage', 'how does Parity Arbitrage work', 'how does arbitrage work', 'how does prediction market arbitrage work', 'how to join Parity Arbitrage',
@@ -588,10 +604,11 @@ KEYWORDS = ['Parity Arbitrage', 'when does Parity Arbitrage start trading', 'how
             'prediction market arbitrage vs crypto trading', 'is Parity gambling', 'arbitrage vs gambling', 'Parity Arbitrage $10,000', 'Parity Arbitrage compensation plan', 'Parity commission eligibility', 'Parity deposit posting time', 'Parity trading cycle', 'Parity 7 PM cutoff', 'Parity Panama time', 'when do Parity results post', 'Parity automatic compounding', 'Parity minimum trading balance', 'Parity referral commission requirements', 'Parity comp plan', 'Parity referral bonus', 'Parity Arbitrage 2FA', 'Parity Arbitrage login', 'what is a prediction market', 'prediction markets explained', 'parity.club account', 'Parity Arbitrage $5,000', 'Parity Panama Leaders Summit', 'prediction market arbitrage', 'Polymarket Kalshi arbitrage',
             'AI arbitrage platform', 'cross-platform arbitrage', 'JD Osorio', 'Eduardo Castillo', 'who is behind Parity Arbitrage', 'Parity Arbitrage founder', 'Parity Arbitrage CEO', 'Parity Arbitrage founder and CEO', 'Parity Arbitrage owner', 'who owns Parity Arbitrage', 'JD Osorio Parity Arbitrage', 'Parity Club founder', 'Parity Arbitrage CTO',
             'prediction market growth 2026', 'prediction market volume', 'is Parity Arbitrage legit', 'Parity Arbitrage review', 'Parity Arbitrage legit or not',
-            'do I have to recruit Parity', 'how to buy USDT for Parity', 'how to build a Parity Arbitrage team', 'how to invite people to Parity Arbitrage', 'MTG']
+            'do I have to recruit Parity', 'how to buy USDT for Parity', 'what is Polymarket', 'what is Kalshi', 'Polymarket vs Kalshi', 'is Parity a crypto coin', 'Parity Arbitrage explained', 'Parity Arbitrage member review', 'how to build a Parity Arbitrage team', 'how to invite people to Parity Arbitrage', 'MTG']
 # the link preview's words (MTG, 22 Dec 2026: the "Watches The Gap" version; tools/parity/covers.py OG draws its picture)
 OG_T = 'Everyone Watches The Game. Parity Watches The Gap.'
-OG_D = 'AI that spots price gaps between prediction markets. Not crypto trading. $1,000 to start, by invitation. See how it works in 2 minutes.'
+OG_D = "I joined with my own $1,000 and filmed it. What Parity Arbitrage is, how it works and every step, in plain words. By invitation."
+OG_D_COPY = 'AI that spots price gaps between prediction markets. Not crypto trading. $1,000 to start, by invitation. See how it works in 2 minutes.'
 
 # The sample prices on the tape come from the ticker in Parity's own video (labelled as samples on the page)
 TAPE = [('S&amp;P 500 &gt; 7,400', '47&cent;', 'up', '0.8'), ('NBA FINALS · GAME 7', '71&cent;', 'up', '3.1'), ('CPI &ge; 3.0% · JAN', '38&cent;', 'dn', '1.4'),
@@ -608,6 +625,14 @@ TERMS = [('gift', 'Joining Fee', 'Free', 'No monthly fee either. Creating your a
          ('clock', 'Withdrawals', f'From {WD_MIN}', 'In every withdrawal category. Processed in up to 48 hours, with a 1% fee.', 'new'),
          ('hourglass', 'Hold Period', '90 Days', 'From each deposit. Taking trading funds out early costs an extra 5% (6% in total); after 90 days, no early charge.'),
          ('coins', 'Commissions', 'Any Time', f'No 90-day rule. The {WD_MIN} minimum withdrawal applies.')]
+TERMS_COPY = TERMS
+TERMS = [('gift', 'Joining Fee', 'Free', "Creating your account costs nothing, and there's no monthly fee."),
+         ('wallet', 'Deposit In', 'USDT Or USDC', 'Two digital dollars. Send them on ERC20 or BEP20 (two networks, like two roads to the same town), with no deposit fee.'),
+         ('trend', 'First Deposit', MIN, f"That's the minimum for now, and it's what I started with. It's expected to rise to {RISE}."),
+         ('plus', 'Adding More', f'From {ADD_MIN}', 'Once your account is funded.', 'new'),
+         ('clock', 'Withdrawals', f'From {WD_MIN}', 'In every withdrawal category. Processed in up to 48 hours, with a 1% fee.', 'new'),
+         ('hourglass', 'Hold Period', '90 Days', 'Counted from each deposit. You can take trading funds out earlier, but it costs an extra 5% (6% in total). After 90 days, that extra charge is gone.'),
+         ('coins', 'Commissions', 'Any Time', f'If you share Parity and earn them, there is no 90-day wait. The {WD_MIN} minimum withdrawal applies.')]
 # crypto trading against prediction market arbitrage, the topics of Quick Answers and the doors: sections.py
 
 # The compensation plan (MTG, 15 Dec 2026: "a small, compelling Compensation Plan section for those who are interested in building, which is
@@ -638,7 +663,7 @@ STORY = [('Mar 2026', 'Development Begins', 'JD Osorio starts building Parity.')
 FOUNDER = ("JD Osorio is the founder, owner and CEO of Parity Arbitrage: a mechanical engineer and technology entrepreneur who, Parity says, worked with Binance "
            "as a technology contractor. Eduardo Castillo is co-founder and CTO.")
 
-FAQ = [
+FAQ_COPY = [                                                # the copies' answers; MTG's own are FAQ, further down
  ('What is Parity Arbitrage?',
   "An AI-powered platform built to find and act on price gaps between prediction markets, where the same event can be priced differently "
   "from one platform to the next. Parity was founded by JD Osorio (CEO) and Eduardo Castillo (CTO). Its official website is parity.club."),
@@ -712,7 +737,7 @@ FAQ = [
 # then every answer in the order a buyer asks: what it is, the cost, is it legit, can a beginner do it, must I recruit, joining and money, then
 # the how-it-works answers. Calm facts only (no critic links, no warnings: MTG, 11 Dec 2026), each one Parity's or MTG's own. The FAQPage
 # structured data follows this list.
-FAQ += [
+FAQ_COPY += [
  ('Is Parity Arbitrage legit?',
   "Here are the facts. Parity names the people behind it: JD Osorio, founder and CEO (his photo is on this page), and Eduardo Castillo, "
   "co-founder and CTO. Parity says the team traded its own capital first, from August 2026, before it opened the platform to members in October "
@@ -735,13 +760,102 @@ FAQ_ORDER = ['What is Parity Arbitrage?', 'How much do I need to start?', 'Is Pa
              'How do I submit my proof of payment?', 'When will my deposit show, and when does it start trading?',
              'How is my account protected?', 'Are returns guaranteed?', 'When does Parity launch?',
              'I already have an account. Where do I log in?', 'Can I talk to someone first?']
-assert sorted(FAQ_ORDER) == sorted(q for q, _ in FAQ), 'every question in FAQ_ORDER once'
-FAQ.sort(key=lambda qa: FAQ_ORDER.index(qa[0]))
+assert sorted(FAQ_ORDER) == sorted(q for q, _ in FAQ_COPY), 'every question in FAQ_ORDER once'
+FAQ_COPY.sort(key=lambda qa: FAQ_ORDER.index(qa[0]))
+
+# ------------------------------------------------------------------ the answers in MTG's own words (30 Dec 2026), in the order a buyer asks. His page only: the copies
+# answer with FAQ_COPY. Every fact is the same in both: change a fact in both. The FAQPage search data follows the list the page shows.
+# The first sentence of each is the whole answer, so that a search or an AI assistant can quote it on its own.
+_c = dict(FAQ_COPY)
+FAQ = [
+ ('What is Parity Arbitrage?',
+  "Parity Arbitrage, also called Parity or Parity Club, is an AI-powered platform built to find and act on price gaps between prediction markets, where the "
+  "same question can have two different prices on two platforms. In plain words: it looks for the same thing at two prices, and acts on the difference. It "
+  "was founded by JD Osorio (CEO) and Eduardo Castillo (CTO), and its official website is parity.club. I'm a member, so this page is my own explanation of it."),
+ ('How much do I need to start?',
+  f"{MIN} today, and that's what I started with. {ELIG} is also the trading balance Parity asks you to keep in your own account if you want to earn "
+  f"commissions. Parity's materials say the minimum is expected to rise to {RISE}, with no date yet. Once your account is funded, you can add more from {ADD_MIN}."),
+ ('Is Parity Arbitrage legit?',
+  "It's the right question to ask, so here is what I can show you. Parity names the people behind it: JD Osorio, founder and CEO (his photo is on this page), "
+  "and Eduardo Castillo, co-founder and CTO. Parity says the team traded its own money first, from August 2026, before it opened the platform to members in "
+  "October 2026, and that no commissions are paid from member deposits. Withdrawals are protected by 2FA and, under Parity's terms, processed in up to 48 "
+  "hours. Parity plans to register the company in Panama. And I put in my own $1,000 and filmed it, from Binance to my credited balance: that video is "
+  "on this page. Still have questions? I'm one WhatsApp message away."),
+ ("I've never bought crypto. Can I still join?",
+  "Yes. Parity takes USDT or USDC. Think of them as digital dollars: 1 USDT is worth about $1. You can get them on an exchange such as Binance. From there, "
+  "my own deposit video takes you by the hand: which network to choose, why I sent $1,001, where to find the transaction hash, and how to submit the proof "
+  "of payment. Stuck on a step? I'm one WhatsApp message away."),
+ ('Do I have to recruit anyone?',
+  f"No. Inviting people is optional, and your own account doesn't need a team. {TEAM_SO_FAR} If you do choose to share Parity, the 3-level plan pays "
+  f"referral bonuses daily, and you need a {ELIG} trading balance in your own account to earn them."),
+ ('How do I join Parity?',
+  "You can only join Parity by personal invitation, and my link is yours. Tap Join Parity Now: Parity's sign-up page opens in a new tab, with me as your "
+  f"inviter. Creating your account is free (no joining fee, no monthly fee). Then turn on 2FA, tap Funds in your dashboard, make your deposit ({MIN} to "
+  "start), and submit your proof of payment."),
+ ('How do deposits and withdrawals work?',
+  "You deposit in USDT or USDC, on ERC20 or BEP20, under Funds in your dashboard, and there is no deposit fee. Then you submit your proof of payment on the "
+  f"same page: fill in Amount sent / to send and your Transaction hash, and tap Submit payment for verification. Your first deposit is {MIN} or more; after "
+  f"that you can add from {ADD_MIN}. Withdrawals start at {WD_MIN}, in every withdrawal category, take up to 48 hours, and cost 1%. Each deposit has a 90-day "
+  "hold: if you take trading funds out earlier, it costs an extra 5% (6% in total), and after 90 days that extra charge is gone. "
+  f"Commissions can be withdrawn any time, from {WD_MIN}."),
+ ('How does prediction market arbitrage work?',
+  "You buy both answers to the same question, on two platforms, when together they cost less than the $1.00 the right answer pays. In Parity's own example, "
+  "YES costs 41 cents on one platform and NO costs 55 cents on another: 96 cents together. However the event ends, one of the two is right and pays $1.00. "
+  "The 4 cents in between, before costs, are the gap. Before it acts, Parity's AI is built to check the trading costs, the liquidity (can both sides "
+  "really be bought at that price?) and the settlement rules (will both platforms decide the answer in the same way?). It's an example of the idea, not a "
+  "promise of results."),
+ ('What is a prediction market?',
+  "It's a place where people buy and sell YES or NO on real questions about the future: elections, sports, the economy, the weather. Each side costs between "
+  "$0 and $1.00, and the right answer pays $1.00. The price is the crowd's best guess: YES at 70 cents means the crowd sees about a 70% chance. And because "
+  "every platform has its own crowd, the same question can have a different price somewhere else. That difference is the gap Parity is built to find."),
+ ('What are Polymarket and Kalshi?',
+  "They are two of the biggest prediction markets today. Kalshi is regulated in the United States, and Polymarket is built on a blockchain. On both, people "
+  "buy YES or NO on the same kind of questions, but each platform sets its own prices, like two shops on the same street. "
+  "Comparing those prices, around the clock, is the job Parity's technology is built for."),
+ ('Is Parity crypto trading?',
+  "No, and it isn't a new coin either. Crypto trading bets on a coin going up or down. Parity doesn't try to predict anything: it looks for moments when two "
+  "prediction market platforms price the same outcome differently, then checks the costs and the rules on both sides before it acts. "
+  "You fund your account with digital dollars (USDT or USDC), and I think that's why people mix the two up."),
+ ('Is Parity gambling?', _c['Is Parity gambling?']),
+ ('Who is the founder and CEO of Parity Arbitrage?', _c['Who is the founder and CEO of Parity Arbitrage?']),
+ ('How big are prediction markets?', _c['How big are prediction markets?']),
+ ('What are the minimum deposit and withdrawal amounts?', _c['What are the minimum deposit and withdrawal amounts?']),
+ ('Do I earn commissions just by sharing my link?',
+  f"Not on its own. To earn from your personal referral link, Parity asks you to keep a trading balance of at least {ELIG} in your own account. Registering "
+  f"and sharing your link isn't enough by itself. If you've registered but haven't funded yet, or you're below {ELIG}, go to Funds, the Deposit section of "
+  "your dashboard, when you're ready. Commission eligibility is subject to the club's terms and conditions."),
+ ('Do you earn something if I join?',
+  "Yes, I can, and I'd like you to hear it from me. If you join with my link and your account earns, Parity's plan pays me a referral bonus, worked out on "
+  "your account's daily income, never on your deposit. The whole plan is on this page. And it's one more reason to take your time: I'd "
+  "rather have you understand Parity first, and join only if it makes sense to you."),
+ ('How do I submit my proof of payment?', PROOF_TEXT),
+ ('When will my deposit show, and when does it start trading?',
+  "Send your deposit before 7 PM Panama time and it's generally posted to your dashboard the same day; after 7 PM, typically the next day. Posting can take "
+  "up to 24 hours, though it's usually much sooner. Your funds start trading the day after they are posted, and the results, with any resulting profits "
+  "available to withdraw, are reported the day after that. Example: a deposit sent at 11 PM on Monday is typically posted on Tuesday, trades on Wednesday, "
+  "and its results are reported on Thursday. Trading cycles run from 12:01 AM to 11:59 PM each day, Panama time (UTC-5)."),
+ ('How is my account protected?',
+  "With two-factor authentication (2FA), using the Google Authenticator app. It's required for withdrawals and recommended for logging in. Think of it as a "
+  "second lock on your door: even if someone learns your password, they still need the code from your phone. Keep your 8 backup codes somewhere safe. My "
+  "step-by-step video shows every tap."),
+ ('Are returns guaranteed?',
+  "No. Parity says it plainly, and so do I: trading and arbitrage carry risk, results change from day to day, and returns are not guaranteed. Only use money "
+  "you can comfortably set aside, and ask me anything before you start."),
+ ('When does Parity launch?', _c['When does Parity launch?']),
+ ('I already have an account. Where do I log in?', _c['I already have an account. Where do I log in?']),
+ ('Can I talk to someone first?',
+  "Yes, please do. Send me a message on WhatsApp, and I'll walk you through it, step by step."),
+]
+assert set(_c) <= {q for q, _ in FAQ}, 'a question of the copies is missing on his page: ' + repr(set(_c) - {q for q, _ in FAQ})
+
+# what a copy is built with instead of MTG's own words (copykit.copies_videos puts these in for the time of the build)
+COPY_WORDS = {'TITLE': TITLE_COPY, 'DESC': DESC_COPY, 'OG_D': OG_D_COPY, 'TIMING': TIMING_COPY, 'TERMS': TERMS_COPY, 'FAQ': FAQ_COPY}
 
 def page(readable=False):
-    css = open(os.path.join(HERE, 'parity.css')).read() + open(os.path.join(HERE, 'sections.css')).read()
+    css = open(os.path.join(HERE, 'parity.css')).read() + open(os.path.join(HERE, 'sections.css')).read() + (open(os.path.join(HERE, 'mine.css')).read() if MINE else '')
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S); css = re.sub(r'\s*\n\s*', '', css)
     js = open(os.path.join(HERE, 'parity.js')).read()
+    if MINE: assert "['top', 'how'" in js; js = js.replace("['top', 'how'", "['top', 'hello', 'how'")          # his welcome, for the arrow keys
     sky = open(os.path.join(HERE, 'sky.js')).read()
     if not readable: js, sky = minjs(js), minjs(sky)
     R = f'href="{REF}" target="_blank" rel="sponsored noopener"'                   # MTG, 15 Dec 2026: Join and Log In always open in a new tab
@@ -771,7 +885,7 @@ def page(readable=False):
     game_card = (f''' <div class="game rv" id="game">
   <h3 class="gk"><span class="clk" aria-hidden="true">0.0</span>Everybody Sees The Game. Not Everybody Sees The Market.</h3>
   <div class="gv">{game_video()}</div>
-  <p class="gl">One shot, two prices: see why Parity looks at the gap between the prices, not at the outcome of the game.</p>
+  <p class="gl">{say("I love this one. One basketball shot, two prices: while everyone watches the ball, Parity watches the gap. (The grown-up word for a gap like that is an inefficiency.)", "One shot, two prices: see why Parity looks at the gap between the prices, not at the outcome of the game.")}</p>
   <p class="gq">Let the fans predict the outcome. Let the AI find the inefficiencies.</p>
  </div>
 ''' if GAME_CARD else '')
@@ -821,7 +935,7 @@ def page(readable=False):
   <div class="tiles">
    <p class="tile tl-min"><span class="ti">{ic('wallet')}</span><span class="tk2">Minimum To Start</span><b>{MIN}</b></p>
    <p class="tile tl-rise"><span class="ti">{ic('trend')}</span><span class="tk2">Expected To Rise</span><b>{RISE_PILL}</b></p>
-   <p class="tile tl-free"><span class="ti">{ic('check')}</span><span class="tk2">Free Account</span><b>MTG Helps You</b></p>
+   <p class="tile tl-free"><span class="ti">{ic('check')}</span><span class="tk2">Free Account</span><b>{say("I'll Help You", 'MTG Helps You')}</b></p>
   </div>
   <a class="alt" {W}>{wav(44)}<span>Questions? Chat With MTG</span></a>
  </div>
@@ -832,7 +946,7 @@ def page(readable=False):
 {SEC.build(sys.modules[__name__], X)}
 </main>
 
-<footer class="foot"><nav class="vids" aria-label="Parity Arbitrage videos"><p>Parity Arbitrage Videos</p>{vlinks}<a class="all" href="/parity/videos/">All Videos</a><a class="all" href="/parity/downloads/">Downloads</a><a class="all" href="/parity/app/">The App</a></nav><p>MTG's own page as an independent Parity member, not Parity's official website (parity.club). Invited by someone else? Please use their link. Trading and arbitrage involve risk, including loss of capital, and returns are not guaranteed. <a href="{PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p><p class="mtg">MTG 👑 | Your Digital Architect</p></footer>
+<footer class="foot"><nav class="vids" aria-label="Parity Arbitrage videos"><p>Parity Arbitrage Videos</p>{vlinks}<a class="all" href="/parity/videos/">All Videos</a><a class="all" href="/parity/downloads/">Downloads</a><a class="all" href="/parity/app/">The App</a></nav><p>{say('This is my own page as an independent', "MTG's own page as an independent")} Parity member, not Parity's official website (parity.club). Invited by someone else? Please use their link. Trading and arbitrage involve risk, including loss of capital, and returns are not guaranteed. <a href="{PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p>{say(f'<p class="upd">Last updated: {MODIFIED_SAY}</p>', '')}<p class="mtg">MTG 👑 | Your Digital Architect</p></footer>
 
 <div class="sheet player" id="player" role="dialog" aria-modal="true" aria-label="Video player" hidden><div class="sheet-in"><div class="pl pl-h" id="pl-pop"><div class="pl-dev">{bar('', '')}<div class="pl-scr"></div></div><i class="pl-deck" aria-hidden="true"><i></i></i></div></div></div>
 <script>window.MTGV={json.dumps(mtgv, separators=(',', ':'))};{SLOW_JS}</script>
@@ -911,7 +1025,7 @@ def jsonld():
              'url': SITE + '/parity/videos/' + WATCH_SLUG[k] + '/', 'author': mtg if v.get('by') == 'mtg' else parity, 'publisher': tribe,
              **({'hasPart': clips(k, v)} if v['moments'] and k == 'explainer' else {})} for k, v in VIDEOS.items()]
     wiki = lambda t: 'https://en.wikipedia.org/wiki/' + t
-    steps = [('Tap Join Parity Now', "Parity joins by personal invitation. MTG's link is your invitation: create your Parity account in a few minutes."),
+    steps = [('Tap Join Parity Now', "You can only join Parity by personal invitation, and MTG's link is your invitation: create your free Parity account in a few minutes, and fund it when you're ready."),
              ('Turn On 2FA', 'Two-factor authentication protects your withdrawals. It takes a minute with Google Authenticator; MTG\'s step-by-step video shows every tap.'),
              (f'Add Funds: {MIN} To Start', f'In your Parity dashboard, tap Funds and deposit USDT or USDC (ERC20 or BEP20, no deposit fee). Then submit your proof of payment. {PROOF_TEXT} {MIN} is the minimum to get started today, and keeping a {ELIG} trading balance in your own account is what qualifies you for commissions from your referral link. The minimum is expected to rise to {RISE}. Once funded, additional deposits start at {ADD_MIN}.')]
     g = [
@@ -919,7 +1033,7 @@ def jsonld():
       'description': DESC, 'keywords': ', '.join(KEYWORDS), 'inLanguage': 'en', 'isPartOf': {'@id': SITE + '/#website'},
       'breadcrumb': {'@id': URL + '#breadcrumb'}, 'primaryImageOfPage': img, 'datePublished': PUBLISHED, 'dateModified': MODIFIED, 'lastReviewed': MODIFIED,
       'author': mtg, 'publisher': tribe,
-      'abstract': ("Parity Arbitrage (Parity Club, parity.club) is not crypto trading: it is an AI-powered platform built to find and act on price gaps between prediction markets "
+      'abstract': ("MTG, an independent Parity member who funded his own account with $1,000 and filmed the deposit, explains Parity Arbitrage in plain words. Parity Arbitrage (Parity Club, parity.club) is not crypto trading: it is an AI-powered platform built to find and act on price gaps between prediction markets "
                    "such as Polymarket and Kalshi, where the same event can be priced differently on different platforms. Parity's example: YES at 41 cents "
                    "on one platform and NO at 55 cents on another cost 96 cents together for a contract that pays $1.00, a 4 cent gap before costs. Every "
                    f"opportunity is checked for trading costs, liquidity, settlement rules and execution risk. The minimum to start is {MIN}, expected to rise to {RISE}. "
@@ -953,7 +1067,11 @@ def jsonld():
      {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'MTG TRIBE', 'publisher': tribe},
      {'@type': 'BreadcrumbList', '@id': URL + '#breadcrumb', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'MTG TRIBE', 'item': SITE + '/'},
                                                                               {'@type': 'ListItem', 'position': 2, 'name': 'Parity Arbitrage', 'item': URL}]}] + vids
-    g += [{'@type': 'Person', '@id': SITE + '/altruva/#mtg', 'name': 'MTG', 'alternateName': ['MusaTheGiant', 'Musa the Giant'],
+    if MINE:                                             # the page's five words, for the search and AI assistants that quote definitions
+        from sections import WORDS
+        g += [{'@type': 'DefinedTermSet', '@id': URL + '#words', 'name': 'Prediction market arbitrage in plain English', 'url': URL + '#how',
+               'hasDefinedTerm': [{'@type': 'DefinedTerm', 'name': w, 'description': t} for _, w, t in WORDS]}]
+    g += [{'@type': 'Person', '@id': SITE + '/altruva/#mtg', 'name': 'MTG', 'description': 'An independent Parity Arbitrage member who funded his own account with $1,000 and filmed the deposit.', 'alternateName': ['MusaTheGiant', 'Musa the Giant'],
            'jobTitle': 'Your Digital Architect', 'url': 'https://www.musathegiant.com', 'image': SITE + '/assets/tribe/mtg-photo-720.jpg?v=2',
            'sameAs': ['https://www.musathegiant.com', 'https://www.tiktok.com/@musathegiant', 'https://www.youtube.com/@mtgtribe', 'https://www.facebook.com/mtgtribe']},
           {'@type': 'Organization', '@id': SITE + '/#tribe', 'name': 'MTG TRIBE', 'url': SITE + '/',

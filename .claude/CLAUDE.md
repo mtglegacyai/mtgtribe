@@ -687,6 +687,13 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   **Never "what do you think?" or "tell me what you think" in any message, video or page: always "What did you like best?"** (MTG, 29 Dec 2026, from Eric Worre: "it kind of forces them to tell
   you what they liked best"; he also asked us to use the best of that teaching in his marketing, team building and coaching). The lines and what was left out: the skill library's
   `references/inviting-and-team.md`; read it before any prospect message, follow up or coaching piece.
+- **His Parity website speaks as MTG himself (MTG, 30 Dec 2026: "I'm the one who is telling the story ... from my own experience, from my own research"; written the same day as a private preview, not live until he says so):**
+  first person on every page, as if sitting beside one person ("a 10 year old, a 90 year old, they must both be able to say, okay, now I get it"): a warm heading and a short description on every section, plain words, one everyday
+  picture per idea, the same pictures as the videos, never pushy; the team part is always optional. Button words stay as they are (the videos say them). The transcripts are never touched.
+  **Two voices in one build:** the client copies keep the neutral words. In `build.py`: `MINE`, `say(his, theirs)`, and `COPY_WORDS` (`TITLE`, `DESC`, `OG_D`, `TIMING`, `TERMS`, `FAQ`, each with a `*_COPY` twin); copykit switches `MINE`
+  off for the copies. `LINES_MINE`, `SHORT_MINE` in dash.py; `LINE_MINE`, `ASK_MINE` in board.py; `own` in team.py; styles only his pages need are in `mine.css`. A new sentence with "I" or "my" goes through `say()`; a changed fact goes into both.
+  `TEAM_SO_FAR` (build.py) is his own case about teams: ask him before changing it, and keep numbers out of it. New on his page: the welcome `#hello`, "Five Words, In Plain English" (`WORDS` in sections.py), the FAQ "What are Polymarket and Kalshi?"
+  and "Do you earn something if I join?".
 - **Ten is written 10 on every Parity page (MTG, 29 Dec 2026: "Make ten a number like this 'My 10 Names' across the parity website pages where it appears on titles, descriptions, etc"):**
   titles, descriptions, buttons, key moments, covers and link previews ("Build Your Team Of 10", "Find Your 10", "One voice teaches 10"). Only page addresses (build-your-team-of-ten) and the
   word for word transcripts keep the word. New headlines in videos: 10 too.

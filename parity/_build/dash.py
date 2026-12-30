@@ -37,6 +37,16 @@ SHORT = {
  'proof': 'So Parity can verify and credit your deposit',
 }
 
+# his own words where they differ (MTG, 30 Dec 2026: his pages speak as him); the client copies' app parts keep SECTIONS' and SHORT's
+LINES_MINE = {'explainers': "These explain Parity, one idea at a time. Watch them in order, or pick the one that answers your question.",
+              'tutorials': "Already joined? Follow along on your own phone, one tap at a time. I'll talk you through every step."}
+SHORT_MINE = {'deposit': 'My own $1,000, every tap shown', 'lead': 'My seven steps, and one small seed'}
+
+
+def line(B, s): return B.say(LINES_MINE[s['id']], s['line'])
+def short(B, k): return B.say(SHORT_MINE.get(k, SHORT[k]), SHORT[k])
+
+
 CSS = """
 body{padding-bottom:calc(var(--foot) + env(safe-area-inset-bottom,0px) + 26px)}
 .wv.vb{padding-top:14px}
@@ -222,14 +232,14 @@ def build(B, W, H):
                            f'aria-label="{esc("Play " + what)}"><span class="pbtn">{ic("pf")}</span></button>')
                 items.append(f'<li class="vf" data-k="{k}" data-i="{n}"><div class="pl pl-h"><div class="pl-dev">{B.bar(v["bar"], v["d"])}<div class="pl-scr">{im}{btn}</div></div>'
                              f'<i class="pl-deck" aria-hidden="true"><i></i></i></div><div class="vf-t"><span class="no" aria-hidden="true">{n}</span><h3>{step}{esc(title)}</h3>'
-                             f'<p class="vf-l">{esc(SHORT[k])}</p><div class="vm">{meta}<a class="vf-k" href="{page}" aria-label="{esc("Key moments and transcript: " + title)}">Key Moments</a></div></div></li>')
+                             f'<p class="vf-l">{esc(short(B, k))}</p><div class="vm">{meta}<a class="vf-k" href="{page}" aria-label="{esc("Key moments and transcript: " + title)}">Key Moments</a></div></div></li>')
             else:
                 items.append(f'<li class="vr" data-k="{k}" data-i="{n}"><span class="no" aria-hidden="true">{n}</span>'
                              f'<span class="th" aria-hidden="true"><img src="{a(small(k))}" width="400" height="225" loading="lazy" decoding="async" alt=""><i>{ic("pf")}</i></span>'
-                             f'<div class="vr-t"><h3>{step}<button type="button" data-play="{k}" aria-label="{esc("Play " + what)}">{esc(title)}</button></h3><span class="vr-l">{esc(SHORT[k])}</span>'
+                             f'<div class="vr-t"><h3>{step}<button type="button" data-play="{k}" aria-label="{esc("Play " + what)}">{esc(title)}</button></h3><span class="vr-l">{esc(short(B, k))}</span>'
                              f'<div class="vm">{meta}<a class="vr-k" href="{page}" aria-label="{esc("Key moments and transcript: " + title)}">Key Moments</a></div></div></li>')
         secs.append(f'<section class="vs {s["c"]}" id="{s["id"]}" aria-labelledby="h-{s["id"]}"><div class="vsh"><p class="cnt">{sic(s)}{len(s["keys"])} videos, {mins(s["keys"])} minutes</p>'
-                    f'<h2 id="h-{s["id"]}">{nh(s)}</h2><p class="sl">{esc(s["line"])}</p></div><ol class="vl">' + ''.join(items) + '</ol></section>')
+                    f'<h2 id="h-{s["id"]}">{nh(s)}</h2><p class="sl">{esc(line(B, s))}</p></div><ol class="vl">' + ''.join(items) + '</ol></section>')
     def door(s):
         ks = s['keys']; t = f'{len(ks)} videos, {mins(ks)} minutes'
         l, m, r = s['fan']
@@ -238,7 +248,7 @@ def build(B, W, H):
                 f'<b>{nh(s)}</b><span class="dm">{esc(s["door"])}</span>'
                 f'<span class="pips" aria-hidden="true">' + ''.join(f'<i data-p="{k}"></i>' for k in ks) + f'</span><span class="dn" data-sn="{",".join(ks)}" data-t="{t}">{t}</span><span class="go">See All {len(ks)}{ic("arrow")}</span></a>')
     hero = ('<section class="vh" id="top" aria-labelledby="h-dash"><h1 id="h-dash">Parity Arbitrage Videos</h1>'
-            '<p class="wl">Choose a section, then tap any video. It plays right here.</p>'
+            '<p class="wl">I put these videos in the order I would show them to you myself. Choose a section, then tap any video. It plays right here.</p>'
             f'<div class="cont" id="cont" hidden><p><span><b id="vn">0</b> of {len(order)} videos watched</span><button type="button" class="vreset" id="vreset">Start over</button></p>'
             f'<button type="button" class="mini" id="vgo" data-start="{order[0]}">{ic("pf")}<span id="vgo-t">Up next</span></button></div>'
             '<nav class="doors" aria-label="Sections">' + ''.join(door(s) for s in SECTIONS) + '</nav></section>')

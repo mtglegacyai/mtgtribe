@@ -19,7 +19,7 @@ import html, json, os, re, urllib.parse
 SLUG = 'team-room'
 READY = True          # live since 29 Dec 2026 (MTG: "Put both live"); before that it was a private preview
 LIVE = []          # e.g. ('Every Tuesday', '7:00 PM South Africa', 'Team call: questions and answers', 'https://...')
-BREAK = 'Our live calls are taking a short break, and they resume in 2027. Ask MTG for the first date, and bring someone with you.'   # MTG, 29 Dec 2026; '' once LIVE is filled
+BREAK = 'Our live calls are taking a short break, and they resume in 2027. Ask me for the first date, and bring someone with you.'   # MTG, 29 Dec 2026; '' once LIVE is filled
 
 # (title, icon, for everyone?, one line, tasks); a task: (id, words, action) and the action: ('v', video key) plays it, ('#', section, label) goes there
 DAYS = [
@@ -267,7 +267,7 @@ def page(B, W, who, V):
                f'<span class="c"><span>0 of {len(tasks)}</span>{ic("chev")}</span></summary><div class="in"><p>{esc(fill(line))}</p>'
                + ''.join(f'<div class="tsk"><label><input type="checkbox" value="{x[0]}"><span>{esc(x[1])}</span></label>{act(x[2])}</div>' for x in tasks) + '</div></details>')
     days = (f'<section class="vs tu" id="days" aria-labelledby="h-days"><div class="vsh"><p class="cnt">{ic("steps")}7 days, one small step at a time</p><h2 id="h-days">Your First 7 Days</h2>'
-            f'<p class="sl">Tick each step as you finish it. This page remembers where you are.</p></div><div class="dys">{dl}</div></section>')
+            f'<p class="sl">{"You don&#x27;t have to do everything today. Take one small step at a time, tick it when it&#x27;s done, and this page remembers where you are." if own else "Tick each step as you finish it. This page remembers where you are."}</p></div><div class="dys">{dl}</div></section>')
     say = lambda s: re.sub(r'\{l\}', '<em>(your invitation link)</em>', re.sub(r'\{n\}', '<em>Sam</em>', html.escape(s, quote=False)))
     def btns(k, title):
         return (f'<div class="ma"><button type="button" class="btx cp" data-cp="{k}" aria-label="{esc("Copy: " + title)}">{COPY_I}<span>Copy</span></button>'
@@ -284,14 +284,14 @@ def page(B, W, who, V):
                    + ''.join(f'<p class="mor">{esc(h)}</p><p class="bub" data-m="{q}">{say(z)}</p>' + btns(q, z) for q, h, z in (x[0] if x else [])) + '</li>' for i, (k, t, l, s, *x) in enumerate(MSGS))
     ans = ''.join(f'<details class="qa" name="ans"><summary><span>{esc(q)}</span>{ic("chev")}</summary><p class="bub" data-m="{k}">{say(s)}</p><button type="button" class="btx cp" data-cp="{k}" aria-label="{esc("Copy the answer: " + q)}">{COPY_I}<span>Copy</span></button></details>' for k, q, s in ANS)
     messages = (f'<section class="vs" id="messages" aria-labelledby="h-msg"><div class="vsh"><p class="cnt">{ic("plane")}Copy, change, send</p><h2 id="h-msg">The Exact Words</h2>'
-                '<p class="sl">Change them a little, so that they sound like you.</p></div>'
+                f'<p class="sl">{"These are the words from my video. " if own else ""}Change them a little, so that they sound like you.</p></div>'
                 '<div class="fld"><label for="who">Who Are You Writing To?</label><input id="who" type="text" autocomplete="off" autocapitalize="words" maxlength="24" placeholder="Sam"></div>'
                 f'<ol class="ms">{msgs}</ol><h3 class="sub">When They Ask You A Question</h3><p>Tell the truth, every time. People remember that you were honest.</p><div class="faq">{ans}</div></section>')
     opts = ''.join(f'<option value="{k}">{t}</option>' for k, t in STATUS)
     rows = ''.join(f'<li class="nm"><span class="no" aria-hidden="true">{i}</span><input type="text" autocomplete="off" autocapitalize="words" maxlength="24" placeholder="{"Someone who trusts you" if i == 1 else "Name " + str(i)}" aria-label="Name {i}">'
                    f'<select aria-label="Where are you with name {i}?">{opts}</select><button type="button" class="go2">Message</button><p class="fu">{ic("clock")}<span></span></p></li>' for i in range(1, 11))
     names = (f'<section class="vs tu" id="names" aria-labelledby="h-names"><div class="vsh"><p class="cnt">{ic("users")}<span id="nc">0 of 10 names</span></p><h2 id="h-names">My 10 Names</h2>'
-             '<p class="sl">Write them down, then message two a day. The list tells you when to follow up.</p></div>'
+             f'<p class="sl">{"Start with people who already trust you. " if own else ""}Write them down, then message two a day. The list tells you when to follow up.</p></div>'
              f'<div class="tally" id="tl" aria-hidden="true">{"<i></i>" * 10}</div><ol class="nms">{rows}</ol>'
              f'<div class="priv">{ic("lock")}<div>Only you can see this. Your names stay on your own device, in this browser. Nothing is sent to anyone. <button type="button" id="clr">Clear everything</button></div></div></section>')
     pos, vl = 0, ''
@@ -301,9 +301,9 @@ def page(B, W, who, V):
             if not has(k): continue
             pos += 1; v = V[k]; t = W.CARD[k][0]
             rows_ += (f'<li class="vr"><span class="no" aria-hidden="true">{pos}</span><span class="th" aria-hidden="true"><img src="{a("/parity/img/" + W.THUMBS[k])}" width="400" height="225" loading="lazy" decoding="async" alt=""><i>{ic("pf")}</i></span>'
-                      f'<div class="vr-t"><h3><button type="button" data-play="{k}" aria-label="{esc("Play: " + t + " (" + v["d"] + ")")}">{esc(t)}</button></h3><span class="vr-l">{esc(D.SHORT[k])}</span><div class="vm"><span class="du">{ic("pf")}{v["d"]}</span></div></div></li>')
+                      f'<div class="vr-t"><h3><button type="button" data-play="{k}" aria-label="{esc("Play: " + t + " (" + v["d"] + ")")}">{esc(t)}</button></h3><span class="vr-l">{esc(D.short(B, k) if own else D.SHORT[k])}</span><div class="vm"><span class="du">{ic("pf")}{v["d"]}</span></div></div></li>')
         vl += f'<p class="grp">{g}</p><ul class="vl" style="margin-top:4px">{rows_}</ul>'
-    videos = (f'<section class="vs" id="videos" aria-labelledby="h-vid"><div class="vsh"><p class="cnt">{ic("play")}{pos} short videos</p><h2 id="h-vid">Watch In This Order</h2><p class="sl">Tap a video. It plays right here.</p></div>{vl}</section>')
+    videos = (f'<section class="vs" id="videos" aria-labelledby="h-vid"><div class="vsh"><p class="cnt">{ic("play")}{pos} short videos</p><h2 id="h-vid">Watch In This Order</h2><p class="sl">{"If I was sitting next to you, this is the order I would show them in. " if own else ""}Tap a video. It plays right here.</p></div>{vl}</section>')
     ask = who['wa'] + '?text=' + urllib.parse.quote(f"Hi {N}, I'm in the Team Room. When is the next live call?")
     stuck = who['wa'] + '?text=' + urllib.parse.quote(f"Hi {N}, I'm in the Team Room, and I have a question.")
     if LIVE and own:
@@ -314,17 +314,17 @@ def page(B, W, who, V):
               f'<a class="wal" href="{ask}" target="_blank" rel="noopener">{who["wav"](52)}<span>Ask {esc(N)} For The Times</span>{NT}</a></div>')
     live = (f'<section class="vs tu" id="live" aria-labelledby="h-live"><div class="vsh"><p class="cnt">{ic("calendar")}You learn faster together</p><h2 id="h-live">Live Team Calls</h2></div>{lv}</section>')
     ownpage = (f'<a class="own" href="/paritycopy/"><b>Want A Page Like This With Your Own Link?</b><span>Your name, your photo, your WhatsApp and your invitation link on every button, with this Team Room for your own people.</span><span class="go2">See How It Works</span></a>') if own else ''
-    end = (f'<div class="end"><span class="endmk">{B.mark("mk")}</span><h2>Not A Member Yet?</h2><p>Parity joins by personal invitation. {esc(N)}\'s link is your invitation. The minimum to start is {B.MIN}.</p>'
+    end = (f'<div class="end"><span class="endmk">{B.mark("mk")}</span><h2>Not A Member Yet?</h2><p>{"You can only join Parity by personal invitation, and my link is yours." if own else "Parity joins by personal invitation. " + esc(N) + "'s link is your invitation."} The minimum to start is {B.MIN}.</p>'
            f'<a class="cta" {R}>Join Parity Now{NT} {ic("arrow", "go")}</a></div>')
     links = f'<div class="vlinks"><a class="back" href="{who["home"]}">{ic("home")}Back to the Parity Arbitrage page</a></div>'
-    foot = (f'</main>\n<footer class="foot"><p>{esc(N)}\'s own page as an independent Parity member, not Parity\'s official website (parity.club). Invited by someone else? Please use their link. '
+    foot = (f'</main>\n<footer class="foot"><p>{"This is my own page" if own else esc(N) + "'s own page"} as an independent Parity member, not Parity\'s official website (parity.club). Invited by someone else? Please use their link. '
             'Sharing is optional. Trading and arbitrage involve risk, including loss of capital, and returns are not guaranteed.'
             + (f' <a href="{B.PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a>' if own else '') + f'</p><p class="mtg">{"MTG 👑 | Your Digital Architect" if own else esc(N)}</p></footer>\n')
     dock = (f'<nav class="dock" aria-label="Quick links"><a href="#days" data-k="days">{ic("steps")}<span>7 Days</span></a><a href="#names" data-k="names">{ic("users")}<span>My 10</span></a>'
             f'<a class="go" href="#messages" aria-label="The messages to copy"><span class="disc">{ic("plane")}</span><span>Messages</span></a>'
             f'<a href="#videos" data-k="videos">{ic("play")}<span>Videos</span></a><a href="#live" data-k="live">{ic("calendar")}<span>Live Calls</span></a></nav>')
     hero = (f'<section class="vh" id="top" aria-labelledby="h-team"><p class="eyeb">{ic("users")}For Members</p><h1 id="h-team">The Team Room</h1>'
-            '<p class="wl">Welcome to the team. Your first seven days, the exact words to send, and your 10 names, all in one place.</p>'
+            f'<p class="wl">{"I&#x27;m glad you&#x27;re here. Welcome to the team. Your first seven days, the exact words to send, and your 10 names are all in one place, and you&#x27;re not doing this alone." if own else "Welcome to the team. Your first seven days, the exact words to send, and your 10 names, all in one place."}</p>'
             '<div class="today"><div class="ring"><svg viewBox="0 0 104 104" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a6"/><stop offset="1" stop-color="#e9a93c"/></linearGradient></defs><circle class="r0" cx="52" cy="52" r="44"/><circle class="r1" id="ring" cx="52" cy="52" r="44"/></svg>'
             '<p><b><span class="sr">Days done: </span><span id="dn" style="all:unset">0</span></b><span>of 7 days</span></p></div>'
             f'<div><p class="k" id="nk">Start here</p><p class="t" id="nt">Day 1: {esc(DAYS[0][0])}</p><p class="l" id="nl">{esc(DAYS[0][3])}</p></div>'

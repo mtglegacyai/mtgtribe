@@ -12,7 +12,7 @@ import hashlib, os
 NB = dict(up=286, days=290, fall='0.24%', read='27 December 2026', min='$100', card='$200', guide='$3,000', wd='$5', terms='version 7, 23 December 2026')
 # The networks of the Neural Wallet, for money in and money out (MTG, 30 Dec 2026: "Neuralbet just announced they've added the Binance chain option for deposits and withdrawals", with its announcement and his own Receive screen).
 # (name, coins, colour, what it is also called). Take the New badge off after a few weeks: NEW_NET = ''.
-NETS = [('BNB Chain', 'USDT and USDC', '#f3ba2f', 'BNB Smart Chain, BEP20'), ('Polygon', 'USDT and USDC', '#8f5cf6', ''), ('Ethereum', 'USDT and USDC', '#7f93f0', 'ERC20'), ('Arbitrum', 'USDT and USDC', '#3fa9f5', ''), ('Base', 'USDC only', '#2f6bff', '')]; NEW_NET = 'BNB Chain'
+NETS = [('BNB Chain', 'USDT, USDC', '#f3ba2f', 'BEP20'), ('Polygon', 'USDT, USDC', '#8f5cf6', ''), ('Ethereum', 'USDT, USDC', '#7f93f0', 'ERC20'), ('Arbitrum', 'USDT, USDC', '#3fa9f5', ''), ('Base', 'USDC only', '#2f6bff', '')]; NEW_NET = 'BNB Chain'
 GUIDE, HOME = 'https://guide.neural-bet.com/en', 'https://www.neural-bet.com/'
 # The minimum is $100 (MTG, 27 Dec 2026: "the answer is definitely $100 ... they have not yet updated their slides and some of their documentation"); the short video and both calls (18 Nov, 3 Dec 2026) say $100
 # with crypto, $200 by card; the guide and FAQ still show $3,000: one calm line says so.
@@ -163,7 +163,7 @@ def tour(): return f'''<section class="sec" id="watch"><h2>See Every Screen</h2>
 def tutorial(): return f'''<section class="sec" id="tutorial"><h2>Watch Every Tap, In And Out</h2>{film(TUT, 'tut', TUTM, 'MTG shows you every tap, with Polygon as his example. On BNB Chain the taps are the same. The screens are our own drawings, and the amounts are examples.')}</section>{networks()}'''
 def networks():
     """The five networks, drawn as a short list. No logos: a coloured dot each."""
-    li = ''.join(f'<li{" class=nw" if n == NEW_NET else ""} style="--c:{c}"><i></i><span><b>{n}{" <em>New</em>" if n == NEW_NET else ""}</b>{f"<small>{x}</small>" if x else ""}</span><u>{k}</u></li>' for n, k, c, x in NETS)
+    li = ''.join(f'<li{" class=nw" if n == NEW_NET else ""} style="--c:{c}"><i></i><span><b>{n}</b>{f"<small>{x}{' <em>New</em>' if n == NEW_NET else ''}</small>" if x else ""}</span><u>{k}</u></li>' for n, k, c, x in NETS)
     return f'''<section class="sec" id="networks"><h2>Five Networks, In And Out</h2><p class="mut">BNB Chain is the newest. Coming from Binance? Pick USDT on BNB Smart Chain (BEP20) on both sides.</p><ul class="nets">{li}</ul></section>'''
 def eight():
     n = lambda c: sum(a[1] == c for a in ANSW)

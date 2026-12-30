@@ -67,8 +67,10 @@ _BASE = None
 
 @contextlib.contextmanager
 def copies_videos(mod):
-    """the page's videos as the copies play them, for the time of a with block"""
-    keep = dict(mod.VIDEOS)
+    """the page as a copy has it, for the time of a with block: the copies' videos, and the neutral words (MTG's own pages speak as him: build.say, build.COPY_WORDS)"""
+    keep, words = dict(mod.VIDEOS), {k: getattr(mod, k) for k in ('MINE', *mod.COPY_WORDS)}
+    mod.MINE = False
+    for k, v in mod.COPY_WORDS.items(): setattr(mod, k, v)
     for k in mod.OWN: mod.VIDEOS.pop(k)                                   # on MTG's page only: the copies never carry it (none today)
     missing = [k for k in mod.VIDEOS if k not in mod.COPY and k not in mod.CLEAN]
     if missing:
@@ -83,6 +85,7 @@ def copies_videos(mod):
         yield
     finally:
         mod.VIDEOS.clear(); mod.VIDEOS.update(keep)
+        for k, v in words.items(): setattr(mod, k, v)
 
 
 def base(mod=None):

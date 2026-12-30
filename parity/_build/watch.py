@@ -26,72 +26,78 @@ HUB = 'https://mtgtribe.com/parity/videos/'
 PAGES = {
  'explainer': dict(h1='Parity Arbitrage Explained: How Prediction Market Arbitrage Works',
                    title='Parity Arbitrage Explained (Video): How It Works In 2 Minutes', st='Parity Arbitrage Explained: How It Works (2 Minute Video)',
-                   lead="Parity's own 2:16 explainer: the same event can carry two prices on two prediction markets, and Parity's technology is built to find that gap.",
+                   lead="If you only watch one video, start with this one. It's Parity's own, and it's 2:16 long: the same event can carry two prices on two prediction markets, and Parity's technology is built to find that gap.",
+                 sd="Parity's own 2:16 explainer: the same event can carry two prices on two prediction markets, and Parity's technology is built to find that gap.",
                    sec=('#how', 'How Parity Works')),
  'predict': dict(h1='What Is A Prediction Market? Prediction Markets Explained Simply',
                  title='What Is A Prediction Market? Explained Simply (Video, 2 Minutes)', st='What Is A Prediction Market? Explained Simply (Video)',
-                 lead='A jar of sweets explains it: YES and NO on real questions, a price between $0 and $1.00, what that price tells you, and why the same question can carry two prices.',
+                 lead="Never heard of a prediction market? This is where I'd start with you. A jar of sweets explains it: YES and NO on real questions, a price between $0 and $1.00, what that price tells you, and why the same question can carry two prices.",
                  sd='A jar of sweets explains it: YES and NO on real questions, a price between $0 and $1.00, and why the same question can carry two prices. In 1:48.',
                  sec=('#how', 'How Parity Works')),
  'arb': dict(h1='How Does Arbitrage Work? Prediction Market Arbitrage, Step By Step',
              title='How Does Arbitrage Work? Prediction Market Arbitrage Explained (Video, 2 Minutes)', st='How Does Arbitrage Work? Explained In 2 Minutes (Video)',
-             lead='Two money changers on one street explain it: the same thing, two prices. Then one question on two platforms, 43 cents and 54 cents, and the 3 cent gap between 97 cents and $1.00.',
+             lead="Once you see this one, the rest of Parity makes sense. Two money changers on one street: the same thing, two prices. Then one question on two platforms, 43 cents and 54 cents, and the 3 cent gap between 97 cents and $1.00.",
              sd='Two money changers on one street explain it. Then one question on two platforms: 43 cents plus 54 cents, and the 3 cent gap to $1.00. In 2:03.',
              sec=('#how', 'How Parity Works')),
  'game': dict(h1='Everybody Sees The Game, Not Everybody Sees The Market',
               title='Everybody Sees The Game: Prediction Market Arbitrage Explained (Parity Arbitrage Video)', st='Everybody Sees The Game: Prediction Market Arbitrage (Video)',
-              lead="Parity Arbitrage's own story, told as one basketball shot: the opportunity is the gap between the prices, not the outcome of the game.",
+              lead="I love this one. It's Parity's own story, told as one basketball shot: while everyone watches the ball, Parity watches the gap between the prices, not the outcome of the game.",
+                 sd="Parity Arbitrage's own story, told as one basketball shot: the opportunity is the gap between the prices, not the outcome of the game.",
               sec=('#v-game', 'Everybody Sees The Game')),
  'diff': dict(h1='Is Parity Arbitrage Crypto Trading? Prediction Market Arbitrage vs Crypto Trading',
               title='Is Parity Arbitrage Crypto Trading? The Difference In 2 Minutes (Video)', st='Is Parity Arbitrage Crypto Trading? The Difference (Video)',
-              lead="No. Crypto trading guesses whether a price goes up or down. Parity measures a price gap that is already there: the roller coaster rider and the engineer, in 2:04.",
+              lead="No, and I'm glad you asked. Crypto trading guesses whether a price goes up or down. Parity measures a price gap that's already there. A roller coaster rider and an engineer show you the difference, in 2:04.",
                  sd='No. Crypto trading guesses whether a price goes up or down. Parity measures a price gap that is already there: the rider and the engineer.',
               sec=('#diff', 'The Difference')),
  'luck': dict(h1='Is Parity Arbitrage Gambling? Arbitrage vs Gambling, Side By Side',
               title='Is Parity Arbitrage Gambling? Arbitrage vs Gambling In 2 Minutes (Video)', st='Is Parity Arbitrage Gambling? The Difference (Video)',
-              lead="A gambler needs a winner. Arbitrage needs a gap. A roulette wheel and one coin show the difference, the risks included, in 2:28.",
+              lead="It's a fair question, so let's answer it properly. A gambler needs a winner. Arbitrage needs a gap. A roulette wheel and one coin show you the difference, the risks included, in 2:28.",
               sd='A gambler needs a winner. Arbitrage needs a gap. A roulette wheel and one coin show the difference, the risks included, in a 2:28 video.',
               sec=('#diff', 'The Difference')),
  'lead': dict(h1='How To Build A Strong Parity Team: Find Your 10 In 7 Steps',
               title='How To Build A Strong Parity Arbitrage Team: 7 Simple Steps With MTG (Video, 5 Minutes)', st='How To Build A Parity Arbitrage Team: 7 Steps (Video)',
-              lead="Has even one person joined through your link? Then you're already a leader. MTG's seven steps to find your 10, teach them, and lift them up, in 4:56.",
+              lead="Has even one person joined through your link? Then you're already a leader. I'll take you through seven steps to find your 10, teach them, and lift them up, in 4:56.",
+                 sd="One person joined through your link? You're already a leader. Seven steps to find your 10, teach them, and lift them up, in a 4:56 video.",
               sec=('#lead', 'Build Your Team')),
  'invite': dict(h1='How To Invite People Without Chasing Them: The Exact Words',
                 title='How To Invite People To Your Business Without Chasing: The Exact Words, In 6 Steps (Video)', st='How To Invite People Without Chasing: 6 Steps (Video)',
-                lead="Invite people the way you invite them to your birthday. MTG gives you the exact words, from the first message to a kind no, in six steps and 4:54.",
+                lead="Invite people the way you'd invite them to your birthday. I'll give you the exact words, from the first message to a kind no, in six steps and 4:54.",
+                 sd="Invite people the way you'd invite them to your birthday: the exact words, from the first message to a kind no, in six steps and 4:54.",
                 sec=('#lead', 'Build Your Team')),
  'whynow': dict(h1='Who Is The Founder And CEO Of Parity Arbitrage? Meet JD Osorio',
                 title='Parity Arbitrage Founder And CEO: JD Osorio (Video) | Why Now', st='Parity Arbitrage Founder And CEO: JD Osorio (Video)',
-                lead="JD Osorio is the founder and CEO of Parity Arbitrage. This 1:55 video shows how prediction markets grew in 2026, who is behind Parity, the story so far, and what comes next.",
+                lead="JD Osorio is the founder and CEO of Parity Arbitrage. You should know who's building something before you join it, so this 1:55 video shows you who is behind Parity, how prediction markets grew in 2026, the story so far, and what comes next.",
                 sd='JD Osorio is the founder and CEO of Parity Arbitrage. In 1:55: how prediction markets grew in 2026, who is behind Parity, and what comes next.',
                 sec=('#who', 'Who Is Behind Parity?'), crumb='Founder And CEO JD Osorio'),
  'week': dict(h1='How To Start With Parity Arbitrage: Step By Step, Like Catching A Flight',
               title='How To Start With Parity Arbitrage, Step By Step (Video, 2 Minutes)', st='How To Start With Parity Arbitrage, Step By Step (Video)',
-              lead="If you can catch a flight, you can do this: your free account, two-factor authentication, your funds, your proof of payment, and how withdrawals and the 90-day hold work, in 1:58.",
+              lead="If you've ever caught a flight, you can do this: your free account, two-factor authentication, your funds, your proof of payment, and how withdrawals and the 90-day hold work, in 1:58. And if you get stuck, I'm on WhatsApp.",
               sd='If you can catch a flight, you can do this: your free account, 2FA, your funds, your proof of payment, withdrawals and the 90-day hold. In 1:58.',
               sec=('#start', 'Start In 3 Simple Steps')),
  'timing': dict(h1='When Does My Parity Deposit Start Trading? Posted, Trades, Results',
                 title='When Does My Parity Arbitrage Deposit Start Trading? The 3 Days Explained (Video)', st='When Does My Parity Deposit Start Trading? (Video)',
-                lead="A bakery explains it: your deposit is posted today, trades tomorrow, and shows results the day after. Plus the 7 PM Panama cutoff, and how compounding works, in 1:39.",
+                lead="Think of a bakery. Your deposit is posted today, trades tomorrow, and shows results the day after, just like dough, oven and bread. Plus the 7 PM Panama cutoff, and how compounding works, in 1:39.",
                 sd='A bakery explains it: posted today, trades tomorrow, results the day after. Plus the 7 PM Panama time cutoff and how compounding works. In 1:39.',
                 sec=('#timing', 'Timing Is Everything')),
  'plan': dict(h1='Parity Arbitrage Compensation Plan Explained: 9%, 4% And 2% On 3 Levels',
               title='Parity Arbitrage Compensation Plan Explained (Video): 3 Levels, Worked Out With An Example', st='Parity Arbitrage Compensation Plan Explained (Video)',
-              lead="One voice teaches 10, and each of them teaches 10 more. That is how Parity's optional 3-level plan adds up, worked out with a $100 example in 2:12. An example, not a promise.",
+              lead="You don't have to invite anyone. But if you'd like to understand the plan, a choir makes it easy: one voice teaches 10, and each of them teaches 10 more. That's how Parity's optional 3-level plan adds up, worked out with a $100 example in 2:12. An example, not a promise.",
               sd="One voice teaches 10, and each teaches 10 more: how Parity's optional 3-level plan adds up, with a $100 example. An example, not a promise.",
               sec=('#plan', 'For Builders')),
  'deposit': dict(h1='How To Deposit On Parity Arbitrage From Binance, Step By Step',
                  title='How To Deposit On Parity Arbitrage From Binance (Video): A Real $1,000 Deposit, Step By Step', st='How To Deposit On Parity Arbitrage From Binance (Video)',
-                 lead="A real $1,000 deposit, every tap shown: your Parity deposit address, USDT on BEP20 from Binance, why you send $1,001, your proof of payment, what happens next, and adding more later from $250.",
+                 lead="I filmed my own $1,000 deposit, so that you can follow it tap by tap: your Parity deposit address, USDT on BEP20 from Binance, why I sent $1,001, the proof of payment, what happens next, and adding more later from $250.",
                  sd='A real $1,000 deposit, every tap shown: your Parity deposit address, USDT on BEP20 from Binance, why you send $1,001, and your proof of payment.',
                  sec=('#start', 'Start In 3 Simple Steps')),
  'proof': dict(h1='How To Submit Your Proof Of Payment On Parity Arbitrage',
                title='Parity Arbitrage Deposit: How To Submit Your Proof Of Payment (Video)', st='Parity Arbitrage Proof Of Payment: How To Submit It (Video)',
-               lead='Tap Funds, send your USDT or USDC, then fill in Amount sent / to send and paste your Transaction hash. Every tap, step by step.',
+               lead="You've sent your deposit. Now show Parity which one is yours: tap Funds, fill in Amount sent / to send, and paste your Transaction hash, like the slip for your suitcase at the airport. I'll show you every tap.",
+                 sd='Tap Funds, send your USDT or USDC, then fill in Amount sent / to send and paste your Transaction hash. Every tap, step by step.',
                sec=('#proof', 'Proof Of Payment')),
  'twofa': dict(h1='How To Turn On 2FA On Parity Arbitrage With Google Authenticator',
                title='Parity Arbitrage 2FA Setup With Google Authenticator (Video, Step By Step)', st='Parity Arbitrage 2FA Setup: Google Authenticator (Video)',
-               lead="MTG's step-by-step tutorial: protect your withdrawals with two-factor authentication. Google Authenticator, the QR code and your backup codes, every tap shown.",
+               lead="Let's put a second lock on your door. I'll show you every tap: Google Authenticator, the QR code, and where to keep your 8 backup codes.",
+                 sd='Protect your Parity withdrawals with two-factor authentication: Google Authenticator, the QR code and your 8 backup codes, every tap shown.',
                sec=('#start', '3 Simple Steps')),
 }
 
@@ -330,7 +336,7 @@ def write_all(B):
             f'<a class="cta" {R}>Join Parity Now{NT} {ic("arrow", "go")}</a>'
             f'<p class="meta"><span class="min">{ic("wallet")}Minimum To Start: <b>{B.MIN}</b></span><span>{ic("lock")}2FA Protected</span></p>'
             f'<p class="mem">Already a member? <a {L}>{ic("login")}Log In To Parity{NT}</a></p></div>')
-    foot = (f'</main>\n<footer class="foot"><p>MTG\'s own pages as an independent Parity member, not Parity\'s official website (parity.club). Invited by someone else? '
+    foot = (f'</main>\n<footer class="foot"><p>This is my own page as an independent Parity member, not Parity\'s official website (parity.club). Invited by someone else? '
             f'Please use their link. Trading and arbitrage involve risk, including loss of capital, and returns are not guaranteed. '
             f'<a href="{B.PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p><p class="mtg">MTG 👑 | Your Digital Architect</p></footer>\n')
     sheet = (f'<div class="sheet player" id="player" role="dialog" aria-modal="true" aria-label="Video player" hidden><div class="sheet-in"><div class="pl pl-h" id="pl-pop">'
@@ -352,7 +358,7 @@ def write_all(B):
         return h
 
     invite = (f'<div class="env"><span class="flap" aria-hidden="true"></span><div class="card"><p class="cb">{B.mark("mk")}<span>Parity Arbitrage</span></p><h2>Your Invitation Is Ready.</h2>'
-              f'<p class="by1">{B.face(64, True)}<span>With MTG As Your Inviter</span></p></div><div class="pocket"><p class="pmin">Minimum To Start<b>{B.MIN}</b></p><p>Parity joins by personal invitation. The minimum is expected to rise to {B.RISE}.</p>'
+              f'<p class="by1">{B.face(64, True)}<span>From MTG, To You</span></p></div><div class="pocket"><p class="pmin">Minimum To Start<b>{B.MIN}</b></p><p>You can only join Parity by personal invitation, and my link is yours. The minimum is expected to rise to {B.RISE}.</p>'
               f'<a class="cta" {R}>Join Parity Now{NT} {ic("arrow", "go")}</a><p class="mem">Already a member? <a {L}>{ic("login")}Log In To Parity{NT}</a></p></div></div>')
     sky = B.minjs(open(os.path.join(B.HERE, "sky.js")).read())
     global H                                          # the page's parts, for the dashboard's bar and downloads.py
@@ -388,7 +394,7 @@ def write_all(B):
               f'<details class="txd"><summary>Read The Transcript{ic("chev")}</summary>' + ''.join(f'<p>{esc(t)}</p>' for t in paras) + '</details></section>')
         nx = vorder[(vorder.index(k) + 1) % len(vorder)]
         upn = (f'<nav class="upn {sect[nx]["c"]}" aria-label="Up next"><p>Up Next</p><a href="/parity/videos/{SLUG[nx]}/">{thumb(nx)}<span><span class="k">{sect[nx]["unit"]} {number(nx)} of {len(sect[nx]["keys"])}, {B.VIDEOS[nx]["d"]}</span>'
-               f'<b>{esc(CARD[nx][0])}</b><span class="l">{esc(dash.SHORT[nx])}</span></span></a></nav>')
+               f'<b>{esc(CARD[nx][0])}</b><span class="l">{esc(dash.short(B, nx))}</span></span></a></nav>')
         m = B.re.match(r'(.+?\?|.+?(?=:)):?\s+(.+)$', P['h1'])
         h1 = f'{esc(m.group(1))}{"" if m.group(1).endswith("?") else "<span class=\"sr\">:</span>"} <span>{esc(m.group(2))}</span>' if m else esc(P['h1'])
         top = (f'<div class="trail"><a href="/parity/videos/#{sc["id"]}">{ic("arrow")}All Videos</a><span class="num">{sc["unit"]} {number(k)} of {len(sc["keys"])}</span></div>'
@@ -444,7 +450,7 @@ def write_all(B):
     hsd = (f'All {cards_n} Parity Arbitrage videos in one place: how it works, prediction markets explained, the 2FA, deposit and proof of payment '
            'tutorials, and the plan.')
     hd = ('The Parity Arbitrage video dashboard: ' + str(cards_n) + ' short videos. Understand Parity (how it works, what a prediction market is, why it is not crypto '
-          'trading, the founder and CEO, how to start, when your deposit starts trading), then every step in MTG\'s voice (turn on 2FA, a real $1,000 deposit from Binance, your proof of payment), '
+          'trading, the founder and CEO, how to start, when your deposit starts trading), then every step in my own voice (turn on 2FA, my real $1,000 deposit from Binance, your proof of payment), '
           'and the compensation plan for builders.')
     hub_ld = [{'@type': 'CollectionPage', '@id': HUB + '#webpage', 'url': HUB, 'name': hl, 'description': hd, 'inLanguage': 'en', 'isPartOf': {'@id': B.SITE + '/#website'},
                'about': {'@id': B.URL + '#parity'}, 'breadcrumb': {'@id': HUB + '#breadcrumb'}, 'dateModified': B.MODIFIED,

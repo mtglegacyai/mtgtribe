@@ -1,0 +1,25 @@
+/* MTG's own pages only (30 Dec 2026, build.MINE): the parts his voice added. The client copies never carry this file. */
+.hq{display:grid;justify-items:center}.hq .lb1{letter-spacing:0;font-size:.88rem;text-align:left}.hq .ht{text-wrap:balance}
+.bhp{margin:10px auto 0;max-width:33em;text-align:center;color:var(--soft);font-size:1rem;line-height:1.58;text-wrap:pretty}.bhp b{color:#fff}
+.bh+.bhp+.bars,.terms .bhp{margin-bottom:0}
+/* the welcome: a chair next to him, no panel */
+.hi{width:min(100% - 40px,35em);margin:44px auto 0;scroll-margin-top:84px}
+.hif{display:block;width:112px;margin:0 auto 18px}.hif .pf{--pf:112px;display:block;width:112px;height:112px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px #071821,0 0 0 6px var(--gold),0 0 60px rgba(233,189,102,.38)}
+.hi h2{margin:0 0 18px;text-align:center;font-weight:800;font-size:clamp(2.1rem,9vw,3.3rem);line-height:1.04;letter-spacing:-.035em}
+.hi p{margin:0 0 14px;font-size:1.06rem;line-height:1.62;color:var(--soft);text-wrap:pretty}
+.hi .hib{margin:22px 0 0;padding:4px 0 4px 18px;border-left:3px solid var(--gold);font-weight:700;color:#fff}
+/* five words, in plain English */
+.wd{margin:18px 0 0;border-bottom:1px solid var(--line2)}
+.wd div{padding:16px 0;border-top:1px solid var(--line2)}
+.wd dt{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.12rem;letter-spacing:-.015em}.wd dt .ic{flex:none;width:22px;height:22px;color:var(--c)}
+.wd dd{margin:6px 0 0;padding-left:33px;font-size:.98rem;line-height:1.56;color:var(--soft);text-wrap:pretty}
+.sec .tog{margin-top:38px}.tog+.gapf{margin-top:22px}
+/* why he shares it */
+.me{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:22px 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.me .pf{--pf:64px;width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 3px #071821,0 0 0 5px var(--gold)}
+.me h3{font-size:1.24rem}.me p{margin:7px 0 0;font-size:1rem;line-height:1.58;color:var(--soft);text-wrap:pretty}
+.env .ivp{margin:16px auto 0;max-width:27em;font-size:1.02rem;line-height:1.5;color:#4a3a1c;text-wrap:pretty}
+.foot .upd{margin-top:8px}
+@media (max-width:359px){.me{gap:12px}.me .pf{--pf:52px;width:52px;height:52px}.wd dd{padding-left:0}}
+@media (min-width:600px){.hi{margin-top:64px}.hi p{font-size:1.14rem}.wd dt{font-size:1.24rem}.wd dd,.me p,.bhp{font-size:1.05rem}.me{padding:28px 8px;gap:24px}.me .pf{--pf:84px;width:84px;height:84px}.me h3{font-size:1.5rem}}
+.scr.deep .hq{justify-items:start}.scr.deep .hd+.bhp{margin-left:0;text-align:left}

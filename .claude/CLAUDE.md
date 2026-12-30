@@ -977,6 +977,20 @@ MTG: "My neuralbet website must be at mtgtribe.com/neuralbet this website is abo
 - **The minimum is $100, settled (MTG, 27 Dec 2026: "definitely $100 ... they have not yet updated their slides and some of their documentation"):** never leave it open on a page again. The guide
   and FAQ still show $3,000: one calm line says so.
 
+## Private Alpha (Alpha Wave), mtgtribe.com/private-alpha: a private draft (MTG, 30 Dec 2026)
+
+MTG is a beta tester of Private Alpha (waiting list name: Alpha Wave, firstwavealpha.com) and asked for "a beautiful page that looks like their official website", short, for his tribe and
+for ads, plus a short tutorial. **Not live: nothing goes public before his OK.** His referral link: https://www.firstwavealpha.com/join/aw-ftxv7qpqi5qi4n3m2zkj (`rel="sponsored noopener"`).
+- **This repository is public, so nothing of this project is in it** except this note. The page (`private-alpha/`, built by its `_build/build.py`; `LIVE = False` keeps it noindex), the clips,
+  the tutorial kit, the transcripts, the fact sheet and the labelled people sheet are in the private bucket `prenet-media`, folder `private-alpha/2026-12-30/`. Unpack `page.tar.gz` at the root.
+- **Two calls and the inside of the app are confidential.** Until Alpha Wave gives MTG written permission: no app screens, no clip, slide or fact from those calls on a page, in a video or in an ad. The
+  fact sheet says which calls are open. The tutorial has two cuts: the public one (register, wait, log in; 1:46) and the full one (3:03), which is only for MTG.
+- The page never quotes their return figures, says "Invited by MTG" and "not the official website", and keeps the list "What I Know, And What I'm Still Waiting For". Update that list as answers come in.
+- Before it goes live: his OK, the written permission for the people's clips, his own withdrawal test, then a check of the official company and regulator registers (he said "for now, don't search the
+  internet" about this project: ask first). It is not in his income stream order until he says so.
+- A lesson for every tutorial with two cuts from one take: `place_voice.py` must cut from the list of ALL recorded sentences, not only the ones in that cut, or the unused ones play underneath. Always
+  listen back to the finished file.
+
 ## Quantum Resistant Coins Radar follows Path to $1 (MTG, 22 Dec 2026)
 
 "Make this page: mtgtribe.com/quantum-resistant look, behave, and be arranged like this one: mtgtribe.com/path-to-1 and publish." So

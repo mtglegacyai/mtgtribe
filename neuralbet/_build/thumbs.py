@@ -5,10 +5,10 @@ A film's square is a moment of its own tall picture; the two phone videos are dr
 import os, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); G = os.path.dirname(HERE); T = tempfile.mkdtemp(); M = G + '/media/'
-FI = {'what': 'what-is-neural-bet-explained-2', 'how': 'how-neural-bet-works-explained-2', 'team': 'who-is-behind-neural-bet-explained', 'app': 'how-the-neural-bet-app-works-explained'}
+FI = {'what': 'what-is-neural-bet-explained-2', 'how': 'how-neural-bet-works-explained-2', 'team': 'who-is-behind-neural-bet-explained', 'app': 'how-the-neural-bet-app-works-explained', 'track': 'neural-bet-daily-tracking-explained'}
 # key: file, second, how far down the square starts (the tall picture is 1080 x 1350). A second of None: the film's cover picture. A fourth number: a smaller square, in the middle
-SQ = {'f-what': ('what', None, 63), 'f-how': ('how', None, 118), 'f-team': ('team', None, 314, 1036), 'f-app': ('app', 57.0, 222), 'x-what-y': ('what', 86.5, 12), 'x-what-n': ('what', 101.5, 12), 'x-how-one': ('how', 71.0, 262), 'x-how-day': ('how', 78.0, 228), 'x-team-co': ('team', 65.5, 268), 'x-app-log': ('app', 61.0, 268)}
-CV = {'what': 'what-is-neural-bet', 'how': 'how-neural-bet-works', 'team': 'who-is-behind-neural-bet', 'app': 'how-the-neural-bet-app-works'}
+SQ = {'f-what': ('what', None, 63), 'f-how': ('how', None, 118), 'f-team': ('team', None, 314, 1036), 'f-app': ('app', 57.0, 222), 'x-what-y': ('what', 86.5, 12), 'x-what-n': ('what', 101.5, 12), 'x-how-one': ('how', 71.0, 262), 'x-how-day': ('how', 78.0, 228), 'x-team-co': ('team', 65.5, 268), 'x-app-log': ('app', 61.0, 268), 'f-track': ('track', 54.4, 150), 'x-track-pct': ('track', 72.8, 60)}
+CV = {'what': 'what-is-neural-bet', 'how': 'how-neural-bet-works', 'team': 'who-is-behind-neural-bet', 'app': 'how-the-neural-bet-app-works', 'track': 'neural-bet-daily-tracking'}
 def one(k):
     f, t, y, z = (*SQ[k], 1080)[:4]; src = ['-i', f'{G}/img/{CV[f]}-explained-tall-cover.webp'] if t is None else ['-ss', str(t), '-i', f'{M}{FI[f]}-tall.mp4']
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *src, '-frames:v', '1', '-vf', f'scale=1080:1350,crop={z}:{z}:{(1080 - z) // 2}:{y},scale=480:480:flags=lanczos,eq=brightness=.03:contrast=1.06:saturation=1.08', '-c:v', 'libwebp', '-quality', '84', f'{G}/img/sq-{k}.webp'], check=True)

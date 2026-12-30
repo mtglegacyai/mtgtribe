@@ -1,6 +1,6 @@
 {
  "page": "https://mtgtribe.com/quantum-resistant/",
- "researched": "20 and 21 December 2026 (Tenrai and Aptos on 23 December)",
+ "researched": "20 and 21 December 2026 (Tenrai and Aptos on 23 December, Neural Engine Byte on 30 December)",
  "note": "Research, not financial advice. Prices are research copies from 18 to 21 Dec 2026 unless a date is given. \"Not confirmed\" means the figure was not found on a page that was opened.",
  "by_default": [
   {
@@ -1085,6 +1085,76 @@
    ]
   },
   {
+   "sym": "NEB",
+   "name": "Neural Engine Byte",
+   "cg": "neural-engine-byte",
+   "tag": "Mining trains a small AI model; opt-in quantum resistant addresses since 17 Dec 2026",
+   "since": "17 Dec 2026 (block 41,940)",
+   "live_what": "New addresses signed with SLH-DSA-SHA2-128s, or with ML-DSA-65 and Ed25519 together, opt-in",
+   "classical": "Every ordinary address (Ed25519), which is nearly all of them today",
+   "ptxt": "$0.1195 (30 Dec)",
+   "mcap": "$148K",
+   "ath": "$0.5996 (28 Nov 2026)",
+   "atl": "$0.1098 (5 Dec 2026)",
+   "maxs": "18,030,212",
+   "fixed": true,
+   "circ": "1.24M (7% of the max supply)",
+   "launch": "Mainnet 18 Nov 2026; on BigONE from 7 Dec 2026",
+   "newer": true,
+   "meme": false,
+   "emission": "20 NEB a block, about 28,800 a day. The first halving is at block 450,000, around September 2027 (calculated)",
+   "burns": "None found",
+   "unlock": "Nothing locked was found. The project gets 5% of every block reward, and about 30,212 NEB were created at the start for test network miners",
+   "trades": "BigONE and SafeTrade (NEB/USDT)",
+   "lift": [
+    "Two NIST standard signatures, ML-DSA-65 and SLH-DSA, can be used on its mainnet since 17 Dec 2026",
+    "Fixed max supply of about 18 million, with a halving about every 10 months",
+    "Its explorer shows every quantum resistant transaction, so the claim can be checked"
+   ],
+   "hold": [
+    "No outside audit yet: a security review is only on its roadmap for Q2 2027",
+    "About 28,800 new NEB a day adds over 2% to the supply every day",
+    "Very thin trading: less than $50 of orders within 2% of the price on each exchange on 30 Dec 2026",
+    "Down about 80% from its ATH in about a month"
+   ],
+   "note": "You can switch an old address to a new key and keep the same address. By 30 Dec 2026 only 5 addresses had used it, and they held 132 NEB in total.",
+   "checked": "30 Dec 2026",
+   "links": [
+    [
+     "Website",
+     "https://neuralenginebyte.org/"
+    ],
+    [
+     "Post-quantum page",
+     "https://neuralenginebyte.org/#/explorer/post-quantum"
+    ],
+    [
+     "Explorer",
+     "https://neuralenginebyte.org/#/explorer"
+    ],
+    [
+     "Roadmap",
+     "https://neuralenginebyte.org/#/roadmap"
+    ],
+    [
+     "GitHub",
+     "https://github.com/SilasEigen/neb"
+    ],
+    [
+     "X",
+     "https://x.com/silas_eigen"
+    ],
+    [
+     "Telegram",
+     "https://t.me/NeuralEngineByteOfficial"
+    ],
+    [
+     "Discord",
+     "https://discord.gg/j8jTM6FKZc"
+    ]
+   ]
+  },
+  {
    "sym": "TSC",
    "name": "TensorCash",
    "cg": "tensorcash",
@@ -1544,12 +1614,6 @@
    "why": "Its docs could not be read; open, not disproved"
   },
   {
-   "coin": "Neural Engine Byte (NEB)",
-   "price": "$0.1809",
-   "max_supply": "18.03M",
-   "why": "Site unreadable"
-  },
-  {
    "coin": "Lumen (LMN)",
    "price": "$0.02665",
    "max_supply": "63.07M",
@@ -1670,6 +1734,14 @@
    "started": "Dec 2026",
    "price": "$0.0311, needs 32x; $200M value at $1",
    "catch": "Days old: no named team, no audit found, 4 validators, 10% of supply to the project"
+  },
+  {
+   "coin": "Neural Engine Byte (NEB)",
+   "status": "Opt-in",
+   "max_supply": "18.03M",
+   "started": "Nov 2026",
+   "price": "$0.1195, needs 8.4x; $18.03M value at $1",
+   "catch": "About $148K market cap, supply growing about 2% a day, no outside audit"
   },
   {
    "coin": "Pearl (PRL)",
@@ -1864,12 +1936,16 @@
    "detail": "which wallets support its new signatures."
   },
   {
+   "topic": "Neural Engine Byte",
+   "detail": "who is behind it, and its true ATH: CoinGecko shows $0.5996, CoinCheckup $1.60 (23 Nov 2026) and LiveCoinWatch $1.88. The ATH and ATL dates come from BeInCrypto and CoinCheckup."
+  },
+  {
    "topic": "Naoris",
    "detail": "whether its mainnet is now open to the public with an explorer."
   },
   {
    "topic": "Independent checks",
-   "detail": "no independent audit or tracker entry was found for QoreChain, TensorCash, MetaMUI, Diamante, Soqucoin, Qbit, Parano1d, Neptune Cash, Neptune Privacy, Minerva or Tenrai."
+   "detail": "no independent audit or tracker entry was found for QoreChain, TensorCash, MetaMUI, Diamante, Soqucoin, Qbit, Parano1d, Neptune Cash, Neptune Privacy, Minerva, Tenrai or Neural Engine Byte."
   },
   {
    "topic": "Very recent launches",

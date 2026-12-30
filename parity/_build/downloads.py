@@ -65,7 +65,7 @@ DL = {
 
 # the line under each section's big title on this page
 LINE = {'explainers': 'Keep them to watch offline, send to a friend, or post on your socials.',
-        'tutorials': "Every tap shown, in MTG's voice. Handy to keep on your phone while you do each step."}
+        'tutorials': "I talk you through every tap. Keep them on your phone while you do each step."}
 
 # The presentation slides (MTG: "the PDF presentation slides that I will upload once they become available"). One dict per PDF in parity/pdf/:
 #   dict(file='parity-arbitrage-presentation.pdf', title='Parity Arbitrage Presentation', line='One short line on what is inside.', pages=24)
@@ -214,11 +214,11 @@ def write(B, W):
                            f'aria-label="{esc("Watch " + what)}"><span class="pbtn">{ic("pf")}</span></button>')
                 items.append(f'<li class="vf" id="dl-{W.SLUG[k]}" data-k="{k}" data-i="{n}"><div class="pl pl-h"><div class="pl-dev">{B.bar(v["bar"], v["d"])}<div class="pl-scr">{im}{btn}</div></div>'
                              f'<i class="pl-deck" aria-hidden="true"><i></i></i></div><div class="vf-t"><span class="no" aria-hidden="true">{n}</span><h3>{step}{esc(title)}</h3>'
-                             f'<p class="vf-l">{esc(D.SHORT[k])}</p>{meta}</div>{acts}</li>')
+                             f'<p class="vf-l">{esc(D.short(B, k))}</p>{meta}</div>{acts}</li>')
             else:
                 items.append(f'<li class="vr dr" id="dl-{W.SLUG[k]}" data-k="{k}" data-i="{n}"><span class="no" aria-hidden="true">{n}</span>'
                              f'<button type="button" class="th" data-play="{k}" aria-label="{esc("Watch " + what)}"><img src="{a("/parity/img/" + W.THUMBS[k])}" width="400" height="225" loading="lazy" decoding="async" alt=""><i>{ic("pf")}</i></button>'
-                             f'<div class="vr-t"><h3>{step}{esc(title)}</h3><span class="vr-l">{esc(D.SHORT[k])}</span>{meta}</div>{acts}</li>')
+                             f'<div class="vr-t"><h3>{step}{esc(title)}</h3><span class="vr-l">{esc(D.short(B, k))}</span>{meta}</div>{acts}</li>')
         secs.append(f'<section class="vs {s["c"]}" id="{s["id"]}" aria-labelledby="h-{s["id"]}"><div class="vsh"><p class="cnt">{ic("download")}{len(s["keys"])} videos</p>'
                     f'<h2 id="h-{s["id"]}">{nh(s)}</h2><p class="sl">{esc(LINE[s["id"]])}</p></div><ol class="vl">' + ''.join(items) + '</ol></section>')
 
@@ -246,7 +246,7 @@ def write(B, W):
                 f'<span class="pips" aria-hidden="true">' + ''.join(f'<i data-p="{k}"></i>' for k in ks) + f'</span><span class="dn" data-sn="{",".join(ks)}" data-t="{t}">{t}</span><span class="go">See All {len(ks)}{ic("arrow")}</span></a>')
     n = len(order)
     hero = ('<section class="vh" id="top" aria-labelledby="h-dl"><h1 id="h-dl">Download The Parity Videos</h1>'
-            '<p class="wl">Tap Download to save a video. Tap its picture to watch it first.</p>'
+            '<p class="wl">Keep them for yourself, or send one to a friend who keeps asking you about Parity. Tap Download to save a video, or tap its picture to watch it first.</p>'
             f'<div class="cont dn2" id="cont" hidden><p><span><b id="vn">0</b> of {n} videos downloaded</span><button type="button" class="vreset" id="vreset">Start over</button></p></div>'
             '<nav class="doors" aria-label="Sections">' + ''.join(door(s) for s in D.SECTIONS) + '</nav>'
             f'<a class="slim" href="#slides">{ic("file")}<b>Presentation Slides</b><i>{sn if docs else "Coming Soon"}</i></a></section>')

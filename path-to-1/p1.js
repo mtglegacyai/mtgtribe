@@ -38,10 +38,10 @@ const PICKS = [
    hold: ['Small market cap, about $11 million, so the price can swing hard', 'No big product update since May 2025'],
    cg: 'https://www.coingecko.com/en/coins/bubblemaps' },
  { id: 'falcon-finance-ff', sym: 'FF', name: 'Falcon Finance', pin: 6, tag: 'Synthetic dollar USDf, backed by crypto and tokenised assets (launched Sep 2025)', cap: 'max',
-   warn: 'Watch only for now: it hit an all time low this week, and 209 million FF unlock on 29 Dec.',
-   snap: { p: 0.0430, circ: 3.749e9, sup: 10e9, ath: 0.7708, atl: 0.02924, rank: 162 },
+   warn: 'Watch only for now: it hit a new ATL on 30 Dec 2026, and FF unlocks every month.',
+   snap: { p: 0.0243, circ: 3.952e9, sup: 10e9, ath: 0.7708, atl: 0.0235, rank: 162 },
    lift: ['Runs USDf, a dollar coin with about $1.5 billion in circulation', 'Already a top 200 coin, listed on Binance, Upbit, Bybit and Kraken', 'A fixed max supply of 10 billion FF, so no new FF can be minted'],
-   hold: ['About 209 million FF (5.6% of circulating supply) unlock on 29 Dec 2026, and FF unlocks every month', 'Fell about 54% in the week to 11 Dec 2026', 'Run by people from DWF Labs, and USDf briefly lost its dollar link in July 2025'],
+   hold: ['The next unlock is 28 or 29 Jan 2027: 75 million FF (DefiLlama) or about 211 million (Tokenomics.com), and FF unlocks every month', 'Fell about 54% in the week to 11 Dec 2026', 'Run by people from DWF Labs, and USDf briefly lost its dollar link in July 2025'],
    cg: 'https://www.coingecko.com/en/coins/falcon-finance-ff' },
  { id: 'spark-2', sym: 'SPK', name: 'Spark', pin: 7, tag: 'Big lending and savings platform in the Sky family, the makers of the DAI dollar coin (launched Jun 2025)', cap: 'max',
    warn: 'Real business with buybacks and burns, but only about a third of the max supply is circulating.',
@@ -93,7 +93,7 @@ const PICKS = [
    cg: 'https://www.coingecko.com/en/coins/handlpay' }
 ];
 const OUT = [
- { id: 'magma-finance', sym: 'MAGMA', name: 'Magma Finance', why: 'Here so MTG can keep track of it. TGE Dec 2025 and a fixed 1 billion max supply, but far above 10 cents after a jump from about $0.20 to an ATH of $1.24 in two days (26 to 28 Dec 2026) with heavy leveraged trading. About 90% of the supply sits in seven wallets that look linked to the project (not confirmed), and revenue was only about $48,000 in the last 12 months (DefiLlama)', snap: { p: 1.004, sup: 1e9 } },
+ { id: 'magma-finance', sym: 'MAGMA', name: 'Magma Finance', why: 'Here so MTG can keep track of it. TGE Dec 2025 and a fixed 1 billion max supply, but far above 10 cents after a jump from about $0.20 to over $1 in two days (26 to 28 Dec 2026), then to an ATH of $4.69 on 30 Dec 2026, with heavy leveraged trading. About 90% of the supply sits in seven wallets that look linked to the project (not confirmed), and revenue was only about $48,000 in the last 12 months (DefiLlama)', snap: { p: 4.13, sup: 1e9 } },
  { id: 'solv-protocol', sym: 'SOLV', name: 'Solv Protocol', why: 'Two security incidents in 2026, TVL down about 90%, and no buyback or fee share for holders', snap: { p: 0.0034, sup: 9.66e9 } },
  { id: 'renzo', sym: 'REZ', name: 'Renzo', why: 'TVL down about 98% from its peak, and buybacks stopped in March 2026', snap: { p: 0.0025, sup: 10e9 } },
  { id: 'treehouse', sym: 'TREE', name: 'Treehouse', why: 'TVL fell 94%, and its buyback was reported suspended in May 2026', snap: { p: 0.0215, sup: 1e9 } },
@@ -148,6 +148,8 @@ const DATES = [
  { d: '2027-01-15', sym: 'ETHFI', approx: true, t: 'ether.fi team unlock: about 8.9 million ETHFI (mid January)', s: 'Under 1% of the supply, for core contributors. Trackers differ on the exact day and on weekly or monthly steps, and the last team tokens unlock around 15 Mar 2027.' },
  { d: '2027-01-18', sym: 'BMT', t: 'Bubblemaps unlock: about 9.7 million BMT', s: 'About 1.2% of circulating supply, for investors. Small.' },
  { d: '2027-01-15', sym: 'SIGN', t: 'Sign unlock: about 667 to 750 million SIGN', s: 'About 23% to 26% of circulating supply, for backers and early team members. DefiLlama shows 666.67 million, CoinGecko 750 million (500 million for backers in both). A big unlock, so watch for sell pressure around this date.' },
+ { d: '2027-01-25', sym: 'WAL', t: 'Walrus unlock: about 32.7 million WAL', s: 'About 1.2% of circulating supply, for the community reserve, subsidies and Mysten Labs. WAL unlocks every month until 2033.' },
+ { d: '2027-01-28', sym: 'FF', t: 'Falcon Finance unlock: 75 million to about 211 million FF', s: 'DefiLlama shows 75 million FF for the ecosystem on 28 Jan, Tokenomics.com about 211 million on 29 Jan. The vote that passed on 27 Dec may change the amounts. FF unlocks every month.' },
  { d: '2027-01-31', sym: 'NIGHT', approx: true, t: 'Midnight reserve may start paying out (around January)', s: 'Expected when anyone can start running the network. The reserve is a large share of all NIGHT, so watch how fast it pays out.' },
  { d: '2027-03-01', sym: 'NIGHT', approx: true, t: 'Midnight airdrop claims close (early March)', s: 'About 2.5 billion NIGHT were still unclaimed in mid September. What happens to unclaimed NIGHT matters for circulating supply.' }
 ];
@@ -357,7 +359,7 @@ if ('IntersectionObserver' in window) {
  document.querySelectorAll('main > section').forEach((s) => io.observe(s));
 }
 
-fetch('/path-to-1/tokenomics.json?v=15', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
+fetch('/path-to-1/tokenomics.json?v=16', { cache: 'no-cache' }).then((r) => r.ok ? r.json() : null).then((j) => {
  if (j && j.coins) { j.coins.forEach((x) => { TOK[x.sym] = x; }); TOKD = j.updated || ''; render(); }
 }).catch(() => { /* page works without the tokenomics file */ });
 render();

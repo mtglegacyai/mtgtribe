@@ -50,7 +50,7 @@ def vol(sym, page, p=None, card=False, syms=None):
     v = D.VOL[cid]
     txt = 'No recent trades' if v == 0 else 'under $1' if v < 1 else money(v)
     return '<span class="vol" data-vcg="%s" data-vsym="%s"%s>%s<small class="mu ext-s">%s</small></span>' % (
-        e(cid), e('|'.join(syms or [sym])), ' data-vp="%r"' % float(p) if p else '', txt, D.VOL_DAY)
+        e(cid), e('|'.join(syms or [sym])), ' data-vp="%r"' % float(p) if p else '', txt, D.VOL_ON.get(cid, D.VOL_DAY))
 
 
 def pill(kind, text):
@@ -398,14 +398,14 @@ def build():
     nocoin = ''.join('<li><b>%s:</b> %s%s</li>' % (e(a), e(b), '' if a == 'QRL 2.0' else official.html(okey(a), True)) for a, b in D.NO_COIN)
     fails = ''.join('<li><b>%s:</b> %s</li>' % (e(a), e(b)) for a, b in D.FAILS)
 
-    desc = (f'About 100 coins checked on 20 to 23 December 2026. {len(D.DEFAULT)} are quantum resistant by default, {len(D.OPTIN)} are opt-in or partial, and the rest are on testnet, '
+    desc = (f'About 100 coins checked on 20 to 30 December 2026. {len(D.DEFAULT)} are quantum resistant by default, {len(D.OPTIN)} are opt-in or partial, and the rest are on testnet, '
             'on a roadmap or unverified. Signature scheme, live price, ATH, ATL, max supply, circulating supply and tokenomics for each. Research, not advice.')
     ogd = (f'{len(D.DEFAULT)} coins are quantum resistant by default, {len(D.OPTIN)} are opt-in or partial, and no top 100 coin protects its holders by default yet. '
            'Scheme, live price, ATH, ATL, max supply and tokenomics for each.')
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": URL + "#webpage", "url": URL, "name": "Quantum Resistant Coins Radar",
          "description": "Which cryptocurrencies are quantum resistant today, which are opt-in, and which only have a plan, with tokenomics for each.",
-         "inLanguage": "en-ZA", "datePublished": "2026-12-21", "dateModified": "2026-12-25",
+         "inLanguage": "en-ZA", "datePublished": "2026-12-21", "dateModified": "2026-12-30",
          "isPartOf": {"@type": "WebSite", "name": "MTG TRIBE", "url": "https://mtgtribe.com/"},
          "author": {"@type": "Person", "name": "MTG", "url": "https://musathegiant.com/"},
          "primaryImageOfPage": {"@type": "ImageObject", "url": "https://mtgtribe.com/assets/og/quantum-resistant.jpg", "width": 1200, "height": 630}},
@@ -464,7 +464,7 @@ def build():
 
 <section id="overview" class="hero">
  <div class="hero-copy">
-  <p class="kick">Research: 20 to 23 Dec 2026 · Prices: live</p>
+  <p class="kick">Research: 20 to 30 Dec 2026 · Prices: live</p>
   <h1>Which coins are quantum resistant today?<br><span>And how far is each from $1?</span></h1>
   <p class="lede">About 100 coins checked, and {n_live} have quantum protection live on mainnet: {len(D.DEFAULT)} protect every holder by default, and {len(D.OPTIN)} have it as an opt-in or on part of the chain. Every coin shows its signature scheme and its tokenomics: max supply, circulating supply, burns, inflation and unlocks. Each bar starts at today's price and ends at $1. The number on the right is how many times the price would have to grow. Smaller is closer.</p>
  </div>
@@ -547,7 +547,7 @@ def build():
   <div class="rule"><b>2. Newer coin</b><span>Started trading after the April 2024 Bitcoin halving, so the 2028 halving will be its first</span></div>
   <div class="rule"><b>3. No meme coins</b><span>Including coins that began as one</span></div>
  </div>
- <p class="lead2">Only <b>Quantus (QTC)</b> meets all three rules with verified, by default protection. Ten more meet the three rules with weaker, unverified or no protection yet.</p>
+ <p class="lead2">Only <b>Quantus (QTC)</b> meets all three rules with verified, by default protection. Eleven more meet the three rules with weaker, unverified or no protection yet.</p>
  {simple_table(['Coin', 'Quantum status', 'Max supply', 'Started', 'Price and distance to $1', '24h volume', 'The catch'], fit_rows, 't-fit')}
  <h3 class="sub">Coins that miss one rule</h3>
  <ul class="plain">{fails}</ul>

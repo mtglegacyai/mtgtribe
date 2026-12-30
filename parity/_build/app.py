@@ -36,16 +36,19 @@ DEEP = [('gap', 'scale', 'The Gap', 'The Gap', 'te'), ('diff', 'zap', 'Not Crypt
 
 def journey(B):
     """the five steps of the path: key, icon, title, one line on Home, the words on Steps, the video"""
-    esc = B.esc
+    esc, say = B.esc, B.say
     return [
      ('learn', 'play', 'See How Parity Works', 'One event, two prices, one gap. It takes 2 minutes.',
       'Two platforms can price the same event differently. Watch how Parity looks for that gap.', 'explainer'),
-     ('join', 'userplus', 'Create Your Free Account', "Parity joins by personal invitation. MTG's link is yours.",
-      "Parity joins by personal invitation. MTG's link is your invitation: create your free account in a few minutes, and fund it when you're ready.", None),
+     ('join', 'userplus', 'Create Your Free Account', say("You join by personal invitation, and my link is yours.", "Parity joins by personal invitation. MTG's link is yours."),
+      say("You can only join Parity by personal invitation, and my link is yours. Creating your account is free and takes a few minutes. You don't have to fund it today: do that when you're ready.",
+          "Parity joins by personal invitation. MTG's link is your invitation: create your free account in a few minutes, and fund it when you're ready."), None),
      ('twofa', 'shield', 'Turn On 2FA', 'A second lock for your account and your withdrawals.',
-      'Two-factor authentication protects your withdrawals. The video shows every tap, with Google Authenticator.', 'twofa'),
-     ('fund', 'wallet', 'Add Funds', f'{B.MIN} to start, in USDT or USDC. Follow a real deposit, tap by tap.',
-      f"In your dashboard, tap <b>Funds</b>: USDT or USDC on ERC20 or BEP20, no deposit fee. {B.MIN} is today's minimum, expected to rise to <b>{B.RISE}</b>. "
+      say('A second lock on your door: even if someone learns your password, they still need the code from your phone. The video shows every tap, with Google Authenticator.',
+          'Two-factor authentication protects your withdrawals. The video shows every tap, with Google Authenticator.'), 'twofa'),
+     ('fund', 'wallet', 'Add Funds', f'{B.MIN} to start, in USDT or USDC. Follow ' + say('my', 'a') + ' real deposit, tap by tap.',
+      say("In your dashboard, tap <b>Funds</b>. You send USDT or USDC, two digital dollars. ERC20 and BEP20 are the two roads they can travel on: choose the same one on both sides, every time. There's no deposit fee. ",
+          "In your dashboard, tap <b>Funds</b>: USDT or USDC on ERC20 or BEP20, no deposit fee. ") + f"{B.MIN} is today's minimum, expected to rise to <b>{B.RISE}</b>. "
       f'Already funded? Add more from <b>{B.ADD_MIN}</b>.', 'deposit'),
      ('proof', 'receipt', 'Submit Your Proof Of Payment', 'So Parity can check your payment and credit your deposit.',
       f'{esc(B.PROOF_LEAD)} Under <b>Funds</b>, fill in <b>Amount sent / to send</b> and your <b>Transaction hash</b>, then tap <b>Submit payment for verification</b>.', 'proof'),
@@ -111,6 +114,7 @@ def page(B, W):
 
     inapp = lambda s: (s.replace('his photo is on this page', 'his photo is in this app').replace('shows it on this page', 'shows it in this app')
                        .replace('Tap Log In at the top of this page', 'Tap Log In at the top of this app'))
+    if B.MINE: inapp = lambda s: s.replace('on this page', 'in this app').replace('this page', 'this app')
     qs = {q: inapp(x) for q, x in X['faq'].items()}
     for q, x in qs.items(): assert 'this page' not in x, 'an answer talks about "this page" inside the app: ' + q
 
@@ -142,17 +146,17 @@ def page(B, W):
 <div class="tiles">
  <p class="tile tl-min"><span class="tk2">Minimum To Start</span><b>{B.MIN}</b></p>
  <p class="tile tl-rise"><span class="tk2">Expected To Rise</span><b>{B.RISE_PILL}</b></p>
- <p class="tile tl-free"><span class="tk2">Free Account</span><b>MTG Helps You</b></p>
+ <p class="tile tl-free"><span class="tk2">Free Account</span><b>{B.say("I'll Help You", 'MTG Helps You')}</b></p>
 </div>
 <nav aria-label="Explore Parity"><h2 class="gh2">Explore</h2><ul class="grid">{grid}</ul></nav>
 <a class="cutc" href="#/timing">{clock}<span class="cc"><span class="ck1">Next Deposit Cutoff</span><b id="cut-in">7 PM Panama Time</b><span id="cut-at">New deposits sent before 7 PM Panama time are generally posted the same day.</span></span>{ic("chev", "rt")}</a>
 <ul class="rows">
- <li><a {WALINK}>{B.wav(46)}<span><b>Chat With MTG</b>A real person, on WhatsApp</span>{ic("chev", "rt")}</a></li>
+ <li><a {WALINK}>{B.wav(46)}<span><b>{B.say("Chat With Me", "Chat With MTG")}</b>A real person, on WhatsApp</span>{ic("chev", "rt")}</a></li>
  <li data-install hidden><a href="#/install"><span class="ri">{ic("phone")}</span><span><b>Keep It On Your Home Screen</b>Free, and no app store needed</span>{ic("chev", "rt")}</a></li>
  <li><button type="button" id="share"><span class="ri">{ic("share")}</span><span><b>Share Parity With A Friend</b>Sends mtgtribe.com/parity</span>{ic("chev", "rt")}</button></li>
  <li><a {L}><span class="ri">{ic("login")}</span><span><b>Log In To Parity</b>Opens your account on parity.club{NT}</span>{ic("chev", "rt")}</a></li>
 </ul>
-<footer class="foot"><p>MTG's own app as an independent Parity member, not Parity's official app (parity.club). Invited by someone else? Please use their link. Trading and arbitrage involve risk, including loss of capital, and returns are not guaranteed. What you watch and tick here stays on your phone. <a href="/parity/">Full website</a> · <a href="{B.PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p><p class="mtg">MTG 👑 | Your Digital Architect</p></footer>
+<footer class="foot"><p>{B.say('This is my own app as an independent', "MTG's own app as an independent")} Parity member, not Parity's official app (parity.club). Invited by someone else? Please use their link. Trading and arbitrage involve risk, including loss of capital, and returns are not guaranteed. What you watch and tick here stays on your phone. <a href="/parity/">Full website</a> · <a href="{B.PRIVACY}" target="_blank" rel="noopener">Privacy Policy</a></p><p class="mtg">MTG 👑 | Your Digital Architect</p></footer>
 </section>'''
 
     # -------------------------------------------------------------- Watch: the video dashboard's sections, one at a time
@@ -166,15 +170,15 @@ def page(B, W):
             step = f'<span class="stp">Step {n}<span class="sr">: </span></span>' if tut else ''
             lis += (f'<li class="vr" data-k="{k}"><span class="no" aria-hidden="true">{n}</span><span class="th" aria-hidden="true"><img src="{pic(k)}" width="400" height="225" loading="lazy" decoding="async" alt="">'
                     f'<i>{ic("pf")}</i></span><div class="vr-t"><h3>{step}<button type="button" data-play="{k}" aria-label="{esc("Play: " + title + " (" + V[k]["d"] + ")")}">{esc(title)}</button></h3>'
-                    f'<span class="vr-l">{esc(D.SHORT[k])}</span><div class="vm"><span class="du">{ic("pf")}{V[k]["d"]}</span>{status}</div></div></li>')
-        lists += f'<div class="vs {s["c"]} wt1 wt1-{si}"><h2 class="sr">{esc(s["name"])}</h2><p class="wln">{esc(s["line"])}</p><ol class="vl">{lis}</ol></div>'
+                    f'<span class="vr-l">{esc(D.short(B, k))}</span><div class="vm"><span class="du">{ic("pf")}{V[k]["d"]}</span>{status}</div></div></li>')
+        lists += f'<div class="vs {s["c"]} wt1 wt1-{si}"><h2 class="sr">{esc(s["name"])}</h2><p class="wln">{esc(D.line(B, s))}</p><ol class="vl">{lis}</ol></div>'
     seg = ''.join(f'<input type="radio" name="wt" id="wt{i}" class="sr"{" checked" if i == 0 else ""}><label for="wt{i}">{s["tab"]}<small data-sn="{",".join(s["keys"])}">{len(s["keys"])}</small></label>' for i, s in enumerate(D.SECTIONS))
     first = order[0]
     watch = f'''<section class="scr wv" id="s-watch" data-title="Watch" aria-labelledby="h-watch">
 <h2 class="big" id="h-watch">Watch</h2>
 <div class="un" id="un"><div class="pl pl-h"><div class="pl-dev"><div class="pl-bar"><span class="pl-l"><span class="pl-tx" id="un-k">Start Here</span></span><i class="pl-cam" aria-hidden="true"></i><span class="pl-r"><span class="pl-tx" id="un-d">{V[first]["d"]}</span></span></div>
  <div class="pl-scr"><img id="un-i" src="{cover(first)}" width="1280" height="720" loading="lazy" decoding="async" alt=""><button type="button" class="vplay pulse" id="un-b" data-play="{first}" aria-label="{esc("Play: " + W.CARD[first][0])}"><span class="pbtn">{ic("pf")}</span></button></div></div><i class="pl-deck" aria-hidden="true"><i></i></i></div>
- <p class="un-t" id="un-t">{esc(W.CARD[first][0])}</p><p class="un-l" id="un-l">{esc(D.SHORT[first])}</p></div>
+ <p class="un-t" id="un-t">{esc(W.CARD[first][0])}</p><p class="un-l" id="un-l">{esc(D.short(B, first))}</p></div>
 <div class="seg" role="group" aria-label="Choose a list">{seg}{lists}</div>
 <p class="wfoot"><span id="wcount"></span><button type="button" class="vreset" id="vreset" hidden>Start over</button></p>
 </section>'''
@@ -194,27 +198,27 @@ def page(B, W):
 <ul class="rows">
  <li><a href="#/terms"><span class="ri">{ic("file")}</span><span><b>The Terms, Up Front</b>Fees, minimums, withdrawals, the hold</span>{ic("chev", "rt")}</a></li>
  <li><a href="#/timing"><span class="ri">{ic("calendar")}</span><span><b>When Does It Start Trading?</b>Posted, trades, results</span>{ic("chev", "rt")}</a></li>
- <li><a {WALINK}>{B.wav(46)}<span><b>Stuck On A Step?</b>MTG is one message away</span>{ic("chev", "rt")}</a></li>
+ <li><a {WALINK}>{B.wav(46)}<span><b>Stuck On A Step?</b>{B.say("I'm one message away", 'MTG is one message away')}</span>{ic("chev", "rt")}</a></li>
 </ul>
 <p class="wfoot"><span>Ticks stay on this phone only.</span><button type="button" class="vreset" id="sreset" hidden>Start over</button></p>
 </section>'''
 
     # -------------------------------------------------------------- Answers: search, or a topic
-    chips = ''.join(f'<input type="radio" name="tq" id="tq{i}" class="sr"{" checked" if i == 0 else ""}><label for="tq{i}">{t}</label>' for i, (t, _, _) in enumerate(SEC.TOPICS))
-    pans = ''.join(f'<div class="qp qp{i}">' + ''.join(qs[q] for q in l) + '</div>' for i, (_, _, l) in enumerate(SEC.TOPICS))
+    chips = ''.join(f'<input type="radio" name="tq" id="tq{i}" class="sr"{" checked" if i == 0 else ""}><label for="tq{i}">{t}</label>' for i, (t, _, _) in enumerate(SEC.topics(B)))
+    pans = ''.join(f'<div class="qp qp{i}">' + ''.join(qs[q] for q in l) + '</div>' for i, (_, _, l) in enumerate(SEC.topics(B)))
     answers = f'''<section class="scr" id="s-answers" data-title="Answers" aria-labelledby="h-answers">
 <h2 class="big" id="h-answers">Answers</h2>
 <form class="find" role="search" action="#/answers"><label class="sr" for="q">Search the answers</label>{ic("search")}<input type="search" id="q" placeholder="Try: withdraw, minimum, 2FA" autocomplete="off" enterkeyhint="search"><button type="button" id="qx" aria-label="Clear the search" hidden>{ic("x")}</button></form>
 <p class="qn" id="qn" aria-live="polite"></p>
 <div class="sec s-te fl"><fieldset class="faq" id="faq"><legend class="sr">Choose a topic</legend>{chips}{pans}</fieldset></div>
-<div class="ask"><p>Can't find it?</p><a class="inl wa" id="askwa" {WALINK}>{B.wav(34)}<span>Ask MTG On WhatsApp</span></a></div>
+<div class="ask"><p>Can't find it?</p><a class="inl wa" id="askwa" {WALINK}>{B.wav(34)}<span>{B.say("Ask Me On WhatsApp", "Ask MTG On WhatsApp")}</span></a></div>
 </section>'''
 
     # -------------------------------------------------------------- the screens Home opens
     def deep(k, title, body): return f'<section class="scr deep" id="s-{k}" data-title="{esc(title)}" aria-label="{esc(title)}">{body}</section>'
     names = {k: t for k, _, t, _, _ in DEEP}
-    tb = (f'<div class="sec s-te"><header class="hd"><h2>The Terms, Up Front</h2><p class="sub">What it costs, what the minimums are and how withdrawals work, before you start.</p></header>'
-          + swap(terms, '<h3 class="tth">The Terms, Up Front</h3>', '') + f'<div class="mid">{join}</div></div>')
+    tb = (f'<div class="sec s-te"><header class="hd"><h2>The Terms, Up Front</h2><p class="sub">' + B.say("These are the rules I'd want to read before I put in a cent: what it costs, the minimums, and how withdrawals work.", 'What it costs, what the minimums are and how withdrawals work, before you start.') + '</p></header>'
+          + re.sub(r'(<div class="terms rv" id="terms">)<p class="bhp">.*?</p>', r'\1', swap(terms, '<h3 class="tth">The Terms, Up Front</h3>', ''), flags=re.S) + f'<div class="mid">{join}</div></div>')
     more = lambda k, i, t, s: f'<ul class="rows nx"><li><a href="#/{k}"><span class="ri">{ic(i)}</span><span><b>{t}</b>{s}</span>{ic("chev", "rt")}</a></li></ul>'
     inst = f'''<div class="sec s-go inst"><header class="hd"><span class="ico">{B.mark("mk")}</span><h2>Keep It On Your Home Screen</h2><p class="sub">Free, no app store, and it updates by itself. It opens like any other app.</p></header>
  <p class="ok1" data-os="done" hidden>{ic("check")}<span><b>Already installed</b>You're using the app now.</span></p>
@@ -236,6 +240,7 @@ def page(B, W):
                deep('timing', names['timing'], part['timing'] + more('steps', 'steps', 'Back To Your Steps', 'Pick up where you left off')),
                deep('plan', names['plan'], part['plan']), deep('install', 'Install The App', inst)]
     body_s = '\n'.join(screens)
+    if B.MINE: body_s = inapp(body_s)
 
     tab = lambda k, i, t: f'<a href="#/{k}" data-t="{k}"{" class=\"on\" aria-current=\"page\"" if k == "home" else ""}>{ic(i)}<span>{t}</span></a>'
     dock = (f'<nav class="dock" aria-label="App">{tab(*TABS[0])}{tab(*TABS[1])}<a class="go" {R} aria-label="Join Parity: opens Parity\'s sign-up page in a new tab"><span class="disc">{ic("userplus")}</span><span>Join</span></a>'
@@ -243,10 +248,10 @@ def page(B, W):
 
     mtgv = {k: {'t': V[k]['t'], 'bar': V[k]['bar'], 'd': V[k]['d'], 'o': V[k]['o'], 's': B.med(V[k]['file']), 'h': B.med(V[k]['hd']),
                 'p': a(B.poster(V[k])) if V[k]['o'] == 'v' else cover(k), **({'l': B.lite(V[k]['file'])} if B.lite(V[k]['file']) else {})} for k in order}
-    data = {'order': order, 'card': {k: [W.CARD[k][0], V[k]['d'], D.SHORT[k], cover(k)] for k in order}, 'steps': [j[0] for j in J], 'site': B.URL}
+    data = {'order': order, 'card': {k: [W.CARD[k][0], V[k]['d'], D.short(B, k), cover(k)] for k in order}, 'steps': [j[0] for j in J], 'site': B.URL}
 
     read = lambda f: open(os.path.join(HERE, f), encoding='utf-8').read()
-    css = B.mincss(read('parity.css') + read('sections.css')) + B.mincss(scoped(D.CSS)) + B.mincss(read('app.css'))
+    css = B.mincss(read('parity.css') + read('sections.css')) + B.mincss(scoped(D.CSS)) + B.mincss(read('app.css') + (read('mine.css') if B.MINE else ''))
     # the website's own globe and orbits, here turning inside Home's dial
     sky = re.sub(r"    if \(W >= 980\) G = .*?\n    else G = .*?\n", "    var dl = d.querySelector('.dial'), b = dl && dl.offsetWidth ? dl.getBoundingClientRect() : 0;\n"
                  "    G = b ? { x: b.left + b.width / 2, y: b.top + (w.pageYOffset || 0) + b.height / 2, r: b.width * .56 } : { x: W / 2, y: H * .26, r: 130 };\n", read('sky.js'))

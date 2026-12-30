@@ -20,7 +20,7 @@ lead to a glass that waits. **Follow:** a board whose lines turn over, day by da
 letters. At the end we fly out the same way and the screen closes. Wide: the telephone lies on its side, cards next to each other. Tall: it stands, cards one under the other, and the camera scrolls. Extra answer: how you log in. The
 walkthrough video of the same page stays under the film; `sitemap.py` keeps both.
 
-Page 5, What Will You See Each Day? (`track/film.js`, 1:02 and one extra answer): one LINE is the hero. YES and NO clap together and become a bar with its time and its result; lines pile into a day, seven days are a week, thirty a month.
+Page 5, What Will You See Each Day? (`daily/film.js`, 1:02 and one extra answer): one LINE is the hero. YES and NO clap together and become a bar with its time and its result; lines pile into a day, seven days are a week, thirty a month.
 Then the day opens: its 24 lines fly out and lie down as the steps of a staircase on black water, each one higher or lower than the last by exactly its own cents, and you walk it: **the curve**, with the gains so far over your head, down a
 step at the red one. **Each line** is taken apart (question, time, result) and goes back into the list, where the red one is clipped in with its minus sign. **The count** is three glass tubes, one ball for a trade whatever its size, and
 digital dollars are turned away at a barrier. **The scale** is $100 as a wall of 100 coins, one of them pulled out as a dial of 100 cents. All of it is one and the same sample day (`DAY`: 24 trades, 21 gains, 3 losses, +$0.31), so every
@@ -59,7 +59,7 @@ Listen to the last ten seconds alone before showing it: does it sound finished w
 | `how/film.js` | page 2: the shots go by station (a heading, `STEP`), the whole ring is turned under the lens so the light always comes from the camera's side; `atTop` turns every station to the camera when it is seen from above |
 | `team/film.js` | page 3: two towers, one bridge (`pylon`, `bridge`, `app3`), the small people who walk over it (`crowd`), the robot's places (`BP`), the two companies in its extra answer (`answer`). The founders' photos are the ones of the page, never moved, lit or changed: `PHOTO` undoes the film's own tone so they look the same here |
 | `app/film.js` | page 4: the telephone (`giant`), its three cards (`open1`, `fund`, `follow`), what is not in use waits under the water (`sunk`), names over the cards (`names`) and inside them (`here`), the login in its extra answer (`answer`) |
-| `track/film.js` | page 5: the sample day in cents (`DAY`, everything reads it), the calendar (`cal`), the staircase (`steps`, `walkAt` = where you are on it), the line taken apart (`parts`), the list (`listB`), the tubes (`count`), the wall and the dial (`scale`), the pair of scales in its extra answer (`answer`) |
+| `daily/film.js` | page 5: the sample day in cents (`DAY`, everything reads it), the calendar (`cal`), the staircase (`steps`, `walkAt` = where you are on it), the line taken apart (`parts`), the list (`listB`), the tubes (`count`), the wall and the dial (`scale`), the pair of scales in its extra answer (`answer`) |
 | `render.js` | pictures: `node render.js what wide .4 test 8.6,33.4 OUT` for a look, `range` for the film |
 | `farm.sh` | every picture of the film: `bash farm.sh what 111 $W` (about 2 hours) |
 | `encode.py` | pictures and her voice become the films, the covers and `neuralbet/_build/voice/what.film.json` |

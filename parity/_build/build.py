@@ -817,7 +817,8 @@ FAQ = [
   "prediction market platforms price the same outcome differently, then checks the costs and the rules on both sides before it acts. "
   "You fund your account with digital dollars (USDT or USDC), and I think that's why people mix the two up."),
  ('Is Parity gambling?', _c['Is Parity gambling?']),
- ('Who is the founder and CEO of Parity Arbitrage?', _c['Who is the founder and CEO of Parity Arbitrage?']),
+ ('Who is the founder and CEO of Parity Arbitrage?', _c['Who is the founder and CEO of Parity Arbitrage?'].replace(
+  'Panama is the planned jurisdiction of incorporation.', 'Parity plans to register the company in Panama.')),
  ('How big are prediction markets?', _c['How big are prediction markets?']),
  ('What are the minimum deposit and withdrawal amounts?', _c['What are the minimum deposit and withdrawal amounts?']),
  ('Do I earn commissions just by sharing my link?',

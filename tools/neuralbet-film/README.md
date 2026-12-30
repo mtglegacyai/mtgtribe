@@ -27,6 +27,12 @@ digital dollars are turned away at a barrier. **The scale** is $100 as a wall of
 number agrees with every other one, always beside SAMPLE DATA or SAMPLE DAY; the days, the week and the month carry no amounts. Then NOT A FORECAST, FROM NEURAL BET and NOT LIVE on their words. Extra answer: why above 97%, on a pair of
 scales, one disc for a cent. A line of hers that is heard wrong can be recorded alone and laid into its own slot, so the pictures keep their times ("Your gains, so far": the comma gives the s back).
 
+Page 6, Where Does Your Money Go? (`money/film.js`, 1:08 and one extra answer): two islands and one drawbridge. On yours a giant leather wallet with one lock, and you hold the only key. The big **switch** hangs over the way out like a gate: green, the bridge lies down and
+what arrives rolls straight across; grey, the bridge stands up and the coins wait in the wallet. Across it they roll through the ring (ULENDY, a lending program) into the company's glass room, and a paper flies back to you: THE LOAN, OWED TO YOU. The way back is a small
+ferry, steered by the robot: you ask, the board with the terms of your loan says when, and it brings the coins home. Then what being paid back rests on: one pillar, the company, and next to it only the outline of where collateral would stand. No amount of money is shown, so
+nothing can look like a result; the extra answer (a neighbour, $100, a watch) is marked EXAMPLE. Its square thumbnail is drawn for itself (`money:SQF`, `money/sq.webp`).
+
+
 ## Every film ends properly (MTG, 28 Dec 2026)
 
 **A new cut gets a new file name** (`TAKE` in encode.py: `...-explained-2-wide.mp4`), never the old one: media.mtgtribe.com is one storage for the live website and the
@@ -60,6 +66,7 @@ Listen to the last ten seconds alone before showing it: does it sound finished w
 | `team/film.js` | page 3: two towers, one bridge (`pylon`, `bridge`, `app3`), the small people who walk over it (`crowd`), the robot's places (`BP`), the two companies in its extra answer (`answer`). The founders' photos are the ones of the page, never moved, lit or changed: `PHOTO` undoes the film's own tone so they look the same here |
 | `app/film.js` | page 4: the telephone (`giant`), its three cards (`open1`, `fund`, `follow`), what is not in use waits under the water (`sunk`), names over the cards (`names`) and inside them (`here`), the login in its extra answer (`answer`) |
 | `daily/film.js` | page 5: the sample day in cents (`DAY`, everything reads it), the calendar (`cal`), the staircase (`steps`, `walkAt` = where you are on it), the line taken apart (`parts`), the list (`listB`), the tubes (`count`), the wall and the dial (`scale`), the pair of scales in its extra answer (`answer`) |
+| `money/film.js` | page 6: the switch and the bridge that follows it (`sw`, `br`, `gate`, `bridge`), the wallet (`wallet`), when each coin arrives, crosses and comes home (`DROPS`, `WAITS`, `CROSS`, `BACKS`), the papers (`papers`), the ring (`ring`), the company (`firm`), the ferry and its board (`ferry`, `board`), what the loan rests on (`rests`), the page with the terms (`terms`), the neighbour and the watch (`answer`) |
 | `render.js` | pictures: `node render.js what wide .4 test 8.6,33.4 OUT` for a look, `range` for the film |
 | `farm.sh` | every picture of the film: `bash farm.sh what 111 $W` (about 2 hours) |
 | `encode.py` | pictures and her voice become the films, the covers and `neuralbet/_build/voice/what.film.json` |

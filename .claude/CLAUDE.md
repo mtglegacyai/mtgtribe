@@ -977,6 +977,24 @@ MTG: "My neuralbet website must be at mtgtribe.com/neuralbet this website is abo
 - **The minimum is $100, settled (MTG, 27 Dec 2026: "definitely $100 ... they have not yet updated their slides and some of their documentation"):** never leave it open on a page again. The guide
   and FAQ still show $3,000: one calm line says so.
 
+## Private Alpha (Alpha Wave), mtgtribe.com/private-alpha (MTG, 30 Dec 2026)
+
+MTG is a beta tester of Private Alpha (waiting list name: Alpha Wave, firstwavealpha.com) and asked for "a beautiful page that looks like their official website", short, for his tribe and
+for ads, plus a short tutorial. **Live since 30 Dec 2026** (MTG: "Publish it", after he read the register results below). His referral link: https://www.firstwavealpha.com/join/aw-ftxv7qpqi5qi4n3m2zkj (`rel="sponsored noopener"`).
+- **This repository is public: only the page and its builder are in it** (`private-alpha/_build/build.py` writes the page). The videos (`private-alpha/media/`, ignored by git) play from media.mtgtribe.com:
+  `tools/media/r2media.py sync` before a rebuild that uses a new one. The tutorial kit, the transcripts, the fact sheet and the labelled people sheet stay in the private bucket `prenet-media`, folder
+  `private-alpha/2026-12-30/` (its `page.tar.gz` also holds the videos: a rebuild needs them in place).
+- **Two calls and the inside of the app are confidential.** Until Alpha Wave gives MTG written permission: no app screens, no clip, slide or fact from those calls on a page, in a video or in an ad. The
+  fact sheet says which calls are open. The tutorial has two cuts: the public one (register, wait, log in; 1:46) and the full one (3:03), which is only for MTG.
+- The page never quotes their return figures, says "Invited by MTG" and "not the official website", and keeps the list "What I Know, And What I'm Still Waiting For". Update that list as answers come in.
+- **Registers checked 30 Dec 2026 (MTG: "Yes, check the official company and regulator registers"):** no licence under this name in any register that opened (South Africa, Singapore, Hong Kong, Dubai,
+  European Union, United States), no company that can be linked to it, no warning about it. Never write that it is licensed, registered or legal, and never point to Alpha Wave Global, LP (another firm).
+  When they give a company name and number, check those. Any other internet search about this project: ask MTG first (his words: "for now, don't search the internet").
+- Still open, his to do: written permission for the people's clips and the app's screens, his own withdrawal test, the company's name and licence. If anyone asks for a clip to come off: take the person out
+  of `people.py`, rebuild, and delete the MP4 from the bucket `mtgtribe-media`. It is not in his income stream order until he says so. No paid ads before he has their answers.
+- A lesson for every tutorial with two cuts from one take: `place_voice.py` must cut from the list of ALL recorded sentences, not only the ones in that cut, or the unused ones play underneath. Always
+  listen back to the finished file.
+
 ## Quantum Resistant Coins Radar follows Path to $1 (MTG, 22 Dec 2026)
 
 "Make this page: mtgtribe.com/quantum-resistant look, behave, and be arranged like this one: mtgtribe.com/path-to-1 and publish." So

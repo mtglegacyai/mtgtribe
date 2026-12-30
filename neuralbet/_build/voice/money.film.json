@@ -1,0 +1,20 @@
+{
+ "wide": {
+  "w": 1600,
+  "h": 900,
+  "s": 700,
+  "poster": "where-your-money-goes-in-neural-bet-explained-wide-cover.webp?v=680fb9b5",
+  "hd": "where-your-money-goes-in-neural-bet-explained-wide.mp4?v=3e5873a3",
+  "lite": "where-your-money-goes-in-neural-bet-explained-wide-lite.mp4?v=7cda3a82",
+  "cover": "where-your-money-goes-in-neural-bet-explained-wide-cover.mp4?v=e956e816"
+ },
+ "tall": {
+  "w": 1080,
+  "h": 1350,
+  "s": 900,
+  "poster": "where-your-money-goes-in-neural-bet-explained-tall-cover.webp?v=a4421a89",
+  "hd": "where-your-money-goes-in-neural-bet-explained-tall.mp4?v=6107bc02",
+  "lite": "where-your-money-goes-in-neural-bet-explained-tall-lite.mp4?v=e22bcc6e",
+  "cover": "where-your-money-goes-in-neural-bet-explained-tall-cover.mp4?v=b8d7af89"
+ }
+}

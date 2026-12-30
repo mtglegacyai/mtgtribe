@@ -14,7 +14,8 @@ pay=pˈA that's=ðˈæts page=pˈAʤ you'll=jul thank=θˈæŋk watching=wˈɑʧ
 adds=ˈædz appears=əpˈɪɹz describes=dəskɹˈIbz differs=dˈɪfəɹz hours=ˈWəɹz orders=ˈɔɹdəɹz others=ˈʌðəɹz rules=ɹˈulz runs=ɹˈʌnz sides=sˈIdz starts=stˈɑɹts steps=stˈɛps waits=wˈAts again=əɡˈɛn all=ˈɔl alone=əlˈOn app=ˈæp at=æt back=bˈæk because=bəkˈʌz below=bəlˈO bought=bˈɔt built=bˈɪlt buy=bˈI by=bI check=ʧˈɛk compute=kəmpjˈut could=kʊd day=dˈA deadline=dˈɛdlˌIn does=dˈʌz eighty=ˈATi engine=ˈɛnʤən fifty=fˈɪfti five=fˈIv four=fˈɔɹ go=ɡˌO gone=ɡˈɔn has=hæz isn't=ˈɪzᵊnt just=ʤˈʌst line=lˈIn list=lˈɪst loop=lˈup loss=lˈɔs match=mˈæʧ method=mˈɛθəd must=mˈʌst once=wˈʌns ourselves=Wɹsˈɛlvz out=ˈWt pair=pˈɛɹ percent=pəɹsˈɛnt quarter=kwˈɔɹTəɹ reach=ɹˈiʧ reads=ɹˈidz report=ɹəpˈɔɹt say=sˈA says=sˈɛz six=sˈɪks skipped=skˈɪpt small=smˈɔl sold=sˈOld sometimes=sˈʌmtˌImz that=ðæt them=ðˌɛm too=tˈu up=ˌʌp used=jˈuzd watch=wˈɑʧ we=wi who=hˌu work=wˈɜɹk your=jʊɹ
 advisory=ədvˈIzəɹi apps=ˈæps asks=ˈæsks backgrounds=bˈækɡɹˌWndz bitpanda=bˈɪtpˌændə borrows=bˈɑɹOz build=bˈɪld caporgno=kəpˈɔɹnjO co=kˈO companies=kˈʌmpəniz crypto=kɹˈɪptˌO either=ˈiðəɹ everyday=ˈɛvɹidˌA expert=ˈɛkspˌɜɹt founders=fˈWndəɹz fund=fˈʌnd kiln=kˈɪln knows=nˈOz lavarague=lˌævəɹˈɑɡ lists=lˈɪsts lucas=lˈukəs manager=mˈænɪʤəɹ markets=mˈɑɹkəts million=mˈɪljᵊn mobula=mˈɑbjələ other=ˈʌðəɹ oversees=ˌOvəɹsˈiz photos=fˈOtOz pierre=piˈɛɹ prediction=pɹidˈɪkʃən presented=pɹəzˈɛntᵻd presents=pɹəzˈɛnts product=pɹˈɑdˌʌkt publishes=pˈʌblɪʃᵻz puts=pˈʊts real=ɹˈiᵊl sheridan=ʃˈɛɹədᵊn side=sˈId software=sˈɔftwˌɛɹ solutions=səlˈuʃənz stand=stˈænd states=stˈAts the=ðə then=ðˈɛn trading=tɹˈAdɪŋ trust=tɹˈʌst united=junˈITəd use=jˈuz wallet=wˈɑlət wyoming=wIˈOmɪŋ years=jˈɪɹz yield=jˈild
 account=əkˈWnt address=ədɹˈɛs alike=əlˈIk along=əlˈɔŋ amounts=əmˈWnts arrives=əɹˈIvz auto=ˈɔTO chat=ʧˈæt code=kˈOd copy=kˈɑpi dashboard=dˈæʃbˌɔɹd data=dˈATə deposit=dəpˈɑzət download=dˈWnlˌOd each=ˈiʧ exchange=ɪksʧˈAnʤ fills=fˈɪlz follow=fˈɑlO forecast=fˈɔɹkˌæst gains=ɡˈAnz green=ɡɹˈin grey=ɡɹˈA home=hˈOm keeps=kˈips know=nˈO lent=lˈɛnt login=lˈɔɡˌɪn losses=lˈɔsᵻz new=nˈu nothing=nˈʌθɪŋ only=ˈOnli open=ˈOpᵊn opens=ˈOpᵊnz password=pˈæswˌɜɹd phone=fˈOn protect=pɹətˈɛkt queue=kjˈu receive=ɹəsˈiv result=ɹəzˈʌlt sample=sˈæmpᵊl screen=skɹˈin send=sˈɛnd shows=ʃˈOz sofa=sˈOfə switch=swˈɪʧ tap=tˈæp turn=tˈɜɹn verification=vˌɛɹəfəkˈAʃən way=wˈA while=wˌIl
-added=ˈædᵻd gained=ɡˈAnd becomes=bəkˈʌmz bigger=bˈɪɡəɹ climbs=klˈImz count=kˈWnt counts=kˈWnts curve=kˈɜɹv dips=dˈɪps down=dˌWn draw=dɹˈɔ drawn=dɹˈɔn end=ˈɛnd far=fˈɑɹ goes=ɡˈOz itself=ɪtsˈɛlf lines=lˈInz live=lˈIv losing=lˈuzɪŋ lost=lˈɔst many=mˈɛni minus=mˈInəs month=mˈʌnθ more=mˈɔɹ most=mˈOst moves=mˈuvz number=nˈʌmbəɹ or=ɔɹ round=ɹˈWnd rounds=ɹˈWndz scale=skˈAl sign=sˈIn stays=stˈAz tells=tˈɛlz they=ðA time=tˈIm trades=tɹˈAdz us=ˌʌs week=wˈik where=wˌɛɹ""".split())
+added=ˈædᵻd gained=ɡˈAnd becomes=bəkˈʌmz bigger=bˈɪɡəɹ climbs=klˈImz count=kˈWnt counts=kˈWnts curve=kˈɜɹv dips=dˈɪps down=dˌWn draw=dɹˈɔ drawn=dɹˈɔn end=ˈɛnd far=fˈɑɹ goes=ɡˈOz itself=ɪtsˈɛlf lines=lˈInz live=lˈIv losing=lˈuzɪŋ lost=lˈɔst many=mˈɛni minus=mˈInəs month=mˈʌnθ more=mˈɔɹ most=mˈOst moves=mˈuvz number=nˈʌmbəɹ or=ɔɹ round=ɹˈWnd rounds=ɹˈWndz scale=skˈAl sign=sˈIn stays=stˈAz tells=tˈɛlz they=ðA time=tˈIm trades=tɹˈAdz us=ˌʌs week=wˈik where=wˌɛɹ
+ask=ˈæsk being=bˈiɪŋ called=kˈɔld collateral=kəlˈæTəɹəl decides=dəsˈIdz here=hˈɪɹ hold=hˈOld holds=hˈOldz into=ˌɪntu key=kˈi lands=lˈændz land=lˈænd leaves=lˈivz lending=lˈɛndɪŋ llc=ˌɛlˌɛlsˈi neighbour=nˈAbəɹ off=ˈɔf owes=ˈOz their=ðˌɛɹ through=θɹˌu plain=plˈAn program=pɹˈOɡɹˌæm rely=ɹəlˈI rests=ɹˈɛsts terms=tˈɜɹmz ulendy=jˌulˈɛndi unsecured=ˌʌnsəkjˈʊɹd withdrawal=wɪðdɹˈɔᵊl without=wɪðˌWt words=wˈɜɹdz """.split())
 LINES = {
  'what': [
     ('What is Neural Bet?', 'What is Neural Bet?', .45),
@@ -114,6 +115,30 @@ LINES = {
     ('you open it, you fund it, and you follow it.', 'you open it, you fund it, and you follow it.', .85),
     ('On the next page, you\'ll see what it shows you each day.', 'On the next page, you’ll see what it shows you each day.', .75),
     ('Thank you for watching.', 'Thank you for watching.', 2.2)],
+ 'money': [
+    ('Where does your money go?', 'Where does your money go?', .55),
+    ('First, into your own Neural Wallet.', 'First, into your own Neural Wallet.', .35),
+    ('Then, as a loan, to the company behind Neural Bet.', 'Then, as a loan, to the company behind Neural Bet.', .5),
+    ('One switch decides when.', 'One switch decides when.', 1.1),
+    ('One: your wallet.', 'One: Your Wallet.', .45),
+    ('Digital dollars land in your Neural Wallet.', 'Digital dollars land in your Neural Wallet.', .45),
+    ('Only you hold its key, so only you can send them.', 'Only you hold its key, so only you can send them.', 1.1),
+    ('Two: the switch.', 'Two: The Switch.', .45),
+    ('It is called Auto-deposit, and it is on from the start.', 'It is called Auto-deposit, and it is on from the start.', .75),
+    ('On: what arrives is lent at once.', 'On: what arrives is lent at once.', .75),
+    ('Off: it waits in your wallet, for you.', 'Off: it waits in your wallet, for you.', 1.1),
+    ('Three: the loan.', 'Three: The Loan.', .45),
+    ('The money moves through Ulendy, a lending program, to Neural Yield Llc.', 'The money moves through ULENDY, a lending program, to Neural Yield LLC.', .75),
+    ('From then on, the company holds it, and owes it to you.', 'From then on the company holds it, and owes it to you.', 1.1),
+    ('Four: the way back.', 'Four: The Way Back.', .45),
+    ('You ask for a withdrawal,', 'You ask for a withdrawal,', .25),
+    ('and the terms of your loan say when it is paid.', 'and the terms of your loan say when it is paid.', .9),
+    ('It is an unsecured loan, so being paid back rests on the company.', 'It is an unsecured loan, so being paid back rests on the company.', .75),
+    ('You can see the terms, in plain words, on their own page.', 'You can see the terms in plain words, on their own page.', 1.0),
+    ("So, that's the way your money goes:", 'So, that’s the way your money goes:', .2),
+    ('your wallet, the switch, the loan, and the way back.', 'your wallet, the switch, the loan, and the way back.', .85),
+    ("On the next page, you'll see every tap, in and out.", 'On the next page, you’ll see every tap, in and out.', .75),
+    ('Thank you for watching.', 'Thank you for watching.', 2.2)],
  'track': [
     ('What will you see each day?', 'What will you see each day?', .55),
     ('Every trade becomes a line,', 'Every trade becomes a line,', .3),
@@ -155,6 +180,9 @@ EXTRA = {'what': {
  'app': {
     'log': [('Your Telegram account is the login.', 'Your Telegram account is the login.', .45), ('So protect it: turn on two-step verification in Telegram.', 'So protect it: turn on two-step verification in Telegram.', .5),
           ('On a new phone, Telegram then asks for your code,', 'On a new phone, Telegram then asks for your code,', .15), ('and for a password only you know.', 'and for a password only you know.', .5), ('That keeps your app yours.', 'That keeps your app yours.', 1.6)]},
- 'track': {
+ 'money': {'watch': [('Say a neighbour borrows one hundred dollars, and leaves you a watch.', 'Say a neighbour borrows $100, and leaves you a watch.', .45),
+        ('The watch is collateral.', 'The watch is collateral.', .55), ('Without the watch, you rely on your neighbour.', 'Without the watch, you rely on your neighbour.', .55),
+        ('That is an unsecured loan: here, you rely on the company to pay you back.', 'That is an unsecured loan: here, you rely on the company to pay you back.', 1.6)]},
+    'track': {
     'pct': [('That number counts trades, not dollars.', 'That number counts trades, not dollars.', .45), ('Most rounds end with a small gain,', 'Most rounds end with a small gain,', .25), ('and one losing round can be bigger than one gain.', 'and one losing round can be bigger than one gain.', .6),
           ('So the result in dollars tells you more.', 'So the result in dollars tells you more.', 1.6)]}}

@@ -41,3 +41,9 @@ came off the site on 27 Dec 2026 (MTG, the facelift). A new cut: put the files i
 
 **After uploading a new film, wait a minute before opening its new address** (27 Dec 2026): the first check came seconds after the upload, Cloudflare still handed out the old file and kept it under the
 new address for 4 hours. The way out: a longer fingerprint in `TUT['v']` (10 characters instead of 8), so the address is new again.
+
+## BNB Chain, for deposits and withdrawals (30 December 2026)
+
+Neural Bet's announcement to its members, sent by MTG with his own Receive screen: "The Binance Smart Chain (BNB Chain) is now available in your Neural Wallet." The wallet lists 5 networks: USDT and USDC on BNB Chain, Polygon, Ethereum and
+Arbitrum, USDC only on Base. On the site: `NETS` in neural.py (the list on the deposits page, `NEW_NET` is the New badge), FACTS, DEP, WDR and two answers, topics.py `io`, the scene `io` in stage.js, llms.txt. MTG's tutorial shows Polygon as its
+example, which still works: the page says so.

@@ -1,79 +1,54 @@
-/* A page's film (page 1 since 27 Dec 2026): a 3D picture told by a voice, made by tools/neuralbet-film. The film is the clock, her words run as subtitles (NBV, written by build.py),
-   the wide picture is for wide screens and the tall one for phones. Nothing lies on the picture while it plays: the buttons come back when you move or tap.
-   Somebody who asked for less movement, or whose film cannot be loaded, gets one still picture per line and the same voice. */
+/* The films of this guide, told by a voice (tools/neuralbet-film), in the pop-up smartphone (MTG, 30 Dec 2026: "make sure all the videos play inside a smartphone frame").
+   The frame, Close, Full Screen, Back and the way home are the shared player's (assets/tribe/mtg-player.js): it opens the phone and starts the film. This file adds what is under the picture:
+   her words as subtitles (NBV, written by build.py), play and pause, the line you can drag, the sound. Nothing lies on the picture. A film, or one extra answer, closes the phone when it is over.
+   Full Screen on a wide screen plays the wide picture. If a film cannot be loaded, its cover stays and her voice and words go on. */
 (() => {
   'use strict';
-  const d = document, w = window, el = d.querySelector('.flm'), N = w.NBV; if (!el || !N) return;
-  const q = s => el.querySelector(s), I = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`, RM = w.matchMedia('(prefers-reduced-motion:reduce)').matches, MQ = w.matchMedia('(max-width:699px) and (orientation:portrait)'), KEY = 'nb-sound', net = navigator.connection || {}, slow = net.saveData || /2g|3g/.test(net.effectiveType || '');
-  const pic = q('.fs'), film = q('.flv'), loop = q('.lp'), go = q('.xpl'), sub = q('.sub'), end = q('.fin'), ctl = q('.fct'), END = N.end, au = d.createElement('audio'); au.preload = 'none'; au.src = N.voice;
-  let snd = true, k = 'cover', part = null, soft = RM, playing = false, want = false, vis = true, raf = 0, cueN = -2, wi = -1, S = null, idle = 0, big = false; try { snd = localStorage.getItem(KEY) !== 'off'; } catch (e) {}
-  const clk = () => soft ? au : film, cls = (c, on) => el.classList.toggle(c, on);
+  const d = document, w = window, N = w.NBV, T = w.MTGV, pop = d.getElementById('pl-pop'); if (!N || !T || !pop) return;
+  const scr = pop.querySelector('.pl-scr'), I = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`, net = navigator.connection || {}, slow = net.saveData || /2g|3g/.test(net.effectiveType || '');
+  const F = N.f, KEY = 'nb-sound', LAND = w.matchMedia('(min-aspect-ratio:1/1)'), clock = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
+  if (!slow && Math.min(400, w.innerWidth) * (w.devicePixelRatio || 1) <= F.tall.s) Object.keys(T).forEach(k => { if (/^film/.test(k)) T[k].s = T[k].l; });   // a small screen gets the light film (nb.js does the same on a slow line)
+  let v = null, L = [], A = 0, B = 0, cue = -2, wi = -1, raf = 0, shape = 'tall', dead = false, done = false, snd = true; try { snd = localStorage.getItem(KEY) !== 'off'; } catch (e) {}
 
-  /* ---- the right file for this screen */
-  const src = () => { const f = N.f[MQ.matches ? 'tall' : 'wide'], small = slow || pic.clientWidth * (w.devicePixelRatio || 1) <= f.s; return N.base + f[small ? 'lite' : 'hd']; };
-  const load = p => { const s = src(); if (film.dataset.s !== s) { const t = film.currentTime || 0; film.dataset.s = s; film.src = s; film.preload = p || 'auto'; if (t > .1) film.addEventListener('loadedmetadata', () => { film.currentTime = t; }, { once: true }); } else if (p !== 'metadata' && film.preload !== 'auto') film.preload = 'auto'; };
-  const ready = () => { if (!RM && !slow) load('metadata'); }; if (d.readyState === 'complete') setTimeout(ready, 900); else w.addEventListener('load', () => setTimeout(ready, 900));
-  for (const e of ['pointerenter', 'touchstart', 'focusin']) el.addEventListener(e, () => { if (k === 'cover' && !RM) load('auto'); }, { passive: true });
-
-  /* ---- the cover breathes while it is on the screen */
-  const cover = () => { if (!loop) return; if (k === 'cover' && vis && !d.hidden && !RM && !slow) { const s = N.base + N.f[MQ.matches ? 'tall' : 'wide'].cover; if (loop.dataset.s !== s) { loop.dataset.s = s; loop.src = s; } const p = loop.play(); if (p) p.then(() => cls('live', true), () => {}); } else loop.pause(); };
-
-  /* ---- the words */
+  /* ---- under the picture */
+  const box = d.createElement('div'); box.className = 'fp';
+  box.innerHTML = `<p class="sub" aria-hidden="true"></p><div class="fc2"><button type="button" class="fb pp">${I('<g class="a"><path d="M8 5v14M16 5v14"/></g><path class="b" d="M8 5.500l11 6.500-11 6.500z" fill="currentColor"/>')}</button><input type="range" min="0" max="1000" value="0" step="1" aria-label="Where you are in the video"><span class="tm"></span><button type="button" class="fb snd"></button></div>`;
+  const q = s => box.querySelector(s), sub = q('.sub'), pp = q('.pp'), bar = q('input'), tm = q('.tm'), sb = q('.snd');
   const html = c => c.w.map(x => { const z = x[1].replace(/[.,:!?]/g, ''); return `<span class="${z === 'YES' ? 'sy' : z === 'NO' ? 'sn' : /[$\u00a2]/.test(z) ? 'sm' : ''}">${x[1]}</span>`; }).join(' ');
-  const show = c => { sub.innerHTML = c ? html(c) : ''; wi = -1; }, lit = (c, t) => { let n = 0; while (n < c.w.length && t >= c.w[n][0] - .06) n++; if (n !== wi) { wi = n; for (let i = 0; i < sub.children.length; i++) sub.children[i].classList.toggle('on', i < n); } };
-  const rows = N.cues.concat(...N.x.map(z => z.c)); let W0 = 0;
-  /* the band is as high as the longest line needs, so nothing jumps while she speaks */
-  const band = () => { const W = el.clientWidth + (big ? .5 : 0); if (W === W0) return; W0 = W; const h = sub.innerHTML; let m = 0; sub.style.minHeight = ''; rows.forEach(c => { sub.innerHTML = html(c); m = Math.max(m, sub.offsetHeight); }); sub.innerHTML = h; el.style.setProperty('--sh', m + 'px'); if (cueN >= 0 || k === 'play') { cueN = -2; wi = -1; } };
-  const state = z => { k = z; cls('cov', z === 'cover'); cls('end', z === 'end'); go.hidden = z !== 'cover'; end.hidden = z !== 'end'; if (z !== 'play') show(null); cueN = -2; cover(); if (z !== 'play') awake(); };
+  const lit = (c, t) => { let n = 0; while (n < c.w.length && t >= c.w[n][0] - .06) n++; if (n !== wi) { wi = n; for (let i = 0; i < sub.children.length; i++) sub.children[i].classList.toggle('on', i < n); } };
+  const face = () => { sb.innerHTML = I('<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/>' + (snd ? '<path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>' : '<path d="M16 9.500l5 5M21 9.500l-5 5"/>')); sb.setAttribute('aria-label', snd ? 'Turn the sound off' : 'Turn the sound on'); sb.setAttribute('aria-pressed', snd); };
+  const sound = on => { snd = on; if (v) v.muted = !on; try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e) {} face(); };
+  const go = () => { const p = v && v.play(); if (p && p.catch) p.catch(() => {}); }, tap = () => { if (!v) return; if (v.paused) go(); else v.pause(); };
+  pp.addEventListener('click', tap); sb.addEventListener('click', () => sound(!snd)); bar.addEventListener('input', () => { if (v) { v.currentTime = A + (B - A) * bar.value / 1000; draw(); } });
 
-  /* ---- the buttons go away while it plays */
-  const awake = () => { clearTimeout(idle); cls('idle', false); if (playing) idle = setTimeout(() => cls('idle', !ctl.contains(d.activeElement) || !d.activeElement.matches(':focus-visible')), 2600); };
-  el.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') awake(); }); ctl.addEventListener('focusin', awake);
-
-  /* ---- play, pause, the end */
-  const still = t => { const L = part ? part.c : N.cues; let i = 0; while (i < L.length - 1 && t >= L[i + 1].a) i++; const q = L[i].w; return Math.min(L[i].b - .1, q[q.length - 1][0] + .3); };
-  const run = on => { playing = on; cls('on', on); pb.setAttribute('aria-label', on ? 'Pause' : 'Play'); awake(); cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(tick); };
-  const play = () => { want = true; const c = clk(); c.muted = !snd; c.volume = 1; cls('wait', true); const p = c.play(); if (p) p.catch(e => { if (e.name === 'NotAllowedError') { want = false; cls('wait', false); if (k === 'play' && c.currentTime < 1) state('cover'); run(false); } else if (e.name !== 'AbortError') fail(c); }); };
-  const stop = () => { clk().pause(); cls('wait', false); run(false); };
-  const keep = () => { if (want && vis && !d.hidden) { if (clk().paused) play(); } else if (!clk().paused) stop(); cover(); };
-  const from = t => { try { clk().currentTime = t; } catch (e) {} };
-  const begin = () => { part = null; load('auto'); if (clk().readyState) from(0); else if (soft) au.addEventListener('loadedmetadata', () => { au.currentTime = 0; }, { once: true }); if (k !== 'cover') state('play'); play(); };
-  const answer = z => { part = z; load('auto'); from(z.at); state('play'); play(); };
-  const finish = () => { want = false; clk().pause(); run(false); const first = !part; state('end'); if (first) el.dispatchEvent(new CustomEvent('told', { bubbles: true })); };
-  const fail = c => { if (soft) { if (c === au) { want = false; cls('wait', false); } return; } const t = film.currentTime || 0; soft = true; cls('soft', true); film.pause(); const f = () => { au.currentTime = t; if (want) play(); }; if (au.readyState) f(); else { au.addEventListener('loadedmetadata', f, { once: true }); au.load(); } };
-  const tick = () => {
-    raf = requestAnimationFrame(tick); const t = clk().currentTime, L = part ? part.c : N.cues; let i = -1; L.forEach((c, n) => { if (t >= c.a - .12) i = n; });
-    if (i !== cueN) { cueN = i; show(L[i]); } if (i >= 0) lit(L[i], t); if (soft && RM && film.readyState) { const s = still(t); if (s !== S) { S = s; film.currentTime = s; } }
-    if (t >= (part ? L[L.length - 1].b + 1 : END)) finish();
+  const draw = () => {
+    const t = v.currentTime; let i = -1; L.forEach((c, n) => { if (t >= c.a - .12) i = n; });
+    if (i !== cue) { cue = i; wi = -1; sub.innerHTML = i < 0 ? '' : html(L[i]); } if (i >= 0) lit(L[i], t);
+    const p = Math.min(1, Math.max(0, (t - A) / (B - A))); if (d.activeElement !== bar || !v.paused) bar.value = Math.round(p * 1000); bar.style.setProperty('--p', p * 100 + '%'); bar.setAttribute('aria-valuetext', `${clock(t - A)} of ${clock(Math.round(B - A))}`); tm.textContent = `${clock(t - A)} / ${clock(Math.round(B - A))}`;
+    if (t >= B - .04 && !done) { done = true; v.pause(); d.dispatchEvent(new CustomEvent('told')); const x = pop.querySelector('[data-pl-x]'); if (x) x.click(); }              // over: the phone closes itself and the page is where it was
   };
-  for (const c of [film, au]) {
-    c.addEventListener('playing', () => { if (c !== clk()) return; cls('wait', false); if (k === 'cover') { state('play'); if (RM) load('auto'); } if (!playing) run(true); });
-    c.addEventListener('waiting', () => { if (c === clk() && want) cls('wait', true); }); c.addEventListener('pause', () => { if (c === clk() && playing) { run(false); } });
-    c.addEventListener('ended', () => { if (c === clk() && k === 'play') finish(); });
-  }
-  if (RM) { cls('soft', true); film.addEventListener('seeked', () => cls('soft', false)); }                            // the cover stays until the first still is there
-  film.addEventListener('error', () => { if (film.dataset.s && (want || k !== 'cover')) fail(film); else delete film.dataset.s; });
+  const tick = () => { if (!v) return; if (!v.isConnected) return leave(); draw(); raf = requestAnimationFrame(tick); };
+  const leave = () => { cancelAnimationFrame(raf); v = null; box.remove(); pop.classList.remove('flp', 'run', 'wide', 'wait'); };
 
-  /* ---- the buttons */
-  const mk = (h, name, f, c) => { const b = d.createElement('button'); b.type = 'button'; b.innerHTML = h; if (name) b.setAttribute('aria-label', name); if (c) b.className = c; b.addEventListener('click', e => { e.stopPropagation(); f(); awake(); }); return b; };
-  const sound = on => { snd = on; film.muted = au.muted = !on; try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e) {} face(); };
-  const mb = mk('', '', () => sound(!snd), 'snd'), pb = mk(I('<g class="a"><path d="M8 5v14M16 5v14"/></g><path class="b" d="M8 5.500l11 6.500-11 6.500z" fill="currentColor"/>'), 'Play', () => tap()), xb = mk('', '', () => full(!big), 'full');
-  const face = () => { mb.innerHTML = I('<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/>' + (snd ? '<path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>' : '<path d="M16 9.500l5 5M21 9.500l-5 5"/>')); mb.setAttribute('aria-label', snd ? 'Turn the sound off' : 'Turn the sound on'); mb.setAttribute('aria-pressed', snd); };
-  const words = () => { xb.innerHTML = I(big ? '<path d="M6 6l12 12M18 6L6 18"/>' : '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>') + `<span>${big ? 'Close' : 'Full Screen'}</span>`; };
-  const full = on => { big = on; cls('max', on); d.documentElement.style.overflow = on ? 'hidden' : ''; d.documentElement.classList.toggle('stg-on', on); words(); W0 = 0; band(); if (on && k === 'cover') { sound(true); begin(); } };
-  const tap = () => { if (k === 'cover' || k === 'end') { if (k === 'cover') sound(true); begin(); } else if (playing || want) { want = false; stop(); } else play(); };
-  face(); words(); ctl.append(mb, pb, xb); d.addEventListener('keydown', e => { if (e.key === 'Escape' && big) full(false); });
-  end.append(mk(I('<path d="M4 12a8 8 0 1 0 2.600-5.900M4 4v4.500h4.500"/>') + 'Play Again', '', begin, 'ag'), ...N.x.map(z => mk(z.n, '', () => answer(z))));   // the page's own extra answers (EXTRA in build.py)
-  go.addEventListener('click', e => { e.stopPropagation(); sound(true); begin(); }); pic.addEventListener('click', e => { if (!e.target.closest('button') && k === 'play') { tap(); awake(); } });
-  d.addEventListener('click', e => { if (e.target.closest('[data-play],[data-menu]')) { want = false; stop(); } });                     // another film or the menu opens: the voice stops
+  /* ---- the wide picture for Full Screen on a wide screen, the tall one everywhere else */
+  const fit = () => {
+    if (!v || dead) return; const s = pop.classList.contains('max') && LAND.matches ? 'wide' : 'tall'; pop.classList.toggle('wide', s === 'wide'); if (s === shape) return; shape = s;
+    const t = v.currentTime, on = !v.paused, f = F[s], small = slow || (s === 'wide' ? w.innerWidth : 400) * (w.devicePixelRatio || 1) <= f.s; v.poster = ''; v.src = N.base + f[small ? 'lite' : 'hd'];
+    v.addEventListener('loadedmetadata', () => { v.currentTime = t; if (on) go(); }, { once: true });
+  };
+  new MutationObserver(fit).observe(pop, { attributes: true, attributeFilter: ['class'] }); LAND.addEventListener('change', () => { side(); fit(); });
+  const side = () => { if (v && LAND.matches && w.innerHeight <= 520 && !pop.classList.contains('max')) { const m = pop.querySelector('[data-pl-max]'); if (m) m.click(); } };                                    // a phone on its side: the film fills the screen
 
-  /* ---- the screen */
-  new ResizeObserver(band).observe(el); new IntersectionObserver(z => { vis = z[z.length - 1].isIntersecting || big; keep(); }, { threshold: .2 }).observe(el); d.addEventListener('visibilitychange', keep);
-  MQ.addEventListener('change', () => { if (k === 'cover') { cover(); if (film.dataset.s) load(film.preload); } else if (!soft) { const on = playing; load('auto'); if (on) { want = true; play(); } } });
-  /* a phone turned on its side while she speaks: the film fills the screen, and goes back when the phone is turned back */
-  const side = w.matchMedia('(orientation:landscape) and (max-height:520px)'); let turned = false; side.addEventListener('change', () => { if (side.matches && !big && (playing || want)) { turned = true; full(true); } else if (!side.matches && turned) { turned = false; full(false); } });
-  band(); state('cover'); if (d.fonts) d.fonts.ready.then(() => { W0 = 0; band(); });
-  /* somebody who comes from another page of this guide has already tapped: the browser lets her begin at once. Everybody else gets the play button */
-  if (snd && !RM && !slow && d.referrer.indexOf(location.origin + '/neuralbet/') === 0) setTimeout(() => { if (k === 'cover' && vis) begin(); }, 500);
-  w.NBFILM = { el, film, au, begin, answer: i => answer(N.x[i]), tap, full, get k() { return k; }, get t() { return clk().currentTime; }, get playing() { return playing; }, get soft() { return soft; }, get part() { return part; } };
+  const start = k => {
+    const x = k === 'film' ? null : N.x[+k.slice(4)]; v = pop.querySelector('video'); if (!v) return;
+    L = x ? x.c : N.cues; A = x ? x.at : 0; B = x ? L[L.length - 1].b + 1 : N.end; cue = -2; wi = -1; shape = 'tall'; dead = done = false;
+    const me = v; v.controls = false; v.muted = false; sound(true); v.addEventListener('click', tap);
+    v.addEventListener('play', () => { pop.classList.add('run'); pp.setAttribute('aria-label', 'Pause'); }); v.addEventListener('pause', () => { pop.classList.remove('run'); pp.setAttribute('aria-label', 'Play'); });
+    v.addEventListener('waiting', () => pop.classList.add('wait')); for (const e of ['playing', 'canplay', 'error']) v.addEventListener(e, () => pop.classList.remove('wait'));
+    v.addEventListener('error', () => { if (v !== me || dead || !me.isConnected || !me.getAttribute('src')) return; dead = true; const t = me.currentTime || A; me.poster = T.film.p; me.src = N.voice; me.addEventListener('loadedmetadata', () => { me.currentTime = t; go(); }, { once: true }); });
+    pp.setAttribute('aria-label', v.paused ? 'Play' : 'Pause'); pop.classList.toggle('run', !v.paused); pop.classList.add('flp', 'wait'); scr.append(box); face(); fit(); cancelAnimationFrame(raf); tick(); side();
+  };
+  d.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-play]'); if (b && /^film/.test(b.dataset.play)) start(b.dataset.play); });                                         // after the shared player's own listener: the phone is open by now
+  d.addEventListener('keydown', e => { if (v && e.key === ' ' && !e.target.closest('button,input')) { e.preventDefault(); tap(); } });
+  w.NBFILM = { start: i => d.querySelector(`[data-play="film${i == null ? '' : i}"]`).click(), tap, get v() { return v; }, get t() { return v ? v.currentTime : -1; }, get end() { return B; }, get shape() { return shape; }, get dead() { return dead; } };
 })();

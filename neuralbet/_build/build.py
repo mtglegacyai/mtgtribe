@@ -12,7 +12,7 @@ import math, hashlib, html, json, os, re, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 import neural as N, dash as D, talk as TK, topics as T
 REPO = os.path.dirname(OUT)
-SITE, BASE, ASOF, ISO, UPD = 'https://mtgtribe.com', '/neuralbet/', '26 December 2026', '2026-12-29', '29 December 2026'   # ASOF: the facts were checked; UPD, ISO: the pages last changed
+SITE, BASE, ASOF, ISO, UPD = 'https://mtgtribe.com', '/neuralbet/', '26 December 2026', '2026-12-30', '30 December 2026'   # ASOF: the facts were checked; UPD, ISO: the pages last changed
 W = json.load(open(HERE + '/watch.json'))
 esc = html.escape
 fee = lambda r, p: r * p * (1 - p)
@@ -35,7 +35,7 @@ V = lambda f: hashlib.md5(open(os.path.join(OUT, f), 'rb').read()).hexdigest()[:
 # ------------------------------------------------------------------ pages
 STOPS, BASICS = N.STOPS, N.BASICS
 LINES = {s[0]: s[-1] for s in STOPS + BASICS}
-U = {k: BASE + s + '/' for k, s, *_ in STOPS}; U.update({k: f'{BASE}basics/{s}/' for k, s, *_ in BASICS}); U.update(rec=U['legit'] + '#records', tut=U['io'] + '#tutorial', home=BASE, guide=BASE + 'dashboard/', sim=BASE + 'simulator/', ans=BASE + 'answers/')
+U = {k: BASE + s + '/' for k, s, *_ in STOPS}; U.update({k: f'{BASE}basics/{s}/' for k, s, *_ in BASICS}); U.update(rec=U['legit'] + '#records', tut=U['io'] + '#tutorial', nets=U['io'] + '#networks', home=BASE, guide=BASE + 'dashboard/', sim=BASE + 'simulator/', ans=BASE + 'answers/')
 TOPICS = {  # Polymarket's fee rate (docs.polymarket.com/trading/fees); kw = Kalshi's rate for an order that waits (0.07 x 0.25 on the markets that charge it)
     'btc15': dict(n='Bitcoin, up or down in 5 or 15 minutes', p=P5, kw=0), 'crypto': dict(n='Other crypto questions', p=P1, kw=0), 'sports': dict(n='Sports', p=P5, kw=.0175),
     'elections': dict(n='Elections', p=P5, kw=0), 'econ': dict(n='The economy: rates and inflation', p=P1, kw=.0175), 'weather': dict(n='The weather', p=P1, kw=0),
@@ -192,7 +192,8 @@ PIC = lambda i, c='ic': f'<svg class="{c}" aria-hidden="true" focusable="false">
 SHEET = (f'<svg width="0" height="0" style="position:absolute" aria-hidden="true">{PSYM("i-max", "M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7")}{PSYM("i-min", "M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7")}{PSYM("i-x", "M6 6l12 12M18 6L6 18")}</svg>'
          f'<div class="sheet player" id="player" role="dialog" aria-modal="true" aria-label="Video player" hidden><div class="sheet-in"><div class="pl pl-v" id="pl-pop"><div class="pl-dev"><div class="pl-bar"><span class="pl-l"><span class="pl-tx"></span><button type="button" class="pl-b pl-max" data-pl-max aria-label="Full Screen">{PIC("i-max", "ic i-max")}{PIC("i-min", "ic i-min")}<span class="t t-max">Full Screen</span><span class="t t-min">Exit Full Screen</span></button></span>'
          f'<i class="pl-cam" aria-hidden="true"></i><span class="pl-r"><span class="pl-tx"></span><button type="button" class="pl-b pl-x" data-pl-x aria-label="Close the video"><span class="t">Close</span>{PIC("i-x")}</button></span></div><div class="pl-scr"></div></div><i class="pl-deck" aria-hidden="true"><i></i></i></div></div></div>'
-         f'<script>window.MTGV={json.dumps({**FILMS, "now": FILMS["app"]}, separators=(",", ":"))}</script>')
+         )
+def vlist(key): return f'<script>window.MTGV={json.dumps({**FILMS, "now": FILMS["app"], **(reel(key) if key in TOLD else {})}, separators=(",", ":"), ensure_ascii=False)}</script>'
 R = lambda f: hashlib.md5(open(os.path.join(os.path.dirname(OUT), f), 'rb').read()).hexdigest()[:8]
 PCSS = f'<link rel="stylesheet" href="/assets/tribe/mtg-player.css?v={R("assets/tribe/mtg-player.css")}">'; PJS = f'<script src="/assets/tribe/mtg-player.js?v={R("assets/tribe/mtg-player.js")}" defer></script><script src="/assets/video-return.js?v={R("assets/video-return.js")}" defer></script>'
 def vobj(v, k, at, moments, who):
@@ -219,14 +220,23 @@ for k, name in FILMED.items():
     for t in [T.TOPIC[k][1], T.TOPIC[k][3]] + [y for x in T.TOPIC[k][2] for y in x]:    # every word that used to stand beside the picture is spoken: the build stops when one is missing
         gone = [w for w in flat(t).split() if w not in flat(TOLD[k]['said']).split()]; assert not gone, (k, gone, t)
 mmss = lambda x: f'{round(x) // 60}:{round(x) % 60:02d}'
+def tall(k, at=0):
+    """The film, or one of its extra answers, for the phone: file, light file, cover. An answer starts at its own second."""
+    F = TOLD[k]['film']['tall']; h = f'#t={at}' if at else ''; return dict(o='v', s=MB + F['hd'] + h, l=MB + F['lite'] + h, p=f'{BASE}img/{F["poster"]}')
+def reel(k):
+    """What the player knows about a page's film: `film`, then `film0`, `film1` for its extra answers."""
+    X = TOLD[k]; name = re.sub('<[^>]+>', '', T.TOPIC[k][0]); r = {'film': dict(t=name, bar=name, d=mmss(X['end']), **tall(k))}
+    for i, (a, b) in enumerate(X['x'].items()): at, n = EXTRA[k][a]; r[f'film{i}'] = dict(t=n, bar=n, d=mmss(b[-1]['b'] + 1 - at), **tall(k, at))
+    return r
 def told(k):
-    '''The page's film: no words beside it, they are spoken and run as subtitles. The words stay in the page for screen readers and search engines, and show when there is no JavaScript.'''
+    '''The page's film: a square thumbnail that opens the phone, its extra answers and the other videos as small squares under it (MTG, 30 Dec 2026). Her words are spoken and run as subtitles under the picture; they stay in the page for screen readers and search engines, and show when there is no JavaScript.'''
     h, lead, steps, note = T.TOPIC[k]; X = TOLD[k]; F = X['film']; c = lambda L: [dict(a=q['a'], b=q['b'], w=q['w']) for q in L]
-    data = json.dumps(dict(end=X['end'], voice=f'{X["u"]}?v={X["v"]}', base=MB, f={a: {z: b[z] for z in ('hd', 'lite', 'cover', 's')} for a, b in F.items()}, cues=c(X['cues']), x=[dict(at=EXTRA[k][a][0], n=EXTRA[k][a][1], c=c(b)) for a, b in X['x'].items()]), ensure_ascii=False, separators=(',', ':'))
-    name = re.sub('<[^>]+>', '', h); W, L = F['wide'], F['tall']; m = re.search(r'<a href="[^"]+">', note)
+    data = json.dumps(dict(end=X['end'], voice=f'{X["u"]}?v={X["v"]}', base=MB, f={a: {z: b[z] for z in ('hd', 'lite', 's')} for a, b in F.items()}, cues=c(X['cues']), x=[dict(at=EXTRA[k][a][0], n=EXTRA[k][a][1], c=c(b)) for a, b in X['x'].items()]), ensure_ascii=False, separators=(',', ':'))
+    R = reel(k); m = re.search(r'<a href="[^"]+">', note)
     seen = f'<p class="chk">{fill(m[0])}What We Could Check Ourselves<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></p>' if m else ''     # a link she names out loud stays in sight, under the film
-    return (h, '', f'''<div class="flm cov" role="group" aria-label="{esc(name)} A film, told by a voice, with subtitles."><div class="fs"><picture><source media="(max-width:699px) and (orientation:portrait)" srcset="{BASE}img/{L['poster']}" width="{L['w']}" height="{L['h']}"><img src="{BASE}img/{W['poster']}" width="{W['w']}" height="{W['h']}" alt="" fetchpriority="high"></picture><video class="lp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><video class="flv" playsinline preload="none" tabindex="-1" aria-hidden="true"></video><button type="button" class="xpl" aria-label="Watch It Explained, {mmss(X['end'])}, with sound"><span class="orb"><u></u><u></u><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 5l11.500 7-11.500 7z"/></svg></span><span class="xlb"><span class="wv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><b>Watch It Explained</b><small>{mmss(X['end'])}</small></span></button><div class="fct"></div></div><div class="bd"><p class="sub" aria-hidden="true"></p><div class="fin" hidden></div></div></div><script>window.NBV={data}</script>''',
-            f'<div class="sr said"><p>{fill(lead)}</p><ol>{"".join(f"<li><b>{fill(a)}.</b> {fill(b)}</li>" for a, b in steps)}</ol><p>{fill(note)}</p></div>{seen}{N.vrow(k)}')
+    more = ''.join(N.thumb(f'film{i}', f'x-{k}-{a}', R[f'film{i}']['t'], R[f'film{i}']['d'], 'x') for i, a in enumerate(X['x']))
+    return (h, '', f'''<div class="big1">{N.thumb('film', 'f-' + k, 'Watch It Explained', R['film']['d'], 'x l', R['film']['t'], eager=True)}</div><script>window.NBV={data}</script>''',
+            f'<div class="sr said"><p>{fill(lead)}</p><ol>{"".join(f"<li><b>{fill(a)}.</b> {fill(b)}</li>" for a, b in steps)}</ol><p>{fill(note)}</p></div>{N.vrow(k, more)}{seen}')
 def fobj(k, h1):
     '''The film in the page's search data.'''
     X = TOLD[k]; F = X['film']; return {'@type': 'VideoObject', '@id': SITE + U[k] + '#film', 'name': X['title'], 'description': X['desc'], 'thumbnailUrl': [f'{SITE}{BASE}img/{FILMED[k]}-explained-cover-1280.jpg'], 'uploadDate': X['up'], 'duration': 'PT{}M{}S'.format(*divmod(round(X["end"]), 60)), 'contentUrl': _M + F['wide']['hd'], 'url': SITE + U[k], 'inLanguage': 'en', 'isFamilyFriendly': True, 'creator': {'@type': 'Person', 'name': 'MTG', 'url': SITE + '/'}, 'transcript': X['said']}
@@ -272,12 +282,12 @@ def page(key, url, title, desc, body, ld, cur=None, h1='', stop=False, og='home'
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{O}">
 <meta name="theme-color" content="#050a1a"><link rel="icon" href="/assets/favicon-32.png?v=2" sizes="32x32"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=2">
 <link rel="preload" href="{BASE}fonts/sora.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{BASE}fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.className="js"</script><noscript><style>.stg,.flm{{display:none!important}}{SAIDCSS if key in TOLD else ''}</style></noscript><link rel="stylesheet" href="{BASE}nb.css?v={V('nb.css')}">{PCSS if vid else ''}</head>
+<script>document.documentElement.className="js"</script><noscript><style>.stg{{display:none!important}}{SAIDCSS if key in TOLD else ''}</style></noscript><link rel="stylesheet" href="{BASE}nb.css?v={V('nb.css')}">{PCSS if vid else ''}{'<link rel="preconnect" href="https://media.mtgtribe.com">' if key in TOLD else ''}</head>
 <body data-order="{' '.join(ORDER)}"{f' data-stop="{key}"' if stop else ''}><a class="skip" href="#main">Skip to the page</a>
 <header class="top"><div><a class="brand" href="{BASE}"><i class="bm" aria-hidden="true"></i><span><b>Neural Bet <span>Guide</span></b><small>Independent, by MTG</small></span></a>{TOPB}<a class="twa" href="{wa}" {TK.A} aria-label="Chat with MTG on WhatsApp"><span class="fc"><img src="/parity/img/mtg-face-96.webp" width="40" height="40" alt="">{D.WA}</span><span class="tw1">WhatsApp MTG</span></a></div></header>
 <main id="main">{body}</main>
 {FOOT.replace('@WA@', wa)}{dock(cur or key, wa)}{menu(cur or key, wa)}
-{SHEET if vid else ''}{DAYS_JS if res else ''}{f'<script src="{BASE}stage.js?v={V("stage.js")}" defer></script>' if mov else ''}{f'<script src="{BASE}film.js?v={V("film.js")}" defer></script>' if key in TOLD else ''}<script src="{BASE}nb.js?v={V('nb.js')}" defer></script>{PJS if vid else ''}<script src="/assets/updown.js?v=1" defer></script>
+{SHEET + vlist(key) if vid else ''}{DAYS_JS if res else ''}{f'<script src="{BASE}stage.js?v={V("stage.js")}" defer></script>' if mov else ''}<script src="{BASE}nb.js?v={V('nb.js')}" defer></script>{PJS if vid else ''}{f'<script src="{BASE}film.js?v={V("film.js")}" defer></script>' if key in TOLD else ''}<script src="/assets/updown.js?v=1" defer></script>
 <script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)}</script></body></html>'''
     bad = re.search('[\u2013\u2014]', H); assert not bad, (url, H[max(0, bad.start()-60):bad.start()+40])
     assert not re.search(r'ref317|neuralbettingbot|[?&](ref|start)=', H, re.I), url

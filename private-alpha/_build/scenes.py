@@ -44,45 +44,6 @@ def phone(x, y, w, h, inner):
 
 T = 'font-family="inherit"'
 
-# 1. a wallet and a vault, not a trading screen
-vault = ('<g transform="translate(468,186)"><rect x="-86" y="-92" width="172" height="196" rx="16" fill="#0c0f13"/><rect x="-86" y="-96" width="172" height="196" rx="16" fill="url(#g-desk)"/><rect x="-74" y="-84" width="148" height="172" rx="10" fill="#12161c" stroke="rgba(255,255,255,.14)"/>'
-         '<circle r="58" cy="2" fill="#0a0c10"/><circle r="55" cy="2" fill="url(#g-sil)"/><circle r="47" cy="2" fill="#1a2028"/><g class="spin"><circle r="30" cy="2" fill="none" stroke="url(#g-gold)" stroke-width="5"/>'
-         + ''.join(f'<rect x="-3.5" y="-40" width="7" height="22" rx="3.5" fill="url(#g-gold)" transform="translate(0,2) rotate({a})"/>' for a in range(0, 360, 60)) +
-         '<circle r="11" cy="2" fill="url(#g-gold)"/></g>' + ''.join(f'<circle cx="{x}" cy="{y}" r="3.5" fill="#5b6672"/>' for x in (-66, 66) for y in (-75, 79)) + '</g>')
-WALLET = wrap('A phone with a wallet. A digital dollar leaves the wallet and goes into a vault', (
-    '<circle cx="468" cy="186" r="170" fill="url(#g-glow)" opacity=".35"/>' + vault +
-    phone(62, 24, 214, 316, (
-        '<text x="18" y="48" font-size="19" fill="#b4bdc7">Your wallet</text><rect x="16" y="60" width="182" height="82" rx="13" fill="url(#g-sil)"/><text x="30" y="90" font-size="19" font-weight="600" fill="#2a313a">Digital dollars</text><text x="30" y="124" font-size="26" font-weight="700" fill="#11151a">$ $ $</text>'
-        '<text x="18" y="173" font-size="19" fill="#b4bdc7">Pick a vault</text>'
-        + ''.join(f'<rect x="16" y="{y}" width="182" height="36" rx="10" fill="{f}" stroke="{s}"/><circle cx="32" cy="{y + 18}" r="7" fill="{c}"/><rect x="48" y="{y + 11}" width="{w}" height="6" rx="3" fill="rgba(255,255,255,{o})"/><rect x="48" y="{y + 21}" width="{w - 22}" height="4" rx="2" fill="rgba(255,255,255,.2)"/>'
-                  for y, f, s, c, w, o in ((184, '#232a33', '#e3bd6b', '#e3bd6b', 78, .85), (226, '#161b21', 'rgba(255,255,255,.1)', '#4b5560', 66, .35), (268, '#161b21', 'rgba(255,255,255,.1)', '#4b5560', 72, .35))))) +
-    '<path d="M284 118 C340 66 380 84 414 150" fill="none" stroke="rgba(227,189,107,.5)" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>' +
-    ''.join(f'<g class="hop" style="animation-delay:{d}s">{coin(284, 118, 14)}</g>' for d in (0, 1.3, 2.6))), False)
-
-# 2. the money exchange at the airport
-board = ('<g><rect x="150" y="26" width="340" height="112" rx="12" fill="#07090c"/><rect x="150" y="26" width="340" height="112" rx="12" fill="none" stroke="rgba(255,255,255,.18)"/><path d="M196 0v26M444 0v26" stroke="#3a424c" stroke-width="4"/>'
-         '<text x="320" y="52" text-anchor="middle" font-size="19" font-weight="700" fill="#e9eef3">Money Exchange</text><path d="M320 64v64" stroke="rgba(255,255,255,.14)"/>'
-         '<text x="236" y="82" text-anchor="middle" font-size="19" fill="#b4bdc7">We buy $1 at</text><text x="236" y="118" text-anchor="middle" font-size="32" font-weight="700" fill="#7be7da">R17.80</text>'
-         '<text x="404" y="82" text-anchor="middle" font-size="19" fill="#b4bdc7">We sell $1 at</text><text x="404" y="118" text-anchor="middle" font-size="32" font-weight="700" fill="#f0cf8a">R18.20</text></g>')
-clerk = person(320, 262, 1.25, 1, '#e8edf2', '#6b4a2c').replace('class="bob"', 'class="nod"')
-desk = ('<rect x="196" y="222" width="248" height="82" rx="8" fill="url(#g-desk)"/><rect x="186" y="214" width="268" height="14" rx="7" fill="url(#g-sil)"/>'
-        '<g transform="translate(320,264)"><rect x="-74" y="-20" width="148" height="40" rx="10" fill="#0b0e12" stroke="rgba(227,189,107,.55)"/><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#f0cf8a" class="beat">keeps R0.40</text></g>')
-AIRPORT = wrap('A money exchange at an airport. It buys a dollar at 17 rand 80 and sells it at 18 rand 20, and keeps the 40 cents between the two prices', (
-    ''.join(f'<rect x="{x}" y="40" width="96" height="190" rx="4" fill="#16303c" opacity=".7"/>' for x in (22, 522)) + '<path class="plane" d="M0 0l26 -8 16 -14h7l-8 17 20 -4 8 -9h6l-4 14-38 11-9 12h-7l3 -13-17 1z" fill="#b9cbd6" opacity=".6"/>' +
-    ''.join(f'<rect x="{x}" y="40" width="96" height="190" rx="4" fill="none" stroke="#3a4a55" stroke-width="4"/>' for x in (22, 522)) +
-    board + clerk + desk +
-    person(150, 318, 1.15, 0, '#b8763a', '#120d0b', 'inL', '#7be7da') + person(490, 318, 1.15, 3, '#5a7fb0', '#2a1a12', 'inR', '#d98a7a', 0, -1) +
-    f'<g class="giveL">{coin(204, 206, 11)}</g><g class="giveR">{coin(320, 206, 11)}</g>'))
-
-# 3. where it is today: a road with four stops
-stops = [(86, 'Waiting List', 'open now', 2), (242, 'Invitations', 'in batches', 2), (398, 'Private Beta', 'I am here', 3), (554, 'Open Launch', 'no date yet', 0)]
-ROAD = wrap('A road with four stops: the waiting list is open, invitations go out in batches, the private beta is running now, and the open launch has no date yet', (
-    ''.join(f'<path d="M{x} 236 l34 -{h} 34 {h}z" fill="#152029"/>' for x, h in ((-10, 90), (60, 130), (150, 86), (300, 120), (420, 96), (520, 140))) + '<rect y="236" width="640" height="124" fill="#0e1318"/><rect y="246" width="640" height="34" fill="#1d242c"/><path d="M0 263h400" stroke="#e3bd6b" stroke-width="3" stroke-dasharray="18 12"/><path d="M400 263h240" stroke="#47515c" stroke-width="3" stroke-dasharray="18 12"/>' +
-    ''.join((f'<g transform="translate({x},0)">' + ('<circle cy="150" r="70" fill="url(#g-glow)" opacity=".5"/>' if k == 3 else '') + f'<path d="M0 246v-62" stroke="{"#e3bd6b" if k else "#5b6672"}" stroke-width="4"/><circle cy="150" r="32" fill="#0b0e12"/><circle cy="150" r="30" fill="{"url(#g-gold)" if k else "#20272f"}" stroke="{"none" if k else "#5b6672"}" stroke-width="2"/>' +
-             {2: '<path d="M-12 150l8 9 16 -18" fill="none" stroke="#4a300a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>', 3: '<g class="beat"><circle cy="150" r="9" fill="#4a300a"/></g><circle class="ring" cy="150" r="32" fill="none" stroke="#f0cf8a" stroke-width="3"/>', 0: '<rect x="-9" y="147" width="18" height="14" rx="3" fill="#8a94a0"/><path d="M-5.5 147v-5a5.5 5.5 0 0 1 11 0v5" fill="none" stroke="#8a94a0" stroke-width="3"/>'}[k] +
-             f'<text y="313" text-anchor="middle" font-size="21" font-weight="700" fill="{"#f2f5f8" if k else "#aab3bd"}">{n}</text><text y="340" text-anchor="middle" font-size="19" fill="{"#e9cf8a" if k == 3 else "#b4bdc7"}">{s}</text></g>') for x, n, s, k in stops) +
-    person(448, 272, .78, 0, '#e9eef3', '#120d0b', 'cheer')), False)
-
 # steps
 S1 = wrap('A thumb taps the register button on a phone', (
     '<circle cx="320" cy="200" r="210" fill="url(#g-glowt)" opacity=".5"/>' +
@@ -108,8 +69,9 @@ S4 = wrap('An envelope opens and an invitation slides out with a password', (
     '<rect x="352" y="107" width="86" height="30" rx="15" fill="#11151a"/>' + ''.join(f'<circle cx="{368 + i * 13.5}" cy="122" r="4" fill="#f0cf8a"/>' for i in range(5)) + '</g>'
     '<path d="M160 172 L320 278 L480 172 V322 a12 12 0 0 1 -12 12 H172 a12 12 0 0 1 -12 -12z" fill="url(#g-sil)"/><path d="M160 328 L286 256 M480 328 L354 256" stroke="rgba(30,36,44,.35)" stroke-width="2.5"/><path d="M160 172 L320 278 L480 172" fill="none" stroke="rgba(30,36,44,.35)" stroke-width="2.5"/><circle cx="320" cy="274" r="22" fill="url(#g-gold)"/><path d="M309 276q4 -14 8 0t8 -4 6 2" fill="none" stroke="#5a3a0a" stroke-width="3" stroke-linecap="round"/>'
     '<g transform="translate(548,96)"><g class="beat"><circle r="24" fill="#e2574c"/><text y="8" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">1</text></g></g>'), False)
-S5 = wrap('One hundred dollars, the minimum, drops into a vault only if you choose to', (
-    '<circle cx="320" cy="180" r="220" fill="url(#g-glow)" opacity=".4"/><g transform="translate(-148,42)">' + vault + '</g>'
-    '<g class="drop"><circle cx="320" cy="78" r="52" fill="#8a6124" /><circle cx="320" cy="73" r="52" fill="url(#g-gold)"/><circle cx="320" cy="73" r="42" fill="none" stroke="rgba(90,58,10,.45)" stroke-width="2.5"/><text x="320" y="85" text-anchor="middle" font-size="32" font-weight="700" fill="#5a3a0a">$100</text></g>' +
+S5 = wrap('A person thinks about one hundred dollars, the minimum: registering is free, taking part is a choice', (
+    '<circle cx="320" cy="130" r="210" fill="url(#g-glow)" opacity=".35"/>' + person(320, 330, 1.75, 0, '#2f9c93', '#120d0b')
+    + '<circle cx="372" cy="196" r="7" fill="#eef2f6"/><circle cx="384" cy="176" r="10" fill="#eef2f6"/><rect x="262" y="26" width="196" height="132" rx="44" fill="#eef2f6"/>'
+    '<g transform="translate(360,92)"><g class="beat"><circle r="50" cy="4" fill="#8a6124"/><circle r="50" fill="url(#g-gold)"/><circle r="40" fill="none" stroke="rgba(90,58,10,.45)" stroke-width="2.5"/><text y="11" text-anchor="middle" font-size="31" font-weight="700" fill="#5a3a0a">$100</text></g></g>' +
     '<g transform="translate(118,226)"><rect x="-92" y="-34" width="184" height="68" rx="16" fill="#07090c" stroke="rgba(123,231,218,.5)"/><text y="-5" text-anchor="middle" font-size="21" font-weight="700" fill="#8ff0e2">Registering</text><text y="18" text-anchor="middle" font-size="20" fill="#e9eef3">is free</text></g>'
     '<g transform="translate(524,226)"><rect x="-92" y="-34" width="184" height="68" rx="16" fill="#07090c" stroke="rgba(227,189,107,.5)"/><text y="-5" text-anchor="middle" font-size="21" font-weight="700" fill="#f0cf8a">Taking part</text><text y="18" text-anchor="middle" font-size="20" fill="#e9eef3">is your choice</text></g>'), False)

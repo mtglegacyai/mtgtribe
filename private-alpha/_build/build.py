@@ -51,14 +51,17 @@ def btn(t='Register Now, It\'s Free'):
 
 # ------------------------------------------------------------------ the words
 ROT = ['An Open Door.', 'A Quiet List.', 'One Free Account.', 'The First Wave.']
-WHAT = [
-    (S.WALLET, 'A Wallet And A Vault, In One App', ["Picture a wallet and a safe, side by side. Your digital dollars sit in the wallet. When you're ready, you move some into a vault, and their team puts that money to work.",
-                                                   'You don\'t trade, and you don\'t watch charts. In their words: "not a trading product, not AI trading", but "a wealth application".']),
-    (S.AIRPORT, 'How They Say It Earns', ['Think of the money exchange at the airport. It buys dollars at one price, sells them a little higher, and keeps the small gap. The price can go up or down, the counter still keeps its gap.',
-                                          "It's called market making. On their calls they say it's one of the ways they earn, next to trading done by specialists."],
-     "The rand prices are only an example. Real markets move fast, so the gap isn't promised."),
-    (S.ROAD, 'Where It Is Today', ['Two names, one project. <b>Alpha Wave</b> is the waiting list you join first. <b>Private Alpha</b> is the app you enter once you\'re invited.',
-                                   "The app is in private beta, which means a small group is testing it before it opens. That's where I am right now."]),
+# "What Is Private Alpha?" is a short film (MTG, 30 Dec 2026: "much better when explained through a short video. Use my voice, but not my intro
+# and outro, no music background"). WHATX is the narration, word for word. The film and these words follow the rules above: open calls and MTG's own words.
+WHAT = dict(code='what', t='What Is Private Alpha?', bar='What Is Private Alpha?', d='0:56', iso='PT56S', f='what-is-private-alpha')
+WHATX = [
+    'What is Private Alpha? They call it a wealth app, not a trading app.',
+    "Think of a bus. You choose to get on, but you don't drive. Here, you put in your own money, and their team does the driving. So you don't trade, and you don't watch charts.",
+    'How do they say it earns? Picture the money exchange at the airport. It buys a dollar for R17.80, sells it to the next person for R18.20, and keeps the 40 cents in between.',
+    "That's called market making. They say it's one of the ways they earn, next to trading done by specialists. Markets move fast, so that gap is never guaranteed.",
+    "You'll see two names. Alpha Wave is the waiting list you join first. Private Alpha is the app you enter once you're invited.",
+    "Right now, a small group is inside, testing it before the doors open. I'm one of them.",
+    "So, that's Private Alpha: a wealth app, driven by a team, and still being tested. Next, let me show you how to get your name on the list.",
 ]
 STEPS = [
     (S.S1, 'Step 1: Tap Register', ["Any Register button on this page opens Alpha Wave's own website, with my invitation already attached. It costs $0."]),
@@ -74,7 +77,7 @@ WAITING = [("The company's registered name.", '"Alpha Wave" is a working name, t
 FAQ = [
     ('What do I pay to register?', "$0. Registering only creates your free account and puts you on the list."),
     ('When will my invitation come?', "Nobody can promise you a day. Invitations go out in batches, by email. The sooner you're on the list, the sooner you can be considered."),
-    ('How much do I need to take part?', "The minimum is $100, in USDC or USDT. Those are digital dollars: 1 is worth about $1. You decide after you're invited, never before."),
+    ('How much do I need to take part?', "The minimum is $100. You decide after you're invited, never before."),
     ('How much can I earn?', "I can't promise you anything, and neither can they. They've mentioned targets on their calls, and in the same breath said there are no guarantees. Crypto is risky, so your money can go down as well as up."),
     ('Do I have to invite people?', "No. You can register and simply use the app. They're building a referral plan for people who want to share it. That part is optional."),
     ('Do you earn something if I register?', "I might, later. My link places you in my team, and once their referral plan opens I could earn from it. You pay nothing extra."),
@@ -123,11 +126,20 @@ def how():
             f'<figcaption>Watch it once, then do it with me. {HOW["d"]}, in my own voice.</figcaption></figure>')
 
 
+def what():
+    img = '<img src="img/what-cover-640.webp" srcset="img/what-cover-640.webp 640w, img/what-cover-1280.webp 1280w" sizes="(max-width:760px) 88vw, 640px" width="1280" height="720" loading="lazy" decoding="async" alt="What is Private Alpha? A phone with the name on it, and MTG waving from the street">'
+    b = f'<button type="button" class="vplay pulse" data-code="what" data-src="media/{WHAT["f"]}.mp4" data-src-hd="media/{WHAT["f"]}-1080p.mp4" aria-label="{esc("Play: " + WHAT["t"] + " (" + WHAT["d"] + ")")}"><span class="pbtn">{PF}</span></button>'
+    return (f'<figure class="vid mtgp hw"><div class="pl pl-h"><div class="pl-dev">{bar(WHAT["bar"], WHAT["d"])}<div class="pl-scr">{img}{b}</div></div><i class="pl-deck" aria-hidden="true"><i></i></i></div></figure>'
+            f'<div class="fq rd"><details><summary>Prefer To Read It?<i></i></summary><div>{"".join(f"<p>{esc(p)}</p>" for p in WHATX)}<p class="nt">The rand prices are only an example.</p></div></details></div>')
+
+
 def ld():
+    x = {'@type': 'VideoObject', 'name': 'What Is Private Alpha (Alpha Wave)?', 'description': DESC, 'thumbnailUrl': URL + 'img/what-cover-1280.webp', 'uploadDate': '2026-12-30T20:00:00+02:00', 'duration': WHAT['iso'],
+         'contentUrl': URL + f'media/{WHAT["f"]}-1080p.mp4', 'transcript': ' '.join(WHATX), 'inLanguage': 'en', 'creator': {'@type': 'Person', 'name': 'MTG', 'url': 'https://mtgtribe.com/'}}
     v = {'@type': 'VideoObject', 'name': 'How To Join Private Alpha (Alpha Wave), Step By Step', 'description': HOWX, 'thumbnailUrl': URL + 'img/how-cover-1280.webp', 'uploadDate': '2026-12-30T12:00:00+02:00', 'duration': HOW['iso'],
          'contentUrl': URL + f'media/{HOW["f"]}-1080p.mp4', 'inLanguage': 'en', 'creator': {'@type': 'Person', 'name': 'MTG', 'url': 'https://mtgtribe.com/'}}
     f = {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}
-    return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': [{'@type': 'WebPage', 'url': URL, 'name': TITLE, 'description': DESC, 'inLanguage': 'en'}, v, f]}, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+    return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': [{'@type': 'WebPage', 'url': URL, 'name': TITLE, 'description': DESC, 'inLanguage': 'en'}, x, v, f]}, ensure_ascii=False).replace('</', '<\\/') + '</script>'
 
 
 def lst(rows, icon):
@@ -142,7 +154,7 @@ def page():
     pcss = open(os.path.join(REPO, 'assets/tribe/mtg-player.css'), encoding='utf-8').read()
     js = open(os.path.join(HERE, 'page.js'), encoding='utf-8').read()
     pjs = open(os.path.join(REPO, 'assets/tribe/mtg-player.js'), encoding='utf-8').read()
-    vids = '{' + ','.join(f'"{p["k"]}":{{"t":"{p["vt"]}","bar":"{p["bar"]}","d":"{p["d"]}","o":"h"}}' for p in PEOPLE if p.get('d')) + f',"how":{{"t":"{HOW["t"]}","bar":"{HOW["bar"]}","d":"{HOW["d"]}","o":"v","s":"media/{HOW["f"]}.mp4","h":"media/{HOW["f"]}-1080p.mp4","p":"img/how-poster.webp"}}' + '}'
+    vids = '{' + ','.join(f'"{p["k"]}":{{"t":"{p["vt"]}","bar":"{p["bar"]}","d":"{p["d"]}","o":"h"}}' for p in PEOPLE if p.get('d')) + f',"how":{{"t":"{HOW["t"]}","bar":"{HOW["bar"]}","d":"{HOW["d"]}","o":"v","s":"media/{HOW["f"]}.mp4","h":"media/{HOW["f"]}-1080p.mp4","p":"img/how-poster.webp"}},"what":{{"t":"{WHAT["t"]}","bar":"{WHAT["bar"]}","d":"{WHAT["d"]}","o":"h"}}' + '}'
     nav = ''.join(f'<li><a href="#{x[0]}" data-s="{x[0]}">{ic(x[2])}{x[1]}</a></li>' if x else f'<li class="go"><a href="{REF}" target="_blank" rel="sponsored noopener"><span>{ic("arrow")}</span>Register</a></li>' for x in NAV)
     robots = 'index,follow,max-image-preview:large' if LIVE else 'noindex,nofollow'
     draft = '' if LIVE else '<p>Private draft for MTG. Not published.</p>'
@@ -178,7 +190,7 @@ def page():
 <ul class="tiles"><li><b>$0</b>to register</li><li><b>Email</b>brings your invitation</li><li><b>$100</b>to take part, if you choose</li></ul>
 </div></section>
 
-<section class="sec" id="what"><h2>What Is Private Alpha?</h2><p class="lead">Three pictures, and you'll get it. Swipe, or use the arrows.</p>{deck("What is Private Alpha", [slide(*x) for x in WHAT])}</section>
+<section class="sec" id="what"><h2>What Is Private Alpha?</h2><p class="lead">Press play. It takes less than a minute, and I explain it in my own voice.</p>{what()}</section>
 
 <section class="sec" id="steps"><h2>How You&nbsp;Get&nbsp;In, Step&nbsp;By&nbsp;Step</h2><p class="lead">You do the first two today. It takes a few minutes.</p>{how()}{deck("How you get in", [slide(*x) for x in STEPS])}</section>
 
@@ -216,6 +228,8 @@ if __name__ == '__main__':
     assert not re.search(r'(?<!mtgtribe\.com/private-alpha/)media/[\w.-]+\.mp4', out), 'a video still points at the page folder'
     for bad in ('—', '–'):
         assert bad not in out.replace(open(os.path.join(REPO, 'assets/tribe/mtg-player.css'), encoding='utf-8').read(), ''), 'a dash is on the page'
+    for bad in ('wallet', 'vault', 'usdc', 'usdt'):      # words kept off this page
+        assert bad not in re.sub(r'<style>.*?</style>', '', out, flags=re.S).lower(), 'a word that stays off this page: ' + bad
     assert out.count(REF) >= 4 and 'rel="sponsored noopener"' in out
     open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(out)
     print('private-alpha/index.html', round(len(out.encode()) / 1024), 'KB')

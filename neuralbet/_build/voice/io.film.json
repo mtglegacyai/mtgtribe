@@ -1,0 +1,20 @@
+{
+ "wide": {
+  "w": 1600,
+  "h": 900,
+  "s": 700,
+  "poster": "how-neural-bet-deposits-and-withdrawals-work-explained-wide-cover.webp?v=75aae3d6",
+  "hd": "how-neural-bet-deposits-and-withdrawals-work-explained-wide.mp4?v=b96ba6cb",
+  "lite": "how-neural-bet-deposits-and-withdrawals-work-explained-wide-lite.mp4?v=f224545a",
+  "cover": "how-neural-bet-deposits-and-withdrawals-work-explained-wide-cover.mp4?v=9e362271"
+ },
+ "tall": {
+  "w": 1080,
+  "h": 1350,
+  "s": 900,
+  "poster": "how-neural-bet-deposits-and-withdrawals-work-explained-tall-cover.webp?v=3e35f1a3",
+  "hd": "how-neural-bet-deposits-and-withdrawals-work-explained-tall.mp4?v=ce4517e3",
+  "lite": "how-neural-bet-deposits-and-withdrawals-work-explained-tall-lite.mp4?v=21ea6ed1",
+  "cover": "how-neural-bet-deposits-and-withdrawals-work-explained-tall-cover.mp4?v=f2d5116a"
+ }
+}

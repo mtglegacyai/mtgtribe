@@ -24,7 +24,7 @@ SITES = {
     # and the standby copy that takes over with `routes` if GitHub ever fails. exclude = _config.yml's exclude list.
     'mtgtribe': dict(apex='mtgtribe.com', account='8d9ff9dc58dffd8b2e6c4cf78df823f3', zone='a3af20362333d2fee2da2a568225d697',
                      bucket='mtgtribe-site', worker='mtgtribe-site', repo='/home/user/mtgtribe', preview='preview.mtgtribe.com',
-                     exclude=('tools/', 'jetup/media/', 'altruva/media/', 'mint/media/', 'cntn/media/', 'parity/media/', 'neuralbet/media/', 'Gemfile', 'node_modules/', 'vendor/')),
+                     exclude=('tools/', 'jetup/media/', 'altruva/media/', 'mint/media/', 'cntn/media/', 'parity/media/', 'neuralbet/media/', 'private-alpha/media/', 'Gemfile', 'node_modules/', 'vendor/')),
 }
 # mtgtribe.com itself, served by Cloudflare (27 Dec 2026). Its own bucket and Worker, so a private preview (the bucket above) can never reach visitors.
 # publish.py fills it from main after every merge (GitHub Actions); `sync` here is only for repairs and always publishes main.

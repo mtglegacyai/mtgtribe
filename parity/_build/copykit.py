@@ -333,6 +333,7 @@ def dashboard(c, out, mod=None, hosted=True):
         s = s.replace(a, b)
     s = re.sub(r'\bMTG\b(?=(?:&#x27;|\')s link| Helps You| is one| is with you| anything| as your| As Your|</b></span><a class="login"|</span></a>|</a></p></details>| On WhatsApp|</b>A real| can answer)', N, s)
     if not hosted: s = rsub(s, r' ?<p class="ldt">.*?</p>\n?', '', flags=re.S)       # no Team Room in a folder for another host
+    if not hosted: s = rsub(s, r'<li class="dr">.*?</li>', '', 2, flags=re.S); s = rsub(s, r'("?doors"?:\s*)\[\s*\[.*?\]\s*\]', r'\1[]', 1, flags=re.S)
     if not hosted:                                                        # a folder of its own: every file from the copy's folders, one level up
         s = s.replace('<link rel="preconnect" href="https://media.mtgtribe.com">\n', '').replace("if(location.protocol==='http:'&&location.hostname==='mtgtribe.com')location.replace('https:'+location.href.slice(5));", '')
         s = s.replace('/parity/img/', '../img/').replace('https://media.mtgtribe.com/parity/media/', '../media/').replace('/prenet/fonts/', '../fonts/')

@@ -1,7 +1,8 @@
 """Research data for mtgtribe.com/quantum-resistant/ (MTG, 21 Dec 2026: "Put it live on it's own page").
 
 Read on 20 and 21 December 2026. Prices and supply: each coin's CoinGecko page (stored copies 18 to 21 Dec 2026 unless a
-date is given). Tenrai (added) and Aptos (moved from testnet to opt-in) were read on 23 December 2026. ATH and ATL dates: CoinMarketCap, because CoinGecko's pages did not show dates. Quantum status: project
+date is given). Tenrai (added) and Aptos (moved from testnet to opt-in) were read on 23 December 2026 and Neural Engine Byte
+(moved from unverified to opt-in) on 30 December 2026. ATH and ATL dates: CoinMarketCap, because CoinGecko's pages did not show dates. Quantum status: project
 docs, DefiLlama Quantum Readiness, the Blockchain Quantum Readiness Index (QR Index) and CertiK's post-quantum tracker.
 "Not confirmed" means the figure was not found on a page that was actually opened. No em or en dashes anywhere.
 
@@ -12,7 +13,7 @@ checked, links = optional: the date a coin was read when it is not 20 to 21 Dec,
 Tenrai has cg=None on purpose: CoinGecko's TRAI is Trackgood AI, a different coin, so a live price must never be asked for.
 """
 
-RESEARCH = '20 and 21 December 2026 (Tenrai and Aptos on 23 December)'
+RESEARCH = '20 and 21 December 2026 (Tenrai and Aptos on 23 December, Neural Engine Byte on 30 December)'
 RESEARCH_SHORT = '21 Dec 2026'
 NC = 'Not confirmed'
 
@@ -282,6 +283,18 @@ OPTIN = [
       since='16 Mar 2026 (project claim)', classical='The traded token: a BEP-20',
       p=0.002349, ptxt='$0.002349', mcap='$6.15M', ath='$0.02523 (22 Feb 2025)', atl='$0.001494 (28 Oct 2026)',
       maxs='10B', fixed=True, cap=10e9, circ='2.6B', launch=NC, newer=False, emission=NC, burns=NC, unlock=NC, trades='MEXC, Gate'),
+ dict(sym='NEB', name='Neural Engine Byte', cg='neural-engine-byte', tag='Mining trains a small AI model; opt-in quantum resistant addresses since 17 Dec 2026', checked='30 Dec 2026',
+      live_what='New addresses signed with SLH-DSA-SHA2-128s, or with ML-DSA-65 and Ed25519 together, opt-in', since='17 Dec 2026 (block 41,940)',
+      classical='Every ordinary address (Ed25519), which is nearly all of them today',
+      p=0.1195, ptxt='$0.1195 (30 Dec)', mcap='$148K', ath='$0.5996 (28 Nov 2026)', atl='$0.1098 (5 Dec 2026)',
+      maxs='18,030,212', fixed=True, cap=18030212, circ='1.24M (7% of the max supply)', launch='Mainnet 18 Nov 2026; on BigONE from 7 Dec 2026', newer=True,
+      emission='20 NEB a block, about 28,800 a day. The first halving is at block 450,000, around September 2027 (calculated)',
+      burns='None found', unlock='Nothing locked was found. The project gets 5% of every block reward, and about 30,212 NEB were created at the start for test network miners',
+      trades='BigONE and SafeTrade (NEB/USDT)',
+      links=[('Website', 'https://neuralenginebyte.org/'), ('Post-quantum page', 'https://neuralenginebyte.org/#/explorer/post-quantum'), ('Explorer', 'https://neuralenginebyte.org/#/explorer'),
+             ('Roadmap', 'https://neuralenginebyte.org/#/roadmap'), ('GitHub', 'https://github.com/SilasEigen/neb'), ('X', 'https://x.com/silas_eigen'),
+             ('Telegram', 'https://t.me/NeuralEngineByteOfficial'), ('Discord', 'https://discord.gg/j8jTM6FKZc')],
+      note='You can switch an old address to a new key and keep the same address. By 30 Dec 2026 only 5 addresses had used it, and they held 132 NEB in total.'),
  dict(sym='TSC', name='TensorCash', cg='tensorcash', tag='Fixed 21M style supply; thin evidence and thin trading',
       live_what='ML-DSA spending paths, per a third party review only', since='Jun 2026',
       classical="Not confirmed in the project's own pages",
@@ -366,7 +379,6 @@ CLAIMS = [
  ('Keeta (KTA)', '$0.03554', '1B', 'Its own site does not mention quantum resistance; token on Base'),
  ('Mind Network (FHE)', '$0.01977', '1B', 'Encryption product; docs say nothing on quantum; 75% of supply still to unlock'),
  ('Minima (MINIMA)', '$0.002247', '1B', 'Its docs could not be read; open, not disproved'),
- ('Neural Engine Byte (NEB)', '$0.1809', '18.03M', 'Site unreadable'),
  ('Lumen (LMN)', '$0.02665', '63.07M', 'Site does not mention it'),
  ('Qubix (QBX)', 'Dead', '1B', 'Solana token, about $5K market cap'),
  ('Synergy Network (SNRG)', 'No price', 'Not confirmed', 'Presale; press release names no algorithm'),
@@ -404,6 +416,7 @@ RULED_NOTES = [
 FITS = [
  ('Quantus (QTC)', 'y', 'By default, verified', '21M', 'Sep 2026', '$24.03, already above $1; about $504M value at max supply', 'Thin liquidity, no major exchange, insider unlocks from Sep 2027'),
  ('Tenrai (TRAI)', 'p', 'By default, own word', '200M', 'Dec 2026', '$0.0311, needs 32x; $200M value at $1', 'Days old: no named team, no audit found, 4 validators, 10% of supply to the project'),
+ ('Neural Engine Byte (NEB)', 'p', 'Opt-in', '18.03M', 'Nov 2026', '$0.1195, needs 8.4x; $18.03M value at $1', 'About $148K market cap, supply growing about 2% a day, no outside audit'),
  ('Pearl (PRL)', 'p', 'Experimental', '2.1B', 'Apr 2026', '$1.53, already above $1; about $3.2B value at max supply', 'No wallet can use the post-quantum path yet; about 1.02M new PRL a day'),
  ('Naoris (NAORIS)', 'p', 'Claimed live, token classical', '4B', 'Jul 2025', '$0.01694, needs 59x; $4B value at $1', 'Mainnet not publicly verifiable; 86% of supply still to unlock'),
  ('QoreChain (QOR)', 'p', 'Hybrid, partial', '5.01B', 'Aug 2026', '$0.003944, needs 254x; $5.01B value at $1', '$0.6M market cap, one exchange, 97% of supply not circulating'),
@@ -459,8 +472,9 @@ NOT_CONFIRMED = [
  ('Quantus', 'who its investors are, and why total supply (5.86M) is far above circulating (about 410K). The likely answer is the locked 27% genesis allocation.'),
  ('Tenrai', 'who the six developers are, whether their coins are locked, who runs the validators, its daily volume, and why its forum account gave 1M TRAI at launch when its website says 20M. SafeTrade could not be opened, so its price, ATH and ATL come from its own website.'),
  ('Aptos', 'which wallets support its new signatures.'),
+ ('Neural Engine Byte', "who is behind it, and its true ATH: CoinGecko shows $0.5996, CoinCheckup $1.60 (23 Nov 2026) and LiveCoinWatch $1.88. The ATH and ATL dates come from BeInCrypto and CoinCheckup."),
  ('Naoris', 'whether its mainnet is now open to the public with an explorer.'),
- ('Independent checks', 'no independent audit or tracker entry was found for QoreChain, TensorCash, MetaMUI, Diamante, Soqucoin, Qbit, Parano1d, Neptune Cash, Neptune Privacy, Minerva or Tenrai.'),
+ ('Independent checks', 'no independent audit or tracker entry was found for QoreChain, TensorCash, MetaMUI, Diamante, Soqucoin, Qbit, Parano1d, Neptune Cash, Neptune Privacy, Minerva, Tenrai or Neural Engine Byte.'),
  ('Very recent launches', 'the last sweep for December 2026 launches was cut short, so a launch from the past few days could be missing.'),
 ]
 SOURCES = [
@@ -468,6 +482,7 @@ SOURCES = [
  ('Independent trackers', [('DefiLlama Quantum Readiness', 'https://defillama.com/quantum-readiness'), ('QR Index', 'https://qrindex.org/'), ('CertiK post-quantum changelog', 'https://www.certik.com/post-quantum/changelog')]),
  ('Project pages', [('QRL tokenomics', 'https://www.theqrl.org/tokenomics'), ('Quantus whitepaper', 'https://www.quantus.com/whitepaper/'), ('Tidecoin', 'https://tidecoin.org'), ('Abelian', 'https://pqabelian.io/en'), ('Nervos docs', 'https://docs.nervos.org/docs/ckb-features/native-quantum-resistance'), ('Algorand roadmap', 'https://algorand.co/blog/algorand-post-quantum-cryptography-roadmap'), ('Canton announcement', 'https://www.canton.network/news/canton-network-fast-tracks-its-first-post-quantum-upgrade'), ('Arc docs', 'https://docs.arc.io/arc/concepts/post-quantum-security'), ('Monad', 'https://monad.xyz/post-quantum'), ('Zama litepaper', 'https://docs.zama.org/protocol/zama-protocol-litepaper')]),
  ('Added on 23 December 2026', [('Tenrai economics', 'https://tenrai-technologies.org/economics/'), ('Tenrai cryptography docs', 'https://docs.tenrai-technologies.org/understand/cryptography/'), ('Tenrai price and chart', 'https://tenrai-technologies.org/get-trai/'), ('TraiTrack (independent Tenrai tracker)', 'https://traitrack.xyz/validators'), ('Tenrai launch thread', 'https://bitcointalk.org/index.php?topic=5602841.msg67443483'), ('Aptos proposal 208', 'https://governance.aptosfoundation.org/proposal/208'), ('Aptos supply cap, proposal 183', 'https://governance.aptosfoundation.org/proposal/183'), ('AIP-137', 'https://github.com/aptos-foundation/AIPs/blob/main/aips/aip-137-post-quantum-aptos-accounts-via-slh-dsa-sha2-128s.md')]),
+ ('Added on 30 December 2026', [('NEB release 1.2.0', 'https://github.com/SilasEigen/neb/releases/tag/v1.2.0'), ('NEB main network rules', 'https://github.com/SilasEigen/neb/blob/main/docs/mainnet.md'), ('NEB post-quantum page', 'https://neuralenginebyte.org/#/explorer/post-quantum'), ('NEB on CoinGecko', 'https://www.coingecko.com/en/coins/neural-engine-byte'), ('NEB on CoinCheckup', 'https://coincheckup.com/coins/neural-engine-byte')]),
  ('Unlocks', [('Aptos', 'https://tokenomist.ai/aptos'), ('Starknet', 'https://tokenomist.ai/starknet'), ('Sei', 'https://tokenomist.ai/sei-network'), ('Hyperliquid', 'https://tokenomist.ai/hyperliquid')]),
  ('December 2026 context', [('Cointelegraph', 'https://cointelegraph.com/news/crypto-protocols-accelerate-post-quantum-upgrades-nsa-warning'), ("The Block on Bitcoin's proposal", 'https://theblock.co/news/ecosystems/2026-12-17-bitcoin-developers-revise-post-quantum-upgrade-proposal-456053'), ('Blockonomi on Canton', 'https://blockonomi.com/canton-network-activates-quantum-resistant-ml-dsa-65-signatures-on-mainnet/')]),
 ]
@@ -529,6 +544,8 @@ LIFT_HOLD = {
          ['The default signing is classical', 'Trades on Dex-Trade only, with a market close to dead']),
  'DIAM': (["CertiK's tracker notes Dilithium on its mainnet", 'Fixed max supply of 10 billion'],
           ['The token that trades is a BEP-20, which is classical', 'At $1 its FDV would be $10 billion']),
+ 'NEB': (['Two NIST standard signatures, ML-DSA-65 and SLH-DSA, can be used on its mainnet since 17 Dec 2026', 'Fixed max supply of about 18 million, with a halving about every 10 months', 'Its explorer shows every quantum resistant transaction, so the claim can be checked'],
+         ['No outside audit yet: a security review is only on its roadmap for Q2 2027', 'About 28,800 new NEB a day adds over 2% to the supply every day', 'Very thin trading: less than $50 of orders within 2% of the price on each exchange on 30 Dec 2026', 'Down about 80% from its ATH in about a month']),
  'TSC': (['Fixed max supply of about 21 million, with no premine', 'Nothing to unlock: every coin was mined'],
          ['Its quantum protection rests on one third party review', 'Only $558 of daily volume at research time']),
  'ZAMA': (['All protocol fees are burned', 'Listed on Binance, OKX, Bybit, Coinbase and Kraken'],
@@ -570,16 +587,17 @@ VOL = {'abelian': 0, 'algorand': 62070340, 'amepay': 0, 'aptos': 16637920, 'aval
        'internet-computer': 26987886, 'iota': 4409049, 'kamino': 3120592, 'kaspa': 7603868, 'keeta': 399847, 'kelvpn': 2495, 'kgen': 1120641, 'komodo': 0.002,
        'krown-network': 210986, 'lista': 9402829, 'litecoin': 181019495, 'lumen-2': 83741, 'metamui': 254664, 'midnight-3': 13072265, 'mind-network': 2991544,
        'minerva-2': 774, 'minima': 23257, 'mochimo': 2588, 'monad': 18469170, 'monero': 92731327, 'naoris': 443160, 'near': 274503640, 'neo': 2869322,
-       'neptune-cash': 1814, 'neptune-privacy': 1024, 'nervos-network': 7901595, 'neural-engine-byte': 38674, 'optimism': 22846008, 'ozone-chain': 730824,
+       'neptune-cash': 1814, 'neptune-privacy': 1024, 'nervos-network': 7901595, 'neural-engine-byte': 21264, 'optimism': 22846008, 'ozone-chain': 730824,
        'parano1d': 32307, 'pearl-2': 8190922, 'polkadot': 56576504, 'qanplatform': 76416, 'qone': 150948, 'qorechain': 50319, 'quant-network': 39249337,
        'quantum-cat': 0, 'quantum-resistant-ledger': 88212, 'quantumcoin': 13628, 'quantus': 526335, 'qubic-network': 639687, 'qubitcoin-2': 2506, 'qubix': 0,
        'qustream': 198348, 'ripple': 2218235983, 'sealcoin': 132514, 'sei-network': 21736489, 'sign-global': 3033635, 'solana': 3010248779,
        'soqucoin': 146894, 'space-and-time': 3606565, 'spark-2': 5092473, 'starknet': 235065121, 'stellar': 114683017, 'sui': 240046307, 'tensorcash': 117621,
        'the-open-network': 35110120, 'tidecoin': 544, 'tron': 243797820, 'verona': 292827, 'walrus-2': 1840559, 'wrapped-qbt': 9670, 'zama': 3854570,
        'zcash': 1061046053}
+VOL_ON = {'neural-engine-byte': '30 Dec 2026'}  # a figure read on another day than VOL_DAY
 VOL_ID = {'WAL': 'walrus-2', 'HANDL': 'handl-pay', 'SXT': 'space-and-time', 'SPK': 'spark-2', 'FF': 'falcon-finance-ff', 'KMNO': 'kamino', 'BMT': 'bubblemaps',
           'SIGN': 'sign-global', 'KGEN': 'kgen', 'LISTA': 'lista', 'QST': 'qustream', 'QUBIC': 'qubic-network', 'OZO': 'ozone-chain', 'KROWN': 'krown-network',
-          'KTA': 'keeta', 'FHE': 'mind-network', 'MINIMA': 'minima', 'NEB': 'neural-engine-byte', 'LMN': 'lumen-2', 'QBX': 'qubix', 'KMD': 'komodo',
+          'KTA': 'keeta', 'FHE': 'mind-network', 'MINIMA': 'minima', 'LMN': 'lumen-2', 'QBX': 'qubix', 'KMD': 'komodo',
           'IOTA': 'iota', 'LTC': 'litecoin', 'QAIT': 'sealcoin', 'QNT': 'quant-network', 'GEEQ': 'geeq', 'QCAT': 'quantum-cat', 'AME': 'amepay'}
 VOL_NOTE = {'TRAI': 'Not confirmed. On SafeTrade only', 'NXS': 'Not confirmed. No current figure on CoinGecko', 'DIAM': 'Not confirmed. No longer on CoinGecko',
             'ARC': 'Not trading yet', 'XX': 'Not on CoinGecko now', 'CIRX': 'No current figure', 'BMIC': 'Presale only', 'DACT': 'Not trading yet', 'SNRG': 'Not trading yet', 'MOVA': 'Not confirmed',

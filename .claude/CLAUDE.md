@@ -1199,6 +1199,8 @@ refresh as a standing rule". So:
   copy is always main, never a branch). It uploads only new or changed files, removes the ones gone from main, and ends with "checked against
   the bucket: all files match". Then compare a few changed pages on https://preview.mtgtribe.com with main (MD5), and say in the report to MTG
   that the standby copy is refreshed.
+- **Two chats share this preview (30 Dec 2026):** a full `deploy.py mtgtribe sync` for one project's preview put main's /parity/ over a Parity draft MTG was about to read ("I don't see any changes"). For a preview, upload only
+  your own project's changed files (PUT and MD5 check), never a full sync while another draft waits there, and **look at the preview link itself right before asking MTG to open it**. `CF_KEEP` does not protect files that exist in both.
 - **Private preview folders MTG still opens** (only on preview.mtgtribe.com, never in the repository) are removed by a plain sync: keep them with
   `CF_KEEP=parity-remakes/,how-does-arbitrage-work/ python3 tools/cf-site/deploy.py mtgtribe sync` (24 Dec 2026).
 - `deploy.py mtgtribe dry` does not read the bucket, so it always reports every file "to upload": it is not a measure of what changed. To see

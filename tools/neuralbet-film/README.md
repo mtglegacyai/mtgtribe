@@ -14,19 +14,24 @@ the team lists about each founder flies in as blocks, word by word, and slides i
 the app, which opens like a door for page 4. **Real people:** their two public photos stand still in a gold frame, exactly as on the page; nobody here moves, redraws, lights or speaks for them, there is no 3D likeness, and AS
 PRESENTED BY THE TEAM stands over each photo from the first fact on. Company names in letters only, never a logo. Extra answer: the two companies behind the app, from Quick Answers.
 
+Page 4, How Does The App Work? (`app/film.js`, 0:57 and one extra answer): the app is one giant telephone on black water. Its screen parts, we fly in, and its three cards are three small living worlds. **Open:** the way home, the queue, the
+sofa, the button in the chat. **Fund:** digital dollars roll along a rail from the exchange, and the Auto-deposit switch is a real one: green, the points lead to the company and LENT rises in gold as big as anything on the card; grey, they
+lead to a glass that waits. **Follow:** a board whose lines turn over, day by day, with losses among the gains; SAMPLE DATA stands on the board from its first moment and NOT A FORECAST joins it on the word. The address is dots, never
+letters. At the end we fly out the same way and the screen closes. Wide: the telephone lies on its side, cards next to each other. Tall: it stands, cards one under the other, and the camera scrolls. Extra answer: how you log in. The
+walkthrough video of the same page stays under the film; `sitemap.py` keeps both.
+
 ## Every film ends properly (MTG, 28 Dec 2026)
 
 **A new cut gets a new file name** (`TAKE` in encode.py: `...-explained-2-wide.mp4`), never the old one: media.mtgtribe.com is one storage for the live website and the
 private preview, so uploading a changed film under a live name would put it on the live page before MTG said yes, with the old subtitles. `r2media.py dry` first: it must only add.
-At the end THANK YOU FOR WATCHING stands at the top, so Full Screen and Close wait in the bottom corner (`.flm.end .fct` in nb.css): keep the bottom right of an end picture free.
 
 MTG on page 2's first ending ("A robot does the work. Next: who built it?"): "sounds like it was cut off before it actually finished what it was explaining. Fix this such that this and all videos end properly." So, on every film:
 
 1. **The idea is closed:** one short line that sums it up ("So, that's the whole loop: watch, match, compute, buy both and report."). Never end on a question or a bare "Next".
 2. **What the next page gives you**, as a full sentence ("On the next page, you'll meet the two people behind it.").
 3. **"Thank you for watching."**, with THANK YOU FOR WATCHING in the picture, the robot waving, and a picture that closes too (page 1: the coin that opened the film clicks shut).
-4. **A calm hold** of about 1.9 seconds after her last word (`end` in `voice/<page>.json`) before the buttons come.
-5. **The extra answers finish their sum** as well (page 1: $1.00 comes back, the fees first, the rest is the gain) and hold for 1 second (`tick` in film.js).
+4. **A calm hold** of about 1.9 seconds after her last word (`end` in `voice/<page>.json`) before the phone closes.
+5. **The extra answers finish their sum** as well (page 1: $1.00 comes back, the fees first, the rest is the gain) and hold for 1 second (`start` in film.js).
 
 Listen to the last ten seconds alone before showing it: does it sound finished with the screen off?
 
@@ -46,6 +51,7 @@ Listen to the last ten seconds alone before showing it: does it sound finished w
 | `what/film.js` | page 1: the 18 shots (`SH`), what happens when, `COVER` (the 6 second loop behind the play button) |
 | `how/film.js` | page 2: the shots go by station (a heading, `STEP`), the whole ring is turned under the lens so the light always comes from the camera's side; `atTop` turns every station to the camera when it is seen from above |
 | `team/film.js` | page 3: two towers, one bridge (`pylon`, `bridge`, `app3`), the small people who walk over it (`crowd`), the robot's places (`BP`), the two companies in its extra answer (`answer`). The founders' photos are the ones of the page, never moved, lit or changed: `PHOTO` undoes the film's own tone so they look the same here |
+| `app/film.js` | page 4: the telephone (`giant`), its three cards (`open1`, `fund`, `follow`), what is not in use waits under the water (`sunk`), names over the cards (`names`) and inside them (`here`), the login in its extra answer (`answer`) |
 | `render.js` | pictures: `node render.js what wide .4 test 8.6,33.4 OUT` for a look, `range` for the film |
 | `farm.sh` | every picture of the film: `bash farm.sh what 111 $W` (about 2 hours) |
 | `encode.py` | pictures and her voice become the films, the covers and `neuralbet/_build/voice/what.film.json` |
@@ -60,12 +66,17 @@ A new recording of her voice moves the words: the times in `what/film.js` follow
 
 ## The player and its play button
 
-`neuralbet/_build/src/film.js`, styles in `nb.css` ("a page's film"). The film is the clock; words, sound, pause and Full Screen are ours. The buttons leave the picture while it plays and come back when you move or tap; a phone turned on
-its side fills the screen. A slow connection or Data Saver gets the light film and a still cover; somebody who asked for less movement gets one still picture per line; a film that cannot be loaded leaves the cover, the voice and the words.
+**Every video of the guide plays in the smartphone frame** (MTG, 30 Dec 2026: "make sure all the videos play inside a smartphone frame ... Each video must have a clean thumbnail as well ... a square shape so that they take a small space on
+the website, and they look small, clean, professional, and fresh like they on a small app"). The frame, Close, Full Screen and the way back to the page are the shared player's (`assets/tribe/mtg-player.*`), the same as on his other sites.
+`neuralbet/_build/src/film.js` adds what is under a film's picture: her words, play and pause, the line you can drag, the sound. Nothing lies on the picture. When a film or an extra answer is over, the phone closes itself. Full Screen on a wide
+screen, and a phone turned on its side, get the wide picture with her words in its lowest fifth. A slow line gets the light film; a film that cannot be loaded leaves its cover, the voice and the words. No film starts by itself.
 
-**The explainers' play button (`.xpl`)** is a round glass jewel, teal to violet, with a turning ring and a small voice beside "Watch It Explained". Every explainer of this guide gets this one. Gold stays for the tutorial and app films.
+**Thumbnails:** `python3 neuralbet/_build/thumbs.py` draws the small squares (`neuralbet/img/sq-*.webp`), without words: a moment of the film, its middle free for the play button. A new film needs its line in `SQ` (`f-<page>`), each extra answer too
+(`x-<page>-<key>`). On the page: `thumb()` in neural.py, `.vt` in nb.css, one large square and the small ones in a row under it.
 
-A page gets a film by its name in `FILMED` (build.py), the buttons at its end in `EXTRA` there (when each extra answer starts, its name: 16 letters or less, two fit side by side on a phone), its words in `voice/<page>.json` and its files in `voice/<page>.film.json`. `NB_LOCAL=1 python3 neuralbet/_build/build.py` plays the films from this folder, for local checks
+**The explainers' play button (`.x .pb`)** is a round glass jewel, teal to violet. Every explainer of this guide gets this one. Gold stays for the tutorial and app films.
+
+A page gets a film by its name in `FILMED` (build.py), its extra answers in `EXTRA` there (when each one starts, its name: 16 letters or less, it stands under a small square), its words in `voice/<page>.json` and its files in `voice/<page>.film.json`. `NB_LOCAL=1 python3 neuralbet/_build/build.py` plays the films from this folder, for local checks
 only: build without it before publishing.
 
 **Before sending films to storage, look at the names, not only the count** (29 Dec 2026): `r2media.py sync` sends every file that differs from storage, so a checkout that is behind main can put an older video of another page back on the live site. Bring the branch level with main first; if a name that is not yours is still on the list, send only your own new files.

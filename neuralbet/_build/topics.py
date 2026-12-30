@@ -40,8 +40,8 @@ TOPIC = {
     ('The Way Back', 'You ask for a withdrawal, and the terms of your loan say when it is paid.')],
     'It is an unsecured loan, so being paid back rests on the company. <a href="{terms_u}">See the terms in plain words</a>.'),
  'io': ('How Do <em>Deposits And Withdrawals Work?</em>', 'You start from <b>$100</b> in digital dollars, or <b>$200</b> by bank card. You withdraw from <b>$5</b>, with no exit fee.', [
-    ('Deposit', 'Choose the coin and the network in the app, copy your address, and send from your exchange. The same coin and the same network on both sides, every time.'),
-    ('Follow It', 'Each transfer has a hash, a long code that works like a tracking number. Paste it into Polygonscan and you see it arrive.'),
+    ('Deposit', 'Choose the coin and the network in the app, for example USDT on <b>BNB Chain</b>, new since December. Copy your address, and send from your exchange. The same coin and the same network on both sides, every time.'),
+    ('Follow It', 'Each transfer has a hash, a long code that works like a tracking number. Paste it into the network\u2019s explorer, here BscScan, and you see it arrive.'),
     ('Withdraw', 'You ask, it is approved, and it lands in your Neural Wallet. Members say it usually takes minutes, and the videos say 48 hours at most. The terms of your loan set the timing.')],
     'Paid by card? Then withdrawals open after 30 days.'),
  'split': ('Who Gets <em>The Gain?</em>', 'Half of each gain is yours, after fees. The other half is Neural Bet\u2019s, and most of that goes to the people who bring in others.', [

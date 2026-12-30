@@ -41,6 +41,7 @@
 .topics a.on:before{content:"";position:absolute;left:-14px;top:25%;bottom:25%;width:4px;border-radius:0 5px 5px 0;background:var(--gold2);box-shadow:0 0 14px rgba(255,217,138,.9)}
 .rd{width:15px;height:15px;stroke-width:3;color:#46e0a8;opacity:0;transform:scale(.4);transition:opacity .3s,transform .4s var(--ease)}
 .read>.rd{opacity:1;transform:none}
+.go1{width:16px;height:16px;stroke-width:2.6;color:#9fb6c5;transform:rotate(-90deg)}.cards .dr .rt{width:20px;height:20px;color:var(--soft)}      /* a line that opens a page of its own (DOORS) */
 .mgh{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:36px;margin-top:10px;padding:4px 10px 4px 12px;border:0;border-radius:10px;background:none;color:#9fb6c5;font:700 .82rem/1.2 var(--font);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mgh:hover{color:#fff}.mgh .ic{width:16px;height:16px;transition:transform .3s var(--ease)}
 .mgh[aria-expanded=false] .ic{transform:rotate(-90deg)}
@@ -188,7 +189,7 @@
  .hnd .ic{width:21px;height:21px;transform:none}.rail .hnd .ic{transform:rotate(180deg)}.hnd:before{inset:-8px!important}
  .hnd:hover{background:linear-gradient(180deg,#ffe9b0,#e9b04a);color:#1d1400;box-shadow:inset 0 0 0 1.5px #ffe9b0,0 0 0 5px rgba(233,189,102,.2),0 0 26px rgba(233,189,102,.5)}
  .vid-on .hnd{opacity:1;pointer-events:auto}
- .rail .sb{padding-left:21px}.rail .bw,.rail .sfind input,.rail .sfind kbd,.rail .mt,.rail .rd,.rail .mgh>*,.rail .sfoot .cta span,.rail .cta:before,.rail .sl2 span:not(.wav),.rail .k-tt,.rail .k-yt,.rail .k-lg{display:none}
+ .rail .sb{padding-left:21px}.rail .bw,.rail .sfind input,.rail .sfind kbd,.rail .mt,.rail .rd,.rail .go1,.rail .mgh>*,.rail .sfoot .cta span,.rail .cta:before,.rail .sl2 span:not(.wav),.rail .k-tt,.rail .k-yt,.rail .k-lg{display:none}
  .rail .sfind{margin:12px 18px 8px}.rail .fic{position:static;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(150,205,225,.22)}
  .rail .sscr{scrollbar-width:none}.rail .topics{padding:2px 16px 18px}.rail .topics a{grid-template-columns:1fr;justify-items:center;width:48px;min-height:48px;padding:0}.rail .topics a.on:before{left:-16px}
  .rail .mgh{min-height:0;height:1px;margin:11px 4px;padding:0;width:40px;border-radius:0;background:rgba(150,205,225,.22);pointer-events:none}.rail .mgh+ul{display:block!important}

@@ -242,6 +242,8 @@ def build(B, X):
  {head('lead', 'users', 'For Team Builders', 'Stop Chasing People. <span class="g ten">Find Your 10.</span>', "Has even one person joined through your link? Then you're already a leader. In under 5 minutes, MTG shows you how to build a strong team, step by step.")}
  <div class="ldv rv">{B.lead_video()}</div>
  <ul class="lds rv">{steps}</ul>
+ <div class="rv">{vcard('invite', 'Watch Next', 'How To Invite Without Chasing', 'The exact words to send, in six simple steps.') if 'invite' in V else ''}</div>
+ <p class="ldt"><a href="/parity/team-room/">{ic('users')}<span><b>Already A Member?</b>Open the Team Room: your first 7 days, and every message to copy</span>{ic('arrow', 'go')}</a></p>
  <div class="ldj"><p>Not a member yet?<br><b>Your first step is one tap away.</b></p>
   {join}</div>
 </section>'''

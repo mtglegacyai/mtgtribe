@@ -14,7 +14,7 @@ import json
 SECTIONS = [
  dict(id='explainers', name='Explainer Videos', door='Understand Parity', c='xp', unit='Explainer', tab='Explainers', icon='play',
       line='Understand Parity first. Watch them in order, or pick the one that answers your question.',
-      keys=['explainer', 'predict', 'arb', 'diff', 'luck', 'game', 'whynow', 'week', 'timing', 'plan', 'lead'], fan=['predict', 'week', 'plan']),
+      keys=['explainer', 'predict', 'arb', 'diff', 'luck', 'game', 'whynow', 'week', 'timing', 'plan', 'lead', 'invite'], fan=['predict', 'week', 'plan']),
  dict(id='tutorials', name='Step-By-Step Tutorials', nh='<span class="nw">Step-By-Step</span> Tutorials', door='Follow every tap', c='tu', unit='Step', tab='Tutorials', icon='steps',
       line="Already joined? Follow along on your own phone, one tap at a time, in MTG's voice.",
       keys=['twofa', 'deposit', 'proof'], fan=['twofa', 'deposit', 'proof']),
@@ -31,6 +31,7 @@ SHORT = {
  'timing': 'Three days, just like a good bakery',
  'plan': 'Optional: one voice teaches 10',
  'lead': 'Seven steps, one small seed',
+ 'invite': 'The exact words, in six steps',
  'twofa': 'Protect your account and your withdrawals with Google Authenticator.',
  'deposit': 'A real $1,000 deposit, every tap shown',
  'proof': 'So Parity can verify and credit your deposit',

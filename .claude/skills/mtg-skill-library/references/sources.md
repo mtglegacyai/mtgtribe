@@ -165,3 +165,11 @@ rotate keys, secure wallets). MTG's setup was not affected: nothing in our work 
 **Also seen:** HyperFrames (video #001) is now in the top five of skills.sh's leaderboard (`hyperframes-cli` and
 `hyperframes`, about 2.0M each in a column labelled "8W Activity", 22 Dec 2026).
 
+
+## #004: Eric Worre on inviting and following up (29 Dec 2026)
+
+MTG: "a big and experienced Network Marketing guru, Mr Eric Worre said, instead of asking 'Tell me what you think', the best line is something like 'What did
+you like best?' ... if you can learn more tricks, strategies, tools ... feel free to implement some or most of it". Nothing was installed. Read: public articles,
+reviews and study notes about his book "Go Pro" and his talks (blog.leadpower.net/articles/eric-worre-recruiting, bessmccarty.com's study guide,
+giafreedomteam.com/follow_up, wealthmissionpossible.com, a gist.ly talk summary). No copy of the book was used. The line is confirmed by several of them. These are
+other people's summaries, so we write "the teaching is", never a word for word quote of him. Kept and left out: `inviting-and-team.md`.

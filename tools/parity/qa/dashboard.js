@@ -7,20 +7,22 @@ let bad = 0; const ok = (n, v, x = '') => { if (!v) bad++; console.log((v ? 'ok 
   const wide = async () => {
     const c = await b.newContext({ viewport: { width: 1366, height: 768 } }), p = await c.newPage(), er = []; p.on('pageerror', e => er.push(e.message));
     const on = () => p.evaluate(() => [document.querySelector('.scr.on').id.slice(2), document.querySelectorAll('.scr.on').length, document.querySelector('.topics a.on').dataset.t].join());
-    await p.goto(U); const keys = await p.$$eval('.topics a', a => a.map(x => x.dataset.t));
-    ok('topics in the menu, each with a screen', keys.length === 19 && await p.$$eval('.scr', s => s.length) === 19, keys.length);
+    await p.goto(U); const keys = await p.$$eval('.topics a[data-t]', a => a.map(x => x.dataset.t));
+    ok('topics in the menu, each with a screen', keys.length === 20 && await p.$$eval('.scr', s => s.length) === 20, keys.length);
     let all = true; for (const k of keys.slice(1)) { await p.click(`.topics a[data-t="${k}"]`); await p.waitForTimeout(50); if (await on() !== `${k},1,${k}`) { all = false; console.log(k, await on()); } }
-    ok('every topic opens from the menu', all); ok('all are ticked as read', await p.$$eval('.topics a.read', a => a.length) === 18);
+    ok('every topic opens from the menu', all); ok('all are ticked as read', await p.$$eval('.topics a.read', a => a.length) === 19);
     await p.goBack(); await p.waitForTimeout(150); ok('Back goes to the topic before', (await on()).startsWith('watch,'), await on());
-    await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(150); ok('left arrow key', (await on()).startsWith('lead,')); await p.click('#next'); await p.waitForTimeout(150); ok('the Next arrow', (await on()).startsWith('watch,'));
+    await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(150); ok('left arrow key', (await on()).startsWith('invite,')); await p.click('#next'); await p.waitForTimeout(150); ok('the Next arrow', (await on()).startsWith('watch,'));
     await p.click('#hnd'); await p.waitForTimeout(450); const s1 = await p.$eval('#side', x => x.offsetWidth); ok('the menu folds to icons', s1 === 80, s1); await p.hover('.topics a[data-t="fund"]'); await p.waitForTimeout(200); ok('a folded icon says its name', await p.$eval('#tip', x => x.classList.contains('on') && x.textContent) === 'Make A Deposit');
     await p.reload(); ok('folded is remembered', await p.$eval('#side', x => x.offsetWidth) === 80); await p.click('#hnd'); await p.waitForTimeout(450); ok('and opens again', await p.$eval('#side', x => x.offsetWidth) > 280);
     await p.$eval('.mgh', x => x.click()); ok('a group folds', await p.$eval('#mg0', x => getComputedStyle(x).display) === 'none'); await p.$eval('.mgh', x => x.click());
     await p.keyboard.press('Escape'); await p.evaluate(() => document.activeElement.blur()); await p.keyboard.press('/'); await p.waitForTimeout(200); await p.keyboard.type('withdraw'); await p.waitForTimeout(100);
     const r = await p.$$eval('#rl a', a => a.map(x => x.textContent)); ok('find: withdraw', r.length > 2, r.slice(0, 3).join(' | ')); const i = r.findIndex(x => /Answer$/.test(x)); await p.click(`#rl li:nth-child(${i + 1}) a`); await p.waitForTimeout(250);
     ok('an answer opens on Quick Answers, on screen', await p.evaluate(() => { const q = document.querySelector('#faq .qa[open]'); if (!q) return false; const t = q.getBoundingClientRect().top; return document.querySelector('.scr.on').id === 's-answers' && t > 60 && t < innerHeight - 60; }));
+    await p.keyboard.press('Escape'); await p.fill('#fq', 'team room'); await p.waitForTimeout(100); ok('find: team room', /team-room\/$/.test(await p.$eval('#rl a', x => x.href)), await p.$eval('#rl a', x => x.textContent)); await p.keyboard.press('Escape');
     ok('the menu is back after a find', await p.$eval('#topics', x => !x.hidden)); await p.evaluate(() => { location.hash = '#/how'; }); await p.waitForTimeout(200); await p.$eval('#gx-y', x => { x.value = 45; x.dispatchEvent(new Event('input')); }); ok('the two prices move the gap', await p.$eval('#gx-g', x => x.textContent) === '0\u00a2' || /\u00a2$/.test(await p.$eval('#gx-g', x => x.textContent)), await p.$eval('#gx-g', x => x.textContent));
-    await p.evaluate(() => { location.hash = '#/home'; }); await p.waitForTimeout(200); ok('Welcome counts 18 of 18', await p.$eval('#rn', x => x.textContent) === '18'); await p.click('#rreset'); ok('Start over', await p.$eval('#rn', x => x.textContent) === '0' && await p.$eval('#nx-k', x => x.textContent) === 'Start Here');
+    await p.evaluate(() => { location.hash = '#/home'; }); await p.waitForTimeout(200); ok('Welcome counts 19 of 19', await p.$eval('#rn', x => x.textContent) === '19'); await p.click('#rreset'); ok('Start over', await p.$eval('#rn', x => x.textContent) === '0' && await p.$eval('#nx-k', x => x.textContent) === 'Start Here');
+    ok('the Team Room is on Welcome too', await p.$$eval('.cards .dr a', a => a.length) === 1); await p.click('.topics .dr a'); await p.waitForURL(/team-room\/$/); ok('the Team Room opens from the menu', /Team Room/.test(await p.$eval('h1', x => x.textContent)));
     ok('no errors (computer)', !er.length, er.join(' ; ')); await c.close();
   };
   const phone = async () => {

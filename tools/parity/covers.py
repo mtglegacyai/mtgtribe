@@ -326,6 +326,7 @@ SCENES = {
  'diff': _pc('rider', 6, 34, 331, 382) + _pc('engineer', 463, 34, 331, 382),
  'luck': _pc('wheel', 2, 114, 352, 220) + _pc('towers', 463, 34, 326, 382),
  'lead': _pc('watering', 0, 92, 352, 247) + _pc('forest', 452, 92, 346, 262),
+ 'invite': _pc('invite-letter', 0, 92, 346, 262) + _pc('knock', 454, 92, 346, 262),
  'game': f'<i class="full" style="background-image:url({_art("court")})"></i>',
  'whynow': '<i class="jdr" style="background-image:url(JDPHOTO)"></i><i class="bars">' + ''.join(f'<u style="height:{h}px"></u>' for h in (70, 96, 150, 205, 300)) + '</i>',
  'week': _pc('traveller', 14, 30, 336, 388) + _pc('takeoff', 436, 116, 366, 175),
@@ -364,7 +365,7 @@ def small(*only):
     """The video dashboard's small pictures (dash.py): the scenes above for its rows, and a 171 wide phone screen of the vertical videos on its two doors."""
     sys.path.insert(0, os.path.join(REPO, 'parity', '_build'))
     import watch as W, dash
-    for k, sc in SCENES.items():
+    for k, sc in ((k, s) for k, s in SCENES.items() if k in W.THUMBS):          # 'invite' waits here until its video is published
         if only and k not in only: continue
         im = shoot(SCENE_CSS + f'<div class="sc {k}">' + sc.replace('JDPHOTO', JD).replace('MARK', mark()).replace('SHIELD', SHIELD) + '</div>', 800, 450, 1)
         im.convert('RGB').resize((400, 225), Image.LANCZOS).save(os.path.join(IMG, W.THUMBS[k]), 'WEBP', quality=82, method=6)

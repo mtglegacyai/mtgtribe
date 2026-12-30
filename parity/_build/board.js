@@ -118,6 +118,7 @@
   function index() {
     if (idx) return; idx = [];
     T.forEach(function (t) { var g = scr[t[0]].getAttribute('data-group'), c = scr[t[0]].cloneNode(true); $$('.qa,.pager,svg', c).forEach(function (x) { x.remove(); }); idx.push({ t: t[1], s: g, k: t[0], a: low(t[1] + ' ' + t[2]), b: low(c.textContent) }); });
+    (P.doors || []).forEach(function (x) { idx.push({ t: x[1], s: x[4], h: x[0], a: low(x[1] + ' ' + x[2]), b: low(x[3]) }); });      /* pages of their own: the Team Room */
     $$('#faq .qa').forEach(function (q, i) { var s = $('summary', q).textContent.trim(); idx.push({ t: s, s: 'Answer', k: 'answers', q: i, a: low(s), b: low(q.textContent) }); });
   }
   function find() { if (WIDE.matches) { if (h.classList.contains('rail')) rail(false); } else menu(true); setTimeout(function () { fq.focus(); }, 90); }
@@ -130,7 +131,7 @@
     rl.textContent = '';
     hits.forEach(function (x) {
       var o = x[1], li = d.createElement('li'), a = d.createElement('a'), b = d.createElement('span'), m = d.createElement('small'), p = o.t.toLowerCase().indexOf(ws[0]);
-      a.href = '#/' + o.k; if (p > -1) { var k = d.createElement('mark'); k.textContent = o.t.substr(p, ws[0].length); b.append(o.t.slice(0, p), k, o.t.slice(p + ws[0].length)); } else b.textContent = o.t;
+      a.href = o.h || '#/' + o.k; if (p > -1) { var k = d.createElement('mark'); k.textContent = o.t.substr(p, ws[0].length); b.append(o.t.slice(0, p), k, o.t.slice(p + ws[0].length)); } else b.textContent = o.t;
       m.textContent = o.s; a.append(b, m); if (o.q != null) a.addEventListener('click', function () { setTimeout(function () { answer(o.q); }, 60); }); li.append(a); rl.append(li);
     });
     id('rc').textContent = hits.length ? hits.length + (hits.length === 1 ? ' result' : ' results') : 'Nothing with that word yet. Try another one.';

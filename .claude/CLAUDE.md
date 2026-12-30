@@ -637,6 +637,8 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   expanding and minimizing the menu to the left"): his Bellver dashboard is the model for every dashboard.** The gold button in the middle of the menu's edge on every screen size (phones too), an icon tile and one short line per topic
   (`SHORT`: one line at 360px), the coloured outline buttons at the menu's foot (Log In, WhatsApp, Telegram, Main Page, TikTok, YouTube; a client's: Log In, WhatsApp, Main Page, All Videos), icons on lit rings, the main page's globe top right.
   Preview: `python3 tools/parity/covers.py boardog`. Check: `node tools/parity/qa/dashboard.js [/parity/<slug>/dashboard/]` must say ALL OK.
+  **The Team Room has its own line in the menu (MTG, 30 Dec 2026: "Yes, add the Team Room to the menu and put it live"):** last under For Builders, with a door and an arrow, on Welcome and in Find too. `DOORS` in board.py
+  holds the lines that open a page of their own instead of a topic (no tick, not counted). Client dashboards have it; a folder for another host does not (it has no Team Room).
 - **A sample explainer in the hero video's style, code only (MTG, 24 Dec 2026: "in that style, in that same voice ... without using my agent credits, just
   using code only ... just as a sample, so that then I can decide"):** 58 s, 16:9, sent to him, not published; kit and findings in
   `tools/parity-explainers/code01/README.md`. The narrator is Parity's own recording, cut from the hero video (dry track, no music under it), so it can only say

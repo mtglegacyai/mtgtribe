@@ -55,6 +55,9 @@ GROUPS = [
     ('answers', 'help', 'Quick Answers', 'Search, or choose a topic', 'luck', [])]),
 ]
 TOPICS = [(g, t) for g, ts in GROUPS for t in ts]
+# lines that open a page of their own instead of a topic: last in their group, in the menu, on Welcome and in Find (MTG, 30 Dec 2026: "add the Team Room to the menu").
+# They have no tick and are not counted. group -> [(folder under the main page, icon, title, one line, the short line in the menu, more words people may search for)]
+DOORS = {'For Builders': [('team-room/', 'door', 'The Team Room', 'Your first 7 days, and every message to copy', 'Your first 7 days', 'members messages whatsapp 10 names list follow up live calls')]}
 
 
 # the marks on MTG's own buttons at the foot of the menu (never in a client copy)
@@ -155,7 +158,8 @@ def page(B, W, home='/parity/', own=True):
 
     clock = A.one(scr['home'], r'<a class="cutc".*?</a>', 'the deposit clock')
     grid = ''.join(f'<h2 class="gh2">{esc(g)}</h2><ul class="cards">' + ''.join(
-        f'<li><a href="#/{k}" data-c="{k}"><span class="ci1">{ic(i)}</span><span class="ct"><b>{esc(t)}</b><small>{esc(l)}</small></span><span class="tkd">{ic("check")}<span class="sr">Read</span></span></a></li>' for k, i, t, l, _, _ in ts) + '</ul>' for g, ts in GROUPS)
+        f'<li><a href="#/{k}" data-c="{k}"><span class="ci1">{ic(i)}</span><span class="ct"><b>{esc(t)}</b><small>{esc(l)}</small></span><span class="tkd">{ic("check")}<span class="sr">Read</span></span></a></li>' for k, i, t, l, _, _ in ts) + ''.join(
+        f'<li class="dr"><a href="{home}{u}"><span class="ci1">{ic(i)}</span><span class="ct"><b>{esc(t)}</b><small>{esc(l)}</small></span>{ic("chev", "rt")}</a></li>' for u, i, t, l, _, _ in DOORS.get(g, [])) + '</ul>' for g, ts in GROUPS)
     pic = lambda k: a('/parity/img/' + W.THUMBS[k])
     f0 = TOPICS[0][1]
     mine = (f'<li><a href="/parity/downloads/"><span class="ri">{ic("download")}</span><span><b>Downloads</b>Every video, to keep or share</span>{ic("chev", "rt")}</a></li>'
@@ -180,8 +184,9 @@ def page(B, W, home='/parity/', own=True):
 
     # ------------------------------------------------------------------ the menu
     item = lambda k, i, t, l: f'<li><a href="#/{k}" data-t="{k}"><span class="mi" aria-hidden="true">{ic(i)}</span><span class="mt"><b>{esc(t)}</b><small>{esc(SHORT.get(k, l))}</small></span>{ic("check", "rd") if k != "home" else ""}</a></li>'
+    door = lambda u, i, t, _, l, __: f'<li class="dr"><a href="{home}{u}"><span class="mi" aria-hidden="true">{ic(i)}</span><span class="mt"><b>{esc(t)}</b><small>{esc(l)}</small></span>{ic("chev", "go1")}</a></li>'
     menu = f'<ul class="mg0">{item("home", "dash", "Welcome", "Everything in one place")}</ul>' + ''.join(
-        f'<div class="mg"><button type="button" class="mgh" aria-expanded="true" aria-controls="mg{j}"><span>{esc(g)}</span>{ic("chev")}</button><ul id="mg{j}">{"".join(item(*t[:4]) for t in ts)}</ul></div>' for j, (g, ts) in enumerate(GROUPS))
+        f'<div class="mg"><button type="button" class="mgh" aria-expanded="true" aria-controls="mg{j}"><span>{esc(g)}</span>{ic("chev")}</button><ul id="mg{j}">{"".join(item(*t[:4]) for t in ts)}{"".join(door(*x) for x in DOORS.get(g, []))}</ul></div>' for j, (g, ts) in enumerate(GROUPS))
     EXT = 'target="_blank" rel="noopener"'
     # the coloured buttons at the foot of the menu (MTG, 29 Dec 2026, on his Bellver dashboard: "it has the beautiful buttons at the bottom")
     sk = [f'<a class="k-lg" {L}>{ic("login")}<span>Log In</span>{NT}</a>', f'<a class="k-wa" {WA}>{B.wav(28)}<span>WhatsApp MTG</span></a>']
@@ -205,7 +210,8 @@ def page(B, W, home='/parity/', own=True):
             f'<a class="go" {R} aria-label="Join Parity: opens Parity\'s sign-up page in a new tab"><span class="disc">{ic("userplus")}</span><span>Join</span></a>'
             f'<a href="#/watch" data-k="watch">{ic("play")}<span>Videos</span></a><a href="#/answers" data-k="answers">{ic("help")}<span>Answers</span></a></nav>')
 
-    data = {'order': [k for s in D.SECTIONS for k in s['keys']], 'card': {}, 'topics': [[t[0], t[2], t[3], pic(t[4])] for _, t in TOPICS]}
+    data = {'order': [k for s in D.SECTIONS for k in s['keys']], 'card': {}, 'topics': [[t[0], t[2], t[3], pic(t[4])] for _, t in TOPICS],
+            'doors': [[home + x[0], x[2], x[3], x[5], g] for g, xs in DOORS.items() for x in xs]}
     old = json.loads(re.search(r'window\.PAPP=(\{.*?\})</script>', app, flags=re.S).group(1)); data['card'] = old['card']
     mtgv = re.search(r'window\.MTGV=.*?(?=window\.PAPP=)', app, flags=re.S).group(0)
     read = lambda f: open(os.path.join(HERE, f), encoding='utf-8').read()

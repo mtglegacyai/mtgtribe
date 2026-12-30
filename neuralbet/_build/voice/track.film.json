@@ -1,0 +1,20 @@
+{
+ "wide": {
+  "w": 1600,
+  "h": 900,
+  "s": 700,
+  "poster": "neural-bet-daily-tracking-explained-wide-cover.webp?v=a4e7fcec",
+  "hd": "neural-bet-daily-tracking-explained-wide.mp4?v=fb0a3c7c",
+  "lite": "neural-bet-daily-tracking-explained-wide-lite.mp4?v=f8fbaf47",
+  "cover": "neural-bet-daily-tracking-explained-wide-cover.mp4?v=26ead5ce"
+ },
+ "tall": {
+  "w": 1080,
+  "h": 1350,
+  "s": 900,
+  "poster": "neural-bet-daily-tracking-explained-tall-cover.webp?v=26d5f89a",
+  "hd": "neural-bet-daily-tracking-explained-tall.mp4?v=b98c4126",
+  "lite": "neural-bet-daily-tracking-explained-tall-lite.mp4?v=c18bcae3",
+  "cover": "neural-bet-daily-tracking-explained-tall-cover.mp4?v=73fd6e99"
+ }
+}

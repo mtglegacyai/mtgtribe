@@ -13,7 +13,8 @@ telegram=tˈɛləɡɹˌæm than=ðən there=ðɛɹ this=ðɪs three=θɹˈi tick
 pay=pˈA that's=ðˈæts page=pˈAʤ you'll=jul thank=θˈæŋk watching=wˈɑʧɪŋ meet=mˈit people=pˈipᵊl behind=bəhˈInd comes=kˈʌmz back=bˈæk step=stˈɛp whole=hˈOl
 adds=ˈædz appears=əpˈɪɹz describes=dəskɹˈIbz differs=dˈɪfəɹz hours=ˈWəɹz orders=ˈɔɹdəɹz others=ˈʌðəɹz rules=ɹˈulz runs=ɹˈʌnz sides=sˈIdz starts=stˈɑɹts steps=stˈɛps waits=wˈAts again=əɡˈɛn all=ˈɔl alone=əlˈOn app=ˈæp at=æt back=bˈæk because=bəkˈʌz below=bəlˈO bought=bˈɔt built=bˈɪlt buy=bˈI by=bI check=ʧˈɛk compute=kəmpjˈut could=kʊd day=dˈA deadline=dˈɛdlˌIn does=dˈʌz eighty=ˈATi engine=ˈɛnʤən fifty=fˈɪfti five=fˈIv four=fˈɔɹ go=ɡˌO gone=ɡˈɔn has=hæz isn't=ˈɪzᵊnt just=ʤˈʌst line=lˈIn list=lˈɪst loop=lˈup loss=lˈɔs match=mˈæʧ method=mˈɛθəd must=mˈʌst once=wˈʌns ourselves=Wɹsˈɛlvz out=ˈWt pair=pˈɛɹ percent=pəɹsˈɛnt quarter=kwˈɔɹTəɹ reach=ɹˈiʧ reads=ɹˈidz report=ɹəpˈɔɹt say=sˈA says=sˈɛz six=sˈɪks skipped=skˈɪpt small=smˈɔl sold=sˈOld sometimes=sˈʌmtˌImz that=ðæt them=ðˌɛm too=tˈu up=ˌʌp used=jˈuzd watch=wˈɑʧ we=wi who=hˌu work=wˈɜɹk your=jʊɹ
 advisory=ədvˈIzəɹi apps=ˈæps asks=ˈæsks backgrounds=bˈækɡɹˌWndz bitpanda=bˈɪtpˌændə borrows=bˈɑɹOz build=bˈɪld caporgno=kəpˈɔɹnjO co=kˈO companies=kˈʌmpəniz crypto=kɹˈɪptˌO either=ˈiðəɹ everyday=ˈɛvɹidˌA expert=ˈɛkspˌɜɹt founders=fˈWndəɹz fund=fˈʌnd kiln=kˈɪln knows=nˈOz lavarague=lˌævəɹˈɑɡ lists=lˈɪsts lucas=lˈukəs manager=mˈænɪʤəɹ markets=mˈɑɹkəts million=mˈɪljᵊn mobula=mˈɑbjələ other=ˈʌðəɹ oversees=ˌOvəɹsˈiz photos=fˈOtOz pierre=piˈɛɹ prediction=pɹidˈɪkʃən presented=pɹəzˈɛntᵻd presents=pɹəzˈɛnts product=pɹˈɑdˌʌkt publishes=pˈʌblɪʃᵻz puts=pˈʊts real=ɹˈiᵊl sheridan=ʃˈɛɹədᵊn side=sˈId software=sˈɔftwˌɛɹ solutions=səlˈuʃənz stand=stˈænd states=stˈAts the=ðə then=ðˈɛn trading=tɹˈAdɪŋ trust=tɹˈʌst united=junˈITəd use=jˈuz wallet=wˈɑlət wyoming=wIˈOmɪŋ years=jˈɪɹz yield=jˈild
-account=əkˈWnt address=ədɹˈɛs alike=əlˈIk along=əlˈɔŋ amounts=əmˈWnts arrives=əɹˈIvz auto=ˈɔTO chat=ʧˈæt code=kˈOd copy=kˈɑpi dashboard=dˈæʃbˌɔɹd data=dˈATə deposit=dəpˈɑzət download=dˈWnlˌOd each=ˈiʧ exchange=ɪksʧˈAnʤ fills=fˈɪlz follow=fˈɑlO forecast=fˈɔɹkˌæst gains=ɡˈAnz green=ɡɹˈin grey=ɡɹˈA home=hˈOm keeps=kˈips know=nˈO lent=lˈɛnt login=lˈɔɡˌɪn losses=lˈɔsᵻz new=nˈu nothing=nˈʌθɪŋ only=ˈOnli open=ˈOpᵊn opens=ˈOpᵊnz password=pˈæswˌɜɹd phone=fˈOn protect=pɹətˈɛkt queue=kjˈu receive=ɹəsˈiv result=ɹəzˈʌlt sample=sˈæmpᵊl screen=skɹˈin send=sˈɛnd shows=ʃˈOz sofa=sˈOfə switch=swˈɪʧ tap=tˈæp turn=tˈɜɹn verification=vˌɛɹəfəkˈAʃən way=wˈA while=wˌIl""".split())
+account=əkˈWnt address=ədɹˈɛs alike=əlˈIk along=əlˈɔŋ amounts=əmˈWnts arrives=əɹˈIvz auto=ˈɔTO chat=ʧˈæt code=kˈOd copy=kˈɑpi dashboard=dˈæʃbˌɔɹd data=dˈATə deposit=dəpˈɑzət download=dˈWnlˌOd each=ˈiʧ exchange=ɪksʧˈAnʤ fills=fˈɪlz follow=fˈɑlO forecast=fˈɔɹkˌæst gains=ɡˈAnz green=ɡɹˈin grey=ɡɹˈA home=hˈOm keeps=kˈips know=nˈO lent=lˈɛnt login=lˈɔɡˌɪn losses=lˈɔsᵻz new=nˈu nothing=nˈʌθɪŋ only=ˈOnli open=ˈOpᵊn opens=ˈOpᵊnz password=pˈæswˌɜɹd phone=fˈOn protect=pɹətˈɛkt queue=kjˈu receive=ɹəsˈiv result=ɹəzˈʌlt sample=sˈæmpᵊl screen=skɹˈin send=sˈɛnd shows=ʃˈOz sofa=sˈOfə switch=swˈɪʧ tap=tˈæp turn=tˈɜɹn verification=vˌɛɹəfəkˈAʃən way=wˈA while=wˌIl
+added=ˈædᵻd gained=ɡˈAnd becomes=bəkˈʌmz bigger=bˈɪɡəɹ climbs=klˈImz count=kˈWnt counts=kˈWnts curve=kˈɜɹv dips=dˈɪps down=dˌWn draw=dɹˈɔ drawn=dɹˈɔn end=ˈɛnd far=fˈɑɹ goes=ɡˈOz itself=ɪtsˈɛlf lines=lˈInz live=lˈIv losing=lˈuzɪŋ lost=lˈɔst many=mˈɛni minus=mˈInəs month=mˈʌnθ more=mˈɔɹ most=mˈOst moves=mˈuvz number=nˈʌmbəɹ or=ɔɹ round=ɹˈWnd rounds=ɹˈWndz scale=skˈAl sign=sˈIn stays=stˈAz tells=tˈɛlz they=ðA time=tˈIm trades=tɹˈAdz us=ˌʌs week=wˈik where=wˌɛɹ""".split())
 LINES = {
  'what': [
     ('What is Neural Bet?', 'What is Neural Bet?', .45),
@@ -113,6 +114,28 @@ LINES = {
     ('you open it, you fund it, and you follow it.', 'you open it, you fund it, and you follow it.', .85),
     ('On the next page, you\'ll see what it shows you each day.', 'On the next page, you’ll see what it shows you each day.', .75),
     ('Thank you for watching.', 'Thank you for watching.', 2.2)],
+ 'track': [
+    ('What will you see each day?', 'What will you see each day?', .55),
+    ('Every trade becomes a line,', 'Every trade becomes a line,', .3),
+    ('and the app adds the lines up, by day, week, and month.', 'and the app adds the lines up by day, week and month.', 1.1),
+    ('One: the curve.', 'One: The Curve.', .45),
+    ('Your gains, so far.', 'Your gains so far.', .7),
+    ('It climbs when trades gain, and dips when they don\'t.', 'It climbs when trades gain, and dips when they don’t.', 1.1),
+    ('Two: each line.', 'Two: Each Line.', .45),
+    ('One trade: the question, the time, and the result in dollars.', 'One trade: the question, the time, and the result in dollars.', .75),
+    ('A loss stays in the list, with its minus sign.', 'A loss stays in the list, with its minus sign.', 1.1),
+    ('Three: the count.', 'Three: The Count.', .45),
+    ('How many trades, how many gained, how many lost.', 'How many trades, how many gained, how many lost.', .75),
+    ('It counts trades, not dollars.', 'It counts trades, not dollars.', 1.1),
+    ('Four: the scale.', 'Four: The Scale.', .45),
+    ('On one hundred dollars lent, one trade moves cents, up or down.', 'On $100 lent, one trade moves cents, up or down.', .75),
+    ('A day is all of them, added together.', 'A day is all of them added together.', 1.1),
+    ('This is a sample day, drawn by us, not a forecast.', 'This is a sample day, drawn by us, not a forecast.', .75),
+    ('In the app, the list comes from Neural Bet itself, and it isn\'t live.', 'In the app, the list comes from Neural Bet itself, and it isn’t live.', 1.0),
+    ('So, that\'s your day:', 'So, that’s your day:', .2),
+    ('every trade is a line, and together they draw the curve.', 'every trade is a line, and together they draw the curve.', .85),
+    ('On the next page, you\'ll see where your money goes.', 'On the next page, you’ll see where your money goes.', .75),
+    ('Thank you for watching.', 'Thank you for watching.', 2.2)],
 }
 
 # how a number on the screen is said: it tells the subtitles how long each word lasts
@@ -131,4 +154,7 @@ EXTRA = {'what': {
           ('Neural Software Solutions publishes the wallet.', 'Neural Software Solutions publishes the wallet.', .5), ('Both are in Sheridan, Wyoming, in the United States.', 'Both are in Sheridan, Wyoming, in the US.', 1.6)]},
  'app': {
     'log': [('Your Telegram account is the login.', 'Your Telegram account is the login.', .45), ('So protect it: turn on two-step verification in Telegram.', 'So protect it: turn on two-step verification in Telegram.', .5),
-          ('On a new phone, Telegram then asks for your code,', 'On a new phone, Telegram then asks for your code,', .15), ('and for a password only you know.', 'and for a password only you know.', .5), ('That keeps your app yours.', 'That keeps your app yours.', 1.6)]}}
+          ('On a new phone, Telegram then asks for your code,', 'On a new phone, Telegram then asks for your code,', .15), ('and for a password only you know.', 'and for a password only you know.', .5), ('That keeps your app yours.', 'That keeps your app yours.', 1.6)]},
+ 'track': {
+    'pct': [('That number counts trades, not dollars.', 'That number counts trades, not dollars.', .45), ('Most rounds end with a small gain,', 'Most rounds end with a small gain,', .25), ('and one losing round can be bigger than one gain.', 'and one losing round can be bigger than one gain.', .6),
+          ('So the result in dollars tells you more.', 'So the result in dollars tells you more.', 1.6)]}}

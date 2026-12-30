@@ -15,7 +15,8 @@ adds=ˈædz appears=əpˈɪɹz describes=dəskɹˈIbz differs=dˈɪfəɹz hours=
 advisory=ədvˈIzəɹi apps=ˈæps asks=ˈæsks backgrounds=bˈækɡɹˌWndz bitpanda=bˈɪtpˌændə borrows=bˈɑɹOz build=bˈɪld caporgno=kəpˈɔɹnjO co=kˈO companies=kˈʌmpəniz crypto=kɹˈɪptˌO either=ˈiðəɹ everyday=ˈɛvɹidˌA expert=ˈɛkspˌɜɹt founders=fˈWndəɹz fund=fˈʌnd kiln=kˈɪln knows=nˈOz lavarague=lˌævəɹˈɑɡ lists=lˈɪsts lucas=lˈukəs manager=mˈænɪʤəɹ markets=mˈɑɹkəts million=mˈɪljᵊn mobula=mˈɑbjələ other=ˈʌðəɹ oversees=ˌOvəɹsˈiz photos=fˈOtOz pierre=piˈɛɹ prediction=pɹidˈɪkʃən presented=pɹəzˈɛntᵻd presents=pɹəzˈɛnts product=pɹˈɑdˌʌkt publishes=pˈʌblɪʃᵻz puts=pˈʊts real=ɹˈiᵊl sheridan=ʃˈɛɹədᵊn side=sˈId software=sˈɔftwˌɛɹ solutions=səlˈuʃənz stand=stˈænd states=stˈAts the=ðə then=ðˈɛn trading=tɹˈAdɪŋ trust=tɹˈʌst united=junˈITəd use=jˈuz wallet=wˈɑlət wyoming=wIˈOmɪŋ years=jˈɪɹz yield=jˈild
 account=əkˈWnt address=ədɹˈɛs alike=əlˈIk along=əlˈɔŋ amounts=əmˈWnts arrives=əɹˈIvz auto=ˈɔTO chat=ʧˈæt code=kˈOd copy=kˈɑpi dashboard=dˈæʃbˌɔɹd data=dˈATə deposit=dəpˈɑzət download=dˈWnlˌOd each=ˈiʧ exchange=ɪksʧˈAnʤ fills=fˈɪlz follow=fˈɑlO forecast=fˈɔɹkˌæst gains=ɡˈAnz green=ɡɹˈin grey=ɡɹˈA home=hˈOm keeps=kˈips know=nˈO lent=lˈɛnt login=lˈɔɡˌɪn losses=lˈɔsᵻz new=nˈu nothing=nˈʌθɪŋ only=ˈOnli open=ˈOpᵊn opens=ˈOpᵊnz password=pˈæswˌɜɹd phone=fˈOn protect=pɹətˈɛkt queue=kjˈu receive=ɹəsˈiv result=ɹəzˈʌlt sample=sˈæmpᵊl screen=skɹˈin send=sˈɛnd shows=ʃˈOz sofa=sˈOfə switch=swˈɪʧ tap=tˈæp turn=tˈɜɹn verification=vˌɛɹəfəkˈAʃən way=wˈA while=wˌIl
 added=ˈædᵻd gained=ɡˈAnd becomes=bəkˈʌmz bigger=bˈɪɡəɹ climbs=klˈImz count=kˈWnt counts=kˈWnts curve=kˈɜɹv dips=dˈɪps down=dˌWn draw=dɹˈɔ drawn=dɹˈɔn end=ˈɛnd far=fˈɑɹ goes=ɡˈOz itself=ɪtsˈɛlf lines=lˈInz live=lˈIv losing=lˈuzɪŋ lost=lˈɔst many=mˈɛni minus=mˈInəs month=mˈʌnθ more=mˈɔɹ most=mˈOst moves=mˈuvz number=nˈʌmbəɹ or=ɔɹ round=ɹˈWnd rounds=ɹˈWndz scale=skˈAl sign=sˈIn stays=stˈAz tells=tˈɛlz they=ðA time=tˈIm trades=tɹˈAdz us=ˌʌs week=wˈik where=wˌɛɹ
-ask=ˈæsk being=bˈiɪŋ called=kˈɔld collateral=kəlˈæTəɹəl decides=dəsˈIdz here=hˈɪɹ hold=hˈOld holds=hˈOldz into=ˌɪntu key=kˈi lands=lˈændz land=lˈænd leaves=lˈivz lending=lˈɛndɪŋ llc=ˌɛlˌɛlsˈi neighbour=nˈAbəɹ off=ˈɔf owes=ˈOz their=ðˌɛɹ through=θɹˌu plain=plˈAn program=pɹˈOɡɹˌæm rely=ɹəlˈI rests=ɹˈɛsts terms=tˈɜɹmz ulendy=jˌulˈɛndi unsecured=ˌʌnsəkjˈʊɹd withdrawal=wɪðdɹˈɔᵊl without=wɪðˌWt words=wˈɜɹdz """.split())
+ask=ˈæsk being=bˈiɪŋ called=kˈɔld collateral=kəlˈæTəɹəl decides=dəsˈIdz here=hˈɪɹ hold=hˈOld holds=hˈOldz into=ˌɪntu key=kˈi lands=lˈændz land=lˈænd leaves=lˈivz lending=lˈɛndɪŋ llc=ˌɛlˌɛlsˈi neighbour=nˈAbəɹ off=ˈɔf owes=ˈOz their=ðˌɛɹ through=θɹˌu plain=plˈAn program=pɹˈOɡɹˌæm rely=ɹəlˈI rests=ɹˈɛsts terms=tˈɜɹmz ulendy=jˌulˈɛndi unsecured=ˌʌnsəkjˈʊɹd withdrawal=wɪðdɹˈɔᵊl without=wɪðˌWt words=wˈɜɹdz
+after=ˈæftəɹ approved=əpɹˈuvd arbitrum=ˈɑɹbəTɹəm arrive=əɹˈIv bank=bˈæŋk base=bˈAs bep=bˌiˌipˈi binance=bˈInæns bnb=bˌiˌɛnbˈi bscscan=bˌiˌɛssˈi_skˌæn card=kˈɑɹd carries=kˈɛɹiz carry=kˈɛɹi chain=ʧˈAn choose=ʧˈuz coin=kˈYn coming=kˈʌmɪŋ days=dˈAz december=dəsˈɛmbəɹ deposits=dəpˈɑzəts do=dˈu ends=ˈɛndz ethereum=əθˈɪɹiəm exit=ˈɛɡzət explorer=ɪksplˈɔɹəɹ fee=fˈi gets=ɡˈɛts hash=hˈæʃ like=lˌIk long=lˈɔŋ members=mˈɛmbəɹz network=nˈɛtwˌɜɹk network's=nˈɛtwˌɜɹks networks=nˈɛtwˌɜɹks paste=pˈAst pick=pˈɪk polygon=pˈɑliɡˌɑn set=sˈɛt since=sˌɪns smart=smˈɑɹt takes=tˈAks thirty=θˈɜɹTi timing=tˈImɪŋ tracking=tɹˈækɪŋ transfer=tɹˈænsfəɹ twenty=twˈɛnti usdc=jˌuˌɛsdˌisˈi usdt=jˌuˌɛsdˌitˈi usually=jˈuʒəwəli videos=vˈɪdiOz withdraw=wɪðdɹˈɔ withdrawals=wɪðdɹˈɔᵊlz """.replace('_', '').split())
 LINES = {
  'what': [
     ('What is Neural Bet?', 'What is Neural Bet?', .45),
@@ -139,6 +140,30 @@ LINES = {
     ('your wallet, the switch, the loan, and the way back.', 'your wallet, the switch, the loan, and the way back.', .85),
     ("On the next page, you'll see every tap, in and out.", 'On the next page, you’ll see every tap, in and out.', .75),
     ('Thank you for watching.', 'Thank you for watching.', 2.2)],
+ 'io': [
+    ('How do deposits and withdrawals work?', 'How do deposits and withdrawals work?', .55),
+    ('You start from one hundred dollars, in digital dollars,', 'You start from $100, in digital dollars,', .25),
+    ('or two hundred dollars, by bank card.', 'or $200, by bank card.', .55),
+    ('You withdraw from five dollars, with no exit fee.', 'You withdraw from $5, with no exit fee.', 1.1),
+    ('One: deposit.', 'One: Deposit.', .45),
+    ('Choose the coin and the network in the app,', 'Choose the coin and the network in the app,', .3),
+    ('for example Usdt on Bnb Chain, new since December.', 'for example USDT on BNB Chain, new since December.', .75),
+    ('Copy your address, and send from your exchange.', 'Copy your address, and send from your exchange.', .75),
+    ('The same coin, and the same network, on both sides, every time.', 'The same coin, and the same network, on both sides, every time.', 1.1),
+    ('Two: follow it.', 'Two: Follow It.', .45),
+    ('Each transfer has a hash,', 'Each transfer has a hash,', .3),
+    ('a long code that works like a tracking number.', 'a long code that works like a tracking number.', .75),
+    ("Paste it into the network's explorer, here Bscscan, and you see it arrive.", 'Paste it into the network’s explorer, here BscScan, and you see it arrive.', 1.1),
+    ('Three: withdraw.', 'Three: Withdraw.', .45),
+    ('You ask, it is approved, and it lands in your Neural Wallet.', 'You ask, it is approved, and it lands in your Neural Wallet.', .8),
+    ('Members say it usually takes minutes,', 'Members say it usually takes minutes,', .2),
+    ('and the videos say forty eight hours at most.', 'and the videos say 48 hours at most.', .6),
+    ('The terms of your loan set the timing.', 'The terms of your loan set the timing.', .9),
+    ('Paid by card? Then withdrawals open after thirty days.', 'Paid by card? Then withdrawals open after 30 days.', 1.0),
+    ("So, that's your money, in and out:", 'So, that’s your money, in and out:', .2),
+    ('one coin, one network, and a code you can follow.', 'one coin, one network, and a code you can follow.', .85),
+    ("On the next page, you'll see who gets what, when a trade ends with a gain.", 'On the next page, you’ll see who gets what, when a trade ends with a gain.', .75),
+    ('Thank you for watching.', 'Thank you for watching.', 2.2)],
  'track': [
     ('What will you see each day?', 'What will you see each day?', .55),
     ('Every trade becomes a line,', 'Every trade becomes a line,', .3),
@@ -164,7 +189,7 @@ LINES = {
 }
 
 # how a number on the screen is said: it tells the subtitles how long each word lasts
-SAID = {'48¢': 'forty-eight cents', '49¢': 'forty-nine cents', '97¢': 'ninety-seven cents', '3¢': 'three cents', '$1.00': 'one dollar', '$0': 'zero', '$100': 'one hundred dollars', '15': 'fifteen', '+': 'plus', '=': 'is', '3%': 'three percent', '96': 'ninety-six', '50': 'fifty', '80': 'eighty', '$90': 'ninety', 'US': 'united states'}
+SAID = {'48¢': 'forty-eight cents', '49¢': 'forty-nine cents', '97¢': 'ninety-seven cents', '3¢': 'three cents', '$1.00': 'one dollar', '$0': 'zero', '$100': 'one hundred dollars', '15': 'fifteen', '+': 'plus', '=': 'is', '3%': 'three percent', '96': 'ninety-six', '50': 'fifty', '80': 'eighty', '$90': 'ninety', 'US': 'united states', '$200': 'two hundred dollars', '$5': 'five dollars', '48': 'forty eight', '30': 'thirty'}
 # spoken after the narration, when a visitor taps one of the picture's own buttons
 EXTRA = {'what': {
     'y': [('If Bitcoin rises, “yes” pays one dollar, and “no” pays zero.', 'If Bitcoin rises, YES pays $1.00, and NO pays $0.', .35), ('Together, you paid ninety-seven cents.', 'Together, you paid 97¢.', .75),
@@ -180,6 +205,9 @@ EXTRA = {'what': {
  'app': {
     'log': [('Your Telegram account is the login.', 'Your Telegram account is the login.', .45), ('So protect it: turn on two-step verification in Telegram.', 'So protect it: turn on two-step verification in Telegram.', .5),
           ('On a new phone, Telegram then asks for your code,', 'On a new phone, Telegram then asks for your code,', .15), ('and for a password only you know.', 'and for a password only you know.', .5), ('That keeps your app yours.', 'That keeps your app yours.', 1.6)]},
+ 'io': {'net': [('Five networks carry digital dollars, in and out.', 'Five networks carry digital dollars, in and out.', .5),
+        ('Bnb Chain, Polygon, Ethereum, and Arbitrum carry Usdt, and Usdc.', 'BNB Chain, Polygon, Ethereum, and Arbitrum carry USDT, and USDC.', .45), ('Base carries Usdc only.', 'Base carries USDC only.', .6),
+        ('Coming from Binance? Pick Usdt on Bnb Smart Chain, on both sides.', 'Coming from Binance? Pick USDT on BNB Smart Chain, on both sides.', 1.6)]},
  'money': {'watch': [('Say a neighbour borrows one hundred dollars, and leaves you a watch.', 'Say a neighbour borrows $100, and leaves you a watch.', .45),
         ('The watch is collateral.', 'The watch is collateral.', .55), ('Without the watch, you rely on your neighbour.', 'Without the watch, you rely on your neighbour.', .55),
         ('That is an unsecured loan: here, you rely on the company to pay you back.', 'That is an unsecured loan: here, you rely on the company to pay you back.', 1.6)]},

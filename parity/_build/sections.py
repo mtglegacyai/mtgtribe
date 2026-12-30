@@ -313,7 +313,7 @@ def build(B, X):
    <p class="pmin">Minimum To Start<b>{B.MIN}</b></p>
    <p>{say(f"It's expected to rise to {B.RISE}. Tap the button, and I'm with you every step of the way.", f"Expected to rise to {B.RISE}. Tap the button, and MTG is with you every step of the way.")}</p>
    <a class="cta" {R}>Join While It's {B.MIN}{NT} {ic('arrow', 'go')}</a>
-   <a class="alt" {WA}>{B.wav(44)}<span>Questions? Chat With MTG</span></a>
+   <a class="alt" {WA}>{B.wav(44)}<span>{say("Questions? Let's Chat", "Questions? Chat With MTG")}</span></a>
    <p class="mem">Already a member? <a {L}>{ic('login')}Log In To Parity{NT}</a></p>
   </div>
  </div>

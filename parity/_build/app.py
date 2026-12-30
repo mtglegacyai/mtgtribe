@@ -151,7 +151,7 @@ def page(B, W):
 <nav aria-label="Explore Parity"><h2 class="gh2">Explore</h2><ul class="grid">{grid}</ul></nav>
 <a class="cutc" href="#/timing">{clock}<span class="cc"><span class="ck1">Next Deposit Cutoff</span><b id="cut-in">7 PM Panama Time</b><span id="cut-at">New deposits sent before 7 PM Panama time are generally posted the same day.</span></span>{ic("chev", "rt")}</a>
 <ul class="rows">
- <li><a {WALINK}>{B.wav(46)}<span><b>Chat With MTG</b>A real person, on WhatsApp</span>{ic("chev", "rt")}</a></li>
+ <li><a {WALINK}>{B.wav(46)}<span><b>{B.say("Chat With Me", "Chat With MTG")}</b>A real person, on WhatsApp</span>{ic("chev", "rt")}</a></li>
  <li data-install hidden><a href="#/install"><span class="ri">{ic("phone")}</span><span><b>Keep It On Your Home Screen</b>Free, and no app store needed</span>{ic("chev", "rt")}</a></li>
  <li><button type="button" id="share"><span class="ri">{ic("share")}</span><span><b>Share Parity With A Friend</b>Sends mtgtribe.com/parity</span>{ic("chev", "rt")}</button></li>
  <li><a {L}><span class="ri">{ic("login")}</span><span><b>Log In To Parity</b>Opens your account on parity.club{NT}</span>{ic("chev", "rt")}</a></li>
@@ -211,7 +211,7 @@ def page(B, W):
 <form class="find" role="search" action="#/answers"><label class="sr" for="q">Search the answers</label>{ic("search")}<input type="search" id="q" placeholder="Try: withdraw, minimum, 2FA" autocomplete="off" enterkeyhint="search"><button type="button" id="qx" aria-label="Clear the search" hidden>{ic("x")}</button></form>
 <p class="qn" id="qn" aria-live="polite"></p>
 <div class="sec s-te fl"><fieldset class="faq" id="faq"><legend class="sr">Choose a topic</legend>{chips}{pans}</fieldset></div>
-<div class="ask"><p>Can't find it?</p><a class="inl wa" id="askwa" {WALINK}>{B.wav(34)}<span>Ask MTG On WhatsApp</span></a></div>
+<div class="ask"><p>Can't find it?</p><a class="inl wa" id="askwa" {WALINK}>{B.wav(34)}<span>{B.say("Ask Me On WhatsApp", "Ask MTG On WhatsApp")}</span></a></div>
 </section>'''
 
     # -------------------------------------------------------------- the screens Home opens

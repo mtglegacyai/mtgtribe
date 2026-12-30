@@ -577,6 +577,10 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
      the leaders summit in Panama City, in January, for qualifying members.", its moment "The Panama Leaders Summit and the launch" and its video page
      /parity/videos/founder-ceo-jd-osorio/, `VIDEOS['whynow']` transcript), its KEYWORDS and tags. After it: past tense or "a moment that took Parity
      further", with MTG's material.
+     **Parity's announcement on its official Telegram channel (saved 30 Dec 2026; MTG: "don't put it on the website or anywhere else, just keep it", use it when a content or video job calls for it):** the picture and the full message are in the
+     private bucket `prenet-media`, `parity/material/panama-2027/`. Facts: all 40 places are filled and qualification is closed; "our first gathering. Certainly not our last"; still in pre-launch; an "official launch **celebration** planned for
+     next spring" (our pages say the launch is expected about 15 Feb 2027: ask MTG whether the celebration is a separate, later event before changing a date). Never invite anyone to qualify for this summit. The picture is marked "Illustrative
+     imagery": never show it as a photo of the event. After the summit MTG sends pictures and videos: save them in the same folder and plan content from them.
   2. **End of pre-launch and the official launch, about 15 Feb 2027.** On the page: the hero tag "Pre-Launch · By Invitation", "Parity is still in
      pre-launch" (#now), the #now timeline ("Now: Pre-Launch, $1,000 To Start", "About 15 Feb 2027: Official Launch (Expected)"), FAQ "When does Parity
      launch?", the Organization and WebPage structured data ("in pre-launch until about 15 February 2027"), llms.txt, the Why Now video ("Which brings
@@ -690,6 +694,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
 - **His Parity website speaks as MTG himself (MTG, 30 Dec 2026: "I'm the one who is telling the story ... from my own experience, from my own research"; private preview first, then "Put it live": live since 30 Dec 2026):**
   first person on every page, as if sitting beside one person ("a 10 year old, a 90 year old, they must both be able to say, okay, now I get it"): a warm heading and a short description on every section, plain words, one everyday
   picture per idea, the same pictures as the videos, never pushy; the team part is always optional. Button words stay as they are (the videos say them). The transcripts are never touched.
+  **The chat links speak as him too (MTG, 30 Dec 2026: "still referring to me as a third person"):** "Questions? Let's Chat", "Chat With Me", "Ask Me On WhatsApp"; never "Chat With MTG" on his own pages. His name stays only as a label (Invited By MTG, the footer).
   **Two voices in one build:** the client copies keep the neutral words. In `build.py`: `MINE`, `say(his, theirs)`, and `COPY_WORDS` (`TITLE`, `DESC`, `OG_D`, `TIMING`, `TERMS`, `FAQ`, each with a `*_COPY` twin); copykit switches `MINE`
   off for the copies. `LINES_MINE`, `SHORT_MINE` in dash.py; `LINE_MINE`, `ASK_MINE` in board.py; `own` in team.py; styles only his pages need are in `mine.css`. A new sentence with "I" or "my" goes through `say()`; a changed fact goes into both.
   `TEAM_SO_FAR` (build.py) is his own case about teams: ask him before changing it, and keep numbers out of it. The softer line went live ("mine works every day, whether anyone joins with my link or not"); the fuller one from the preview only if he asks. New on his page: the welcome `#hello`, "Five Words, In Plain English" (`WORDS` in sections.py), the FAQ "What are Polymarket and Kalshi?"

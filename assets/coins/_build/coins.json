@@ -2989,13 +2989,14 @@
     "https://neuralenginebyte.org/",
     "https://coincheckup.com/coins/neural-engine-byte"
    ],
-   "checked": "2026-12-25",
+   "checked": "2026-12-30",
    "contracts": [],
    "notes": "Proof of work coin on its own chain; an independent article says mainnet launched 18 Nov 2026. No contract address. Very new.",
    "looked_at": [
     "https://neuralenginebyte.org/",
     "https://coincheckup.com/coins/neural-engine-byte",
-    "https://simeononsecurity.com/articles/neb-blockchain-proof-of-training/"
+    "https://simeononsecurity.com/articles/neb-blockchain-proof-of-training/",
+    "https://neuralenginebyte.org/#/explorer (30 Dec 2026)"
    ]
   },
   "LMN": {

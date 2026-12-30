@@ -311,7 +311,7 @@ def page(B, W, who, V):
         lv += f'<div class="lv"><a class="wal" href="{stuck}" target="_blank" rel="noopener">{who["wav"](52)}<span>Ask {esc(N)} A Question</span>{NT}</a></div>'
     else:
         lv = (f'<div class="lv"><p>{BREAK if own and BREAK else f"Times can change from week to week. Ask {esc(N)} for the next call, and bring someone with you."}</p>'
-              f'<a class="wal" href="{ask}" target="_blank" rel="noopener">{who["wav"](52)}<span>Ask {esc(N)} For The Times</span>{NT}</a></div>')
+              f'<a class="wal" href="{ask}" target="_blank" rel="noopener">{who["wav"](52)}<span>Ask {'Me' if own else esc(N)} For The Times</span>{NT}</a></div>')
     live = (f'<section class="vs tu" id="live" aria-labelledby="h-live"><div class="vsh"><p class="cnt">{ic("calendar")}You learn faster together</p><h2 id="h-live">Live Team Calls</h2></div>{lv}</section>')
     ownpage = (f'<a class="own" href="/paritycopy/"><b>Want A Page Like This With Your Own Link?</b><span>Your name, your photo, your WhatsApp and your invitation link on every button, with this Team Room for your own people.</span><span class="go2">See How It Works</span></a>') if own else ''
     end = (f'<div class="end"><span class="endmk">{B.mark("mk")}</span><h2>Not A Member Yet?</h2><p>{"You can only join Parity by personal invitation, and my link is yours." if own else "Parity joins by personal invitation. " + esc(N) + "'s link is your invitation."} The minimum to start is {B.MIN}.</p>'

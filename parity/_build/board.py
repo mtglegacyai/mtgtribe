@@ -188,7 +188,7 @@ def page(B, W, home='/parity/', own=True):
 {grid}
 {clock}
 <ul class="rows">
-<li><a {WA}>{B.wav(46)}<span><b>Chat With MTG</b>A real person, on WhatsApp</span>{ic("chev", "rt")}</a></li>
+<li><a {WA}>{B.wav(46)}<span><b>{B.say("Chat With Me", "Chat With MTG")}</b>A real person, on WhatsApp</span>{ic("chev", "rt")}</a></li>
 <li><a {L}><span class="ri">{ic("login")}</span><span><b>Log In To Parity</b>Opens your account on parity.club{NT}</span>{ic("chev", "rt")}</a></li>
 {mine}
 <li><a href="{home}"><span class="ri">{ic("home")}</span><span><b>The Main Page</b>The whole story, from top to bottom</span>{ic("chev", "rt")}</a></li>
@@ -202,9 +202,9 @@ def page(B, W, home='/parity/', own=True):
         f'<div class="mg"><button type="button" class="mgh" aria-expanded="true" aria-controls="mg{j}"><span>{esc(g)}</span>{ic("chev")}</button><ul id="mg{j}">{"".join(item(*t[:4]) for t in ts)}{"".join(door(*x) for x in DOORS.get(g, []))}</ul></div>' for j, (g, ts) in enumerate(GR))
     EXT = 'target="_blank" rel="noopener"'
     # the coloured buttons at the foot of the menu (MTG, 29 Dec 2026, on his Bellver dashboard: "it has the beautiful buttons at the bottom")
-    sk = [f'<a class="k-lg" {L}>{ic("login")}<span>Log In</span>{NT}</a>', f'<a class="k-wa" {WA}>{B.wav(28)}<span>WhatsApp MTG</span></a>']
+    sk = [f'<a class="k-lg" {L}>{ic("login")}<span>Log In</span>{NT}</a>', f'<a class="k-wa" {WA}>{B.wav(28)}<span>{B.say("WhatsApp", "WhatsApp MTG")}</span></a>']
     if own:
-        sk += [f'<a class="k-tg" href="https://t.me/mtgtribe" {EXT}>{ic("telegram")}<span>Telegram MTG</span>{NT}</a>', f'<a class="k-mp" href="{home}">{ic("home")}<span>Main Page</span></a>',
+        sk += [f'<a class="k-tg" href="https://t.me/mtgtribe" {EXT}>{ic("telegram")}<span>My Telegram</span>{NT}</a>', f'<a class="k-mp" href="{home}">{ic("home")}<span>Main Page</span></a>',
                f'<a class="k-tt" href="https://www.tiktok.com/@musathegiant" {EXT}>{ic("tiktok")}<span>TikTok</span>{NT}</a>', f'<a class="k-yt" href="https://www.youtube.com/@mtgtribe" {EXT}>{ic("youtube")}<span>YouTube</span>{NT}</a>']
     else: sk += [f'<a class="k-mp" href="{home}">{ic("home")}<span>Main Page</span></a>', f'<a class="k-vd" href="#/watch">{ic("play")}<span>All Videos</span></a>']
     side = f'''<aside class="side" id="side" aria-label="Dashboard menu">

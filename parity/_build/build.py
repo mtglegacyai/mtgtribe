@@ -909,7 +909,7 @@ def page(readable=False):
                   + (f' <button type="button" class="inl" data-play="week">{ic("pf")}Watch: How Do I Start? ({VIDEOS["week"]["d"]})</button>' if q == 'How do I join Parity?' else '')
                   + (f' <button type="button" class="inl" data-play="whynow">{ic("pf")}Watch: Why Now? ({VIDEOS["whynow"]["d"]})</button>' if q == 'When does Parity launch?' else '')
                   + (f' <button type="button" class="inl" data-play="plan">{ic("pf")}Watch: How Does The Compensation Plan Work? ({VIDEOS["plan"]["d"]})</button>' if q == 'Do I earn commissions just by sharing my link?' else '')
-                  + (f' <a class="inl wa" {W}>{wav(30)}WhatsApp MTG</a>' if q.startswith('Can I talk') else '')
+                  + (f' <a class="inl wa" {W}>{wav(30)}{say("WhatsApp Me", "WhatsApp MTG")}</a>' if q.startswith('Can I talk') else '')
                   + (f' <a class="inl" {L}>{ic("login")}Log In To Parity{NT}</a>' if q.startswith('I already') else '')
                   + '</p></details>') for q, ans in FAQ}
     import sections as SEC                             # the page from the doors to the invitation (the facelift, 23 Dec 2026)
@@ -938,7 +938,7 @@ def page(readable=False):
    <p class="tile tl-rise"><span class="ti">{ic('trend')}</span><span class="tk2">Expected To Rise</span><b>{RISE_PILL}</b></p>
    <p class="tile tl-free"><span class="ti">{ic('check')}</span><span class="tk2">Free Account</span><b>{say("I'll Help You", 'MTG Helps You')}</b></p>
   </div>
-  <a class="alt" {W}>{wav(44)}<span>Questions? Chat With MTG</span></a>
+  <a class="alt" {W}>{wav(44)}<span>{say("Questions? Let's Chat", "Questions? Chat With MTG")}</span></a>
  </div>
 </section>
 

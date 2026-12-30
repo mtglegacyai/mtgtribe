@@ -577,6 +577,10 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
      the leaders summit in Panama City, in January, for qualifying members.", its moment "The Panama Leaders Summit and the launch" and its video page
      /parity/videos/founder-ceo-jd-osorio/, `VIDEOS['whynow']` transcript), its KEYWORDS and tags. After it: past tense or "a moment that took Parity
      further", with MTG's material.
+     **Parity's announcement on its official Telegram channel (saved 30 Dec 2026; MTG: "don't put it on the website or anywhere else, just keep it", use it when a content or video job calls for it):** the picture and the full message are in the
+     private bucket `prenet-media`, `parity/material/panama-2027/`. Facts: all 40 places are filled and qualification is closed; "our first gathering. Certainly not our last"; still in pre-launch; an "official launch **celebration** planned for
+     next spring" (our pages say the launch is expected about 15 Feb 2027: ask MTG whether the celebration is a separate, later event before changing a date). Never invite anyone to qualify for this summit. The picture is marked "Illustrative
+     imagery": never show it as a photo of the event. After the summit MTG sends pictures and videos: save them in the same folder and plan content from them.
   2. **End of pre-launch and the official launch, about 15 Feb 2027.** On the page: the hero tag "Pre-Launch · By Invitation", "Parity is still in
      pre-launch" (#now), the #now timeline ("Now: Pre-Launch, $1,000 To Start", "About 15 Feb 2027: Official Launch (Expected)"), FAQ "When does Parity
      launch?", the Organization and WebPage structured data ("in pre-launch until about 15 February 2027"), llms.txt, the Why Now video ("Which brings

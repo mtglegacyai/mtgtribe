@@ -1,7 +1,7 @@
 """The sign-up page: mtgtribe.com/private-alpha/access/ (MTG, 31 Dec 2026). Name, email address, cell phone number, one button, then the main page.
 
 python3 private-alpha/_build/access.py <dir>    the private preview: nothing is sent or kept, and the main page opens with a tap
-python3 private-alpha/_build/access.py          writes ../access/index.html. It STOPS until MTG's own Google Form is connected (FORM), so no lead is lost.
+python3 private-alpha/_build/access.py          writes ../access/index.html, connected to his form. Run it only when MTG says the page may go live: once it is on main, it is live.
 
 The answers go to his Google Form "Private Alpha Leads" and its own new Sheet, set up like the PRENET one (tools/prenet/README.md) and separate from it.
 Rules: the heading matches the main page. The page says what people agree to, that this is MTG's own list and not the tester list, and what happens with
@@ -11,7 +11,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build as B
 
-FORM = dict(action='', f=dict(name='', email='', phone='', source='', consent=''))      # .../formResponse and the five entry.<number>
+# his own form "Private Alpha Leads" (connected 31 Dec 2026). It was copied from the PRENET form, so the five numbers are the same in both: only the address
+# decides which list a sign-up lands on, and the check below stops the build if it is ever the PRENET one. The edit link and the Sheet never go in this repository.
+FORM = dict(action='https://docs.google.com/forms/d/e/1FAIpQLSe5bKBcRRGBfOhB7SVw0E8ubRWV-wUm8TwXibFrnWMSjSbSNw/formResponse',
+            f=dict(name='entry.341298952', email='entry.1783528745', phone='entry.824124076', source='entry.237360595', consent='entry.1744393339'))
+assert not FORM['action'] or FORM['action'] not in open(os.path.join(B.REPO, 'prenet/_build/build.py'), encoding='utf-8').read(), 'this is the PRENET form: Private Alpha has its own'
 URL = B.URL + 'access/'
 BTN = 'Get Access'
 LEAD = "It's a new wealth app that isn't open to the public yet. Leave your details, and I'll show you how to get on the list, free."

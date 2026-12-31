@@ -1,7 +1,7 @@
 """The sign-up page: mtgtribe.com/private-alpha/access/ (MTG, 31 Dec 2026). Name, email address, cell phone number, one button, then the main page.
 
 python3 private-alpha/_build/access.py <dir>    the private preview: nothing is sent or kept, and the main page opens with a tap
-python3 private-alpha/_build/access.py          writes ../access/index.html, connected to his form. Run it only when MTG says the page may go live: once it is on main, it is live.
+python3 private-alpha/_build/access.py          writes ../access/index.html, connected to his form (live since 31 Dec 2026).
 
 The answers go to his Google Form "Private Alpha Leads" and its own new Sheet, set up like the PRENET one (tools/prenet/README.md) and separate from it.
 Rules: the heading matches the main page. The page says what people agree to, that this is MTG's own list and not the tester list, and what happens with

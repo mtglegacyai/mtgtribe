@@ -99,14 +99,14 @@ BETAX = [
 ]
 # people: key, name, what they do (as they introduce themselves on their calls), the quote, where it was said, clip (file, length, title) or None
 from people import PEOPLE
-from clips import FIRST, GROUPS
-CLIPS = [FIRST] + [c for _, g in GROUPS for c in g]
+from clips import GROUPS
+CLIPS = [c for _, g in GROUPS for c in g]
 
 
-def deck(name, slides):
+def deck(name, slides, more=''):
     n = len(slides)
     dots = ''.join(f'<button type="button" aria-label="{esc(name)}: {i + 1} of {n}"><i></i></button>' for i in range(n))
-    return (f'<div class="deck" role="group" aria-roledescription="carousel" aria-label="{esc(name)}"><div class="rail" tabindex="0">{"".join(slides)}</div>'
+    return (f'<div class="{("deck " + more).strip()}" role="group" aria-roledescription="carousel" aria-label="{esc(name)}"><div class="rail" tabindex="0">{"".join(slides)}</div>'
             f'<div class="ctl"><button type="button" class="ar" aria-label="Previous">{ic("left")}</button><div class="dots">{dots}</div><button type="button" class="ar" aria-label="Next">{ic("arrow")}</button></div></div>')
 
 
@@ -162,14 +162,11 @@ def beta():
 
 
 def hear():
-    """the first clip in the big laptop, the others as rows: the whole row plays, in the pop-up laptop"""
-    c = FIRST
-    img = f'<img src="img/{c["k"]}-640.webp" srcset="img/{c["k"]}-640.webp 640w, img/{c["k"]}-1280.webp 1280w" sizes="(max-width:760px) 88vw, 620px" width="1280" height="720" loading="lazy" decoding="async" alt="Terrel Transtrum on an open call: what is it, really?">'
-    b = f'<button type="button" class="vplay pulse" style="--px:74%;--py:71%" data-code="{c["k"]}" data-src="media/{c["k"]}.mp4" aria-label="{esc("Play: " + c["q"] + " (" + c["d"] + ")")}"><span class="pbtn">{PF}</span></button>'
-    big = f'<figure class="vid mtgp hw"><div class="pl pl-h"><div class="pl-dev">{bar(c["q"], c["d"])}<div class="pl-scr">{img}{b}</div></div><i class="pl-deck" aria-hidden="true"><i></i></i></div></figure>'
-    row = lambda c: (f'<li><button type="button" class="row" data-play="{c["k"]}" aria-label="{esc("Play: " + c["q"] + " " + c["who"] + ", " + c["d"])}"><span class="lt"><img src="img/{c["k"]}.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>{PF}</i></span>'
-                     f'<span class="rt"><b>{esc(c["q"])}</b><small>{esc(c["who"])} · {c["d"]}</small></span></button></li>')
-    return big + ''.join(f'<h3 class="gh">{esc(g)}</h3><ul class="rows">{"".join(row(c) for c in cs)}</ul>' for g, cs in GROUPS)
+    """each group is a deck like the ones above it (MTG, 31 Dec 2026: "a nice beautiful carousel so that people can swipe left and right"): small
+    laptops side by side, the next one peeking in. The whole card plays, in the pop-up laptop"""
+    card = lambda c: (f'<article class="sl cd"><button type="button" class="cb" data-play="{c["k"]}" aria-label="{esc("Play: " + c["q"] + " " + c["who"] + ", " + c["d"])}"><span class="lp"><span><img src="img/{c["k"]}.webp" width="480" height="270" loading="lazy" decoding="async" alt=""></span><i>{PF}</i></span>'
+                      f'<b>{esc(c["q"])}</b><small>{esc(c["who"])} · {c["d"]}</small></button></article>')
+    return ''.join(f'<h3 class="gh">{esc(g)} <small>{len(cs)} clips</small></h3>' + deck(g, [card(c) for c in cs], 'shelf') for g, cs in GROUPS)
 
 
 def ld():
@@ -239,7 +236,7 @@ def page():
 
 <section class="sec" id="team"><h2>Who Is Behind It?</h2><p class="lead">These are the people who show up on their calls. I'm sharing how they introduce themselves. I haven't checked their backgrounds yet.</p>{deck("Who is behind it", [person(p) for p in PEOPLE])}</section>
 
-<section class="sec" id="hear"><h2>Hear It From Them</h2><p class="lead">Real questions, answered on their open calls. Short clips, with every word on screen. These are their words, so listen, then make up your own mind.</p>{hear()}</section>
+<section class="sec" id="hear"><h2>Hear It From Them</h2><p class="lead">Real questions, in their own words, from their open calls. Swipe, press play, then make up your own mind.</p>{hear()}</section>
 
 <section class="sec" id="honest"><h2>What I Know, And What I'm Still Waiting For</h2><p class="lead">You're my tribe, so you get the same list I keep for myself.</p>
 <div class="ls"><h3>What I know</h3>{lst(KNOWN, "tick")}<h3>What I'm still waiting for</h3><div class="w">{lst(WAITING, "wait")}</div></div></section>

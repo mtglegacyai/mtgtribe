@@ -992,6 +992,10 @@ for ads, plus a short tutorial. **Live since 30 Dec 2026** (MTG: "Publish it", a
   When they give a company name and number, check those. Any other internet search about this project: ask MTG first (his words: "for now, don't search the internet").
 - Still open, his to do: written permission for the people's clips and the app's screens, his own withdrawal test, the company's name and licence. If anyone asks for a clip to come off: take the person out
   of `people.py`, rebuild, and delete the MP4 from the bucket `mtgtribe-media`. It is not in his income stream order until he says so. No paid ads before he has their answers.
+- **"What Is Private Alpha?" is a short film (MTG, 30 Dec 2026: "would be much better when explained through a short video. Use my voice, but not my intro and outro, no music background, just
+  a clean, short, professional explainer video"; private preview first, then "Yes": live since 31 Dec 2026):** 0:56, 16:9, his V3 voice (one request), no greeting, signature, music or sound effects; our own 3D pictures (a bus for "their team drives", the
+  airport money exchange for market making, the waiting list and the door). It took the place of the three picture cards in section `#what`; its words sit folded under it ("Prefer To Read It?",
+  `WHATX` in build.py: they are the transcript, word for word). Kit: private bucket `prenet-media`, `private-alpha/2026-12-30/explainer/`. build.py stops on a few words that stay off the page: keep that check.
 - A lesson for every tutorial with two cuts from one take: `place_voice.py` must cut from the list of ALL recorded sentences, not only the ones in that cut, or the unused ones play underneath. Always
   listen back to the finished file.
 

@@ -1027,7 +1027,7 @@ for ads, plus a short tutorial. **Live since 30 Dec 2026** (MTG: "Publish it", a
   their details. It only says thank you when the details went out. noindex.
   **As little to read as possible (MTG, the same day: "as minimal as possible, so that it doesn't take them time to read"):** under the button only short lines with a down arrow (`fold()`): what they agree to, their
   details, and a tiny one-line footer; the full words open with a tap. The line "You agree to my emails and WhatsApp..." stays in sight. Never add open text there again. His later parts (Telegram, the emails) come one at a time, only when he starts them.
-- **For his 14 follow-up emails (31 Dec 2026; private preview, live only on his yes; the emails themselves are set up in another chat):** their pictures are `private-alpha/email/<name>.jpg`; a link with
+- **For his 14 follow-up emails (live since 31 Dec 2026; the emails themselves are set up in another chat):** their pictures are `private-alpha/email/<name>.jpg`; a link with
   `?clip=<name>` (how, what, beta, m24, tyler, hear-...: any video of the main page) brings that video into view and starts it when the browser allows it, otherwise it waits with its play button; other values are
   ignored (page.js). Never rename a video or a picture there: sent emails point at them. **His Telegram channel "PRIVATE ALPHA - Team MTG 👑", https://t.me/mtgalphawave** (`TG`, `tg()` in build.py): a small flat
   button beside "Chat With Me On WhatsApp" at the end of the main page, and on the sign-up page's thank-you screen, which now waits 8 seconds (`WAIT` in access.py; tapping Telegram stops the count).

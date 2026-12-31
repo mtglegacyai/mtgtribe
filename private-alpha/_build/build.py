@@ -65,7 +65,7 @@ WHATX = [
     "So, that's Private Alpha: a wealth app, driven by a team, and still being tested. Next, let me show you how to get your name on the list.",
 ]
 STEPS = [
-    (S.S1, 'Step 1: Tap Register', ["Any Register button on this page opens Alpha Wave's own website, with my invitation already attached. It costs $0."]),
+    (S.S1, 'Step 1: Tap Register', ["Any Register button on this page opens Alpha Wave's own website, with my invitation already attached. It costs $0."], '', btn('Register Free')),
     (S.S2, 'Step 2: Use Your Everyday Email', ['Create your account with an email address you check every day. Your invitation goes to that address, and later you log in with that same address. So type it carefully.']),
     (S.S3, 'Step 3: Wait For Your Batch', ["Invitations go out in small groups, called batches. On their December call, they said early arrivals and people who share their link come first. No account means no invitation, so get your name on the list."],
      "Registering puts you on the list. It doesn't guarantee an invitation."),
@@ -114,8 +114,8 @@ def deck(name, slides, more=''):
             f'<div class="ctl"><button type="button" class="ar" aria-label="Previous">{ic("left")}</button><div class="dots">{dots}</div><button type="button" class="ar" aria-label="Next">{ic("arrow")}</button></div></div>')
 
 
-def slide(sc, h, ps, note=''):
-    return f'<article class="sl">{sc}<div class="tx"><h3>{h}</h3>{"".join(f"<p>{p}</p>" for p in ps)}{f"<p class=nt>{note}</p>" if note else ""}</div></article>'
+def slide(sc, h, ps, note='', b=''):
+    return f'<article class="sl">{sc}<div class="tx"><h3>{h}</h3>{"".join(f"<p>{p}</p>" for p in ps)}{f"<p class=nt>{note}</p>" if note else ""}{b}</div></article>'
 
 
 def bar(l, r):

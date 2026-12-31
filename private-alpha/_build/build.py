@@ -68,7 +68,7 @@ STEPS = [
     (S.S2, 'Step 2: Use Your Everyday Email', ['Create your account with an email address you check every day. Your invitation goes to that address, and later you log in with that same address. So type it carefully.']),
     (S.S3, 'Step 3: Wait For Your Batch', ["Invitations go out in small groups, called batches. They haven't published a date for each batch, so the only part you control is getting your name on the list."],
      "Registering puts you on the list. It doesn't guarantee an invitation."),
-    (S.S4, 'Step 4: Open Your Invitation', ['Your invitation arrives by email, with your way in. Log in with the same email you registered with. Check Spam and Promotions too, just in case.']),
+    (S.S4, 'Step 4: Open Your Invitation', ["Your invitation arrives by email, with the link and your own password. That password only works with the email address you registered with, and you can't change it. So keep it private. Check Spam and Promotions too, just in case."]),
     (S.S5, 'Step 5: Decide If You Want To Take Part', ['Taking part starts from $100. That\'s your choice, not a condition for registering. Look around first, ask me anything, and only use money you can leave alone.']),
 ]
 KNOWN = [('Registering costs $0.', 'No card, no deposit.'), ('The people show their faces.', 'They host live calls with their cameras on.'), ("I'm inside with my own money.", 'So I see what a beta tester sees.')]
@@ -115,8 +115,8 @@ def person(p):
 
 
 # the tutorial (MTG's voice, 9:16): a wide cover in the laptop, it plays in the pop-up phone. Kit: kept privately, never in this public repository
-HOW = dict(code='how', t='How To Get In Early, Step By Step', bar='How To Get In Early', d='1:46', iso='PT1M46S', f='how-to-join-private-alpha')
-HOWX = ("Private Alpha is a new wealth app that hasn't opened to everyone yet. MTG shows how to register, what happens while you wait, and how to log in when your invitation arrives.")
+HOW = dict(code='how', t='How To Get In Early, Step By Step', bar='How To Get In Early', d='3:03', iso='PT3M3S', f='how-to-join-private-alpha')
+HOWX = ("Private Alpha is a new wealth app that hasn't opened to everyone yet. MTG shows how to register, what your invitation looks like, how to log in with it, and why the testing phase matters.")
 
 
 def how():
@@ -136,7 +136,7 @@ def what():
 def ld():
     x = {'@type': 'VideoObject', 'name': 'What Is Private Alpha (Alpha Wave)?', 'description': DESC, 'thumbnailUrl': URL + 'img/what-cover-1280.webp', 'uploadDate': '2026-12-30T20:00:00+02:00', 'duration': WHAT['iso'],
          'contentUrl': URL + f'media/{WHAT["f"]}-1080p.mp4', 'transcript': ' '.join(WHATX), 'inLanguage': 'en', 'creator': {'@type': 'Person', 'name': 'MTG', 'url': 'https://mtgtribe.com/'}}
-    v = {'@type': 'VideoObject', 'name': 'How To Join Private Alpha (Alpha Wave), Step By Step', 'description': HOWX, 'thumbnailUrl': URL + 'img/how-cover-1280.webp', 'uploadDate': '2026-12-30T12:00:00+02:00', 'duration': HOW['iso'],
+    v = {'@type': 'VideoObject', 'name': 'How To Join Private Alpha (Alpha Wave), Step By Step', 'description': HOWX, 'thumbnailUrl': URL + 'img/how-cover-1280.webp', 'uploadDate': '2026-12-31T05:30:00+02:00', 'duration': HOW['iso'],
          'contentUrl': URL + f'media/{HOW["f"]}-1080p.mp4', 'inLanguage': 'en', 'creator': {'@type': 'Person', 'name': 'MTG', 'url': 'https://mtgtribe.com/'}}
     f = {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}
     return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': [{'@type': 'WebPage', 'url': URL, 'name': TITLE, 'description': DESC, 'inLanguage': 'en'}, x, v, f]}, ensure_ascii=False).replace('</', '<\\/') + '</script>'

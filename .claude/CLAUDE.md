@@ -1016,7 +1016,8 @@ for ads, plus a short tutorial. **Live since 30 Dec 2026** (MTG: "Publish it", a
   button. The recordings are cleaned (waiting time, private details, and the return figures taken out; the page says so): kit in the bucket, `meetings/`. A new meeting: same cleaning, one entry in `MEET`,
   a cover `img/mNN-cover-*.webp`; the newest one takes Meeting 24's place on the main page.
   **The button to that page is a video button (MTG, the same day: the first one was "too flat ... maybe if we can format it in such a way that it has a sign of a video player button"):** `more()` in meetings.py: three pictures from the
-  meetings fanned out over a raised gold bar with a play sign that presses down. A button that opens videos always shows a play sign and a glimpse of the videos.
+  meetings fanned out behind a slim, flat gold bar with a pulsing play sign. **Buttons stay small, flat, clean and sleek** (MTG, the same day, on a first gold one twice as tall with a raised edge: "too big ... in your face ... flat ... clean ... professional ... sleek, while
+  still clearly visible"; he loves the colour, the pulse and the pictures behind it). A button that opens videos always shows a play sign and a glimpse of the videos.
 - **Declined (MTG, 31 Dec 2026): no short films for "What I Know, And What I'm Still Waiting For" and "Why I'm Sharing This With You Now", and the five step cards stay as they are.** Do not offer them again.
 - **"No" means no on this page's register line** (MTG, 31 Dec 2026): do not add a line about register searches to the page, and do not ask again.
 - A lesson for every tutorial with two cuts from one take: `place_voice.py` must cut from the list of ALL recorded sentences, not only the ones in that cut, or the unused ones play underneath. Always

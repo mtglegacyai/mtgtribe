@@ -54,7 +54,7 @@ def stage(B, m, h='h2'):
 
 
 def more(B):
-    """the button to the other five: three pictures from them (cut from the covers) fanned out over a raised gold button with a play sign, so nobody misses that videos wait behind it
+    """the button to the other five: three pictures from them (cut from the covers) fanned out behind a slim, flat gold button with a play sign, so nobody misses that videos wait behind it
     (MTG, 31 Dec 2026: "too flat ... so that they see that okay, when they tap on that, they will see more videos")"""
     total = sum(int(m['d'].split(':')[0]) * 60 + int(m['d'].split(':')[1]) for m in MEET)
     fan = ''.join(f'<img src="img/fan-{c}.webp" width="480" height="270" loading="lazy" decoding="async" alt="">' for c in (14, 22, 12))

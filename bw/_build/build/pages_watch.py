@@ -268,7 +268,7 @@ EXPLAIN_COVERS = {
            "Step 2: one real payment, in and straight out", "Step 3: the Token Holdings, where the Royal Pool waits", "Step 4: your own wallet, and next, your own website"],
     'e6': ["What you get: this whole guide, with your link on every Join button", "The price: R1,000, or $50 in USDT, once-off",
            "No monthly fees: MTG pays the domain, hosting, video storage, security and updates", "Your own wallet (SafePal, MetaMask, TokenPocket) or an exchange, and why MTG recommends your own",
-           "What traffic means, and 3 ways to get it, ClickBaitPays the third", "How to order yours, field by field"],
+           "What traffic means, and 3 ways to get it", "How to order yours, field by field"],
 }
 # the first "next step" card and the series line under them, per episode
 EXPLAIN_NEXT = {

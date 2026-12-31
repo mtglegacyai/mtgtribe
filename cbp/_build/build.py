@@ -145,13 +145,13 @@ STATUS = {'soon': 'Coming soon', 'record': 'Being recorded'}
 DECK = dict(file='clickbaitpays-presentation-slides.pdf', pages=10)
 
 # THE MESSAGE (MTG, 22 Nov 2026): if it has a link, ClickBaitPays gets it seen, and pays you while it does. tools/cbp/MESSAGE.md
-PROGRAMS = ['BellverCards', 'PRENET', 'Parity Arbitrage', 'MoveMint', 'JetUP', 'XFUSION', 'Solar Group', 'Aureus Alliance', 'Stokvel and smart contract platforms',
+PROGRAMS = ['BellverCards', 'PRENET', 'Parity Arbitrage', 'XFUSION', 'Solar Group', 'Aureus Alliance', 'Stokvel and smart contract platforms',
             'MLM programs', 'Affiliate programs', 'Digital products', 'Your own business']
 STORY = ('I was clicking my daily ads when a BellverCards ad caught my eye. I opened it, I liked what I saw, and I joined. '
          'Today I am earning with BellverCards and ranking up. One ad, in front of the right person, at the right time. '
          'It worked on me. It can work for your link.')
 NICHES = [
-    ('users', 'Team builders and MLM leaders', 'JetUP, XFUSION, Solar Group, Aureus Alliance: a team grows one yes at a time. More eyes on your link means more chances at a yes. Fish with a net, not a single line.'),
+    ('users', 'Team builders and MLM leaders', 'XFUSION, Solar Group, Aureus Alliance: a team grows one yes at a time. More eyes on your link means more chances at a yes. Fish with a net, not a single line.'),
     ('layers', 'Stokvel and smart contract platforms', 'Every stokvel and smart contract platform grows with new members. ClickBaitPays members already fund accounts in crypto, so a wallet and a smart contract do not scare them off.'),
     ('card', 'Card and crypto programs', 'BellverCards is how MTG proved it: he found it through an ad right here, joined, and is ranking up. Your program could be the next ad someone acts on.'),
     ('link', 'Affiliate marketers', 'No clicks, no commissions. ClickBaitPays turns your affiliate link into daily visits from real people, and pays you while it does.'),
@@ -159,13 +159,14 @@ NICHES = [
     ('globe', 'Any business with a website', 'A shop on a street nobody walks down sells nothing. ClickBaitPays is the busy street, and people are paid to stop and look.'),
 ]
 STREAMS = [
-    ('trend', 'Your program grows', 'Your ad sends real people to PRENET, Parity, BellverCards, MoveMint, JetUP or whatever you promote. The ones it speaks to join, buy or sign up under you.'),
+    ('trend', 'Your program grows', 'Your ad sends real people to PRENET, Parity, BellverCards or whatever you promote. The ones it speaks to join, buy or sign up under you.'),
     ('coins', 'Your clicks pay', 'While your ad works, you view theirs and get paid in USDT: from $0.48 to $13.50 per click, by level, every click day.'),
     ('users', 'Your referrals pay', 'Share your ClickBaitPays link and receive 10% of the campaigns your referrals buy. Optional, and it stacks.'),
 ]
 # MTG's own income streams, in his order (MTG, 27 Nov 2026: "BELLVER CARDS (cards is plural because they offer different cards),
 # CLICKBAITPAYS, PRENET, BITCOIN WEALTH, JETUP - TAG MARKETS, AUREUS ALLIANCE"; 28 Nov 2026: MoveMint goes right below PRENET), never ALTRUVA. Name, accent, picture, line, three
 # facts, button, link, and its menu line and icon: the My Income Streams page, the band on other pages and the menu all read this list.
+# 31 Dec 2026: MoveMint and JetUP removed (MTG), so: PRENET, Parity Arbitrage, BellverCards, Aureus Alliance.
 # They are what a member can promote here: ClickBaitPays itself cannot be (everyone watching the ads is already in).
 # ref=True: the button carries MTG's referral link straight to the program (rel="sponsored").
 AUREUS = 'https://www.aureus.africa/mtglegacy'     # Aureus Alliance Holdings (Aureus Africa): gold mining shares; MTG's link
@@ -183,14 +184,6 @@ MY_STREAMS = [
          line='Spend your crypto like cash with your own card, and earn monthly rewards when the people you refer use theirs. MTG found it through an ad on ClickBaitPays.',
          facts=['Spend crypto like cash', 'Monthly rewards from your referrals', 'Cards from $99, Gold from $1,400'],
          cta='Open The BellverCards Guide', url='https://bellveraffiliates.com/', ext=True, menu='Bellver Cards', sub='Spend your crypto', icon='card'),
-    dict(key='movemint', name='MoveMint', tag='Hold MINT, get stocks dropped in your wallet', img='movemint-tile.webp', w=640, h=382, accent='lime',
-         line='Hold MINT on Solana and a share of every trade\'s fee lands in your own wallet as tokenized stocks from 20+ companies, plus gold, silver and cash. Nothing to claim, sell any time.',
-         facts=['Tokenized stocks, gold, silver', '+20% MINT with an invite', 'Videos and 4 simple steps'],
-         cta='Open The MoveMint Guide', url=HUB + '/mint/', ext=False, menu='MoveMint', sub='Stocks dropped in your wallet', icon='trend'),
-    dict(key='jetup', name='JetUP × TAG Markets', tag='AI copy trading, explained before you commit', img='jetup-logo.webp', w=240, h=189, accent='lime',
-         line='Copy trading with Sonic AI, an account opened in your own name at TAG Markets, and the JetUP community and partner plan, every rule in plain English.',
-         facts=['Sonic AI copy trading', 'Your account, in your own name', '17 videos, 6-part training'],
-         cta='Open The JetUP Guide', url=HUB + '/jetup/', ext=False, menu='JetUP', sub='Sonic AI copy trading', icon='plane'),
     dict(key='aureus', name='Aureus Alliance', tag='Shares in a gold mining company', img='aureus-logo.webp', w=320, h=191, accent='gold',
          line='Aureus Alliance Holdings runs Aureus Africa, a South African platform for owning shares in gold mining, with your own client account. Read every detail on its official site before you decide.',
          facts=['A South African company', 'Shares in gold mining', 'Your own client account'],
@@ -265,13 +258,13 @@ KEYS = [n[0] for n in NAV]
 # search titles (60 characters at most) and descriptions (about 155 characters) for every page
 SEO = {
     'landing': ('ClickBaitPays: Promote Any Link and Get Paid to View Ads',
-                'Got a link? ClickBaitPays puts PRENET, Parity, BellverCards, MoveMint, JetUP and any MLM or affiliate link in front of real people, and pays you USDT to view ads.'),
+                'Got a link? ClickBaitPays puts PRENET, Parity, BellverCards and any MLM or affiliate link in front of real people, and pays you USDT to view ads.'),
     'home': ('ClickBaitPays Dashboard: Every Topic and Tutorial, in Order',
              'The ClickBaitPays dashboard by MTG: one short page per topic, from the compensation plan and how to join to the 7 levels, the 12 + 7 timeline and tutorials.'),
     'what': ('What Is ClickBaitPays? The Paid-to-Click Platform Explained',
              'ClickBaitPays explained simply: put any link in front of real people, get paid in USDT to view their ads, and grow every income stream you already have.'),
     'grow': ('Promote Your Link on ClickBaitPays: Traffic for Any Program',
-             'Promote PRENET, Parity, BellverCards, MoveMint, JetUP, XFUSION, MLM, affiliate or stokvel links to real people on ClickBaitPays, and get paid in USDT too.'),
+             'Promote PRENET, Parity, BellverCards, XFUSION, MLM, affiliate or stokvel links to real people on ClickBaitPays, and get paid in USDT too.'),
     'plan': ('ClickBaitPays Compensation Plan Explained, With Video',
              'The ClickBaitPays compensation plan in plain English: pay per click at all 7 levels, the one-time activation, the 10% referral commission and the 12 + 7 payout.'),
     'how': ('How ClickBaitPays Works: 5 Steps From Sign-Up to Payout',
@@ -309,7 +302,7 @@ SEO = {
     'faq': ('ClickBaitPays FAQ: Straight Answers to the Top Questions',
             'ClickBaitPays questions answered: is it free, how members get paid, the activation fee, withdrawals, logging in, Login Ads and referrals. Plus a live Q&A.'),
     'streams': ('MTG\'s Income Streams: PRENET, Parity Arbitrage and More',
-                'Need something to promote on ClickBaitPays? Pick one of MTG\'s income streams: PRENET, Parity Arbitrage, BellverCards, MoveMint, JetUP or Aureus Alliance gold mining shares.'),
+                'Need something to promote on ClickBaitPays? Pick one of MTG\'s income streams: PRENET, Parity Arbitrage, BellverCards or Aureus Alliance gold mining shares.'),
     'copy': ('Get This ClickBaitPays Website: Your Link, R1,000 Once-Off',
              f'Own this ClickBaitPays guide with your referral link on every Join button, every video and tutorial, at {COPY_AT}yourname. Pay only if you like it.'),
     'disc': ('Disclaimer and Privacy | ClickBaitPays Guide by MTG',
@@ -562,7 +555,7 @@ SITEMAP_VIDEOS = {'landing': ['welcome'], 'home': ['tour'], 'calc': ['calc'], 'g
 VIDEO_UPLOADED = '2026-11-22T12:00:00+02:00'
 VIDEO_ABOUT = {
     'welcome': 'MTG\'s welcome to ClickBaitPays: what the platform is, who it is for, how any link gets seen by real people and how a click turns into USDT.',
-    'e1': 'Got a link? Get it seen: what ClickBaitPays really is, a traffic source for whatever you promote. What traffic means, the billboard on the busiest street in town, the programs people promote (BellverCards, PRENET, MoveMint, Bitcoin Wealth, JetUP, XFUSION, Aureus Alliance, stokvels, MLM and affiliate programs, digital products, your own business), why members act on ads, MTG\'s own BellverCards story and the three streams in one account.',
+    'e1': 'Got a link? Get it seen: what ClickBaitPays really is, a traffic source for whatever you promote. What traffic means, the billboard on the busiest street in town, the programs people promote (BellverCards, PRENET, Bitcoin Wealth, XFUSION, Aureus Alliance, stokvels, MLM and affiliate programs, digital products, your own business), why members act on ads, MTG\'s own BellverCards story and the three streams in one account.',
     'e2': 'How to join ClickBaitPays, free: the word sponsor (a wedding guest list), every Join button and fair play, then the 3 steps on MTG\'s own phone with the real sign-up form field by field (your sponsor already filled in, no VPN, name and address, 5 zeros for no postal code, email and saving the support address, username, password, 6-digit Security PIN, Join, checking your sponsor before you confirm), the house rules and the one most people miss (everyone at home under the same sponsor), and why repeat purchases count.',
     'e3': 'The 7 ClickBaitPays levels: the word activation (a season ticket you pay for once, and it never expires), the 7 levels from $13 to $2,400 and the 12 click days of every campaign, higher levels pay more per click and from Level 4 up give more clicks a day (3 a day at $0.48 at Level 1, 20 a day at $13.50 at Level 7, platform figures), what you pay the first time on a level (Level 1: $13 + $1 = $14; Level 4: $300 + $30 = $330), and why you pay a level\'s activation only once, ever.',
     'e4': 'The 12 + 7 ClickBaitPays timeline: the word click day (all of your level\'s clicks for that day done; Level 1 is 3 ads, Level 7 is 20), new clicks every day at 7:00 AM South Africa time (midnight in Panama), every campaign runs 12 click days while earnings collect in the campaign\'s Earned Wallet, then a 7-day hold, then the Available Balance (click every day: day 19), pictured as baking bread (knead, rest, ready). Missing a day costs no click day: the 12 just take a little longer. From the Available Balance: withdraw once a week, Pay It Forward, or start the next campaign with no new deposit. Includes the Level 3 example (3 clicks a day at $5.40 for 12 click days, $194.40, the platform\'s own figures).',
@@ -820,7 +813,7 @@ def streams_band(here):
 def endband(here, show_copy=True):
     """the end of every page: two clear next steps, join, or own this exact website (MTG, 22 Nov 2026: "I want to sell it like hotcakes")"""
     join = (f'<div class="eb t3d"><img src="{A("assets/logo-disc-256.webp", here)}" alt="" width="56" height="56" loading="lazy">'
-            f'<h2>Got a link? Get it seen.</h2><p>Promote PRENET, Parity, BellverCards, MoveMint, JetUP or any program with a link, and get paid in USDT to view ads while you do.</p>{join_btn()}{fair()}'
+            f'<h2>Got a link? Get it seen.</h2><p>Promote PRENET, Parity, BellverCards or any program with a link, and get paid in USDT to view ads while you do.</p>{join_btn()}{fair()}'
             + ('' if here == NAVD['streams'][1] else f'<a class="more-l eb-more" href="{page_link("streams", here)}">Nothing to promote yet? See MTG\'s income streams{ic("chr")}</a>') + '</div>')
     own = (f'<div class="eb eb-own t3d"><span class="eb-ic">{ic("globe")}</span><h2>Want this exact website, with your link?</h2>'
            f'<p>The ClickBaitPays guide that sells the real reason people join: traffic for what they already promote. Your link on every button. R1,000 or $50 once-off, and you pay only if you like it. Unlimited free edits, forever.</p>{copy_btn(here)}</div>')
@@ -892,7 +885,7 @@ STEPS = [
 
 FAQ = [
     ('What can I promote on ClickBaitPays?',
-     'If it has a link, you can promote it: PRENET, Parity, BellverCards, MoveMint, JetUP, XFUSION, Solar Group, Aureus Alliance, stokvel and smart contract platforms, MLM and affiliate programs, digital products or your own business. Illegal or harmful content and big sites such as Google or Facebook are not allowed. Ad titles are 30 characters at most.'),
+     'If it has a link, you can promote it: PRENET, Parity, BellverCards, XFUSION, Solar Group, Aureus Alliance, stokvel and smart contract platforms, MLM and affiliate programs, digital products or your own business. Illegal or harmful content and big sites such as Google or Facebook are not allowed. Ad titles are 30 characters at most.'),
     ('Can ClickBaitPays bring sign-ups to my team or program?',
      'It brings real people to your link: members open your page and view it for a 15-second countdown, every click day. The ones it speaks to can join, buy or sign up under you. MTG found BellverCards through an ad on ClickBaitPays, joined, and is ranking up. What you get depends on your offer and your ad, and nothing is guaranteed.'),
     ('Is ClickBaitPays free to join?',
@@ -1018,7 +1011,7 @@ def p_landing():
  </div>
  <div class="hero-vid">{vid('welcome', here, hero=True, eager=True, num='1')}</div>
  <div class="hero-copy">
-  <p class="lead"><b>PRENET. Parity. BellverCards. MoveMint. JetUP. XFUSION. A stokvel, an MLM, an affiliate offer, a digital product.</b> If it has a link, ClickBaitPays puts it in front of real people who open it, every single day. And you get paid in USDT to view their ads while it happens.</p>
+  <p class="lead"><b>PRENET. Parity. BellverCards. XFUSION. A stokvel, an MLM, an affiliate offer, a digital product.</b> If it has a link, ClickBaitPays puts it in front of real people who open it, every single day. And you get paid in USDT to view their ads while it happens.</p>
   <div class="cta-row">{join_btn()}{plan_btn(here, 'Compensation Plan')}</div>
   {fair()}
   <ul class="facts" aria-label="Key facts"><li>{ic('mega')}<b>Any link</b> gets seen</li><li>{ic('coins')}Paid in <b>USDT</b></li><li>{ic('gift')}<b>Free</b> to join</li></ul>
@@ -1101,10 +1094,10 @@ def p_what(here):
     roles = (f'<div class="roles"><article class="role t3d">{ic("mega")}<h3>Advertisers get traffic</h3><p>Buy an ad campaign and members view your link every day for 12 click days.</p></article>'
              f'<article class="role pink t3d">{ic("cursor")}<h3>Viewers get paid</h3><p>Open each ad, wait for the 15-second countdown, tap <b>Confirm &amp; Earn</b>. Paid in USDT.</p></article></div>'
              + note('<b>Every member does both.</b> Think of a community noticeboard: you pin your poster where members pass by, and members are paid for the time they spend reading each other\'s posters.', 'msg', 'soft'))
-    nxt = (f'<div class="ccards two-up"><a class="ccard t3d" href="{page_link("grow", here)}">{ic("mega")}<b>Promote your link</b><span>PRENET, Parity, BellverCards, MoveMint, JetUP, any program: get it seen.</span><small>Next{ic("chr")}</small></a>'
+    nxt = (f'<div class="ccards two-up"><a class="ccard t3d" href="{page_link("grow", here)}">{ic("mega")}<b>Promote your link</b><span>PRENET, Parity, BellverCards, any program: get it seen.</span><small>Next{ic("chr")}</small></a>'
            f'<a class="ccard t3d" href="{page_link("plan", here)}">{ic("coins")}<b>The compensation plan</b><span>How members earn, on video, with the numbers.</span><small>Watch{ic("chr")}</small></a></div>')
     return (phead('what', here, 'What is ClickBaitPays?', 'A paid-to-click advertising platform with the twist that matters: you put your own link in front of real people, and you get paid in USDT to view theirs.')
-            + two(vid('welcome', here, hero=True), side_box('In 30 seconds', ['Your link in front of real people for 12 click days', 'Get paid in USDT to view their ads', 'Any program with a link: PRENET, Parity, BellverCards, MoveMint, JetUP', 'Free to join, campaigns from $13 USDT'], 'timer'))
+            + two(vid('welcome', here, hero=True), side_box('In 30 seconds', ['Your link in front of real people for 12 click days', 'Get paid in USDT to view their ads', 'Any program with a link: PRENET, Parity, BellverCards', 'Free to join, campaigns from $13 USDT'], 'timer'))
             + sec('Two sides, one simple trade', roles) + sec('If it has a link, it belongs here', pchips()) + sec('Where to next', nxt))
 
 
@@ -1124,7 +1117,7 @@ def p_grow(here):
                    'Keep it legal and honest: big sites such as Google or Facebook are not allowed'])
     bill = note('<b>Think of a billboard on the busiest street in town,</b> except here every passer-by is paid to stop, open it and look for 15 seconds. That is the traffic your link gets.', 'mega', 'soft')
     return (phead('grow', here, 'Got a link? Put it in front of real people, every day.',
-                  'PRENET, Parity, BellverCards, MoveMint, JetUP, XFUSION, a stokvel, an MLM, an affiliate offer, a digital product. If it has a link, ClickBaitPays sends real people to it, and pays you in USDT to view their ads while it does.')
+                  'PRENET, Parity, BellverCards, XFUSION, a stokvel, an MLM, an affiliate offer, a digital product. If it has a link, ClickBaitPays sends real people to it, and pays you in USDT to view their ads while it does.')
             + two(vid('e1', here), side_box('What you get', ['Real people opening your page, every click day', 'Sign-ups, sales and team members from the ones it speaks to', 'USDT for viewing ads while your ad works', 'From $13 USDT for 12 click days'], 'mega'))
             + sec('If it has a link, it belongs here', pchips() + bill)
             + sec('Who needs this? Anyone with a link.', niches(), lead='Every business needs eyes. Every team needs sign-ups. Every affiliate needs clicks.')
@@ -1209,7 +1202,7 @@ def p_plan(here):
     stats = [(90, '%', 'of each click\'s cost goes to the member who views it'), (7, '', 'levels, from $13 to $2,400 USDT'),
              (10, '%', 'referral commission, if you share your link'), (19, '', 'days from your first click to your Available Balance')]
     st = ''.join(f'<div class="stat t3d"><b><span data-count="{n}">{n}</span>{u}</b><span>{t}</span></div>' for n, u, t in stats)
-    ways = [('mega', 'Traffic for what you promote', 'Your campaign puts your link in front of real people for 12 click days. Every sign-up it brings to PRENET, Parity, BellverCards, MoveMint, JetUP or your own program grows your other income streams.'),
+    ways = [('mega', 'Traffic for what you promote', 'Your campaign puts your link in front of real people for 12 click days. Every sign-up it brings to PRENET, Parity, BellverCards or your own program grows your other income streams.'),
             ('coins', 'Get paid to view', 'Your level\'s pay per click, from $0.48 USDT at Level 1 to $13.50 USDT at Level 7, for 3 to 20 ads a day.'),
             ('users', '10% referral commission', 'When someone joins ClickBaitPays with your link, you receive 10% of the campaigns they buy. Optional, and it stacks.')]
     wc = ''.join(f'<article class="pcard t3d"><span class="pn">{i + 1}</span>{ic(a)}<h3>{b}</h3><p>{c}</p></article>' for i, (a, b, c) in enumerate(ways))
@@ -1441,7 +1434,7 @@ def p_copy(here):
 def p_disc(here):
     blocks = [
         ('shield', 'An independent guide', f'This is MTG\'s own guide to ClickBaitPays, made to educate. It is not the official ClickBaitPays website (that is <a href="{OFFICIAL}" target="_blank" rel="noopener">clickbaitpays.me</a>) and it is not run by ClickBaitPays. Rules, prices and features can change: the official site always has the final word.'),
-        ('link', 'The Join buttons carry MTG\'s referral link', f'Every Join button opens the official sign-up page with MTG as your sponsor (code <b>{OWNER["code"]}</b>). If you join through it, MTG receives 10% of the ad campaigns you buy, as the platform\'s referral rules describe. Your prices do not change. The links to MTG\'s other income streams (PRENET, Parity Arbitrage, BellverCards, MoveMint, JetUP and Aureus Alliance) lead to his own guides or carry his referral links too. Invited by someone else? Please use their link instead.'),
+        ('link', 'The Join buttons carry MTG\'s referral link', f'Every Join button opens the official sign-up page with MTG as your sponsor (code <b>{OWNER["code"]}</b>). If you join through it, MTG receives 10% of the ad campaigns you buy, as the platform\'s referral rules describe. Your prices do not change. The links to MTG\'s other income streams (PRENET, Parity Arbitrage, BellverCards and Aureus Alliance) lead to his own guides or carry his referral links too. Invited by someone else? Please use their link instead.'),
         ('layers', 'About the figures', f'Prices, activation fees, pay per click, clicks a day and campaign totals are the platform\'s own figures, read in the ClickBaitPays back office on {CHECKED}. Campaign totals assume all 12 click days. They describe how the platform pays; they are not a promise of what you will earn.'),
         ('info', 'Advertising, not an investment', 'ClickBaitPays is an advertising platform: you buy advertising for your link and are paid for viewing other members\' ads. Nothing on this site is financial advice. Results depend on the ads you view and on the platform, and nothing is guaranteed. Start with an amount you are comfortable with and only use money you can afford to lose.'),
         ('lock', 'Privacy: what this site stores', 'Nothing personal. There are no accounts, forms that store data, or tracking cookies. The calculator runs in your own browser. Your browser remembers only whether you collapsed the dashboard menu. The videos play from ClickBaitPays\' own storage (media.clickbaitpaysus.com), only when you press play. The copy order form opens WhatsApp with your message; nothing is saved on this site.'),
@@ -1538,7 +1531,7 @@ def llms():
 - After the 12th click day, earnings are held 7 days, then move to the Available Balance: withdraw (one every 7 days, minimum $10, 10% fee, paid in the coin you choose: BTC, ETH, BNB, TRX, SOL and more), Pay It Forward to another member, or buy a new campaign.
 - Login Ads: $20 USDT for 30 days, shown to every member for 30 seconds at login; they pay nothing, they buy views.
 - Referrals are optional; sponsors receive 10% of the campaigns their referrals buy.
-- What members promote: any program with a link, for example PRENET, Parity, BellverCards, MoveMint, JetUP, XFUSION, Solar Group, Aureus Alliance, stokvel and smart contract platforms, MLM and affiliate programs, digital products and their own businesses. Each view is a real member opening the advertiser's page for a 15-second countdown.
+- What members promote: any program with a link, for example PRENET, Parity, BellverCards, XFUSION, Solar Group, Aureus Alliance, stokvel and smart contract platforms, MLM and affiliate programs, digital products and their own businesses. Each view is a real member opening the advertiser's page for a 15-second countdown.
 - The presentation slides, free as a PDF: {SITE}{BASE}assets/{DECK['file']} (how it works in 4 steps, every level with its numbers).
 - Up to 3 ad campaigns can be active per account (the platform's own presentation).
 - MTG's own experience: he found BellverCards through an ad on ClickBaitPays, joined, and is earning and ranking up (his experience, not a promise).
@@ -1564,7 +1557,7 @@ def copy_assets(dst):
              ('clickbaitpays-logo-disc-256.webp', 'logo-disc-256.webp'), ('clickbaitpays-logo-256.webp', 'logo-256.webp'),
              ('mtg-photo-256.webp', 'mtg-photo.webp'), ('../../../cbp/_build/deck/deck-cover.webp', 'deck-cover.webp'),
              ('../../../cbp/_build/deck/' + DECK['file'], DECK['file']), ('streams/bellver-card.webp', 's/bellver-card.webp'),
-             ('streams/jetup-logo.webp', 's/jetup-logo.webp'), ('streams/prenet-tile.webp', 's/prenet-tile.webp'), ('streams/movemint-tile.webp', 's/movemint-tile.webp'), ('streams/aureus-logo.webp', 's/aureus-logo.webp'), ('streams/bitcoin-wealth-logo.webp', 's/bitcoin-wealth-logo.webp')]          # MTG's photo on his story card (MTG, 22 Nov 2026)
+             ('streams/prenet-tile.webp', 's/prenet-tile.webp'), ('streams/aureus-logo.webp', 's/aureus-logo.webp'), ('streams/bitcoin-wealth-logo.webp', 's/bitcoin-wealth-logo.webp')]          # MTG's photo on his story card (MTG, 22 Nov 2026)
     for a, b in pairs:
         shutil.copyfile(os.path.join(BRAND, a), os.path.join(dst, b))
     for f in ('cbp.css', 'cbp.js'):

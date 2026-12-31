@@ -31,8 +31,8 @@ social posting pack, exclude TikTok. Do this from today going forward"). Slogan,
 
 ...come back and **remake the MTG TRIBE invite video** (both the 16:9 and the 9:16 version, see
 `tools/invite-horizontal/`) so it mentions **every income stream MTG has at that point**, not only the ALTRUVA
-guide it mentions today. Follow the dashboard order (MTG, 15 Dec 2026): 1 PRENET, 2 Parity Arbitrage, 3 Bellver Cards,
-4 ClickBaitPays, 5 MoveMint, 6 JetUp · TAG Markets, 7 Aureus Alliance. ALTRUVA and Bitcoin Wealth are no longer in his lists: leave them out.
+guide it mentions today. Follow the dashboard order (MTG, 31 Dec 2026): 1 PRENET, 2 Parity Arbitrage, 3 Bellver Cards, 4 Aureus Alliance.
+ALTRUVA, Bitcoin Wealth, ClickBaitPays, MoveMint and JetUP are no longer in his lists: leave them out.
 
 MTG wants this video upgraded every time his income streams change, so it always reflects all of them.
 
@@ -42,6 +42,14 @@ ask MTG first. Without new voice lines they can be shown on screen only. Storybo
 publish without approval.
 
 ## MTG's income streams, in his order (MTG, 27 Nov 2026; MoveMint added 28 Nov 2026; PRENET moved to #1 on 10 Dec 2026)
+
+**31 Dec 2026, the order today (it replaces every list below): 1 PRENET 🏆, 2 Parity Arbitrage, 3 Bellver Cards, 4 Aureus Alliance.** MTG: "remove
+clickbait pays as income stream from all the links and from all the website navigation bars ... Just leave it as a standalone ... website, but remove
+it everywhere else ... Do the same thing for" MoveMint, and JetUP and TAG Markets. **Never list, link or advertise ClickBaitPays, MoveMint, or JetUP and
+TAG Markets on any of his websites again** (menus, footers, cards, videos lists, llms.txt, sitemaps, Bellver pages), also where an older note here says to.
+Their guides (/cbp, /mint, /jetup, the order forms /cbpcopy and /mintcopy, and clickbaitpaysus.com) stay online at their own addresses, unlinked and out of
+the sitemap, and never link to each other. Client copies at /mint/<name> keep their ClickBaitPays card until MTG decides. The sitemap anchor of the PRENET and
+Parity builders is now the /dashboard/ entry. What was removed, page by page: the pull request of this day.
 
 **15 Dec 2026, the order today (it replaces the lists below): 1 PRENET 🏆, 2 Parity Arbitrage, 3 Bellver Cards, 4 ClickBaitPays, 5 MoveMint,
 6 JetUp · TAG Markets, 7 Aureus Alliance.** MTG: "Add Parity to my income streams on all my websites ... as the second income stream ... drop
@@ -832,7 +840,7 @@ MTG's newest stream, MINT on Solana (app.movemint.world, his buy link https://ap
   (`susieq.json`), with the template's new options: a Join link for Android and web (`join`), a button back to her website (`site`) and her
   business name in the footer (`brand`). She pays $30 in SOL. Still open: her short intro and photo (template has no spot yet), and MTG's OK on the
   hosting and updates wording in her letter. Checklists in client messages use ✔️.
-  **ClickBaitPays on every MoveMint page (MTG, 1 Dec 2026):** the compact traffic-source card after the 4 steps and the Get Traffic menu
+  **ClickBaitPays on every MoveMint client page (MTG, 1 Dec 2026; off his own /mint and the sample since 31 Dec 2026):** the compact traffic-source card after the 4 steps and the Get Traffic menu
   item open mtgtribe.com/cbp, on MTG's page and every client page ("push it out to all my client websites ... I'm helping them with the
   traffic source"; clients are not told). The phone menu is a glass panel of icon tiles (MTG: "beautiful"), on every copy too.
   **The founder presentation stays on client pages (MTG, 1 Dec 2026: "Leave it"):** its cover is neutral, but it opens on MTG's YouTube

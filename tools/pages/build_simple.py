@@ -208,7 +208,7 @@ CALC_JS = r"""<script>
 </script>"""
 
 FAQ = [
-    ("What is USDT?", "USDT (Tether) is a digital dollar: 1 USDT is worth about $1. Many online programs, including ClickBaitPays, pay and charge in USDT, so this converter shows what an amount means in rand."),
+    ("What is USDT?", "USDT (Tether) is a digital dollar: 1 USDT is worth about $1. Many online programs pay and charge in USDT, so this converter shows what an amount means in rand."),
     ("Why does my exchange show a slightly different rate?", "The live rate here comes from CoinGecko, an average across markets. Exchanges such as VALR and Binance show their own price, and it moves all day. Type your exchange's rate into the Rate box to see its exact figure."),
     ("Which fees should I type?", "Whatever your exchange shows before you confirm: a trading or convert fee, and the withdrawal fee to your bank. Type them in rand. If you are not sure yet, leave the box empty for a value before fees."),
     ("How do I work out how much USDT I need?", "Tap Rand to USDT, type the rand amount you want to receive, and add the fees in rand. The converter shows how many USDT you need to sell."),
@@ -225,7 +225,7 @@ def converter(head, sprite, header, footer):
     faq = {"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
     ld = {"@context": "https://schema.org", "@graph": [webpage_ld(url, "USDT to Rand Converter", desc, img), app, faq,
           crumbs_ld(url, [("MTG TRIBE", SITE + "/"), ("Dashboard", SITE + "/dashboard/"), ("USDT to Rand Converter", url)])]}
-    h = set_head(head, url, title, desc, "USDT to rand, USDT to ZAR, USDT to ZAR converter, Tether to rand, convert USDT to rand, USDT price in rand, ClickBaitPays USDT",
+    h = set_head(head, url, title, desc, "USDT to rand, USDT to ZAR, USDT to ZAR converter, Tether to rand, convert USDT to rand, USDT price in rand",
                  "USDT to Rand Converter: what is your USDT worth in rand?", "Live rate, your exchange fees, and Rand to USDT too. Free, on your phone.",
                  img, "USDT to Rand Converter by MTG: live rate and your own fees", ld, CALC_CSS + SIMPLE_CSS)
     faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in FAQ)
@@ -262,8 +262,8 @@ def converter(head, sprite, header, footer):
   <li>Need a rand amount instead? Tap <b>Rand to USDT</b> to see how many USDT to sell.</li>
  </ol></section>
  <section class="sec faq" aria-labelledby="faq-h"><h2 id="faq-h">Questions people ask</h2>{faq_html}</section>
- <section class="sec" aria-labelledby="more"><h2 id="more">Earn your USDT</h2><p>ClickBaitPays pays in USDT: advertise any link you promote and earn while you do it. MTG's guide shows every step.</p>
-  <div class="ask"><span class="cta-w"><span class="halo" aria-hidden="true"></span><a class="cta" href="/cbp/">Read the ClickBaitPays guide{ARROW}</a></span><a class="ghost" href="/dashboard/">Back to the dashboard</a></div></section>
+ <section class="sec" aria-labelledby="more"><h2 id="more">More free tools</h2><p>Every calculator and converter has its own page and works on your phone.</p>
+  <div class="ask"><span class="cta-w"><span class="halo" aria-hidden="true"></span><a class="cta" href="/dashboard/#tools">See every tool{ARROW}</a></span><a class="ghost" href="/dashboard/">Back to the dashboard</a></div></section>
  <p class="disc">Education only, not financial advice. Rates change all the time. <a class="tx" href="/disclaimer/">Disclaimer</a>.</p>
 </div></div>
 </main>

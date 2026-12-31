@@ -457,8 +457,7 @@ def p_page(here):
 </div><div class="offer-copy">
  <h2 class="h2">How it works</h2>
  {steps([("Fill in the order form", "<p>Two minutes. Your details go straight to MTG on WhatsApp.</p>"), ("MTG builds your page", "<p>You agree the payment method together on WhatsApp.</p>"), ("You check it", "<p>Love it? Then you pay. Changed your mind? MTG deletes it. Nothing to lose.</p>"), ("Share your one link", "<p>Send it to potential business partners, post it in your groups and on your socials.</p>")])}
-</div></div>""", "Everything, up front")}
-{sec(f"""<div class="secret glass big">{ic('lock-keyhole')}<div><b>The traffic source: ClickBaitPays</b><p>Got a link? Get it seen. MTG advertises his own Bitcoin Wealth website on ClickBaitPays, where members are paid in USDT to view ads, so they really look. It is an income stream of its own too. No guarantee those visitors join. Learn all about it, step by step, at <a class="inl" href="{CBP_SITE}" target="_blank" rel="noopener">clickbaitpaysus.com</a>.</p></div></div>""")}'''
+</div></div>""", "Everything, up front")}'''
 
 
 # ======================================================================= TOOLS
@@ -704,7 +703,6 @@ def order_page(here=''):
  <p class="fine">This opens WhatsApp with your details filled in. Nothing is stored on this website. After sending, share your profile photo in the same chat.</p></div>
  <div class="sent glass" data-sent hidden>{ic('circle-check')}<div><b>Almost done.</b><p>Press send in WhatsApp. MTG will reply on {WA_NUM}. Didn't open? <a class="inl" href="{esc(WA_MTG)}" target="_blank" rel="noopener">Open WhatsApp</a>.</p></div></div>
 </form>
-<div class="secret glass">{ic('lock-keyhole')}<div><b>The traffic source: ClickBaitPays</b><p>Got a link? Get it seen. MTG advertises his own Bitcoin Wealth website on ClickBaitPays, and it is an income stream of its own too. No guarantee its visitors join. Learn all about it at <a class="inl" href="{CBP_SITE}" target="_blank" rel="noopener">clickbaitpaysus.com</a>.</p></div></div>
 </div></section>
 </main>
 <footer class="lfoot"><div class="wrap"><p class="disc">{DISCLAIMER}</p>

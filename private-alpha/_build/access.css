@@ -1,6 +1,6 @@
 /* the sign-up page: one card, three boxes, one button */
 body{padding-bottom:0}
-.hero{min-height:calc(100svh - var(--hdr))}
+.hero{min-height:calc(100svh - var(--hdr) - 4rem)}
 .top .who{cursor:default}
 h1 .h{font-size:clamp(2.4rem,12.6vw,3.7rem)}h1 .hb{font-size:clamp(1.22rem,5.6vw,1.8rem);margin-top:8px}
 .hero p.lead{margin-bottom:16px;font-size:1.06rem;line-height:1.5}
@@ -20,9 +20,9 @@ h1 .h{font-size:clamp(2.4rem,12.6vw,3.7rem)}h1 .hb{font-size:clamp(1.22rem,5.6vw
 .er button{display:inline;text-decoration:underline;font-weight:680;color:var(--teal);min-height:32px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .send{width:100%;border:0;margin-top:14px;cursor:pointer;font-family:inherit}.send[disabled]{filter:grayscale(.3) brightness(.86);cursor:default}
-.ag{margin-top:14px;font-size:.94rem;line-height:1.5;color:#c5cdd6}.ag+.ag{margin-top:9px}.ag b{color:var(--ink);font-weight:620}
-.dt{margin-top:14px;border-top:1px solid var(--line)}
-.dt summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;cursor:pointer;list-style:none;font-size:.96rem;font-weight:620}
+/* one short line and an arrow each; the rest opens with a tap */
+.dts{margin:8px 0 -16px}.dt+.dt{border-top:1px solid var(--line)}.dt .el{font-style:normal}.dt[open] .el{visibility:hidden}.dt b{color:var(--ink);font-weight:620}
+.dt summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;cursor:pointer;list-style:none;font-size:clamp(.78rem,3.75vw,.92rem);line-height:1.35;font-weight:560;color:#d5dbe2}
 .dt summary::-webkit-details-marker{display:none}.dt summary:after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:translateY(-3px) rotate(45deg);transition:transform .25s}
 .dt[open] summary:after{transform:translateY(2px) rotate(225deg)}.dt p{font-size:.94rem;line-height:1.55;color:#c5cdd6;padding-bottom:10px}.dt a{color:var(--teal)}
 .done{display:grid;justify-items:center;text-align:center;padding:12px 0;outline:0}
@@ -37,4 +37,5 @@ h1 .h{font-size:clamp(2.4rem,12.6vw,3.7rem)}h1 .hb{font-size:clamp(1.22rem,5.6vw
 @media(max-height:700px) and (max-width:600px){.hero{padding:10px 0}.hero .sec{padding-block:16px 20px}h1{margin:9px 0 8px}h1 .h{font-size:clamp(2.1rem,11vw,2.6rem)}.hero p.lead{margin-bottom:12px;font-size:1rem;line-height:1.42}.f{margin-bottom:8px}.send{margin-top:10px;min-height:54px}.pill{padding:4px 12px;font-size:.84rem}}
 @media(max-height:600px) and (max-width:600px){.pill{display:none}h1{margin-top:0}h1 .h{font-size:2.05rem}h1 .hb{font-size:1.1rem;margin-top:5px}.bx{min-height:3.4rem}.bx input{height:3.2rem;padding-top:1.25rem}.bx label{top:.38rem}.cc{padding-bottom:.38rem}}
 @media(max-height:700px) and (min-width:760px){.hero{padding:12px 0}.hero .sec{padding-block:20px}h1{margin:8px 0}}
-footer p{text-wrap:pretty}
+footer{margin-top:0;padding:4px 20px max(6px,env(safe-area-inset-bottom));border-radius:0;text-align:left}footer .dt summary{min-height:44px;font-size:.8rem;font-weight:500;color:#b4bdc7}footer .dt summary:after{width:8px;height:8px}
+footer .dt p{font-size:.84rem;line-height:1.5;text-wrap:pretty}footer p+p{margin-top:0}

@@ -22,6 +22,8 @@ LEAD = "It's a new wealth app that isn't open to the public yet. Leave your deta
 TITLE = 'Beta Testers Wanted: Private Alpha, With MTG'
 DESC = "Private Alpha is a new wealth app that isn't open to the public yet. Leave your details, and MTG shows you how to get on the list, free."
 AGREE = f"By tapping {BTN}, you agree that I may email you about Private Alpha, and message you about it on WhatsApp. You can unsubscribe at any time."
+AGREE_S = "You agree to my emails and WhatsApp..."                 # what stays in sight under the button: they must see that they agree, before they tap
+FOOT_S = "MTG's own page, not the official website..."
 OWN = "<b>This is my own list.</b> You join the tester list on the next page, free. Joining it doesn't guarantee an invitation."
 WA = B.WA.split('?')[0] + '?text=' + B.quote('Hi MTG 👋 Please take me off your Private Alpha list.')
 KEEP = ['I keep your name, email address and number in my own private Google Sheet, with the date and the link that brought you here. I use them for one thing: to tell you about Private Alpha.',
@@ -36,6 +38,18 @@ def prenet(name, src):
     if src.endswith('.py'):
         return next(ast.literal_eval(n.value) for n in ast.parse(s).body if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') == name)
     return dict(re.findall(r"'([A-Z][A-Za-z]+/[A-Za-z_/]+)': '([A-Z]{2})'", s))
+
+
+def fold(line, ps):
+    """one short line and an arrow; the rest opens with a tap (MTG, 31 Dec 2026: "as minimal as possible, so that it doesn't take them time to read")"""
+    s = line[:-3] + '<i class="el">...</i>' if line.endswith('...') else line
+    return f'<details class="dt"><summary><span>{s}</span></summary>{"".join(f"<p>{x}</p>" for x in ps)}</details>'
+
+
+def foot():
+    """the main page's own notes, word for word, folded under one tiny line"""
+    ps = re.findall(r'<p>(.*?)</p>', B.FOOT, re.S); assert len(ps) == 3
+    return f'<footer>{fold(FOOT_S, ps)}</footer>'
 
 
 def field(i, label, attrs, box=''):
@@ -90,9 +104,10 @@ def page(preview):
 <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
 <div class="f"><button class="btn send" type="submit" id="f-send">{BTN}{B.ic("arrow")}</button><i id="f-send-e" hidden></i><p class="er" id="e-send-e" role="alert"></p></div>
 </form>
-<p class="ag">{AGREE}</p>
-<p class="ag">{OWN}</p>
-<details class="dt"><summary>What Happens With Your Details?</summary>{"".join(f"<p>{x}</p>" for x in KEEP)}</details>
+<div class="dts">
+{fold(AGREE_S, [AGREE, OWN])}
+{fold("What Happens With Your Details?", KEEP)}
+</div>
 </div>
 <div class="done" id="done" tabindex="-1" hidden>
 <svg class="ok" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38"/><path d="M26 43l11 11 21-23"/></svg>
@@ -103,7 +118,7 @@ def page(preview):
 </div>
 </div></section>
 </main>
-{B.FOOT}
+{foot()}
 <script>window.PA={json.dumps(cfg, ensure_ascii=False, separators=(",", ":"))};</script>
 <script>{rd("access.js")}</script>
 </body>

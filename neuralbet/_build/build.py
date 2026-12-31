@@ -12,7 +12,7 @@ import math, hashlib, html, json, os, re, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 import neural as N, dash as D, talk as TK, topics as T
 REPO = os.path.dirname(OUT)
-SITE, BASE, ASOF, ISO, UPD = 'https://mtgtribe.com', '/neuralbet/', '26 December 2026', '2026-12-30', '30 December 2026'   # ASOF: the facts were checked; UPD, ISO: the pages last changed
+SITE, BASE, ASOF, ISO, UPD = 'https://mtgtribe.com', '/neuralbet/', '26 December 2026', '2026-12-31', '31 December 2026'   # ASOF: the facts were checked; UPD, ISO: the pages last changed
 W = json.load(open(HERE + '/watch.json'))
 esc = html.escape
 fee = lambda r, p: r * p * (1 - p)
@@ -204,8 +204,8 @@ VOBJ = [vobj(N.VID, 'app', '#video', N.MOMENTS, {'@type': 'Organization', 'name'
 VTUT = [vobj(N.TUT, 'io', '#video', N.TUTM, {'@type': 'Person', 'name': 'MTG', 'url': SITE + '/'})]
 
 segs = lambda i: ''.join('<i class="' + ('on' if j < i else 'now' if j == i else '') + '"></i>' for j in range(len(STOPS)))
-FILMED = {'what': 'what-is-neural-bet', 'how': 'how-neural-bet-works', 'team': 'who-is-behind-neural-bet', 'app': 'how-the-neural-bet-app-works', 'track': 'neural-bet-daily-tracking', 'money': 'where-your-money-goes-in-neural-bet'}                                               # pages with a film of their own (MTG, 27 Dec 2026; src/film.js, tools/neuralbet-film/README.md); one page at a time, in page order. EXTRA: the buttons at the end of a film, each one an extra answer (when it starts, its name)
-EXTRA = {'what': {'y': (82.93, 'If Bitcoin Rises'), 'n': (96.85, 'If Bitcoin Falls')}, 'how': {'one': (67.03, 'If One Sells Out'), 'day': (76.9, 'How Many A Day?')}, 'team': {'co': (59.5, 'Which Companies?')}, 'app': {'log': (57.55, 'How Do I Log In?')}, 'track': {'pct': (62.03, 'Why Above 97%?')}, 'money': {'watch': (68.12, 'Unsecured Loan?')}}
+FILMED = {'what': 'what-is-neural-bet', 'how': 'how-neural-bet-works', 'team': 'who-is-behind-neural-bet', 'app': 'how-the-neural-bet-app-works', 'track': 'neural-bet-daily-tracking', 'money': 'where-your-money-goes-in-neural-bet', 'io': 'how-neural-bet-deposits-and-withdrawals-work'}                                               # pages with a film of their own (MTG, 27 Dec 2026; src/film.js, tools/neuralbet-film/README.md); one page at a time, in page order. EXTRA: the buttons at the end of a film, each one an extra answer (when it starts, its name)
+EXTRA = {'what': {'y': (82.93, 'If Bitcoin Rises'), 'n': (96.85, 'If Bitcoin Falls')}, 'how': {'one': (67.03, 'If One Sells Out'), 'day': (76.9, 'How Many A Day?')}, 'team': {'co': (59.5, 'Which Companies?')}, 'app': {'log': (57.55, 'How Do I Log In?')}, 'track': {'pct': (62.03, 'Why Above 97%?')}, 'money': {'watch': (68.12, 'Unsecured Loan?')}, 'io': {'net': (73.73, 'Which Network?')}}
 SCN = open(SRCD + 'stage.js', encoding='utf-8').read(); GROUP = {k: t for t, ks in N.GROUPS for k in ks}; PARTS_IN = {}
 for k in T.TOPIC:                                                                    # a scene and its steps: the same number, or the build stops
     if k in FILMED: continue

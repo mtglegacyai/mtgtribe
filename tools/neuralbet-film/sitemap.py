@@ -2,7 +2,7 @@
 """python3 tools/neuralbet-film/sitemap.py : writes each filmed page's video into sitemap-home.xml (after encode.py and build.py; safe to run again)"""
 import html, json, os, re
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); M = 'https://media.mtgtribe.com/neuralbet/media/'; e = html.escape
-PAGES = {'what': ('what-is-neural-bet', 'what-is-neural-bet'), 'how': ('how-it-works', 'how-neural-bet-works'), 'team': ('founders', 'who-is-behind-neural-bet'), 'app': ('the-app', 'how-the-neural-bet-app-works'), 'track': ('daily-tracking', 'neural-bet-daily-tracking'), 'money': ('where-your-money-goes', 'where-your-money-goes-in-neural-bet')}     # page: its address, the name of its film
+PAGES = {'what': ('what-is-neural-bet', 'what-is-neural-bet'), 'how': ('how-it-works', 'how-neural-bet-works'), 'team': ('founders', 'who-is-behind-neural-bet'), 'app': ('the-app', 'how-the-neural-bet-app-works'), 'track': ('daily-tracking', 'neural-bet-daily-tracking'), 'money': ('where-your-money-goes', 'where-your-money-goes-in-neural-bet'), 'io': ('deposits-and-withdrawals', 'how-neural-bet-deposits-and-withdrawals-work')}     # page: its address, the name of its film
 p = R + '/sitemap-home.xml'; s = open(p, encoding='utf-8').read()
 for k, (slug, name) in PAGES.items():
     J = json.load(open(f'{R}/neuralbet/_build/voice/{k}.json')); F = json.load(open(f'{R}/neuralbet/_build/voice/{k}.film.json'))

@@ -10,7 +10,8 @@ PAGE = {'what': ('what-is-neural-bet-explained', 'what-is-neural-bet.mp3', [82.9
         'team': ('who-is-behind-neural-bet-explained', 'who-is-behind-neural-bet.mp3', [59.5]),
         'app': ('how-the-neural-bet-app-works-explained', 'how-the-neural-bet-app-works.mp3', [57.55]),
         'track': ('neural-bet-daily-tracking-explained', 'neural-bet-daily-tracking.mp3', [62.0333]),
-        'money': ('where-your-money-goes-in-neural-bet-explained', 'where-your-money-goes-in-neural-bet.mp3', [68.1333])}
+        'money': ('where-your-money-goes-in-neural-bet-explained', 'where-your-money-goes-in-neural-bet.mp3', [68.1333]),
+        'io': ('how-neural-bet-deposits-and-withdrawals-work-explained', 'how-neural-bet-deposits-and-withdrawals-work.mp3', [73.7333])}
 # the take in a film's file name: a new cut of a published film gets the next number, never the old name, or the live page would play it before MTG's OK (the storage is shared by the live website and the preview)
 TAKE = {'what': '-2', 'how': '-2'}
 page, F = sys.argv[1:3]; ONLY = sys.argv[3:]; name, voice, cuts = PAGE[page]; NT = name + TAKE.get(page, ''); M = NB + '/media/'; IMG = NB + '/img/'; os.makedirs(M, exist_ok=True)

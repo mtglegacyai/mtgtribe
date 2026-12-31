@@ -32,6 +32,10 @@ what arrives rolls straight across; grey, the bridge stands up and the coins wai
 ferry, steered by the robot: you ask, the board with the terms of your loan says when, and it brings the coins home. Then what being paid back rests on: one pillar, the company, and next to it only the outline of where collateral would stand. No amount of money is shown, so
 nothing can look like a result; the extra answer (a neighbour, $100, a watch) is marked EXAMPLE. Its square thumbnail is drawn for itself (`money:SQF`, `money/sq.webp`).
 
+Page 7, Deposits And Withdrawals (`io/film.js`, 1:13 and one extra answer): a cable car at night with three stations on snowy peaks: your exchange, your Neural Wallet, the company. The five ropes are the five networks, and choosing one in the app leaves only that rope lit. The
+cabin carries your coins, its destination sign is your address, and the long board on its roof is the hash (marked EXAMPLE), the same one that the explorer shows. A withdrawal is a cabin that comes down to you. How long: a station clock with a green slice of minutes, 48 marks round
+its edge, and the page with your terms, which sets the hands. Paid by card: a wall of 30 days that opens the barrier. Extra answer: the five ropes side by side with the coins each one carries, then USDT and BEP20 at both ends. On a phone the same world is stacked upwards.
+
 
 ## Every film ends properly (MTG, 28 Dec 2026)
 
@@ -67,6 +71,7 @@ Listen to the last ten seconds alone before showing it: does it sound finished w
 | `app/film.js` | page 4: the telephone (`giant`), its three cards (`open1`, `fund`, `follow`), what is not in use waits under the water (`sunk`), names over the cards (`names`) and inside them (`here`), the login in its extra answer (`answer`) |
 | `daily/film.js` | page 5: the sample day in cents (`DAY`, everything reads it), the calendar (`cal`), the staircase (`steps`, `walkAt` = where you are on it), the line taken apart (`parts`), the list (`listB`), the tubes (`count`), the wall and the dial (`scale`), the pair of scales in its extra answer (`answer`) |
 | `money/film.js` | page 6: the switch and the bridge that follows it (`sw`, `br`, `gate`, `bridge`), the wallet (`wallet`), when each coin arrives, crosses and comes home (`DROPS`, `WAITS`, `CROSS`, `BACKS`), the papers (`papers`), the ring (`ring`), the company (`firm`), the ferry and its board (`ferry`, `board`), what the loan rests on (`rests`), the page with the terms (`terms`), the neighbour and the watch (`answer`) |
+| `io/film.js` | page 7: the peaks (`peak`), the three stations, the gates and their ropes (`gantry`, `ropes`), where each cabin is (`cabA`, `cabQ`), the address and the hash on it (`tagAt`), the explorer, the note that asks (`ask`), the clock (`clock`), the 30 days, the robot's places (`BP`), the five networks (`answer`) |
 | `render.js` | pictures: `node render.js what wide .4 test 8.6,33.4 OUT` for a look, `range` for the film |
 | `farm.sh` | every picture of the film: `bash farm.sh what 111 $W` (about 2 hours) |
 | `encode.py` | pictures and her voice become the films, the covers and `neuralbet/_build/voice/what.film.json` |

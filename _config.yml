@@ -25,3 +25,4 @@ exclude:
   - cntn/media
   - parity/media
   - neuralbet/media
+  - private-alpha/media

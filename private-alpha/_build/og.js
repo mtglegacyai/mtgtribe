@@ -1,4 +1,4 @@
-// the picture people see when the link is shared: node private-alpha/_build/og.js -> img/og.jpg (1200 x 630)
+// the picture people see when the link is shared: node private-alpha/_build/og.js -> img/og.jpg, and img/og-access.jpg for the sign-up page (1200 x 630)
 const {chromium}=require('playwright'),fs=require('fs'),R=__dirname+'/../',b=f=>fs.readFileSync(R+f).toString('base64');
 (async()=>{const br=await chromium.launch(),p=await br.newPage({viewport:{width:1200,height:630}});
 await p.setContent(`<style>@font-face{font-family:I;src:url(data:font/woff2;base64,${b('fonts/instrument-sans-latin.woff2')});font-weight:400 700}*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;font-family:I,"Noto Color Emoji";color:#f3f6f9;background:#07090c;overflow:hidden;position:relative}
@@ -11,4 +11,6 @@ p{font-size:35px;line-height:1.3;color:#d5dce3;max-width:900px}
 .me{position:absolute;left:34px;top:30px;display:flex;align-items:center;gap:14px;font-size:27px;font-weight:620}.me img{width:70px;height:70px;border-radius:50%;box-shadow:0 0 0 2px #07090c,0 0 0 5px #e3bd6b}</style>
 <div class=bg></div><div class=sh></div><div class=me><img src="data:image/webp;base64,${b('img/mtg-face-200.webp')}">Invited by MTG 👑</div>
 <div class=c style="padding-top:42px"><div class=tag>Private beta, by invitation</div><h1><i>Beta Testers Wanted.</i></h1><h2>Be One Of The First Inside Private Alpha.</h2><p>Register free. Invitations come by email, in small groups.</p><div class=b><span class=btn>Register Free</span><span class=u>mtgtribe.com/private-alpha</span></div></div>`);
-await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(200);await p.screenshot({path:R+'img/og.jpg',type:'jpeg',quality:86});await br.close();console.log((fs.statSync(R+'img/og.jpg').size/1024|0)+' KB')})()
+await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(200);
+const shot=async f=>{await p.screenshot({path:R+'img/'+f,type:'jpeg',quality:86});console.log(f,(fs.statSync(R+'img/'+f).size/1024|0)+' KB')};await shot('og.jpg');
+await p.evaluate(()=>{const q=s=>document.querySelector(s);q('.c p').textContent="It's free. I'll show you how to get on the list.";q('.btn').textContent='Get Access';q('.u').textContent='mtgtribe.com/private-alpha/access'});await shot('og-access.jpg');await br.close()})()

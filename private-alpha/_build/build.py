@@ -194,6 +194,11 @@ def lst(rows, icon):
 NAV = [('what', 'What', 'what'), ('steps', 'Steps', 'steps'), None, ('team', 'Team', 'team'), ('answers', 'Answers', 'ask')]
 
 
+# the independence and earnings notes: the same words on every page of this guide
+FOOT = """<footer><p>This page belongs to MTG 👑 | Your Digital Architect, an independent beta tester. It isn't Alpha Wave's or Private Alpha's official website. The official website is firstwavealpha.com.</p>
+<p>It's shared for education, and it isn't financial advice. Crypto can go down as well as up. If you register with my link, I may earn from it later.</p><!--draft--><p><a href="https://mtgtribe.com/">mtgtribe.com</a></p></footer>"""
+
+
 def shell(main, vids, nav, title=TITLE, desc=DESC, url=URL, og='img/og.jpg', robots='', ld='', more='', home='#start', skip='#what'):
     css = open(os.path.join(HERE, 'style.css'), encoding='utf-8').read()
     pcss = open(os.path.join(REPO, 'assets/tribe/mtg-player.css'), encoding='utf-8').read()
@@ -226,8 +231,7 @@ def shell(main, vids, nav, title=TITLE, desc=DESC, url=URL, og='img/og.jpg', rob
 <main>
 {main}
 </main>
-<footer><p>This page belongs to MTG 👑 | Your Digital Architect, an independent beta tester. It isn't Alpha Wave's or Private Alpha's official website. The official website is firstwavealpha.com.</p>
-<p>It's shared for education, and it isn't financial advice. Crypto can go down as well as up. If you register with my link, I may earn from it later.</p>{draft}<p><a href="https://mtgtribe.com/">mtgtribe.com</a></p></footer>
+{FOOT.replace("<!--draft-->", draft)}
 <nav class="bb" aria-label="Sections"><ul>{nav}</ul></nav>
 <div class="ud off" data-ud><button type="button" aria-label="Up">{ic("up")}</button><button type="button" aria-label="Down">{ic("down")}</button></div>
 <div class="sheet player" id="player" role="dialog" aria-modal="true" aria-label="Video player" hidden><div class="sheet-in"><div class="pl pl-v" id="pl-pop"><div class="pl-dev">{bar("", "")}<div class="pl-scr"></div></div><i class="pl-deck" aria-hidden="true"><i></i></i></div></div></div>

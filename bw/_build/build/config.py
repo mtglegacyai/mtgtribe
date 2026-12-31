@@ -53,9 +53,10 @@ CARD_GUIDE = 'https://bellveraffiliates.com/'
 ORDER = '/bwcopy/'                          # order form for your own Bitcoin Wealth marketing website (prod path)
 AUREUS = 'https://www.aureus.africa/mtglegacy'   # Aureus Alliance: a gold mining company that sells gold mining shares (MTG, 24 Nov 2026); MTG's link
 PRENET = 'https://mtgtribe.com/prenet/what-is-prenet/'   # PRENET: MTG's guide What Is PRENET? (MTG, 4 Dec 2026: the menu item links here)
+ALPHA = 'https://mtgtribe.com/private-alpha/access/'   # Private Alpha: MTG's #1 stream since 31 Dec 2026 (his sign-up page)
 PARITY = 'https://mtgtribe.com/parity/'             # Parity Arbitrage: MTG's #2 stream since 15 Dec 2026, right below PRENET
 # menu items that lead to MTG's other sites (MTG, 22 Nov 2026: "After Crypto Card, add: JetUp ... then ClickBaitPays")
-MENU_EXT = {'card': CARD_GUIDE, 'aureus': AUREUS, 'prenet': PRENET}
+MENU_EXT = {'card': CARD_GUIDE, 'aureus': AUREUS, 'prenet': PRENET, 'alpha': ALPHA, 'parity': PARITY}
 MENU_REF = {'aureus'}   # menu items that are MTG's referral links straight to the program: rel="sponsored"
 
 # on-chain facts (read from BNB Smart Chain on 14 Nov 2026; see mtg-studio ONCHAIN-CHECK-2026-11-14.md)
@@ -250,6 +251,8 @@ NAV = [
     # PRENET; Bitcoin Wealth is this guide itself). 10 Dec 2026: PRENET is #1, first, with one animated trophy (TOPMOJI in core.py).
     # 31 Dec 2026: ClickBaitPays, MoveMint and JetUP removed from every list (MTG).
     # 15 Dec 2026: Parity Arbitrage is #2, right below PRENET; Bitcoin Wealth is no longer in MTG's stream lists elsewhere (it keeps this guide).
+    # 31 Dec 2026, later the same day: Private Alpha is #1, with the trophy, above PRENET (MTG)
+    ('alpha', ALPHA, 'Private Alpha', 'Become a Beta Tester', 'rocket', 'More From MTG 👑'),
     ('prenet', PRENET, 'PRENET', 'Join free, get in early', 'sparkles', 'More From MTG 👑'),
     ('parity', PARITY, 'Parity Arbitrage', 'AI arbitrage, by invitation', 'scan-search', 'More From MTG 👑'),   # MTG, 15 Dec 2026: #2
     ('card', 'dashboard/crypto-card/', 'Bellver Cards', 'Spend your crypto', 'credit-card', 'More From MTG 👑'),

@@ -1,7 +1,23 @@
 {
- "_about": "MTG's income streams, in his order (MTG, 10 Dec 2026: PRENET first, with an animated 🏆; 15 Dec 2026: Parity Arbitrage added as #2 and Bitcoin Wealth dropped from every list, its guide stays on bitcoinwealthpays.com. 31 Dec 2026: ClickBaitPays, MoveMint and JetUp · TAG Markets removed from every list; their guides stay online, unlinked. So: PRENET, Parity Arbitrage, Bellver Cards, Aureus Alliance). The single source of truth for every stream list on mtgtribe.com and musathegiant.com. musathegiant.com reads this file automatically (its sync job, .github/sync/sync.py in mtglegacyai/musathegiant, runs every hour). When a stream is added, removed, renamed or moved, change it here in the same pull request as the mtgtribe.com pages.",
+ "_about": "MTG's income streams, in his order (MTG, 10 Dec 2026: PRENET first, with an animated 🏆; 15 Dec 2026: Parity Arbitrage added as #2 and Bitcoin Wealth dropped from every list, its guide stays on bitcoinwealthpays.com. 31 Dec 2026: ClickBaitPays, MoveMint and JetUp · TAG Markets removed from every list; their guides stay online, unlinked. Later the same day Private Alpha became #1 and took the trophy. So: Private Alpha, PRENET, Parity Arbitrage, Bellver Cards, Aureus Alliance). The single source of truth for every stream list on mtgtribe.com and musathegiant.com. musathegiant.com reads this file automatically (its sync job, .github/sync/sync.py in mtglegacyai/musathegiant, runs every hour). When a stream is added, removed, renamed or moved, change it here in the same pull request as the mtgtribe.com pages.",
  "updated": "2026-12-31",
  "streams": [
+  {
+   "id": "private-alpha",
+   "name": "Private Alpha",
+   "short": "Become a Beta Tester",
+   "tag": "Become a Beta Tester",
+   "blurb": "Private Alpha is a new wealth app that isn't open to the public yet. Leave your details, and I'll show you how to get on the list, free, step by step. Tester invitations come by email, in small groups. Registering doesn't guarantee an invitation.",
+   "facts": [
+    "Free to register",
+    "Invitations come by email",
+    "Not open to the public yet"
+   ],
+   "url": "https://mtgtribe.com/private-alpha/access/",
+   "cta": "Become a Beta Tester",
+   "badge": "Top",
+   "emoji": "🏆"
+  },
   {
    "id": "prenet",
    "name": "PRENET",
@@ -15,8 +31,7 @@
    ],
    "url": "https://mtgtribe.com/prenet/what-is-prenet/",
    "cta": "Join PRENET free with MTG",
-   "badge": "Top",
-   "emoji": "🏆"
+   "badge": "Free to join"
   },
   {
    "id": "parity",

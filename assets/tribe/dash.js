@@ -136,7 +136,7 @@ var LEVELS=[
     ['Join the MTG TRIBE WhatsApp group','/group/','Join'],
     ['Follow @mtgtribe on YouTube and @musathegiant on TikTok','https://www.youtube.com/@mtgtribe','Open YouTube']]},
   {name:'Learn the streams',rank:'Action Taker',m:[
-    ['Read the stream #3 guide: the Bellver Card','https://bellveraffiliates.com/learn/','Open the guide'],
+    ['Read the stream #4 guide: the Bellver Card','https://bellveraffiliates.com/learn/','Open the guide'],
     ['Watch the Parity Arbitrage explainer (about 2 minutes)','/parity/','Open it'],
     ['Read the disclaimer: education, referral links and risk, in plain words','/disclaimer/','Read it']]},
   {name:'Own your keys',rank:'Builder',m:[

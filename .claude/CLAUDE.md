@@ -31,7 +31,7 @@ social posting pack, exclude TikTok. Do this from today going forward"). Slogan,
 
 ...come back and **remake the MTG TRIBE invite video** (both the 16:9 and the 9:16 version, see
 `tools/invite-horizontal/`) so it mentions **every income stream MTG has at that point**, not only the ALTRUVA
-guide it mentions today. Follow the dashboard order (MTG, 31 Dec 2026): 1 PRENET, 2 Parity Arbitrage, 3 Bellver Cards, 4 Aureus Alliance.
+guide it mentions today. Follow the dashboard order (MTG, 31 Dec 2026): 1 Private Alpha, 2 PRENET, 3 Parity Arbitrage, 4 Bellver Cards, 5 Aureus Alliance.
 ALTRUVA, Bitcoin Wealth, ClickBaitPays, MoveMint and JetUP are no longer in his lists: leave them out.
 
 MTG wants this video upgraded every time his income streams change, so it always reflects all of them.
@@ -43,7 +43,13 @@ publish without approval.
 
 ## MTG's income streams, in his order (MTG, 27 Nov 2026; MoveMint added 28 Nov 2026; PRENET moved to #1 on 10 Dec 2026)
 
-**31 Dec 2026, the order today (it replaces every list below): 1 PRENET 🏆, 2 Parity Arbitrage, 3 Bellver Cards, 4 Aureus Alliance.** MTG: "remove
+**31 Dec 2026, evening, the order today (it replaces every list below): 1 Private Alpha 🏆, 2 PRENET, 3 Parity Arbitrage, 4 Bellver Cards, 5 Aureus Alliance.** MTG: "https://mtgtribe.com/private-alpha/access -
+list this as the top/number 1/first income stream across all my websites, PRENET becomes number 2, etc, and publish", "Tagline: Become a Beta Tester". Every Private Alpha link and button in a list opens his sign-up page /private-alpha/access/
+(the dashboards' menu items jump to its card). The trophy moved from PRENET to it (one animated emoji only). Its words in every list: free to register, invitations by email in small groups, "Registering doesn't guarantee an invitation."; never an
+income or return line. Where it lives: the same places as in the notes below, plus its tile (`python3 tools/parity/covers.py tile_alpha`) and logo `assets/tribe/private-alpha-logo-640.webp`. With an odd number of streams #1 is a wide card on /cbp and on
+musathegiant.com's home page. Client copies carry no MTG streams. The lists of programs people promote on /cbp are examples, not his ranking: left as they were.
+
+**31 Dec 2026, earlier the same day: 1 PRENET 🏆, 2 Parity Arbitrage, 3 Bellver Cards, 4 Aureus Alliance.** MTG: "remove
 clickbait pays as income stream from all the links and from all the website navigation bars ... Just leave it as a standalone ... website, but remove
 it everywhere else ... Do the same thing for" MoveMint, and JetUP and TAG Markets. **Never list, link or advertise ClickBaitPays, MoveMint, or JetUP and
 TAG Markets on any of his websites again** (menus, footers, cards, videos lists, llms.txt, sitemaps, Bellver pages), also where an older note here says to.
@@ -749,7 +755,7 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
 - **Parity Club Support on this page (28 Dec 2026, their written reply to MTG):** mtgtribe.com/parity "is great and very professional as it is"; no domain with "Parity" in its name
   (so never parityaffiliates.com or similar, for him or for client copies: /parity on his own site is what they like). Their condition: the link is shared directly with people he knows and
   trusts, not posted publicly. What that means for the page's own address on socials and in ads is MTG's to clear up with them: ask him for their answer before preparing new public Parity posts or ads.
-- **MTG's #2 income stream since 15 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
+- **MTG's #3 income stream since 31 Dec 2026** (see the stream order above); this page itself still keeps no stream links.
 - **Search and AI search (MTG, 15 Dec 2026: "optimised for search engines discovery plus AI search results ... Don't change anything on the front
   end")**: head tags and structured data only (description, `KEYWORDS`, hreflang, WebPage about/mentions/abstract/speakable, Parity as an Organization,
   a HowTo for the 3 steps, both videos with transcripts and tags, video tags in the sitemap), the llms.txt entry, and an IndexNow ping (key file
@@ -999,7 +1005,7 @@ for ads, plus a short tutorial. **Live since 30 Dec 2026** (MTG: "Publish it", a
   European Union, United States), no company that can be linked to it, no warning about it. Never write that it is licensed, registered or legal, and never point to Alpha Wave Global, LP (another firm).
   When they give a company name and number, check those. Any other internet search about this project: ask MTG first (his words: "for now, don't search the internet").
 - Still open, his to do: written permission for the people's clips and the app's screens, his own withdrawal test, the company's name and licence. If anyone asks for a clip to come off: take the person out
-  of `people.py`, rebuild, and delete the MP4 from the bucket `mtgtribe-media`. It is not in his income stream order until he says so. No paid ads before he has their answers.
+  of `people.py`, rebuild, and delete the MP4 from the bucket `mtgtribe-media`. It is his #1 income stream since 31 Dec 2026. No paid ads before he has their answers.
 - **"What Is Private Alpha?" is a short film (MTG, 30 Dec 2026: "would be much better when explained through a short video. Use my voice, but not my intro and outro, no music background, just
   a clean, short, professional explainer video"; private preview first, then "Yes": live since 31 Dec 2026):** 0:56, 16:9, his V3 voice (one request), no greeting, signature, music or sound effects; our own 3D pictures (a bus for "their team drives", the
   airport money exchange for market making, the waiting list and the door). It took the place of the three picture cards in section `#what`; its words sit folded under it ("Prefer To Read It?",
@@ -1022,7 +1028,7 @@ for ads, plus a short tutorial. **Live since 30 Dec 2026** (MTG: "Publish it", a
   the first screen, and right under it "Registering doesn't guarantee an invitation." (`H1`, `H1B`, `LEAD`, `NOPROMISE` in build.py; the sharing picture says the same: `_build/og.js`).
 - **The sign-up page, mtgtribe.com/private-alpha/access/ (MTG, 31 Dec 2026; private preview first, then "Put it live": live since 31 Dec 2026):** name, email address, cell phone number, one button ("Get Access"), then the main page. `_build/access.py`
   (with access.css, access.js); `access.py <dir>` writes the preview (it saves nothing). **Connected to his own Google Form "Private Alpha Leads" and its private Sheet since 31 Dec 2026** (`FORM`; one made-up test arrived
-  in the Sheet). Its question numbers are the same as the PRENET form's, only the address differs: the build stops if it is ever the PRENET one. `access.py` without a folder writes the live page; run it after every change to build.py's heading, foot notes or style.css. Nothing on the main page links to it (he shares its address himself). Set up like the PRENET sign-up, but its own form
+  in the Sheet). Its question numbers are the same as the PRENET form's, only the address differs: the build stops if it is ever the PRENET one. `access.py` without a folder writes the live page; run it after every change to build.py's heading, foot notes or style.css. Nothing on the Private Alpha main page links to it; every income stream list does since 31 Dec 2026. Set up like the PRENET sign-up, but its own form
   and its own Sheet: never touch the PRENET list or its emails for it. It says what people agree to (email and WhatsApp, unsubscribe at any time), that it is his own list and not the tester list, and what happens with
   their details. It only says thank you when the details went out. noindex.
   **As little to read as possible (MTG, the same day: "as minimal as possible, so that it doesn't take them time to read"):** under the button only short lines with a down arrow (`fold()`): what they agree to, their

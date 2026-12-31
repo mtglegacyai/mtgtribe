@@ -235,6 +235,16 @@ def tile():
     for d in (os.path.join(REPO, 'cbp', 'assets', 's'), os.path.join(REPO, 'tools', 'cbp', 'brand', 'streams')):
         p = os.path.join(d, 'parity-tile.webp'); im.save(p, 'WEBP', quality=88, method=6); print(p, os.path.getsize(p) // 1024, 'KB')
 
+# Private Alpha's tile, MTG's #1 stream since 31 Dec 2026, in the same gold style: python3 tools/parity/covers.py tile_alpha
+ALPHA = TILE.replace('MARK</span>', '<img src="LOGO" style="width:100%;display:block"></span>').replace('width:150px;height:150px;', 'width:300px;').replace('top:64px', 'top:84px').replace(
+    "top:150px;font:400 300px/1 'Anton'", "top:246px;white-space:nowrap;font:400 194px/1.1 'Anton'").replace('>PARITY</div>', '>PRIVATE ALPHA</div>').replace('AI arbitrage, by invitation', 'Become a Beta Tester')
+ALPHA = ALPHA.replace('LOGO', 'file://' + os.path.join(REPO, 'tools', 'cbp', 'brand', 'streams', 'private-alpha-mark.png'))
+
+def tile_alpha():
+    im = shoot('<style>@font-face{font-family:Anton;src:url(' + ANTON + ')}</style>' + ALPHA, 1280, 764, 1).resize((640, 382), Image.LANCZOS)
+    for d in (os.path.join(REPO, 'cbp', 'assets', 's'), os.path.join(REPO, 'tools', 'cbp', 'brand', 'streams')):
+        p = os.path.join(d, 'private-alpha-tile.webp'); im.save(p, 'WEBP', quality=88, method=6); print(p, os.path.getsize(p) // 1024, 'KB')
+
 # ---- the video pages (mtgtribe.com/parity/videos/<slug>/, MTG, 19 Dec 2026: "name all the videos accordingly ... so that ... search engine can
 # rank them"): a 16:9 laptop cover for each vertical video (the middle clear for the play button, standing rule 16 Nov 2026) and a 1200x630
 # social preview for every video page and the videos hub. The words and slugs come from parity/_build/watch.py (ART).

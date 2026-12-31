@@ -166,16 +166,20 @@ STREAMS = [
 # MTG's own income streams, in his order (MTG, 27 Nov 2026: "BELLVER CARDS (cards is plural because they offer different cards),
 # CLICKBAITPAYS, PRENET, BITCOIN WEALTH, JETUP - TAG MARKETS, AUREUS ALLIANCE"; 28 Nov 2026: MoveMint goes right below PRENET), never ALTRUVA. Name, accent, picture, line, three
 # facts, button, link, and its menu line and icon: the My Income Streams page, the band on other pages and the menu all read this list.
-# 31 Dec 2026: MoveMint and JetUP removed (MTG), so: PRENET, Parity Arbitrage, BellverCards, Aureus Alliance.
+# 31 Dec 2026: MoveMint and JetUP removed, then Private Alpha added as #1 (MTG), so: Private Alpha, PRENET, Parity Arbitrage, BellverCards, Aureus Alliance.
 # They are what a member can promote here: ClickBaitPays itself cannot be (everyone watching the ads is already in).
 # ref=True: the button carries MTG's referral link straight to the program (rel="sponsored").
 AUREUS = 'https://www.aureus.africa/mtglegacy'     # Aureus Alliance Holdings (Aureus Africa): gold mining shares; MTG's link
 PRENET = HUB + '/prenet/what-is-prenet/'         # PRENET: MTG's guide What Is PRENET? (MTG, 4 Dec 2026: the menu item links here on every site)
 MY_STREAMS = [
+    dict(key='alpha', name='Private Alpha', tag='Become a Beta Tester', img='private-alpha-tile.webp', w=640, h=382, accent='gold',
+         line='Private Alpha is a new wealth app that isn\'t open to the public yet. Leave your details, and MTG shows you how to get on the list, free, step by step. Tester invitations come by email, in small groups. Registering doesn\'t guarantee an invitation.',
+         facts=['Free to register', 'Invitations come by email', 'Not open to the public yet'],
+         cta='Become A Beta Tester', url=HUB + '/private-alpha/access/', ext=False, menu='Private Alpha', sub='Become a Beta Tester', icon='users', emoji='🏆'),
     dict(key='prenet', name='PRENET', tag='Join free, be in position before the next big trend', img='prenet-tile.webp', w=640, h=382, accent='gold',
          line='One free sign-up places you in four team structures at once: Matrix, Unilevel, Binary and the Global Line. Build your network now, and new projects, like AI tools from NEX Generation Systems, plug in later when you opt in. Timing counts: the sooner you join, the more people join after you. MTG\'s full guide shows what it is, how it works and how to join free.',
          facts=['Free sign-up, 4 structures', 'Is it legit? The facts', 'Join free with MTG'],
-         cta='Join PRENET Free With MTG', url=PRENET, ext=False, menu='PRENET', sub='Join free, get in early', icon='sparkles', emoji='🏆'),
+         cta='Join PRENET Free With MTG', url=PRENET, ext=False, menu='PRENET', sub='Join free, get in early', icon='sparkles'),
     dict(key='parity', name='Parity Arbitrage', tag='Same event, two prices: Parity finds the gap', img='parity-tile.webp', w=640, h=382, accent='gold',
          line='An AI-powered platform built to spot price gaps between prediction markets like Polymarket and Kalshi, and act before they close. Not crypto trading: no charts, no guessing which way a coin goes. Pre-launch and by invitation, with $1,000 to start for now.',
          facts=['$1,000 to start, for now', 'Not crypto trading', '2:18 explainer video'],
@@ -249,7 +253,7 @@ NAV = [
 ]
 MENU_EXT = [('tribe', GROUP, 'Join The MTG TRIBE', 'WhatsApp community', 'whatsapp', MORE)]   # in the menu, not in the page order
 # MTG's income streams at the top of More From MTG 👑, in his order, each opening its own site (as on Bitcoin Wealth)
-TOPMOJI = '<span class="topmoji" aria-hidden="true">🏆</span>'      # PRENET is MTG's #1 stream (MTG, 10 Dec 2026): one animated trophy
+TOPMOJI = '<span class="topmoji" aria-hidden="true">🏆</span>'      # one animated trophy, on MTG's #1 stream: Private Alpha since 31 Dec 2026
 MENU_STREAMS = [('m-' + st['key'], st['url'], st['menu'] + (TOPMOJI if st.get('emoji') else ''), st['sub'], st['icon'], MORE) for st in MY_STREAMS]
 OLD_PATHS = {'dashboard/income-strategy/': 'plan', 'dashboard/grow-what-you-promote/': 'grow'}      # addresses that moved: a short forwarding page stays behind
 NAVD = {n[0]: n for n in NAV}
@@ -301,8 +305,8 @@ SEO = {
               'Is ClickBaitPays legit or a scam? What it is, where the pay comes from, what MTG sees in his own account, and how to check it yourself with a small start.'),
     'faq': ('ClickBaitPays FAQ: Straight Answers to the Top Questions',
             'ClickBaitPays questions answered: is it free, how members get paid, the activation fee, withdrawals, logging in, Login Ads and referrals. Plus a live Q&A.'),
-    'streams': ('MTG\'s Income Streams: PRENET, Parity Arbitrage and More',
-                'Need something to promote on ClickBaitPays? Pick one of MTG\'s income streams: PRENET, Parity Arbitrage, BellverCards or Aureus Alliance gold mining shares.'),
+    'streams': ('MTG\'s Income Streams: Private Alpha, PRENET and More',
+                'Need something to promote on ClickBaitPays? Pick one of MTG\'s income streams: Private Alpha, PRENET, Parity Arbitrage, BellverCards or Aureus Alliance.'),
     'copy': ('Get This ClickBaitPays Website: Your Link, R1,000 Once-Off',
              f'Own this ClickBaitPays guide with your referral link on every Join button, every video and tutorial, at {COPY_AT}yourname. Pay only if you like it.'),
     'disc': ('Disclaimer and Privacy | ClickBaitPays Guide by MTG',
@@ -1434,7 +1438,7 @@ def p_copy(here):
 def p_disc(here):
     blocks = [
         ('shield', 'An independent guide', f'This is MTG\'s own guide to ClickBaitPays, made to educate. It is not the official ClickBaitPays website (that is <a href="{OFFICIAL}" target="_blank" rel="noopener">clickbaitpays.me</a>) and it is not run by ClickBaitPays. Rules, prices and features can change: the official site always has the final word.'),
-        ('link', 'The Join buttons carry MTG\'s referral link', f'Every Join button opens the official sign-up page with MTG as your sponsor (code <b>{OWNER["code"]}</b>). If you join through it, MTG receives 10% of the ad campaigns you buy, as the platform\'s referral rules describe. Your prices do not change. The links to MTG\'s other income streams (PRENET, Parity Arbitrage, BellverCards and Aureus Alliance) lead to his own guides or carry his referral links too. Invited by someone else? Please use their link instead.'),
+        ('link', 'The Join buttons carry MTG\'s referral link', f'Every Join button opens the official sign-up page with MTG as your sponsor (code <b>{OWNER["code"]}</b>). If you join through it, MTG receives 10% of the ad campaigns you buy, as the platform\'s referral rules describe. Your prices do not change. The links to MTG\'s other income streams (Private Alpha, PRENET, Parity Arbitrage, BellverCards and Aureus Alliance) lead to his own guides or carry his referral links too. Invited by someone else? Please use their link instead.'),
         ('layers', 'About the figures', f'Prices, activation fees, pay per click, clicks a day and campaign totals are the platform\'s own figures, read in the ClickBaitPays back office on {CHECKED}. Campaign totals assume all 12 click days. They describe how the platform pays; they are not a promise of what you will earn.'),
         ('info', 'Advertising, not an investment', 'ClickBaitPays is an advertising platform: you buy advertising for your link and are paid for viewing other members\' ads. Nothing on this site is financial advice. Results depend on the ads you view and on the platform, and nothing is guaranteed. Start with an amount you are comfortable with and only use money you can afford to lose.'),
         ('lock', 'Privacy: what this site stores', 'Nothing personal. There are no accounts, forms that store data, or tracking cookies. The calculator runs in your own browser. Your browser remembers only whether you collapsed the dashboard menu. The videos play from ClickBaitPays\' own storage (media.clickbaitpaysus.com), only when you press play. The copy order form opens WhatsApp with your message; nothing is saved on this site.'),
@@ -1557,7 +1561,7 @@ def copy_assets(dst):
              ('clickbaitpays-logo-disc-256.webp', 'logo-disc-256.webp'), ('clickbaitpays-logo-256.webp', 'logo-256.webp'),
              ('mtg-photo-256.webp', 'mtg-photo.webp'), ('../../../cbp/_build/deck/deck-cover.webp', 'deck-cover.webp'),
              ('../../../cbp/_build/deck/' + DECK['file'], DECK['file']), ('streams/bellver-card.webp', 's/bellver-card.webp'),
-             ('streams/prenet-tile.webp', 's/prenet-tile.webp'), ('streams/aureus-logo.webp', 's/aureus-logo.webp'), ('streams/bitcoin-wealth-logo.webp', 's/bitcoin-wealth-logo.webp')]          # MTG's photo on his story card (MTG, 22 Nov 2026)
+             ('streams/prenet-tile.webp', 's/prenet-tile.webp'), ('streams/private-alpha-tile.webp', 's/private-alpha-tile.webp'), ('streams/aureus-logo.webp', 's/aureus-logo.webp'), ('streams/bitcoin-wealth-logo.webp', 's/bitcoin-wealth-logo.webp')]          # MTG's photo on his story card (MTG, 22 Nov 2026)
     for a, b in pairs:
         shutil.copyfile(os.path.join(BRAND, a), os.path.join(dst, b))
     for f in ('cbp.css', 'cbp.js'):

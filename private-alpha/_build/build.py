@@ -261,7 +261,7 @@ def page():
 <h1><span class="h">{H1}</span> <span class="hb">{H1B}</span></h1>
 <p class="lead">{LEAD}</p>
 {btn()}
-<p class="fine"><b>{NOPROMISE}</b> Opens the official Alpha Wave website. Your invitation from me stays attached.</p>
+<p class="fine"><b>{NOPROMISE}</b> Opens the official Alpha Wave website, with my link attached.</p>
 <ul class="tiles"><li><b>$0</b>to register</li><li><b>Email</b>brings your invitation</li><li><b>$100</b>to take part, if you choose</li></ul>
 </div></section>
 

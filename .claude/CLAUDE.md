@@ -1010,11 +1010,13 @@ for ads, plus a short tutorial. **Live since 30 Dec 2026** (MTG: "Publish it", a
 - **"Hear It From Them" (`#hear`, live since 31 Dec 2026): 11 short clips in three carousels** (MTG: "a nice beautiful carousel so that people can swipe left and right ... make the page look leaner and smaller"):
   `clips.py` has the groups; `deck(..., 'shelf')` draws them (small laptops, the next one peeking in, two at a time on a laptop; the whole card plays in the pop-up). A new clip goes into a group there, never into a
   long list. Minri and Alexia joined the team carousel the same day (he likes that women are shown too: keep that balance). His taste for this page: lean; long text becomes a short film or is folded away.
-- **The full meetings (31 Dec 2026; private preview first, live only on his word):** Meeting 24 in its own section on the page (`#meeting`, after the clips), and under it the button to
+- **The full meetings (private preview first, then "Just put everything live": live since 31 Dec 2026):** Meeting 24 in its own section on the page (`#meeting`, after the clips), and under it the button to
   mtgtribe.com/private-alpha/meetings/ with Meetings 10, 11, 12, 14 and 22 (his order), for "someone who is really interested and really serious". `_build/meetings.py` (words, key moments in seconds of OUR cut) and `meet.js`
   (one laptop for the five, jump to a moment, it keeps the visitor's place in their own browser, a tick when watched); build.py writes both pages. The meetings page is noindex and not in the sitemap: it is reached through the
   button. The recordings are cleaned (waiting time, private details, and the return figures taken out; the page says so): kit in the bucket, `meetings/`. A new meeting: same cleaning, one entry in `MEET`,
   a cover `img/mNN-cover-*.webp`; the newest one takes Meeting 24's place on the main page.
+  **The button to that page is a video button (MTG, the same day: the first one was "too flat ... maybe if we can format it in such a way that it has a sign of a video player button"):** `more()` in meetings.py: three pictures from the
+  meetings fanned out over a raised gold bar with a play sign that presses down. A button that opens videos always shows a play sign and a glimpse of the videos.
 - **Declined (MTG, 31 Dec 2026): no short films for "What I Know, And What I'm Still Waiting For" and "Why I'm Sharing This With You Now", and the five step cards stay as they are.** Do not offer them again.
 - **"No" means no on this page's register line** (MTG, 31 Dec 2026): do not add a line about register searches to the page, and do not ask again.
 - A lesson for every tutorial with two cuts from one take: `place_voice.py` must cut from the list of ALL recorded sentences, not only the ones in that cut, or the unused ones play underneath. Always

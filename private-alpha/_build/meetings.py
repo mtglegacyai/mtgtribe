@@ -53,13 +53,22 @@ def stage(B, m, h='h2'):
     return f'<figure class="vid mtgp hw mt" data-m="{c}"><div class="pl pl-h"><div class="pl-dev">{B.bar("Meeting " + str(m["n"]), m["d"])}<div class="pl-scr">{img}{b}</div></div><i class="pl-deck" aria-hidden="true"><i></i></i></div></figure>'
 
 
+def more(B):
+    """the button to the other five: three pictures from them (cut from the covers) fanned out over a raised gold button with a play sign, so nobody misses that videos wait behind it
+    (MTG, 31 Dec 2026: "too flat ... so that they see that okay, when they tap on that, they will see more videos")"""
+    total = sum(int(m['d'].split(':')[0]) * 60 + int(m['d'].split(':')[1]) for m in MEET)
+    fan = ''.join(f'<img src="img/fan-{c}.webp" width="480" height="270" loading="lazy" decoding="async" alt="">' for c in (14, 22, 12))
+    return (f'<a class="go2" href="meetings/"><span class="fan" aria-hidden="true">{fan}</span><span class="gb"><i class="pd" aria-hidden="true">{B.PF}</i>'
+            f'<span><b>Watch Five More Meetings</b><small>{len(MEET)} videos, {total // 3600} hours</small></span>{B.ic("arrow")}</span></a>')
+
+
 def section(B):
     """Meeting 24 on the invite page"""
     m = M24
     return (f'<section class="sec" id="meeting"><h2>Sit In On Their Latest Meeting</h2><p class="lead">This is Meeting 24, from {m["w"]}. It\'s the newest one I have, and the shortest. They explain what happens after you join, and how the next invitations go out.</p>'
             f'{stage(B, m)}<p class="mk">{m["d"]} · {m["who"]}</p>'
             f'<div class="fq rd"><details><summary>Short On Time? Jump To The Good Parts<i></i></summary><div>{moments(m)}</div></details></div>'
-            f'<p class="pbw"><a class="mini go2" href="meetings/">Watch Five More Meetings{B.ic("arrow")}</a></p>'
+            f'{more(B)}'
             '<p class="fine ce">They recorded this in December. Dates and offers in it may have changed.</p></section>')
 
 

@@ -100,7 +100,8 @@
     top.hidden = true; done.hidden = false; $('d-title').textContent = 'Thank You, ' + n + '!'; w.scrollTo(0, 0); done.focus({ preventScroll: true });
     form.reset(); cc.value = guess(); paint();
     if (C.preview) return;
-    var s = 3; (function step() { $('d-sec').textContent = s; if (!s) return w.location.assign(C.next); s--; t = setTimeout(step, 1000); })();
+    var s = C.wait; (function step() { $('d-sec').textContent = s; if (!s) return w.location.assign(C.next); s--; t = setTimeout(step, 1000); })();
   }
-  w.addEventListener('pageshow', function (e) { if (e.persisted) { clearTimeout(t); done.hidden = true; top.hidden = false; } });   /* the phone's Back button brings the form back */
+  var tgb = done.querySelector('.tg'); if (tgb) tgb.addEventListener('click', function () { clearTimeout(t); var c = done.querySelector('.cn'); if (c) c.hidden = true; });   /* they open the channel: this page waits for them */
+  w.addEventListener('pageshow', function (e) { if (e.persisted) { clearTimeout(t); done.hidden = true; top.hidden = false; var c = done.querySelector('.cn'); if (c) c.hidden = false; } });   /* the phone's Back button brings the form back */
 })();

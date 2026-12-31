@@ -40,7 +40,7 @@
     a[0].onclick = function () { to(i - 1); }; a[1].onclick = function () { to(i + 1); };
     dots.forEach(function (b, n) { b.onclick = function () { to(n); }; });
     w.addEventListener('resize', function () { fit(); r.scrollLeft = at(i); });
-    fit(); return { el: k, step: function (n) { to(i + n); } };
+    fit(); return { el: k, step: function (n) { to(i + n); }, jump: function (b) { var n = s.findIndex(function (x) { return x.contains(b); }); if (n >= 0) { goal = -1; i = Math.min(n, last); r.scrollLeft = at(i); mark(); } } };
   });
   d.addEventListener('keydown', function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || /VIDEO|INPUT/.test((e.target || {}).tagName)) return;
@@ -52,6 +52,30 @@
   /* one answer open at a time */
   var q = $$('.fq details');
   q.forEach(function (x) { x.addEventListener('toggle', function () { if (x.open) q.forEach(function (y) { if (y !== x) y.open = false; }); }); });
+
+  /* a link from an email names its video (?clip=hear-risk): bring it into view, and start it if this browser lets a video start by itself.
+     Only a video of this page counts; anything else is ignored. If the browser says no, it waits right there, with its play button. */
+  (function () {
+    var k = '', V = w.MTGV || {}; try { k = new URLSearchParams(location.search).get('clip') || ''; } catch (e) {}
+    if (!d.getElementById('hear') || !Object.prototype.hasOwnProperty.call(V, k)) return;
+    var b = $$('.cb,.vplay').filter(function (x) { return (x.getAttribute('data-play') || x.getAttribute('data-code')) === k; })[0]; if (!b) return;
+    var box = b.closest('.cd,.vid'), hands = false, begun = false;
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) { w.addEventListener(e, function () { hands = true; }, { passive: true, capture: true, once: true }); });
+    function place() { if (hands || begun) return; decks.forEach(function (x) { if (x.el.contains(b)) x.jump(b); }); var r = box.getBoundingClientRect(), t = d.querySelector('.top').offsetHeight, f = w.innerHeight - d.querySelector('.bb').offsetHeight;
+      w.scrollBy({ top: r.top - Math.max(t + 10, (t + f - r.height) / 2), behavior: 'instant' }); }   /* in the middle of the room between the two bars */
+    function start() {
+      place(); box.classList.add('here');
+      /* ask the browser with a tenth of a second of silence, so no player opens only to stand still */
+      var n = 800, u = new Uint8Array(44 + n), a = new DataView(u.buffer), str = function (o, t) { for (var j = 0; j < t.length; j++) u[o + j] = t.charCodeAt(j); };
+      str(0, 'RIFF'); a.setUint32(4, 36 + n, true); str(8, 'WAVEfmt '); a.setUint32(16, 16, true); a.setUint16(20, 1, true); a.setUint16(22, 1, true);
+      a.setUint32(24, 8000, true); a.setUint32(28, 8000, true); a.setUint16(32, 1, true); a.setUint16(34, 8, true); str(36, 'data'); a.setUint32(40, n, true); u.fill(128, 44);
+      var url = URL.createObjectURL(new Blob([u], { type: 'audio/wav' })), p = new Audio(url).play();
+      if (p) p.then(function () { if (!hands && !d.hidden) { place(); begun = true; b.click(); } }, function () {}).then(function () { URL.revokeObjectURL(url); });
+    }
+    var gone = false, run = function () { if (!gone) { gone = true; start(); } };
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(run); setTimeout(run, 1200);
+    w.addEventListener('load', function () { place(); setTimeout(place, 300); });
+  })();
 
   /* where am I: the bottom bar, and Up and Down (they step aside for buttons and videos) */
   var secs = $$('main>section[id]'), links = $$('.bb a[data-s]'), ud = d.querySelector('.ud'), avoid = $$('.btn,.ar,.vid,.mini,.dots,.cb'), tick;

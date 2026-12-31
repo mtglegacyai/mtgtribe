@@ -21,6 +21,7 @@ BTN = 'Get Access'
 LEAD = "It's a new wealth app that isn't open to the public yet. Leave your details, and I'll show you how to get on the list, free."
 TITLE = 'Beta Testers Wanted: Private Alpha, With MTG'
 DESC = "Private Alpha is a new wealth app that isn't open to the public yet. Leave your details, and MTG shows you how to get on the list, free."
+WAIT = 8      # seconds before the main page opens by itself: time enough to see the Telegram button; tapping it stops the count
 AGREE = f"By tapping {BTN}, you agree that I may email you about Private Alpha, and message you about it on WhatsApp. You can unsubscribe at any time."
 AGREE_S = "You agree to my emails and WhatsApp..."                 # what stays in sight under the button: they must see that they agree, before they tap
 FOOT_S = "MTG's own page, not the official website..."
@@ -59,12 +60,12 @@ def field(i, label, attrs, box=''):
 
 def page(preview):
     rd = lambda f: open(os.path.join(HERE, f), encoding='utf-8').read()
-    cfg = dict(form=FORM if not preview else dict(action='', f={}), page='mtgtribe.com/private-alpha/access', next='../', btn=BTN, tz=prenet('', 'prenet.js'), cc=prenet('CC', 'build.py'),
+    cfg = dict(form=FORM if not preview else dict(action='', f={}), page='mtgtribe.com/private-alpha/access', next='../', wait=WAIT, btn=BTN, tz=prenet('', 'prenet.js'), cc=prenet('CC', 'build.py'),
                yes=f'Yes, by tapping {BTN}: email and WhatsApp about Private Alpha')
     if preview: cfg['preview'] = 1
     nxt = f'href="{B.URL}" target="_blank" rel="noopener"' if preview else 'href="../"'
-    end = ('<p class="pv">Preview only: nothing was sent or saved. On the website, the main Private Alpha page opens by itself after 3 seconds. Here, tap the button.</p>' if preview
-           else '<p class="cn">The main page opens in <b id="d-sec">3</b></p>')
+    end = ('<p class="pv">Preview only: nothing was sent or saved. On the website, the main Private Alpha page opens by itself after ' + str(WAIT) + ' seconds. Here, tap the button.</p>' if preview
+           else '<p class="cn">The main page opens in <b id="d-sec">' + str(WAIT) + '</b></p>')
     cc = '<div class="cc"><span id="cc-show" aria-hidden="true">🇿🇦 +27</span><select id="f-cc" name="country" autocomplete="off" aria-label="Country code"></select></div>'
     head = f'''<title>{B.esc(TITLE)}</title>
 <meta name="description" content="{B.esc(DESC)}">
@@ -115,6 +116,7 @@ def page(preview):
 <p>You're on my list. Next, see what Private Alpha is, then register free to get on the tester list.</p>
 {end}
 <a class="btn" {nxt}>Open The Main Page{B.ic("arrow")}</a>
+{B.tg()}
 </div>
 </div></section>
 </main>

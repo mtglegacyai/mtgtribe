@@ -21,6 +21,7 @@ LIVE = True      # MTG, 30 Dec 2026: "Publish it"
 URL = 'https://mtgtribe.com/private-alpha/'
 REF = 'https://www.firstwavealpha.com/join/aw-ftxv7qpqi5qi4n3m2zkj'
 WA = 'https://wa.me/27721714626?text=' + quote("Hi MTG 👋 I'm on your Private Alpha page (mtgtribe.com/private-alpha) and I'd like to chat.")
+TG = 'https://t.me/mtgalphawave'      # his Telegram channel, "PRIVATE ALPHA - Team MTG" (MTG, 31 Dec 2026)
 TITLE = 'Private Alpha (Alpha Wave): Register Free With MTG'
 DESC = 'Private Alpha is a new wealth app, still in private beta. See what it is, how the invitation works, who is behind it, and register free with MTG.'
 esc = lambda s: html.escape(s, quote=True)
@@ -41,9 +42,16 @@ IC = {'arrow': '<path d="M5 12h14M13 6l6 6-6 6"/>', 'left': '<path d="M19 12H5M1
 WAP = '<path fill="currentColor" stroke="none" d="M12 2.200a9.8 9.8 0 0 0-8.4 14.800L2.2 21.800l4.9-1.300A9.8 9.8 0 1 0 12 2.200zm0 1.800a8 8 0 1 1-4.1 14.900l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0 1 12 4zM8.6 7.600c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.100s.9 2.4 1 2.600c.100.2 1.8 2.9 4.4 3.9 2.2.9 2.6.7 3.1.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.100-.100-.3-.2-.5-.3l-1.7-.8c-.2-.100-.4-.100-.6.100l-.8 1c-.100.2-.3.2-.5.1-.300-.100-1.1-.4-2-1.2-.8-.7-1.3-1.5-1.4-1.7-.100-.300 0-.4.1-.5l.4-.5.3-.4v-.5l-.8-1.900c-.200-.5-.4-.4-.600-.400z"/>'
 
 
+TGP = '<path fill="currentColor" stroke="none" d="M21.300 3.300 2.900 10.500c-1 .4-.95 1.750.05 2.050l4.550 1.400 1.750 5.500c.25.8 1.250 1 1.800.4l2.550-2.600 4.600 3.400c.7.5 1.650.1 1.850-.7L23 4.700c.2-1-.75-1.800-1.700-1.400zM8.900 13.400l9.200-5.900-7.300 7-.3 3.200z"/>'
+
+
 def ic(n, extra=''):
-    b = WAP if n == 'wa' else IC[n]
+    b = WAP if n == 'wa' else TGP if n == 'tg' else IC[n]
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"{extra}>{b}</svg>'
+
+
+def tg():
+    return f'<a class="mini tg" href="{TG}" target="_blank" rel="noopener">{ic("tg")}Join My Telegram Channel</a>'
 
 
 def btn(t='Register Now, It\'s Free'):
@@ -292,7 +300,7 @@ def page():
 <section class="sec" id="answers"><h2>Quick Answers</h2><div class="fq">{"".join(f'<details name="faq"><summary>{esc(q)}<i></i></summary><div><p>{esc(a)}</p></div></details>' for q, a in FAQ)}</div></section>
 
 <section class="sec end" id="register">{S.S3}<h2>Get Your Name On The List</h2><p class="lead">No account, no invitation. Register with your everyday email, then watch your inbox. If you get stuck, I'm one message away.</p>
-{btn()}<a class="mini" href="{WA}" target="_blank" rel="noopener">{ic("wa")}Chat With Me On WhatsApp</a></section>'''
+{btn()}<div class="two"><a class="mini" href="{WA}" target="_blank" rel="noopener">{ic("wa")}Chat With Me On WhatsApp</a>{tg()}</div></section>'''
     return shell(main, vids, nav, ld=ld(), more=mjs())
 
 

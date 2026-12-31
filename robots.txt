@@ -32,5 +32,4 @@ Allow: /
 
 Sitemap: https://mtgtribe.com/sitemap.xml
 Sitemap: https://mtgtribe.com/altruva/sitemap.xml
-# The Bitcoin Wealth and ClickBaitPays guides are indexed on their own domains (30 Nov 2026):
-# https://bitcoinwealthpays.com/sitemap.xml and https://clickbaitpaysus.com/sitemap.xml
+# The Bitcoin Wealth guide is indexed on its own domain (30 Nov 2026): https://bitcoinwealthpays.com/sitemap.xml

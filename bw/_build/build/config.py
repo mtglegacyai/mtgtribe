@@ -51,14 +51,11 @@ MTG_SITE = 'https://www.musathegiant.com'
 CRYPTO101 = 'https://www.musathegiant.com/101'
 CARD_GUIDE = 'https://bellveraffiliates.com/'
 ORDER = '/bwcopy/'                          # order form for your own Bitcoin Wealth marketing website (prod path)
-JETUP_GUIDE = 'https://mtgtribe.com/jetup/'   # MTG's JetUP and TAG Markets guide (lower case: the address is case-sensitive)
-CBP_SITE = 'https://clickbaitpaysus.com'
 AUREUS = 'https://www.aureus.africa/mtglegacy'   # Aureus Alliance: a gold mining company that sells gold mining shares (MTG, 24 Nov 2026); MTG's link
 PRENET = 'https://mtgtribe.com/prenet/what-is-prenet/'   # PRENET: MTG's guide What Is PRENET? (MTG, 4 Dec 2026: the menu item links here)
 PARITY = 'https://mtgtribe.com/parity/'             # Parity Arbitrage: MTG's #2 stream since 15 Dec 2026, right below PRENET
-MOVEMINT = 'https://mtgtribe.com/mint/'           # MoveMint (MINT on Solana): MTG's guide, right below PRENET in his order (MTG, 28 Nov 2026)
 # menu items that lead to MTG's other sites (MTG, 22 Nov 2026: "After Crypto Card, add: JetUp ... then ClickBaitPays")
-MENU_EXT = {'card': CARD_GUIDE, 'jetup': JETUP_GUIDE, 'aureus': AUREUS, 'prenet': PRENET, 'movemint': MOVEMINT, 'cbp': CBP_SITE}
+MENU_EXT = {'card': CARD_GUIDE, 'aureus': AUREUS, 'prenet': PRENET}
 MENU_REF = {'aureus'}   # menu items that are MTG's referral links straight to the program: rel="sponsored"
 
 # on-chain facts (read from BNB Smart Chain on 14 Nov 2026; see mtg-studio ONCHAIN-CHECK-2026-11-14.md)
@@ -174,7 +171,7 @@ VIDEOS = [
      dict(o='h', poster=_E5 + 'thumbs/out/Check-Bitcoin-Wealth-on-BscScan-website-cover-16x9.jpg', short='Check it yourself', date='2026-11-24',
           name='How to check Bitcoin Wealth on BscScan: 4 steps on your phone, explained in 4 minutes, with Thandi and Leo')),
     # Explainer 6 (MTG, 24 Nov 2026: "Let's cook the next video", after his plan of 23 Nov 2026): your own Bitcoin Wealth marketing
-    # website, the price two ways (R1,000 or $50 in USDT), what traffic is, three ways to get it (ClickBaitPays the third), and the order
+    # website, the price two ways (R1,000 or $50 in USDT), what traffic is, three ways to get it (a traffic source the third), and the order
     # form field by field. Sells MTG's own service, so it plays on his two sites only, never on client websites (MTG, 23 Nov 2026).
     ('e6', 'your-own-bitcoin-wealth-marketing-website', 'Your own Bitcoin Wealth marketing website',
      "Thandi asks if she can have her own copy of this guide, and Leo shows her: your own Bitcoin Wealth marketing website with your link on every Join button, the price in rand or USDT, everything MTG pays for so you never pay monthly fees, your own wallet or an exchange, what traffic really means, three ways to get it, and how to order yours.",
@@ -251,13 +248,11 @@ NAV = [
     # More From MTG 👑, in MTG's order of his income streams (27 Nov 2026: "BELLVER CARDS (cards is plural because they offer
     # different cards), CLICKBAITPAYS, PRENET, BITCOIN WEALTH, JETUP - TAG MARKETS, AUREUS ALLIANCE"; 28 Nov 2026: MoveMint right below
     # PRENET; Bitcoin Wealth is this guide itself). 10 Dec 2026: PRENET is #1, first, with one animated trophy (TOPMOJI in core.py).
+    # 31 Dec 2026: ClickBaitPays, MoveMint and JetUP removed from every list (MTG).
     # 15 Dec 2026: Parity Arbitrage is #2, right below PRENET; Bitcoin Wealth is no longer in MTG's stream lists elsewhere (it keeps this guide).
     ('prenet', PRENET, 'PRENET', 'Join free, get in early', 'sparkles', 'More From MTG 👑'),
     ('parity', PARITY, 'Parity Arbitrage', 'AI arbitrage, by invitation', 'scan-search', 'More From MTG 👑'),   # MTG, 15 Dec 2026: #2
     ('card', 'dashboard/crypto-card/', 'Bellver Cards', 'Spend your crypto', 'credit-card', 'More From MTG 👑'),
-    ('cbp', CBP_SITE, 'ClickBaitPays', 'Got a link? Get it seen', 'mouse-pointer-click', 'More From MTG 👑'),
-    ('movemint', MOVEMINT, 'MoveMint', 'Stocks dropped in your wallet', 'trending-up', 'More From MTG 👑'),
-    ('jetup', JETUP_GUIDE, 'JetUP', 'Sonic AI copy trading', 'plane-takeoff', 'More From MTG 👑'),
     ('aureus', AUREUS, 'Aureus Alliance', 'Gold mining shares', 'pickaxe', 'More From MTG 👑'),
     ('tribe', 'dashboard/tribe/', 'Join The MTG TRIBE', 'WhatsApp community', 'message-circle', 'More From MTG 👑'),
 ]

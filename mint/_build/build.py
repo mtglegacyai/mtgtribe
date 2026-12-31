@@ -487,8 +487,8 @@ def page():
 
 # MTG's streams in his order (15 Dec 2026: Parity Arbitrage #2, Bitcoin Wealth out of every list); this page is MoveMint, so it is left out here
 STREAMS = ('<a href="/">MTG TRIBE home</a><a href="/prenet/what-is-prenet/">PRENET<span class="topmoji" aria-hidden="true">🏆</span></a>'
-           '<a href="/parity/">Parity Arbitrage</a><a href="https://bellveraffiliates.com/" target="_blank" rel="noopener">Bellver Cards</a><a href="/cbp/">ClickBaitPays</a>'
-           '<a href="/jetup/">JetUp · TAG Markets</a><a href="https://www.aureus.africa/mtglegacy" target="_blank" rel="sponsored noopener">Aureus Alliance</a>')
+           '<a href="/parity/">Parity Arbitrage</a><a href="https://bellveraffiliates.com/" target="_blank" rel="noopener">Bellver Cards</a>'
+           '<a href="https://www.aureus.africa/mtglegacy" target="_blank" rel="sponsored noopener">Aureus Alliance</a>')
 
 def jsonld():
     mtg = {'@id': SITE + '/altruva/#mtg'}
@@ -561,6 +561,12 @@ def sitemap_url():
     return (f'<url><loc>{URL}</loc><lastmod>{MODIFIED}</lastmod><image:image><image:loc>{SITE}/mint/img/og-movemint.jpg</image:loc><image:title>MoveMint (MINT): hold it, get stocks in your wallet</image:title></image:image>'
             f'<image:image><image:loc>{SITE}/mint/img/bolt-720.webp</image:loc><image:title>Bolt, the MoveMint robot</image:title></image:image>{vs}</url>')
 
+def own(s):
+    """MTG's own page and his sample page: no ClickBaitPays card and no Get Traffic item (MTG, 31 Dec 2026). Client copies keep both."""
+    assert s.count('<!--cbp-->') == 1 and s.count('<!--/cbp-->') == 1 and s.count('class="dtraffic"') == 1
+    s = re.sub(r' ?<!--cbp-->.*?<!--/cbp-->\n', '', s, flags=re.S)
+    return re.sub(r'<a class="dtraffic".*?</a>', '', s, flags=re.S)
+
 def update_sitemap():
     p = os.path.join(REPO, 'sitemap-home.xml'); s = open(p).read()
     s = re.sub(r'<url><loc>' + re.escape(URL) + r'</loc>.*?</url>\n', '', s, flags=re.S)
@@ -573,7 +579,7 @@ def update_sitemap():
     open(q, 'w').write(m)
 
 if __name__ == '__main__':
-    out = page()
+    out = own(page())
     bad = [c for c in ('\u2014', '\u2013') if c in out]
     if bad: sys.exit('em or en dash found in the page: ' + repr(bad))
     if PREVIEW:
@@ -588,6 +594,6 @@ if __name__ == '__main__':
         print('preview written to', dst)
     else:
         open(os.path.join(REPO, 'mint', 'index.html'), 'w').write(out)
-        update_sitemap()
-        print('mint/index.html', len(out) // 1024, 'KB; sitemap-home.xml updated')
+        # MTG, 31 Dec 2026: the guide stays online but is not listed anywhere, so it is not in the sitemap (update_sitemap() puts it back)
+        print('mint/index.html', len(out) // 1024, 'KB')
         sys.path.insert(0, os.path.join(REPO, 'tools', 'media')); import rewrite; rewrite.main()   # the videos play from media.mtgtribe.com (4 Dec 2026)

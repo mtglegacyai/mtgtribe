@@ -20,16 +20,25 @@
   var seen = 'IntersectionObserver' in w ? new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('run', e.isIntersecting); }); }, { threshold: .25 }) : null;
   $$('.sl,.end').forEach(function (e) { seen ? seen.observe(e) : e.classList.add('run'); });
 
-  /* decks: arrows, dots, a finger, the left and right keys */
+  /* decks: arrows, dots, a finger, the left and right keys. Some show one slide at a time, the clips show more: at(n) is where slide n starts,
+     last is the furthest one the row can stop at, and a row that fits as a whole shows no arrows */
   var decks = $$('.deck').map(function (k) {
-    var r = k.querySelector('.rail'), s = $$('.sl', r), dots = $$('.dots button', k), a = $$('.ar', k), i = 0, t;
-    function mark() { dots.forEach(function (b, n) { b.setAttribute('aria-current', n === i); }); a[0].disabled = i === 0; a[1].disabled = i === s.length - 1; }
-    function to(n) { i = Math.max(0, Math.min(s.length - 1, n)); r.scrollTo({ left: s[i].offsetLeft - r.offsetLeft, behavior: still ? 'auto' : 'smooth' }); mark(); }
-    r.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(function () { i = Math.round(r.scrollLeft / (s[0].offsetWidth + 14)); mark(); }, 90); }, { passive: true });
+    var r = k.querySelector('.rail'), s = $$('.sl', r), dots = $$('.dots button', k), a = $$('.ar', k), i = 0, last = 0, t;
+    function end() { return Math.max(0, r.scrollWidth - r.clientWidth); }
+    function at(n) { return Math.min(s[n].offsetLeft - s[0].offsetLeft, end()); }
+    function mark() { dots.forEach(function (b, n) { b.setAttribute('aria-current', n === i); }); a[0].disabled = i === 0; a[1].disabled = i === last; }
+    function fit() {
+      last = 0; while (last < s.length - 1 && at(last) < end() - 2) last++;
+      dots.forEach(function (b, n) { b.hidden = n > last; }); k.querySelector('.ctl').hidden = !last; if (i > last) i = last; mark();
+    }
+    function to(n) { i = Math.max(0, Math.min(last, n)); r.scrollTo({ left: at(i), behavior: still ? 'auto' : 'smooth' }); mark(); }
+    r.addEventListener('scroll', function () {
+      clearTimeout(t); t = setTimeout(function () { var x = r.scrollLeft, n, b = 0; for (n = 1; n <= last; n++) if (Math.abs(at(n) - x) < Math.abs(at(b) - x)) b = n; i = b; mark(); }, 90);
+    }, { passive: true });
     a[0].onclick = function () { to(i - 1); }; a[1].onclick = function () { to(i + 1); };
     dots.forEach(function (b, n) { b.onclick = function () { to(n); }; });
-    w.addEventListener('resize', function () { r.scrollLeft = s[i].offsetLeft - r.offsetLeft; });
-    mark(); return { el: k, step: function (n) { to(i + n); } };
+    w.addEventListener('resize', function () { fit(); r.scrollLeft = at(i); });
+    fit(); return { el: k, step: function (n) { to(i + n); } };
   });
   d.addEventListener('keydown', function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || /VIDEO|INPUT/.test((e.target || {}).tagName)) return;
@@ -43,7 +52,7 @@
   q.forEach(function (x) { x.addEventListener('toggle', function () { if (x.open) q.forEach(function (y) { if (y !== x) y.open = false; }); }); });
 
   /* where am I: the bottom bar, and Up and Down (they step aside for buttons and videos) */
-  var secs = $$('main>section[id]'), links = $$('.bb a[data-s]'), ud = d.querySelector('.ud'), avoid = $$('.btn,.ar,.vid,.mini,.dots'), tick;
+  var secs = $$('main>section[id]'), links = $$('.bb a[data-s]'), ud = d.querySelector('.ud'), avoid = $$('.btn,.ar,.vid,.mini,.dots,.cb'), tick;
   function top(e) { return e.getBoundingClientRect().top; }
   function look() {
     tick = 0; var cur = '';

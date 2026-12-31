@@ -78,19 +78,35 @@ FAQ = [
     ('What do I pay to register?', "$0. Registering only creates your free account and puts you on the list."),
     ('When will my invitation come?', "Nobody can promise you a day. Invitations go out in batches, by email. The sooner you're on the list, the sooner you can be considered."),
     ('How much do I need to take part?', "The minimum is $100. You decide after you're invited, never before."),
+    ('What fees do I pay?', "When I joined in December, I paid no deposit fee and no performance fee. That can change, so read the fees on your own screen before you put anything in."),
     ('How much can I earn?', "I can't promise you anything, and neither can they. They've mentioned targets on their calls, and in the same breath said there are no guarantees. Crypto is risky, so your money can go down as well as up."),
     ('Do I have to invite people?', "No. You can register and simply use the app. They're building a referral plan for people who want to share it. That part is optional."),
     ('Do you earn something if I register?', "I might, later. My link places you in my team, and once their referral plan opens I could earn from it. You pay nothing extra."),
     ('Is this the official website?', "No. This is my own page, as a beta tester. The Register button takes you to the official website, firstwavealpha.com."),
 ]
+# "What Is Beta Testing?" is a short film too (MTG, 31 Dec 2026, on a first version in text: "it makes ... the website look too big ... convert that
+# section into an explainer video"; the clip button stays, under the film). BETAX is the narration, word for word.
+BETA = dict(code='beta', t='What Is Beta Testing?', bar='What Is Beta Testing?', d='0:54', iso='PT54S', f='what-is-beta-testing')
+BETAX = [
+    'What is beta testing?',
+    'Picture a big show, the night before it opens. The stage is ready. The singer is ready. But the seats are almost empty, because only a few people were invited.',
+    'Then a light comes loose. The microphone goes quiet. And somebody in the front row puts up a hand, and says, "That\'s not working."',
+    "Good! That's why they're there. The crew fixes it that same night, and when the whole town walks in, the show is ready.",
+    "Beta testing is the same, for an app. A small group uses it before it opens to everyone. They try the buttons, they say what's not working, and the team makes it better.",
+    "So don't expect perfect from day one. Something may be slow. Something may change. That's exactly what the testing is for.",
+    'And the people in those first seats? They know the app before the crowd does. One day, they can say, "I was there from the start."',
+    "So, that's beta testing. A few people try it first, so it's better for everyone who comes after.",
+]
 # people: key, name, what they do (as they introduce themselves on their calls), the quote, where it was said, clip (file, length, title) or None
 from people import PEOPLE
+from clips import GROUPS
+CLIPS = [c for _, g in GROUPS for c in g]
 
 
-def deck(name, slides):
+def deck(name, slides, more=''):
     n = len(slides)
     dots = ''.join(f'<button type="button" aria-label="{esc(name)}: {i + 1} of {n}"><i></i></button>' for i in range(n))
-    return (f'<div class="deck" role="group" aria-roledescription="carousel" aria-label="{esc(name)}"><div class="rail" tabindex="0">{"".join(slides)}</div>'
+    return (f'<div class="{("deck " + more).strip()}" role="group" aria-roledescription="carousel" aria-label="{esc(name)}"><div class="rail" tabindex="0">{"".join(slides)}</div>'
             f'<div class="ctl"><button type="button" class="ar" aria-label="Previous">{ic("left")}</button><div class="dots">{dots}</div><button type="button" class="ar" aria-label="Next">{ic("arrow")}</button></div></div>')
 
 
@@ -126,20 +142,42 @@ def how():
             f'<figcaption>Watch it once, then do it with me. {HOW["d"]}, in my own voice.</figcaption></figure>')
 
 
+def film(v, alt):
+    """one of the short films, in the laptop: it plays in place"""
+    c = v['code']
+    img = f'<img src="img/{c}-cover-640.webp" srcset="img/{c}-cover-640.webp 640w, img/{c}-cover-1280.webp 1280w" sizes="(max-width:760px) 88vw, 640px" width="1280" height="720" loading="lazy" decoding="async" alt="{esc(alt)}">'
+    b = f'<button type="button" class="vplay pulse" data-code="{c}" data-src="media/{v["f"]}.mp4" data-src-hd="media/{v["f"]}-1080p.mp4" aria-label="{esc("Play: " + v["t"] + " (" + v["d"] + ")")}"><span class="pbtn">{PF}</span></button>'
+    return f'<figure class="vid mtgp hw"><div class="pl pl-h"><div class="pl-dev">{bar(v["bar"], v["d"])}<div class="pl-scr">{img}{b}</div></div><i class="pl-deck" aria-hidden="true"><i></i></i></div></figure>'
+
+
 def what():
-    img = '<img src="img/what-cover-640.webp" srcset="img/what-cover-640.webp 640w, img/what-cover-1280.webp 1280w" sizes="(max-width:760px) 88vw, 640px" width="1280" height="720" loading="lazy" decoding="async" alt="What is Private Alpha? A phone with the name on it, and MTG waving from the street">'
-    b = f'<button type="button" class="vplay pulse" data-code="what" data-src="media/{WHAT["f"]}.mp4" data-src-hd="media/{WHAT["f"]}-1080p.mp4" aria-label="{esc("Play: " + WHAT["t"] + " (" + WHAT["d"] + ")")}"><span class="pbtn">{PF}</span></button>'
-    return (f'<figure class="vid mtgp hw"><div class="pl pl-h"><div class="pl-dev">{bar(WHAT["bar"], WHAT["d"])}<div class="pl-scr">{img}{b}</div></div><i class="pl-deck" aria-hidden="true"><i></i></i></div></figure>'
-            f'<div class="fq rd"><details><summary>Prefer To Read It?<i></i></summary><div>{"".join(f"<p>{esc(p)}</p>" for p in WHATX)}<p class="nt">The rand prices are only an example.</p></div></details></div>')
+    return (film(WHAT, 'What is Private Alpha? A phone with the name on it, and MTG waving from the street')
+            + f'<div class="fq rd"><details><summary>Prefer To Read It?<i></i></summary><div>{"".join(f"<p>{esc(p)}</p>" for p in WHATX)}<p class="nt">The rand prices are only an example.</p></div></details></div>')
+
+
+def beta():
+    b = next(c for c in CLIPS if c['k'] == 'hear-beta')
+    return (film(BETA, 'What is beta testing? A few people try an app on a stage before everyone else, and one of them puts up a hand')
+            + f'<p class="pbw"><button type="button" class="mini pb" data-play="{b["k"]}"><i>{PF}</i>Hear It From Terrel ({b["d"]})</button></p>')
+
+
+def hear():
+    """each group is a deck like the ones above it (MTG, 31 Dec 2026: "a nice beautiful carousel so that people can swipe left and right"): small
+    laptops side by side, the next one peeking in. The whole card plays, in the pop-up laptop"""
+    card = lambda c: (f'<article class="sl cd"><button type="button" class="cb" data-play="{c["k"]}" aria-label="{esc("Play: " + c["q"] + " " + c["who"] + ", " + c["d"])}"><span class="lp"><span><img src="img/{c["k"]}.webp" width="480" height="270" loading="lazy" decoding="async" alt=""></span><i>{PF}</i></span>'
+                      f'<b>{esc(c["q"])}</b><small>{esc(c["who"])} · {c["d"]}</small></button></article>')
+    return ''.join(f'<h3 class="gh">{esc(g)} <small>{len(cs)} clips</small></h3>' + deck(g, [card(c) for c in cs], 'shelf') for g, cs in GROUPS)
 
 
 def ld():
     x = {'@type': 'VideoObject', 'name': 'What Is Private Alpha (Alpha Wave)?', 'description': DESC, 'thumbnailUrl': URL + 'img/what-cover-1280.webp', 'uploadDate': '2026-12-30T20:00:00+02:00', 'duration': WHAT['iso'],
          'contentUrl': URL + f'media/{WHAT["f"]}-1080p.mp4', 'transcript': ' '.join(WHATX), 'inLanguage': 'en', 'creator': {'@type': 'Person', 'name': 'MTG', 'url': 'https://mtgtribe.com/'}}
+    z = {'@type': 'VideoObject', 'name': 'What Is Beta Testing?', 'description': "Beta testing in under a minute: a small group uses an app before it opens to everyone, says what isn't working, and the team makes it better.", 'thumbnailUrl': URL + 'img/beta-cover-1280.webp',
+         'uploadDate': '2026-12-31T09:00:00+02:00', 'duration': BETA['iso'], 'contentUrl': URL + f'media/{BETA["f"]}-1080p.mp4', 'transcript': ' '.join(BETAX), 'inLanguage': 'en', 'creator': {'@type': 'Person', 'name': 'MTG', 'url': 'https://mtgtribe.com/'}}
     v = {'@type': 'VideoObject', 'name': 'How To Join Private Alpha (Alpha Wave), Step By Step', 'description': HOWX, 'thumbnailUrl': URL + 'img/how-cover-1280.webp', 'uploadDate': '2026-12-31T05:30:00+02:00', 'duration': HOW['iso'],
          'contentUrl': URL + f'media/{HOW["f"]}-1080p.mp4', 'inLanguage': 'en', 'creator': {'@type': 'Person', 'name': 'MTG', 'url': 'https://mtgtribe.com/'}}
     f = {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}
-    return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': [{'@type': 'WebPage', 'url': URL, 'name': TITLE, 'description': DESC, 'inLanguage': 'en'}, x, v, f]}, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+    return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': [{'@type': 'WebPage', 'url': URL, 'name': TITLE, 'description': DESC, 'inLanguage': 'en'}, x, z, v, f]}, ensure_ascii=False).replace('</', '<\\/') + '</script>'
 
 
 def lst(rows, icon):
@@ -154,7 +192,7 @@ def page():
     pcss = open(os.path.join(REPO, 'assets/tribe/mtg-player.css'), encoding='utf-8').read()
     js = open(os.path.join(HERE, 'page.js'), encoding='utf-8').read()
     pjs = open(os.path.join(REPO, 'assets/tribe/mtg-player.js'), encoding='utf-8').read()
-    vids = '{' + ','.join(f'"{p["k"]}":{{"t":"{p["vt"]}","bar":"{p["bar"]}","d":"{p["d"]}","o":"h"}}' for p in PEOPLE if p.get('d')) + f',"how":{{"t":"{HOW["t"]}","bar":"{HOW["bar"]}","d":"{HOW["d"]}","o":"v","s":"media/{HOW["f"]}.mp4","h":"media/{HOW["f"]}-1080p.mp4","p":"img/how-poster.webp"}},"what":{{"t":"{WHAT["t"]}","bar":"{WHAT["bar"]}","d":"{WHAT["d"]}","o":"h"}}' + '}'
+    vids = '{' + ','.join(f'"{p["k"]}":{{"t":"{p["vt"]}","bar":"{p["bar"]}","d":"{p["d"]}","o":"h"}}' for p in PEOPLE if p.get('d')) + ''.join(f',"{c["k"]}":{{"t":"{c["q"]}","bar":"{c["q"]}","d":"{c["d"]}","o":"h","s":"media/{c["k"]}.mp4"}}' for c in CLIPS) + f',"how":{{"t":"{HOW["t"]}","bar":"{HOW["bar"]}","d":"{HOW["d"]}","o":"v","s":"media/{HOW["f"]}.mp4","h":"media/{HOW["f"]}-1080p.mp4","p":"img/how-poster.webp"}},"what":{{"t":"{WHAT["t"]}","bar":"{WHAT["bar"]}","d":"{WHAT["d"]}","o":"h"}},"beta":{{"t":"{BETA["t"]}","bar":"{BETA["bar"]}","d":"{BETA["d"]}","o":"h"}}' + '}'
     nav = ''.join(f'<li><a href="#{x[0]}" data-s="{x[0]}">{ic(x[2])}{x[1]}</a></li>' if x else f'<li class="go"><a href="{REF}" target="_blank" rel="sponsored noopener"><span>{ic("arrow")}</span>Register</a></li>' for x in NAV)
     robots = 'index,follow,max-image-preview:large' if LIVE else 'noindex,nofollow'
     draft = '' if LIVE else '<p>Private draft for MTG. Not published.</p>'
@@ -192,9 +230,13 @@ def page():
 
 <section class="sec" id="what"><h2>What Is Private Alpha?</h2><p class="lead">Press play. It takes less than a minute, and I explain it in my own voice.</p>{what()}</section>
 
+<section class="sec" id="beta"><h2>What Is Beta Testing?</h2><p class="lead">Think of a big show, the night before it opens. Press play, it's under a minute.</p>{beta()}</section>
+
 <section class="sec" id="steps"><h2>How You&nbsp;Get&nbsp;In, Step&nbsp;By&nbsp;Step</h2><p class="lead">You do the first two today. It takes a few minutes.</p>{how()}{deck("How you get in", [slide(*x) for x in STEPS])}</section>
 
 <section class="sec" id="team"><h2>Who Is Behind It?</h2><p class="lead">These are the people who show up on their calls. I'm sharing how they introduce themselves. I haven't checked their backgrounds yet.</p>{deck("Who is behind it", [person(p) for p in PEOPLE])}</section>
+
+<section class="sec" id="hear"><h2>Hear It From Them</h2><p class="lead">Real questions, in their own words, from their open calls. Swipe, press play, then make up your own mind.</p>{hear()}</section>
 
 <section class="sec" id="honest"><h2>What I Know, And What I'm Still Waiting For</h2><p class="lead">You're my tribe, so you get the same list I keep for myself.</p>
 <div class="ls"><h3>What I know</h3>{lst(KNOWN, "tick")}<h3>What I'm still waiting for</h3><div class="w">{lst(WAITING, "wait")}</div></div></section>

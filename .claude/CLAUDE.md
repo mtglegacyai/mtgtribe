@@ -996,6 +996,13 @@ for ads, plus a short tutorial. **Live since 30 Dec 2026** (MTG: "Publish it", a
   a clean, short, professional explainer video"; private preview first, then "Yes": live since 31 Dec 2026):** 0:56, 16:9, his V3 voice (one request), no greeting, signature, music or sound effects; our own 3D pictures (a bus for "their team drives", the
   airport money exchange for market making, the waiting list and the door). It took the place of the three picture cards in section `#what`; its words sit folded under it ("Prefer To Read It?",
   `WHATX` in build.py: they are the transcript, word for word). Kit: private bucket `prenet-media`, `private-alpha/2026-12-30/explainer/`. build.py stops on a few words that stay off the page: keep that check.
+- **"What Is Beta Testing?" is a short film too (MTG, 31 Dec 2026: the text version made the page "look too big"; private preview first, then "Yes": live since 31 Dec 2026):** 0:54, 16:9, his V3 voice (one
+  request), no greeting, music, sound effects or signature; our own 3D pictures (a big show, the night before it opens: a few invited people, a loose light, the crew fixes it; then the same for an app). Section `#beta`,
+  `BETA` and `BETAX` (the words) in build.py; the clip button "Hear It From Terrel" stays right under it. Kit: private bucket, `private-alpha/2026-12-30/explainer-beta/`.
+- **"Hear It From Them" (`#hear`, live since 31 Dec 2026): 11 short clips in three carousels** (MTG: "a nice beautiful carousel so that people can swipe left and right ... make the page look leaner and smaller"):
+  `clips.py` has the groups; `deck(..., 'shelf')` draws them (small laptops, the next one peeking in, two at a time on a laptop; the whole card plays in the pop-up). A new clip goes into a group there, never into a
+  long list. Minri and Alexia joined the team carousel the same day (he likes that women are shown too: keep that balance). His taste for this page: lean; long text becomes a short film or is folded away.
+- **"No" means no on this page's register line** (MTG, 31 Dec 2026): do not add a line about register searches to the page, and do not ask again.
 - A lesson for every tutorial with two cuts from one take: `place_voice.py` must cut from the list of ALL recorded sentences, not only the ones in that cut, or the unused ones play underneath. Always
   listen back to the finished file.
 

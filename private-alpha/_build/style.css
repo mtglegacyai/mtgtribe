@@ -130,8 +130,8 @@ footer p+p{margin-top:10px}footer a{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.vplay,.vplay *,.vplay *::before,.vplay *::after,.pill i{animation:none!important}}
 @media (max-width:345px){.btn{font-size:1rem;gap:8px;padding-inline:12px}}
 .rd{max-width:640px;margin:0 auto}.rd details p+p{margin-top:10px}.rd .nt{color:var(--mut);font-size:.96rem}
-/* what is beta testing: one card */
-.one{margin-top:22px}.one h3+p{margin-top:0}.one p+h3{margin-top:22px}.pb{margin-top:20px;width:100%;max-width:340px}
+/* what is beta testing: the clip button under the film */
+.pbw{text-align:center;margin:0}.pb{width:100%;max-width:340px}
 .pb i{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:linear-gradient(180deg,#fbe7b4,#d9ac52);color:#1a1206}.pb svg,.pb i svg{width:15px;height:15px;color:inherit;margin-left:2px}
 /* hear it from them: the rows */
 .gh{font-size:1.18rem;font-weight:650;margin:28px 0 12px;color:var(--gold)}

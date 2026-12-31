@@ -75,21 +75,3 @@ S5 = wrap('A person thinks about one hundred dollars, the minimum: registering i
     '<g transform="translate(360,92)"><g class="beat"><circle r="50" cy="4" fill="#8a6124"/><circle r="50" fill="url(#g-gold)"/><circle r="40" fill="none" stroke="rgba(90,58,10,.45)" stroke-width="2.5"/><text y="11" text-anchor="middle" font-size="31" font-weight="700" fill="#5a3a0a">$100</text></g></g>' +
     '<g transform="translate(118,226)"><rect x="-92" y="-34" width="184" height="68" rx="16" fill="#07090c" stroke="rgba(123,231,218,.5)"/><text y="-5" text-anchor="middle" font-size="21" font-weight="700" fill="#8ff0e2">Registering</text><text y="18" text-anchor="middle" font-size="20" fill="#e9eef3">is free</text></g>'
     '<g transform="translate(524,226)"><rect x="-92" y="-34" width="184" height="68" rx="16" fill="#07090c" stroke="rgba(227,189,107,.5)"/><text y="-5" text-anchor="middle" font-size="21" font-weight="700" fill="#f0cf8a">Taking part</text><text y="18" text-anchor="middle" font-size="20" fill="#e9eef3">is your choice</text></g>'), False)
-
-# what beta testing means: a dress rehearsal. The team fixes a lamp on stage while a small first audience watches and speaks up
-def back(x, y, s, hair, top, cls='bob', d=0):
-    """somebody in the seats, seen from behind"""
-    return f'<g transform="translate({x},{y}) scale({s})"><g class="{cls}" style="animation-delay:{d}s"><path d="M-38 60q0 -46 38 -46t38 46z" fill="{top}"/><rect x="-8" y="4" width="16" height="16" fill="#6d4630"/><circle r="20" cy="-6" fill="{hair}"/></g></g>'
-
-
-S6 = wrap('A dress rehearsal: a small audience watches while the team on stage fixes a loose lamp', (
-    '<rect width="640" height="236" fill="#141a21"/><rect y="236" width="640" height="26" fill="#5a3f2a"/><rect y="236" width="640" height="4" fill="#8a6544"/>'
-    '<path d="M322 44 L232 236 H470z" fill="#ffdf9b" opacity=".2"/>'
-    '<path d="M0 0h128q-8 60 -34 118t-20 118H0z" fill="#7d2b32"/><path d="M36 0q-2 120 -14 236M78 0q-4 110 -34 236M112 0q-10 90 -40 160" stroke="rgba(0,0,0,.28)" stroke-width="7" fill="none"/>'
-    '<path d="M640 0h-128q8 60 34 118t20 118h74z" fill="#7d2b32"/><path d="M604 0q2 120 14 236M562 0q4 110 34 236M528 0q10 90 40 160" stroke="rgba(0,0,0,.28)" stroke-width="7" fill="none"/><rect width="640" height="26" fill="#93363e"/>'
-    '<g transform="translate(322,26)"><g class="beat"><path d="M0 0v14" stroke="#c9ced6" stroke-width="4"/><path d="M-20 34q0 -22 20 -22t20 22z" fill="url(#g-sil)"/><ellipse cy="35" rx="20" ry="6" fill="#ffe9b8"/></g></g>'
-    '<path d="M286 236V96M330 236V96M286 118h44M286 146h44M286 174h44M286 202h44" stroke="#a9b3bf" stroke-width="5" stroke-linecap="round"/>' +
-    person(308, 160, .92, 0, '#2f9c93', '#120d0b') + '<path d="M321 120l14 -30" stroke="#8d5a3b" stroke-width="5.500" stroke-linecap="round"/><path d="M331 92l9 -16" stroke="#dfe5eb" stroke-width="5" stroke-linecap="round"/>' +
-    person(420, 240, 1.15, 3, '#5a7fb0', '#2a1a12', face=-1) + '<g transform="translate(396,178) rotate(-6)"><rect x="-16" y="-20" width="32" height="42" rx="4" fill="#eef2f6"/><path d="M-9 -9h18M-9 0h18M-9 9h11" stroke="#7b8590" stroke-width="3"/></g>'
-    '<g class="popin"><rect x="96" y="246" width="216" height="46" rx="23" fill="#eef2f6"/><path d="M196 290l10 16 12 -16z" fill="#eef2f6"/><text x="204" y="276" text-anchor="middle" font-size="21" font-weight="700" fill="#11151a">"That lamp is loose"</text></g>' +
-    back(120, 330, 1.05, '#14100e', '#b8763a', d=-.2) + back(212, 334, 1.1, '#3b2416', '#4f8f8a', d=-.5) + back(306, 330, 1.05, '#d9b36a', '#7b9a5a', d=-.1) + back(400, 334, 1.1, '#0d0a08', '#c7577a', d=-.6) + back(494, 330, 1.05, '#8b8f96', '#9a7bc0', d=-.35)))

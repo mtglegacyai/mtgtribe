@@ -16,7 +16,7 @@ M24 = dict(code='m24', n=24, f='private-alpha-meeting-24', t='What Happens After
 MEET = [
     dict(code='m10', n=10, f='private-alpha-meeting-10', t='What Is The Product?', w='30 October 2026', who='Terrel, Owen, Ian and Nick', d='46:28',
          x='Start here. They explain the whole idea from the beginning, and Ian shares how he looks at a project before he trusts it.', k=[
-        (429, 'Market making, with an airport money exchange'), (809, 'How to spot a bad project'), (1818, 'Seeing your own positions and reports'),
+        (440, 'Market making, with an airport money exchange'), (809, 'How to spot a bad project'), (1818, 'Seeing your own positions and reports'),
         (1928, 'Around the kitchen table, with nine grandchildren'), (2631, 'Why it has to be simple')]),
     dict(code='m11', n=11, f='private-alpha-meeting-11', t='Protecting Your Capital', w='3 November 2026', who='Terrel, Owen, Ian and Tyler', d='39:18',
          x="How they look after people's money, in their own words. Ian also says it plainly: digital assets are risky.", k=[

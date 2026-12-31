@@ -985,7 +985,7 @@ for ads, plus a short tutorial. **Live since 30 Dec 2026** (MTG: "Publish it", a
   `tools/media/r2media.py sync` before a rebuild that uses a new one. The tutorial kit, the transcripts, the fact sheet and the labelled people sheet stay in the private bucket `prenet-media`, folder
   `private-alpha/2026-12-30/` (its `page.tar.gz` also holds the videos: a rebuild needs them in place).
 - **Two calls and the inside of the app are confidential.** Until Alpha Wave gives MTG written permission: no app screens, no clip, slide or fact from those calls on a page, in a video or in an ad. The
-  fact sheet says which calls are open. The tutorial has two cuts: the public one (register, wait, log in; 1:46) and the full one (3:03), which is only for MTG.
+  fact sheet says which calls are open. The tutorial has two cuts: the public one (second version, 3:03, live since 31 Dec 2026, MTG: "Put it live": the list, the invitation and its password, logging in, $100, why the test phase matters; kit in the bucket, `tutorial-v2/`) and the older full one (3:03), which is only for MTG and still has the old log-in step: rebuild it from the same voice take before he uses it.
 - The page never quotes their return figures, says "Invited by MTG" and "not the official website", and keeps the list "What I Know, And What I'm Still Waiting For". Update that list as answers come in.
 - **Registers checked 30 Dec 2026 (MTG: "Yes, check the official company and regulator registers"):** no licence under this name in any register that opened (South Africa, Singapore, Hong Kong, Dubai,
   European Union, United States), no company that can be linked to it, no warning about it. Never write that it is licensed, registered or legal, and never point to Alpha Wave Global, LP (another firm).

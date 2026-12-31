@@ -11,4 +11,8 @@ PEOPLE = [
          q="We are the boring people. You get to see me.", at='Tyler, on an open call', alt='Tyler on an open Alpha Wave call', spot='--px:74%;--py:71%'),
     dict(k='nick', name='Nick', role='Shares the vision, and closes the calls.', bar='Nick: how early this is', vt='Nick on how early this is', d='0:26',
          q="You're so early to the company that we haven't even announced the name yet.", at='Nick, on an open call', alt='Nick on an open Alpha Wave call', spot='--px:74%;--py:71%'),
+    dict(k='minri', name='Minri', role='From Manila. Works with the developers on the design, the website and the app, and looks after the first testers.', bar='Minri: the first testers', vt='Minri on the first testers', d='0:34',
+         q="You would get the feel of what's coming next.", at='Minri, on an open call', alt='Minri on an open Alpha Wave call', spot='--px:74%;--py:71%'),
+    dict(k='alexia', name='Alexia', role='Comes from the capital markets in Asia Pacific, they say. Speaks for the Chinese channel.', bar='Alexia: the Chinese channel', vt='Alexia, the Chinese channel', d='0:38',
+         q="I will speak in Chinese Mandarin during the meeting.", at='Alexia, on an open call', alt='Alexia on an open Alpha Wave call', spot='--px:74%;--py:71%'),
 ]

@@ -83,8 +83,18 @@ FAQ = [
     ('Do you earn something if I register?', "I might, later. My link places you in my team, and once their referral plan opens I could earn from it. You pay nothing extra."),
     ('Is this the official website?', "No. This is my own page, as a beta tester. The Register button takes you to the official website, firstwavealpha.com."),
 ]
+# "What Is Beta Testing?" (MTG, 31 Dec 2026: "a line or two that explains what is beta testing, so that people understand ... not everything is
+# going to be perfect from day one"). The fees line is his own experience, never an offer: offers change.
+BETA = [
+    ("Don't Expect Perfect From Day One", ["Beta testing is that rehearsal for an app. A small group uses it before it opens to everyone. The team sees how they use it, fixes what doesn't work, and makes it better.",
+                                           "So some things may be slow, change, or not work yet. That's not a surprise. That's what the testing is for."]),
+    ("Why It's Worth Being In The Room", ["You learn the app while it's still small. Your feedback helps shape it. And one day, you can say you were there from the start.",
+                                          "When I joined in December, I paid no deposit fee and no performance fee. That can change, so read the fees on your own screen before you put anything in."]),
+]
 # people: key, name, what they do (as they introduce themselves on their calls), the quote, where it was said, clip (file, length, title) or None
 from people import PEOPLE
+from clips import FIRST, GROUPS
+CLIPS = [FIRST] + [c for _, g in GROUPS for c in g]
 
 
 def deck(name, slides):
@@ -133,6 +143,23 @@ def what():
             f'<div class="fq rd"><details><summary>Prefer To Read It?<i></i></summary><div>{"".join(f"<p>{esc(p)}</p>" for p in WHATX)}<p class="nt">The rand prices are only an example.</p></div></details></div>')
 
 
+def beta():
+    b = next(c for c in CLIPS if c['k'] == 'hear-beta')
+    return (f'<article class="sl one">{S.S6}<div class="tx">' + ''.join(f'<h3>{esc(h)}</h3>' + ''.join(f'<p>{esc(p)}</p>' for p in ps) for h, ps in BETA)
+            + f'<button type="button" class="mini pb" data-play="{b["k"]}"><i>{PF}</i>Hear It From Terrel ({b["d"]})</button></div></article>')
+
+
+def hear():
+    """the first clip in the big laptop, the others as rows: the whole row plays, in the pop-up laptop"""
+    c = FIRST
+    img = f'<img src="img/{c["k"]}-640.webp" srcset="img/{c["k"]}-640.webp 640w, img/{c["k"]}-1280.webp 1280w" sizes="(max-width:760px) 88vw, 620px" width="1280" height="720" loading="lazy" decoding="async" alt="Terrel Transtrum on an open call: what is it, really?">'
+    b = f'<button type="button" class="vplay pulse" style="--px:74%;--py:71%" data-code="{c["k"]}" data-src="media/{c["k"]}.mp4" aria-label="{esc("Play: " + c["q"] + " (" + c["d"] + ")")}"><span class="pbtn">{PF}</span></button>'
+    big = f'<figure class="vid mtgp hw"><div class="pl pl-h"><div class="pl-dev">{bar(c["q"], c["d"])}<div class="pl-scr">{img}{b}</div></div><i class="pl-deck" aria-hidden="true"><i></i></i></div></figure>'
+    row = lambda c: (f'<li><button type="button" class="row" data-play="{c["k"]}" aria-label="{esc("Play: " + c["q"] + " " + c["who"] + ", " + c["d"])}"><span class="lt"><img src="img/{c["k"]}.webp" width="480" height="270" loading="lazy" decoding="async" alt=""><i>{PF}</i></span>'
+                     f'<span class="rt"><b>{esc(c["q"])}</b><small>{esc(c["who"])} · {c["d"]}</small></span></button></li>')
+    return big + ''.join(f'<h3 class="gh">{esc(g)}</h3><ul class="rows">{"".join(row(c) for c in cs)}</ul>' for g, cs in GROUPS)
+
+
 def ld():
     x = {'@type': 'VideoObject', 'name': 'What Is Private Alpha (Alpha Wave)?', 'description': DESC, 'thumbnailUrl': URL + 'img/what-cover-1280.webp', 'uploadDate': '2026-12-30T20:00:00+02:00', 'duration': WHAT['iso'],
          'contentUrl': URL + f'media/{WHAT["f"]}-1080p.mp4', 'transcript': ' '.join(WHATX), 'inLanguage': 'en', 'creator': {'@type': 'Person', 'name': 'MTG', 'url': 'https://mtgtribe.com/'}}
@@ -154,7 +181,7 @@ def page():
     pcss = open(os.path.join(REPO, 'assets/tribe/mtg-player.css'), encoding='utf-8').read()
     js = open(os.path.join(HERE, 'page.js'), encoding='utf-8').read()
     pjs = open(os.path.join(REPO, 'assets/tribe/mtg-player.js'), encoding='utf-8').read()
-    vids = '{' + ','.join(f'"{p["k"]}":{{"t":"{p["vt"]}","bar":"{p["bar"]}","d":"{p["d"]}","o":"h"}}' for p in PEOPLE if p.get('d')) + f',"how":{{"t":"{HOW["t"]}","bar":"{HOW["bar"]}","d":"{HOW["d"]}","o":"v","s":"media/{HOW["f"]}.mp4","h":"media/{HOW["f"]}-1080p.mp4","p":"img/how-poster.webp"}},"what":{{"t":"{WHAT["t"]}","bar":"{WHAT["bar"]}","d":"{WHAT["d"]}","o":"h"}}' + '}'
+    vids = '{' + ','.join(f'"{p["k"]}":{{"t":"{p["vt"]}","bar":"{p["bar"]}","d":"{p["d"]}","o":"h"}}' for p in PEOPLE if p.get('d')) + ''.join(f',"{c["k"]}":{{"t":"{c["q"]}","bar":"{c["q"]}","d":"{c["d"]}","o":"h","s":"media/{c["k"]}.mp4"}}' for c in CLIPS) + f',"how":{{"t":"{HOW["t"]}","bar":"{HOW["bar"]}","d":"{HOW["d"]}","o":"v","s":"media/{HOW["f"]}.mp4","h":"media/{HOW["f"]}-1080p.mp4","p":"img/how-poster.webp"}},"what":{{"t":"{WHAT["t"]}","bar":"{WHAT["bar"]}","d":"{WHAT["d"]}","o":"h"}}' + '}'
     nav = ''.join(f'<li><a href="#{x[0]}" data-s="{x[0]}">{ic(x[2])}{x[1]}</a></li>' if x else f'<li class="go"><a href="{REF}" target="_blank" rel="sponsored noopener"><span>{ic("arrow")}</span>Register</a></li>' for x in NAV)
     robots = 'index,follow,max-image-preview:large' if LIVE else 'noindex,nofollow'
     draft = '' if LIVE else '<p>Private draft for MTG. Not published.</p>'
@@ -192,9 +219,13 @@ def page():
 
 <section class="sec" id="what"><h2>What Is Private Alpha?</h2><p class="lead">Press play. It takes less than a minute, and I explain it in my own voice.</p>{what()}</section>
 
+<section class="sec" id="beta"><h2>What Is Beta Testing?</h2><p class="lead">Think of a dress rehearsal. A small audience watches before opening night, so whatever is loose gets fixed before the whole town arrives.</p>{beta()}</section>
+
 <section class="sec" id="steps"><h2>How You&nbsp;Get&nbsp;In, Step&nbsp;By&nbsp;Step</h2><p class="lead">You do the first two today. It takes a few minutes.</p>{how()}{deck("How you get in", [slide(*x) for x in STEPS])}</section>
 
 <section class="sec" id="team"><h2>Who Is Behind It?</h2><p class="lead">These are the people who show up on their calls. I'm sharing how they introduce themselves. I haven't checked their backgrounds yet.</p>{deck("Who is behind it", [person(p) for p in PEOPLE])}</section>
+
+<section class="sec" id="hear"><h2>Hear It From Them</h2><p class="lead">Real questions, answered on their open calls. Short clips, with every word on screen. These are their words, so listen, then make up your own mind.</p>{hear()}</section>
 
 <section class="sec" id="honest"><h2>What I Know, And What I'm Still Waiting For</h2><p class="lead">You're my tribe, so you get the same list I keep for myself.</p>
 <div class="ls"><h3>What I know</h3>{lst(KNOWN, "tick")}<h3>What I'm still waiting for</h3><div class="w">{lst(WAITING, "wait")}</div></div></section>

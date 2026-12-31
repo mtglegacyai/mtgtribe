@@ -43,7 +43,7 @@
   q.forEach(function (x) { x.addEventListener('toggle', function () { if (x.open) q.forEach(function (y) { if (y !== x) y.open = false; }); }); });
 
   /* where am I: the bottom bar, and Up and Down (they step aside for buttons and videos) */
-  var secs = $$('main>section[id]'), links = $$('.bb a[data-s]'), ud = d.querySelector('.ud'), avoid = $$('.btn,.ar,.vid,.mini,.dots'), tick;
+  var secs = $$('main>section[id]'), links = $$('.bb a[data-s]'), ud = d.querySelector('.ud'), avoid = $$('.btn,.ar,.vid,.mini,.dots,.row'), tick;
   function top(e) { return e.getBoundingClientRect().top; }
   function look() {
     tick = 0; var cur = '';

@@ -235,6 +235,7 @@ h1 .h{font-size:clamp(2.6rem,14vw,4.6rem);line-height:.98;color:var(--teal);text
 .end{text-align:center;display:grid;justify-items:center;padding-top:0;overflow:hidden}
 .end .sc{width:calc(100% + 2*clamp(18px,5vw,44px));max-width:none;height:auto;margin-bottom:26px}
 .end .btn{margin-top:22px}.end .mini{margin-top:14px}
+.mini.tg svg{color:#5cb8f0}.two{display:grid;gap:10px;margin-top:14px}.end .two .mini{margin:0}@media(min-width:700px){.two{grid-template-columns:auto auto}}
 footer{max-width:var(--col);margin:22px auto 0;padding:22px 20px 30px;font-size:.92rem;line-height:1.55;color:#b4bdc7;text-align:center;background:rgba(7,9,12,.9);border-radius:28px 28px 0 0}
 footer p+p{margin-top:10px}footer a{color:var(--ink)}
 /* bottom bar, Up and Down */
@@ -295,6 +296,8 @@ footer p+p{margin-top:10px}footer a{color:var(--ink)}
 .shelf .ctl{margin-top:12px}
 /* room at the sides: the arrows stand left and right of the clip, the dots under it */
 @media (min-width:700px){.gh{justify-content:center;gap:12px;font-size:1.3rem;margin-top:40px}.gh small{font-size:.9rem}.shelf{display:grid;grid-template-columns:52px minmax(0,540px) 52px;justify-content:center;align-items:center;gap:0 18px}.shelf .rail{grid-area:1/2}.shelf .ctl{display:contents}.shelf .ar{grid-area:1/1}.shelf .dots+.ar{grid-area:1/3}.shelf .dots{grid-area:2/2;margin-top:8px}.cb{padding:16px 16px 18px}.cb b{font-size:1.24rem}}
+/* the video an email link points at */
+.cd.here{border-color:var(--gold)}.here .lp i{animation:here 1.8s ease-out infinite}@keyframes here{0%{box-shadow:0 0 0 0 rgba(255,214,110,.6),0 8px 20px rgba(0,0,0,.5)}70%,100%{box-shadow:0 0 0 18px rgba(255,214,110,0),0 8px 20px rgba(0,0,0,.5)}}@media(prefers-reduced-motion:reduce){.here .lp i{animation:none}}
 /* the full meetings: the moments, and the playlist (meetings.py, meet.js) */
 .mk{text-align:center;color:var(--mut);font-size:.98rem;margin:-10px 0 18px}.ce{text-align:center}
 .mo{display:grid;gap:2px;margin:0 -8px}.mo button{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;width:100%;min-height:50px;padding:7px 8px;border-radius:14px;text-align:left;line-height:1.3;color:#dbe2e9;transition:background .2s}
@@ -663,7 +666,7 @@ footer p+p{margin-top:10px}footer a{color:var(--ink)}
     a[0].onclick = function () { to(i - 1); }; a[1].onclick = function () { to(i + 1); };
     dots.forEach(function (b, n) { b.onclick = function () { to(n); }; });
     w.addEventListener('resize', function () { fit(); r.scrollLeft = at(i); });
-    fit(); return { el: k, step: function (n) { to(i + n); } };
+    fit(); return { el: k, step: function (n) { to(i + n); }, jump: function (b) { var n = s.findIndex(function (x) { return x.contains(b); }); if (n >= 0) { goal = -1; i = Math.min(n, last); r.scrollLeft = at(i); mark(); } } };
   });
   d.addEventListener('keydown', function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || /VIDEO|INPUT/.test((e.target || {}).tagName)) return;
@@ -675,6 +678,30 @@ footer p+p{margin-top:10px}footer a{color:var(--ink)}
   /* one answer open at a time */
   var q = $$('.fq details');
   q.forEach(function (x) { x.addEventListener('toggle', function () { if (x.open) q.forEach(function (y) { if (y !== x) y.open = false; }); }); });
+
+  /* a link from an email names its video (?clip=hear-risk): bring it into view, and start it if this browser lets a video start by itself.
+     Only a video of this page counts; anything else is ignored. If the browser says no, it waits right there, with its play button. */
+  (function () {
+    var k = '', V = w.MTGV || {}; try { k = new URLSearchParams(location.search).get('clip') || ''; } catch (e) {}
+    if (!d.getElementById('hear') || !Object.prototype.hasOwnProperty.call(V, k)) return;
+    var b = $$('.cb,.vplay').filter(function (x) { return (x.getAttribute('data-play') || x.getAttribute('data-code')) === k; })[0]; if (!b) return;
+    var box = b.closest('.cd,.vid'), hands = false, begun = false;
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) { w.addEventListener(e, function () { hands = true; }, { passive: true, capture: true, once: true }); });
+    function place() { if (hands || begun) return; decks.forEach(function (x) { if (x.el.contains(b)) x.jump(b); }); var r = box.getBoundingClientRect(), t = d.querySelector('.top').offsetHeight, f = w.innerHeight - d.querySelector('.bb').offsetHeight;
+      w.scrollBy({ top: r.top - Math.max(t + 10, (t + f - r.height) / 2), behavior: 'instant' }); }   /* in the middle of the room between the two bars */
+    function start() {
+      place(); box.classList.add('here');
+      /* ask the browser with a tenth of a second of silence, so no player opens only to stand still */
+      var n = 800, u = new Uint8Array(44 + n), a = new DataView(u.buffer), str = function (o, t) { for (var j = 0; j < t.length; j++) u[o + j] = t.charCodeAt(j); };
+      str(0, 'RIFF'); a.setUint32(4, 36 + n, true); str(8, 'WAVEfmt '); a.setUint32(16, 16, true); a.setUint16(20, 1, true); a.setUint16(22, 1, true);
+      a.setUint32(24, 8000, true); a.setUint32(28, 8000, true); a.setUint16(32, 1, true); a.setUint16(34, 8, true); str(36, 'data'); a.setUint32(40, n, true); u.fill(128, 44);
+      var url = URL.createObjectURL(new Blob([u], { type: 'audio/wav' })), p = new Audio(url).play();
+      if (p) p.then(function () { if (!hands && !d.hidden) { place(); begun = true; b.click(); } }, function () {}).then(function () { URL.revokeObjectURL(url); });
+    }
+    var gone = false, run = function () { if (!gone) { gone = true; start(); } };
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(run); setTimeout(run, 1200);
+    w.addEventListener('load', function () { place(); setTimeout(place, 300); });
+  })();
 
   /* where am I: the bottom bar, and Up and Down (they step aside for buttons and videos) */
   var secs = $$('main>section[id]'), links = $$('.bb a[data-s]'), ud = d.querySelector('.ud'), avoid = $$('.btn,.ar,.vid,.mini,.dots,.cb'), tick;

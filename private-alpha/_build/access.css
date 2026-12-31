@@ -30,7 +30,7 @@ h1 .h{font-size:clamp(2.4rem,12.6vw,3.7rem)}h1 .hb{font-size:clamp(1.22rem,5.6vw
 .done svg.ok circle{fill:rgba(123,231,218,.1);stroke:currentColor;stroke-width:3}.done svg.ok path{fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60}
 .mov .done svg.ok path{animation:tk .5s .15s both}@keyframes tk{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
 .done h2{font-size:clamp(1.8rem,8vw,2.6rem);line-height:1.08;letter-spacing:-.025em;font-weight:660;overflow-wrap:anywhere}
-.done p{color:#cdd4dc;margin-top:12px;max-width:40ch;text-wrap:pretty}.done .btn{margin-top:22px}.done .cn{font-size:.98rem;color:var(--mut)}.done .cn b{color:var(--gold)}
+.done p{color:#cdd4dc;margin-top:12px;max-width:40ch;text-wrap:pretty}.done .btn{margin-top:22px}.done .mini{margin-top:12px}.done .cn{font-size:.98rem;color:var(--mut)}.done .cn b{color:var(--gold)}
 .pv{margin-top:14px;padding:11px 14px;border-radius:14px;border:1px dashed rgba(235,201,129,.55);color:var(--gold)!important;font-size:.92rem;line-height:1.45}
 [hidden]{display:none!important}
 @media(min-width:760px){h1 .h{font-size:3.4rem}h1 .hb{font-size:1.72rem}}
@@ -39,3 +39,4 @@ h1 .h{font-size:clamp(2.4rem,12.6vw,3.7rem)}h1 .hb{font-size:clamp(1.22rem,5.6vw
 @media(max-height:700px) and (min-width:760px){.hero{padding:12px 0}.hero .sec{padding-block:20px}h1{margin:8px 0}}
 footer{margin-top:0;padding:4px 20px max(6px,env(safe-area-inset-bottom));border-radius:0;text-align:left}footer .dt summary{min-height:44px;font-size:.8rem;font-weight:500;color:#b4bdc7}footer .dt summary:after{width:8px;height:8px}
 footer .dt p{font-size:.84rem;line-height:1.5;text-wrap:pretty}footer p+p{margin-top:0}
+@media(max-height:640px){.done{padding:0}.done svg.ok{width:54px;height:54px;margin-bottom:10px}.done h2{font-size:1.7rem}.done p{margin-top:8px;line-height:1.45}.done .btn{margin-top:14px}.done .mini{margin-top:10px}}

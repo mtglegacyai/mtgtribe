@@ -51,7 +51,10 @@ def btn(t='Register Now, It\'s Free'):
 
 
 # ------------------------------------------------------------------ the words
-ROT = ['An Open Door.', 'A Quiet List.', 'One Free Account.', 'The First Wave.']
+# the heading says what the page is for (MTG, 31 Dec 2026: he picked it from three)
+H1, H1B = 'Beta Testers Wanted.', 'Be One Of The First Inside Private Alpha.'
+LEAD = "Private Alpha is a new wealth app that isn't open to the public yet. Register free, and your name goes on the list. Tester invitations come by email, in small groups, so watch your inbox."
+NOPROMISE = "Registering doesn't guarantee an invitation."
 # "What Is Private Alpha?" is a short film (MTG, 30 Dec 2026: "much better when explained through a short video. Use my voice, but not my intro
 # and outro, no music background"). WHATX is the narration, word for word. The film and these words follow the rules above: open calls and MTG's own words.
 WHAT = dict(code='what', t='What Is Private Alpha?', bar='What Is Private Alpha?', d='0:56', iso='PT56S', f='what-is-private-alpha')
@@ -255,10 +258,10 @@ def page():
     nav = navbar([('#' + x[0], x[1], x[2]) if x else None for x in NAV])
     main = f'''<section class="hero" id="start"><div class="sec">
 <p class="pill"><i></i>Private beta, by invitation</p>
-<h1><span class="l">For Once, We're Early.</span> <span class="l">It Starts With</span> <span class="rot">{"".join(f'<span{"" if i == 0 else " aria-hidden=true"}>{t}</span>' for i, t in enumerate(ROT))}</span></h1>
-<p class="lead">Private Alpha is a new wealth app that hasn't opened its doors yet. I'm inside as a beta tester. Register free with my invitation, and wait for yours by email.</p>
+<h1><span class="h">{H1}</span> <span class="hb">{H1B}</span></h1>
+<p class="lead">{LEAD}</p>
 {btn()}
-<p class="fine">Opens the official Alpha Wave website. Your invitation from me stays attached.</p>
+<p class="fine"><b>{NOPROMISE}</b> Opens the official Alpha Wave website. Your invitation from me stays attached.</p>
 <ul class="tiles"><li><b>$0</b>to register</li><li><b>Email</b>brings your invitation</li><li><b>$100</b>to take part, if you choose</li></ul>
 </div></section>
 

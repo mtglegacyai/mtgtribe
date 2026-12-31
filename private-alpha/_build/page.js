@@ -20,10 +20,10 @@
   var seen = 'IntersectionObserver' in w ? new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('run', e.isIntersecting); }); }, { threshold: .25 }) : null;
   $$('.sl,.end').forEach(function (e) { seen ? seen.observe(e) : e.classList.add('run'); });
 
-  /* decks: arrows, dots, a finger, the left and right keys. Some show one slide at a time, the clips show more: at(n) is where slide n starts,
-     last is the furthest one the row can stop at, and a row that fits as a whole shows no arrows */
+  /* decks: arrows, dots, a finger, the left and right keys. One slide at a time: at(n) is where slide n starts,
+     last is the furthest one the row can stop at */
   var decks = $$('.deck').map(function (k) {
-    var r = k.querySelector('.rail'), s = $$('.sl', r), dots = $$('.dots button', k), a = $$('.ar', k), i = 0, last = 0, t;
+    var r = k.querySelector('.rail'), s = $$('.sl', r), dots = $$('.dots button', k), a = $$('.ar', k), i = 0, last = 0, t, goal = -1;
     function end() { return Math.max(0, r.scrollWidth - r.clientWidth); }
     function at(n) { return Math.min(s[n].offsetLeft - s[0].offsetLeft, end()); }
     function mark() { dots.forEach(function (b, n) { b.setAttribute('aria-current', n === i); }); a[0].disabled = i === 0; a[1].disabled = i === last; }
@@ -31,9 +31,11 @@
       last = 0; while (last < s.length - 1 && at(last) < end() - 2) last++;
       dots.forEach(function (b, n) { b.hidden = n > last; }); k.querySelector('.ctl').hidden = !last; if (i > last) i = last; mark();
     }
-    function to(n) { i = Math.max(0, Math.min(last, n)); r.scrollTo({ left: at(i), behavior: still ? 'auto' : 'smooth' }); mark(); }
+    function to(n) { goal = i = Math.max(0, Math.min(last, n)); r.scrollTo({ left: at(i), behavior: still ? 'auto' : 'smooth' }); mark(); }
+    /* on the way to a slide, quick taps keep counting from that slide; a finger or a wheel takes over */
+    ['pointerdown', 'touchstart', 'wheel'].forEach(function (e) { r.addEventListener(e, function () { goal = -1; }, { passive: true }); });
     r.addEventListener('scroll', function () {
-      clearTimeout(t); t = setTimeout(function () { var x = r.scrollLeft, n, b = 0; for (n = 1; n <= last; n++) if (Math.abs(at(n) - x) < Math.abs(at(b) - x)) b = n; i = b; mark(); }, 90);
+      clearTimeout(t); t = setTimeout(function () { if (goal >= 0) { var g = goal; goal = -1; if (Math.abs(at(g) - r.scrollLeft) > 2) r.scrollTo({ left: at(g), behavior: 'auto' }); i = g; mark(); return; } var x = r.scrollLeft, n, b = 0; for (n = 1; n <= last; n++) if (Math.abs(at(n) - x) < Math.abs(at(b) - x)) b = n; i = b; mark(); }, 120);
     }, { passive: true });
     a[0].onclick = function () { to(i - 1); }; a[1].onclick = function () { to(i + 1); };
     dots.forEach(function (b, n) { b.onclick = function () { to(n); }; });

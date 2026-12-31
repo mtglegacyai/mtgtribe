@@ -169,11 +169,11 @@ def beta():
 
 
 def hear():
-    """each group is a deck like the ones above it (MTG, 31 Dec 2026: "a nice beautiful carousel so that people can swipe left and right"): small
-    laptops side by side, the next one peeking in. The whole card plays, in the pop-up laptop"""
-    card = lambda c: (f'<article class="sl cd"><button type="button" class="cb" data-play="{c["k"]}" aria-label="{esc("Play: " + c["q"] + " " + c["who"] + ", " + c["d"])}"><span class="lp"><span><img src="img/{c["k"]}.webp" width="480" height="270" loading="lazy" decoding="async" alt=""></span><i>{PF}</i></span>'
+    """each group is a deck like the ones above it (MTG, 31 Dec 2026: "a nice beautiful carousel so that people can swipe left and right"): one
+    whole clip at a time on every screen, never a piece of the next one, and a badge with the number of clips. The whole card plays, in the pop-up laptop"""
+    card = lambda c: (f'<article class="sl cd"><button type="button" class="cb" data-play="{c["k"]}" aria-label="{esc("Play: " + c["q"] + " " + c["who"] + ", " + c["d"])}"><span class="lp"><span><img src="img/{c["k"]}.webp" srcset="img/{c["k"]}.webp 480w, img/{c["k"]}-960.webp 960w" sizes="(max-width:699px) 84vw, 510px" width="480" height="270" loading="lazy" decoding="async" alt=""></span><i>{PF}</i></span>'
                       f'<b>{esc(c["q"])}</b><small>{esc(c["who"])} · {c["d"]}</small></button></article>')
-    return ''.join(f'<h3 class="gh">{esc(g)} <small>{len(cs)} clips</small></h3>' + deck(g, [card(c) for c in cs], 'shelf') for g, cs in GROUPS)
+    return ''.join(f'<h3 class="gh"><span>{esc(g)}</span> <small>{PF}{len(cs)} clips</small></h3>' + deck(g, [card(c) for c in cs], 'shelf') for g, cs in GROUPS)
 
 
 def ld():

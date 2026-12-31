@@ -1094,7 +1094,7 @@ def sitemap_url():
 def update_sitemap(watch_entries=()):
     p = os.path.join(REPO, 'sitemap-home.xml'); s = open(p).read()
     s = re.sub(r'<url><loc>' + re.escape(URL) + r'((?:videos|downloads)/[^<]*)?</loc>.*?</url>\n', '', s, flags=re.S)
-    anchor = '<url><loc>' + SITE + '/mint/</loc>'
+    anchor = '<url><loc>' + SITE + '/dashboard/</loc>'
     i = s.index(anchor)
     s = s[:i] + sitemap_url() + '\n' + ''.join(e + '\n' for e in watch_entries) + s[i:]
     open(p, 'w').write(s)

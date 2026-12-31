@@ -136,15 +136,15 @@ var LEVELS=[
     ['Join the MTG TRIBE WhatsApp group','/group/','Join'],
     ['Follow @mtgtribe on YouTube and @musathegiant on TikTok','https://www.youtube.com/@mtgtribe','Open YouTube']]},
   {name:'Learn the streams',rank:'Action Taker',m:[
-    ['Read the stream #1 guide: the Bellver Card','https://bellveraffiliates.com/learn/','Open the guide'],
-    ['Watch the ClickBaitPays quick guide (about 10 minutes)','https://clickbaitpaysus.com/mtg/','Open it'],
+    ['Read the stream #3 guide: the Bellver Card','https://bellveraffiliates.com/learn/','Open the guide'],
+    ['Watch the Parity Arbitrage explainer (about 2 minutes)','/parity/','Open it'],
     ['Read the disclaimer: education, referral links and risk, in plain words','/disclaimer/','Read it']]},
   {name:'Own your keys',rank:'Builder',m:[
     ['Set up a self-custody wallet and write your recovery phrase on paper, offline','/bw/dashboard/tutorials/safepal-wallet-setup/','Wallet tutorial'],
     ['Try the Bitcoin DCA Calculator to see how regular buying works','https://www.musathegiant.com/dca/','Open the calculator'],
     ['Write down your own portfolio plan: which coins, how much, and when you take profit','','']]},
   {name:'Create with AI',rank:'Architect',m:[
-    ['Watch one explainer and one tutorial from start to finish','/cbp/dashboard/videos/','Videos'],
+    ['Watch one explainer and one tutorial from start to finish','#learn','Videos'],
     ['Make your first short tutorial or explainer with an AI tool','',''],
     ['Share one tutorial with someone who needs it','','']]},
   {name:'Branch out',rank:'Tribe Leader',m:[

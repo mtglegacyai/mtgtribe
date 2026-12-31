@@ -1,6 +1,6 @@
 {
  "page": "https://mtgtribe.com/path-to-1/",
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "about": "Stored tokenomics for every coin on the Path to $1 Radar, both the picks and the Ruled out list. Prices on the page are live from CoinGecko; the values here change only when MTG approves an update. max_supply null means no max supply (unlimited supply). Prices in USD.",
  "fields_to_watch": [
   "ath",
@@ -220,16 +220,16 @@
    },
    "vesting": "Team, early contributors and investors: 1 year cliff, then 3 years monthly, to about Sep 2029. Ecosystem and foundation monthly",
    "next_unlock": {
-    "date": "2027-01-28",
-    "amount": 75000000,
-    "pct_circ": 1.9,
-    "who": "Ecosystem (DefiLlama). Tokenomics.com shows about 211.4 million on 29 Jan 2027. The vote that passed on 27 Dec may change the amounts, not confirmed yet"
+    "date": "2027-01-01",
+    "amount": 203060000,
+    "pct_circ": 5.1,
+    "who": "Ecosystem, foundation, team and investors (CryptoRank and CoinMarketCap). DefiLlama shows 75 million on 28 Jan 2027 and Tokenomics.com about 211.4 million on 29 Jan 2027. CoinGecko already counts a rise of about 203 million since 30 Dec, so it may already be out. The vote that passed on 27 Dec may change the amounts, not confirmed yet"
    },
    "ath": 0.7708,
    "ath_date": "2025-09-29",
-   "atl": 0.0235,
+   "atl": 0.0221,
    "atl_date": "2026-12-30",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "sources": [
     "https://www.coingecko.com/en/coins/falcon-finance-ff",
     "https://www.binance.com/research/projects/falcon-finance",
@@ -446,19 +446,21 @@
    },
    "vesting": "Core contributors, key stakeholders and advisors (55% of supply) vest monthly until about Apr 2027",
    "next_unlock": {
-    "date": "2026-12-30",
+    "date": "2027-01-30",
     "amount": 229170000,
-    "pct_circ": 3.67,
-    "who": "Key stakeholders, advisors, core contributors"
+    "pct_circ": 3.7,
+    "who": "Insiders: key stakeholders, advisors and core contributors (Tokenomics.com). DefiLlama counts it as a steady release of about 52.7 million a week instead"
    },
    "ath": 0.2478,
    "ath_date": "2024-12-15",
    "atl": 0.01343,
    "atl_date": "2026-06-06",
-   "checked": "2026-12-19",
+   "checked": "2026-12-31",
    "sources": [
     "https://www.coingecko.com/en/coins/kamino",
-    "https://blockworks.com/token-transparency/filing/kamino"
+    "https://blockworks.com/token-transparency/filing/kamino",
+    "https://app.tokenomics.com/tokenomics/kamino/unlocks",
+    "https://defillama.com/unlocks/kamino"
    ]
   },
   {
@@ -572,11 +574,11 @@
     "note": "DefiLlama. No holders revenue found and no profit figure is published"
    },
    "holders_note": "About 90% of the supply sits in seven wallets that look linked to the project. Ownership is not confirmed (Suiscan, 29 Dec 2026)",
-   "ath": 4.69,
+   "ath": 7.57,
    "ath_date": "2026-12-30",
    "atl": 0.06971,
    "atl_date": "2026-04-02",
-   "checked": "2026-12-30",
+   "checked": "2026-12-31",
    "sources": [
     "https://www.coingecko.com/en/coins/magma-finance",
     "https://coinmarketcap.com/currencies/magma-finance/",
@@ -585,7 +587,8 @@
     "https://suiscan.xyz/mainnet/coin/0x9f854b3ad20f8161ec0886f15f4a1752bf75d22261556f14cc8d3a1c5d50e529::magma::MAGMA",
     "https://magma-finance-1.gitbook.io/magma-finance/tokenomics/introducing-usdmagma",
     "https://cryptorank.io/price/magma-finance/vesting"
-   ]
+   ],
+   "ath_note": "CoinGecko and FOMO. Crypto.com shows about $7.31 and MEXC a high of $7.64"
   },
   {
    "sym": "SOLV",

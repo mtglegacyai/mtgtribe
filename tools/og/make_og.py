@@ -213,9 +213,9 @@ def hero_split():
 <div class="chip" style="left:70px;top:470px"><span class="e">🙌</span>No fee on a losing trade</div>'''
 
 def hero_dashboard():
-    # MTG's order (15 Dec 2026: Parity Arbitrage #2, Bitcoin Wealth off every list): PRENET, Parity Arbitrage, Bellver Cards, ClickBaitPays, MoveMint, JetUP, Aureus Alliance
-    rows = [('PRENET 🏆', 'Join free, get in early'), ('Parity Arbitrage', 'AI arbitrage, by invitation'), ('Bellver Cards', 'Spend your crypto like cash'), ('ClickBaitPays', 'Get any link seen'), ('MoveMint', 'Stocks dropped in your wallet'), ('JetUP + TAG Markets', 'Copy trading, explained'), ('Aureus Alliance', 'Shares in gold mining')]
-    r = ''.join(f'<div class="row" style="height:51px"><span style="flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(180deg,#ffe9a8,#e8b84a);color:#1a1205;font:400 26px/1 \'Anton\'">{i + 1}</span><div>{t}<small>{s}</small></div></div>' for i, (t, s) in enumerate(rows))
+    # MTG's order (15 Dec 2026: Parity Arbitrage #2, Bitcoin Wealth off every list): PRENET, Parity Arbitrage, Bellver Cards, Aureus Alliance (31 Dec 2026)
+    rows = [('PRENET 🏆', 'Join free, get in early'), ('Parity Arbitrage', 'AI arbitrage, by invitation'), ('Bellver Cards', 'Spend your crypto like cash'), ('Aureus Alliance', 'Shares in gold mining')]
+    r = ''.join(f'<div class="row" style="height:86px"><span style="flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(180deg,#ffe9a8,#e8b84a);color:#1a1205;font:400 26px/1 \'Anton\'">{i + 1}</span><div>{t}<small>{s}</small></div></div>' for i, (t, s) in enumerate(rows))
     return f'''<div class="card" style="left:10px;top:14px;width:480px;padding:20px 22px;display:flex;flex-direction:column;gap:9px">
  <p style="font:800 15px/1 'Manrope';letter-spacing:.16em;color:#f3d27a;margin:0 0 2px 6px">OUR INCOME STREAMS, RANKED</p>{r}</div>
 <div class="chip" style="left:20px;top:516px"><span class="e">📈</span>Live prices</div><div class="chip" style="left:200px;top:516px"><span class="e">🧮</span>Tools + tutorials</div>'''
@@ -362,7 +362,7 @@ SPECS = [
  dict(slug='jetup-profit-split-calculator', fam='jetup', page='/jetup/tools/profit-split-calculator/', eb='FREE CALCULATOR', h='Profit split<br><em>calculator</em>', hs=104,
       sub='Your 70% of a Sonic AI profit, and the 30% fee.', url='mtgtribe.com/jetup/tools/profit-split-calculator', hero=hero_split,
       alt='Profit Split Calculator: the 70/30 on TAG Markets CopyX'),
- dict(slug='tribe-dashboard', fam='tribe', page='/dashboard/', eb='THE TRIBE DASHBOARD', h='7 income<br>streams.<br><span class="g">Ranked.</span>', hs=108,
+ dict(slug='tribe-dashboard', fam='tribe', page='/dashboard/', eb='THE TRIBE DASHBOARD', h='4 income<br>streams.<br><span class="g">Ranked.</span>', hs=108,
       sub='Plus prices, tutorials and tools.', url='mtgtribe.com/dashboard', hero=hero_dashboard,
       alt='The MTG TRIBE dashboard: income streams ranked, prices, tutorials and tools'),
  dict(slug='tribe-whatsapp', fam='tribe', page='/group/', eb='MTG TRIBE ON WHATSAPP', h='Don\'t learn<br>this <span class="g">alone.</span>', hs=110,

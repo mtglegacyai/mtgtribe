@@ -302,6 +302,7 @@ if __name__ == '__main__':
     if PREVIEW: social_preview(C, sys.argv[2])
     elif slug != '_demo': social_preview(C)
     out = page(C)
+    if C['sample']: out = B.own(out)       # MTG's own sample page: no ClickBaitPays card (MTG, 31 Dec 2026)
     bad = [c for c in ('\u2014', '\u2013') if c in out]
     if bad: sys.exit('em or en dash found in the page: ' + repr(bad))
     lk = leaks(out, C['sample'], C['slug'])

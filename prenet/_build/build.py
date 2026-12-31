@@ -307,7 +307,7 @@ def update_sitemap():
     sys.path.insert(0, HERE); import guide, topics
     for u in (URL, guide.URL, SITE + guide.PDF) + tuple(topics.u(t) for t in topics.ORDER):   # the page, the guide, its PDF and the focused pages: each exactly once
         s = re.sub(r'<url><loc>' + re.escape(u) + r'</loc>.*?</url>\n', '', s, flags=re.S)
-    anchor = '<url><loc>' + SITE + '/mint/</loc>'
+    anchor = '<url><loc>' + SITE + '/dashboard/</loc>'
     i = s.index(anchor); j = s.index('</url>\n', i) + len('</url>\n')
     s = s[:j] + sitemap_url() + '\n' + guide.sitemap_url() + '\n' + topics.sitemap_urls() + '\n' + s[j:]
     open(p, 'w').write(s)

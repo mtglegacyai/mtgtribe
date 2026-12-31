@@ -1,6 +1,6 @@
 {
- "_about": "MTG's income streams, in his order (MTG, 10 Dec 2026: PRENET first, with an animated 🏆; 15 Dec 2026: Parity Arbitrage added as #2 and Bitcoin Wealth dropped from every list, its guide stays on bitcoinwealthpays.com. So: PRENET, Parity Arbitrage, Bellver Cards, ClickBaitPays, MoveMint, JetUp · TAG Markets, Aureus Alliance). The single source of truth for every stream list on mtgtribe.com and musathegiant.com. musathegiant.com reads this file automatically (its sync job, .github/sync/sync.py in mtglegacyai/musathegiant, runs every hour). When a stream is added, removed, renamed or moved, change it here in the same pull request as the mtgtribe.com pages.",
- "updated": "2026-12-15",
+ "_about": "MTG's income streams, in his order (MTG, 10 Dec 2026: PRENET first, with an animated 🏆; 15 Dec 2026: Parity Arbitrage added as #2 and Bitcoin Wealth dropped from every list, its guide stays on bitcoinwealthpays.com. 31 Dec 2026: ClickBaitPays, MoveMint and JetUp · TAG Markets removed from every list; their guides stay online, unlinked. So: PRENET, Parity Arbitrage, Bellver Cards, Aureus Alliance). The single source of truth for every stream list on mtgtribe.com and musathegiant.com. musathegiant.com reads this file automatically (its sync job, .github/sync/sync.py in mtglegacyai/musathegiant, runs every hour). When a stream is added, removed, renamed or moved, change it here in the same pull request as the mtgtribe.com pages.",
+ "updated": "2026-12-31",
  "streams": [
   {
    "id": "prenet",
@@ -49,54 +49,6 @@
    "mtg_url": "/cards/bellvercards/",
    "cta": "Read the Bellver guide",
    "badge": "Crypto cards",
-   "sponsored": false
-  },
-  {
-   "id": "clickbaitpays",
-   "name": "ClickBaitPays",
-   "short": "Advertise, view, earn",
-   "tag": "Got a link? Get it seen.",
-   "blurb": "Advertise, view ads and earn on one platform. It is also a traffic source: put any link you promote in front of real viewers while you earn.",
-   "facts": [
-    "Free registration",
-    "Campaigns from $14 USDT",
-    "Daily ad views"
-   ],
-   "url": "https://clickbaitpaysus.com/",
-   "cta": "Read the guide",
-   "badge": "Active",
-   "sponsored": false
-  },
-  {
-   "id": "movemint",
-   "name": "MoveMint",
-   "short": "Stocks dropped in your wallet",
-   "tag": "Hold MINT. Get stocks dropped in your wallet.",
-   "blurb": "Hold MINT on Solana and a share of every trade's fee lands in your own wallet as tokenized stocks from 20+ companies, plus gold, silver and cash. Nothing to claim, sell any time. MTG's guide has the videos, the real contract address and 4 simple steps.",
-   "facts": [
-    "Tokenized stocks, gold and silver",
-    "+20% MINT with an invite",
-    "Videos and 4 simple steps"
-   ],
-   "url": "https://mtgtribe.com/mint/",
-   "cta": "Read the MoveMint guide",
-   "badge": "New",
-   "sponsored": false
-  },
-  {
-   "id": "jetup",
-   "name": "JetUp · TAG Markets",
-   "short": "Copy trading guide by MTG",
-   "tag": "Copy trading, explained before you commit.",
-   "blurb": "Copy trading with Sonic AI, an account opened in your own name at TAG Markets, and the JetUP community and partner plan, every rule in plain English.",
-   "facts": [
-    "Sonic AI copy trading",
-    "Your account, in your own name",
-    "6-part sign-up training"
-   ],
-   "url": "https://mtgtribe.com/jetup/",
-   "cta": "Read the JetUP guide",
-   "badge": "Active",
    "sponsored": false
   },
   {

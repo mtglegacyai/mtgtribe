@@ -57,7 +57,7 @@
   function look() {
     tick = 0; var cur = '';
     secs.forEach(function (s) { if (top(s) < w.innerHeight * .45) cur = s.id; });
-    links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-s') === cur); });
+    links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-s').split(' ').indexOf(cur) >= 0); });
     var u = ud.getBoundingClientRect();
     ud.classList.toggle('off', w.scrollY < 120 || h.classList.contains('pl-playing') || avoid.some(function (e) { var b = e.getBoundingClientRect(); return b.width && b.right > u.left - 4 && b.left < u.right + 4 && b.bottom > u.top - 4 && b.top < u.bottom + 4; }));
   }

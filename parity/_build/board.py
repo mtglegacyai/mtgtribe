@@ -205,7 +205,7 @@ def page(B, W, home='/parity/', own=True):
     sk = [f'<a class="k-lg" {L}>{ic("login")}<span>Log In</span>{NT}</a>', f'<a class="k-wa" {WA}>{B.wav(28)}<span>{B.say("WhatsApp", "WhatsApp MTG")}</span></a>']
     if own:
         sk += [f'<a class="k-tg" href="https://t.me/mtgtribe" {EXT}>{ic("telegram")}<span>My Telegram</span>{NT}</a>', f'<a class="k-mp" href="{home}">{ic("home")}<span>Main Page</span></a>',
-               f'<a class="k-tt" href="https://www.tiktok.com/@mtgtribe.com" {EXT}>{ic("tiktok")}<span>TikTok</span>{NT}</a>', f'<a class="k-yt" href="https://www.youtube.com/@mtgtribe" {EXT}>{ic("youtube")}<span>YouTube</span>{NT}</a>']
+               f'<a class="k-tt" href="https://www.tiktok.com/@musathegiant" {EXT}>{ic("tiktok")}<span>TikTok</span>{NT}</a>', f'<a class="k-yt" href="https://www.youtube.com/@mtgtribe" {EXT}>{ic("youtube")}<span>YouTube</span>{NT}</a>']
     else: sk += [f'<a class="k-mp" href="{home}">{ic("home")}<span>Main Page</span></a>', f'<a class="k-vd" href="#/watch">{ic("play")}<span>All Videos</span></a>']
     side = f'''<aside class="side" id="side" aria-label="Dashboard menu">
 <div class="sb"><a class="brand" href="{home}" aria-label="Parity Arbitrage, the main page">{B.mark()}<span class="bw"><span class="bn">Parity</span><small>Dashboard by MTG 👑</small></span></a></div>

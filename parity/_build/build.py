@@ -1074,10 +1074,10 @@ def jsonld():
                'hasDefinedTerm': [{'@type': 'DefinedTerm', 'name': w, 'description': t} for _, w, t in WORDS]}]
     g += [{'@type': 'Person', '@id': SITE + '/#mtg', 'name': 'MTG', 'description': 'An independent Parity Arbitrage member who funded his own account with $1,000 and filmed the deposit.', 'alternateName': ['MusaTheGiant', 'Musa the Giant'],
            'jobTitle': 'Your Digital Architect', 'url': 'https://www.musathegiant.com', 'image': SITE + '/assets/tribe/mtg-photo-720.jpg?v=2',
-           'sameAs': ['https://www.musathegiant.com', 'https://www.tiktok.com/@mtgtribe.com', 'https://www.youtube.com/@mtgtribe', 'https://www.facebook.com/mtgtribe']},
+           'sameAs': ['https://www.musathegiant.com', 'https://www.tiktok.com/@musathegiant', 'https://www.youtube.com/@mtgtribe', 'https://www.facebook.com/mtgtribe']},
           {'@type': 'Organization', '@id': SITE + '/#tribe', 'name': 'MTG TRIBE', 'url': SITE + '/',
            'logo': {'@type': 'ImageObject', 'url': SITE + '/assets/icon-512.png', 'width': 512, 'height': 512}, 'founder': mtg,
-           'sameAs': ['https://www.tiktok.com/@mtgtribe.com', 'https://www.youtube.com/@mtgtribe', 'https://t.me/mtgtribe', 'https://www.facebook.com/mtgtribe']}]
+           'sameAs': ['https://www.tiktok.com/@musathegiant', 'https://www.youtube.com/@mtgtribe', 'https://t.me/mtgtribe', 'https://www.facebook.com/mtgtribe']}]
     return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False).replace('</', '<\\/')
 
 def sitemap_url():

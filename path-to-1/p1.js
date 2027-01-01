@@ -38,7 +38,7 @@ const PICKS = [
    hold: ['Small market cap, about $11 million, so the price can swing hard', 'No big product update since May 2025'],
    cg: 'https://www.coingecko.com/en/coins/bubblemaps' },
  { id: 'falcon-finance-ff', sym: 'FF', name: 'Falcon Finance', pin: 6, tag: 'Synthetic dollar USDf, backed by crypto and tokenised assets (launched Sep 2025)', cap: 'max',
-   warn: 'Watch only for now: it hit a new ATL on 30 Dec 2026, and FF unlocks every month.',
+   warn: 'Watch only for now: it hit a new ATL on 31 Dec 2026, and FF unlocks every month.',
    snap: { p: 0.02265, circ: 3.952e9, sup: 10e9, ath: 0.7708, atl: 0.0221, rank: 249 },
    lift: ['Runs USDf, a dollar coin with about $1.5 billion in circulation', 'Already a top 200 coin, listed on Binance, Upbit, Bybit and Kraken', 'A fixed max supply of 10 billion FF, so no new FF can be minted'],
    hold: ['About 203 million FF were due to unlock on 1 Jan 2027 (CryptoRank). The next unlock is 75 million FF on 28 Jan (DefiLlama) or about 209 million on 29 Jan (CoinGecko), and FF unlocks every month', 'Fell about 54% in the week to 11 Dec 2026', 'Run by people from DWF Labs, and USDf briefly lost its dollar link in July 2025'],

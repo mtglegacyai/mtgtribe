@@ -584,7 +584,7 @@ def head(slug, P, css):
 
 def jsonld(slug, P):
     url, lang = u(slug), P['lang']
-    mtg = {'@id': SITE + '/altruva/#mtg'}
+    mtg = {'@id': SITE + '/#mtg'}
     img = {'@type': 'ImageObject', 'url': SITE + OG, 'width': 1200, 'height': 630}
     prenet = {'@type': 'Organization', '@id': G.URL + '#prenet', 'name': 'PRENET', 'alternateName': ['PreNet', 'PRENET, The Ultimate Network'],
               'legalName': 'PreNet Enterprise Systems UG (haftungsbeschränkt)', 'url': 'https://prenet.world',
@@ -606,7 +606,7 @@ def jsonld(slug, P):
       'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': ans}} for q, ans in P['faq']]},
      prenet,
      {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'MTG TRIBE', 'publisher': {'@id': SITE + '/#tribe'}},
-     {'@type': 'Person', '@id': SITE + '/altruva/#mtg', 'name': 'MTG', 'alternateName': ['MusaTheGiant', 'Musa the Giant'],
+     {'@type': 'Person', '@id': SITE + '/#mtg', 'name': 'MTG', 'alternateName': ['MusaTheGiant', 'Musa the Giant'],
       'jobTitle': 'Your Digital Architect', 'url': 'https://www.musathegiant.com', 'image': SITE + '/assets/tribe/mtg-photo-720.jpg?v=2'},
      {'@type': 'Organization', '@id': SITE + '/#tribe', 'name': 'MTG TRIBE', 'url': SITE + '/',
       'logo': {'@type': 'ImageObject', 'url': SITE + '/assets/icon-512.png', 'width': 512, 'height': 512}, 'founder': mtg},

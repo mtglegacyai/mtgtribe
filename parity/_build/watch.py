@@ -267,7 +267,7 @@ def write_all(B):
     L = f'href="{B.LOGIN}" target="_blank" rel="noopener"'
     NT = '<span class="sr"> (opens in a new tab)</span>'
     tribe = {'@type': 'Organization', '@id': B.SITE + '/#tribe', 'name': 'MTG TRIBE', 'url': B.SITE + '/'}
-    mtg = {'@type': 'Person', '@id': B.SITE + '/altruva/#mtg', 'name': 'MTG', 'url': 'https://www.musathegiant.com'}
+    mtg = {'@type': 'Person', '@id': B.SITE + '/#mtg', 'name': 'MTG', 'url': 'https://www.musathegiant.com'}
     parity = {'@type': 'Organization', '@id': B.URL + '#parity', 'name': 'Parity Arbitrage', 'alternateName': ['Parity', 'Parity Club'], 'url': 'https://parity.club'}
     jd = {'@type': 'Person', '@id': B.URL + '#jd-osorio', 'name': 'JD Osorio', 'jobTitle': 'Founder and CEO', 'worksFor': {'@id': B.URL + '#parity'},
           'image': {'@type': 'ImageObject', 'url': B.SITE + '/parity/img/parity-arbitrage-founder-ceo-jd-osorio.jpg', 'width': 512, 'height': 512,
@@ -416,7 +416,7 @@ def write_all(B):
         ld = [{'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': P['title'], 'description': P['lead'], 'inLanguage': 'en',
                'isPartOf': {'@id': B.SITE + '/#website'}, 'breadcrumb': {'@id': url + '#breadcrumb'}, 'mainEntity': {'@id': url + '#video'},
                'primaryImageOfPage': {'@type': 'ImageObject', 'url': B.SITE + c1280, 'width': 1280, 'height': 720}, 'about': {'@id': B.URL + '#parity'},
-               'author': {'@id': B.SITE + '/altruva/#mtg'}, 'publisher': {'@id': B.SITE + '/#tribe'}, 'dateModified': B.MODIFIED}, vid,
+               'author': {'@id': B.SITE + '/#mtg'}, 'publisher': {'@id': B.SITE + '/#tribe'}, 'dateModified': B.MODIFIED}, vid,
               {'@type': 'BreadcrumbList', '@id': url + '#breadcrumb', 'itemListElement': [
                   {'@type': 'ListItem', 'position': 1, 'name': 'MTG TRIBE', 'item': B.SITE + '/'},
                   {'@type': 'ListItem', 'position': 2, 'name': 'Parity Arbitrage', 'item': B.URL},

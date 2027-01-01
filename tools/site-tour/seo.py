@@ -19,7 +19,7 @@ VO = {'@type': 'VideoObject', '@id': f'{U}/dashboard/#tour', 'name': NAME, 'desc
       'thumbnailUrl': [f'{U}/dashboard/img/mtg-tribe-site-tour-cover-1280.jpg', f'{U}/dashboard/img/mtg-tribe-site-tour-poster.jpg'],
       'uploadDate': f'{day}T00:00:00+02:00', 'duration': f'PT{secs // 60}M{secs % 60}S',
       'contentUrl': f'{U}/dashboard/media/mtg-tribe-site-tour.mp4', 'inLanguage': 'en-ZA', 'isFamilyFriendly': True,
-      'author': {'@id': f'{U}/altruva/#mtg'}, 'isPartOf': {'@id': f'{U}/dashboard/#webpage'}}
+      'author': {'@id': f'{U}/#mtg'}, 'isPartOf': {'@id': f'{U}/dashboard/#webpage'}}
 
 p = ROOT / 'dashboard/index.html'; s = p.read_text()
 m = re.search(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)

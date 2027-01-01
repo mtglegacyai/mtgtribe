@@ -356,7 +356,7 @@ def page(path, title, desc, main, crumbs_list=None, ld_extra=None, docked=True, 
     og_src = f'{SITE}{og_img}?v={ver(og_img)}'
     kw = keywords or 'JetUP, JetUp, TAG Markets, JetUp TAG Markets, TAG Markets copy trading, JetUp review, TAG Markets review, TAG Markets South Africa, how to join JetUp, CopyX, Sonic AI, MTG TRIBE'
     graph = [{"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc, "inLanguage": "en-ZA",
-              "isPartOf": {"@id": SITE + "/#website"}, "author": {"@id": SITE + "/altruva/#mtg"}, "datePublished": TODAY, "dateModified": TODAY,
+              "isPartOf": {"@id": SITE + "/#website"}, "author": {"@id": SITE + "/#mtg"}, "datePublished": TODAY, "dateModified": TODAY,
               "about": [{"@type": "Organization", "name": "TAG Markets", "url": "https://tagmarkets.com/"}, {"@type": "Organization", "name": "JetUP", "url": "https://jet-up.ai/"}],
               "primaryImageOfPage": SITE + og_img}]
     if crumbs_list:

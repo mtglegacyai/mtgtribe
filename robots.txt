@@ -1,4 +1,4 @@
-# mtgtribe.com: search engines and AI assistants are welcome to read, index and cite the MTG TRIBE home and the independent ALTRUVA guide.
+# mtgtribe.com: search engines and AI assistants are welcome to read, index and cite the MTG TRIBE home and its guides.
 User-agent: *
 Allow: /
 
@@ -31,5 +31,4 @@ User-agent: CCBot
 Allow: /
 
 Sitemap: https://mtgtribe.com/sitemap.xml
-Sitemap: https://mtgtribe.com/altruva/sitemap.xml
 # The Bitcoin Wealth guide is indexed on its own domain (30 Nov 2026): https://bitcoinwealthpays.com/sitemap.xml

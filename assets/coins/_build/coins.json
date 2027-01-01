@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2027-01-01",
  "coins": {
   "NIGHT": {
    "name": "Midnight",
@@ -3476,6 +3476,30 @@
     "https://quip.gitbook.io/docs/network/token",
     "https://quip.network/"
    ]
+  },
+  "ORBIO": {
+   "name": "Orbio",
+   "status": "token",
+   "website": "https://www.orbio.so/",
+   "site_sources": [
+    "https://www.orbio.so/protocol",
+    "https://www.coingecko.com/en/coins/orbio-so"
+   ],
+   "checked": "2027-01-01",
+   "contracts": [
+    {
+     "chain": "Robinhood Chain",
+     "kind": "contract address",
+     "address": "0xAa07A0e9209e16aC99708C3EC70159c6eF3128A3",
+     "official_source": "https://www.orbio.so/protocol",
+     "independent_source": "https://www.coingecko.com/en/coins/orbio-so",
+     "also_matched": [
+      "Blockscout",
+      "GeckoTerminal"
+     ]
+    }
+   ],
+   "notes": "Robinhood Chain (chain ID 4663) only. Other tokens use the ORBIO ticker, including Pikamoon's rebrand on Solana: this is the one on Orbio's own protocol page."
   }
  }
 }

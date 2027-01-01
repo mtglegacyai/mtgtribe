@@ -29,3 +29,5 @@ and "If that sounds like you, you'll feel right at home" now follows "lift someo
 - `FILM=film-long.html AV=... node render.js test 40,80 OUT`. Only the new parts and the joins are drawn: the first film's finished frames are hard links in the same folder
   (every old frame except 10 on each side of a join and 4534 to 4606, where the fire scene closes over the moved sentence). Then `bash run.sh FRAMES 8242` with the same two settings.
 - Sound: `mix.py ../tribe-invite-2/long voice WORK site SND`, then `join`.
+- Found by eye, not by a scan, after the drawing: look at 12 pictures around each of the six joins. An old headline must end before its join (`HL` lines at the end of `long.js`),
+  and pictures 1413, 2129 and 2130 glared pale (the camera passes close to a tree) and were repaired from the pictures beside them, his face kept as drawn. Do it again after a full redraw.

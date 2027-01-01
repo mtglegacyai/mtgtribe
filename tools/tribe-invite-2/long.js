@@ -48,7 +48,7 @@ hl('So we | g:get g:up.',R0('so',97.3),R0('we',98.2));hl('We dust | ourselves g:
 hl('Never stop believing | in g:yourself.',R0('never',102.2),R0('your',104.2));hl("Your story | g:isn't g:finished.",R0('your',104.2),R0('your',106.2));hl('Your situation | g:can g:change.',R0('your',106.2),R0('and',107.7));
 hl('Your goals are | g:within g:reach.',R0('and',107.7),R0('and',109.9));hl('And when | you g:rise,',R0('and',109.9),R0('reach',110.9));hl(`Reach g:back. | g:Lift@${r('lift',112)} someone@${r('someone',112.3)} up.@${r('up',112.8)}`,R0('reach',110.9),113.5);
 const HLN=HL.splice(n0);
-for(const h of HL){const s=h.d.textContent;if(/learn best when/.test(s))h.b=h.a;if(/Teach/.test(s)&&/Coach/.test(s))h.b=3310/30}
+for(const h of HL){const s=h.d.textContent;if(/learn best when/.test(s))h.b=h.a;if(/Teach/.test(s)&&/Coach/.test(s))h.b=3310/30;if(/never stop/.test(s))h.b=1830/30-.06}
 const CPN=[[]];for(const x of MW){if(x[1]<7.9)continue;const g=CPN[CPN.length-1],n=g.map(k=>k[0]).join(' ').length;if(g.length&&(/[.?!]$/.test(g[g.length-1][0])||/[,:]$/.test(g[g.length-1][0])&&n>9||n+x[0].length>24||x[1]-g[g.length-1][2]>.5))CPN.push([x]);else g.push(x)}
 const capN=t=>{const i=CPN.findIndex((g,i)=>t>=g[0][1]-.08&&t<Math.min(g[g.length-1][2]+.35,(CPN[i+1]||[[0,999]])[0][1]-.08));if(i<0)return'';const g=CPN[i];return'<span>'+g.map((x,k)=>t>=x[1]-.04&&t<(g[k+1]?g[k+1][1]-.04:99)?`<b>${x[0]}</b>`:x[0]).join(' ')+'</span>'};
 const FCN=[[0,0],[R0('and',32,.05),1],[R0('sometimes',35.1,.45),0],[R0('so',76.8,.2),1],[R0('and',81.6,.3),0],[R0('we',88.1,.05),1],[R0('some',92,.4),0]];

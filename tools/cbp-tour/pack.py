@@ -88,7 +88,7 @@ Facebook:
 
 👉 https://facebook.com/mtgtribe
 
-TikTok: @musathegiant
+TikTok: @mtgtribe.com
 
 Chapters:
 {chap}

@@ -22,6 +22,9 @@ social posting pack, exclude TikTok. Do this from today going forward"). Slogan,
 
 ## Reminder for MTG (saved 5 November 2026, at MTG's request)
 
+**The invite video on the websites is the longer film since 1 Jan 2027** (4:35, his talking head and 3D scenes, no income stream named, so it stays true when they change): kit, files and posting pack in
+`tools/tribe-invite-2/README.md`. The remake described below is therefore done; only remake it when he asks.
+
 **Remind MTG when the time comes.** Once these income-stream websites are finished:
 
 - Bitcoin Wealth (bitcoinwealthpays.com), still being built

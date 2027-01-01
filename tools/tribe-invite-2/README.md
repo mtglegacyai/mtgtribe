@@ -31,3 +31,13 @@ and "If that sounds like you, you'll feel right at home" now follows "lift someo
 - Sound: `mix.py ../tribe-invite-2/long voice WORK site SND`, then `join`.
 - Found by eye, not by a scan, after the drawing: look at 12 pictures around each of the six joins. An old headline must end before its join (`HL` lines at the end of `long.js`),
   and pictures 1413, 2129 and 2130 glared pale (the camera passes close to a tree) and were repaired from the pictures beside them, his face kept as drawn. Do it again after a full redraw.
+
+## Live and posted (1 Jan 2027, MTG: "Yes, put the longer video live on mtgtribe.com, musathegiant.com, and provide me with social media posting pack")
+
+- The longer film (4:35) is the invite on both websites. It plays from media.mtgtribe.com/tribe/media/mtg-tribe-whatsapp-community-invite{,-1080p}.mp4 (bucket mtgtribe-media; the MP4s are not
+  in this repository, a private copy is in prenet-media/tribe-invite-2/). On the page: the pop-up `#vm` in index.html, its VideoObject (transcript, 15 key moments, `?t=85#invite` starts at that second),
+  sitemap-home.xml, llms.txt, dash.js. musathegiant.com: its sync copies the home page; its own VideoObject is in `.github/sync/sync.py`.
+  A new version needs a new file name (Cloudflare keeps a video 4 hours).
+- The pop-up has no camera notch and its close button never lies on the picture.
+- `posting/`: still.js (a clean picture of a scene, any shape), thumbs.py (the covers, "I Saved You A Seat."), frames.py and shapes.sh (the 16:9 and 4:5 videos, the film framed whole, never cropped),
+  pack.py (POSTING-PACK.txt, never TikTok). The 4:5 is also cut into four parts under 90 seconds for WhatsApp status (at 1:25, 2:46 and 3:50).

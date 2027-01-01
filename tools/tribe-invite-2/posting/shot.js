@@ -1,0 +1,2 @@
+// node shot.js JOBS.json: [[html, png, width, height], ...] to pictures
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch();for(const[h,o,w,H]of JSON.parse(fs.readFileSync(process.argv[2]))){const p=await b.newPage({viewport:{width:w,height:H}});await p.goto('file://'+h);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(200);await p.screenshot({path:o});await p.close()}await b.close()})();

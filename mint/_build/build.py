@@ -491,7 +491,7 @@ STREAMS = ('<a href="/">MTG TRIBE home</a><a href="/private-alpha/access/">Priva
            '<a href="https://www.aureus.africa/mtglegacy" target="_blank" rel="sponsored noopener">Aureus Alliance</a>')
 
 def jsonld():
-    mtg = {'@id': SITE + '/altruva/#mtg'}
+    mtg = {'@id': SITE + '/#mtg'}
     tribe = {'@id': SITE + '/#tribe'}
     img = {'@type': 'ImageObject', 'url': SITE + '/mint/img/og-movemint.jpg', 'width': 1200, 'height': 630}
     vids = []
@@ -534,7 +534,7 @@ def jsonld():
      howto, faq] + vids
     # MTG and the MTG TRIBE are named on this page too, not only by reference: Google read the tutorials' author as a nameless
     # item (Search Console, 30 Nov 2026: Part 1 and Part 2 still affected after the fix)
-    g += [{'@type': 'Person', '@id': SITE + '/altruva/#mtg', 'name': 'MTG', 'alternateName': ['MusaTheGiant', 'Musa the Giant'],
+    g += [{'@type': 'Person', '@id': SITE + '/#mtg', 'name': 'MTG', 'alternateName': ['MusaTheGiant', 'Musa the Giant'],
            'jobTitle': 'Your Digital Architect', 'url': 'https://www.musathegiant.com', 'image': SITE + '/assets/tribe/mtg-photo-720.jpg?v=2',
            'sameAs': ['https://www.musathegiant.com', 'https://www.tiktok.com/@musathegiant', 'https://www.youtube.com/@mtgtribe', 'https://www.facebook.com/mtgtribe']},
           {'@type': 'Organization', '@id': SITE + '/#tribe', 'name': 'MTG TRIBE', 'url': SITE + '/',

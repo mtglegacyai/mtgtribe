@@ -18,20 +18,11 @@ ACCOUNT = '8d9ff9dc58dffd8b2e6c4cf78df823f3'   # Mtglegacyai@gmail.com's Account
 BUCKET = 'mtgtribe-media'
 BASE = 'https://media.mtgtribe.com/'
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-FOLDERS = ['jetup/media', 'altruva/media', 'mint/media', 'cntn/media', 'parity/media', 'neuralbet/media', 'private-alpha/media']
+FOLDERS = ['jetup/media', 'mint/media', 'cntn/media', 'parity/media', 'neuralbet/media', 'private-alpha/media']
 TYPES = {'.mp4': 'video/mp4', '.webm': 'video/webm', '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4'}
 # the videos offered with a Download button (found 4 Dec 2026): a saving copy at download/<path>
 DOWNLOADS = ['jetup/media/jetup-tag-markets-signup-training-mtg-v4-4.mp4', 'jetup/media/jetup-profit-share-explained.mp4',
-             'jetup/media/jetup-5-checks-mtg-v5-3.mp4'] + [f'altruva/media/{n}' for n in (
-    'altruva-explainer-1-where-every-dollar-goes.mp4', 'altruva-explainer-2-global-leg.mp4', 'altruva-explainer-3-working-levels.mp4',
-    'altruva-explainer-4-level-matching.mp4', 'altruva-explainer-5-ranks-lucky-tickets.mp4', 'altruva-explainer-6-withdraw-reinvest.mp4',
-    'altruva-explainer-7-first-72-hours.mp4', 'altruva-tool-training-1-usdt-to-rand-converter.mp4',
-    'altruva-tool-training-2-withdraw-split-calculator.mp4', 'altruva-tool-training-3-working-level-calculator.mp4',
-    'altruva-tool-training-4-matching-calculator.mp4', 'altruva-tool-training-5-72-hour-clock.mp4',
-    'altruva-tutorial-1-safepal-wallet-setup.mp4', 'altruva-tutorial-2-fund-wallet-bnb-swap-usdt.mp4',
-    'altruva-tutorial-3-join-altruva-safepal.mp4', 'altruva-tutorial-4-claim-lucky-ticket-prize.mp4',
-    'altruva-tutorial-5-claim-withdraw-to-safepal.mp4', 'altruva-tutorial-6-cash-out-usdt-to-bank.mp4',
-    'altruva-tutorial-7-dashboard-tour.mp4')]
+             'jetup/media/jetup-5-checks-mtg-v5-3.mp4']
 # the Parity downloads page (mtgtribe.com/parity/downloads/, 21 Dec 2026): parity/_build/downloads.py writes the list of its files at every build
 _PD = os.path.join(ROOT, 'parity', '_build', 'downloads.json')
 if os.path.isfile(_PD): DOWNLOADS += ['parity/media/' + n for n in json.load(open(_PD))]

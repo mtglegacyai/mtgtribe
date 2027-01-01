@@ -24,8 +24,6 @@ const CASES = [
   ['JetUP Videos, last video (pop-up)', '/jetup/videos/', '[data-video]', 'last'],
   ['JetUP home, 70/30 (pop-up)', '/jetup/', '[data-video$="70-30-split-v2.mp4"]'],
   ['Home, tribe invite (pop-up)', '/', 'a#watch[data-invite]'],
-  ['ALTRUVA How It Works (inline)', '/altruva/dashboard/how-it-works/', '.vplay'],
-  ['ALTRUVA dashboard, tutorial 2 (sheet)', '/altruva/dashboard/', '[data-play="t2"]'],
   ['Canton report (inline)', '/canton-weekly/2026-11-08/', '.vcover'],
   ['MoveMint, How it works (pop-up phone)', '/mint/', '.vplay[data-play="hiw"]'],
   ['Dashboard, site tour (pop-up phone)', '/dashboard/', '.vplay[data-play="tour"]'],

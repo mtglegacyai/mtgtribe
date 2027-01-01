@@ -789,7 +789,7 @@ def video_ld(k):
                          'url': f'{URL}?t={s}#{v["fig"]}'} for i, (s, t) in enumerate(ms)]}
 
 def jsonld():
-    mtg = {'@id': SITE + '/altruva/#mtg'}
+    mtg = {'@id': SITE + '/#mtg'}
     img = {'@type': 'ImageObject', 'url': SITE + '/prenet/img/og-prenet-guide.jpg', 'width': 1200, 'height': 630}
     prenet = {'@type': 'Organization', '@id': URL + '#prenet', 'name': 'PRENET', 'alternateName': ['PreNet', 'PRENET, The Ultimate Network'],
               'legalName': 'PreNet Enterprise Systems UG (haftungsbeschränkt)', 'url': 'https://prenet.world',
@@ -828,7 +828,7 @@ def jsonld():
       'url': SITE + PDF, 'encodingFormat': 'application/pdf', 'inLanguage': 'en', 'creator': {'@id': URL + '#prenet'},
       'thumbnailUrl': SITE + '/prenet/img/prenet-nex-slide-01-1280.webp', 'isPartOf': {'@id': URL + '#webpage'}},
      {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'MTG TRIBE', 'publisher': {'@id': SITE + '/#tribe'}},
-     {'@type': 'Person', '@id': SITE + '/altruva/#mtg', 'name': 'MTG', 'alternateName': ['MusaTheGiant', 'Musa the Giant'],
+     {'@type': 'Person', '@id': SITE + '/#mtg', 'name': 'MTG', 'alternateName': ['MusaTheGiant', 'Musa the Giant'],
       'jobTitle': 'Your Digital Architect', 'url': 'https://www.musathegiant.com', 'image': SITE + '/assets/tribe/mtg-photo-720.jpg?v=2',
       'sameAs': ['https://www.musathegiant.com', 'https://www.tiktok.com/@musathegiant', 'https://www.youtube.com/@mtgtribe', 'https://www.facebook.com/mtgtribe', 'https://t.me/mtgtribe']},
      {'@type': 'Organization', '@id': SITE + '/#tribe', 'name': 'MTG TRIBE', 'url': SITE + '/',

@@ -111,7 +111,8 @@ and the weekly reports; `llms.txt`; `tools/og/make_og.py` (tribe-dashboard previ
 (hand-designed cards, #1 and #2 full width) and its llms.txt dashboard line, then run its sync. The Canton weekly video reads
 the names from the dashboard menu. bellveraffiliates.com has no stream list.
 
-- ALTRUVA is no longer one of his streams: the /altruva/ guide stays online, unpromoted, out of every list.
+- **ALTRUVA is deleted (MTG, 1 Jan 2027: "I don't care about altruva anymore, delete it"):** the /altruva/ guide, its videos on Cloudflare and llms-full.txt are gone (everything is still in git history, before this change). Never bring it back or
+  mention it. MTG's author id in the search data is now `https://mtgtribe.com/#mtg`. Older notes here that name /altruva are history.
 - **PRENET's guide is coming at mtgtribe.com/prenet** ("in the next few days"). Until it exists every PRENET button goes
   straight to his link (`rel="sponsored noopener"`) with calm, minimal copy (newest stream, guide coming soon). MTG will upload
   PRENET videos, files and content: save them, then build /prenet and update the PRENET copy everywhere it appears.

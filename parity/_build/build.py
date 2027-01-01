@@ -1006,7 +1006,7 @@ def page(readable=False):
 
 def jsonld():
     from watch import SLUG as WATCH_SLUG                # each video's own page (watch.py)
-    mtg = {'@id': SITE + '/altruva/#mtg'}
+    mtg = {'@id': SITE + '/#mtg'}
     tribe = {'@id': SITE + '/#tribe'}
     parity = {'@id': URL + '#parity'}
     img = {'@type': 'ImageObject', 'url': SITE + '/parity/img/og-parity.jpg', 'width': 1200, 'height': 630}
@@ -1072,7 +1072,7 @@ def jsonld():
         from sections import WORDS
         g += [{'@type': 'DefinedTermSet', '@id': URL + '#words', 'name': 'Prediction market arbitrage in plain English', 'url': URL + '#how',
                'hasDefinedTerm': [{'@type': 'DefinedTerm', 'name': w, 'description': t} for _, w, t in WORDS]}]
-    g += [{'@type': 'Person', '@id': SITE + '/altruva/#mtg', 'name': 'MTG', 'description': 'An independent Parity Arbitrage member who funded his own account with $1,000 and filmed the deposit.', 'alternateName': ['MusaTheGiant', 'Musa the Giant'],
+    g += [{'@type': 'Person', '@id': SITE + '/#mtg', 'name': 'MTG', 'description': 'An independent Parity Arbitrage member who funded his own account with $1,000 and filmed the deposit.', 'alternateName': ['MusaTheGiant', 'Musa the Giant'],
            'jobTitle': 'Your Digital Architect', 'url': 'https://www.musathegiant.com', 'image': SITE + '/assets/tribe/mtg-photo-720.jpg?v=2',
            'sameAs': ['https://www.musathegiant.com', 'https://www.tiktok.com/@musathegiant', 'https://www.youtube.com/@mtgtribe', 'https://www.facebook.com/mtgtribe']},
           {'@type': 'Organization', '@id': SITE + '/#tribe', 'name': 'MTG TRIBE', 'url': SITE + '/',

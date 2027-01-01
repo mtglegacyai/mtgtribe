@@ -15,7 +15,7 @@ ROOT = os.getcwd()
 SITE = "https://mtgtribe.com"
 MASTER = os.path.join(ROOT, "cntn", "index.html")
 TODAY = "2026-12-10"
-MTG = {"@id": SITE + "/altruva/#mtg"}   # MTG's Person entity, shared by every page on the site
+MTG = {"@id": SITE + "/#mtg"}   # MTG's Person entity, shared by every page on the site
 ARROW = '<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg>'
 
 def esc(s):
@@ -61,7 +61,7 @@ def webpage_ld(url, name, desc, img):
 def page(head, sprite, header, main, footer):
     out = head + "<body>\n" + sprite + "\n" + header + "\n" + main + "\n" + footer
     assert "\u2014" not in out and "\u2013" not in out, "dash found"
-    assert "/altruva/" not in re.sub(r'"@id": "https://mtgtribe\.com/altruva/#mtg"', "", out), "a link into /altruva/ is left"
+    assert "/altruva/" not in re.sub(r'"@id": "https://mtgtribe\.com/#mtg"', "", out), "a link into /altruva/ is left"
     return out
 
 def write(rel, text):

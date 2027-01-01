@@ -265,7 +265,7 @@ def page():
     return head + body + '\n</body>\n</html>\n'
 
 def jsonld():
-    mtg = {'@id': SITE + '/altruva/#mtg'}
+    mtg = {'@id': SITE + '/#mtg'}
     tribe = {'@id': SITE + '/#tribe'}
     prenet = {'@id': GUIDE + '#prenet'}   # PRENET itself, described once, on the guide
     img = {'@type': 'ImageObject', 'url': SITE + '/prenet/img/og-prenet.jpg', 'width': 1200, 'height': 630}
@@ -286,7 +286,7 @@ def jsonld():
      {'@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + '/', 'name': 'MTG TRIBE', 'publisher': tribe},
      {'@type': 'BreadcrumbList', '@id': URL + '#breadcrumb', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'MTG TRIBE', 'item': SITE + '/'},
                                                                               {'@type': 'ListItem', 'position': 2, 'name': 'PRENET', 'item': URL}]}] + vids
-    g += [{'@type': 'Person', '@id': SITE + '/altruva/#mtg', 'name': 'MTG', 'alternateName': ['MusaTheGiant', 'Musa the Giant'],
+    g += [{'@type': 'Person', '@id': SITE + '/#mtg', 'name': 'MTG', 'alternateName': ['MusaTheGiant', 'Musa the Giant'],
            'jobTitle': 'Your Digital Architect', 'url': 'https://www.musathegiant.com', 'image': SITE + '/assets/tribe/mtg-photo-720.jpg?v=2',
            'sameAs': ['https://www.musathegiant.com', 'https://www.tiktok.com/@musathegiant', 'https://www.youtube.com/@mtgtribe', 'https://www.facebook.com/mtgtribe']},
           {'@type': 'Organization', '@id': SITE + '/#tribe', 'name': 'MTG TRIBE', 'url': SITE + '/',

@@ -308,6 +308,8 @@ His invitation link (every Join button, `rel="sponsored noopener"`): https://par
   as an app (`parity/manifest.webmanifest`, `parity/img/app-*.png` with Parity's mark). **The section strip and the side rail were removed the same
   day (MTG: "we overdid the navigation ... the top one that pops up once you start scrolling down is too much ... on bigger screens ... it must be
   at the bottom ... just like on the mobile devices"): the bottom bar is the navigation on every screen size. Never add a top strip or side rail.**
+- **Old social cuts deleted (MTG, 1 Jan 2027: "Delete 101, keep 10"):** 101 old PRENET and Parity videos made for his socials (other sizes, old versions, second copies) were permanently deleted from Cloudflare, 10 of them from `parity/media` too.
+  File names in older notes and posting packs may no longer exist: look before using one. What the websites and the PRENET emails play was not touched.
 - **Explainer videos for this page (MTG, 18 Dec 2026: "we will start making explainer videos soon to make longer sections shorter and easier to
   understand, we will use my voice, but not my name, music, or signature ... so that it will be easier to clone this page and sell copies later on
   to the other builders"):** Parity explainers use MTG Master Voice V3 but never say MTG's name, never carry his theme song, his signature ending,

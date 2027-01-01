@@ -1483,6 +1483,8 @@ wider 9:16 frame, build it around the square render (`tools/prenet-ugc/phd/comp.
 
 ## MTG's social addresses (confirmed by MTG, 10 Nov 2026)
 
+(The five websites still show @musathegiant on 1 Jan 2027: the switch waits for MTG's own yes. It is ready for mtgtribe.com: `git revert 4548445`, then the same change on musathegiant.com,
+bellveraffiliates.com, bitcoinwealthpays.com and clickbaitpaysus.com. His videos already say the new one.)
 **TikTok @mtgtribe.com (tiktok.com/@mtgtribe.com, yes, with the .com in the name: MTG, 1 Jan 2027, "this is the new TikTok account I want them to follow me on. The MusaTheGiant is not for business purposes"; it replaces @musathegiant in every older note below and above)**, YouTube @mtgtribe, WhatsApp mtgtribe.com/group, **Telegram t.me/mtgtribe (@mtgtribe)**,
 **Facebook facebook.com/mtgtribe**: the same on every website page and on every video end card. The older
 t.me/mtgtribez and facebook.com/Musa.TheMTG are no longer used anywhere.

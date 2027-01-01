@@ -31,7 +31,8 @@ def moved():
 def pages():
     for dp, dns, fns in os.walk(ROOT):
         rel = os.path.relpath(dp, ROOT)
-        dns[:] = [d for d in dns if d not in SKIP_DIRS and not d.startswith(('_', '.'))]
+        # only the private tools/ at the root is skipped: the guides have public /tools/ pages too (calculators, missed until 1 Jan 2027)
+        dns[:] = [d for d in dns if not (d in SKIP_DIRS and (rel == '.' or d != 'tools')) and not d.startswith(('_', '.'))]
         if rel != '.' and (rel.split(os.sep)[0] in SKIP_DIRS): continue
         for fn in fns:
             if fn.endswith(TEXT) and not fn.startswith(('_', '.')): yield os.path.join(dp, fn)

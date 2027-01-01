@@ -622,10 +622,10 @@
    "holders_note": "About 27.7% of the supply is staked (263 million, Blockscout), down from 345 million on 3 Oct 2026. Unstaking has no waiting period. The staking contract can be upgraded, and no audit was found",
    "ath": 0.1221,
    "ath_date": "2026-10-04",
-   "ath_note": "CoinGecko $0.1221. CoinMarketCap shows $0.1229 on 4 Oct 2026",
+   "ath_note": "CoinGecko $0.1221 on 4 Oct 2026. CoinMarketCap shows $0.1229 on the same day",
    "atl": 0.002341,
    "atl_date": "2026-09-05",
-   "atl_note": "CoinGecko $0.002341, date from DropsTab (about $0.0024 on 5 Sep 2026). Launch day trades went as low as $0.000004147 (CoinMarketCap)",
+   "atl_note": "CoinGecko $0.002341 on 5 Sep 2026. Launch day trades went as low as $0.000004147 (CoinMarketCap)",
    "checked": "2027-01-01",
    "sources": [
     "https://www.coingecko.com/en/coins/orbio-so",
@@ -635,6 +635,52 @@
     "https://dropstab.com/coins/orbio-so",
     "https://defillama.com/protocol/orbio",
     "https://robinhoodchain.blockscout.com/token/0xaa07a0e9209e16ac99708c3ec70159c6ef3128a3"
+   ]
+  },
+  {
+   "sym": "STAR",
+   "name": "Starpower",
+   "coingecko_id": "starpower",
+   "list": "ruled_out",
+   "list_note": "Added at MTG's request to keep track of it (1 Jan 2027)",
+   "max_supply": 1000000000,
+   "max_supply_note": "promised in the project's lite paper, not enforced: one wallet can still mint more. CoinGecko shows no max supply",
+   "total_supply": 553368715,
+   "circulating_supply": 420035386,
+   "supply_as_of": "2027-01-01",
+   "circulating_note": "CoinGecko counts about 420 million, CoinMarketCap about 270 million. The gap is the team's 150 million, which is still locked",
+   "tge": "2025-09-06",
+   "inflation": "About 553 million of the promised 1 billion are minted so far. The rest (about 447 million) can still be minted, and the mint power sits with one ordinary wallet, not a shared vault",
+   "buyback": {
+    "status": "unknown",
+    "note": "Burns and buybacks from sales and revenue are promised in the lite paper. No completed one was found"
+   },
+   "burn": {
+    "status": "unknown",
+    "note": "Promised in the lite paper. No completed burn found"
+   },
+   "vesting": "70% network builders, 15% investors, 15% team. Investors: 12 month lock, then 36 monthly steps from about Sep 2026. Team: 24 month lock, then 36 monthly steps from about Sep 2027. 16.67 million STAR left the project vault on 28 Dec 2026, receiver not confirmed",
+   "next_unlock": {
+    "date": "2027-01-06",
+    "amount": 4170000,
+    "pct_circ": 1.0,
+    "who": "Estimate: investors, worked out from the project's lite paper (150 million over 36 months). The project publishes no unlock dates"
+   },
+   "holders_note": "One wallet can still mint STAR and freeze accounts on Solana. On BNB Chain, where nearly all trading is, the owner can mint and pause. No audit found (CertiK)",
+   "ath": 0.2328,
+   "ath_date": "2026-07-17",
+   "ath_note": "CoinGecko $0.2328 on 17 Jul 2026. CoinMarketCap shows $0.3175 on 14 May 2026",
+   "atl": 0.01855,
+   "atl_date": "2026-12-05",
+   "atl_note": "CoinGecko $0.01855 and CoinMarketCap $0.01856, both on 5 Dec 2026",
+   "checked": "2027-01-01",
+   "sources": [
+    "https://www.coingecko.com/en/coins/starpower",
+    "https://coinmarketcap.com/currencies/starpower/",
+    "https://starpower.gitbook.io/starpower-lite-paper/what-is-usdstar",
+    "https://solscan.io/token/STARqri3xhy6Pyv1EpgdjkPDVcs9FncKcaEP6527krs",
+    "https://dexscreener.com/solana/STARqri3xhy6Pyv1EpgdjkPDVcs9FncKcaEP6527krs",
+    "https://skynet.certik.com/projects/starpower"
    ]
   },
   {

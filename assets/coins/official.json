@@ -2754,6 +2754,17 @@
      ]
     }
    ]
+  },
+  "STAR": {
+   "name": "Starpower",
+   "status": "unconfirmed",
+   "website": "https://www.starpower.world/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/starpower",
+    "https://starpower.gitbook.io/starpower-lite-paper"
+   ],
+   "checked": "2027-01-01",
+   "note": "Contract address not confirmed: No page of Starpower itself that we could read shows it"
   }
  }
 }

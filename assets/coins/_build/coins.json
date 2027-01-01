@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2027-01-01",
  "coins": {
   "NIGHT": {
    "name": "Midnight",
@@ -3475,6 +3475,53 @@
     "https://coinlaunch.space/projects/quip-network/",
     "https://quip.gitbook.io/docs/network/token",
     "https://quip.network/"
+   ]
+  },
+  "ORBIO": {
+   "name": "Orbio",
+   "status": "token",
+   "website": "https://www.orbio.so/",
+   "site_sources": [
+    "https://www.orbio.so/protocol",
+    "https://www.coingecko.com/en/coins/orbio-so"
+   ],
+   "checked": "2027-01-01",
+   "contracts": [
+    {
+     "chain": "Robinhood Chain",
+     "kind": "contract address",
+     "address": "0xAa07A0e9209e16aC99708C3EC70159c6eF3128A3",
+     "official_source": "https://www.orbio.so/protocol",
+     "independent_source": "https://www.coingecko.com/en/coins/orbio-so",
+     "also_matched": [
+      "Blockscout",
+      "GeckoTerminal"
+     ]
+    }
+   ],
+   "notes": "Robinhood Chain (chain ID 4663) only. Other tokens use the ORBIO ticker, including Pikamoon's rebrand on Solana: this is the one on Orbio's own protocol page."
+  },
+  "STAR": {
+   "name": "Starpower",
+   "status": "unconfirmed",
+   "website": "https://www.starpower.world/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/starpower",
+    "https://starpower.gitbook.io/starpower-lite-paper"
+   ],
+   "checked": "2027-01-01",
+   "contracts": [],
+   "notes": "Independent sources agree on the Solana mint address STARqri3xhy6Pyv1EpgdjkPDVcs9FncKcaEP6527krs (CoinGecko, CoinDesk, CoinCarp, Solscan), and CoinGecko also lists a BNB Chain contract, where nearly all trading is. No page of Starpower itself that could be read prints either address: the website, the lite paper and its token page were read; the bridge asks visitors to accept its terms first. Other tokens use the STAR ticker (star.fun on Solana and about 16 more).",
+   "looked_at": [
+    "https://www.starpower.world/",
+    "https://starpower.gitbook.io/starpower-lite-paper/what-is-usdstar",
+    "https://starpower.gitbook.io/starpower-lite-paper",
+    "https://bscbridge.starpower.world/ (asks visitors to accept its terms first, not opened further)"
+   ],
+   "say": [
+    "warn",
+    "Contract address not confirmed",
+    "No page of Starpower itself that we could read shows it"
    ]
   }
  }

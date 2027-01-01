@@ -1,6 +1,6 @@
 {
  "about": "Official contract addresses and websites of the coins on mtgtribe.com. An address is listed only when the project itself publishes it and an independent source shows the same string. Research, not advice.",
- "updated": "2026-12-29",
+ "updated": "2027-01-01",
  "coins": {
   "NIGHT": {
    "name": "Midnight",
@@ -2731,6 +2731,40 @@
    ],
    "checked": "2026-12-25",
    "note": "No contract address: There is no coin yet"
+  },
+  "ORBIO": {
+   "name": "Orbio",
+   "status": "token",
+   "website": "https://www.orbio.so/",
+   "site_sources": [
+    "https://www.orbio.so/protocol",
+    "https://www.coingecko.com/en/coins/orbio-so"
+   ],
+   "checked": "2027-01-01",
+   "contracts": [
+    {
+     "chain": "Robinhood Chain",
+     "kind": "contract address",
+     "address": "0xAa07A0e9209e16aC99708C3EC70159c6eF3128A3",
+     "official_source": "https://www.orbio.so/protocol",
+     "independent_source": "https://www.coingecko.com/en/coins/orbio-so",
+     "also_matched": [
+      "Blockscout",
+      "GeckoTerminal"
+     ]
+    }
+   ]
+  },
+  "STAR": {
+   "name": "Starpower",
+   "status": "unconfirmed",
+   "website": "https://www.starpower.world/",
+   "site_sources": [
+    "https://www.coingecko.com/en/coins/starpower",
+    "https://starpower.gitbook.io/starpower-lite-paper"
+   ],
+   "checked": "2027-01-01",
+   "note": "Contract address not confirmed: No page of Starpower itself that we could read shows it"
   }
  }
 }

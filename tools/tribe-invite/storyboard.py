@@ -13,7 +13,7 @@ S=[ # (title, his words, what you see)
 ('Your own website','Want your own website? I build those too, with your name on it, and your links inside.','Builders finish a website. The last block goes in and the name lights up.'),
 ('A chair for someone else','And then comes my favourite part. You pull out a chair for somebody else. Because we learn best when we teach others.','The one who sat down first now pulls out the gold chair for a newcomer.'),
 ('The invitation','So, come and sit down. Go to MTG tribe dot com slash group, tap Join, and say hello. I\'ll see you inside.','The phone shows your address and the green Join button. A finger taps it on the word "Join".'),
-('Your signature ending','It pays to pay attention and take action. Quick reminder: none of this is financial advice. Always do your own research. Thank you for tuning in, and for every like, share, and comment. I wish you nothing but the best, because you are the best.','The chair is taken and the whole table cheers. Your signature, the address, and your theme song sings "Let\'s Get This Crypto".'),
+('Your signature ending','It pays to pay attention, and take action. This is education, not financial advice, so always do your own research. Thank you for watching to the end. And thank yourself for taking massive action. You are the best, and I\'ll see you in the next one.','The chair is taken and the whole table cheers. Your signature, the address, and your theme song sings "Let\'s Get This Crypto".'),
 ]
 t=0;R=[];new=0
 for i,(a,b,c) in enumerate(S):

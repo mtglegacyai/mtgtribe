@@ -4,7 +4,7 @@ MTG, after the "empty chair" film: "I actually love the script of my original in
 altruva example, use my avatar 6 talking head, improve the parts that can do with some improvement". 2:51, 9:16.
 
 - `script.txt`: the original words. Changed only: the silent opening is now spoken; the ALTRUVA example is his website service in general; the "comparison stops here" line is gone;
-  TikTok is @musathegiant; "Let's get this crypto" is sung by his song, not said.
+  TikTok is @mtgtribe.com (his business account since 1 January 2027; @musathegiant is not for business); "Let's get this crypto" is sung by his song, not said.
 - Voice: one V3 request, cut by `kit3d/voice.py` -> `words.js`. Talking head: his approved look 31b9, Avatar 6, calm motion, one render (56 credits), from the finished voice.
 - His face is always there: a small gold circle beside the captions, big when he speaks to the viewer himself (`FC` in film.js).
 - `scenes.js`: one living scene for each idea (burned and still here, steps to the door, the long table, the group on a phone, the signpost, the farmer, the website and its copy,

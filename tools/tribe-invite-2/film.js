@@ -115,7 +115,7 @@ const CP=[[]];for(const x of VO.words){const g=CP[CP.length-1],n=g.map(k=>k[0]).
 const ADR=q('mtg',131.1),ADE=q('group',133.2);
 {const r=(a,b,ws)=>{const s=CP.findIndex(g=>g[0][1]>=a-.02),e=CP.findIndex(g=>g[0][1]>=b-.02);CP.splice(s,e-s,...ws)};
  r(q('go',130.9),q('follow',135.8),[[['and',q('and',133.6),0],['join',q('join',134),0],['the',q('the',134.2),0],['WhatsApp',q('whatsapp',134.3),0],['tribe.',q('tribe',134.7),q('tribe',134.7)+.5]]]);
- r(q('follow',135.8),q('and',138.2),[[['Follow',q('follow',135.8),0],['me',q('me',135.9),0],['on',q('on',136.1),0],['TikTok,',q('tiktok',136.2),0],['@musathegiant.',q('musa',136.9),q('giant',137.4)+.5]]])}
+ r(q('follow',135.8),q('and',138.2),[[['Follow',q('follow',135.8),0],['me',q('me',135.9),0],['on',q('on',136.1),0],['TikTok,',q('tiktok',136.2),0],['@mtgtribe.com.',q('mtg',136.9),q('com',138.1)+.45]]])}
 function cap(t){const i=CP.findIndex((g,i)=>t>=g[0][1]-.08&&t<Math.min(g[g.length-1][2]+.35,(CP[i+1]||[[0,999]])[0][1]-.08));if(i<0)return'';const g=CP[i];return'<span>'+g.map((x,k)=>{const s=x[0].replace('Tribe','TRIBE'),on=t>=x[1]-.04&&t<(g[k+1]?g[k+1][1]-.04:99);return on?`<b>${s}</b>`:s}).join(' ')+'</span>'}
 $('end').innerHTML=`<div id="e1">Crypto-Regards,</div><div id="e2">MTG <span class="e">👑</span></div><div id="e3">Your Digital Architect</div><div id="e4">Let's Get This Crypto! <span class="e">💪</span></div><div id="e5"><span class="e">ℹ️</span> mtgtribe.com</div>`;
 [['e1',640,50,'#ffe3a6'],['e2',700,150,'#ffcf6b'],['e3',880,58,'#fff'],['e4',985,76,'#ffcf6b'],['e5',1640,52,'#fff']].forEach(([k,y,f,c])=>{const s=$(k).style;s.top=y+'px';s.fontSize=f+'px';s.color=c;s.fontWeight=800;s.fontFamily='"Inter Display","Noto Color Emoji"'});

@@ -103,18 +103,19 @@
     "date": "2027-01-02",
     "amount": 40630000,
     "pct_circ": 0.3,
-    "who": "Foundation"
+    "who": "Foundation (Tokenomist). Then 5 Jan 2027: 93.75 million ENA for the team, about 0.69% of circulating supply (DefiLlama, which does not list the 2 Jan unlock)"
    },
    "ath": 1.52,
    "ath_date": "2024-04-11",
    "atl": 0.0702,
    "atl_date": "2026-06-30",
-   "checked": "2026-12-26",
+   "checked": "2027-01-01",
    "sources": [
     "https://www.coingecko.com/en/coins/ethena",
     "https://tokenomist.ai/ethena/unlock-events",
     "https://gov.ethenafoundation.com/t/ethena-s-july-september-2026-governance-update/857",
-    "https://defillama.com/stablecoin/ethena-usde"
+    "https://defillama.com/stablecoin/ethena-usde",
+    "https://defillama.com/unlocks/ethena"
    ]
   },
   {
@@ -220,16 +221,16 @@
    },
    "vesting": "Team, early contributors and investors: 1 year cliff, then 3 years monthly, to about Sep 2029. Ecosystem and foundation monthly",
    "next_unlock": {
-    "date": "2027-01-01",
-    "amount": 203060000,
-    "pct_circ": 5.1,
-    "who": "Ecosystem, foundation, team and investors (CryptoRank and CoinMarketCap). DefiLlama shows 75 million on 28 Jan 2027 and Tokenomics.com about 211.4 million on 29 Jan 2027. CoinGecko already counts a rise of about 203 million since 30 Dec, so it may already be out. The vote that passed on 27 Dec may change the amounts, not confirmed yet"
+    "date": "2027-01-28",
+    "amount": 75000000,
+    "pct_circ": 1.9,
+    "who": "Ecosystem (DefiLlama). CoinGecko shows 208.86 million FF (about 5.3%) on 29 Jan 2027 instead. About 203 million FF were due on 1 Jan 2027 (CryptoRank). The vote that passed on 27 Dec may change the amounts"
    },
    "ath": 0.7708,
    "ath_date": "2025-09-29",
-   "atl": 0.0221,
-   "atl_date": "2026-12-30",
-   "checked": "2026-12-31",
+   "atl": 0.02196,
+   "atl_date": "2026-12-31",
+   "checked": "2027-01-01",
    "sources": [
     "https://www.coingecko.com/en/coins/falcon-finance-ff",
     "https://www.binance.com/research/projects/falcon-finance",
@@ -561,10 +562,10 @@
    },
    "vesting": "Ecosystem reserve 51% unlocks monthly over 48 months. Contributors 15% and investors 15%: 12 month cliff, then monthly over 24 months. Community 10%, foundation 7% and liquidity 2% were out at TGE. Last unlock 16 Dec 2029. Circulating supply here is CoinGecko's 190 million; CoinMarketCap counts about 307 million",
    "next_unlock": {
-    "date": "2027-01-01",
-    "amount": 23890000,
-    "pct_circ": 12.6,
-    "who": "CoinGabbar and a CoinGecko news item. CryptoRank (22.62 million) and Tokenomics.com (23.1 million) put it on 16 Jan 2027 instead"
+    "date": "2027-01-16",
+    "amount": 23125000,
+    "pct_circ": 12.2,
+    "who": "Community, insiders and private investors (Tokenomics.com). CryptoRank showed 22.62 million. No unlock was found on 1 Jan 2027"
    },
    "revenue": {
     "revenue_30d_usd": 4335,
@@ -578,7 +579,7 @@
    "ath_date": "2026-12-30",
    "atl": 0.06971,
    "atl_date": "2026-04-02",
-   "checked": "2026-12-31",
+   "checked": "2027-01-01",
    "sources": [
     "https://www.coingecko.com/en/coins/magma-finance",
     "https://coinmarketcap.com/currencies/magma-finance/",
@@ -695,12 +696,12 @@
    "tge": "2025-01-17",
    "inflation": "None: fixed 9.66 billion max supply. Circulating supply grows only through unlocks",
    "buyback": {
-    "status": "no",
-    "note": "No buyback found as of Dec 2026"
+    "status": "proposed",
+    "note": "Announced 29 Dec 2026 by Solv on X: 20% of platform revenue will buy SOLV on the open market in Q1 2027. Not started yet"
    },
    "burn": {
-    "status": "no",
-    "note": "No SOLV burned"
+    "status": "proposed",
+    "note": "The SOLV bought back will be burned, per the same announcement. No SOLV burned yet"
    },
    "vesting": "About 63% unlocked. Team, advisors, private sale, ecosystem and DAO treasury still unlock into 2029",
    "next_unlock": {
@@ -713,11 +714,13 @@
    "ath_date": "2025-01-17",
    "atl": 0.00215,
    "atl_date": "2026-08-14",
-   "checked": "2026-12-19",
+   "checked": "2027-01-01",
    "sources": [
     "https://www.coingecko.com/en/coins/solv-protocol",
     "https://tokenomist.ai/solv-protocol",
-    "https://defillama.com/unlocks/solv-protocol"
+    "https://defillama.com/unlocks/solv-protocol",
+    "https://x.com/SolvProtocol/status/2137896255925923926",
+    "https://coinmarketcal.com/event/buyback-and-burn-plan-25923926-9"
    ]
   },
   {
@@ -1247,9 +1250,9 @@
    "next_unlock_note": "No single date: remaining tokens vest linearly",
    "ath": 2.6,
    "ath_date": "2024-11-08",
-   "atl": 0.00574,
-   "atl_date": "2026-12-18",
-   "checked": "2026-12-19",
+   "atl": 0.005405,
+   "atl_date": "2026-12-31",
+   "checked": "2027-01-01",
    "sources": [
     "https://www.coingecko.com/en/coins/drift-protocol",
     "https://www.tokenomist.ai/drift-protocol"
@@ -1565,17 +1568,24 @@
     "note": "Bought back RAIN is burned. About 7.4 billion burned on 25 Aug 2026"
    },
    "vesting": "Reserve and treasury cliff about Mar 2027, then 6 months linear. Team, marketing and contributors monthly into 2027",
-   "next_unlock": null,
-   "next_unlock_note": "No dated unlock found",
+   "next_unlock": {
+    "date": "2027-01-10",
+    "amount": 24296718954,
+    "pct_circ": 2.9,
+    "who": "Community, insiders and public investors (Tokenomics.com). CryptoRank shows about 35.9 billion RAIN. DefiLlama and Tokenomist list no date"
+   },
+   "next_unlock_note": null,
    "ath": 0.0195,
    "ath_date": "2026-08-25",
    "atl": 0.00131,
    "atl_date": "2026-12-05",
-   "checked": "2026-12-19",
+   "checked": "2027-01-01",
    "sources": [
     "https://www.coingecko.com/en/coins/rain",
     "https://tokenomist.ai/rain",
-    "https://blockworks.com/token-transparency/filing/rain"
+    "https://blockworks.com/token-transparency/filing/rain",
+    "https://app.tokenomics.com/tokenomics/rain/unlocks",
+    "https://defillama.com/unlocks/rain"
    ]
   },
   {

@@ -1,0 +1,4 @@
+# bash posting/shapes.sh wide|four WORK_DIR FRAMES_DIR SOUND.wav OUT.mp4 [extra ffmpeg output options]
+set -e;k=$1;W=$2;FR=$3;S=$4;O=$5;shift 5
+if [ $k = wide ];then V="-f concat -safe 0 -i $W/wide.txt";G="scale=567:1008:flags=lanczos,pad=1920:1080:1256:36";A="-maxrate 4000k -bufsize 8000k";else V="-loop 1 -framerate 30 -i $W/four.png";G="scale=664:1180:flags=lanczos,pad=1080:1350:208:20";A="-maxrate 2400k -bufsize 4800k -force_key_frames 85,166,230";fi
+ffmpeg -v error -stats_period 20 -progress $O.log -y -framerate 30 -i $FR/f%05d.jpg $V -i $S -filter_complex "[0:v]$G[a];[a][1:v]overlay=format=auto:shortest=0,fps=30,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]" -map "[v]" -map 2:a -c:v libx264 -preset veryfast -crf 22 $A -c:a aac -b:a 160k -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart -t 274.7333 "$@" $O

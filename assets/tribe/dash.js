@@ -132,7 +132,7 @@ if(grid){
 /* ---------- Tribe Path: learning missions only, never money ---------- */
 var LEVELS=[
   {name:'Find the tribe',rank:'Initiate',m:[
-    ['Watch MTG\'s 2 minute 40 invite video','/#invite','Watch it'],
+    ['Watch MTG\'s invite video (4:35)','/#invite','Watch it'],
     ['Join the MTG TRIBE WhatsApp group','/group/','Join'],
     ['Follow @mtgtribe on YouTube and @musathegiant on TikTok','https://www.youtube.com/@mtgtribe','Open YouTube']]},
   {name:'Learn the streams',rank:'Action Taker',m:[

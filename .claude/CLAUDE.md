@@ -22,6 +22,9 @@ social posting pack, exclude TikTok. Do this from today going forward"). Slogan,
 
 ## Reminder for MTG (saved 5 November 2026, at MTG's request)
 
+**The invite video on the websites is the longer film since 1 Jan 2027** (4:35, his talking head and 3D scenes, no income stream named, so it stays true when they change): kit, files and posting pack in
+`tools/tribe-invite-2/README.md`. The remake described below is therefore done; only remake it when he asks.
+
 **Remind MTG when the time comes.** Once these income-stream websites are finished:
 
 - Bitcoin Wealth (bitcoinwealthpays.com), still being built
@@ -1480,7 +1483,7 @@ wider 9:16 frame, build it around the square render (`tools/prenet-ugc/phd/comp.
 
 ## MTG's social addresses (confirmed by MTG, 10 Nov 2026)
 
-**TikTok @musathegiant (tiktok.com/@musathegiant: MTG, 21 Dec 2026, after TikTok banned @joinmtgtribe)**, YouTube @mtgtribe, WhatsApp mtgtribe.com/group, **Telegram t.me/mtgtribe (@mtgtribe)**,
+**TikTok @mtgtribe.com (tiktok.com/@mtgtribe.com, yes, with the .com in the name: MTG, 1 Jan 2027, "this is the new TikTok account I want them to follow me on. The MusaTheGiant is not for business purposes"; it replaces @musathegiant in every older note below and above)**, YouTube @mtgtribe, WhatsApp mtgtribe.com/group, **Telegram t.me/mtgtribe (@mtgtribe)**,
 **Facebook facebook.com/mtgtribe**: the same on every website page and on every video end card. The older
 t.me/mtgtribez and facebook.com/Musa.TheMTG are no longer used anywhere.
 
@@ -1518,17 +1521,17 @@ How to buy Canton Coin, step by step:
 ```
 
 - Every link gets this treatment, social links too (WhatsApp group, Telegram, Facebook). A handle that is not a link (TikTok
-  @musathegiant) stays on one line. Links carry no trailing slash.
+  @mtgtribe.com) stays on one line. Links carry no trailing slash.
 - Emoji bullets for the "In this report" list, the risk line, then his signature (Let's Get This Crypto! 💪, Crypto-Regards,
   MTG 👑 | Your Digital Architect, ℹ️ mtgtribe.com), hashtags last.
 - **TikTok is gone (MTG, 21 Dec 2026: "TikTok deleted my account, so I am posting on Facebook, Instagram, YouTube, Pinterest, and Telegram status
   only"):** TikTok permanently banned @joinmtgtribe ("multiple policy violations"). Posting packs now run **1 Pinterest, 2 Facebook, 3 Telegram status,
   4 Instagram, 5 YouTube, 6 X**, plus the WhatsApp status text with the 4:5 file; no TikTok cover, caption or cut. Keep the TikTok-safe wording anyway
   (Meta and YouTube police the same topics).
-  **His new TikTok is @musathegiant (MTG, 21 Dec 2026: "replace the TikTok links everywhere with this one: @musathegiant, test, if it opens fine,
-  publish"):** checked (the profile MusaTheGiant opens) and replaced the same day on all five sites (links, sameAs, footers, llms.txt, the builders, the
+  **Since 1 Jan 2027 his business TikTok is @mtgtribe.com, never @musathegiant.** Until then it was @musathegiant (MTG, 21 Dec 2026: "replace the TikTok links everywhere with this one: @musathegiant, test, if it opens fine,
+  publish"): checked (the profile MusaTheGiant opens) and replaced the same day on all five sites (links, sameAs, footers, llms.txt, the builders, the
   video templates in tools/, the skills). Videos already rendered keep @joinmtgtribe on their end cards; the invite video's voice says "join MTG tribe" on
-  TikTok (its caption stays until the remake records a new line). **No TikTok in any posting pack, ever again (MTG, 21 Dec 2026: "No, no TikTok posting everywhere again")**: @musathegiant
+  TikTok (its caption stays until the remake records a new line). **No TikTok in any posting pack, ever again (MTG, 21 Dec 2026: "No, no TikTok posting everywhere again")**: @mtgtribe.com
   stays only as the profile link on his sites and end cards; never a TikTok cover, caption, cut or pack section, and do not ask again.
 - **Pinterest is one of MTG's platforms, and every posting pack follows his order (MTG, 8 Dec 2026):** "Each and every single time I ask
   you to create a thumbnail, a hook, a description, CTA, hashtags ... for any video, for any project ... give them to me in this order":

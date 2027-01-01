@@ -607,7 +607,7 @@ scene('end', tEnd - .1, TOTAL + 1, root => {
   const sig = el(root, '<div style="font:800 44px/1 var(--f-b);text-align:center">MTG 👑 | Your Digital Architect</div>', 'left:0;top:880px;width:1080px');
   const url = el(root, `<span class="urlp" style="font-size:62px">${ADDR}</span>`, 'left:0;top:990px;width:1080px;display:flex;justify-content:center');
   const rw = el(root, BADGES.map(b => `<span style="width:120px;height:120px;border-radius:32px;display:grid;place-items:center;color:#fff;background:${b[1]};${b[0] === 'tiktok' ? 'box-shadow:-4px -3px 0 #25f4ee,4px 3px 0 #fe2c55' : 'box-shadow:0 12px 30px ' + b[1] + '66'}">${ic(b[0], 'ic" style="width:66px;height:66px')}</span>`).join(''), 'left:0;top:1190px;width:1080px;display:flex;justify-content:center;gap:30px');
-  const h = el(root, '<div style="text-align:center;font:800 32px/1.5 var(--f-b);color:#cbd8f8">@musathegiant &nbsp;·&nbsp; @mtgtribe<br>WhatsApp MTG: +27 72 171 4626</div>', 'left:0;top:1344px;width:1080px');
+  const h = el(root, '<div style="text-align:center;font:800 32px/1.5 var(--f-b);color:#cbd8f8">@mtgtribe.com &nbsp;·&nbsp; @mtgtribe<br>WhatsApp MTG: +27 72 171 4626</div>', 'left:0;top:1344px;width:1080px');
   const risk = el(root, '<div style="text-align:center;font:600 29px/1.4 var(--f-b);color:var(--mut)">Education only, not financial advice. Always do your own research.</div>', 'left:60px;top:1760px;width:960px');
   return { ph, l, sig, url, rw, h, risk, b: burst(root, 540, 520, 40, 23), bot: ph.querySelector('.bot') };
 }, (s, t) => {

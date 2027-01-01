@@ -10,6 +10,8 @@ somebody else. MTG approved the storyboard ("Yes, record my voice and make the f
 - Voice: V3, one request, 1 Jan 2027 (HeyGen "MTG Tribe invite remake"); the ending comes from lead09's take. Joined and timed with kit3d/voice.py.
 - Sound: `mix.py ../tribe-invite voice WORK site SND` in kit3d, run with a Python that has scipy. His song is the last 51.36 seconds.
 - **The cut for socials** needs no new drawing: leave out the five things (the @site paragraphs, film seconds 29.1 to 63.1) and mix with voice-mtg.wav.
+  Exactly: frames 0 to 877, then 1893 to 3260 (2,246 frames, 1:14.9; the join is in the middle of a fast move). sfx.py leaves their sounds out when VA is mtg.
+  Both finished cuts (1080 and 720) are in the private storage beside the voice. Waiting for MTG's yes: then 4:5 and 16:9, and his website.
   Promos on socials never name projects. Never on TikTok.
 - When his streams change: change `SG` and `little()` in scenes.js, the five paragraphs in the script, and record only those lines.
 - The storyboard: board.html, board.js, board_shots.js, storyboard.py.

@@ -1,4 +1,9 @@
 # one soft sound for each thing that happens on the picture, on its word (site time)
+if va=='mtg':   # the socials cut: the five things (29 to 63 s) are left out, everything after them comes 33.83 s earlier
+    _w,_f=w,fx
+    def w(k,a): return -99 if 29<a<63 else _w(k,a-33.83*(a>63))
+    def fx(n,at,g):
+        if at>-50: _f(n,at,g)
 def P(k,a,d=-.12,g=.12): fx('pop',w(k,a)+d,g)
 def D(k,a,d=-.05,g=.1): fx('ding',w(k,a)+d,g)
 for k,a in (("it's",12.3),("here's",21.4),('so',29.5),("i'll",63.3),('want',69.3),('and',74.3),('so',80.3),('it',89.0)): fx('swish',w(k,a)-.52,.13)   # the flights

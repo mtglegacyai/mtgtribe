@@ -685,11 +685,59 @@
    ]
   },
   {
+   "sym": "JUP",
+   "name": "Jupiter",
+   "coingecko_id": "jupiter-exchange-solana",
+   "list": "ruled_out",
+   "list_note": "Added at MTG's request (2 Jan 2027), with Pyth Network placed straight after it",
+   "max_supply": 7000000000,
+   "total_supply": 6861485047,
+   "circulating_supply": 3401817312,
+   "supply_as_of": "2027-01-02",
+   "tge": "2024-01-31",
+   "inflation": "None: the Jupiter DAO cut the supply from 10 billion to 7 billion, about 137.7 million more were burned, and the mint authority is revoked. CoinGecko still shows a 10 billion max supply. Stakers get 25 million JUP a quarter in 2027 from tokens already minted",
+   "buyback": {
+    "status": "yes",
+    "note": "Since Feb 2025, 50% of Jupiter's onchain revenue buys JUP on the open market for the Litterbox Trust (Jupiter's docs). About 9.5 million JUP bought in the last 30 days, about 320 million in all (Tokenomist). Bought JUP is mostly held"
+   },
+   "burn": {
+    "status": "one-off",
+    "note": "About 137.7 million JUP burned so far, mostly from the Litterbox Trust (Tokenomist). No regular burn rule"
+   },
+   "vesting": "A Feb 2026 DAO vote stopped new team unlocks and put the 700 million Jupuary airdrop on hold. About half the supply is still locked, in the team, Jupuary, community and strategic reserves, with no set release dates",
+   "next_unlock": {
+    "date": "2027-01-31",
+    "amount": 200000000,
+    "pct_circ": 5.9,
+    "who": "CoinMarketCal lists 200 million JUP on 31 Jan 2027 (from Tokenomist, Nov 2026), and Alea Research counts 234.9 million in Jupiter Lock from 31 Jan to 3 Feb 2027. DefiLlama and Tokenomist now list no scheduled unlock, so it may not happen"
+   },
+   "next_unlock_note": null,
+   "revenue": {
+    "revenue_12m_usd": 78300000,
+    "as_of": "2026-11-22",
+    "note": "Revenue Jupiter kept, from Alea Research as republished by TechFlow, not checked independently. Half goes to JUP buybacks; nothing is paid out to holders directly"
+   },
+   "ath": 2.0,
+   "ath_date": "2024-01-31",
+   "ath_note": "CoinGecko $2.00 on its launch day, 31 Jan 2024",
+   "atl": 0.1358,
+   "atl_date": "2026-02-12",
+   "checked": "2027-01-02",
+   "sources": [
+    "https://www.coingecko.com/en/coins/jupiter",
+    "https://docs.jup.ag/user-docs/more/jup-token.md",
+    "https://docs.jup.ag/user-docs/guides/jup-token/token-burning",
+    "https://tokenomist.ai/jupiter-exchange-solana",
+    "https://defillama.com/unlocks/jupiter",
+    "https://www.techflowpost.com/en-US/article/36092/jupiter-nobody-ships-like"
+   ]
+  },
+  {
    "sym": "PYTH",
    "name": "Pyth Network",
    "coingecko_id": "pyth-network",
    "list": "ruled_out",
-   "list_note": "Added at MTG's request (2 Jan 2027)",
+   "list_note": "Added at MTG's request (2 Jan 2027), placed straight after Jupiter (JUP)",
    "max_supply": 10000000000,
    "total_supply": 9999957668,
    "circulating_supply": 7874957668,

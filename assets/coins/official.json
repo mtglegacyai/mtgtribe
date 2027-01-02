@@ -1,6 +1,6 @@
 {
  "about": "Official contract addresses and websites of the coins on mtgtribe.com. An address is listed only when the project itself publishes it and an independent source shows the same string. Research, not advice.",
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "coins": {
   "NIGHT": {
    "name": "Midnight",
@@ -1682,7 +1682,7 @@
     "https://jup.ag/",
     "https://www.coingecko.com/en/coins/jupiter"
    ],
-   "checked": "2026-12-25",
+   "checked": "2027-01-02",
    "contracts": [
     {
      "chain": "Solana",
@@ -2765,6 +2765,28 @@
    ],
    "checked": "2027-01-01",
    "note": "Contract address not confirmed: No page of Starpower itself that we could read shows it"
+  },
+  "PYTH": {
+   "name": "Pyth Network",
+   "status": "token",
+   "website": "https://www.pyth.network/",
+   "site_sources": [
+    "https://docs.pyth.network/pyth-token/pyth-token-addresses",
+    "https://www.coingecko.com/en/coins/pyth-network"
+   ],
+   "checked": "2027-01-02",
+   "contracts": [
+    {
+     "chain": "Solana",
+     "kind": "mint address",
+     "address": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+     "official_source": "https://docs.pyth.network/pyth-token/pyth-token-addresses",
+     "independent_source": "https://www.coingecko.com/en/coins/pyth-network",
+     "also_matched": [
+      "Solscan"
+     ]
+    }
+   ]
   }
  }
 }

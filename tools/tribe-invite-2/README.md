@@ -40,4 +40,4 @@ and "If that sounds like you, you'll feel right at home" now follows "lift someo
   A new version needs a new file name (Cloudflare keeps a video 4 hours).
 - The pop-up has no camera notch and its close button never lies on the picture.
 - `posting/`: still.js (a clean picture of a scene, any shape), thumbs.py (the covers, "I Saved You A Seat."), frames.py and shapes.sh (the 16:9 and 4:5 videos, the film framed whole, never cropped),
-  pack.py (POSTING-PACK.txt, never TikTok). The 4:5 is also cut into four parts under 90 seconds for WhatsApp status (at 1:25, 2:46 and 3:50).
+  pack.py (POSTING-PACK.txt, never TikTok). The 4:5 is also cut into four parts under 90 seconds for WhatsApp status (re-encoded cuts at 84.75, 166.0 and 229.45 s, in the silence between sentences).

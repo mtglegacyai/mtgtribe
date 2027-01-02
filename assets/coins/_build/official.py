@@ -21,7 +21,7 @@ COINS = REC['coins']
 V = 2  # ?v= for official.js and official.css
 # coins shown by pages that build their cards in JavaScript: Path to $1 (picks and ruled out), stocks page, dashboard tiles
 JS = ('NIGHT WAL FF KMNO BMT SPK SIGN KGEN LISTA CC HANDL SXT SOLV REZ TREE ME PLUME HYPER ZBT LAYER XPL NIL LA STRK SEI S ZK DRIFT TAIKO BABY SAHARA '
-      'MOVE STABLE MON HUMA ATH ENA EDEL RAIN LINEA ETHFI MAGMA ORBIO STAR BTC ETH SOL HYPE BNB AVAX ZEC XRP').split()
+      'MOVE STABLE MON HUMA ATH ENA EDEL RAIN LINEA ETHFI MAGMA ORBIO STAR PYTH BTC ETH SOL HYPE BNB AVAX ZEC XRP').split()
 I = lambda d: '<svg viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % d
 COPY = I('<rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>')
 GLOBE = I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.8 5.6 3.8 9s-1.2 6.5-3.8 9c-2.6-2.5-3.8-5.6-3.8-9S9.4 5.500 12 3z"/>')

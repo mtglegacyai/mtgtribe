@@ -1,6 +1,6 @@
 {
  "page": "https://mtgtribe.com/path-to-1/",
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "about": "Stored tokenomics for every coin on the Path to $1 Radar, both the picks and the Ruled out list. Prices on the page are live from CoinGecko; the values here change only when MTG approves an update. max_supply null means no max supply (unlimited supply). Prices in USD.",
  "fields_to_watch": [
   "ath",
@@ -682,6 +682,55 @@
     "https://solscan.io/token/STARqri3xhy6Pyv1EpgdjkPDVcs9FncKcaEP6527krs",
     "https://dexscreener.com/solana/STARqri3xhy6Pyv1EpgdjkPDVcs9FncKcaEP6527krs",
     "https://skynet.certik.com/projects/starpower"
+   ]
+  },
+  {
+   "sym": "PYTH",
+   "name": "Pyth Network",
+   "coingecko_id": "pyth-network",
+   "list": "ruled_out",
+   "list_note": "Added at MTG's request (2 Jan 2027)",
+   "max_supply": 10000000000,
+   "total_supply": 9999957668,
+   "circulating_supply": 7874957668,
+   "supply_as_of": "2027-01-02",
+   "tge": "2023-11-20",
+   "inflation": "None: fixed 10 billion max supply, and the mint authority on Solana is revoked. Staking rewards were set to zero in Apr 2026",
+   "buyback": {
+    "status": "yes",
+    "note": "Monthly since a Sep 2026 DAO vote: the DAO's share of product revenue buys PYTH. 19.18 million PYTH bought in Dec 2026, mostly with about $755,000 USDC (official report). Bought PYTH is held by the DAO, not burned"
+   },
+   "burn": {
+    "status": "no",
+    "note": "No burn programme. Holders have burned only about 42,000 PYTH"
+   },
+   "vesting": "52% ecosystem growth, 22% publisher rewards, 10% protocol development, 10% private sales, 6% community and launch. Locked coins unlock once a year on 19 May; about 78.75% of the max supply is out",
+   "next_unlock": {
+    "date": "2027-05-19",
+    "amount": 2125000000,
+    "pct_circ": 27.0,
+    "who": "Ecosystem growth, publisher rewards, private sales and protocol development (Tokenomist). After it, all 10 billion PYTH are out. DefiLlama shows only the 462.5 million for private sales and protocol development"
+   },
+   "next_unlock_note": null,
+   "revenue": {
+    "revenue_month_usd": 1214866,
+    "as_of": "2026-11-30",
+    "note": "Product revenue for November 2026, from a Douro Labs report covered by Crypto News Flash, not checked independently. Revenue is not paid out to holders"
+   },
+   "ath": 1.2,
+   "ath_date": "2024-03-15",
+   "ath_note": "CoinGecko $1.20 on 15 Mar 2024. CoinMarketCap shows $1.15 on 16 Mar 2024",
+   "atl": 0.02953,
+   "atl_date": "2026-06-06",
+   "atl_note": "CoinGecko $0.02953 and CoinMarketCap $0.02958, both on 6 Jun 2026",
+   "checked": "2027-01-02",
+   "sources": [
+    "https://www.coingecko.com/en/coins/pyth-network",
+    "https://docs.pyth.network/pyth-token/pyth-distribution",
+    "https://tokenomist.ai/pyth-network",
+    "https://defillama.com/unlocks/pyth",
+    "https://forum.pyth.network/t/pyth-strategic-reserve-december-2026-report/2799",
+    "https://solscan.io/token/HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3"
    ]
   },
   {
